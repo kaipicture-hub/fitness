@@ -11,5 +11,5 @@ export default defineConfig({
       "@fitness/render": hier("./render/src/index.ts"),
     },
   },
-  test: { include: ["tests/unit/**/*.test.ts"], environment: "node" },
+  test: { include: ["tests/unit/**/*.test.ts", "core/tests/**/*.test.ts", "ui/test/**/*.test.ts"], environment: "node" },
 });

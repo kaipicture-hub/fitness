@@ -2,5 +2,11 @@
   "name": "@fitness/core",
   "private": true,
   "version": "0.0.0",
-  "type": "module"
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node.json",
+    "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "schema": "node --experimental-strip-types scripts/gen-tables.ts",
+    "schema:check": "node --experimental-strip-types scripts/gen-tables.ts --check"
+  }
 }

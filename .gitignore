@@ -49,3 +49,6 @@ out/
 *.orig
 *~
 .DS_Store
+
+# Content-Build-Cache
+/.cache/

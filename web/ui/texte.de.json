@@ -1,0 +1,109 @@
+{
+  "app": { "name": "Fitness" },
+  "a11y": {
+    "zumInhalt": "Zum Inhalt springen",
+    "seiteGeladen": "{titel} geöffnet"
+  },
+  "nav": {
+    "label": "Hauptnavigation",
+    "heute": "Heute",
+    "plaene": "Pläne",
+    "uebungen": "Übungen",
+    "fortschritt": "Fortschritt",
+    "profil": "Profil und Einstellungen"
+  },
+  "seite": {
+    "heute": {
+      "titel": "Heute",
+      "leer": "Noch kein Plan hinterlegt. Erstelle einen Plan, dann steht hier, was heute dran ist.",
+      "aktion": "Plan erstellen"
+    },
+    "plaene": {
+      "titel": "Pläne",
+      "leer": "Hier erscheinen deine Trainingspläne und Vorlagen. Noch ist nichts angelegt.",
+      "aktion": "Plan erstellen"
+    },
+    "uebungen": {
+      "titel": "Übungen",
+      "leer": "Hier erscheint die Übungsbibliothek mit Suche und Filtern.",
+      "aktion": "Übungen durchsuchen"
+    },
+    "fortschritt": {
+      "titel": "Fortschritt",
+      "leer": "Sobald du trainiert hast, siehst du hier Rekorde, Verlauf und Kalender.",
+      "aktion": "Training starten"
+    },
+    "profil": {
+      "titel": "Profil",
+      "darstellung": "Darstellung",
+      "darstellungHell": "Hell",
+      "darstellungDunkel": "Dunkel",
+      "darstellungSystem": "System",
+      "bewegungReduzieren": "Bewegung reduzieren",
+      "bewegungHinweis": "Keine Endlos-Animationen, nur kurzes Einblenden. Folgt standardmäßig der Systemeinstellung."
+    },
+    "galerie": { "titel": "Komponenten (Entwicklung)" },
+    "unbekannt": {
+      "titel": "Seite nicht gefunden",
+      "text": "Diese Seite gibt es nicht.",
+      "aktion": "Zu „Heute“"
+    }
+  },
+  "platzhalter": {
+    "spaeter": "Kommt in einem der nächsten Schritte."
+  },
+  "aktion": {
+    "ok": "OK",
+    "abbrechen": "Abbrechen",
+    "schliessen": "Schließen"
+  },
+  "zahlenfeld": {
+    "plus": "Erhöhen",
+    "minus": "Verringern",
+    "loeschen": "Letzte Ziffer löschen",
+    "komma": "Komma",
+    "tastatur": "Tastatur verwenden",
+    "bereich": "Erlaubt: {min} bis {max}"
+  },
+  "stepper": {
+    "aendern": "{label}, {wert}, ändern",
+    "erhoehen": "{label} erhöhen um {schritt}",
+    "verringern": "{label} verringern um {schritt}"
+  },
+  "toast": { "schliessen": "Meldung schließen" },
+  "banner": {
+    "info": "Hinweis",
+    "caution": "Vorsicht",
+    "danger": "Nicht empfohlen",
+    "success": "Erledigt"
+  },
+  "button": { "deaktiviert": "nicht verfügbar" },
+  "galerie": {
+    "buttons": "Buttons",
+    "primaer": "Primär",
+    "akzent": "Satz fertig",
+    "sekundaer": "Sekundär",
+    "ghost": "Ghost",
+    "deaktiviert": "Deaktiviert",
+    "deaktiviertHinweis": "Erst einen Plan wählen.",
+    "chips": "Chips",
+    "segment": "Segment",
+    "stepper": "Stepper und Zahlenfeld",
+    "gewicht": "Gewicht",
+    "wiederholungen": "Wiederholungen",
+    "banner": "Banner",
+    "bannerInfo": "Diese Übung nutzt dein Körpergewicht.",
+    "bannerVorsicht": "Knie: Vorsicht bei tiefer Beugung. Anpassung: nur bis 90° gehen.",
+    "bannerGefahr": "Bei Schulterschmerzen nicht empfohlen. Alternative anzeigen?",
+    "toast": "Toast",
+    "toastZeigen": "Toast zeigen",
+    "toastText": "PR · 47,5 kg × 10",
+    "sheet": "Sheet",
+    "sheetOeffnen": "Sheet öffnen",
+    "sheetTitel": "Beispiel-Sheet",
+    "sheetText": "Bestätigungen nur bei Datenverlust.",
+    "liste": "Virtualisierte Liste (702 Einträge)",
+    "listeZeile": "Beispielübung {n}",
+    "listeUnter": "Brust · Kurzhantel"
+  }
+}

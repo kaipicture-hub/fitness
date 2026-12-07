@@ -114,6 +114,27 @@ def bewerte(x, grenzen):
     return stufe
 
 
+def equipment_logik(eq):
+    """eq: {id: Equipment}. -> (expand, available). Auch von tools/golden_export.py genutzt (Referenz für core/equipment)."""
+    def expand(have):
+        have = set(have); changed = True
+        while changed:
+            changed = False
+            for i in list(have):
+                for r in eq.get(i, {}).get("ersetzt", []):
+                    if r not in have: have.add(r); changed = True
+        return have
+
+    def available(x, have):
+        return all(set(g) & have for g in x["equipment"])
+    return expand, available
+
+
+def orte_fuer(x, ort_eq, V, available):
+    """Orte, an denen die Übung x machbar ist (Equipment je Ort inkl. „ersetzt“; Draußen-Übungen nie im Gym)."""
+    return [o for o in V["orte"] if available(x, ort_eq[o]) and not (o == "gym" and x["umgebung"]["draussen"])]
+
+
 def main(argv):
     quiet = "--quiet" in argv
     wger_path = argv[argv.index("--wger") + 1] if "--wger" in argv else WGER_DEFAULT
@@ -139,17 +160,7 @@ def main(argv):
         for r in e.get("ersetzt", []):
             if r not in eq: err(f"equipment {e['id']}: ersetzt unbekannte ID {r}")
 
-    def expand(have):
-        have = set(have); changed = True
-        while changed:
-            changed = False
-            for i in list(have):
-                for r in eq.get(i, {}).get("ersetzt", []):
-                    if r not in have: have.add(r); changed = True
-        return have
-
-    def available(x, have):
-        return all(set(g) & have for g in x["equipment"])
+    expand, available = equipment_logik(eq)
 
     # --- Teile laden ---
     exercises = []
@@ -379,7 +390,7 @@ def main(argv):
         for k in FIELDS:
             y[k] = x[k]
             if k == "category":
-                y["orte"] = [o for o in V["orte"] if available(x, ort_eq[o]) and not (o == "gym" and x["umgebung"]["draussen"])]
+                y["orte"] = orte_fuer(x, ort_eq, V, available)
             if k == "schwierigkeit":
                 y["level"] = next(l for l, (a, b) in V["level"].items() if a <= x[k] <= b)
             if k == "belastung":
@@ -403,9 +414,9 @@ def main(argv):
     return 0
 
 
-def suchtest(out, V, quiet):
+def baue_suche(out, V):
+    """Suchindex + Suchfunktion (Referenz für core/suche und tools/golden_export.py). -> (search, syn)"""
     syn = {k: v for k, v in load("suchsynonyme.json").items() if not k.startswith("_")}
-    tests = load("suchtests.json")["tests"]
     stopp = set(V["stoppwoerter_suche"]); orte = V["ortswoerter_suche"]
     try:
         mnames = load("muscle_names.json")
@@ -473,6 +484,13 @@ def suchtest(out, V, quiet):
                 res.append((-score, x["prioritaet"], len(x["name"]), x["name"], x))
         res.sort(key=lambda r: r[:4])
         return [r[4] for r in res]
+
+    return search, syn
+
+
+def suchtest(out, V, quiet):
+    search, syn = baue_suche(out, V)
+    tests = load("suchtests.json")["tests"]
 
     def check(x, feld, werte):
         if feld == "familie": return x["familie"] in werte

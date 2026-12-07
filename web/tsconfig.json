@@ -9,6 +9,7 @@
       "DOM.Iterable"
     ],
     "strict": true,
+    "resolveJsonModule": true,
     "noUncheckedIndexedAccess": true,
     "noImplicitOverride": true,
     "isolatedModules": true,

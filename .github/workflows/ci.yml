@@ -64,11 +64,14 @@ jobs:
         run: |
           python3 render/tests/run_kaputt.py
           git diff --exit-code -- render/tests/kaputt
-      - name: Inhaltspaket bauen (WP1) und Golden-Drift prüfen (WP2)
-        run: |
-          mkdir -p dist/content
-          if [ -f tools/content_build.py ]; then python3 tools/content_build.py --out dist/content; else echo "TODO(WP1): tools/content_build.py fehlt noch" > dist/content/PLATZHALTER.txt; fi
-          if [ -f tools/golden_export.py ]; then python3 tools/golden_export.py --check; else echo "TODO(WP2): tools/golden_export.py fehlt noch"; fi
+      - name: "Inhaltspaket bauen (WP1) – Pipeline-Schritte liefen oben bereits"
+        run: python3 tools/content_build.py --out dist/content --ohne-pipeline --streng
+      - name: Inhaltspaket reproduzierbar (gleicher Hash bei gleichem Input)
+        run: python3 tools/content_build.py --reproduzierbar
+      - name: Größenbericht
+        run: cat dist/content_groesse.md >> "$GITHUB_STEP_SUMMARY"
+      - name: "Golden-Drift-Prüfung (WP2) – Golden neu erzeugen und mit web/tests/golden vergleichen"
+        run: python3 tools/golden_export.py --check
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: content

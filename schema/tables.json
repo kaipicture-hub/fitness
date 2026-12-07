@@ -1,0 +1,2256 @@
+{
+  "$comment": "GENERIERT aus web/core (node --experimental-strip-types web/core/scripts/gen-tables.ts). Nicht von Hand ändern.",
+  "user_schema": 1,
+  "user_schema_minor": 0,
+  "hlc_format": "<ms 12 hex>-<zaehler 4 hex>-<geraete-hash 8 hex>",
+  "tabellen": {
+    "settings": {
+      "release": 1,
+      "beschreibung": "Einstellungen; id = Schlüssel aus dem Register in settings.ts",
+      "id_regel": {
+        "art": "deterministisch",
+        "muster": "^[a-z][a-z0-9_]{0,63}$",
+        "beispiel": "einheit"
+      },
+      "nur_server": false,
+      "eltern": [],
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "settings",
+        "type": "object",
+        "properties": {
+          "geloescht": {
+            "type": "boolean"
+          },
+          "wert": {
+            "description": "JSON-Wert, je Schlüssel validiert"
+          }
+        },
+        "required": [
+          "wert"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "orte": {
+      "release": 1,
+      "beschreibung": "Orte mit Equipment („Was ich habe“), Scheiben, Stangen",
+      "id_regel": {
+        "art": "uuid"
+      },
+      "nur_server": false,
+      "eltern": [],
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "orte",
+        "type": "object",
+        "properties": {
+          "geloescht": {
+            "type": "boolean"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60
+          },
+          "art": {
+            "type": "string",
+            "enum": [
+              "zuhause",
+              "gym",
+              "unterwegs",
+              "hotel"
+            ]
+          },
+          "equipment": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120
+            }
+          },
+          "standard_abgewaehlt": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120
+            }
+          },
+          "hotelmodus": {
+            "type": "boolean"
+          },
+          "ist_standard": {
+            "type": "boolean"
+          },
+          "position": {
+            "type": "string",
+            "pattern": "^[0-9A-Za-z]{2,64}$"
+          },
+          "scheiben_kg": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0.25,
+              "maximum": 100
+            }
+          },
+          "stangen": {
+            "type": "object",
+            "properties": {
+              "lh": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "sz": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "trap": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "multipresse": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              }
+            },
+            "required": [],
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "name",
+          "art",
+          "equipment"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "uebung_einstellungen": {
+      "release": 1,
+      "beschreibung": "Je Übung überschriebene Werte; id = Übungs-ID",
+      "id_regel": {
+        "art": "deterministisch",
+        "muster": "^.{1,120}$",
+        "beispiel": "bankdruecken-lh"
+      },
+      "nur_server": false,
+      "eltern": [],
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "uebung_einstellungen",
+        "type": "object",
+        "properties": {
+          "geloescht": {
+            "type": "boolean"
+          },
+          "favorit": {
+            "type": "boolean"
+          },
+          "anpassung_nutzen": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "notiz": {
+            "type": "string",
+            "maxLength": 2000
+          },
+          "pause_s": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3600
+          },
+          "gewicht_schritt_kg": {
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 50
+          },
+          "seite_zuerst": {
+            "type": "string",
+            "enum": [
+              "links",
+              "rechts"
+            ]
+          },
+          "manuell_ausgeblendet": {
+            "type": "boolean"
+          },
+          "ersatz_bevorzugt": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "stangengewicht_kg": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 60
+          }
+        },
+        "required": [],
+        "additionalProperties": true
+      }
+    },
+    "eigene_uebungen": {
+      "release": 1,
+      "beschreibung": "Eigene Übungen (ID-Präfix own-); bei aktiven Beschwerden stets „Vorsicht – noch nicht bewertet“",
+      "id_regel": {
+        "art": "deterministisch",
+        "muster": "^own-[0-9a-f-]{36}$",
+        "beispiel": "own-0193a1b2-c3d4-7000-8000-000000000000"
+      },
+      "nur_server": false,
+      "eltern": [],
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "eigene_uebungen",
+        "type": "object",
+        "properties": {
+          "geloescht": {
+            "type": "boolean"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "tracking": {
+            "type": "string",
+            "enum": [
+              "gewicht_wdh",
+              "wdh",
+              "koerpergewicht_plus",
+              "assistiert",
+              "zeit",
+              "zeit_gewicht",
+              "distanz_zeit",
+              "distanz_gewicht",
+              "zeit_cardio"
+            ]
+          },
+          "typ": {
+            "type": "string",
+            "enum": [
+              "kraft",
+              "hiit",
+              "dehnen",
+              "cardio",
+              "reha",
+              "aufwaermen",
+              "mobilitaet",
+              "faszien",
+              "balance"
+            ]
+          },
+          "kurzname": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "muscles": {
+            "type": "object",
+            "properties": {
+              "primary": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                }
+              },
+              "secondary": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                }
+              }
+            },
+            "required": [],
+            "additionalProperties": true
+          },
+          "equipment": {
+            "description": "UND/ODER-Ausdruck wie im Inhalt"
+          },
+          "unilateral": {
+            "type": "boolean"
+          },
+          "gewicht_eingabe": {
+            "type": "string",
+            "enum": [
+              "gesamt",
+              "pro-hand",
+              "pro-seite",
+              "stange+scheiben",
+              "scheiben-einseitig"
+            ]
+          },
+          "koerpergewicht_anteil": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1.5
+          },
+          "met": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 25
+          },
+          "notiz": {
+            "type": "string",
+            "maxLength": 2000
+          }
+        },
+        "required": [
+          "name",
+          "tracking",
+          "typ"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "beschwerden": {
+      "release": 1,
+      "beschreibung": "Beschwerden-Profil: nur Ergebnisse (IDs), kein Freitext, keine Diagnosetexte",
+      "id_regel": {
+        "art": "uuid"
+      },
+      "nur_server": false,
+      "eltern": [],
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "beschwerden",
+        "type": "object",
+        "properties": {
+          "geloescht": {
+            "type": "boolean"
+          },
+          "condition_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.:\\-]{1,80}$"
+          },
+          "seite": {
+            "type": "string",
+            "enum": [
+              "links",
+              "rechts",
+              "beide",
+              "unklar"
+            ]
+          },
+          "antworten": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_.:\\-]{1,80}$"
+            }
+          },
+          "aktiv": {
+            "type": "boolean"
+          },
+          "quelle": {
+            "type": "string",
+            "enum": [
+              "chip",
+              "freitext",
+              "koerperkarte"
+            ]
+          },
+          "erfasst_am": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "geaendert_am": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "content_version": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "stopp_bestaetigt": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "required": [
+          "condition_id",
+          "seite",
+          "antworten",
+          "aktiv"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "plaene": {
+      "release": 1,
+      "beschreibung": "Trainingspläne",
+      "id_regel": {
+        "art": "uuid"
+      },
+      "nur_server": false,
+      "eltern": [],
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "plaene",
+        "type": "object",
+        "properties": {
+          "geloescht": {
+            "type": "boolean"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "ziel": {
+            "type": "string",
+            "enum": [
+              "kraft",
+              "muskel",
+              "fitness",
+              "beweglichkeit",
+              "reha-nah"
+            ]
+          },
+          "aktiv": {
+            "type": "boolean"
+          },
+          "start_datum": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "zyklus_wochen": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 52
+          },
+          "deload_woche": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 52
+          },
+          "quelle": {
+            "type": "string",
+            "pattern": "^(vorlage:[A-Za-z0-9_.\\-]{1,80}|assistent|eigen)$"
+          },
+          "archiviert": {
+            "type": "boolean"
+          },
+          "notiz": {
+            "type": "string",
+            "maxLength": 4000
+          },
+          "position": {
+            "type": "string",
+            "pattern": "^[0-9A-Za-z]{2,64}$"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "plan_einheiten": {
+      "release": 1,
+      "beschreibung": "Einheiten (Trainingstage) eines Plans",
+      "id_regel": {
+        "art": "uuid"
+      },
+      "nur_server": false,
+      "eltern": [
+        {
+          "feld": "plan_id",
+          "tabelle": "plaene"
+        }
+      ],
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "plan_einheiten",
+        "type": "object",
+        "properties": {
+          "geloescht": {
+            "type": "boolean"
+          },
+          "plan_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "position": {
+            "type": "string",
+            "pattern": "^[0-9A-Za-z]{2,64}$"
+          },
+          "ort_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "wochentag_hinweis": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 7
+          },
+          "notiz": {
+            "type": "string",
+            "maxLength": 4000
+          }
+        },
+        "required": [
+          "plan_id",
+          "name",
+          "position"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "plan_eintraege": {
+      "release": 1,
+      "beschreibung": "Übungen einer Plan-Einheit mit Satzzielen",
+      "id_regel": {
+        "art": "uuid"
+      },
+      "nur_server": false,
+      "eltern": [
+        {
+          "feld": "einheit_id",
+          "tabelle": "plan_einheiten"
+        }
+      ],
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "plan_eintraege",
+        "type": "object",
+        "properties": {
+          "geloescht": {
+            "type": "boolean"
+          },
+          "einheit_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "uebung_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "position": {
+            "type": "string",
+            "pattern": "^[0-9A-Za-z]{2,64}$"
+          },
+          "block": {
+            "type": "object",
+            "properties": {
+              "typ": {
+                "type": "string",
+                "enum": [
+                  "normal",
+                  "superset",
+                  "zirkel",
+                  "intervall"
+                ]
+              },
+              "gruppe": {
+                "type": "string",
+                "maxLength": 40
+              },
+              "runden": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100
+              },
+              "arbeit_s": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 7200
+              },
+              "pause_s": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 7200
+              }
+            },
+            "required": [
+              "typ"
+            ],
+            "additionalProperties": true
+          },
+          "saetze": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "typ": {
+                  "type": "string",
+                  "enum": [
+                    "aufwaerm",
+                    "arbeit",
+                    "drop"
+                  ]
+                },
+                "ziel": {
+                  "type": "object",
+                  "properties": {
+                    "wdh_min": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 1000
+                    },
+                    "wdh_max": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 1000
+                    },
+                    "gewicht_kg": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "zeit_s": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "distanz_m": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "rir": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 10
+                    },
+                    "rpe": {
+                      "type": "number",
+                      "minimum": 1,
+                      "maximum": 10
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": true
+                }
+              },
+              "required": [
+                "typ",
+                "ziel"
+              ],
+              "additionalProperties": true
+            }
+          },
+          "pause_s": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3600
+          },
+          "progression": {
+            "type": "object",
+            "properties": {
+              "regel": {
+                "type": "string",
+                "enum": [
+                  "doppel",
+                  "linear",
+                  "keine"
+                ]
+              },
+              "schritt_kg": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 50
+              },
+              "wdh_bereich": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000
+                },
+                "minItems": 2,
+                "maxItems": 2
+              }
+            },
+            "required": [
+              "regel"
+            ],
+            "additionalProperties": true
+          },
+          "anpassung_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "seite_modus": {
+            "type": "string",
+            "enum": [
+              "beide",
+              "getrennt"
+            ]
+          },
+          "notiz": {
+            "type": "string",
+            "maxLength": 4000
+          }
+        },
+        "required": [
+          "einheit_id",
+          "uebung_id",
+          "position",
+          "saetze"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "workouts": {
+      "release": 1,
+      "beschreibung": "Trainingseinheiten (Status aktiv/beendet/verworfen)",
+      "id_regel": {
+        "art": "uuid"
+      },
+      "nur_server": false,
+      "eltern": [],
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "workouts",
+        "type": "object",
+        "properties": {
+          "geloescht": {
+            "type": "boolean"
+          },
+          "gestartet_am": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "datum": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "zeitzone": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "aktiv",
+              "beendet",
+              "verworfen"
+            ]
+          },
+          "beendet_am": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "plan_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "einheit_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "ort_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "geraet_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "koerpergewicht_kg": {
+            "type": "number",
+            "minimum": 20,
+            "maximum": 500
+          },
+          "notiz": {
+            "type": "string",
+            "maxLength": 4000
+          },
+          "gefuehl": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "content_version": {
+            "type": "string",
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "gestartet_am",
+          "datum",
+          "zeitzone",
+          "status"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "workout_uebungen": {
+      "release": 1,
+      "beschreibung": "Übungen innerhalb eines Workouts",
+      "id_regel": {
+        "art": "uuid"
+      },
+      "nur_server": false,
+      "eltern": [
+        {
+          "feld": "workout_id",
+          "tabelle": "workouts"
+        }
+      ],
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "workout_uebungen",
+        "type": "object",
+        "properties": {
+          "geloescht": {
+            "type": "boolean"
+          },
+          "workout_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "uebung_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "position": {
+            "type": "string",
+            "pattern": "^[0-9A-Za-z]{2,64}$"
+          },
+          "block": {
+            "type": "object",
+            "properties": {
+              "typ": {
+                "type": "string",
+                "enum": [
+                  "normal",
+                  "superset",
+                  "zirkel",
+                  "intervall"
+                ]
+              },
+              "gruppe": {
+                "type": "string",
+                "maxLength": 40
+              },
+              "runden": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100
+              },
+              "arbeit_s": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 7200
+              },
+              "pause_s": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 7200
+              }
+            },
+            "required": [
+              "typ"
+            ],
+            "additionalProperties": true
+          },
+          "plan_eintrag_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "anpassung_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "status_beim_start": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "vorsicht",
+              "ausblenden",
+              "ungeprueft"
+            ]
+          },
+          "ersetzt_uebung_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "seite_modus": {
+            "type": "string",
+            "enum": [
+              "beide",
+              "getrennt"
+            ]
+          },
+          "notiz": {
+            "type": "string",
+            "maxLength": 4000
+          },
+          "pause_s": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3600
+          }
+        },
+        "required": [
+          "workout_id",
+          "uebung_id",
+          "position"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "saetze": {
+      "release": 1,
+      "beschreibung": "Ein Datensatz je Satz (je Seite bei unilateral + getrennt); Werte laut Tracking-Typ",
+      "id_regel": {
+        "art": "uuid"
+      },
+      "nur_server": false,
+      "eltern": [
+        {
+          "feld": "workout_uebung_id",
+          "tabelle": "workout_uebungen"
+        },
+        {
+          "feld": "workout_id",
+          "tabelle": "workouts"
+        }
+      ],
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "saetze",
+        "type": "object",
+        "properties": {
+          "geloescht": {
+            "type": "boolean"
+          },
+          "workout_uebung_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "workout_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "position": {
+            "type": "string",
+            "pattern": "^[0-9A-Za-z]{2,64}$"
+          },
+          "satz_typ": {
+            "type": "string",
+            "enum": [
+              "aufwaerm",
+              "arbeit",
+              "drop",
+              "failure"
+            ]
+          },
+          "tracking": {
+            "type": "string",
+            "enum": [
+              "gewicht_wdh",
+              "wdh",
+              "koerpergewicht_plus",
+              "assistiert",
+              "zeit",
+              "zeit_gewicht",
+              "distanz_zeit",
+              "distanz_gewicht",
+              "zeit_cardio"
+            ]
+          },
+          "gewicht_modus": {
+            "type": "string",
+            "enum": [
+              "gesamt",
+              "pro-hand",
+              "pro-seite",
+              "stange+scheiben",
+              "scheiben-einseitig"
+            ]
+          },
+          "seite": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "links",
+              "rechts",
+              null
+            ]
+          },
+          "gewicht_kg": {
+            "type": "number",
+            "minimum": 0
+          },
+          "wdh": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000
+          },
+          "zusatz_kg": {
+            "type": "number",
+            "minimum": -500,
+            "maximum": 500
+          },
+          "hilfe_kg": {
+            "type": "number",
+            "minimum": 0
+          },
+          "zeit_s": {
+            "type": "number",
+            "minimum": 0
+          },
+          "ziel_s": {
+            "type": "number",
+            "minimum": 0
+          },
+          "distanz_m": {
+            "type": "number",
+            "minimum": 0
+          },
+          "kcal": {
+            "type": "number",
+            "minimum": 0
+          },
+          "puls_avg": {
+            "type": "number",
+            "minimum": 20,
+            "maximum": 260
+          },
+          "widerstand": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "widerstand_stufe": {
+            "type": "boolean"
+          },
+          "intervall": {
+            "type": "object",
+            "properties": {
+              "arbeit_s": {
+                "type": "number",
+                "minimum": 0
+              },
+              "pause_s": {
+                "type": "number",
+                "minimum": 0
+              },
+              "runden": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1000
+              }
+            },
+            "required": [],
+            "additionalProperties": true
+          },
+          "rir": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 10
+          },
+          "rpe": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 10
+          },
+          "erledigt": {
+            "type": "boolean"
+          },
+          "erledigt_am": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "schmerz": {
+            "type": "string",
+            "enum": [
+              "kein",
+              "leicht",
+              "deutlich"
+            ]
+          },
+          "notiz": {
+            "type": "string",
+            "maxLength": 2000
+          }
+        },
+        "required": [
+          "workout_uebung_id",
+          "workout_id",
+          "position",
+          "satz_typ",
+          "tracking"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "koerperwerte": {
+      "release": 1,
+      "beschreibung": "Gewicht, Körperfett, Maße",
+      "id_regel": {
+        "art": "uuid"
+      },
+      "nur_server": false,
+      "eltern": [],
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "koerperwerte",
+        "type": "object",
+        "properties": {
+          "geloescht": {
+            "type": "boolean"
+          },
+          "datum": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "zeit_am": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "gewicht_kg": {
+            "type": "number",
+            "minimum": 20,
+            "maximum": 500
+          },
+          "koerperfett_pct": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 80
+          },
+          "masse_cm": {
+            "type": "object",
+            "properties": {
+              "taille": {
+                "type": "number",
+                "minimum": 5,
+                "maximum": 300
+              },
+              "huefte": {
+                "type": "number",
+                "minimum": 5,
+                "maximum": 300
+              },
+              "brust": {
+                "type": "number",
+                "minimum": 5,
+                "maximum": 300
+              },
+              "oberarm_l": {
+                "type": "number",
+                "minimum": 5,
+                "maximum": 300
+              },
+              "oberarm_r": {
+                "type": "number",
+                "minimum": 5,
+                "maximum": 300
+              },
+              "oberschenkel_l": {
+                "type": "number",
+                "minimum": 5,
+                "maximum": 300
+              },
+              "oberschenkel_r": {
+                "type": "number",
+                "minimum": 5,
+                "maximum": 300
+              },
+              "wade_l": {
+                "type": "number",
+                "minimum": 5,
+                "maximum": 300
+              },
+              "wade_r": {
+                "type": "number",
+                "minimum": 5,
+                "maximum": 300
+              }
+            },
+            "required": [],
+            "additionalProperties": true
+          },
+          "quelle": {
+            "type": "string",
+            "enum": [
+              "manuell",
+              "health_connect"
+            ]
+          },
+          "notiz": {
+            "type": "string",
+            "maxLength": 2000
+          }
+        },
+        "required": [
+          "datum"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "fotos": {
+      "release": 1,
+      "beschreibung": "Foto-Metadaten; Bilddaten bleiben auf dem Gerät",
+      "id_regel": {
+        "art": "uuid"
+      },
+      "nur_server": false,
+      "eltern": [],
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "fotos",
+        "type": "object",
+        "properties": {
+          "geloescht": {
+            "type": "boolean"
+          },
+          "datum": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "ansicht": {
+            "type": "string",
+            "enum": [
+              "vorne",
+              "seite",
+              "hinten"
+            ]
+          },
+          "datei_ref": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "nur_lokal": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "datum",
+          "ansicht"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "fasten_plaene": {
+      "release": 1,
+      "beschreibung": "Fastenplan (SCHEMA §5) inkl. Gate (nur Ergebnis)",
+      "id_regel": {
+        "art": "uuid"
+      },
+      "nur_server": false,
+      "eltern": [],
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "fasten_plaene",
+        "type": "object",
+        "properties": {
+          "geloescht": {
+            "type": "boolean"
+          },
+          "typ": {
+            "type": "string",
+            "enum": [
+              "kein",
+              "adf",
+              "fiveTwo",
+              "tre",
+              "custom"
+            ]
+          },
+          "gueltig_ab": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "gueltig_bis": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "adf": {
+            "type": "object",
+            "properties": {
+              "start_datum": {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              },
+              "rhythmus": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 14
+              }
+            },
+            "required": [
+              "start_datum"
+            ],
+            "additionalProperties": true
+          },
+          "fiveTwo": {
+            "type": "object",
+            "properties": {
+              "wochentage": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 7
+                }
+              }
+            },
+            "required": [
+              "wochentage"
+            ],
+            "additionalProperties": true
+          },
+          "tre": {
+            "type": "object",
+            "properties": {
+              "essfenster_start": {
+                "type": "string",
+                "pattern": "^\\d{2}:\\d{2}$"
+              },
+              "essfenster_ende": {
+                "type": "string",
+                "pattern": "^\\d{2}:\\d{2}$"
+              }
+            },
+            "required": [
+              "essfenster_start",
+              "essfenster_ende"
+            ],
+            "additionalProperties": true
+          },
+          "erinnerungen": {
+            "type": "object",
+            "properties": {
+              "aktiv": {
+                "type": "boolean"
+              },
+              "zeit": {
+                "type": "string",
+                "pattern": "^\\d{2}:\\d{2}$"
+              }
+            },
+            "required": [
+              "aktiv"
+            ],
+            "additionalProperties": true
+          },
+          "gate": {
+            "type": "object",
+            "properties": {
+              "version": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "geprueft_am": {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              },
+              "ergebnis": {
+                "type": "string",
+                "enum": [
+                  "frei",
+                  "gesperrt",
+                  "aerztlich"
+                ]
+              },
+              "bestaetigt_am": {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              },
+              "pausiert_seit": {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              },
+              "naechste_pruefung": {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              }
+            },
+            "required": [
+              "version",
+              "geprueft_am",
+              "ergebnis"
+            ],
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "typ",
+          "gueltig_ab"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "fasten_ausnahmen": {
+      "release": 1,
+      "beschreibung": "Einzeltag-Ausnahme; id = fa-DATUM",
+      "id_regel": {
+        "art": "deterministisch",
+        "muster": "^fa-\\d{4}-\\d{2}-\\d{2}$",
+        "beispiel": "fa-2026-12-24"
+      },
+      "nur_server": false,
+      "eltern": [],
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "fasten_ausnahmen",
+        "type": "object",
+        "properties": {
+          "geloescht": {
+            "type": "boolean"
+          },
+          "datum": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "typ": {
+            "type": "string",
+            "enum": [
+              "essen",
+              "fasten"
+            ]
+          }
+        },
+        "required": [
+          "datum",
+          "typ"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "fasten_tage": {
+      "release": 1,
+      "beschreibung": "Fastentag-Protokoll; id = ft-DATUM",
+      "id_regel": {
+        "art": "deterministisch",
+        "muster": "^ft-\\d{4}-\\d{2}-\\d{2}$",
+        "beispiel": "ft-2026-12-24"
+      },
+      "nur_server": false,
+      "eltern": [],
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "fasten_tage",
+        "type": "object",
+        "properties": {
+          "geloescht": {
+            "type": "boolean"
+          },
+          "datum": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "geschafft": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "kcal": {
+            "type": "number",
+            "minimum": 0
+          },
+          "notiz": {
+            "type": "string",
+            "maxLength": 2000
+          }
+        },
+        "required": [
+          "datum"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "tagesziele": {
+      "release": 2,
+      "beschreibung": "Tagesziele (SCHEMA §4), versioniert; id = tz-gueltig_ab",
+      "id_regel": {
+        "art": "deterministisch",
+        "muster": "^tz-\\d{4}-\\d{2}-\\d{2}$",
+        "beispiel": "tz-2026-12-24"
+      },
+      "nur_server": false,
+      "eltern": [],
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "tagesziele",
+        "type": "object",
+        "properties": {
+          "geloescht": {
+            "type": "boolean"
+          },
+          "gueltig_ab": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "profil": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": true
+          },
+          "bedarf_kcal": {
+            "type": "number",
+            "minimum": 0
+          },
+          "ziel_modus": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": true
+          },
+          "esstag": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": true
+          },
+          "fasttag": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": true
+          },
+          "protein": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": true
+          },
+          "makro_anteile": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": true
+          },
+          "makro_anzeige": {
+            "type": "string",
+            "enum": [
+              "gramm",
+              "prozent",
+              "beides"
+            ]
+          },
+          "wasser_ml": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "gueltig_ab"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "lebensmittel_eigen": {
+      "release": 2,
+      "beschreibung": "Eigene Lebensmittel (SCHEMA §2), Nährwerte je 100 g/ml",
+      "id_regel": {
+        "art": "uuid"
+      },
+      "nur_server": false,
+      "eltern": [],
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "lebensmittel_eigen",
+        "type": "object",
+        "properties": {
+          "geloescht": {
+            "type": "boolean"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "je_100g": {
+            "type": "object",
+            "properties": {
+              "kcal": {
+                "type": "number",
+                "minimum": 0
+              },
+              "protein_g": {
+                "type": "number",
+                "minimum": 0
+              },
+              "fett_g": {
+                "type": "number",
+                "minimum": 0
+              },
+              "kh_g": {
+                "type": "number",
+                "minimum": 0
+              },
+              "ballaststoffe_g": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            "additionalProperties": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "einheit": {
+            "type": "string",
+            "enum": [
+              "g",
+              "ml"
+            ]
+          },
+          "quelle": {
+            "type": "string",
+            "enum": [
+              "eigen"
+            ]
+          },
+          "marke": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "ean": {
+            "type": "string",
+            "pattern": "^\\d{8,14}$"
+          },
+          "kopie_von": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "portionen": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": true
+            }
+          }
+        },
+        "required": [
+          "name",
+          "je_100g",
+          "einheit"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "mahlzeiten": {
+      "release": 2,
+      "beschreibung": "Mahlzeiteneinträge: nur anlegen/soft-löschen, Nährwert-Snapshot",
+      "id_regel": {
+        "art": "uuid"
+      },
+      "nur_server": false,
+      "eltern": [],
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "mahlzeiten",
+        "type": "object",
+        "properties": {
+          "geloescht": {
+            "type": "boolean"
+          },
+          "datum": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "slot": {
+            "type": "string",
+            "enum": [
+              "fruehstueck",
+              "mittag",
+              "abend",
+              "snack"
+            ]
+          },
+          "typ": {
+            "type": "string",
+            "enum": [
+              "lebensmittel",
+              "rezept",
+              "schnell"
+            ]
+          },
+          "zeit": {
+            "type": "string",
+            "pattern": "^\\d{2}:\\d{2}$"
+          },
+          "lebensmittel_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "rezept_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "menge_g": {
+            "type": "number",
+            "minimum": 0
+          },
+          "portion_id": {
+            "type": "string",
+            "maxLength": 60
+          },
+          "anzahl_portionen": {
+            "type": "number",
+            "minimum": 0
+          },
+          "naehrwerte_snapshot": {
+            "type": "object",
+            "properties": {
+              "kcal": {
+                "type": "number",
+                "minimum": 0
+              },
+              "protein_g": {
+                "type": "number",
+                "minimum": 0
+              },
+              "fett_g": {
+                "type": "number",
+                "minimum": 0
+              },
+              "kh_g": {
+                "type": "number",
+                "minimum": 0
+              },
+              "ballaststoffe_g": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            "additionalProperties": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        },
+        "required": [
+          "datum",
+          "slot",
+          "typ",
+          "naehrwerte_snapshot"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "rezepte_eigen": {
+      "release": 2,
+      "beschreibung": "Eigene Rezepte (SCHEMA §6)",
+      "id_regel": {
+        "art": "uuid"
+      },
+      "nur_server": false,
+      "eltern": [],
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "rezepte_eigen",
+        "type": "object",
+        "properties": {
+          "geloescht": {
+            "type": "boolean"
+          },
+          "titel": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "kategorie": {
+            "type": "string",
+            "enum": [
+              "fruehstueck",
+              "mittag",
+              "abend",
+              "snack"
+            ]
+          },
+          "portionen": {
+            "type": "number",
+            "minimum": 0.25,
+            "maximum": 100
+          },
+          "zeit_min": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1440
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 40
+            }
+          },
+          "zutaten": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "lebensmittel_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                },
+                "menge_g": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "lebensmittel_id",
+                "menge_g"
+              ],
+              "additionalProperties": true
+            }
+          },
+          "schritte": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 2000
+            }
+          },
+          "tipp": {
+            "type": "string",
+            "maxLength": 2000
+          }
+        },
+        "required": [
+          "titel",
+          "zutaten"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "favoriten": {
+      "release": 2,
+      "beschreibung": "Favoriten (SCHEMA §7)",
+      "id_regel": {
+        "art": "uuid"
+      },
+      "nur_server": false,
+      "eltern": [],
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "favoriten",
+        "type": "object",
+        "properties": {
+          "geloescht": {
+            "type": "boolean"
+          },
+          "objekt_typ": {
+            "type": "string",
+            "enum": [
+              "lebensmittel",
+              "rezept"
+            ]
+          },
+          "objekt_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "hinzugefuegt_am": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "sortierung": {
+            "type": "string",
+            "pattern": "^[0-9A-Za-z]{2,64}$"
+          }
+        },
+        "required": [
+          "objekt_typ",
+          "objekt_id"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "mahlzeit_vorlagen": {
+      "release": 2,
+      "beschreibung": "Mahlzeit-Vorlagen (SCHEMA §7)",
+      "id_regel": {
+        "art": "uuid"
+      },
+      "nur_server": false,
+      "eltern": [],
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "mahlzeit_vorlagen",
+        "type": "object",
+        "properties": {
+          "geloescht": {
+            "type": "boolean"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "slot": {
+            "type": "string",
+            "enum": [
+              "fruehstueck",
+              "mittag",
+              "abend",
+              "snack"
+            ]
+          },
+          "eintraege": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": true
+            }
+          }
+        },
+        "required": [
+          "name",
+          "slot",
+          "eintraege"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "geraete": {
+      "release": 1,
+      "beschreibung": "Registrierte Geräte; vom Server gepflegt, für Clients lesend",
+      "id_regel": {
+        "art": "deterministisch",
+        "muster": "^.{1,80}$",
+        "beispiel": "gerät-id"
+      },
+      "nur_server": true,
+      "eltern": [],
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "geraete",
+        "type": "object",
+        "properties": {
+          "geloescht": {
+            "type": "boolean"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "plattform": {
+            "type": "string",
+            "enum": [
+              "android",
+              "web"
+            ]
+          },
+          "app_version": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "user_schema": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "zuletzt_sync_am": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "ha_user_id": {
+            "type": "string",
+            "maxLength": 80
+          }
+        },
+        "required": [
+          "name",
+          "plattform"
+        ],
+        "additionalProperties": true
+      }
+    }
+  },
+  "settings": {
+    "einheit": {
+      "standard": "kg",
+      "schema": {
+        "type": "string",
+        "enum": [
+          "kg",
+          "lb"
+        ]
+      },
+      "beschreibung": "Anzeigeeinheit Gewicht (intern immer kg)"
+    },
+    "anstrengung": {
+      "standard": "rir",
+      "schema": {
+        "type": "string",
+        "enum": [
+          "rir",
+          "rpe",
+          "aus"
+        ]
+      },
+      "beschreibung": "Anstrengungsskala"
+    },
+    "e1rm_formel": {
+      "standard": "epley",
+      "schema": {
+        "type": "string",
+        "enum": [
+          "epley",
+          "brzycki"
+        ]
+      },
+      "beschreibung": "Formel für geschätztes 1RM"
+    },
+    "wochenziel": {
+      "standard": 3,
+      "schema": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 14
+      },
+      "beschreibung": "Trainings pro Woche"
+    },
+    "pause_auto": {
+      "standard": true,
+      "schema": {
+        "type": "boolean"
+      },
+      "beschreibung": "Pausentimer automatisch nach Satz"
+    },
+    "pause_standard_s": {
+      "standard": {
+        "gewicht_wdh": 120,
+        "wdh": 60,
+        "koerpergewicht_plus": 90,
+        "assistiert": 90,
+        "zeit": 45,
+        "zeit_gewicht": 90,
+        "distanz_zeit": 60,
+        "distanz_gewicht": 90,
+        "zeit_cardio": 30
+      },
+      "schema": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3600
+        }
+      },
+      "beschreibung": "Standardpause in s je Tracking-Typ (gewicht_wdh, wdh, koerpergewicht_plus, assistiert, zeit, zeit_gewicht, distanz_zeit, distanz_gewicht, zeit_cardio)"
+    },
+    "ton": {
+      "standard": true,
+      "schema": {
+        "type": "boolean"
+      },
+      "beschreibung": "Töne"
+    },
+    "vibration": {
+      "standard": true,
+      "schema": {
+        "type": "boolean"
+      },
+      "beschreibung": "Vibration"
+    },
+    "sprachcoaching": {
+      "standard": false,
+      "schema": {
+        "type": "boolean"
+      },
+      "beschreibung": "Sprachansagen (TTS)"
+    },
+    "bewegung_reduzieren": {
+      "standard": false,
+      "schema": {
+        "type": "boolean"
+      },
+      "beschreibung": "Animationen reduzieren (zusätzlich zur Systemeinstellung)"
+    },
+    "theme": {
+      "standard": "system",
+      "schema": {
+        "type": "string",
+        "enum": [
+          "system",
+          "hell",
+          "dunkel"
+        ]
+      },
+      "beschreibung": "Farbschema"
+    },
+    "sperrbildschirm_details": {
+      "standard": false,
+      "schema": {
+        "type": "boolean"
+      },
+      "beschreibung": "Übungsname auf dem Sperrbildschirm zeigen"
+    },
+    "ha_sensoren": {
+      "standard": false,
+      "schema": {
+        "type": "boolean"
+      },
+      "beschreibung": "Spiegel der Add-on-Option, nur Anzeige"
+    },
+    "koerpergroesse_cm": {
+      "standard": null,
+      "schema": {
+        "type": "number",
+        "minimum": 50,
+        "maximum": 260
+      },
+      "beschreibung": "Körpergröße (BMI, Kalorienformel)"
+    },
+    "geburtsjahr": {
+      "standard": null,
+      "schema": {
+        "type": "integer",
+        "minimum": 1900,
+        "maximum": 2100
+      },
+      "beschreibung": "Geburtsjahr (nur Kalorienformel/Gate)"
+    },
+    "geschlecht": {
+      "standard": "k.A.",
+      "schema": {
+        "type": "string",
+        "enum": [
+          "m",
+          "w",
+          "k.A."
+        ]
+      },
+      "beschreibung": "Nur für Kalorienformel"
+    }
+  },
+  "tracking": {
+    "gewicht_wdh": {
+      "pflicht": [
+        "gewicht_kg",
+        "wdh"
+      ],
+      "optional": [
+        "widerstand"
+      ]
+    },
+    "wdh": {
+      "pflicht": [
+        "wdh"
+      ],
+      "optional": [
+        "zusatz_kg",
+        "widerstand"
+      ]
+    },
+    "koerpergewicht_plus": {
+      "pflicht": [
+        "wdh"
+      ],
+      "optional": [
+        "zusatz_kg"
+      ]
+    },
+    "assistiert": {
+      "pflicht": [
+        "wdh",
+        "hilfe_kg"
+      ],
+      "optional": []
+    },
+    "zeit": {
+      "pflicht": [
+        "zeit_s"
+      ],
+      "optional": [
+        "ziel_s"
+      ]
+    },
+    "zeit_gewicht": {
+      "pflicht": [
+        "gewicht_kg",
+        "zeit_s"
+      ],
+      "optional": []
+    },
+    "distanz_zeit": {
+      "pflicht": [
+        "distanz_m",
+        "zeit_s"
+      ],
+      "optional": [
+        "kcal",
+        "puls_avg"
+      ]
+    },
+    "distanz_gewicht": {
+      "pflicht": [
+        "distanz_m",
+        "gewicht_kg"
+      ],
+      "optional": [
+        "zeit_s"
+      ]
+    },
+    "zeit_cardio": {
+      "pflicht": [
+        "zeit_s"
+      ],
+      "optional": [
+        "kcal",
+        "puls_avg",
+        "intervall"
+      ]
+    }
+  }
+}

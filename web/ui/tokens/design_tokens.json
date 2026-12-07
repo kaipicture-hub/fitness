@@ -1,0 +1,106 @@
+{
+  "$schema_note": "Design Tokens v1 (Agent 6). Quelle für CSS-Variablen im Mockup und später für Android (Compose) – Namen 1:1 übernehmen.",
+  "version": "1.0",
+  "color": {
+    "light": {
+      "bg": "#F3F4F6", "bg-sunken": "#E9EBEF", "surface": "#FFFFFF", "surface-2": "#F7F8FA", "stage": "#F7F8FA",
+      "border": "#E5E7EB", "border-strong": "#CBD0D8",
+      "text": "#111827", "text-2": "#4B5563", "text-3": "#5F6673",
+      "ink": "#111827", "on-ink": "#FFFFFF",
+      "accent": "#F59E0B", "on-accent": "#111827", "accent-graphic": "#C2570C", "accent-soft": "#FEF3C7",
+      "success": "#15803D", "success-soft": "#DCFCE7",
+      "caution": "#B45309", "caution-soft": "#FEF3C7",
+      "danger": "#B91C1C", "danger-soft": "#FEE2E2",
+      "info": "#1D4ED8", "info-soft": "#DBEAFE",
+      "pr": "#B45309", "pr-soft": "#FEF3C7",
+      "muscle-main": "#E53935", "muscle-sec": "#1E88E5", "muscle-stretch": "#43A047",
+      "figure": "#C3C8D0", "figure-shadow": "#9AA1AC", "equipment": "#374151",
+      "recovery-0": "#ECEFF1", "recovery-1": "#FFE0B2", "recovery-2": "#FFB74D", "recovery-3": "#F57C00", "recovery-4": "#BF360C"
+    },
+    "dark": {
+      "bg": "#0B1220", "bg-sunken": "#070C16", "surface": "#141C2B", "surface-2": "#1B2535", "stage": "#1B2535",
+      "border": "#263143", "border-strong": "#3A465A",
+      "text": "#F3F4F6", "text-2": "#C3C9D4", "text-3": "#9CA3AF",
+      "ink": "#F3F4F6", "on-ink": "#111827",
+      "accent": "#FBBF24", "on-accent": "#111827", "accent-graphic": "#FBBF24", "accent-soft": "#3A2E0B",
+      "success": "#4ADE80", "success-soft": "#12301D",
+      "caution": "#FBBF24", "caution-soft": "#3A2E0B",
+      "danger": "#F87171", "danger-soft": "#3B1616",
+      "info": "#93C5FD", "info-soft": "#14284A",
+      "pr": "#FBBF24", "pr-soft": "#3A2E0B",
+      "muscle-main": "#EF5350", "muscle-sec": "#42A5F5", "muscle-stretch": "#66BB6A",
+      "figure": "#7A8494", "figure-shadow": "#5B6474", "equipment": "#A7B0BF",
+      "recovery-0": "#263143", "recovery-1": "#6B4A1A", "recovery-2": "#A8681A", "recovery-3": "#E08A1E", "recovery-4": "#FF7043"
+    }
+  },
+  "muscle-legend": {
+    "main": {"label": "Hauptmuskel", "pattern": "solid"},
+    "secondary": {"label": "Nebenmuskel", "pattern": "solid"},
+    "stretch": {"label": "Gedehnt", "pattern": "hatch-45deg-4px", "note": "Schraffur zusätzlich zur Farbe (Farbsehschwäche)"}
+  },
+  "typography": {
+    "family": {"sans": "Inter, Roboto, 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif", "mono-num": "tabular-nums"},
+    "note": "Keine Webfonts laden (offline, privat). Inter nur nutzen, wenn lokal gebündelt; Standard ist die Systemschrift. Skalierung folgt Systemschriftgröße (sp), bis 200 % getestet.",
+    "scale": {
+      "display": {"size": 32, "line": 38, "weight": 800, "tracking": -0.5},
+      "title": {"size": 24, "line": 30, "weight": 800, "tracking": -0.3},
+      "headline": {"size": 18, "line": 24, "weight": 700},
+      "body": {"size": 16, "line": 24, "weight": 400},
+      "body-strong": {"size": 16, "line": 24, "weight": 600},
+      "label": {"size": 14, "line": 20, "weight": 600},
+      "caption": {"size": 12, "line": 16, "weight": 500},
+      "num-xl": {"size": 40, "line": 44, "weight": 800, "tabular": true},
+      "num-l": {"size": 28, "line": 32, "weight": 700, "tabular": true},
+      "num-m": {"size": 20, "line": 24, "weight": 700, "tabular": true}
+    }
+  },
+  "space": {"unit": 4, "scale": [0, 4, 8, 12, 16, 20, 24, 32, 40, 56], "screen-margin": 16, "card-padding": 16, "gap-list": 8, "gap-section": 24},
+  "radius": {"xs": 8, "s": 12, "m": 16, "l": 24, "pill": 999},
+  "size": {
+    "touch-min": 48, "touch-training": 56, "input-set-height": 52, "bottom-nav": 64, "top-bar": 56,
+    "thumb-row": 64, "stage-list-main": [400, 300], "stage-list-pip": 132, "stage-card-each": 480
+  },
+  "elevation": {
+    "none": "none",
+    "card": "0 1px 2px rgba(17,24,39,.06), 0 4px 12px rgba(17,24,39,.05)",
+    "sheet": "0 -8px 32px rgba(17,24,39,.18)",
+    "dark-note": "Im Dunkelmodus Ebenen über Flächenhelligkeit (surface, surface-2), kaum Schatten"
+  },
+  "motion": {
+    "duration": {"instant": 80, "fast": 150, "base": 220, "slow": 360, "clip-cycle-min": 2000},
+    "easing": {"standard": "cubic-bezier(.2,0,0,1)", "enter": "cubic-bezier(0,0,0,1)", "exit": "cubic-bezier(.3,0,1,1)", "clip": "easeInOutCubic (Pose-Interpolation)"},
+    "rules": [
+      "Übungsclips laufen nur nach Antippen; Stopp nach 3 Wdh. (Liste) bzw. 60 s (Karte/Detail).",
+      "prefers-reduced-motion und App-Schalter: keine Loops, kein Konfetti, Übergänge ≤ 80 ms Fade; Clip → Phasenstreifen.",
+      "Satz-Abschluss: Häkchen-Pop 150 ms + Haptik (leicht). PR: Haptik (mittel), kurzer Glanz am Chip, kein Vollbild-Konfetti.",
+      "Nichts blinkt; keine Animation > 3 Hz."
+    ]
+  },
+  "icons": {
+    "style": "Linie 2 px, runde Enden, 24 px Raster, Ecken 2 px; aktiv = gefüllte Variante; eigene SVG, keine Icon-Fonts",
+    "nav": ["heute", "plaene", "uebungen", "fortschritt", "profil"],
+    "core": ["haken", "plus", "minus", "timer", "satz-warm", "satz-drop", "superset", "pr-pokal", "hinweis-vorsicht", "ausgeblendet", "info", "play", "pause", "phase-zurueck", "phase-vor", "filter", "suche", "mikro", "lautsprecher", "equipment-ort", "kalender", "flamme-streak", "fasten", "waage", "foto", "sync", "offline"]
+  },
+  "components": {
+    "button": {"primary": {"bg": "ink", "fg": "on-ink", "height": 52, "radius": "m"}, "accent": {"bg": "accent", "fg": "on-accent", "height": 56, "radius": "m", "use": "Satz fertig, Training starten"}, "secondary": {"bg": "surface", "border": "border-strong", "fg": "text"}, "ghost": {"fg": "text-2"}},
+    "chip": {"height": 40, "radius": "pill", "states": ["default", "selected(ink)", "disabled"]},
+    "segmented": {"height": 44, "radius": "s"},
+    "card": {"radius": "l", "padding": 16, "elevation": "card"},
+    "list-row-B": {"height": 72, "thumb": 64, "parts": ["thumb(Standbild Seite)", "kurzname", "Muskel · Equipment", "status-icon"]},
+    "card-A": {"parts": ["name", "Satz-Info", "Doppelbühne 2×~170 px (Handy)", "Play", "Start"]},
+    "set-row": {"height": 56, "columns": ["satz", "vorher", "wert-1", "wert-2", "fertig"], "states": ["offen", "aktiv", "fertig", "aufwaerm", "drop", "PR"]},
+    "status-badge": {"ok": "Passt", "vorsicht": "Vorsicht + So geht's", "ausgeblendet": "Nicht empfohlen", "ungeprueft": "Noch nicht bewertet (zählt wie Vorsicht)"},
+    "bottom-nav": {"tabs": 4, "height": 64, "label": "immer sichtbar"},
+    "sheet": {"radius_top": 24, "handle": true}
+  },
+  "accessibility": {
+    "contrast": {"text": "≥ 4.5:1 (Fließtext/Labels), ≥ 3:1 für Großtext ≥ 18 px/14 px fett und für Grafik/Icons/Fokus", "tool": "tools/contrast_check.py (läuft über beide Themes)"},
+    "touch": "≥ 48 × 48 dp, Abstand ≥ 8 dp; im aktiven Training 56 dp",
+    "color-not-only": "Muskelrollen: Farbe + Legende + Schraffur (Dehnung); Status: Icon + Text; Erholung: Zahl in %",
+    "screen-reader": "Clip = ein Element mit Phasentexten aus Daten; Satzzeile liest 'Satz 2, 45 Kilogramm, 10 Wiederholungen, offen'",
+    "font-scaling": "bis 200 %; Zeilen umbrechen, keine festen Höhen für Text",
+    "reduced-motion": "System + App-Schalter",
+    "haptics-audio": "Timer-Ende: Ton + Vibration + sichtbar; einzeln abschaltbar",
+    "one-hand": "Primäraktionen im unteren Drittel"
+  }
+}

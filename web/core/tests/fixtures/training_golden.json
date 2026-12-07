@@ -1,0 +1,1807 @@
+{
+ "_meta": {
+  "beschreibung": "Gemeinsame Tabellenfälle der Trainings-/Fasten-Logik (WP6). TS: web/core/tests/training-golden.test.ts. Python-Seite (Add-on) muss dieselben Ergebnisse liefern.",
+  "regeln": [
+   "Datumswerte YYYY-MM-DD (Kalendertage, keine Zeitzone). ISO-Wochentag 1 = Montag.",
+   "Rundung 'runde(x, s)': floor(x / s + 0.5 + 1e-9) * s, also halb nach oben (NICHT Python-round/Bankers).",
+   "tagestyp: Gate gesperrt / pausiert_seit -> esstag; Ausnahme; gueltig_ab/bis; adf: n=Tage seit start; fasttag wenn (n+v) % rhythmus == 0 (v=1 bei startet_mit 'essen'; rhythmus >= 2, Standard 2); fiveTwo: ISO-Wochentag in wochentage.",
+   "e1rm: ganze Wdh 1..10, Last > 0; Wdh 1 -> Last; Epley L*(1+r/30); Brzycki L*36/(37-r); sonst null.",
+   "effektive_last: siehe core/src/training/last.ts Kopfkommentar; null = nicht bestimmbar.",
+   "wochen_streak: Woche Mo-So; Ziel = Trainings je Woche; laufende offene Woche bricht nicht; ausgesetzt = beliebiger Tag der Woche."
+  ]
+ },
+ "tagestyp": [
+  {
+   "name": "adf start 2026-12-01 fasttag-zuerst, Tag -2",
+   "plan": {
+    "typ": "adf",
+    "adf": {
+     "start_datum": "2026-12-01"
+    }
+   },
+   "ausnahmen": [],
+   "datum": "2026-11-29",
+   "erwartet": "esstag"
+  },
+  {
+   "name": "adf start 2026-12-01 fasttag-zuerst, Tag -1",
+   "plan": {
+    "typ": "adf",
+    "adf": {
+     "start_datum": "2026-12-01"
+    }
+   },
+   "ausnahmen": [],
+   "datum": "2026-11-30",
+   "erwartet": "esstag"
+  },
+  {
+   "name": "adf start 2026-12-01 fasttag-zuerst, Tag +0",
+   "plan": {
+    "typ": "adf",
+    "adf": {
+     "start_datum": "2026-12-01"
+    }
+   },
+   "ausnahmen": [],
+   "datum": "2026-12-01",
+   "erwartet": "fasttag"
+  },
+  {
+   "name": "adf start 2026-12-01 fasttag-zuerst, Tag +1",
+   "plan": {
+    "typ": "adf",
+    "adf": {
+     "start_datum": "2026-12-01"
+    }
+   },
+   "ausnahmen": [],
+   "datum": "2026-12-02",
+   "erwartet": "esstag"
+  },
+  {
+   "name": "adf start 2026-12-01 fasttag-zuerst, Tag +2",
+   "plan": {
+    "typ": "adf",
+    "adf": {
+     "start_datum": "2026-12-01"
+    }
+   },
+   "ausnahmen": [],
+   "datum": "2026-12-03",
+   "erwartet": "fasttag"
+  },
+  {
+   "name": "adf start 2026-12-01 fasttag-zuerst, Tag +3",
+   "plan": {
+    "typ": "adf",
+    "adf": {
+     "start_datum": "2026-12-01"
+    }
+   },
+   "ausnahmen": [],
+   "datum": "2026-12-04",
+   "erwartet": "esstag"
+  },
+  {
+   "name": "adf start 2026-12-01 fasttag-zuerst, Tag +4",
+   "plan": {
+    "typ": "adf",
+    "adf": {
+     "start_datum": "2026-12-01"
+    }
+   },
+   "ausnahmen": [],
+   "datum": "2026-12-05",
+   "erwartet": "fasttag"
+  },
+  {
+   "name": "adf start 2026-12-01 fasttag-zuerst, Tag +5",
+   "plan": {
+    "typ": "adf",
+    "adf": {
+     "start_datum": "2026-12-01"
+    }
+   },
+   "ausnahmen": [],
+   "datum": "2026-12-06",
+   "erwartet": "esstag"
+  },
+  {
+   "name": "adf start 2026-12-01 fasttag-zuerst, Tag +6",
+   "plan": {
+    "typ": "adf",
+    "adf": {
+     "start_datum": "2026-12-01"
+    }
+   },
+   "ausnahmen": [],
+   "datum": "2026-12-07",
+   "erwartet": "fasttag"
+  },
+  {
+   "name": "adf start 2026-12-01 fasttag-zuerst, Tag +7",
+   "plan": {
+    "typ": "adf",
+    "adf": {
+     "start_datum": "2026-12-01"
+    }
+   },
+   "ausnahmen": [],
+   "datum": "2026-12-08",
+   "erwartet": "esstag"
+  },
+  {
+   "name": "adf start 2026-12-01 fasttag-zuerst, Tag +8",
+   "plan": {
+    "typ": "adf",
+    "adf": {
+     "start_datum": "2026-12-01"
+    }
+   },
+   "ausnahmen": [],
+   "datum": "2026-12-09",
+   "erwartet": "fasttag"
+  },
+  {
+   "name": "adf start 2026-12-01 essen-zuerst, Tag -1",
+   "plan": {
+    "typ": "adf",
+    "adf": {
+     "start_datum": "2026-12-01",
+     "startet_mit": "essen"
+    }
+   },
+   "ausnahmen": [],
+   "datum": "2026-11-30",
+   "erwartet": "esstag"
+  },
+  {
+   "name": "adf start 2026-12-01 essen-zuerst, Tag +0",
+   "plan": {
+    "typ": "adf",
+    "adf": {
+     "start_datum": "2026-12-01",
+     "startet_mit": "essen"
+    }
+   },
+   "ausnahmen": [],
+   "datum": "2026-12-01",
+   "erwartet": "esstag"
+  },
+  {
+   "name": "adf start 2026-12-01 essen-zuerst, Tag +1",
+   "plan": {
+    "typ": "adf",
+    "adf": {
+     "start_datum": "2026-12-01",
+     "startet_mit": "essen"
+    }
+   },
+   "ausnahmen": [],
+   "datum": "2026-12-02",
+   "erwartet": "fasttag"
+  },
+  {
+   "name": "adf start 2026-12-01 essen-zuerst, Tag +2",
+   "plan": {
+    "typ": "adf",
+    "adf": {
+     "start_datum": "2026-12-01",
+     "startet_mit": "essen"
+    }
+   },
+   "ausnahmen": [],
+   "datum": "2026-12-03",
+   "erwartet": "esstag"
+  },
+  {
+   "name": "adf start 2026-12-01 essen-zuerst, Tag +3",
+   "plan": {
+    "typ": "adf",
+    "adf": {
+     "start_datum": "2026-12-01",
+     "startet_mit": "essen"
+    }
+   },
+   "ausnahmen": [],
+   "datum": "2026-12-04",
+   "erwartet": "fasttag"
+  },
+  {
+   "name": "adf start 2026-12-01 essen-zuerst, Tag +4",
+   "plan": {
+    "typ": "adf",
+    "adf": {
+     "start_datum": "2026-12-01",
+     "startet_mit": "essen"
+    }
+   },
+   "ausnahmen": [],
+   "datum": "2026-12-05",
+   "erwartet": "esstag"
+  },
+  {
+   "name": "adf start 2026-12-01 essen-zuerst, Tag +5",
+   "plan": {
+    "typ": "adf",
+    "adf": {
+     "start_datum": "2026-12-01",
+     "startet_mit": "essen"
+    }
+   },
+   "ausnahmen": [],
+   "datum": "2026-12-06",
+   "erwartet": "fasttag"
+  },
+  {
+   "name": "adf Monatswechsel/Schaltjahr 2028-02-29",
+   "plan": {
+    "typ": "adf",
+    "adf": {
+     "start_datum": "2028-02-27"
+    }
+   },
+   "ausnahmen": [],
+   "datum": "2028-02-29",
+   "erwartet": "fasttag"
+  },
+  {
+   "name": "adf Jahreswechsel",
+   "plan": {
+    "typ": "adf",
+    "adf": {
+     "start_datum": "2026-12-30"
+    }
+   },
+   "ausnahmen": [],
+   "datum": "2027-01-01",
+   "erwartet": "fasttag"
+  },
+  {
+   "name": "adf rhythmus 3 Tag 3",
+   "plan": {
+    "typ": "adf",
+    "adf": {
+     "start_datum": "2026-12-01",
+     "rhythmus": 3
+    }
+   },
+   "ausnahmen": [],
+   "datum": "2026-12-04",
+   "erwartet": "fasttag"
+  },
+  {
+   "name": "adf rhythmus 3 Tag 4",
+   "plan": {
+    "typ": "adf",
+    "adf": {
+     "start_datum": "2026-12-01",
+     "rhythmus": 3
+    }
+   },
+   "ausnahmen": [],
+   "datum": "2026-12-05",
+   "erwartet": "esstag"
+  },
+  {
+   "name": "adf rhythmus 1 wird 2 (nie jeden Tag)",
+   "plan": {
+    "typ": "adf",
+    "adf": {
+     "start_datum": "2026-12-01",
+     "rhythmus": 1
+    }
+   },
+   "ausnahmen": [],
+   "datum": "2026-12-02",
+   "erwartet": "esstag"
+  },
+  {
+   "name": "adf ausnahme essen auf Fasttag",
+   "plan": {
+    "typ": "adf",
+    "adf": {
+     "start_datum": "2026-12-01"
+    }
+   },
+   "ausnahmen": [
+    {
+     "datum": "2026-12-03",
+     "typ": "essen"
+    }
+   ],
+   "datum": "2026-12-03",
+   "erwartet": "esstag"
+  },
+  {
+   "name": "adf ausnahme fasten auf Esstag",
+   "plan": {
+    "typ": "adf",
+    "adf": {
+     "start_datum": "2026-12-01"
+    }
+   },
+   "ausnahmen": [
+    {
+     "datum": "2026-12-04",
+     "typ": "fasten"
+    }
+   ],
+   "datum": "2026-12-04",
+   "erwartet": "fasttag"
+  },
+  {
+   "name": "adf ausnahme vor Start",
+   "plan": {
+    "typ": "adf",
+    "adf": {
+     "start_datum": "2026-12-01"
+    }
+   },
+   "ausnahmen": [
+    {
+     "datum": "2026-11-20",
+     "typ": "fasten"
+    }
+   ],
+   "datum": "2026-11-20",
+   "erwartet": "fasttag"
+  },
+  {
+   "name": "adf gueltig_bis",
+   "plan": {
+    "typ": "adf",
+    "adf": {
+     "start_datum": "2026-12-01"
+    },
+    "gueltig_bis": "2026-12-10"
+   },
+   "ausnahmen": [],
+   "datum": "2026-12-11",
+   "erwartet": "esstag"
+  },
+  {
+   "name": "adf gueltig_ab",
+   "plan": {
+    "typ": "adf",
+    "adf": {
+     "start_datum": "2026-12-01"
+    },
+    "gueltig_ab": "2026-12-05"
+   },
+   "ausnahmen": [],
+   "datum": "2026-12-03",
+   "erwartet": "esstag"
+  },
+  {
+   "name": "adf gate gesperrt",
+   "plan": {
+    "typ": "adf",
+    "adf": {
+     "start_datum": "2026-12-01"
+    },
+    "gate": {
+     "ergebnis": "gesperrt"
+    }
+   },
+   "ausnahmen": [
+    {
+     "datum": "2026-12-01",
+     "typ": "fasten"
+    }
+   ],
+   "datum": "2026-12-01",
+   "erwartet": "esstag"
+  },
+  {
+   "name": "adf gate frei",
+   "plan": {
+    "typ": "adf",
+    "adf": {
+     "start_datum": "2026-12-01"
+    },
+    "gate": {
+     "ergebnis": "frei"
+    }
+   },
+   "ausnahmen": [],
+   "datum": "2026-12-01",
+   "erwartet": "fasttag"
+  },
+  {
+   "name": "adf pausiert ab 2026-12-05, Tag davor",
+   "plan": {
+    "typ": "adf",
+    "adf": {
+     "start_datum": "2026-12-01"
+    },
+    "gate": {
+     "ergebnis": "frei",
+     "pausiert_seit": "2026-12-05"
+    }
+   },
+   "ausnahmen": [],
+   "datum": "2026-12-03",
+   "erwartet": "fasttag"
+  },
+  {
+   "name": "adf pausiert ab 2026-12-05, Tag danach",
+   "plan": {
+    "typ": "adf",
+    "adf": {
+     "start_datum": "2026-12-01"
+    },
+    "gate": {
+     "ergebnis": "frei",
+     "pausiert_seit": "2026-12-05"
+    }
+   },
+   "ausnahmen": [],
+   "datum": "2026-12-07",
+   "erwartet": "esstag"
+  },
+  {
+   "name": "5:2 Mo+Do 2026-12-07",
+   "plan": {
+    "typ": "fiveTwo",
+    "fiveTwo": {
+     "wochentage": [
+      1,
+      4
+     ]
+    }
+   },
+   "ausnahmen": [],
+   "datum": "2026-12-07",
+   "erwartet": "fasttag"
+  },
+  {
+   "name": "5:2 Mo+Do 2026-12-08",
+   "plan": {
+    "typ": "fiveTwo",
+    "fiveTwo": {
+     "wochentage": [
+      1,
+      4
+     ]
+    }
+   },
+   "ausnahmen": [],
+   "datum": "2026-12-08",
+   "erwartet": "esstag"
+  },
+  {
+   "name": "5:2 Mo+Do 2026-12-10",
+   "plan": {
+    "typ": "fiveTwo",
+    "fiveTwo": {
+     "wochentage": [
+      1,
+      4
+     ]
+    }
+   },
+   "ausnahmen": [],
+   "datum": "2026-12-10",
+   "erwartet": "fasttag"
+  },
+  {
+   "name": "5:2 Mo+Do 2026-12-13",
+   "plan": {
+    "typ": "fiveTwo",
+    "fiveTwo": {
+     "wochentage": [
+      1,
+      4
+     ]
+    }
+   },
+   "ausnahmen": [],
+   "datum": "2026-12-13",
+   "erwartet": "esstag"
+  },
+  {
+   "name": "5:2 Mo+Do 2026-12-14",
+   "plan": {
+    "typ": "fiveTwo",
+    "fiveTwo": {
+     "wochentage": [
+      1,
+      4
+     ]
+    }
+   },
+   "ausnahmen": [],
+   "datum": "2026-12-14",
+   "erwartet": "fasttag"
+  },
+  {
+   "name": "5:2 ausnahme essen am Montag",
+   "plan": {
+    "typ": "fiveTwo",
+    "fiveTwo": {
+     "wochentage": [
+      1,
+      4
+     ]
+    }
+   },
+   "ausnahmen": [
+    {
+     "datum": "2026-12-07",
+     "typ": "essen"
+    }
+   ],
+   "datum": "2026-12-07",
+   "erwartet": "esstag"
+  },
+  {
+   "name": "plan kein",
+   "plan": {
+    "typ": "kein"
+   },
+   "ausnahmen": [],
+   "datum": "2026-12-08",
+   "erwartet": "esstag"
+  },
+  {
+   "name": "plan tre",
+   "plan": {
+    "typ": "tre"
+   },
+   "ausnahmen": [],
+   "datum": "2026-12-08",
+   "erwartet": "esstag"
+  },
+  {
+   "name": "plan custom",
+   "plan": {
+    "typ": "custom"
+   },
+   "ausnahmen": [],
+   "datum": "2026-12-08",
+   "erwartet": "esstag"
+  },
+  {
+   "name": "kein plan (null)",
+   "plan": null,
+   "ausnahmen": [],
+   "datum": "2026-12-08",
+   "erwartet": "esstag"
+  },
+  {
+   "name": "kein plan, ausnahme ignoriert",
+   "plan": null,
+   "ausnahmen": [
+    {
+     "datum": "2026-12-08",
+     "typ": "fasten"
+    }
+   ],
+   "datum": "2026-12-08",
+   "erwartet": "esstag"
+  }
+ ],
+ "ausnahme_pruefung": [
+  {
+   "name": "adf: fasten auf Esstag neben Fasttag",
+   "plan": {
+    "typ": "adf",
+    "adf": {
+     "start_datum": "2026-12-01"
+    }
+   },
+   "ausnahmen": [],
+   "neu": {
+    "datum": "2026-12-04",
+    "typ": "fasten"
+   },
+   "erwartet": {
+    "ok": false,
+    "fehler": "aufeinanderfolgende_fasttage",
+    "konflikt_datum": "2026-12-03"
+   }
+  },
+  {
+   "name": "adf: fasten auf Esstag vor Fasttag",
+   "plan": {
+    "typ": "adf",
+    "adf": {
+     "start_datum": "2026-12-01"
+    }
+   },
+   "ausnahmen": [],
+   "neu": {
+    "datum": "2026-12-02",
+    "typ": "fasten"
+   },
+   "erwartet": {
+    "ok": false,
+    "fehler": "aufeinanderfolgende_fasttage",
+    "konflikt_datum": "2026-12-01"
+   }
+  },
+  {
+   "name": "adf: fasten auf Fasttag (bereits Fasttag)",
+   "plan": {
+    "typ": "adf",
+    "adf": {
+     "start_datum": "2026-12-01"
+    }
+   },
+   "ausnahmen": [],
+   "neu": {
+    "datum": "2026-12-03",
+    "typ": "fasten"
+   },
+   "erwartet": {
+    "ok": true
+   }
+  },
+  {
+   "name": "adf: essen immer ok",
+   "plan": {
+    "typ": "adf",
+    "adf": {
+     "start_datum": "2026-12-01"
+    }
+   },
+   "ausnahmen": [],
+   "neu": {
+    "datum": "2026-12-03",
+    "typ": "essen"
+   },
+   "erwartet": {
+    "ok": true
+   }
+  },
+  {
+   "name": "adf: Verschiebung Fasttag 12-03 -> 12-04 erst essen, dann fasten",
+   "plan": {
+    "typ": "adf",
+    "adf": {
+     "start_datum": "2026-12-01"
+    }
+   },
+   "ausnahmen": [
+    {
+     "datum": "2026-12-03",
+     "typ": "essen"
+    }
+   ],
+   "neu": {
+    "datum": "2026-12-04",
+    "typ": "fasten"
+   },
+   "erwartet": {
+    "ok": false,
+    "fehler": "aufeinanderfolgende_fasttage",
+    "konflikt_datum": "2026-12-05"
+   }
+  },
+  {
+   "name": "adf: Verschiebung auf Tag mit 1 Tag Abstand zu beiden Fasttagen fehlt (12-02 neben 12-01 und 12-03)",
+   "plan": {
+    "typ": "adf",
+    "adf": {
+     "start_datum": "2026-12-01"
+    }
+   },
+   "ausnahmen": [],
+   "neu": {
+    "datum": "2026-12-02",
+    "typ": "fasten"
+   },
+   "erwartet": {
+    "ok": false,
+    "fehler": "aufeinanderfolgende_fasttage",
+    "konflikt_datum": "2026-12-01"
+   }
+  },
+  {
+   "name": "adf: Ausnahme ersetzt bestehende gleiche Datum",
+   "plan": {
+    "typ": "adf",
+    "adf": {
+     "start_datum": "2026-12-01"
+    }
+   },
+   "ausnahmen": [
+    {
+     "datum": "2026-12-04",
+     "typ": "fasten"
+    }
+   ],
+   "neu": {
+    "datum": "2026-12-04",
+    "typ": "fasten"
+   },
+   "erwartet": {
+    "ok": false,
+    "fehler": "aufeinanderfolgende_fasttage",
+    "konflikt_datum": "2026-12-03"
+   }
+  },
+  {
+   "name": "5:2: Dienstag neben Montag",
+   "plan": {
+    "typ": "fiveTwo",
+    "fiveTwo": {
+     "wochentage": [
+      1,
+      4
+     ]
+    }
+   },
+   "ausnahmen": [],
+   "neu": {
+    "datum": "2026-12-08",
+    "typ": "fasten"
+   },
+   "erwartet": {
+    "ok": false,
+    "fehler": "aufeinanderfolgende_fasttage",
+    "konflikt_datum": "2026-12-07"
+   }
+  },
+  {
+   "name": "5:2: Samstag ok",
+   "plan": {
+    "typ": "fiveTwo",
+    "fiveTwo": {
+     "wochentage": [
+      1,
+      4
+     ]
+    }
+   },
+   "ausnahmen": [],
+   "neu": {
+    "datum": "2026-12-12",
+    "typ": "fasten"
+   },
+   "erwartet": {
+    "ok": true
+   }
+  },
+  {
+   "name": "5:2: Sonntag neben Montag (Wochenwechsel)",
+   "plan": {
+    "typ": "fiveTwo",
+    "fiveTwo": {
+     "wochentage": [
+      1,
+      4
+     ]
+    }
+   },
+   "ausnahmen": [],
+   "neu": {
+    "datum": "2026-12-13",
+    "typ": "fasten"
+   },
+   "erwartet": {
+    "ok": false,
+    "fehler": "aufeinanderfolgende_fasttage",
+    "konflikt_datum": "2026-12-14"
+   }
+  },
+  {
+   "name": "plan kein",
+   "plan": {
+    "typ": "kein"
+   },
+   "ausnahmen": [],
+   "neu": {
+    "datum": "2026-12-08",
+    "typ": "fasten"
+   },
+   "erwartet": {
+    "ok": false,
+    "fehler": "kein_fastenplan"
+   }
+  },
+  {
+   "name": "kein Plan",
+   "plan": null,
+   "ausnahmen": [],
+   "neu": {
+    "datum": "2026-12-08",
+    "typ": "fasten"
+   },
+   "erwartet": {
+    "ok": false,
+    "fehler": "kein_fastenplan"
+   }
+  },
+  {
+   "name": "gate gesperrt",
+   "plan": {
+    "typ": "adf",
+    "adf": {
+     "start_datum": "2026-12-01"
+    },
+    "gate": {
+     "ergebnis": "gesperrt"
+    }
+   },
+   "ausnahmen": [],
+   "neu": {
+    "datum": "2026-12-06",
+    "typ": "fasten"
+   },
+   "erwartet": {
+    "ok": false,
+    "fehler": "gesperrt"
+   }
+  },
+  {
+   "name": "zwei Ausnahmen nacheinander (zweite kollidiert)",
+   "plan": {
+    "typ": "custom"
+   },
+   "ausnahmen": [
+    {
+     "datum": "2026-12-10",
+     "typ": "fasten"
+    }
+   ],
+   "neu": {
+    "datum": "2026-12-11",
+    "typ": "fasten"
+   },
+   "erwartet": {
+    "ok": false,
+    "fehler": "aufeinanderfolgende_fasttage",
+    "konflikt_datum": "2026-12-10"
+   }
+  },
+  {
+   "name": "custom: einzelne Ausnahme ok",
+   "plan": {
+    "typ": "custom"
+   },
+   "ausnahmen": [],
+   "neu": {
+    "datum": "2026-12-10",
+    "typ": "fasten"
+   },
+   "erwartet": {
+    "ok": true
+   }
+  }
+ ],
+ "fasttag_ziel": [
+  {
+   "name": "fix Standard 500",
+   "eingabe": {
+    "modus": "fix",
+    "bedarf_kcal": 2000,
+    "esstag_kcal": 2000
+   },
+   "erwartet": {
+    "ok": true,
+    "kcal": 500,
+    "angehoben": false,
+    "begrenzt": false
+   }
+  },
+  {
+   "name": "fix 400 (Minimum, nicht angehoben)",
+   "eingabe": {
+    "modus": "fix",
+    "kcal": 400,
+    "bedarf_kcal": 2000,
+    "esstag_kcal": 2000
+   },
+   "erwartet": {
+    "ok": true,
+    "kcal": 400,
+    "angehoben": false,
+    "begrenzt": false
+   }
+  },
+  {
+   "name": "fix 300 -> 400 angehoben",
+   "eingabe": {
+    "modus": "fix",
+    "kcal": 300,
+    "bedarf_kcal": 2000,
+    "esstag_kcal": 2000
+   },
+   "erwartet": {
+    "ok": true,
+    "kcal": 400,
+    "angehoben": true,
+    "begrenzt": false
+   }
+  },
+  {
+   "name": "fix 0 -> 400 angehoben",
+   "eingabe": {
+    "modus": "fix",
+    "kcal": 0,
+    "bedarf_kcal": 2000,
+    "esstag_kcal": 2000
+   },
+   "erwartet": {
+    "ok": true,
+    "kcal": 400,
+    "angehoben": true,
+    "begrenzt": false
+   }
+  },
+  {
+   "name": "fix 900 -> 800 begrenzt",
+   "eingabe": {
+    "modus": "fix",
+    "kcal": 900,
+    "bedarf_kcal": 2500,
+    "esstag_kcal": 2500
+   },
+   "erwartet": {
+    "ok": true,
+    "kcal": 800,
+    "angehoben": false,
+    "begrenzt": true
+   }
+  },
+  {
+   "name": "prozent 25 von 2000",
+   "eingabe": {
+    "modus": "prozent",
+    "prozent": 25,
+    "bedarf_kcal": 2000,
+    "esstag_kcal": 2000
+   },
+   "erwartet": {
+    "ok": true,
+    "kcal": 500,
+    "angehoben": false,
+    "begrenzt": false
+   }
+  },
+  {
+   "name": "prozent Standard 25 von 1400 -> 350 -> 400",
+   "eingabe": {
+    "modus": "prozent",
+    "bedarf_kcal": 1400,
+    "esstag_kcal": 1400
+   },
+   "erwartet": {
+    "ok": true,
+    "kcal": 400,
+    "angehoben": true,
+    "begrenzt": false
+   }
+  },
+  {
+   "name": "prozent 10 -> 15 begrenzt, 1962 -> 294 -> 400",
+   "eingabe": {
+    "modus": "prozent",
+    "prozent": 10,
+    "bedarf_kcal": 1962,
+    "esstag_kcal": 1962
+   },
+   "erwartet": {
+    "ok": true,
+    "kcal": 400,
+    "angehoben": true,
+    "begrenzt": true
+   }
+  },
+  {
+   "name": "prozent 50 -> 35 begrenzt, 2400 -> 840",
+   "eingabe": {
+    "modus": "prozent",
+    "prozent": 50,
+    "bedarf_kcal": 2400,
+    "esstag_kcal": 2400
+   },
+   "erwartet": {
+    "ok": true,
+    "kcal": 840,
+    "angehoben": false,
+    "begrenzt": true
+   }
+  },
+  {
+   "name": "prozent 35 von 2300 = 805",
+   "eingabe": {
+    "modus": "prozent",
+    "prozent": 35,
+    "bedarf_kcal": 2300,
+    "esstag_kcal": 2300
+   },
+   "erwartet": {
+    "ok": true,
+    "kcal": 805,
+    "angehoben": false,
+    "begrenzt": false
+   }
+  },
+  {
+   "name": "Fasttag nicht unter Esstag (500 vs 500)",
+   "eingabe": {
+    "modus": "fix",
+    "kcal": 500,
+    "bedarf_kcal": 2000,
+    "esstag_kcal": 500
+   },
+   "erwartet": {
+    "ok": false,
+    "fehler": "fasttag_nicht_unter_esstag",
+    "kcal": 500,
+    "angehoben": false,
+    "begrenzt": false
+   }
+  },
+  {
+   "name": "Fasttag nicht unter Esstag (Mindestwert 400 >= 380)",
+   "eingabe": {
+    "modus": "fix",
+    "kcal": 500,
+    "bedarf_kcal": 1500,
+    "esstag_kcal": 380
+   },
+   "erwartet": {
+    "ok": false,
+    "fehler": "fasttag_nicht_unter_esstag",
+    "kcal": 500,
+    "angehoben": false,
+    "begrenzt": false
+   }
+  },
+  {
+   "name": "Bedarf ungueltig",
+   "eingabe": {
+    "modus": "fix",
+    "bedarf_kcal": 0,
+    "esstag_kcal": 2000
+   },
+   "erwartet": {
+    "ok": false,
+    "fehler": "eingabe_ungueltig",
+    "kcal": 400,
+    "angehoben": false,
+    "begrenzt": false
+   }
+  }
+ ],
+ "fasttag_protein": [
+  {
+   "esstag_protein_g": 120,
+   "fasttag_kcal": 500,
+   "erwartet": 50
+  },
+  {
+   "esstag_protein_g": 120,
+   "fasttag_kcal": 400,
+   "erwartet": 40
+  },
+  {
+   "esstag_protein_g": 40,
+   "fasttag_kcal": 500,
+   "erwartet": 40
+  },
+  {
+   "esstag_protein_g": 112,
+   "fasttag_kcal": 800,
+   "erwartet": 80
+  },
+  {
+   "esstag_protein_g": 200,
+   "fasttag_kcal": 850,
+   "erwartet": 85
+  }
+ ],
+ "e1rm": [
+  {
+   "last_kg": 47.5,
+   "wdh": 10,
+   "formel": "epley",
+   "erwartet": 63.3
+  },
+  {
+   "last_kg": 47.5,
+   "wdh": 10,
+   "formel": "brzycki",
+   "erwartet": 63.3
+  },
+  {
+   "last_kg": 100,
+   "wdh": 5,
+   "formel": "epley",
+   "erwartet": 116.7
+  },
+  {
+   "last_kg": 100,
+   "wdh": 5,
+   "formel": "brzycki",
+   "erwartet": 112.5
+  },
+  {
+   "last_kg": 100,
+   "wdh": 1,
+   "formel": "epley",
+   "erwartet": 100.0
+  },
+  {
+   "last_kg": 100,
+   "wdh": 1,
+   "formel": "brzycki",
+   "erwartet": 100.0
+  },
+  {
+   "last_kg": 60,
+   "wdh": 8,
+   "formel": "epley",
+   "erwartet": 76.0
+  },
+  {
+   "last_kg": 60,
+   "wdh": 8,
+   "formel": "brzycki",
+   "erwartet": 74.5
+  },
+  {
+   "last_kg": 82.5,
+   "wdh": 3,
+   "formel": "epley",
+   "erwartet": 90.8
+  },
+  {
+   "last_kg": 82.5,
+   "wdh": 3,
+   "formel": "brzycki",
+   "erwartet": 87.4
+  },
+  {
+   "last_kg": 20,
+   "wdh": 12,
+   "formel": "epley",
+   "erwartet": null
+  },
+  {
+   "last_kg": 20,
+   "wdh": 12,
+   "formel": "brzycki",
+   "erwartet": null
+  },
+  {
+   "last_kg": 20,
+   "wdh": 11,
+   "formel": "epley",
+   "erwartet": null
+  },
+  {
+   "last_kg": 20,
+   "wdh": 11,
+   "formel": "brzycki",
+   "erwartet": null
+  },
+  {
+   "last_kg": 100,
+   "wdh": 10,
+   "formel": "epley",
+   "erwartet": 133.3
+  },
+  {
+   "last_kg": 100,
+   "wdh": 10,
+   "formel": "brzycki",
+   "erwartet": 133.3
+  },
+  {
+   "last_kg": 100,
+   "wdh": 0,
+   "formel": "epley",
+   "erwartet": null
+  },
+  {
+   "last_kg": 100,
+   "wdh": 0,
+   "formel": "brzycki",
+   "erwartet": null
+  },
+  {
+   "last_kg": 0,
+   "wdh": 5,
+   "formel": "epley",
+   "erwartet": null
+  },
+  {
+   "last_kg": 0,
+   "wdh": 5,
+   "formel": "brzycki",
+   "erwartet": null
+  },
+  {
+   "last_kg": -5,
+   "wdh": 5,
+   "formel": "epley",
+   "erwartet": null
+  },
+  {
+   "last_kg": -5,
+   "wdh": 5,
+   "formel": "brzycki",
+   "erwartet": null
+  },
+  {
+   "last_kg": 142.5,
+   "wdh": 2,
+   "formel": "epley",
+   "erwartet": 152.0
+  },
+  {
+   "last_kg": 142.5,
+   "wdh": 2,
+   "formel": "brzycki",
+   "erwartet": 146.6
+  },
+  {
+   "last_kg": 67.5,
+   "wdh": 6,
+   "formel": "epley",
+   "erwartet": 81.0
+  },
+  {
+   "last_kg": 67.5,
+   "wdh": 6,
+   "formel": "brzycki",
+   "erwartet": 78.4
+  }
+ ],
+ "effektive_last": [
+  {
+   "name": "gesamt",
+   "profil": {
+    "tracking": "gewicht_wdh",
+    "gewicht_eingabe": "gesamt"
+   },
+   "satz": {
+    "gewicht_kg": 80,
+    "wdh": 8
+   },
+   "koerpergewicht_kg": null,
+   "erwartet": 80.0
+  },
+  {
+   "name": "pro-hand: Kurzhantelpaar",
+   "profil": {
+    "tracking": "gewicht_wdh",
+    "gewicht_eingabe": "pro-hand"
+   },
+   "satz": {
+    "gewicht_kg": 22.5,
+    "wdh": 10
+   },
+   "koerpergewicht_kg": null,
+   "erwartet": 45.0
+  },
+  {
+   "name": "pro-hand einseitig: eine Hantel",
+   "profil": {
+    "tracking": "gewicht_wdh",
+    "gewicht_eingabe": "pro-hand",
+    "unilateral": true
+   },
+   "satz": {
+    "gewicht_kg": 30,
+    "wdh": 10
+   },
+   "koerpergewicht_kg": null,
+   "erwartet": 30.0
+  },
+  {
+   "name": "pro-seite Maschine",
+   "profil": {
+    "tracking": "gewicht_wdh",
+    "gewicht_eingabe": "pro-seite"
+   },
+   "satz": {
+    "gewicht_kg": 40,
+    "wdh": 10
+   },
+   "koerpergewicht_kg": null,
+   "erwartet": 80.0
+  },
+  {
+   "name": "stange+scheiben (inkl. Stange)",
+   "profil": {
+    "tracking": "gewicht_wdh",
+    "gewicht_eingabe": "stange+scheiben",
+    "stangengewicht_kg": 20
+   },
+   "satz": {
+    "gewicht_kg": 100,
+    "wdh": 5
+   },
+   "koerpergewicht_kg": null,
+   "erwartet": 100.0
+  },
+  {
+   "name": "scheiben-einseitig (ohne Stange)",
+   "profil": {
+    "tracking": "gewicht_wdh",
+    "gewicht_eingabe": "scheiben-einseitig"
+   },
+   "satz": {
+    "gewicht_kg": 25,
+    "wdh": 8
+   },
+   "koerpergewicht_kg": null,
+   "erwartet": 25.0
+  },
+  {
+   "name": "Snapshot-Modus im Satz schlägt Übungsmodus",
+   "profil": {
+    "tracking": "gewicht_wdh",
+    "gewicht_eingabe": "gesamt"
+   },
+   "satz": {
+    "gewicht_kg": 20,
+    "wdh": 8,
+    "gewicht_modus": "pro-hand"
+   },
+   "koerpergewicht_kg": null,
+   "erwartet": 40.0
+  },
+  {
+   "name": "gewicht fehlt",
+   "profil": {
+    "tracking": "gewicht_wdh",
+    "gewicht_eingabe": "gesamt"
+   },
+   "satz": {
+    "wdh": 8
+   },
+   "koerpergewicht_kg": null,
+   "erwartet": null
+  },
+  {
+   "name": "wdh mit Anteil 0.64 (Liegestuetz-artig), 80 kg",
+   "profil": {
+    "tracking": "wdh",
+    "koerpergewicht_anteil": 0.64
+   },
+   "satz": {
+    "wdh": 15
+   },
+   "koerpergewicht_kg": 80,
+   "erwartet": 51.2
+  },
+  {
+   "name": "wdh mit Anteil + Zusatz 10",
+   "profil": {
+    "tracking": "wdh",
+    "koerpergewicht_anteil": 0.64
+   },
+   "satz": {
+    "wdh": 15,
+    "zusatz_kg": 10
+   },
+   "koerpergewicht_kg": 80,
+   "erwartet": 61.2
+  },
+  {
+   "name": "wdh mit Anteil, KG unbekannt",
+   "profil": {
+    "tracking": "wdh",
+    "koerpergewicht_anteil": 0.64
+   },
+   "satz": {
+    "wdh": 15
+   },
+   "koerpergewicht_kg": null,
+   "erwartet": null
+  },
+  {
+   "name": "wdh ohne Anteil, ohne Zusatz",
+   "profil": {
+    "tracking": "wdh"
+   },
+   "satz": {
+    "wdh": 20
+   },
+   "koerpergewicht_kg": 80,
+   "erwartet": null
+  },
+  {
+   "name": "wdh ohne Anteil, Zusatz 5",
+   "profil": {
+    "tracking": "wdh"
+   },
+   "satz": {
+    "wdh": 20,
+    "zusatz_kg": 5
+   },
+   "koerpergewicht_kg": 80,
+   "erwartet": 5
+  },
+  {
+   "name": "koerpergewicht_plus Anteil 1.0 Zusatz 20",
+   "profil": {
+    "tracking": "koerpergewicht_plus",
+    "koerpergewicht_anteil": 1.0
+   },
+   "satz": {
+    "wdh": 5,
+    "zusatz_kg": 20
+   },
+   "koerpergewicht_kg": 80,
+   "erwartet": 100.0
+  },
+  {
+   "name": "koerpergewicht_plus Anteil 0.85, Zusatz 0",
+   "profil": {
+    "tracking": "koerpergewicht_plus",
+    "koerpergewicht_anteil": 0.85
+   },
+   "satz": {
+    "wdh": 10
+   },
+   "koerpergewicht_kg": 90,
+   "erwartet": 76.5
+  },
+  {
+   "name": "koerpergewicht_plus negativer Zusatz (Band)",
+   "profil": {
+    "tracking": "koerpergewicht_plus",
+    "koerpergewicht_anteil": 1.0
+   },
+   "satz": {
+    "wdh": 5,
+    "zusatz_kg": -15
+   },
+   "koerpergewicht_kg": 80,
+   "erwartet": 65.0
+  },
+  {
+   "name": "koerpergewicht_plus ohne Anteil -> 1.0",
+   "profil": {
+    "tracking": "koerpergewicht_plus"
+   },
+   "satz": {
+    "wdh": 5,
+    "zusatz_kg": 5
+   },
+   "koerpergewicht_kg": 80,
+   "erwartet": 85.0
+  },
+  {
+   "name": "assistiert 95 % Dips, Hilfe 25, KG 82",
+   "profil": {
+    "tracking": "assistiert",
+    "koerpergewicht_anteil": 0.95
+   },
+   "satz": {
+    "wdh": 8,
+    "hilfe_kg": 25
+   },
+   "koerpergewicht_kg": 82,
+   "erwartet": 52.9
+  },
+  {
+   "name": "assistiert Klimmzug Anteil 1.0, Hilfe 23",
+   "profil": {
+    "tracking": "assistiert",
+    "koerpergewicht_anteil": 1.0
+   },
+   "satz": {
+    "wdh": 6,
+    "hilfe_kg": 23
+   },
+   "koerpergewicht_kg": 80,
+   "erwartet": 57.0
+  },
+  {
+   "name": "assistiert Hilfe groesser als Last -> 0",
+   "profil": {
+    "tracking": "assistiert",
+    "koerpergewicht_anteil": 1.0
+   },
+   "satz": {
+    "wdh": 6,
+    "hilfe_kg": 90
+   },
+   "koerpergewicht_kg": 80,
+   "erwartet": 0
+  },
+  {
+   "name": "assistiert ohne KG",
+   "profil": {
+    "tracking": "assistiert",
+    "koerpergewicht_anteil": 1.0
+   },
+   "satz": {
+    "wdh": 6,
+    "hilfe_kg": 20
+   },
+   "koerpergewicht_kg": null,
+   "erwartet": null
+  },
+  {
+   "name": "zeit: keine Last",
+   "profil": {
+    "tracking": "zeit"
+   },
+   "satz": {
+    "zeit_s": 60
+   },
+   "koerpergewicht_kg": 80,
+   "erwartet": null
+  },
+  {
+   "name": "zeit_gewicht pro-hand",
+   "profil": {
+    "tracking": "zeit_gewicht",
+    "gewicht_eingabe": "pro-hand"
+   },
+   "satz": {
+    "gewicht_kg": 16,
+    "zeit_s": 40
+   },
+   "koerpergewicht_kg": null,
+   "erwartet": 32.0
+  },
+  {
+   "name": "distanz_gewicht pro-hand (Farmers Walk)",
+   "profil": {
+    "tracking": "distanz_gewicht",
+    "gewicht_eingabe": "pro-hand"
+   },
+   "satz": {
+    "gewicht_kg": 32,
+    "distanz_m": 40
+   },
+   "koerpergewicht_kg": null,
+   "erwartet": 64.0
+  },
+  {
+   "name": "distanz_gewicht gesamt (Schlitten)",
+   "profil": {
+    "tracking": "distanz_gewicht",
+    "gewicht_eingabe": "gesamt"
+   },
+   "satz": {
+    "gewicht_kg": 60,
+    "distanz_m": 20
+   },
+   "koerpergewicht_kg": null,
+   "erwartet": 60.0
+  },
+  {
+   "name": "distanz_zeit: keine Last",
+   "profil": {
+    "tracking": "distanz_zeit"
+   },
+   "satz": {
+    "distanz_m": 5000,
+    "zeit_s": 1500
+   },
+   "koerpergewicht_kg": null,
+   "erwartet": null
+  },
+  {
+   "name": "zeit_cardio: keine Last",
+   "profil": {
+    "tracking": "zeit_cardio"
+   },
+   "satz": {
+    "zeit_s": 1200
+   },
+   "koerpergewicht_kg": null,
+   "erwartet": null
+  }
+ ],
+ "wochen_streak": [
+  {
+   "name": "keine Trainings",
+   "daten": [],
+   "heute": "2026-12-09",
+   "wochenziel": 3,
+   "ausgesetzt": [],
+   "erwartet": {
+    "aktuell": 0,
+    "laengste": 0
+   }
+  },
+  {
+   "name": "laufende Woche offen, 3 Wochen davor erfuellt (Ziel 2)",
+   "daten": [
+    "2026-11-16",
+    "2026-11-18",
+    "2026-11-23",
+    "2026-11-25",
+    "2026-12-01",
+    "2026-12-03"
+   ],
+   "heute": "2026-12-09",
+   "wochenziel": 2,
+   "ausgesetzt": [],
+   "erwartet": {
+    "aktuell": 3,
+    "laengste": 3
+   }
+  },
+  {
+   "name": "laufende Woche schon erfuellt zaehlt mit",
+   "daten": [
+    "2026-11-24",
+    "2026-11-26",
+    "2026-12-07",
+    "2026-12-08"
+   ],
+   "heute": "2026-12-09",
+   "wochenziel": 2,
+   "ausgesetzt": [],
+   "erwartet": {
+    "aktuell": 1,
+    "laengste": 1
+   }
+  },
+  {
+   "name": "Luecke bricht Serie",
+   "daten": [
+    "2026-11-02",
+    "2026-11-03",
+    "2026-11-16",
+    "2026-11-17",
+    "2026-11-30",
+    "2026-12-01"
+   ],
+   "heute": "2026-12-09",
+   "wochenziel": 2,
+   "ausgesetzt": [],
+   "erwartet": {
+    "aktuell": 1,
+    "laengste": 1
+   }
+  },
+  {
+   "name": "Woche knapp unter Ziel",
+   "daten": [
+    "2026-11-24",
+    "2026-12-01",
+    "2026-12-02"
+   ],
+   "heute": "2026-12-09",
+   "wochenziel": 2,
+   "ausgesetzt": [],
+   "erwartet": {
+    "aktuell": 1,
+    "laengste": 1
+   }
+  },
+  {
+   "name": "mehrere Trainings am selben Tag zaehlen einzeln",
+   "daten": [
+    "2026-12-01",
+    "2026-12-01",
+    "2026-11-24",
+    "2026-11-24"
+   ],
+   "heute": "2026-12-09",
+   "wochenziel": 2,
+   "ausgesetzt": [],
+   "erwartet": {
+    "aktuell": 2,
+    "laengste": 2
+   }
+  },
+  {
+   "name": "Sonntag/Montag-Grenze: Sonntag 12-06 gehoert zur Vorwoche",
+   "daten": [
+    "2026-11-30",
+    "2026-12-06"
+   ],
+   "heute": "2026-12-09",
+   "wochenziel": 2,
+   "ausgesetzt": [],
+   "erwartet": {
+    "aktuell": 1,
+    "laengste": 1
+   }
+  },
+  {
+   "name": "Montag 12-07 gehoert zur neuen Woche",
+   "daten": [
+    "2026-12-07",
+    "2026-12-06"
+   ],
+   "heute": "2026-12-09",
+   "wochenziel": 1,
+   "ausgesetzt": [],
+   "erwartet": {
+    "aktuell": 2,
+    "laengste": 2
+   }
+  },
+  {
+   "name": "ausgesetzte Woche ueberbrueckt",
+   "daten": [
+    "2026-11-10",
+    "2026-11-12",
+    "2026-12-01",
+    "2026-12-02"
+   ],
+   "heute": "2026-12-09",
+   "wochenziel": 2,
+   "ausgesetzt": [
+    "2026-11-18"
+   ],
+   "erwartet": {
+    "aktuell": 1,
+    "laengste": 1
+   }
+  },
+  {
+   "name": "ausgesetzte Woche ueberbrueckt, mehrere",
+   "daten": [
+    "2026-11-03",
+    "2026-11-04",
+    "2026-12-01",
+    "2026-12-02"
+   ],
+   "heute": "2026-12-09",
+   "wochenziel": 2,
+   "ausgesetzt": [
+    "2026-11-10",
+    "2026-11-17",
+    "2026-11-24"
+   ],
+   "erwartet": {
+    "aktuell": 2,
+    "laengste": 2
+   }
+  },
+  {
+   "name": "laengste Serie frueher, aktuell 1",
+   "daten": [
+    "2026-10-05",
+    "2026-10-12",
+    "2026-10-19",
+    "2026-10-26",
+    "2026-12-01"
+   ],
+   "heute": "2026-12-09",
+   "wochenziel": 1,
+   "ausgesetzt": [],
+   "erwartet": {
+    "aktuell": 1,
+    "laengste": 4
+   }
+  },
+  {
+   "name": "Jahreswechsel 2026/27 (KW53)",
+   "daten": [
+    "2026-12-29",
+    "2027-01-05",
+    "2027-01-12"
+   ],
+   "heute": "2027-01-13",
+   "wochenziel": 1,
+   "ausgesetzt": [],
+   "erwartet": {
+    "aktuell": 3,
+    "laengste": 3
+   }
+  },
+  {
+   "name": "Ziel 1, nur laufende Woche",
+   "daten": [
+    "2026-12-08"
+   ],
+   "heute": "2026-12-09",
+   "wochenziel": 1,
+   "ausgesetzt": [],
+   "erwartet": {
+    "aktuell": 1,
+    "laengste": 1
+   }
+  }
+ ]
+}

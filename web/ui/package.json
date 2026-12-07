@@ -3,5 +3,17 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
-  "dependencies": { "@fitness/core": "*", "@fitness/platform": "*", "@fitness/render": "*" }
+  "dependencies": {
+    "@fitness/core": "*",
+    "@fitness/platform": "*",
+    "@fitness/render": "*"
+  },
+  "scripts": {
+    "tokens": "node scripts/tokens-build.mjs",
+    "tokens:check": "node scripts/tokens-build.mjs --check",
+    "test": "node --experimental-strip-types --disable-warning=ExperimentalWarning --test test/*.test.ts",
+    "typecheck:test": "tsc --noEmit -p tsconfig.test.json",
+    "build:galerie": "VITE_GALERIE=1 vite build --config vite.config.ts",
+    "check:ui": "node checks/ui_check.mjs ../dist ../../../screens"
+  }
 }

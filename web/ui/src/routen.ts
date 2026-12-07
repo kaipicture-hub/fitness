@@ -1,0 +1,22 @@
+import type { Route } from "./lib/router.ts";
+import { seiteTab } from "./pages/tab-platzhalter.ts";
+import { seiteProfil } from "./pages/profil.ts";
+import { seiteUnbekannt } from "./pages/unbekannt.ts";
+import { seiteGalerie } from "./pages/galerie.ts";
+
+export const startRoute = "/heute";
+
+export const routen: Route[] = [
+  { pfad: "/heute", titel: "seite.heute.titel", tab: "heute", render: () => seiteTab("heute", "heute") },
+  { pfad: "/plaene", titel: "seite.plaene.titel", tab: "plaene", render: () => seiteTab("plaene", "plaene") },
+  { pfad: "/uebungen", titel: "seite.uebungen.titel", tab: "uebungen", render: () => seiteTab("uebungen", "uebungen") },
+  { pfad: "/fortschritt", titel: "seite.fortschritt.titel", tab: "fortschritt", render: () => seiteTab("fortschritt", "fortschritt") },
+  { pfad: "/profil", titel: "seite.profil.titel", render: seiteProfil },
+];
+
+// Komponenten-Galerie: nur in Entwicklung oder mit VITE_GALERIE=1 gebaut (Screens/A11y-Prüfung), nie im Release-Bundle.
+if (import.meta.env.DEV || import.meta.env.VITE_GALERIE === "1") {
+  routen.push({ pfad: "/dev/komponenten", titel: "seite.galerie.titel", render: seiteGalerie });
+}
+
+export const fallbackRoute: Route = { pfad: "*", titel: "seite.unbekannt.titel", render: seiteUnbekannt };
