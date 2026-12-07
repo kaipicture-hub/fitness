@@ -1,0 +1,51 @@
+# Lokale Sperrliste mit Personennamen – nie einchecken, nie ausliefern
+tools/lint_personenbezug.local.json
+*.local.json
+
+# Geheimnisse / Signierung
+*.jks
+*.keystore
+*.p12
+*.pem
+.env
+.env.*
+local.properties
+keystore.properties
+keystore.b64
+
+# Nutzerdaten
+*.db
+*.sqlite
+*.sqlite3
+fitness-backup*.json
+
+# Build-Ausgaben und Caches
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+node_modules/
+web/dist/
+web/coverage/
+web/playwright-report/
+web/test-results/
+/dist/
+/content/
+android/.gradle/
+android/build/
+android/app/build/
+android/app/src/main/assets/web/*
+android/app/src/main/assets/content/*
+addon/static/*
+addon/content/*
+!.gitkeep
+.gradle/
+.idea/
+*.iml
+.kotlin/
+captures/
+out/
+*.bak
+*.orig
+*~
+.DS_Store

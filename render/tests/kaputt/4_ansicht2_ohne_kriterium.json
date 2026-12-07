@@ -1,0 +1,436 @@
+{
+  "id": "liegestuetz",
+  "version": 2,
+  "views": [
+    {
+      "id": "seite",
+      "cam": "side",
+      "yaw": 12,
+      "titel": "Seite"
+    },
+    {
+      "id": "front",
+      "cam": "front",
+      "pitch": 12,
+      "titel": "Front (Kopfende)"
+    }
+  ],
+  "props": [
+    {
+      "type": "floor",
+      "cx": -30,
+      "w": 230,
+      "d": 120
+    },
+    {
+      "type": "mat",
+      "x": [
+        -112,
+        52
+      ],
+      "w": 66
+    }
+  ],
+  "keyframes": [
+    {
+      "name": "oben",
+      "pose": {
+        "root": [
+          -12,
+          60
+        ],
+        "trunk": 72,
+        "hip_l": 0,
+        "knee_l": 0,
+        "ankle_l": 12,
+        "neck": 3,
+        "shoulder_l": 72,
+        "shoulder_plane_l": 20,
+        "elbow_l": 3.0,
+        "wrist_l": 90,
+        "scap_pro_l": 3
+      },
+      "fix": [
+        {
+          "point": "toe_tip_l",
+          "at": [
+            -104,
+            0,
+            null
+          ]
+        },
+        {
+          "point": "palm_l",
+          "at": [
+            15,
+            0,
+            30
+          ]
+        },
+        {
+          "point": "fingertip_l",
+          "on": "floor"
+        }
+      ],
+      "free": [
+        "root",
+        "trunk",
+        "arm",
+        "ankle"
+      ],
+      "hold": 0.25
+    },
+    {
+      "name": "unten",
+      "pose": {
+        "trunk": 88,
+        "shoulder_plane_l": 90,
+        "elbow_l": 95,
+        "scap_pro_l": -2
+      },
+      "fix": [
+        {
+          "point": "toe_tip_l",
+          "at": "keep"
+        },
+        {
+          "point": "palm_l",
+          "at": "keep"
+        },
+        {
+          "point": "fingertip_l",
+          "on": "floor"
+        },
+        {
+          "point": "chest_mid",
+          "on": {
+            "y": 10
+          }
+        },
+        {
+          "segment": "farm_l",
+          "dir": [
+            0,
+            -1,
+            0
+          ],
+          "weight": 0.4
+        }
+      ],
+      "hold": 0.15
+    }
+  ],
+  "tempo": [
+    {
+      "dauer": 1.4,
+      "typ": "exzentrisch"
+    },
+    {
+      "dauer": 1.0,
+      "typ": "konzentrisch"
+    }
+  ],
+  "end_keyframe": "unten",
+  "phasen": {
+    "oben": {
+      "titel": "Oben",
+      "sr": "Arme gestreckt, Hände unter den Schultern, der Körper bildet eine gerade Linie von Kopf bis Ferse."
+    },
+    "unten": {
+      "titel": "Unten",
+      "sr": "Brust etwa eine Faustbreite über dem Boden, Oberarme parallel zum Boden, Ellbogen schräg nach hinten."
+    }
+  },
+  "cues": [
+    {
+      "phase": "oben",
+      "offset": 0.0,
+      "text": "Körper bildet eine Linie.",
+      "wdh": "erste"
+    },
+    {
+      "phase": "unten",
+      "offset": -0.5,
+      "text": "Brust bis kurz über den Boden.",
+      "wdh": "erste"
+    },
+    {
+      "phase": "unten",
+      "offset": 0.1,
+      "text": "Und hoch drücken.",
+      "wdh": "jede"
+    }
+  ],
+  "pfeile": [
+    {
+      "point": "shoulder_blade",
+      "von": "oben",
+      "nach": "unten",
+      "offset": [
+        0,
+        16,
+        0
+      ],
+      "beide_enden": true,
+      "views": [
+        "seite"
+      ]
+    },
+    {
+      "point": "elbow_l",
+      "von": "oben",
+      "nach": "unten",
+      "offset": [
+        0,
+        0,
+        8
+      ],
+      "views": [
+        "front"
+      ]
+    }
+  ],
+  "fehler": [
+    {
+      "id": "huefte-haengt",
+      "titel": "Hüfte hängt durch",
+      "text": "Bauch und Gesäß fest anspannen, Hüfte bleibt auf einer Linie mit Schultern und Fersen.",
+      "marker": {
+        "point": "root",
+        "r": 13,
+        "views": [
+          "seite"
+        ],
+        "kf": [
+          "oben",
+          "unten"
+        ]
+      },
+      "keyframes": {
+        "oben": {
+          "pose": {
+            "hip_l": -16,
+            "spine": -12,
+            "shoulder_l": 45
+          }
+        },
+        "unten": {
+          "pose": {
+            "hip_l": -22,
+            "spine": -14,
+            "shoulder_plane_l": 100
+          },
+          "fix": [
+            {
+              "point": "toe_tip_l",
+              "at": "keep"
+            },
+            {
+              "point": "palm_l",
+              "at": "keep"
+            },
+            {
+              "point": "fingertip_l",
+              "on": "floor"
+            },
+            {
+              "point": "chest_mid",
+              "on": {
+                "y": 12
+              }
+            },
+            {
+              "segment": "farm_l",
+              "dir": [
+                0,
+                -1,
+                0
+              ],
+              "weight": 0.4
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ellbogen-90",
+      "titel": "Ellbogen zu weit abgespreizt",
+      "text": "Hände nicht weit und auf Schulterhöhe aufsetzen (T-Form). Hände etwas unterhalb der Schultern, Ellbogen etwa 45° nach hinten.",
+      "marker": {
+        "point": "elbow_l",
+        "r": 9,
+        "views": [
+          "front"
+        ],
+        "kf": [
+          "oben",
+          "unten"
+        ]
+      },
+      "keyframes": {
+        "unten": {
+          "pose": {
+            "shoulder_plane_l": 95,
+            "shoulder_rot_l": -4
+          },
+          "fix": [
+            {
+              "point": "toe_tip_l",
+              "at": "keep"
+            },
+            {
+              "point": "palm_l",
+              "at": "keep"
+            },
+            {
+              "point": "fingertip_l",
+              "on": "floor"
+            },
+            {
+              "point": "chest_mid",
+              "on": {
+                "y": 10
+              }
+            }
+          ]
+        },
+        "oben": {
+          "fix": [
+            {
+              "point": "toe_tip_l",
+              "at": [
+                -104,
+                0,
+                null
+              ]
+            },
+            {
+              "point": "palm_l",
+              "at": [
+                34,
+                0,
+                46
+              ]
+            },
+            {
+              "point": "fingertip_l",
+              "on": "floor"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "anpassungen": [
+    {
+      "id": "erhoeht",
+      "titel": "Hände erhöht",
+      "props": [
+        {
+          "type": "floor",
+          "cx": -30,
+          "w": 230,
+          "d": 120
+        },
+        {
+          "type": "bench",
+          "quer": true,
+          "x": [
+            -3,
+            29
+          ],
+          "height": 43,
+          "w": 110
+        }
+      ],
+      "keyframes": {
+        "oben": {
+          "pose": {
+            "trunk": 52,
+            "root": [
+              -22,
+              74
+            ]
+          },
+          "fix": [
+            {
+              "point": "toe_tip_l",
+              "at": [
+                -96.0,
+                0,
+                null
+              ]
+            },
+            {
+              "point": "palm_l",
+              "at": [
+                11,
+                43,
+                24
+              ]
+            },
+            {
+              "point": "fingertip_l",
+              "on": {
+                "y": 43
+              }
+            }
+          ],
+          "free": [
+            "root",
+            "trunk",
+            "shoulder",
+            "shoulder_plane",
+            "shoulder_rot",
+            "wrist",
+            "ankle"
+          ]
+        },
+        "unten": {
+          "pose": {
+            "trunk": 72,
+            "shoulder_plane_l": 104
+          },
+          "fix": [
+            {
+              "point": "toe_tip_l",
+              "at": "keep"
+            },
+            {
+              "point": "palm_l",
+              "at": "keep"
+            },
+            {
+              "point": "fingertip_l",
+              "on": {
+                "y": 43
+              }
+            },
+            {
+              "point": "chest_mid",
+              "on": {
+                "y": 52
+              }
+            },
+            {
+              "segment": "farm_l",
+              "dir": [
+                0,
+                -1,
+                0
+              ],
+              "weight": 0.25
+            }
+          ],
+          "free": [
+            "root",
+            "trunk",
+            "arm",
+            "ankle"
+          ]
+        }
+      },
+      "text": ""
+    }
+  ]
+}

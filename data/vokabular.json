@@ -1,0 +1,323 @@
+{
+ "schema_version": 3,
+ "category": [
+  "brust",
+  "ruecken",
+  "schultern",
+  "bizeps",
+  "trizeps",
+  "unterarme",
+  "bauch",
+  "beine",
+  "gesaess",
+  "waden",
+  "ganzkoerper",
+  "cardio",
+  "mobilitaet"
+ ],
+ "orte": [
+  "zuhause",
+  "gym",
+  "unterwegs"
+ ],
+ "typ": [
+  "kraft",
+  "cardio",
+  "hiit",
+  "dehnen",
+  "aufwaermen",
+  "mobilitaet",
+  "faszien",
+  "balance",
+  "reha"
+ ],
+ "tracking": [
+  "gewicht_wdh",
+  "wdh",
+  "koerpergewicht_plus",
+  "assistiert",
+  "zeit",
+  "zeit_gewicht",
+  "distanz_zeit",
+  "distanz_gewicht",
+  "zeit_cardio"
+ ],
+ "level": {
+  "anfaenger": [
+   1,
+   3
+  ],
+  "fortgeschritten": [
+   4,
+   6
+  ],
+  "profi": [
+   7,
+   10
+  ]
+ },
+ "mechanik": [
+  "verbund",
+  "isolation"
+ ],
+ "muster": [
+  "druecken-horizontal",
+  "druecken-vertikal",
+  "ziehen-horizontal",
+  "ziehen-vertikal",
+  "kniebeuge",
+  "hueftbeuge",
+  "ausfallschritt",
+  "rumpf-stabil",
+  "rumpf-beuge",
+  "rumpf-rotation",
+  "tragen",
+  "sprung",
+  "balance",
+  "cardio",
+  "mobilitaet",
+  "isolation"
+ ],
+ "bewegung": [
+  "atmung",
+  "balance",
+  "beckenboden-anspannung",
+  "dorsalflexion",
+  "ellbogen-beugung",
+  "ellbogen-streckung",
+  "faszien",
+  "finger-streckung",
+  "fuss-eversion",
+  "fuss-inversion",
+  "fuss-stabilisation",
+  "ganzkoerper",
+  "griffkraft",
+  "handgelenk-beugung",
+  "handgelenk-streckung",
+  "hueft-abduktion",
+  "hueft-adduktion",
+  "hueft-aussenrotation",
+  "hueft-beugung",
+  "hueft-rotation",
+  "hueft-streckung",
+  "knie-beugung",
+  "knie-streckung",
+  "lokomotion",
+  "nacken-seitneigung",
+  "nacken-stabilisation",
+  "nervengleiten",
+  "plantarflexion",
+  "rumpf-anti-beugung",
+  "rumpf-anti-rotation",
+  "rumpf-anti-seitneigung",
+  "rumpf-anti-streckung",
+  "rumpf-beugung",
+  "rumpf-rotation",
+  "rumpf-seitneigung",
+  "rumpf-streckung",
+  "scapula-depression",
+  "scapula-elevation",
+  "scapula-protraktion",
+  "scapula-retraktion",
+  "schlagen",
+  "schulter-abduktion",
+  "schulter-adduktion",
+  "schulter-aussenrotation",
+  "schulter-extension",
+  "schulter-flexion",
+  "schulter-horiz-abduktion",
+  "schulter-horiz-adduktion",
+  "schulter-innenrotation",
+  "schulter-rotation",
+  "tragen",
+  "unterarm-rotation",
+  "zyklisch-arme",
+  "zyklisch-beine",
+  "zyklisch-ganzkoerper"
+ ],
+ "muskeln": [
+  "brust",
+  "schulter-vorne",
+  "schulter-seite",
+  "bizeps",
+  "unterarme",
+  "bauch-gerade",
+  "bauch-seitlich",
+  "hueftbeuger",
+  "quadrizeps",
+  "adduktoren",
+  "schienbein",
+  "saegemuskel",
+  "nacken-trapez",
+  "schulter-hinten",
+  "latissimus",
+  "oberer-ruecken",
+  "unterer-ruecken",
+  "trizeps",
+  "gesaess",
+  "gesaess-seite",
+  "beinbeuger",
+  "waden",
+  "beckenboden",
+  "fussmuskeln",
+  "rotatorenmanschette-aussen",
+  "rotatorenmanschette-innen",
+  "hueftrotatoren",
+  "bauch-tief",
+  "zwerchfell",
+  "halsbeuger",
+  "wadenbeinmuskeln"
+ ],
+ "griff": [
+  "ober",
+  "unter",
+  "neutral",
+  "wechsel"
+ ],
+ "griffbreite": [
+  "eng",
+  "mittel",
+  "breit"
+ ],
+ "aufsatz": [
+  "stange",
+  "breite-stange",
+  "seil",
+  "v-griff",
+  "einzelgriff",
+  "fussschlaufe"
+ ],
+ "gewicht_eingabe": [
+  "gesamt",
+  "pro-hand",
+  "pro-seite",
+  "stange+scheiben",
+  "scheiben-einseitig"
+ ],
+ "umgebung_platz": [
+  "klein",
+  "mittel",
+  "gross"
+ ],
+ "equipment_gruppe": [
+  "basis",
+  "haushalt",
+  "komfort",
+  "freihantel",
+  "bank",
+  "stange",
+  "band",
+  "aufhaengung",
+  "kleingeraet",
+  "kabel",
+  "maschine",
+  "cardio",
+  "outdoor"
+ ],
+ "muskel_rolle": [
+  "training",
+  "dehnung"
+ ],
+ "kategorie_nach_muskel": {
+  "brust": [
+   "brust"
+  ],
+  "schultern": [
+   "schulter-vorne",
+   "schulter-seite",
+   "schulter-hinten",
+   "nacken-trapez",
+   "saegemuskel",
+   "rotatorenmanschette-aussen",
+   "rotatorenmanschette-innen",
+   "halsbeuger"
+  ],
+  "ruecken": [
+   "latissimus",
+   "oberer-ruecken",
+   "unterer-ruecken"
+  ],
+  "bizeps": [
+   "bizeps"
+  ],
+  "trizeps": [
+   "trizeps"
+  ],
+  "unterarme": [
+   "unterarme"
+  ],
+  "bauch": [
+   "bauch-gerade",
+   "bauch-seitlich",
+   "beckenboden",
+   "hueftbeuger",
+   "bauch-tief",
+   "zwerchfell"
+  ],
+  "beine": [
+   "quadrizeps",
+   "beinbeuger",
+   "adduktoren",
+   "hueftbeuger"
+  ],
+  "gesaess": [
+   "gesaess",
+   "gesaess-seite",
+   "hueftrotatoren"
+  ],
+  "waden": [
+   "waden",
+   "schienbein",
+   "fussmuskeln",
+   "wadenbeinmuskeln"
+  ]
+ },
+ "kategorie_frei": [
+  "ganzkoerper",
+  "cardio",
+  "mobilitaet"
+ ],
+ "kategorie_regel": "category muss zum ersten Hauptmuskel passen (kategorie_nach_muskel); Ausnahmen: kategorie_frei sowie typ balance (Kategorie beine).",
+ "stoppwoerter_suche": [
+  "uebung",
+  "uebungen",
+  "training",
+  "trainieren",
+  "workout",
+  "fuer",
+  "mit",
+  "ohne",
+  "zum",
+  "zur",
+  "und",
+  "oder",
+  "die",
+  "der",
+  "das",
+  "den",
+  "am",
+  "an",
+  "im",
+  "in",
+  "auf",
+  "von",
+  "fuer",
+  "fur",
+  "eine",
+  "ein"
+ ],
+ "ortswoerter_suche": {
+  "zuhause": "zuhause",
+  "daheim": "zuhause",
+  "home": "zuhause",
+  "gym": "gym",
+  "studio": "gym",
+  "fitnessstudio": "gym",
+  "hotel": "unterwegs",
+  "unterwegs": "unterwegs",
+  "reise": "unterwegs"
+ },
+ "umgebung_hinweise": {
+  "moebel_last": "Belastet Möbel oder Tür: nur an stabilen, fest stehenden Möbeln bzw. Türen ausführen (im Hotel vorher prüfen, ob sie dein Gewicht tragen)."
+ }
+}

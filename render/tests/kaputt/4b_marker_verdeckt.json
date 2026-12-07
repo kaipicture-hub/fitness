@@ -1,0 +1,302 @@
+{
+  "id": "crunch",
+  "version": 2,
+  "views": [
+    {
+      "id": "seite",
+      "cam": "side",
+      "yaw": 12,
+      "titel": "Seite"
+    },
+    {
+      "id": "front",
+      "cam": "front",
+      "pitch": 30,
+      "titel": "Front (Fußende)"
+    }
+  ],
+  "props": [
+    {
+      "type": "floor",
+      "cx": 0,
+      "w": 220,
+      "d": 110
+    },
+    {
+      "type": "mat",
+      "x": [
+        -95,
+        70
+      ],
+      "w": 66
+    }
+  ],
+  "hands": {
+    "both": "flat"
+  },
+  "keyframes": [
+    {
+      "name": "unten",
+      "pose": {
+        "root": [
+          0,
+          12
+        ],
+        "trunk": -90,
+        "hip_l": 55,
+        "hip_abd_l": 5,
+        "knee_l": 95,
+        "neck": 5,
+        "shoulder_l": 120,
+        "shoulder_plane_l": 48,
+        "shoulder_rot_l": -16,
+        "elbow_l": 125,
+        "wrist_l": 10
+      },
+      "fix": [
+        {
+          "point": "pelvis_back",
+          "at": [
+            null,
+            1.6
+          ]
+        },
+        {
+          "point": "shoulder_blade",
+          "at": [
+            -38,
+            1.6
+          ]
+        },
+        {
+          "point": "heel_l",
+          "at": [
+            48,
+            1.6,
+            12
+          ]
+        },
+        {
+          "point": "ball_l",
+          "on": {
+            "y": 1.6
+          }
+        },
+        {
+          "point": "palm_l",
+          "to": "temple"
+        }
+      ],
+      "free": [
+        "root",
+        "trunk",
+        "spine",
+        "leg"
+      ],
+      "hold": 0.25
+    },
+    {
+      "name": "oben",
+      "pose": {
+        "spine": 40,
+        "neck": 18
+      },
+      "fix": [
+        {
+          "point": "pelvis_back",
+          "at": "keep"
+        },
+        {
+          "point": "low_back",
+          "on": {
+            "y": 1.6
+          }
+        },
+        {
+          "point": "heel_l",
+          "at": "keep"
+        },
+        {
+          "point": "ball_l",
+          "on": {
+            "y": 1.6
+          }
+        },
+        {
+          "point": "palm_l",
+          "to": "temple"
+        }
+      ],
+      "free": [
+        "root",
+        "trunk",
+        "leg"
+      ],
+      "hold": 0.45
+    }
+  ],
+  "tempo": [
+    {
+      "dauer": 0.9,
+      "typ": "konzentrisch"
+    },
+    {
+      "dauer": 1.3,
+      "typ": "exzentrisch"
+    }
+  ],
+  "end_keyframe": "oben",
+  "phasen": {
+    "unten": {
+      "titel": "Unten",
+      "sr": "Rückenlage, Knie gebeugt, Füße flach, Fingerspitzen an den Schläfen, Ellbogen offen."
+    },
+    "oben": {
+      "titel": "Oben",
+      "sr": "Schultern und oberer Rücken rollen vom Boden ab, der untere Rücken bleibt liegen, Kinn eine Faustbreite von der Brust."
+    }
+  },
+  "cues": [
+    {
+      "phase": "unten",
+      "offset": 0,
+      "text": "Ausatmen und einrollen.",
+      "wdh": "erste"
+    },
+    {
+      "phase": "oben",
+      "offset": 0.05,
+      "text": "Hände stützen nur.",
+      "wdh": "erste"
+    }
+  ],
+  "pfeile": [
+    {
+      "point": "neck_base",
+      "von": "unten",
+      "nach": "oben",
+      "offset": [
+        -6,
+        14,
+        0
+      ],
+      "views": [
+        "seite"
+      ]
+    }
+  ],
+  "fehler": [
+    {
+      "id": "nacken-ziehen",
+      "titel": "Am Kopf ziehen",
+      "text": "Hände stützen nur, Kinn nicht auf die Brust ziehen. Die Kraft kommt aus dem Bauch.",
+      "marker": {
+        "point": "temple",
+        "r": 8,
+        "views": [
+          "seite"
+        ],
+        "kf": [
+          "oben"
+        ],
+        "r_by_view": {
+          "front": 5.5
+        }
+      },
+      "keyframes": {
+        "oben": {
+          "pose": {
+            "spine": 22,
+            "neck": 50,
+            "shoulder_plane_l": 0
+          },
+          "fix": [
+            {
+              "point": "pelvis_back",
+              "at": "keep"
+            },
+            {
+              "point": "low_back",
+              "on": {
+                "y": 1.6
+              }
+            },
+            {
+              "point": "heel_l",
+              "at": "keep"
+            },
+            {
+              "point": "ball_l",
+              "on": {
+                "y": 1.6
+              }
+            },
+            {
+              "point": "palm_l",
+              "to": "temple"
+            },
+            {
+              "point": "elbow_l",
+              "to": "face",
+              "offset": [
+                null,
+                null,
+                14
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "anpassungen": [
+    {
+      "id": "kopf-stuetzen",
+      "titel": "Kopf stützen, Blick zur Decke",
+      "text": "Hände stützen den Kopf, Blick zur Decke.",
+      "keyframes": {
+        "oben": {
+          "pose": {
+            "neck": 2,
+            "shoulder_plane_l": 80
+          },
+          "fix": [
+            {
+              "point": "pelvis_back",
+              "at": "keep"
+            },
+            {
+              "point": "low_back",
+              "on": {
+                "y": 1.6
+              }
+            },
+            {
+              "point": "heel_l",
+              "at": "keep"
+            },
+            {
+              "point": "ball_l",
+              "on": {
+                "y": 1.6
+              }
+            },
+            {
+              "point": "palm_l",
+              "to": "head_back",
+              "offset": [
+                0,
+                0,
+                null
+              ]
+            }
+          ]
+        }
+      },
+      "marke": {
+        "point": "chin",
+        "kf": "oben"
+      }
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+Stillgelegt (v1). Der v1-Generator (gen_parts.py, src/*.txt) wurde entfernt, weil die Quelltexte personenbezogene
+Hinweise enthielten. Quelle der Übungsdaten sind seit v2 ausschließlich data/parts/*.json.
+Änderungen: data/parts/*.json direkt bearbeiten (tools/parts_edit.py), danach python3 data/merge.py ausführen.

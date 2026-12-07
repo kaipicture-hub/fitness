@@ -1,0 +1,1536 @@
+[
+ {
+  "id": "koerpergewicht",
+  "name": "Körpergewicht (ohne Geräte)",
+  "kurzname": "Körpergewicht",
+  "gruppe": "basis",
+  "ort": [
+   "zuhause",
+   "gym",
+   "unterwegs"
+  ],
+  "standard_vorhanden": true,
+  "ersetzt": [],
+  "aliases": [
+   "Bodyweight",
+   "ohne Geräte"
+  ]
+ },
+ {
+  "id": "stuhl",
+  "name": "Stabiler Stuhl",
+  "kurzname": "Stuhl",
+  "gruppe": "haushalt",
+  "ort": [
+   "zuhause",
+   "unterwegs"
+  ],
+  "standard_vorhanden": true,
+  "ersetzt": [],
+  "aliases": [
+   "Chair",
+   "Sessel"
+  ]
+ },
+ {
+  "id": "tisch",
+  "name": "Stabiler Tisch",
+  "kurzname": "Tisch",
+  "gruppe": "haushalt",
+  "ort": [
+   "zuhause",
+   "unterwegs"
+  ],
+  "standard_vorhanden": true,
+  "ersetzt": [],
+  "aliases": [
+   "Table",
+   "Schreibtisch"
+  ]
+ },
+ {
+  "id": "tuer",
+  "name": "Tür / Türrahmen",
+  "kurzname": "Tür",
+  "gruppe": "haushalt",
+  "ort": [
+   "zuhause",
+   "gym",
+   "unterwegs"
+  ],
+  "standard_vorhanden": true,
+  "ersetzt": [],
+  "aliases": [
+   "Door",
+   "Türrahmen"
+  ]
+ },
+ {
+  "id": "wand",
+  "name": "Wand",
+  "kurzname": "Wand",
+  "gruppe": "haushalt",
+  "ort": [
+   "zuhause",
+   "gym",
+   "unterwegs"
+  ],
+  "standard_vorhanden": true,
+  "ersetzt": [],
+  "aliases": [
+   "Wall"
+  ]
+ },
+ {
+  "id": "treppe",
+  "name": "Treppe / Stufe",
+  "kurzname": "Treppe",
+  "gruppe": "haushalt",
+  "ort": [
+   "zuhause",
+   "unterwegs"
+  ],
+  "standard_vorhanden": true,
+  "ersetzt": [],
+  "aliases": [
+   "Stairs",
+   "Stufe"
+  ]
+ },
+ {
+  "id": "handtuch",
+  "name": "Handtuch",
+  "kurzname": "Handtuch",
+  "gruppe": "haushalt",
+  "ort": [
+   "zuhause",
+   "gym",
+   "unterwegs"
+  ],
+  "standard_vorhanden": true,
+  "ersetzt": [],
+  "aliases": [
+   "Towel"
+  ]
+ },
+ {
+  "id": "fussfixierung",
+  "name": "Fußfixierung (Sofa, Partner, Bandöse)",
+  "kurzname": "Fußfixierung",
+  "gruppe": "haushalt",
+  "ort": [
+   "zuhause",
+   "gym"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [],
+  "aliases": [
+   "Partner",
+   "Sofa",
+   "Fußhalter"
+  ]
+ },
+ {
+  "id": "matte",
+  "name": "Trainingsmatte",
+  "kurzname": "Matte",
+  "gruppe": "komfort",
+  "ort": [
+   "zuhause",
+   "gym",
+   "unterwegs"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [],
+  "aliases": [
+   "Mat",
+   "Yogamatte"
+  ]
+ },
+ {
+  "id": "kniepolster",
+  "name": "Kniepolster / Kissen",
+  "kurzname": "Kniepolster",
+  "gruppe": "komfort",
+  "ort": [
+   "zuhause",
+   "gym",
+   "unterwegs"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [],
+  "aliases": [
+   "Knee Pad",
+   "Kissen"
+  ]
+ },
+ {
+  "id": "gewichtsweste",
+  "name": "Gewichtsweste / Rucksack mit Gewicht",
+  "kurzname": "Gewichtsweste",
+  "gruppe": "freihantel",
+  "ort": [
+   "zuhause",
+   "gym"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [],
+  "aliases": [
+   "Weight Vest",
+   "Rucksack"
+  ]
+ },
+ {
+  "id": "kurzhanteln",
+  "name": "Kurzhanteln",
+  "kurzname": "Kurzhanteln",
+  "gruppe": "freihantel",
+  "ort": [
+   "zuhause",
+   "gym"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [],
+  "aliases": [
+   "Dumbbells",
+   "KH",
+   "Hanteln"
+  ]
+ },
+ {
+  "id": "langhantel",
+  "name": "Langhantel",
+  "kurzname": "Langhantel",
+  "gruppe": "freihantel",
+  "ort": [
+   "zuhause",
+   "gym"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [],
+  "aliases": [
+   "Barbell",
+   "LH",
+   "Stange"
+  ]
+ },
+ {
+  "id": "sz-stange",
+  "name": "SZ-Stange",
+  "kurzname": "SZ-Stange",
+  "gruppe": "freihantel",
+  "ort": [
+   "zuhause",
+   "gym"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [],
+  "aliases": [
+   "EZ-Bar",
+   "SZ"
+  ]
+ },
+ {
+  "id": "trap-bar",
+  "name": "Trap-Bar (Hex-Stange)",
+  "kurzname": "Trap-Bar",
+  "gruppe": "freihantel",
+  "ort": [
+   "zuhause",
+   "gym"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [],
+  "aliases": [
+   "Hex Bar",
+   "Trap Bar"
+  ]
+ },
+ {
+  "id": "kettlebell",
+  "name": "Kettlebell",
+  "kurzname": "Kettlebell",
+  "gruppe": "freihantel",
+  "ort": [
+   "zuhause",
+   "gym"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [],
+  "aliases": [
+   "KB",
+   "Kugelhantel"
+  ]
+ },
+ {
+  "id": "hantelscheibe",
+  "name": "Hantelscheibe",
+  "kurzname": "Hantelscheibe",
+  "gruppe": "freihantel",
+  "ort": [
+   "zuhause",
+   "gym"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [],
+  "aliases": [
+   "Plate",
+   "Gewichtsscheibe"
+  ]
+ },
+ {
+  "id": "medizinball",
+  "name": "Medizinball / Slam Ball",
+  "kurzname": "Medizinball",
+  "gruppe": "freihantel",
+  "ort": [
+   "zuhause",
+   "gym"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [],
+  "aliases": [
+   "Medicine Ball",
+   "Slam Ball"
+  ]
+ },
+ {
+  "id": "hantelbank",
+  "name": "Hantelbank (flach)",
+  "kurzname": "Flachbank",
+  "gruppe": "bank",
+  "ort": [
+   "zuhause",
+   "gym"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [],
+  "aliases": [
+   "Flat Bench",
+   "Bank"
+  ]
+ },
+ {
+  "id": "schraegbank",
+  "name": "Schrägbank (verstellbar)",
+  "kurzname": "Schrägbank",
+  "gruppe": "bank",
+  "ort": [
+   "zuhause",
+   "gym"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [
+   "hantelbank"
+  ],
+  "aliases": [
+   "Incline Bench",
+   "verstellbare Bank"
+  ]
+ },
+ {
+  "id": "negativbank",
+  "name": "Negativbank",
+  "kurzname": "Negativbank",
+  "gruppe": "bank",
+  "ort": [
+   "gym"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [],
+  "aliases": [
+   "Decline Bench"
+  ]
+ },
+ {
+  "id": "step-box",
+  "name": "Step-Box / Plyo-Box",
+  "kurzname": "Step-Box",
+  "gruppe": "bank",
+  "ort": [
+   "zuhause",
+   "gym"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [],
+  "aliases": [
+   "Box",
+   "Stepper-Box",
+   "Plyobox"
+  ]
+ },
+ {
+  "id": "rack",
+  "name": "Power-Rack / Hantelablage",
+  "kurzname": "Rack",
+  "gruppe": "stange",
+  "ort": [
+   "zuhause",
+   "gym"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [
+   "tueranker"
+  ],
+  "aliases": [
+   "Squat Rack",
+   "Power Rack",
+   "Hantelständer"
+  ]
+ },
+ {
+  "id": "landmine",
+  "name": "Landmine-Halterung",
+  "kurzname": "Landmine",
+  "gruppe": "stange",
+  "ort": [
+   "gym"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [],
+  "aliases": [
+   "Landmine"
+  ]
+ },
+ {
+  "id": "band-loop",
+  "name": "Widerstandsband (Loop/Powerband)",
+  "kurzname": "Band (Loop)",
+  "gruppe": "band",
+  "ort": [
+   "zuhause",
+   "gym",
+   "unterwegs"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [],
+  "aliases": [
+   "Powerband",
+   "Loop Band",
+   "Superband"
+  ]
+ },
+ {
+  "id": "band-tube",
+  "name": "Widerstandsband mit Griffen (Tube)",
+  "kurzname": "Band (Tube)",
+  "gruppe": "band",
+  "ort": [
+   "zuhause",
+   "gym",
+   "unterwegs"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [],
+  "aliases": [
+   "Tube",
+   "Fitnessband mit Griffen"
+  ]
+ },
+ {
+  "id": "miniband",
+  "name": "Miniband",
+  "kurzname": "Miniband",
+  "gruppe": "band",
+  "ort": [
+   "zuhause",
+   "gym",
+   "unterwegs"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [],
+  "aliases": [
+   "Mini Band",
+   "Booty Band"
+  ]
+ },
+ {
+  "id": "tueranker",
+  "name": "Türanker für Bänder",
+  "kurzname": "Türanker",
+  "gruppe": "band",
+  "ort": [
+   "zuhause",
+   "gym",
+   "unterwegs"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [],
+  "aliases": [
+   "Door Anchor"
+  ]
+ },
+ {
+  "id": "klimmzugstange",
+  "name": "Klimmzugstange",
+  "kurzname": "Klimmzugstange",
+  "gruppe": "aufhaengung",
+  "ort": [
+   "zuhause",
+   "gym"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [],
+  "aliases": [
+   "Pull-up Bar",
+   "Reckstange"
+  ]
+ },
+ {
+  "id": "dip-station",
+  "name": "Dip-Station / Barren",
+  "kurzname": "Dip-Station",
+  "gruppe": "aufhaengung",
+  "ort": [
+   "zuhause",
+   "gym"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [],
+  "aliases": [
+   "Dip Bars",
+   "Barren"
+  ]
+ },
+ {
+  "id": "trx",
+  "name": "Schlingentrainer (TRX)",
+  "kurzname": "TRX",
+  "gruppe": "aufhaengung",
+  "ort": [
+   "zuhause",
+   "gym",
+   "unterwegs"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [],
+  "aliases": [
+   "Suspension Trainer",
+   "Schlingentrainer"
+  ]
+ },
+ {
+  "id": "ringe",
+  "name": "Turnringe",
+  "kurzname": "Ringe",
+  "gruppe": "aufhaengung",
+  "ort": [
+   "zuhause",
+   "gym",
+   "unterwegs"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [
+   "trx"
+  ],
+  "aliases": [
+   "Gymnastic Rings",
+   "Ringe"
+  ]
+ },
+ {
+  "id": "paralletten",
+  "name": "Paralletten",
+  "kurzname": "Paralletten",
+  "gruppe": "kleingeraet",
+  "ort": [
+   "zuhause",
+   "gym",
+   "unterwegs"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [
+   "liegestuetzgriffe"
+  ],
+  "aliases": [
+   "Parallettes",
+   "Mini-Barren"
+  ]
+ },
+ {
+  "id": "liegestuetzgriffe",
+  "name": "Liegestützgriffe",
+  "kurzname": "Liegestützgriffe",
+  "gruppe": "kleingeraet",
+  "ort": [
+   "zuhause",
+   "gym",
+   "unterwegs"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [],
+  "aliases": [
+   "Push-up Bars",
+   "Push-up Handles"
+  ]
+ },
+ {
+  "id": "springseil",
+  "name": "Springseil",
+  "kurzname": "Springseil",
+  "gruppe": "kleingeraet",
+  "ort": [
+   "zuhause",
+   "gym",
+   "unterwegs"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [],
+  "aliases": [
+   "Jump Rope",
+   "Seil"
+  ]
+ },
+ {
+  "id": "ab-roller",
+  "name": "Ab-Roller (Bauchroller)",
+  "kurzname": "Ab-Roller",
+  "gruppe": "kleingeraet",
+  "ort": [
+   "zuhause",
+   "gym"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [],
+  "aliases": [
+   "Ab Wheel",
+   "Bauchrad"
+  ]
+ },
+ {
+  "id": "foam-roller",
+  "name": "Faszienrolle",
+  "kurzname": "Faszienrolle",
+  "gruppe": "kleingeraet",
+  "ort": [
+   "zuhause",
+   "gym"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [],
+  "aliases": [
+   "Foam Roller",
+   "Blackroll"
+  ]
+ },
+ {
+  "id": "massageball",
+  "name": "Massageball / Lacrosse-Ball",
+  "kurzname": "Massageball",
+  "gruppe": "kleingeraet",
+  "ort": [
+   "zuhause",
+   "gym",
+   "unterwegs"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [],
+  "aliases": [
+   "Lacrosse Ball",
+   "Igelball"
+  ]
+ },
+ {
+  "id": "sliders",
+  "name": "Sliders (Gleitscheiben)",
+  "kurzname": "Sliders",
+  "gruppe": "kleingeraet",
+  "ort": [
+   "zuhause",
+   "gym",
+   "unterwegs"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [],
+  "aliases": [
+   "Gliding Discs",
+   "Gleitscheiben"
+  ]
+ },
+ {
+  "id": "gymnastikball",
+  "name": "Gymnastikball",
+  "kurzname": "Gymnastikball",
+  "gruppe": "kleingeraet",
+  "ort": [
+   "zuhause",
+   "gym"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [],
+  "aliases": [
+   "Swiss Ball",
+   "Pezziball"
+  ]
+ },
+ {
+  "id": "balancekissen",
+  "name": "Balancekissen / Wackelbrett",
+  "kurzname": "Balancekissen",
+  "gruppe": "kleingeraet",
+  "ort": [
+   "zuhause",
+   "gym",
+   "unterwegs"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [],
+  "aliases": [
+   "Balance Pad",
+   "Wackelbrett"
+  ]
+ },
+ {
+  "id": "handtrainer",
+  "name": "Handtrainer (Gripper)",
+  "kurzname": "Handtrainer",
+  "gruppe": "kleingeraet",
+  "ort": [
+   "zuhause",
+   "gym",
+   "unterwegs"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [],
+  "aliases": [
+   "Gripper",
+   "Hand Grip"
+  ]
+ },
+ {
+  "id": "unterarmroller",
+  "name": "Unterarmroller (Wrist Roller)",
+  "kurzname": "Unterarmroller",
+  "gruppe": "kleingeraet",
+  "ort": [
+   "zuhause",
+   "gym"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [],
+  "aliases": [
+   "Wrist Roller"
+  ]
+ },
+ {
+  "id": "kabelzug",
+  "name": "Kabelzug",
+  "kurzname": "Kabelzug",
+  "gruppe": "kabel",
+  "ort": [
+   "gym"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [],
+  "aliases": [
+   "Cable",
+   "Seilzug",
+   "Kabelturm"
+  ]
+ },
+ {
+  "id": "multipresse",
+  "name": "Multipresse (Smith Machine)",
+  "kurzname": "Multipresse",
+  "gruppe": "maschine",
+  "ort": [
+   "gym"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [],
+  "aliases": [
+   "Smith Machine",
+   "MP"
+  ]
+ },
+ {
+  "id": "latzug-maschine",
+  "name": "Latzug-Maschine",
+  "kurzname": "Latzug",
+  "gruppe": "maschine",
+  "ort": [
+   "gym"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [],
+  "aliases": [
+   "Lat Pulldown Machine"
+  ]
+ },
+ {
+  "id": "ruder-maschine-sitzend",
+  "name": "Rudermaschine (Brustauflage)",
+  "kurzname": "Rudermaschine",
+  "gruppe": "maschine",
+  "ort": [
+   "gym"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [],
+  "aliases": [
+   "Seated Row Machine"
+  ]
+ },
+ {
+  "id": "brustpresse-maschine",
+  "name": "Brustpresse-Maschine",
+  "kurzname": "Brustpresse",
+  "gruppe": "maschine",
+  "ort": [
+   "gym"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [],
+  "aliases": [
+   "Chest Press Machine"
+  ]
+ },
+ {
+  "id": "butterfly-maschine",
+  "name": "Butterfly-Maschine (Pec Deck)",
+  "kurzname": "Butterfly",
+  "gruppe": "maschine",
+  "ort": [
+   "gym"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [],
+  "aliases": [
+   "Pec Deck"
+  ]
+ },
+ {
+  "id": "schulterpresse-maschine",
+  "name": "Schulterpresse-Maschine",
+  "kurzname": "Schulterpresse",
+  "gruppe": "maschine",
+  "ort": [
+   "gym"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [],
+  "aliases": [
+   "Shoulder Press Machine"
+  ]
+ },
+ {
+  "id": "seitheben-maschine",
+  "name": "Seitheben-Maschine",
+  "kurzname": "Seitheben-Maschine",
+  "gruppe": "maschine",
+  "ort": [
+   "gym"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [],
+  "aliases": [
+   "Lateral Raise Machine"
+  ]
+ },
+ {
+  "id": "bizeps-maschine",
+  "name": "Bizepscurl-Maschine",
+  "kurzname": "Bizepsmaschine",
+  "gruppe": "maschine",
+  "ort": [
+   "gym"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [],
+  "aliases": [
+   "Biceps Curl Machine"
+  ]
+ },
+ {
+  "id": "trizeps-maschine",
+  "name": "Trizeps-Maschine",
+  "kurzname": "Trizepsmaschine",
+  "gruppe": "maschine",
+  "ort": [
+   "gym"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [],
+  "aliases": [
+   "Triceps Machine"
+  ]
+ },
+ {
+  "id": "dip-maschine",
+  "name": "Dip-Maschine (sitzend)",
+  "kurzname": "Dip-Maschine",
+  "gruppe": "maschine",
+  "ort": [
+   "gym"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [],
+  "aliases": [
+   "Seated Dip Machine"
+  ]
+ },
+ {
+  "id": "klimmzug-assist-maschine",
+  "name": "Klimmzug-/Dip-Assist-Maschine",
+  "kurzname": "Assist-Maschine",
+  "gruppe": "maschine",
+  "ort": [
+   "gym"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [],
+  "aliases": [
+   "Gravitron",
+   "Assisted Pull-up Machine"
+  ]
+ },
+ {
+  "id": "bauchmaschine",
+  "name": "Bauchmaschine",
+  "kurzname": "Bauchmaschine",
+  "gruppe": "maschine",
+  "ort": [
+   "gym"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [],
+  "aliases": [
+   "Ab Crunch Machine"
+  ]
+ },
+ {
+  "id": "rotationsmaschine",
+  "name": "Rotationsmaschine (Rumpfdrehung)",
+  "kurzname": "Rotationsmaschine",
+  "gruppe": "maschine",
+  "ort": [
+   "gym"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [],
+  "aliases": [
+   "Rotary Torso"
+  ]
+ },
+ {
+  "id": "rueckenstrecker-maschine",
+  "name": "Rückenstrecker-Maschine",
+  "kurzname": "Rückenstrecker",
+  "gruppe": "maschine",
+  "ort": [
+   "gym"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [],
+  "aliases": [
+   "Back Extension Machine"
+  ]
+ },
+ {
+  "id": "hyperextension-bank",
+  "name": "Hyperextension-Bank (45°)",
+  "kurzname": "Hyperextension-Bank",
+  "gruppe": "maschine",
+  "ort": [
+   "gym"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [],
+  "aliases": [
+   "Roman Chair",
+   "45° Bank"
+  ]
+ },
+ {
+  "id": "ghd",
+  "name": "Glute-Ham-Bank (GHD)",
+  "kurzname": "GHD",
+  "gruppe": "maschine",
+  "ort": [
+   "gym"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [
+   "fussfixierung",
+   "hyperextension-bank"
+  ],
+  "aliases": [
+   "Glute Ham Developer"
+  ]
+ },
+ {
+  "id": "scott-bank",
+  "name": "Scottbank (Preacher)",
+  "kurzname": "Scottbank",
+  "gruppe": "maschine",
+  "ort": [
+   "gym"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [],
+  "aliases": [
+   "Preacher Bench"
+  ]
+ },
+ {
+  "id": "t-bar",
+  "name": "T-Bar-Rudergerät",
+  "kurzname": "T-Bar",
+  "gruppe": "maschine",
+  "ort": [
+   "gym"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [],
+  "aliases": [
+   "T-Bar Row"
+  ]
+ },
+ {
+  "id": "beinpresse",
+  "name": "Beinpresse",
+  "kurzname": "Beinpresse",
+  "gruppe": "maschine",
+  "ort": [
+   "gym"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [],
+  "aliases": [
+   "Leg Press"
+  ]
+ },
+ {
+  "id": "hackenschmidt-maschine",
+  "name": "Hackenschmidt-Maschine",
+  "kurzname": "Hackenschmidt",
+  "gruppe": "maschine",
+  "ort": [
+   "gym"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [],
+  "aliases": [
+   "Hack Squat Machine"
+  ]
+ },
+ {
+  "id": "pendel-kniebeuge-maschine",
+  "name": "Pendel-Kniebeuge-Maschine",
+  "kurzname": "Pendel-Kniebeuge",
+  "gruppe": "maschine",
+  "ort": [
+   "gym"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [],
+  "aliases": [
+   "Pendulum Squat"
+  ]
+ },
+ {
+  "id": "beinstrecker-maschine",
+  "name": "Beinstrecker-Maschine",
+  "kurzname": "Beinstrecker",
+  "gruppe": "maschine",
+  "ort": [
+   "gym"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [],
+  "aliases": [
+   "Leg Extension Machine"
+  ]
+ },
+ {
+  "id": "beinbeuger-liegend-maschine",
+  "name": "Beinbeuger-Maschine (liegend)",
+  "kurzname": "Beinbeuger liegend",
+  "gruppe": "maschine",
+  "ort": [
+   "gym"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [],
+  "aliases": [
+   "Lying Leg Curl Machine"
+  ]
+ },
+ {
+  "id": "beinbeuger-sitzend-maschine",
+  "name": "Beinbeuger-Maschine (sitzend)",
+  "kurzname": "Beinbeuger sitzend",
+  "gruppe": "maschine",
+  "ort": [
+   "gym"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [],
+  "aliases": [
+   "Seated Leg Curl Machine"
+  ]
+ },
+ {
+  "id": "beinbeuger-stehend-maschine",
+  "name": "Beinbeuger-Maschine (stehend)",
+  "kurzname": "Beinbeuger stehend",
+  "gruppe": "maschine",
+  "ort": [
+   "gym"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [],
+  "aliases": [
+   "Standing Leg Curl Machine"
+  ]
+ },
+ {
+  "id": "adduktoren-maschine",
+  "name": "Adduktoren-Maschine",
+  "kurzname": "Adduktoren-Maschine",
+  "gruppe": "maschine",
+  "ort": [
+   "gym"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [],
+  "aliases": [
+   "Hip Adduction Machine"
+  ]
+ },
+ {
+  "id": "abduktoren-maschine",
+  "name": "Abduktoren-Maschine",
+  "kurzname": "Abduktoren-Maschine",
+  "gruppe": "maschine",
+  "ort": [
+   "gym"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [],
+  "aliases": [
+   "Hip Abduction Machine"
+  ]
+ },
+ {
+  "id": "glute-drive-maschine",
+  "name": "Hip-Thrust-Maschine (Glute Drive)",
+  "kurzname": "Hip-Thrust-Maschine",
+  "gruppe": "maschine",
+  "ort": [
+   "gym"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [],
+  "aliases": [
+   "Glute Drive",
+   "Hip Thrust Machine"
+  ]
+ },
+ {
+  "id": "kickback-maschine",
+  "name": "Glute-Kickback-Maschine",
+  "kurzname": "Kickback-Maschine",
+  "gruppe": "maschine",
+  "ort": [
+   "gym"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [],
+  "aliases": [
+   "Glute Kickback Machine"
+  ]
+ },
+ {
+  "id": "wadenmaschine-stehend",
+  "name": "Wadenmaschine (stehend)",
+  "kurzname": "Wadenmaschine stehend",
+  "gruppe": "maschine",
+  "ort": [
+   "gym"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [],
+  "aliases": [
+   "Standing Calf Machine"
+  ]
+ },
+ {
+  "id": "wadenmaschine-sitzend",
+  "name": "Wadenmaschine (sitzend)",
+  "kurzname": "Wadenmaschine sitzend",
+  "gruppe": "maschine",
+  "ort": [
+   "gym"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [],
+  "aliases": [
+   "Seated Calf Machine"
+  ]
+ },
+ {
+  "id": "schlitten",
+  "name": "Trainingsschlitten (Sled)",
+  "kurzname": "Schlitten",
+  "gruppe": "maschine",
+  "ort": [
+   "gym"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [],
+  "aliases": [
+   "Sled",
+   "Prowler"
+  ]
+ },
+ {
+  "id": "ergometer",
+  "name": "Fahrradergometer / Heimtrainer",
+  "kurzname": "Ergometer",
+  "gruppe": "cardio",
+  "ort": [
+   "zuhause",
+   "gym"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [],
+  "aliases": [
+   "Heimtrainer",
+   "Exercise Bike",
+   "Spinning Bike"
+  ]
+ },
+ {
+  "id": "liegeergometer",
+  "name": "Liegeergometer",
+  "kurzname": "Liegeergometer",
+  "gruppe": "cardio",
+  "ort": [
+   "zuhause",
+   "gym"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [
+   "ergometer"
+  ],
+  "aliases": [
+   "Recumbent Bike"
+  ]
+ },
+ {
+  "id": "air-bike",
+  "name": "Air Bike (Luftwiderstand)",
+  "kurzname": "Air Bike",
+  "gruppe": "cardio",
+  "ort": [
+   "zuhause",
+   "gym"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [
+   "ergometer"
+  ],
+  "aliases": [
+   "Assault Bike",
+   "Echo Bike"
+  ]
+ },
+ {
+  "id": "crosstrainer",
+  "name": "Crosstrainer",
+  "kurzname": "Crosstrainer",
+  "gruppe": "cardio",
+  "ort": [
+   "zuhause",
+   "gym"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [],
+  "aliases": [
+   "Elliptical"
+  ]
+ },
+ {
+  "id": "laufband",
+  "name": "Laufband",
+  "kurzname": "Laufband",
+  "gruppe": "cardio",
+  "ort": [
+   "zuhause",
+   "gym"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [],
+  "aliases": [
+   "Treadmill"
+  ]
+ },
+ {
+  "id": "rudergeraet",
+  "name": "Rudergerät",
+  "kurzname": "Rudergerät",
+  "gruppe": "cardio",
+  "ort": [
+   "zuhause",
+   "gym"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [],
+  "aliases": [
+   "Rowing Machine",
+   "Rower"
+  ]
+ },
+ {
+  "id": "stepper",
+  "name": "Stepper / Treppensteiger",
+  "kurzname": "Stepper",
+  "gruppe": "cardio",
+  "ort": [
+   "zuhause",
+   "gym"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [],
+  "aliases": [
+   "Stair Climber",
+   "Mini-Stepper"
+  ]
+ },
+ {
+  "id": "ski-ergometer",
+  "name": "Ski-Ergometer",
+  "kurzname": "Ski-Ergometer",
+  "gruppe": "cardio",
+  "ort": [
+   "gym"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [],
+  "aliases": [
+   "SkiErg"
+  ]
+ },
+ {
+  "id": "armergometer",
+  "name": "Armkurbel-Ergometer",
+  "kurzname": "Armkurbel",
+  "gruppe": "cardio",
+  "ort": [
+   "gym"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [],
+  "aliases": [
+   "Arm Bike",
+   "UBE"
+  ]
+ },
+ {
+  "id": "battle-ropes",
+  "name": "Battle Ropes",
+  "kurzname": "Battle Ropes",
+  "gruppe": "cardio",
+  "ort": [
+   "gym"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [],
+  "aliases": [
+   "Battle Rope"
+  ]
+ },
+ {
+  "id": "boxsack",
+  "name": "Boxsack",
+  "kurzname": "Boxsack",
+  "gruppe": "cardio",
+  "ort": [
+   "zuhause",
+   "gym"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [],
+  "aliases": [
+   "Heavy Bag",
+   "Sandsack"
+  ]
+ },
+ {
+  "id": "nordic-walking-stoecke",
+  "name": "Nordic-Walking-Stöcke",
+  "kurzname": "Walking-Stöcke",
+  "gruppe": "outdoor",
+  "ort": [
+   "zuhause",
+   "unterwegs"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [],
+  "aliases": [
+   "Walking Poles"
+  ]
+ },
+ {
+  "id": "fahrrad",
+  "name": "Fahrrad",
+  "kurzname": "Fahrrad",
+  "gruppe": "outdoor",
+  "ort": [
+   "zuhause",
+   "unterwegs"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [],
+  "aliases": [
+   "Bike",
+   "Rad"
+  ]
+ },
+ {
+  "id": "schwimmbad",
+  "name": "Schwimmbad",
+  "kurzname": "Schwimmbad",
+  "gruppe": "outdoor",
+  "ort": [
+   "gym",
+   "unterwegs"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [],
+  "aliases": [
+   "Pool",
+   "Hallenbad"
+  ]
+ },
+ {
+  "id": "seal-row-bank",
+  "name": "Seal-Row-Bank (erhöhte Flachbank)",
+  "kurzname": "Seal-Row-Bank",
+  "gruppe": "bank",
+  "ort": [
+   "gym"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [],
+  "aliases": [
+   "Seal Row Bench"
+  ]
+ },
+ {
+  "id": "t-bar-brustauflage-maschine",
+  "name": "T-Bar-Rudermaschine mit Brustauflage",
+  "kurzname": "T-Bar Brustauflage",
+  "gruppe": "maschine",
+  "ort": [
+   "gym"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [],
+  "aliases": [
+   "Chest-Supported T-Bar Row Machine"
+  ]
+ },
+ {
+  "id": "beinpresse-horizontal",
+  "name": "Beinpresse horizontal (sitzend)",
+  "kurzname": "Sitz-Beinpresse",
+  "gruppe": "maschine",
+  "ort": [
+   "gym"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [],
+  "aliases": [
+   "Seated Leg Press"
+  ]
+ },
+ {
+  "id": "brustpresse-iso-maschine",
+  "name": "Brustpresse iso-lateral (scheibenbeladen)",
+  "kurzname": "Brustpresse iso",
+  "gruppe": "maschine",
+  "ort": [
+   "gym"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [
+   "brustpresse-maschine"
+  ],
+  "aliases": [
+   "Iso-Lateral Chest Press",
+   "Hammer Strength"
+  ]
+ },
+ {
+  "id": "ruder-iso-maschine",
+  "name": "Rudermaschine iso-lateral (scheibenbeladen)",
+  "kurzname": "Rudern iso",
+  "gruppe": "maschine",
+  "ort": [
+   "gym"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [
+   "ruder-maschine-sitzend"
+  ],
+  "aliases": [
+   "Iso-Lateral Row",
+   "Hammer Strength Row"
+  ]
+ },
+ {
+  "id": "latzug-iso-maschine",
+  "name": "Latzug iso-lateral (scheibenbeladen)",
+  "kurzname": "Latzug iso",
+  "gruppe": "maschine",
+  "ort": [
+   "gym"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [
+   "latzug-maschine"
+  ],
+  "aliases": [
+   "Iso-Lateral Pulldown"
+  ]
+ },
+ {
+  "id": "rack-mit-klimmzugstange",
+  "name": "Power-Rack mit Klimmzugstange",
+  "kurzname": "Rack + Stange",
+  "gruppe": "stange",
+  "ort": [
+   "zuhause",
+   "gym"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [
+   "rack",
+   "klimmzugstange"
+  ],
+  "aliases": [
+   "Power Rack mit Pull-up Bar"
+  ]
+ },
+ {
+  "id": "kabelstation-latzug",
+  "name": "Kabelstation mit Latzug (Heimgerät)",
+  "kurzname": "Kabelstation",
+  "gruppe": "kabel",
+  "ort": [
+   "zuhause",
+   "gym"
+  ],
+  "standard_vorhanden": false,
+  "ersetzt": [
+   "kabelzug",
+   "latzug-maschine"
+  ],
+  "aliases": [
+   "Kabelturm mit Latzug",
+   "Home Gym Station"
+  ]
+ }
+]

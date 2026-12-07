@@ -1,0 +1,289 @@
+{
+ "brust": {
+  "name": "Brust",
+  "latein": "Pectoralis major",
+  "seite": "vorne",
+  "ansichten": [
+   "vorne"
+  ],
+  "kurz": "Brust"
+ },
+ "schulter-vorne": {
+  "name": "Vordere Schulter",
+  "latein": "Deltoideus pars clavicularis",
+  "seite": "vorne",
+  "ansichten": [
+   "vorne"
+  ],
+  "kurz": "Vordere Schulter"
+ },
+ "schulter-seite": {
+  "name": "Seitliche Schulter",
+  "latein": "Deltoideus pars acromialis",
+  "seite": "vorne",
+  "ansichten": [
+   "vorne",
+   "hinten"
+  ],
+  "kurz": "Seitl. Schulter"
+ },
+ "bizeps": {
+  "name": "Bizeps",
+  "latein": "Biceps brachii, Brachialis",
+  "seite": "vorne",
+  "ansichten": [
+   "vorne"
+  ],
+  "kurz": "Bizeps"
+ },
+ "unterarme": {
+  "name": "Unterarme",
+  "latein": "Unterarmbeuger und -strecker",
+  "seite": "vorne",
+  "ansichten": [
+   "vorne",
+   "hinten"
+  ],
+  "kurz": "Unterarme"
+ },
+ "bauch-gerade": {
+  "name": "Gerader Bauchmuskel",
+  "latein": "Rectus abdominis",
+  "seite": "vorne",
+  "ansichten": [
+   "vorne"
+  ],
+  "kurz": "Gerader Bauch"
+ },
+ "bauch-seitlich": {
+  "name": "Seitliche Bauchmuskeln",
+  "latein": "Obliquus externus/internus",
+  "seite": "vorne",
+  "ansichten": [
+   "vorne"
+  ],
+  "kurz": "Seitl. Bauch"
+ },
+ "hueftbeuger": {
+  "name": "Hüftbeuger",
+  "latein": "Iliopsoas, Rectus femoris (Hüftanteil)",
+  "seite": "vorne",
+  "ansichten": [
+   "vorne"
+  ],
+  "kurz": "Hüftbeuger"
+ },
+ "quadrizeps": {
+  "name": "Oberschenkel vorne (Quadrizeps)",
+  "latein": "Quadriceps femoris",
+  "seite": "vorne",
+  "ansichten": [
+   "vorne"
+  ],
+  "kurz": "Quadrizeps"
+ },
+ "adduktoren": {
+  "name": "Adduktoren (Innenschenkel)",
+  "latein": "Adductor longus/magnus, Gracilis",
+  "seite": "vorne",
+  "ansichten": [
+   "vorne"
+  ],
+  "kurz": "Adduktoren"
+ },
+ "schienbein": {
+  "name": "Schienbeinmuskel",
+  "latein": "Tibialis anterior",
+  "seite": "vorne",
+  "ansichten": [
+   "vorne"
+  ],
+  "kurz": "Schienbein"
+ },
+ "saegemuskel": {
+  "name": "Sägemuskel",
+  "latein": "Serratus anterior",
+  "seite": "vorne",
+  "ansichten": [
+   "vorne"
+  ],
+  "kurz": "Sägemuskel"
+ },
+ "nacken-trapez": {
+  "name": "Nacken (oberer Trapez)",
+  "latein": "Trapezius pars descendens",
+  "seite": "hinten",
+  "ansichten": [
+   "hinten",
+   "vorne"
+  ],
+  "kurz": "Nacken"
+ },
+ "schulter-hinten": {
+  "name": "Hintere Schulter",
+  "latein": "Deltoideus pars spinalis",
+  "seite": "hinten",
+  "ansichten": [
+   "hinten"
+  ],
+  "kurz": "Hintere Schulter"
+ },
+ "latissimus": {
+  "name": "Breiter Rückenmuskel (Latissimus)",
+  "latein": "Latissimus dorsi, Teres major",
+  "seite": "hinten",
+  "ansichten": [
+   "hinten"
+  ],
+  "kurz": "Latissimus"
+ },
+ "oberer-ruecken": {
+  "name": "Oberer Rücken",
+  "latein": "Rhomboiden, mittlerer/unterer Trapez, Infraspinatus",
+  "seite": "hinten",
+  "ansichten": [
+   "hinten"
+  ],
+  "kurz": "Oberer Rücken"
+ },
+ "unterer-ruecken": {
+  "name": "Unterer Rücken",
+  "latein": "Erector spinae (lumbal)",
+  "seite": "hinten",
+  "ansichten": [
+   "hinten"
+  ],
+  "kurz": "Unterer Rücken"
+ },
+ "trizeps": {
+  "name": "Trizeps",
+  "latein": "Triceps brachii",
+  "seite": "hinten",
+  "ansichten": [
+   "hinten",
+   "vorne"
+  ],
+  "kurz": "Trizeps"
+ },
+ "gesaess": {
+  "name": "Gesäß",
+  "latein": "Gluteus maximus",
+  "seite": "hinten",
+  "ansichten": [
+   "hinten"
+  ],
+  "kurz": "Gesäß"
+ },
+ "gesaess-seite": {
+  "name": "Seitliches Gesäß (Abduktoren)",
+  "latein": "Gluteus medius/minimus, TFL",
+  "seite": "hinten",
+  "ansichten": [
+   "hinten",
+   "vorne"
+  ],
+  "kurz": "Seitl. Gesäß"
+ },
+ "beinbeuger": {
+  "name": "Beinbeuger",
+  "latein": "Biceps femoris, Semitendinosus, Semimembranosus",
+  "seite": "hinten",
+  "ansichten": [
+   "hinten"
+  ],
+  "kurz": "Beinbeuger"
+ },
+ "waden": {
+  "name": "Waden",
+  "latein": "Gastrocnemius, Soleus",
+  "seite": "hinten",
+  "ansichten": [
+   "hinten",
+   "vorne"
+  ],
+  "kurz": "Waden"
+ },
+ "beckenboden": {
+  "name": "Beckenboden",
+  "latein": "Levator ani, Coccygeus",
+  "seite": "vorne",
+  "ansichten": [
+   "vorne",
+   "hinten"
+  ],
+  "kurz": "Beckenboden"
+ },
+ "fussmuskeln": {
+  "name": "Fußmuskeln",
+  "latein": "Kurze Fußmuskeln (Fußgewölbe, Zehenstrecker/-beuger)",
+  "seite": "vorne",
+  "ansichten": [
+   "vorne",
+   "hinten"
+  ],
+  "kurz": "Fußmuskeln"
+ },
+ "rotatorenmanschette-aussen": {
+  "name": "Rotatorenmanschette außen",
+  "latein": "Supraspinatus, Infraspinatus, Teres minor",
+  "seite": "hinten",
+  "ansichten": [
+   "hinten"
+  ],
+  "kurz": "Rotatoren außen"
+ },
+ "rotatorenmanschette-innen": {
+  "name": "Rotatorenmanschette innen",
+  "latein": "Subscapularis",
+  "seite": "vorne",
+  "ansichten": [
+   "vorne"
+  ],
+  "kurz": "Rotatoren innen"
+ },
+ "hueftrotatoren": {
+  "name": "Hüftrotatoren",
+  "latein": "Piriformis, Gemelli, Obturatorii, Quadratus femoris",
+  "seite": "hinten",
+  "ansichten": [
+   "hinten"
+  ],
+  "kurz": "Hüftrotatoren"
+ },
+ "bauch-tief": {
+  "name": "Querer Bauchmuskel",
+  "latein": "Transversus abdominis",
+  "seite": "vorne",
+  "ansichten": [
+   "vorne"
+  ],
+  "kurz": "Querer Bauch"
+ },
+ "zwerchfell": {
+  "name": "Zwerchfell",
+  "latein": "Diaphragma",
+  "seite": "vorne",
+  "ansichten": [
+   "vorne"
+  ],
+  "kurz": "Zwerchfell"
+ },
+ "halsbeuger": {
+  "name": "Halsbeuger",
+  "latein": "Sternocleidomastoideus, Longus colli/capitis",
+  "seite": "vorne",
+  "ansichten": [
+   "vorne"
+  ],
+  "kurz": "Halsbeuger"
+ },
+ "wadenbeinmuskeln": {
+  "name": "Wadenbeinmuskeln",
+  "latein": "Peroneus longus/brevis",
+  "seite": "vorne",
+  "ansichten": [
+   "vorne"
+  ],
+  "kurz": "Wadenbein"
+ }
+}

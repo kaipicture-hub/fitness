@@ -1,0 +1,17 @@
+{
+ "_beschreibung": "Lint-Konfiguration für data/merge.py – NICHT ausliefern (tools/ wird nie ausgeliefert). Regex-Muster, die in Übungstexten (Name, Kurzname, name_en, Aliase, Anpassungen) verboten sind.",
+ "muster_allgemein": [
+  "\\brechte[nrs]?\\b",
+  "\\blinke[nrs]?\\b",
+  "\\bgrad\\s*\\d",
+  "arthrose",
+  "kreuzband",
+  "tr(ü|ue)mmer",
+  "fraktur",
+  "\\bbruch\\b",
+  "meniskus",
+  "diagnose",
+  "\\bnutzer(in)?\\b",
+  "patient"
+ ]
+}

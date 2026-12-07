@@ -1,0 +1,986 @@
+{
+ "knie-arthrose": {
+  "typisch": {
+   "grad": "3",
+   "hocke": "halb",
+   "knien": "polster",
+   "treppe": "etwas",
+   "akut": "nein"
+  },
+  "mild": {
+   "grad": "1-2",
+   "hocke": "ja",
+   "knien": "ja",
+   "treppe": "nein",
+   "akut": "nein"
+  },
+  "streng": {
+   "grad": "4",
+   "hocke": "nein",
+   "knien": "nein",
+   "treppe": "stark",
+   "akut": "ja"
+  }
+ },
+ "kreuzbandriss": {
+  "typisch": {
+   "welches": "vorderes",
+   "operiert": "ja",
+   "zeit": "ueber-9m",
+   "wegknicken": "nie",
+   "begleit": "nein"
+  },
+  "mild": {
+   "welches": "vorderes",
+   "operiert": "ja",
+   "zeit": "ueber-9m",
+   "wegknicken": "nie",
+   "begleit": "nein"
+  },
+  "frisch": {
+   "welches": "vorderes",
+   "operiert": "ja",
+   "zeit": "unter-3m",
+   "wegknicken": "selten",
+   "begleit": "nein"
+  },
+  "hinteres": {
+   "welches": "hinteres",
+   "operiert": "nein",
+   "zeit": "3-9m",
+   "wegknicken": "selten",
+   "begleit": "nein"
+  },
+  "streng": {
+   "welches": "hinteres",
+   "operiert": "nein",
+   "zeit": "unter-3m",
+   "wegknicken": "oft",
+   "begleit": "ja"
+  }
+ },
+ "meniskus": {
+  "typisch": {
+   "art": "teilentfernt",
+   "zeit": "3-12m",
+   "symptome": "nein",
+   "tiefe": "etwas"
+  },
+  "mild": {
+   "art": "teilentfernt",
+   "zeit": "ueber-1j",
+   "symptome": "nein",
+   "tiefe": "nein"
+  },
+  "frisch-naht": {
+   "art": "naht",
+   "zeit": "unter-6w",
+   "symptome": "nein",
+   "tiefe": "etwas",
+   "belastung": "teil"
+  },
+  "naht-entlastung": {
+   "art": "naht",
+   "zeit": "unter-6w",
+   "symptome": "nein",
+   "tiefe": "etwas",
+   "belastung": "keine"
+  },
+  "streng": {
+   "art": "unklar",
+   "zeit": "unter-6w",
+   "symptome": "oft",
+   "tiefe": "ja",
+   "belastung": "unklar"
+  }
+ },
+ "patellaspitzensyndrom": {
+  "typisch": {
+   "schmerz": "mittel",
+   "dauer": "6w-3m",
+   "sprung": "etwas"
+  },
+  "mild": {
+   "schmerz": "gering",
+   "dauer": "ueber-3m",
+   "sprung": "nein"
+  },
+  "streng": {
+   "schmerz": "stark",
+   "dauer": "unter-6w",
+   "sprung": "ja"
+  }
+ },
+ "patellofemoral-schmerz": {
+  "typisch": {
+   "ausloeser": "treppe",
+   "staerke": "mittel",
+   "luxation": "nein"
+  },
+  "mild": {
+   "ausloeser": "sitzen",
+   "staerke": "gering",
+   "luxation": "nein"
+  },
+  "streng": {
+   "ausloeser": "tief",
+   "staerke": "stark",
+   "luxation": "ja"
+  }
+ },
+ "knie-tep": {
+  "typisch": {
+   "zeit": "ueber-1j",
+   "beugung": "gut",
+   "schmerz": "nein"
+  },
+  "mild": {
+   "zeit": "ueber-1j",
+   "beugung": "gut",
+   "schmerz": "nein"
+  },
+  "frisch": {
+   "zeit": "6w-3m",
+   "belastung": "voll",
+   "beugung": "mittel",
+   "schmerz": "leicht"
+  },
+  "frisch-entlastung": {
+   "zeit": "unter-6w",
+   "belastung": "keine",
+   "beugung": "mittel",
+   "schmerz": "leicht"
+  },
+  "streng": {
+   "zeit": "unter-6w",
+   "belastung": "teil",
+   "beugung": "wenig",
+   "schmerz": "deutlich"
+  }
+ },
+ "knie-sonstiges": {
+  "typisch": {
+   "ursache": "belastung",
+   "akut": "nein",
+   "wegknicken": "nie",
+   "schmerz": "mittel"
+  },
+  "mild": {
+   "ursache": "belastung",
+   "akut": "nein",
+   "wegknicken": "nie",
+   "schmerz": "gering"
+  },
+  "streng": {
+   "ursache": "verletzung",
+   "akut": "ja",
+   "wegknicken": "oft",
+   "schmerz": "stark"
+  }
+ },
+ "huefte-arthrose": {
+  "typisch": {
+   "grad": "3",
+   "socken": "muehe",
+   "schmerz": "mittel",
+   "ruhe": "nein"
+  },
+  "mild": {
+   "grad": "1-2",
+   "socken": "ja",
+   "schmerz": "gering",
+   "ruhe": "nein"
+  },
+  "streng": {
+   "grad": "4",
+   "socken": "nein",
+   "schmerz": "stark",
+   "ruhe": "ja"
+  }
+ },
+ "huefte-tep": {
+  "typisch": {
+   "zugang": "seitlich",
+   "zeit": "ueber-1j",
+   "luxation": "nein",
+   "schmerz": "nein"
+  },
+  "mild": {
+   "zugang": "vorne",
+   "zeit": "ueber-1j",
+   "luxation": "nein",
+   "schmerz": "nein"
+  },
+  "frisch-hinten": {
+   "zugang": "hinten",
+   "zeit": "6w-3m",
+   "belastung": "voll",
+   "luxation": "nein",
+   "schmerz": "leicht"
+  },
+  "frisch-vorne": {
+   "zugang": "vorne",
+   "zeit": "unter-6w",
+   "belastung": "voll",
+   "luxation": "nein",
+   "schmerz": "leicht"
+  },
+  "streng": {
+   "zugang": "unklar",
+   "zeit": "unter-6w",
+   "belastung": "teil",
+   "luxation": "ja",
+   "schmerz": "deutlich"
+  }
+ },
+ "huefte-impingement": {
+  "typisch": {
+   "art": "fai",
+   "tiefe": "etwas",
+   "klick": "nein"
+  },
+  "mild": {
+   "art": "fai",
+   "tiefe": "nein",
+   "klick": "nein"
+  },
+  "frisch-op": {
+   "art": "op",
+   "zeit": "unter-3m",
+   "tiefe": "etwas",
+   "klick": "nein"
+  },
+  "streng": {
+   "art": "labrum",
+   "tiefe": "ja",
+   "klick": "oft"
+  }
+ },
+ "huefte-sonstiges": {
+  "typisch": {
+   "ort": "seitlich",
+   "ursache": "belastung",
+   "schmerz": "mittel",
+   "akut": "ja"
+  },
+  "mild": {
+   "ort": "leiste",
+   "ursache": "belastung",
+   "schmerz": "gering",
+   "akut": "ja"
+  },
+  "streng": {
+   "ort": "leiste",
+   "ursache": "verletzung",
+   "schmerz": "stark",
+   "akut": "nein"
+  },
+  "bruch-frisch": {
+   "ort": "leiste",
+   "ursache": "bruch",
+   "zeit": "unter-3m",
+   "belastung": "teil",
+   "schmerz": "mittel",
+   "akut": "ja"
+  }
+ },
+ "sprunggelenk-fraktur": {
+  "typisch": {
+   "zeit": "ueber-1j",
+   "belastung": "voll",
+   "beugung": "etwas",
+   "zehenstand": "beidbeinig",
+   "stabil": "wackelig",
+   "schmerz": "nein"
+  },
+  "mild": {
+   "zeit": "ueber-1j",
+   "belastung": "voll",
+   "beugung": "ja",
+   "zehenstand": "einbeinig",
+   "stabil": "ja",
+   "schmerz": "nein"
+  },
+  "teilbelastung": {
+   "zeit": "unter-6w",
+   "belastung": "teil"
+  },
+  "gips": {
+   "zeit": "unter-6w",
+   "belastung": "keine"
+  },
+  "streng": {
+   "zeit": "6w-3m",
+   "belastung": "voll",
+   "beugung": "deutlich",
+   "zehenstand": "nein",
+   "stabil": "nein",
+   "schmerz": "deutlich"
+  }
+ },
+ "sprunggelenk-bandverletzung": {
+  "typisch": {
+   "art": "wiederholt",
+   "zeit": "ueber-1j",
+   "stabil": "wackelig",
+   "schmerz": "nein"
+  },
+  "mild": {
+   "art": "wiederholt",
+   "zeit": "ueber-1j",
+   "stabil": "ja",
+   "schmerz": "nein"
+  },
+  "frisch": {
+   "art": "akut",
+   "zeit": "unter-6w",
+   "belastung": "voll",
+   "stabil": "wackelig",
+   "schmerz": "leicht"
+  },
+  "streng": {
+   "art": "op",
+   "zeit": "unter-6w",
+   "belastung": "teil",
+   "stabil": "nein",
+   "schmerz": "deutlich"
+  }
+ },
+ "achillessehne": {
+  "typisch": {
+   "art": "reizung",
+   "zeit": "3-12m",
+   "schmerz": "mittel",
+   "zehenstand": "kaum"
+  },
+  "mild": {
+   "art": "reizung",
+   "zeit": "ueber-1j",
+   "schmerz": "gering",
+   "zehenstand": "ja"
+  },
+  "riss-frueh": {
+   "art": "riss",
+   "zeit": "unter-6w",
+   "belastung": "teil",
+   "schmerz": "mittel",
+   "zehenstand": "nein"
+  },
+  "riss-spaet": {
+   "art": "riss",
+   "zeit": "ueber-1j",
+   "schmerz": "gering",
+   "zehenstand": "kaum"
+  },
+  "streng": {
+   "art": "riss",
+   "zeit": "unter-6w",
+   "belastung": "keine",
+   "schmerz": "stark",
+   "zehenstand": "nein"
+  }
+ },
+ "plantarfasziitis": {
+  "typisch": {
+   "schmerz": "mittel",
+   "dauer": "unter-3m",
+   "lauf": "etwas"
+  },
+  "mild": {
+   "schmerz": "gering",
+   "dauer": "ueber-3m",
+   "lauf": "nein"
+  },
+  "streng": {
+   "schmerz": "stark",
+   "dauer": "ueber-3m",
+   "lauf": "ja"
+  }
+ },
+ "teilbelastung-bein": {
+  "typisch": {
+   "belastung": "teil",
+   "zeit": "unter-6w",
+   "stuetzen": "ja"
+  },
+  "mild": {
+   "belastung": "teil",
+   "zeit": "ueber-3m",
+   "stuetzen": "nein"
+  },
+  "streng": {
+   "belastung": "keine",
+   "zeit": "unter-6w",
+   "stuetzen": "ja"
+  }
+ },
+ "fuss-sonstiges": {
+  "typisch": {
+   "ort": "vorfuss",
+   "ursache": "belastung",
+   "schmerz": "mittel",
+   "akut": "nein"
+  },
+  "mild": {
+   "ort": "vorfuss",
+   "ursache": "belastung",
+   "schmerz": "gering",
+   "akut": "nein"
+  },
+  "streng": {
+   "ort": "sprunggelenk",
+   "ursache": "verletzung",
+   "schmerz": "stark",
+   "akut": "ja"
+  }
+ },
+ "bandscheibenvorfall-lws": {
+  "typisch": {
+   "zeit": "ueber-3m",
+   "ausstrahlung": "oberschenkel",
+   "ausfaelle": "nein",
+   "richtung": "vorbeugen",
+   "op": "nein"
+  },
+  "mild": {
+   "zeit": "ueber-3m",
+   "ausstrahlung": "nein",
+   "ausfaelle": "nein",
+   "richtung": "vorbeugen",
+   "op": "nein"
+  },
+  "akut": {
+   "zeit": "unter-6w",
+   "ausstrahlung": "unterschenkel",
+   "ausfaelle": "nein",
+   "richtung": "vorbeugen",
+   "op": "nein"
+  },
+  "streng": {
+   "zeit": "unter-6w",
+   "ausstrahlung": "unterschenkel",
+   "ausfaelle": "ja",
+   "richtung": "beides",
+   "op": "ja"
+  }
+ },
+ "bandscheibenvorfall-hws": {
+  "typisch": {
+   "art": "verspannung",
+   "zeit": "ueber-6w",
+   "ausstrahlung": "nein",
+   "ausfaelle": "nein"
+  },
+  "mild": {
+   "art": "verspannung",
+   "zeit": "ueber-6w",
+   "ausstrahlung": "nein",
+   "ausfaelle": "nein"
+  },
+  "vorfall": {
+   "art": "vorfall",
+   "zeit": "ueber-6w",
+   "ausstrahlung": "arm",
+   "ausfaelle": "nein"
+  },
+  "streng": {
+   "art": "vorfall",
+   "zeit": "unter-6w",
+   "ausstrahlung": "arm",
+   "ausfaelle": "ja"
+  }
+ },
+ "spinalkanalstenose": {
+  "typisch": {
+   "gehstrecke": "200m-1km",
+   "ausfaelle": "nein",
+   "besser": "ja",
+   "op": "nein"
+  },
+  "mild": {
+   "gehstrecke": "ueber-1km",
+   "ausfaelle": "nein",
+   "besser": "ja",
+   "op": "nein"
+  },
+  "streng": {
+   "gehstrecke": "unter-200m",
+   "ausfaelle": "ja",
+   "besser": "nein",
+   "op": "ja-frisch"
+  }
+ },
+ "spondylolisthese": {
+  "typisch": {
+   "grad": "1",
+   "op": "nein",
+   "schmerz": "mittel",
+   "ausfaelle": "nein"
+  },
+  "mild": {
+   "grad": "1",
+   "op": "nein",
+   "schmerz": "gering",
+   "ausfaelle": "nein"
+  },
+  "streng": {
+   "grad": "3-4",
+   "op": "ja-frisch",
+   "schmerz": "stark",
+   "ausfaelle": "ja"
+  }
+ },
+ "rueckenschmerzen-unspezifisch": {
+  "typisch": {
+   "dauer": "ueber-3m",
+   "staerke": "mittel",
+   "ausstrahlung": "nein",
+   "richtung": "vorbeugen"
+  },
+  "mild": {
+   "dauer": "ueber-3m",
+   "staerke": "gering",
+   "ausstrahlung": "nein",
+   "richtung": "keine"
+  },
+  "streng": {
+   "dauer": "unter-6w",
+   "staerke": "stark",
+   "ausstrahlung": "unterschenkel",
+   "richtung": "vorbeugen"
+  }
+ },
+ "osteoporose": {
+  "typisch": {
+   "stufe": "ohne-bruch",
+   "sturz": "nein",
+   "schmerz": "nein"
+  },
+  "mild": {
+   "stufe": "osteopenie",
+   "sturz": "nein",
+   "schmerz": "nein"
+  },
+  "streng": {
+   "stufe": "mit-bruch",
+   "sturz": "ja",
+   "schmerz": "deutlich"
+  }
+ },
+ "schulter-impingement": {
+  "typisch": {
+   "bogen": "ja",
+   "ueberkopf": "schmerz",
+   "nachts": "nein",
+   "staerke": "mittel",
+   "op": "nein"
+  },
+  "mild": {
+   "bogen": "nein",
+   "ueberkopf": "ja",
+   "nachts": "nein",
+   "staerke": "gering",
+   "op": "nein"
+  },
+  "streng": {
+   "bogen": "ja",
+   "ueberkopf": "nein",
+   "nachts": "ja",
+   "staerke": "stark",
+   "op": "ja-frisch"
+  }
+ },
+ "rotatorenmanschette": {
+  "typisch": {
+   "art": "reizung",
+   "zeit": "ueber-6m",
+   "kraft": "muehe",
+   "schmerz": "mittel"
+  },
+  "mild": {
+   "art": "reizung",
+   "zeit": "ueber-6m",
+   "kraft": "ja",
+   "schmerz": "gering"
+  },
+  "op-frisch": {
+   "art": "op",
+   "zeit": "unter-6w",
+   "kraft": "nein",
+   "schmerz": "mittel"
+  },
+  "op-mittel": {
+   "art": "op",
+   "zeit": "6w-3m",
+   "kraft": "muehe",
+   "schmerz": "mittel"
+  },
+  "streng": {
+   "art": "riss",
+   "zeit": "unter-6w",
+   "kraft": "nein",
+   "schmerz": "stark"
+  }
+ },
+ "schulter-instabilitaet": {
+  "typisch": {
+   "richtung": "vorne",
+   "art": "einmal",
+   "zeit": "ueber-6m",
+   "angst": "manchmal"
+  },
+  "mild": {
+   "richtung": "vorne",
+   "art": "einmal",
+   "zeit": "ueber-6m",
+   "angst": "nein"
+  },
+  "frisch": {
+   "richtung": "vorne",
+   "art": "op",
+   "zeit": "unter-3m",
+   "angst": "nein"
+  },
+  "streng": {
+   "richtung": "mehrere",
+   "art": "mehrfach",
+   "zeit": "unter-3m",
+   "angst": "oft"
+  }
+ },
+ "frozen-shoulder": {
+  "typisch": {
+   "phase": "steif",
+   "ueberkopf": "teilweise",
+   "nachts": "nein"
+  },
+  "mild": {
+   "phase": "auftau",
+   "ueberkopf": "ja",
+   "nachts": "nein"
+  },
+  "streng": {
+   "phase": "schmerz",
+   "ueberkopf": "nein",
+   "nachts": "ja"
+  }
+ },
+ "ac-gelenk": {
+  "typisch": {
+   "ursache": "verschleiss",
+   "schmerz": "mittel"
+  },
+  "mild": {
+   "ursache": "verschleiss",
+   "schmerz": "gering"
+  },
+  "frisch": {
+   "ursache": "verletzung",
+   "grad": "leicht",
+   "zeit": "unter-3m",
+   "schmerz": "mittel"
+  },
+  "streng": {
+   "ursache": "verletzung",
+   "grad": "schwer",
+   "zeit": "unter-3m",
+   "schmerz": "stark"
+  },
+  "bruch-frisch": {
+   "ursache": "bruch",
+   "zeit": "unter-3m",
+   "schmerz": "mittel"
+  }
+ },
+ "schulter-sonstiges": {
+  "typisch": {
+   "ausloeser": "heben",
+   "staerke": "mittel",
+   "kraft": "ja"
+  },
+  "mild": {
+   "ausloeser": "druecken",
+   "staerke": "gering",
+   "kraft": "ja"
+  },
+  "streng": {
+   "ausloeser": "sturz",
+   "staerke": "stark",
+   "kraft": "nein"
+  }
+ },
+ "tennis-golferarm": {
+  "typisch": {
+   "seite": "aussen",
+   "staerke": "mittel",
+   "dauer": "ueber-6w",
+   "greifen": "etwas"
+  },
+  "mild": {
+   "seite": "aussen",
+   "staerke": "gering",
+   "dauer": "ueber-6w",
+   "greifen": "nein"
+  },
+  "streng": {
+   "seite": "innen",
+   "staerke": "stark",
+   "dauer": "unter-6w",
+   "greifen": "ja"
+  }
+ },
+ "karpaltunnel": {
+  "typisch": {
+   "symptome": "kribbeln",
+   "op": "nein",
+   "schiene": "ja",
+   "staerke": "mittel"
+  },
+  "mild": {
+   "symptome": "kribbeln",
+   "op": "nein",
+   "schiene": "nein",
+   "staerke": "gering"
+  },
+  "streng": {
+   "symptome": "kraft",
+   "op": "ja-frisch",
+   "schiene": "ja",
+   "staerke": "stark"
+  }
+ },
+ "handgelenk": {
+  "typisch": {
+   "art": "zerrung",
+   "zeit": "ueber-3m",
+   "stuetz": "etwas"
+  },
+  "mild": {
+   "art": "zerrung",
+   "zeit": "ueber-3m",
+   "stuetz": "ja"
+  },
+  "gips": {
+   "art": "bruch",
+   "zeit": "unter-6w",
+   "gips": "ja",
+   "stuetz": "nein"
+  },
+  "streng": {
+   "art": "bruch",
+   "zeit": "unter-6w",
+   "gips": "ja",
+   "stuetz": "nein"
+  }
+ },
+ "bluthochdruck": {
+  "typisch": {
+   "werte": "unter-140",
+   "eingestellt": "ja",
+   "betablocker": "nein"
+  },
+  "mild": {
+   "werte": "unter-140",
+   "eingestellt": "ja",
+   "betablocker": "nein"
+  },
+  "mittel": {
+   "werte": "140-159",
+   "eingestellt": "teilweise",
+   "betablocker": "nein"
+  },
+  "streng": {
+   "werte": "ab-180",
+   "eingestellt": "teilweise",
+   "betablocker": "ja"
+  }
+ },
+ "khk": {
+  "typisch": {
+   "freigabe": "ja",
+   "ereignis": "ueber-1j",
+   "angina": "nie",
+   "belastbar": "gut",
+   "betablocker": "ja"
+  },
+  "mild": {
+   "freigabe": "ja",
+   "ereignis": "ueber-1j",
+   "angina": "nie",
+   "belastbar": "gut",
+   "betablocker": "nein"
+  },
+  "mittel": {
+   "freigabe": "ja",
+   "ereignis": "3-12m",
+   "angina": "manchmal",
+   "belastbar": "maessig",
+   "betablocker": "ja"
+  },
+  "bypass-frisch": {
+   "freigabe": "ja",
+   "ereignis": "unter-3m",
+   "brustbein": "ja",
+   "angina": "nie",
+   "belastbar": "maessig",
+   "betablocker": "ja"
+  },
+  "stent-frisch": {
+   "freigabe": "ja",
+   "ereignis": "unter-3m",
+   "brustbein": "nein",
+   "angina": "nie",
+   "belastbar": "maessig",
+   "betablocker": "ja"
+  },
+  "streng": {
+   "freigabe": "nein",
+   "ereignis": "unter-3m",
+   "angina": "oft",
+   "belastbar": "gering",
+   "betablocker": "ja"
+  }
+ },
+ "herz-kreislauf-sonstiges": {
+  "typisch": {
+   "art": "rhythmus",
+   "freigabe": "ja",
+   "beschwerden": "nie",
+   "geraet": "nein"
+  },
+  "schrittmacher-frisch": {
+   "art": "rhythmus",
+   "freigabe": "ja",
+   "beschwerden": "nie",
+   "geraet": "ja"
+  },
+  "mild": {
+   "art": "niedrig",
+   "freigabe": "ja",
+   "beschwerden": "nie"
+  },
+  "streng": {
+   "art": "schwaeche",
+   "freigabe": "nein",
+   "beschwerden": "oft"
+  }
+ },
+ "schwangerschaft": {
+  "typisch": {
+   "zeit": "t2",
+   "komplikation": "nein",
+   "gewohnt": "ja"
+  },
+  "mild": {
+   "zeit": "t1",
+   "komplikation": "nein",
+   "gewohnt": "ja"
+  },
+  "t3": {
+   "zeit": "t3",
+   "komplikation": "nein",
+   "gewohnt": "ja"
+  },
+  "wochenbett": {
+   "zeit": "wochenbett",
+   "komplikation": "nein",
+   "gewohnt": "nein"
+  },
+  "streng": {
+   "zeit": "t3",
+   "komplikation": "ja",
+   "gewohnt": "nein"
+  }
+ },
+ "rektusdiastase": {
+  "typisch": {
+   "breite": "mittel",
+   "doming": "nein",
+   "op": "nein"
+  },
+  "mild": {
+   "breite": "klein",
+   "doming": "nein",
+   "op": "nein"
+  },
+  "streng": {
+   "breite": "gross",
+   "doming": "ja",
+   "op": "ja"
+  }
+ },
+ "beckenboden-schwaeche": {
+  "typisch": {
+   "symptom": "stress",
+   "staerke": "mittel",
+   "op": "nein"
+  },
+  "mild": {
+   "symptom": "stress",
+   "staerke": "gering",
+   "op": "nein"
+  },
+  "streng": {
+   "symptom": "senkung",
+   "staerke": "stark",
+   "op": "ja"
+  }
+ },
+ "uebergewicht": {
+  "typisch": {
+   "grad": "deutlich",
+   "gelenke": "etwas",
+   "boden": "ja",
+   "luft": "nein"
+  },
+  "mild": {
+   "grad": "leicht",
+   "gelenke": "nein",
+   "boden": "ja",
+   "luft": "nein"
+  },
+  "streng": {
+   "grad": "stark",
+   "gelenke": "ja",
+   "boden": "nein",
+   "luft": "ja"
+  }
+ },
+ "schwindel-gleichgewicht": {
+  "typisch": {
+   "art": "lage",
+   "abgeklaert": "ja",
+   "sturz": "nein"
+  },
+  "mild": {
+   "art": "lage",
+   "abgeklaert": "ja",
+   "sturz": "nein"
+  },
+  "streng": {
+   "art": "dauer",
+   "abgeklaert": "nein",
+   "sturz": "ja"
+  }
+ },
+ "asthma": {
+  "typisch": {
+   "art": "asthma",
+   "kontrolle": "gut",
+   "anstrengung": "manchmal",
+   "spray": "ja"
+  },
+  "mild": {
+   "art": "asthma",
+   "kontrolle": "gut",
+   "anstrengung": "nein",
+   "spray": "ja"
+  },
+  "streng": {
+   "art": "copd",
+   "kontrolle": "schlecht",
+   "anstrengung": "oft",
+   "spray": "keins"
+  }
+ }
+}

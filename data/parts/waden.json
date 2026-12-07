@@ -1,0 +1,1619 @@
+[
+ {
+  "id": "wadenheben",
+  "name": "Wadenheben (stehend)",
+  "kurzname": "Wadenheben (stehend)",
+  "name_en": "Standing Calf Raise",
+  "aliases": [
+   "Calf Raises",
+   "Zehenstand",
+   "Calf Raise"
+  ],
+  "category": "waden",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "wadenheben",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": [
+    "wadenheben-stufe"
+   ]
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "plantarflexion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "waden"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": 1.0,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "sprunggelenk-streckung": 2,
+   "fuss-stabilitaet": 1,
+   "fuss-belastung": 2
+  },
+  "anpassungen": [
+   {
+    "id": "halt",
+    "text": "Mit einer Hand an Wand oder Geländer festhalten.",
+    "aendert": {
+     "fuss-stabilitaet": 0
+    }
+   }
+  ],
+  "wger_id": 1243,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "wadenheben-einbeinig",
+  "name": "Wadenheben (einbeinig)",
+  "kurzname": "Wadenheben (einbeinig)",
+  "name_en": "Single-Leg Calf Raise",
+  "aliases": [
+   "Single-Leg Calf Raise",
+   "Einbeiniges Wadenheben"
+  ],
+  "category": "waden",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "wadenheben",
+  "variant_of": "wadenheben",
+  "progression": {
+   "vorher": [
+    "wadenheben-stufe"
+   ],
+   "nachher": []
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "plantarflexion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "waden"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": 1.0,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "sprunggelenk-streckung": 3,
+   "fuss-stabilitaet": 2,
+   "balance-sturz": 1,
+   "fuss-belastung": 3
+  },
+  "anpassungen": [],
+  "wger_id": 702,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "wadenheben-stufe",
+  "name": "Wadenheben (Stufe)",
+  "kurzname": "Wadenheben (Stufe)",
+  "name_en": "Calf Raise on a Step",
+  "aliases": [
+   "Calf Raise on Step",
+   "Wadenheben an der Treppe",
+   "Wadenheben auf der Stufe"
+  ],
+  "category": "waden",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "wadenheben",
+  "variant_of": null,
+  "progression": {
+   "vorher": [
+    "wadenheben"
+   ],
+   "nachher": [
+    "wadenheben-einbeinig"
+   ]
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "step-box",
+    "treppe"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "plantarflexion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "waden"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "sprunggelenk-beugung": 3,
+   "sprunggelenk-streckung": 2,
+   "fuss-stabilitaet": 1,
+   "balance-sturz": 1,
+   "fuss-belastung": 2
+  },
+  "anpassungen": [
+   {
+    "id": "eben",
+    "text": "Auf ebenem Boden statt an der Stufe ausführen.",
+    "aendert": {
+     "sprunggelenk-beugung": 1
+    }
+   }
+  ],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "wadenheben-exzentrisch",
+  "name": "Wadenheben exzentrisch (Stufe)",
+  "kurzname": "Wadenheben exzentrisch",
+  "name_en": "Eccentric Heel Drop",
+  "aliases": [
+   "Eccentric Calf Raise",
+   "Alfredson",
+   "Exzentrisches Wadenheben an der Stufe",
+   "Alfredson-Protokoll",
+   "Heel Drop"
+  ],
+  "category": "waden",
+  "typ": "reha",
+  "prioritaet": 2,
+  "familie": "wadenheben",
+  "variant_of": "wadenheben-stufe",
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "step-box",
+    "treppe"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "plantarflexion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "waden"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": 1.0,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 2.3,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "sprunggelenk-beugung": 3,
+   "sprunggelenk-streckung": 3,
+   "fuss-stabilitaet": 2,
+   "balance-sturz": 1,
+   "fuss-belastung": 3
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kh-wadenheben",
+  "name": "Wadenheben (Kurzhantel)",
+  "kurzname": "Wadenheben (Kurzhantel)",
+  "name_en": "Dumbbell Calf Raise",
+  "aliases": [
+   "Dumbbell Calf Raise",
+   "KH Wadenheben",
+   "Wadenheben mit Kurzhanteln"
+  ],
+  "category": "waden",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "wadenheben",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "kurzhanteln"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "plantarflexion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "waden"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "pro-hand",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.0,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "sprunggelenk-streckung": 3,
+   "fuss-stabilitaet": 1,
+   "fuss-belastung": 2,
+   "griff": 1,
+   "wirbelsaeule-axial": 1
+  },
+  "anpassungen": [],
+  "wger_id": 2661,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kh-wadenheben-einbeinig",
+  "name": "Wadenheben (Kurzhantel, einbeinig)",
+  "kurzname": "Wadenheben (KH, einbeinig)",
+  "name_en": "Single-Leg Dumbbell Calf Raise",
+  "aliases": [
+   "Single-Leg Dumbbell Calf Raise",
+   "KH Wadenheben einbeinig",
+   "Einbeiniges Wadenheben mit Kurzhantel"
+  ],
+  "category": "waden",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "wadenheben",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "kurzhanteln"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "plantarflexion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "waden"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.0,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "sprunggelenk-streckung": 3,
+   "fuss-stabilitaet": 2,
+   "balance-sturz": 1,
+   "fuss-belastung": 3,
+   "griff": 1,
+   "wirbelsaeule-axial": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kb-wadenheben-einbeinig",
+  "name": "Wadenheben (Kettlebell, einbeinig)",
+  "kurzname": "Wadenheben (KB, einbeinig)",
+  "name_en": "Single-Leg Kettlebell Calf Raise",
+  "aliases": [
+   "Kettlebell Calf Raise",
+   "KB Wadenheben",
+   "Einbeiniges Wadenheben mit Kettlebell"
+  ],
+  "category": "waden",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "wadenheben",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "kettlebell"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "plantarflexion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "waden"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 4.0,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "sprunggelenk-streckung": 3,
+   "fuss-stabilitaet": 2,
+   "balance-sturz": 1,
+   "fuss-belastung": 3,
+   "griff": 1,
+   "wirbelsaeule-axial": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "lh-wadenheben",
+  "name": "Wadenheben (Langhantel)",
+  "kurzname": "Wadenheben (Langhantel)",
+  "name_en": "Barbell Standing Calf Raise",
+  "aliases": [
+   "Barbell Calf Raise",
+   "LH Wadenheben",
+   "Langhantel-Wadenheben stehend"
+  ],
+  "category": "waden",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "wadenheben",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "langhantel"
+   ],
+   [
+    "rack"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "plantarflexion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "waden"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "stange+scheiben",
+  "stangengewicht_kg": 20,
+  "gewicht_schritt_kg": 2.5,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "sprunggelenk-streckung": 3,
+   "fuss-stabilitaet": 1,
+   "balance-sturz": 1,
+   "fuss-belastung": 3,
+   "wirbelsaeule-axial": 3,
+   "pressatmung": 2,
+   "bauchdruck": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "mp-wadenheben",
+  "name": "Wadenheben (Multipresse)",
+  "kurzname": "Wadenheben (Multipresse)",
+  "name_en": "Smith Machine Calf Raise",
+  "aliases": [
+   "Smith Machine Calf Raise",
+   "Multipresse Wadenheben",
+   "Wadenheben an der Multipresse"
+  ],
+  "category": "waden",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "wadenheben",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "multipresse"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "plantarflexion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "waden"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "stange+scheiben",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "sprunggelenk-streckung": 3,
+   "fuss-stabilitaet": 1,
+   "fuss-belastung": 3,
+   "wirbelsaeule-axial": 3,
+   "pressatmung": 1,
+   "bauchdruck": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "wadenmaschine-stehend",
+  "name": "Wadenheben (Maschine, stehend)",
+  "kurzname": "Wadenmaschine stehend",
+  "name_en": "Standing Calf Raise Machine",
+  "aliases": [
+   "Standing Calf Raise Machine",
+   "Wadenmaschine"
+  ],
+  "category": "waden",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "wadenheben",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "wadenmaschine-stehend"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "plantarflexion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "waden"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 5.0,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "sprunggelenk-streckung": 3,
+   "fuss-stabilitaet": 1,
+   "fuss-belastung": 3,
+   "wirbelsaeule-axial": 2,
+   "pressatmung": 1
+  },
+  "anpassungen": [],
+  "wger_id": 622,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "beinpresse-wadendruecken",
+  "name": "Wadendrücken (Beinpresse)",
+  "kurzname": "Wadendrücken (Beinpresse)",
+  "name_en": "Leg Press Calf Raise",
+  "aliases": [
+   "Leg Press Calf Raise",
+   "Calf Press",
+   "Wadendrücken an der Beinpresse"
+  ],
+  "category": "waden",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "wadenheben",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "beinpresse",
+    "beinpresse-horizontal"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "plantarflexion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "waden"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 5.0,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "sprunggelenk-streckung": 3,
+   "hueft-beugung-tief": 1,
+   "rueckenlage": 1,
+   "pressatmung": 1,
+   "fuss-belastung": 2,
+   "wirbelsaeule-beugung": 1
+  },
+  "anpassungen": [],
+  "wger_id": 146,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "wadenmaschine-sitzend",
+  "name": "Wadenheben (Maschine, sitzend)",
+  "kurzname": "Wadenmaschine sitzend",
+  "name_en": "Seated Calf Raise Machine",
+  "aliases": [
+   "Seated Calf Raise",
+   "Soleus-Maschine"
+  ],
+  "category": "waden",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "wadenheben-sitzend",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "wadenmaschine-sitzend"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "plantarflexion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "waden"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 5.0,
+  "met": 2.5,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "sprunggelenk-streckung": 3,
+   "sprunggelenk-beugung": 2,
+   "fuss-belastung": 2
+  },
+  "anpassungen": [],
+  "wger_id": 590,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kh-wadenheben-sitzend",
+  "name": "Wadenheben (Kurzhantel, sitzend)",
+  "kurzname": "Wadenheben sitzend (KH)",
+  "name_en": "Seated Dumbbell Calf Raise",
+  "aliases": [
+   "Seated Dumbbell Calf Raise",
+   "Sitzendes Wadenheben",
+   "Wadenheben sitzend mit Kurzhanteln"
+  ],
+  "category": "waden",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "wadenheben-sitzend",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "kurzhanteln"
+   ],
+   [
+    "hantelbank",
+    "stuhl",
+    "step-box"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "plantarflexion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "waden"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.0,
+  "met": 2.5,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "sprunggelenk-streckung": 3,
+   "sprunggelenk-beugung": 2,
+   "fuss-belastung": 1,
+   "griff": 1
+  },
+  "anpassungen": [],
+  "wger_id": 1620,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "wadenheben-gebeugt",
+  "name": "Wadenheben (Knie gebeugt, Soleus)",
+  "kurzname": "Wadenheben (Soleus)",
+  "name_en": "Bent-Knee Calf Raise (Soleus)",
+  "aliases": [
+   "Bent-Knee Calf Raise",
+   "Soleus Raise"
+  ],
+  "category": "waden",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "wadenheben-sitzend",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "wand"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "plantarflexion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "waden"
+   ],
+   "secondary": [
+    "quadrizeps"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.5,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "sprunggelenk-streckung": 2,
+   "knie-beugung-tief": 1,
+   "knie-last": 2,
+   "sprunggelenk-beugung": 1,
+   "fuss-stabilitaet": 1,
+   "fuss-belastung": 2,
+   "pressatmung": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "band-wadendruecken",
+  "name": "Wadendrücken (Band, sitzend)",
+  "kurzname": "Wadendrücken (Band)",
+  "name_en": "Band Plantar Flexion",
+  "aliases": [
+   "Band Plantar Flexion",
+   "Band Calf Press"
+  ],
+  "category": "waden",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "wadenheben-sitzend",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "band-tube",
+    "band-loop"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": true,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "plantarflexion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "waden"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.5,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "sprunggelenk-streckung": 2,
+   "fuss-belastung": 1
+  },
+  "anpassungen": [],
+  "wger_id": 1242,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "zehenspitzengang",
+  "name": "Zehenspitzengang",
+  "kurzname": "Zehenspitzengang",
+  "name_en": "Toe Walk",
+  "aliases": [
+   "Toe Walk",
+   "Zehengang"
+  ],
+  "category": "waden",
+  "typ": "reha",
+  "prioritaet": 3,
+  "familie": "gangschule",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "plantarflexion",
+   "lokomotion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "waden"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.5,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "sprunggelenk-streckung": 1,
+   "fuss-stabilitaet": 1,
+   "balance-sturz": 1,
+   "fuss-belastung": 3
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "fersengang",
+  "name": "Fersengang",
+  "kurzname": "Fersengang",
+  "name_en": "Heel Walk",
+  "aliases": [
+   "Heel Walk",
+   "Hackengang"
+  ],
+  "category": "waden",
+  "typ": "reha",
+  "prioritaet": 3,
+  "familie": "gangschule",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "dorsalflexion",
+   "lokomotion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "schienbein"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.5,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "sprunggelenk-beugung": 2,
+   "fuss-stabilitaet": 1,
+   "balance-sturz": 1,
+   "fuss-belastung": 3
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "tibialis-heben",
+  "name": "Tibialis Raise (Wand)",
+  "kurzname": "Tibialis Raise",
+  "name_en": "Tibialis Raise",
+  "aliases": [
+   "Schienbeinheben",
+   "Tibialis Raises",
+   "Tib Raise"
+  ],
+  "category": "waden",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "tibialis",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "wand"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "dorsalflexion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "schienbein"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.3,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "sprunggelenk-beugung": 2,
+   "fuss-belastung": 2,
+   "fuss-stabilitaet": 1
+  },
+  "anpassungen": [],
+  "wger_id": 1200,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "band-dorsalflexion",
+  "name": "Dorsalflexion (Band)",
+  "kurzname": "Dorsalflexion (Band)",
+  "name_en": "Band Dorsiflexion",
+  "aliases": [
+   "Band Dorsiflexion",
+   "Fußheben Band"
+  ],
+  "category": "waden",
+  "typ": "reha",
+  "prioritaet": 3,
+  "familie": "tibialis",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "band-tube",
+    "band-loop"
+   ],
+   [
+    "tueranker",
+    "rack",
+    "tisch"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": true,
+   "moebel_last": true
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": true,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "dorsalflexion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "schienbein"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.3,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "sprunggelenk-beugung": 2,
+   "fuss-belastung": 1
+  },
+  "anpassungen": [],
+  "wger_id": 1241,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "band-eversion",
+  "name": "Fuß-Eversion (Band)",
+  "kurzname": "Fuß-Eversion (Band)",
+  "name_en": "Band Ankle Eversion",
+  "aliases": [
+   "Ankle Eversion",
+   "Fuß nach außen",
+   "Pronation gegen Band"
+  ],
+  "category": "waden",
+  "typ": "reha",
+  "prioritaet": 3,
+  "familie": "fuss-stabilisation",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "band-tube",
+    "band-loop"
+   ],
+   [
+    "tueranker",
+    "rack",
+    "tisch"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": true,
+   "moebel_last": true
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": true,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "fuss-eversion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "schienbein"
+   ],
+   "secondary": [
+    "waden"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 1.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "fuss-belastung": 1,
+   "fuss-seitkippung": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "band-inversion",
+  "name": "Fuß-Inversion (Band)",
+  "kurzname": "Fuß-Inversion (Band)",
+  "name_en": "Band Ankle Inversion",
+  "aliases": [
+   "Ankle Inversion",
+   "Fuß nach innen",
+   "Supination gegen Band"
+  ],
+  "category": "waden",
+  "typ": "reha",
+  "prioritaet": 3,
+  "familie": "fuss-stabilisation",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "band-tube",
+    "band-loop"
+   ],
+   [
+    "tueranker",
+    "rack",
+    "tisch"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": true,
+   "moebel_last": true
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": true,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "fuss-inversion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "schienbein",
+    "waden"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 1.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "fuss-belastung": 1,
+   "fuss-seitkippung": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kurzer-fuss",
+  "name": "Kurzer Fuß",
+  "kurzname": "Kurzer Fuß",
+  "name_en": "Short Foot Exercise",
+  "aliases": [
+   "Short Foot",
+   "Fußgewölbe aktivieren",
+   "Fußgewölbe-Training"
+  ],
+  "category": "waden",
+  "typ": "reha",
+  "prioritaet": 3,
+  "familie": "fuss-stabilisation",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "fuss-stabilisation"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "fussmuskeln"
+   ],
+   "secondary": [
+    "schienbein",
+    "waden"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 1.5,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "fuss-belastung": 1,
+   "fuss-stabilitaet": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "pogo-spruenge",
+  "name": "Pogo-Sprünge",
+  "kurzname": "Pogo-Sprünge",
+  "name_en": "Pogo Hops",
+  "aliases": [
+   "Pogo Jumps",
+   "Pogos",
+   "Sprunggelenk-Sprünge",
+   "Fußgelenksprünge"
+  ],
+  "category": "waden",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "sprung",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": false,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "sprung",
+  "bewegung": [
+   "plantarflexion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "waden"
+   ],
+   "secondary": [
+    "schienbein",
+    "quadrizeps"
+   ]
+  },
+  "koerpergewicht_anteil": 1.0,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 8.0,
+  "sek_pro_wdh": 2,
+  "belastung": {
+   "stoss": 2,
+   "knie-last": 1,
+   "sprunggelenk-streckung": 2,
+   "zehen-streckung": 2,
+   "fuss-stabilitaet": 1,
+   "balance-sturz": 1,
+   "fuss-belastung": 3
+  },
+  "anpassungen": [],
+  "wger_id": 2768,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ }
+]

@@ -1,0 +1,624 @@
+{
+  "id": "beinpresse",
+  "version": 2,
+  "views": [
+    {
+      "id": "seite",
+      "cam": "side",
+      "yaw": 12,
+      "titel": "Seite"
+    },
+    {
+      "id": "ruecken",
+      "cam": "back",
+      "pitch": 50,
+      "titel": "Über die Schulter"
+    }
+  ],
+  "ansichten_begruendung": "Beine zeigen zur Kamera; Füße auf der Platte und Knie über den Zehen sind nur über die Schulter sichtbar.",
+  "props": [
+    {
+      "type": "floor",
+      "cx": 40,
+      "w": 260,
+      "d": 120
+    },
+    {
+      "type": "box",
+      "at": [
+        32.9,
+        2,
+        0
+      ],
+      "size": [
+        215.9,
+        4,
+        46
+      ],
+      "color": "equip_dark",
+      "layer": "under",
+      "views": [
+        "seite"
+      ]
+    },
+    {
+      "type": "box",
+      "at": [
+        95.52,
+        96.26,
+        18
+      ],
+      "size": [
+        118.5,
+        5,
+        4
+      ],
+      "rot_z": 40,
+      "color": "equip_dark",
+      "crop": false,
+      "layer": "under",
+      "views": [
+        "seite"
+      ]
+    },
+    {
+      "type": "box",
+      "at": [
+        95.52,
+        96.26,
+        -18
+      ],
+      "size": [
+        118.5,
+        5,
+        4
+      ],
+      "rot_z": 40,
+      "color": "equip_dark",
+      "crop": false,
+      "layer": "under",
+      "views": [
+        "seite"
+      ]
+    },
+    {
+      "type": "box",
+      "at": [
+        134.9,
+        65.7,
+        0
+      ],
+      "size": [
+        5,
+        131.3,
+        40
+      ],
+      "color": "equip_dark",
+      "crop": false,
+      "layer": "under",
+      "views": [
+        "seite"
+      ]
+    },
+    {
+      "type": "box",
+      "at": [
+        54.1,
+        29.1,
+        0
+      ],
+      "size": [
+        5,
+        58.2,
+        40
+      ],
+      "color": "equip_dark",
+      "layer": "under",
+      "views": [
+        "seite"
+      ]
+    },
+    {
+      "type": "box",
+      "at": [
+        -30.8,
+        29.2,
+        0
+      ],
+      "size": [
+        5,
+        58.4,
+        8
+      ],
+      "color": "equip_dark",
+      "layer": "under",
+      "views": [
+        "seite"
+      ]
+    },
+    {
+      "type": "box",
+      "at": [
+        6.1,
+        16.1,
+        0
+      ],
+      "size": [
+        5,
+        32.1,
+        8
+      ],
+      "color": "equip_dark",
+      "layer": "under",
+      "views": [
+        "seite"
+      ]
+    },
+    {
+      "type": "box",
+      "at": [
+        -36.75,
+        58.41,
+        0
+      ],
+      "size": [
+        74,
+        8,
+        40
+      ],
+      "rot_z": 147.6,
+      "layer": "under"
+    },
+    {
+      "type": "box",
+      "at": [
+        6.1,
+        35.3,
+        0
+      ],
+      "size": [
+        38,
+        7.5,
+        40
+      ],
+      "rot_z": 12,
+      "layer": "under"
+    },
+    {
+      "type": "box",
+      "at": [
+        12.0,
+        39.0,
+        26
+      ],
+      "size": [
+        3,
+        10,
+        3
+      ],
+      "color": "equip_dark",
+      "layer": "under"
+    },
+    {
+      "type": "cyl",
+      "at": [
+        15.0,
+        44.0,
+        26
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "r": 1.8,
+      "length": 9,
+      "color": "equip"
+    },
+    {
+      "type": "box",
+      "attach": "heel_l",
+      "at": [
+        11.67,
+        13.29,
+        -14
+      ],
+      "size": [
+        20,
+        14,
+        44
+      ],
+      "rot_z": 40,
+      "color": "equip_dark",
+      "views": [
+        "seite"
+      ]
+    },
+    {
+      "type": "cyl",
+      "attach": "heel_l",
+      "at": [
+        14.67,
+        17.29,
+        28
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "r": 14,
+      "length": 4,
+      "hub": 2.4,
+      "views": [
+        "seite"
+      ]
+    },
+    {
+      "type": "cyl",
+      "attach": "heel_l",
+      "at": [
+        14.67,
+        17.29,
+        -28
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "r": 14,
+      "length": 4,
+      "hub": 2.4,
+      "views": [
+        "seite"
+      ]
+    },
+    {
+      "type": "box",
+      "attach": "heel_l",
+      "at": [
+        1.44,
+        11.21,
+        -15
+      ],
+      "size": [
+        3.4,
+        44,
+        62
+      ],
+      "rot_z": 20
+    }
+  ],
+  "hands": {
+    "both": "fist"
+  },
+  "keyframes": [
+    {
+      "name": "gestreckt",
+      "pose": {
+        "root": [
+          0,
+          50
+        ],
+        "trunk": -55,
+        "hip_l": 75,
+        "hip_abd_l": 6,
+        "hip_rot_l": -15,
+        "knee_l": 15,
+        "neck": 8,
+        "shoulder_l": -4,
+        "elbow_l": 16,
+        "ankle_l": -19.8
+      },
+      "fix": [
+        {
+          "point": "seat",
+          "at": [
+            3.81,
+            39.4,
+            null
+          ]
+        },
+        {
+          "point": "upper_back",
+          "on": [
+            [
+              -36.86,
+              63.6
+            ],
+            [
+              -19.09,
+              52.38
+            ]
+          ]
+        },
+        {
+          "point": "heel_l",
+          "on": [
+            [
+              79.67,
+              93.82
+            ],
+            [
+              117.97,
+              125.96
+            ]
+          ]
+        },
+        {
+          "point": "heel_l",
+          "on": {
+            "z": 15
+          }
+        },
+        {
+          "point": "grip_l",
+          "at": [
+            15.0,
+            44.0,
+            26
+          ]
+        },
+        {
+          "segment": "foot_l",
+          "dir": [
+            -0.1003,
+            0.9553,
+            0.278
+          ]
+        }
+      ],
+      "free": [
+        "root",
+        "trunk",
+        "hip",
+        "hip_abd",
+        "ankle",
+        "arm"
+      ],
+      "hold": 0.2
+    },
+    {
+      "name": "gebeugt",
+      "pose": {
+        "knee_l": 105
+      },
+      "fix": [
+        {
+          "point": "seat",
+          "at": "keep"
+        },
+        {
+          "point": "upper_back",
+          "on": [
+            [
+              -36.86,
+              63.6
+            ],
+            [
+              -19.09,
+              52.38
+            ]
+          ]
+        },
+        {
+          "point": "heel_l",
+          "on": [
+            [
+              79.67,
+              93.82
+            ],
+            [
+              117.97,
+              125.96
+            ]
+          ]
+        },
+        {
+          "point": "heel_l",
+          "on": {
+            "z": 15
+          }
+        },
+        {
+          "point": "grip_l",
+          "at": [
+            15.0,
+            44.0,
+            26
+          ]
+        },
+        {
+          "segment": "foot_l",
+          "dir": [
+            -0.1003,
+            0.9553,
+            0.278
+          ]
+        }
+      ],
+      "hold": 0.15,
+      "free": [
+        "root",
+        "trunk",
+        "hip",
+        "hip_abd",
+        "hip_rot",
+        "ankle",
+        "arm"
+      ]
+    }
+  ],
+  "tempo": [
+    {
+      "dauer": 1.6,
+      "typ": "exzentrisch"
+    },
+    {
+      "dauer": 1.1,
+      "typ": "konzentrisch"
+    }
+  ],
+  "end_keyframe": "gebeugt",
+  "phasen": {
+    "gestreckt": {
+      "titel": "Gestreckt",
+      "sr": "Rücken und Kopf am Polster, Füße hüftbreit auf der Platte, Knie fast gestreckt, nicht durchgedrückt."
+    },
+    "gebeugt": {
+      "titel": "Gebeugt",
+      "sr": "Platte kontrolliert absenken, bis die Knie etwa rechtwinklig bis etwas tiefer gebeugt sind. Becken bleibt am Polster, Knie zeigen über die Zehen."
+    }
+  },
+  "cues": [
+    {
+      "phase": "gestreckt",
+      "offset": 0,
+      "text": "Rücken bleibt am Polster.",
+      "wdh": "erste"
+    },
+    {
+      "phase": "gebeugt",
+      "offset": -0.5,
+      "text": "Knie über die Zehen.",
+      "wdh": "erste"
+    },
+    {
+      "phase": "gebeugt",
+      "offset": 0.1,
+      "text": "Durch die ganze Sohle drücken.",
+      "wdh": "jede"
+    }
+  ],
+  "pfeile": [
+    {
+      "point": "knee_l",
+      "von": "gestreckt",
+      "nach": "gebeugt",
+      "offset": [
+        -3,
+        12,
+        0
+      ],
+      "views": [
+        "seite"
+      ]
+    },
+    {
+      "point": "knee_l",
+      "von": "gestreckt",
+      "nach": "gebeugt",
+      "offset": [
+        0,
+        0,
+        12
+      ],
+      "views": [
+        "ruecken"
+      ]
+    }
+  ],
+  "fehler": [
+    {
+      "id": "knie-innen",
+      "titel": "Knie fallen nach innen",
+      "text": "Knie zeigen über den 2. und 3. Zeh, nicht nach innen (kein X-Bein).",
+      "marker": {
+        "point": "knee_l",
+        "r": 9,
+        "views": [
+          "ruecken"
+        ],
+        "kf": [
+          "gebeugt"
+        ]
+      },
+      "keyframes": {
+        "gebeugt": {
+          "pose": {
+            "hip_abd_l": -6,
+            "hip_rot_l": 12
+          },
+          "free": [
+            "root",
+            "trunk",
+            "hip",
+            "ankle",
+            "arm",
+            "hip_abd",
+            "hip_rot"
+          ],
+          "fix": [
+            {
+              "point": "seat",
+              "at": "keep"
+            },
+            {
+              "point": "upper_back",
+              "on": [
+                [
+                  -36.86,
+                  63.6
+                ],
+                [
+                  -19.09,
+                  52.38
+                ]
+              ]
+            },
+            {
+              "point": "heel_l",
+              "on": [
+                [
+                  79.67,
+                  93.82
+                ],
+                [
+                  117.97,
+                  125.96
+                ]
+              ]
+            },
+            {
+              "point": "heel_l",
+              "on": {
+                "z": 15
+              }
+            },
+            {
+              "point": "grip_l",
+              "at": [
+                15.0,
+                44.0,
+                26
+              ]
+            },
+            {
+              "segment": "foot_l",
+              "angle": 186
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "anpassungen": [
+    {
+      "id": "rom-90",
+      "titel": "Nur bis 90° Kniewinkel",
+      "text": "Bewegungsumfang auf ca. 90° Kniewinkel begrenzen, Knie oben nicht durchdrücken.",
+      "marke": {
+        "point": "heel_l",
+        "kf": "gebeugt"
+      },
+      "keyframes": {
+        "gebeugt": {
+          "pose": {
+            "knee_l": 88
+          }
+        }
+      }
+    }
+  ]
+}

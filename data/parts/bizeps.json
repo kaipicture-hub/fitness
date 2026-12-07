@@ -1,0 +1,2093 @@
+[
+ {
+  "id": "kh-curl",
+  "name": "Bizepscurl (Kurzhantel)",
+  "kurzname": "Bizepscurl (Kurzhantel)",
+  "name_en": "Dumbbell Curl",
+  "aliases": [
+   "Kurzhantel-Curl",
+   "KH-Curl",
+   "Dumbbell Curl",
+   "Curls",
+   "Bizeps Curls",
+   "Bizepscurl"
+  ],
+  "category": "bizeps",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "curl",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "kurzhanteln"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "ellbogen-beugung"
+  ],
+  "griff": "unter",
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bizeps"
+   ],
+   "secondary": [
+    "unterarme"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "pro-hand",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.0,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "ellbogen": 2,
+   "griff": 1,
+   "wirbelsaeule-axial": 1,
+   "fuss-belastung": 2
+  },
+  "anpassungen": [
+   {
+    "id": "leicht",
+    "text": "Leichteres Gewicht, unten den Ellbogen nicht ganz strecken.",
+    "aendert": {
+     "ellbogen": 1
+    }
+   }
+  ],
+  "wger_id": 92,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kh-curl-abwechselnd",
+  "name": "Bizepscurl (Kurzhantel, abwechselnd)",
+  "kurzname": "Bizepscurl (KH, abwechs.)",
+  "name_en": "Alternating Dumbbell Curl",
+  "aliases": [
+   "Alternating Dumbbell Curl",
+   "Abwechselnde Curls",
+   "Abwechselnder Kurzhantel-Curl"
+  ],
+  "category": "bizeps",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "curl",
+  "variant_of": "kh-curl",
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "kurzhanteln"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "ellbogen-beugung"
+  ],
+  "griff": "unter",
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bizeps"
+   ],
+   "secondary": [
+    "unterarme"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "pro-hand",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.0,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "ellbogen": 2,
+   "griff": 1,
+   "wirbelsaeule-axial": 1,
+   "fuss-belastung": 2
+  },
+  "anpassungen": [],
+  "wger_id": 1192,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "hammercurl",
+  "name": "Hammercurl (Kurzhantel)",
+  "kurzname": "Hammercurl (Kurzhantel)",
+  "name_en": "Hammer Curl",
+  "aliases": [
+   "Hammer Curls",
+   "Hammercurls",
+   "Hammer Curl",
+   "Hammercurl"
+  ],
+  "category": "bizeps",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "hammercurl",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "kurzhanteln"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "ellbogen-beugung"
+  ],
+  "griff": "neutral",
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bizeps",
+    "unterarme"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "pro-hand",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.0,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "ellbogen": 2,
+   "griff": 1,
+   "wirbelsaeule-axial": 1,
+   "fuss-belastung": 2
+  },
+  "anpassungen": [],
+  "wger_id": 272,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kh-hammercurl-kreuz",
+  "name": "Hammercurl (Kurzhantel, über Kreuz)",
+  "kurzname": "Hammercurl (über Kreuz)",
+  "name_en": "Cross-Body Hammer Curl",
+  "aliases": [
+   "Cross-Body Hammer Curl",
+   "Crossbody Curl",
+   "Hammercurl über den Körper"
+  ],
+  "category": "bizeps",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "hammercurl",
+  "variant_of": "hammercurl",
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "kurzhanteln"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "ellbogen-beugung"
+  ],
+  "griff": "neutral",
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bizeps",
+    "unterarme"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "pro-hand",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.0,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "ellbogen": 2,
+   "griff": 1,
+   "wirbelsaeule-axial": 1,
+   "fuss-belastung": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kh-curl-schraegbank",
+  "name": "Bizepscurl (Kurzhantel, Schrägbank)",
+  "kurzname": "Schrägbank-Curl (KH)",
+  "name_en": "Incline Dumbbell Curl",
+  "aliases": [
+   "Incline Dumbbell Curl",
+   "Schrägbankcurls",
+   "Kurzhantel-Curl auf der Schrägbank"
+  ],
+  "category": "bizeps",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "curl",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "kurzhanteln"
+   ],
+   [
+    "schraegbank"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "ellbogen-beugung"
+  ],
+  "griff": "unter",
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bizeps"
+   ],
+   "secondary": [
+    "unterarme"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "pro-hand",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.0,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "ellbogen": 2,
+   "griff": 1,
+   "schulter-endstellung": 1,
+   "fuss-belastung": 1,
+   "rueckenlage": 1
+  },
+  "anpassungen": [],
+  "wger_id": 204,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "konzentrationscurl",
+  "name": "Konzentrationscurl (Kurzhantel)",
+  "kurzname": "Konzentrationscurl",
+  "name_en": "Concentration Curl",
+  "aliases": [
+   "Concentration Curl",
+   "Konzentrations-Curls"
+  ],
+  "category": "bizeps",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "curl",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "kurzhanteln"
+   ],
+   [
+    "hantelbank",
+    "stuhl",
+    "step-box"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "ellbogen-beugung"
+  ],
+  "griff": "unter",
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bizeps"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.0,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "ellbogen": 2,
+   "griff": 1,
+   "wirbelsaeule-beugung": 1,
+   "fuss-belastung": 1
+  },
+  "anpassungen": [],
+  "wger_id": 202,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "spider-curl",
+  "name": "Spider Curl (Kurzhantel)",
+  "kurzname": "Spider Curl (Kurzhantel)",
+  "name_en": "Spider Curl",
+  "aliases": [
+   "Spider Curls",
+   "Spidercurl",
+   "Spider Curl"
+  ],
+  "category": "bizeps",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "curl",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "kurzhanteln"
+   ],
+   [
+    "schraegbank"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "ellbogen-beugung"
+  ],
+  "griff": "unter",
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bizeps"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "pro-hand",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.0,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "ellbogen": 2,
+   "griff": 1,
+   "bauchlage": 3,
+   "nacken": 1,
+   "fuss-belastung": 1
+  },
+  "anpassungen": [],
+  "wger_id": 1465,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "zottman-curl",
+  "name": "Zottman-Curl (Kurzhantel)",
+  "kurzname": "Zottman-Curl (Kurzhantel)",
+  "name_en": "Zottman Curl",
+  "aliases": [
+   "Zottman Curl",
+   "Zottman Curls",
+   "Zottman-Curl"
+  ],
+  "category": "bizeps",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "curl",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "kurzhanteln"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "ellbogen-beugung"
+  ],
+  "griff": "unter",
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bizeps",
+    "unterarme"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "pro-hand",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.0,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "ellbogen": 3,
+   "griff": 2,
+   "wirbelsaeule-axial": 1,
+   "fuss-belastung": 2
+  },
+  "anpassungen": [],
+  "wger_id": 1683,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kh-scottcurl",
+  "name": "Scottcurl (Kurzhantel, einarmig)",
+  "kurzname": "Scottcurl (KH, einarmig)",
+  "name_en": "Single-Arm Dumbbell Preacher Curl",
+  "aliases": [
+   "Preacher Curl Dumbbell",
+   "Einarmiger Scottcurl",
+   "Einarmiger Kurzhantel-Scottcurl"
+  ],
+  "category": "bizeps",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "scottcurl",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "kurzhanteln"
+   ],
+   [
+    "scott-bank"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "ellbogen-beugung"
+  ],
+  "griff": "unter",
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bizeps"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.0,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "ellbogen": 2,
+   "griff": 1,
+   "fuss-belastung": 1
+  },
+  "anpassungen": [],
+  "wger_id": 584,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kh-scottcurl-schraegbank",
+  "name": "Scottcurl (Kurzhantel, Schrägbanklehne)",
+  "kurzname": "Scottcurl (KH, Lehne)",
+  "name_en": "Incline Bench Preacher Curl",
+  "aliases": [
+   "Preacher Curl on Incline Bench",
+   "Scottcurl ohne Scottbank",
+   "Scottcurl über die Schrägbanklehne"
+  ],
+  "category": "bizeps",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "scottcurl",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "kurzhanteln"
+   ],
+   [
+    "schraegbank"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "ellbogen-beugung"
+  ],
+  "griff": "unter",
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bizeps"
+   ],
+   "secondary": [
+    "unterarme"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.0,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "ellbogen": 2,
+   "griff": 1,
+   "fuss-belastung": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "sz-curl",
+  "name": "Bizepscurl (SZ-Stange)",
+  "kurzname": "Bizepscurl (SZ-Stange)",
+  "name_en": "EZ-Bar Curl",
+  "aliases": [
+   "SZ-Curl",
+   "EZ-Bar Curl",
+   "SZ-Stangen-Curl"
+  ],
+  "category": "bizeps",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "curl",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "sz-stange"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "ellbogen-beugung"
+  ],
+  "griff": "unter",
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bizeps"
+   ],
+   "secondary": [
+    "unterarme"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "stange+scheiben",
+  "stangengewicht_kg": 10,
+  "gewicht_schritt_kg": 2.5,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "ellbogen": 2,
+   "griff": 1,
+   "wirbelsaeule-axial": 1,
+   "fuss-belastung": 2
+  },
+  "anpassungen": [],
+  "wger_id": 94,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "lh-curl",
+  "name": "Bizepscurl (Langhantel)",
+  "kurzname": "Bizepscurl (Langhantel)",
+  "name_en": "Barbell Curl",
+  "aliases": [
+   "Langhantel-Curl",
+   "LH-Curl",
+   "Barbell Curl",
+   "Stangencurl",
+   "Bizeps LH-Curl"
+  ],
+  "category": "bizeps",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "curl",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "langhantel"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "ellbogen-beugung"
+  ],
+  "griff": "unter",
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bizeps"
+   ],
+   "secondary": [
+    "unterarme"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "stange+scheiben",
+  "stangengewicht_kg": 20,
+  "gewicht_schritt_kg": 2.5,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "ellbogen": 2,
+   "griff": 1,
+   "wirbelsaeule-axial": 1,
+   "fuss-belastung": 2
+  },
+  "anpassungen": [],
+  "wger_id": 91,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "lh-drag-curl",
+  "name": "Drag Curl (Langhantel)",
+  "kurzname": "Drag Curl (Langhantel)",
+  "name_en": "Barbell Drag Curl",
+  "aliases": [
+   "Drag Curls",
+   "Barbell Drag Curl",
+   "Drag Curl mit Langhantel"
+  ],
+  "category": "bizeps",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "curl",
+  "variant_of": "lh-curl",
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "langhantel"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "ellbogen-beugung"
+  ],
+  "griff": "unter",
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bizeps"
+   ],
+   "secondary": [
+    "unterarme"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "stange+scheiben",
+  "stangengewicht_kg": 20,
+  "gewicht_schritt_kg": 2.5,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "ellbogen": 2,
+   "griff": 1,
+   "wirbelsaeule-axial": 1,
+   "fuss-belastung": 2,
+   "schulter-endstellung": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "sz-scottcurl",
+  "name": "Scottcurl (SZ-Stange)",
+  "kurzname": "Scottcurl (SZ-Stange)",
+  "name_en": "EZ-Bar Preacher Curl",
+  "aliases": [
+   "Preacher Curl",
+   "Scott-Curls",
+   "Scottcurls",
+   "Scottcurl mit SZ-Stange"
+  ],
+  "category": "bizeps",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "scottcurl",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "sz-stange"
+   ],
+   [
+    "scott-bank"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "ellbogen-beugung"
+  ],
+  "griff": "unter",
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bizeps"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "stange+scheiben",
+  "stangengewicht_kg": 10,
+  "gewicht_schritt_kg": 2.5,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "ellbogen": 3,
+   "griff": 1,
+   "fuss-belastung": 1
+  },
+  "anpassungen": [],
+  "wger_id": 465,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kabel-scottcurl",
+  "name": "Scottcurl (Kabel)",
+  "kurzname": "Scottcurl (Kabel)",
+  "name_en": "Cable Preacher Curl",
+  "aliases": [
+   "Cable Preacher Curl",
+   "Kabel-Scottcurl"
+  ],
+  "category": "bizeps",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "scottcurl",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "kabelzug"
+   ],
+   [
+    "scott-bank"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "ellbogen-beugung"
+  ],
+  "griff": "unter",
+  "griffbreite": null,
+  "aufsatz": "stange",
+  "muscles_hint": {
+   "primary": [
+    "bizeps"
+   ],
+   "secondary": [
+    "unterarme"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "ellbogen": 2,
+   "griff": 1,
+   "fuss-belastung": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kabel-curl",
+  "name": "Bizepscurl (Kabel, Stange)",
+  "kurzname": "Bizepscurl (Kabel)",
+  "name_en": "Cable Curl",
+  "aliases": [
+   "Cable Curl",
+   "Kabelcurl",
+   "Bizeps am Kabel"
+  ],
+  "category": "bizeps",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "curl",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "kabelzug"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "ellbogen-beugung"
+  ],
+  "griff": "unter",
+  "griffbreite": null,
+  "aufsatz": "stange",
+  "muscles_hint": {
+   "primary": [
+    "bizeps"
+   ],
+   "secondary": [
+    "unterarme"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "ellbogen": 2,
+   "griff": 1,
+   "fuss-belastung": 2,
+   "wirbelsaeule-axial": 1
+  },
+  "anpassungen": [],
+  "wger_id": 95,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kabel-curl-einarmig",
+  "name": "Bizepscurl (Kabel, einarmig)",
+  "kurzname": "Bizepscurl (Kabel, 1-arm.)",
+  "name_en": "Single-Arm Cable Curl",
+  "aliases": [
+   "Single-Arm Cable Curl",
+   "Einarmiger Kabelcurl"
+  ],
+  "category": "bizeps",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "curl",
+  "variant_of": "kabel-curl",
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "kabelzug"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "ellbogen-beugung"
+  ],
+  "griff": "unter",
+  "griffbreite": null,
+  "aufsatz": "einzelgriff",
+  "muscles_hint": {
+   "primary": [
+    "bizeps"
+   ],
+   "secondary": [
+    "unterarme"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "ellbogen": 2,
+   "griff": 1,
+   "fuss-belastung": 2,
+   "wirbelsaeule-axial": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kabel-curl-ueberkopf",
+  "name": "Bizepscurl (Kabel, über Kopf)",
+  "kurzname": "Bizepscurl (Kabel, Überkopf)",
+  "name_en": "Overhead Cable Curl",
+  "aliases": [
+   "Overhead Cable Curl",
+   "Double Biceps Cable Curl",
+   "Überkopf-Kabelcurl"
+  ],
+  "category": "bizeps",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "curl",
+  "variant_of": "kabel-curl",
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "kabelzug"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "ellbogen-beugung"
+  ],
+  "griff": "unter",
+  "griffbreite": null,
+  "aufsatz": "einzelgriff",
+  "muscles_hint": {
+   "primary": [
+    "bizeps"
+   ],
+   "secondary": [
+    "unterarme"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "ellbogen": 2,
+   "griff": 1,
+   "fuss-belastung": 2,
+   "schulter-ueberkopf": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "bayesian-curl",
+  "name": "Bayesian Curl (Kabel)",
+  "kurzname": "Bayesian Curl (Kabel)",
+  "name_en": "Bayesian Cable Curl",
+  "aliases": [
+   "Bayesian Cable Curl",
+   "Kabelcurl hinter dem Körper"
+  ],
+  "category": "bizeps",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "curl",
+  "variant_of": "kabel-curl",
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "kabelzug"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "ellbogen-beugung"
+  ],
+  "griff": "unter",
+  "griffbreite": null,
+  "aufsatz": "einzelgriff",
+  "muscles_hint": {
+   "primary": [
+    "bizeps"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "ellbogen": 2,
+   "griff": 1,
+   "fuss-belastung": 2,
+   "schulter-endstellung": 2,
+   "wirbelsaeule-axial": 1
+  },
+  "anpassungen": [],
+  "wger_id": 1493,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kabel-hammercurl-seil",
+  "name": "Hammercurl (Kabel, Seil)",
+  "kurzname": "Hammercurl (Seil)",
+  "name_en": "Cable Rope Hammer Curl",
+  "aliases": [
+   "Rope Hammer Curl",
+   "Seil-Hammercurl",
+   "Hammercurl am Seil"
+  ],
+  "category": "bizeps",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "hammercurl",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "kabelzug"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "ellbogen-beugung"
+  ],
+  "griff": "neutral",
+  "griffbreite": null,
+  "aufsatz": "seil",
+  "muscles_hint": {
+   "primary": [
+    "bizeps",
+    "unterarme"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "ellbogen": 2,
+   "griff": 1,
+   "fuss-belastung": 2,
+   "wirbelsaeule-axial": 1
+  },
+  "anpassungen": [],
+  "wger_id": 275,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "bizeps-maschine",
+  "name": "Bizepscurl (Maschine)",
+  "kurzname": "Bizepscurl (Maschine)",
+  "name_en": "Machine Biceps Curl",
+  "aliases": [
+   "Biceps Curl Machine",
+   "Bizepsmaschine",
+   "Bizepscurl-Maschine"
+  ],
+  "category": "bizeps",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "curl",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "bizeps-maschine"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "ellbogen-beugung"
+  ],
+  "griff": "unter",
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bizeps"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 5.0,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "ellbogen": 2,
+   "griff": 1,
+   "fuss-belastung": 1
+  },
+  "anpassungen": [],
+  "wger_id": 1424,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kb-curl",
+  "name": "Bizepscurl (Kettlebell, beidhändig)",
+  "kurzname": "Bizepscurl (KB)",
+  "name_en": "Two-Handed Kettlebell Curl",
+  "aliases": [
+   "Kettlebell Curl",
+   "KB-Curl"
+  ],
+  "category": "bizeps",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "curl",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "kettlebell"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "ellbogen-beugung"
+  ],
+  "griff": "unter",
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bizeps"
+   ],
+   "secondary": [
+    "unterarme"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 4.0,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "ellbogen": 2,
+   "griff": 1,
+   "wirbelsaeule-axial": 1,
+   "fuss-belastung": 2
+  },
+  "anpassungen": [],
+  "wger_id": 974,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kb-curl-einarmig",
+  "name": "Bizepscurl (Kettlebell, einarmig)",
+  "kurzname": "Bizepscurl (KB, einarmig)",
+  "name_en": "Single-Arm Kettlebell Curl",
+  "aliases": [
+   "Single-Arm Kettlebell Curl",
+   "KB-Curl einarmig",
+   "Einarmiger Kettlebell-Curl"
+  ],
+  "category": "bizeps",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "curl",
+  "variant_of": "kb-curl",
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "kettlebell"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "ellbogen-beugung"
+  ],
+  "griff": "unter",
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bizeps"
+   ],
+   "secondary": [
+    "unterarme"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 4.0,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "ellbogen": 2,
+   "griff": 1,
+   "wirbelsaeule-axial": 1,
+   "fuss-belastung": 2
+  },
+  "anpassungen": [],
+  "wger_id": 975,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "band-curl",
+  "name": "Bizepscurl (Band)",
+  "kurzname": "Bizepscurl (Band)",
+  "name_en": "Resistance Band Curl",
+  "aliases": [
+   "Band Curl",
+   "Bizepscurl mit Widerstandsband",
+   "Gummiband Curl"
+  ],
+  "category": "bizeps",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "curl",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "band-tube",
+    "band-loop"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": true,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "ellbogen-beugung"
+  ],
+  "griff": "unter",
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bizeps"
+   ],
+   "secondary": [
+    "unterarme"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "ellbogen": 1,
+   "griff": 1,
+   "fuss-belastung": 2,
+   "wirbelsaeule-axial": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "band-hammercurl",
+  "name": "Hammercurl (Band)",
+  "kurzname": "Hammercurl (Band)",
+  "name_en": "Resistance Band Hammer Curl",
+  "aliases": [
+   "Band Hammer Curl",
+   "Band-Hammercurl",
+   "Hammercurl mit Widerstandsband"
+  ],
+  "category": "bizeps",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "hammercurl",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "band-tube",
+    "band-loop"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": true,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "ellbogen-beugung"
+  ],
+  "griff": "neutral",
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bizeps",
+    "unterarme"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "ellbogen": 1,
+   "griff": 1,
+   "fuss-belastung": 2,
+   "wirbelsaeule-axial": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "trx-bizepscurl",
+  "name": "Bizepscurl (TRX)",
+  "kurzname": "Bizepscurl (TRX)",
+  "name_en": "TRX Biceps Curl",
+  "aliases": [
+   "TRX Curl",
+   "TRX Bizeps",
+   "TRX-Bizepscurl"
+  ],
+  "category": "bizeps",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "curl",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "trx"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": true,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "ellbogen-beugung"
+  ],
+  "griff": "unter",
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bizeps"
+   ],
+   "secondary": [
+    "bauch-gerade"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "ellbogen": 2,
+   "griff": 2,
+   "schulter-ueberkopf": 2,
+   "fuss-belastung": 2,
+   "balance-sturz": 1
+  },
+  "anpassungen": [],
+  "wger_id": 958,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "ringe-bizepscurl",
+  "name": "Bizepscurl (Ringe)",
+  "kurzname": "Bizepscurl (Ringe)",
+  "name_en": "Ring Biceps Curl",
+  "aliases": [
+   "Ring Curl",
+   "Ringcurl",
+   "Bizepscurl an Ringen"
+  ],
+  "category": "bizeps",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "curl",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 4,
+  "equipment": [
+   [
+    "ringe"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": true,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "ellbogen-beugung"
+  ],
+  "griff": "unter",
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bizeps"
+   ],
+   "secondary": [
+    "unterarme",
+    "bauch-gerade"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "ellbogen": 2,
+   "griff": 2,
+   "schulter-ueberkopf": 2,
+   "fuss-belastung": 2,
+   "balance-sturz": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "bizepscurl-tisch",
+  "name": "Bizepscurl (Körpergewicht, Tisch)",
+  "kurzname": "Bizepscurl (Tisch)",
+  "name_en": "Bodyweight Biceps Curl (Table)",
+  "aliases": [
+   "Bodyweight Curl",
+   "Tisch-Curl",
+   "Körpergewicht-Bizepscurl am Tisch"
+  ],
+  "category": "bizeps",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "curl",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "tisch"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": true
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "ellbogen-beugung"
+  ],
+  "griff": "unter",
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bizeps"
+   ],
+   "secondary": [
+    "unterarme",
+    "bauch-gerade"
+   ]
+  },
+  "koerpergewicht_anteil": 0.5,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "ellbogen": 2,
+   "griff": 2,
+   "rueckenlage": 2,
+   "schulter-ueberkopf": 2,
+   "boden-lagewechsel": 1,
+   "fuss-belastung": 1,
+   "wirbelsaeule-streckung": 1
+  },
+  "anpassungen": [],
+  "wger_id": 1608,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "bizepscurl-handtuch",
+  "name": "Bizepscurl (Handtuch, Beinwiderstand)",
+  "kurzname": "Bizepscurl (Handtuch)",
+  "name_en": "Towel Curl (Leg Resistance)",
+  "aliases": [
+   "Towel Curl",
+   "Handtuch-Curl",
+   "Handtuch-Curl gegen Beinwiderstand"
+  ],
+  "category": "bizeps",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "curl",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "handtuch"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "ellbogen-beugung"
+  ],
+  "griff": "unter",
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bizeps"
+   ],
+   "secondary": [
+    "unterarme"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.3,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "ellbogen": 1,
+   "griff": 1,
+   "fuss-belastung": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "bizepscurl-selbstwiderstand",
+  "name": "Bizepscurl (Selbstwiderstand)",
+  "kurzname": "Bizepscurl (Selbstwiderst.)",
+  "name_en": "Self-Resisted Biceps Curl",
+  "aliases": [
+   "Self-Resisted Curl",
+   "Isometrischer Curl",
+   "Bizepscurl mit Selbstwiderstand"
+  ],
+  "category": "bizeps",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "curl",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "ellbogen-beugung"
+  ],
+  "griff": "unter",
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bizeps"
+   ],
+   "secondary": [
+    "trizeps"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.3,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "ellbogen": 1,
+   "fuss-belastung": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ }
+]

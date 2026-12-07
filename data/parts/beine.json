@@ -1,0 +1,9289 @@
+[
+ {
+  "id": "sitz-steh",
+  "name": "Aufstehen vom Stuhl (Sit-to-Stand)",
+  "kurzname": "Aufstehen vom Stuhl",
+  "name_en": "Sit-to-Stand",
+  "aliases": [
+   "Sit to Stand",
+   "Stuhl-Kniebeuge",
+   "Chair Squat"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "kniebeuge",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": [
+    "trx-kniebeuge",
+    "boden-aufstehen"
+   ]
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "hantelbank",
+    "stuhl",
+    "step-box"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "kniebeuge",
+  "bewegung": [
+   "knie-streckung",
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps",
+    "gesaess"
+   ],
+   "secondary": [
+    "adduktoren",
+    "bauch-gerade"
+   ]
+  },
+  "koerpergewicht_anteil": 0.8,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "knie-beugung-tief": 1,
+   "knie-last": 1,
+   "sprunggelenk-beugung": 1,
+   "hueft-beugung-tief": 1,
+   "fuss-belastung": 2
+  },
+  "anpassungen": [
+   {
+    "id": "haende",
+    "text": "Mit den Händen an Armlehnen oder Oberschenkeln abdrücken.",
+    "aendert": {
+     "fuss-belastung": 1
+    }
+   }
+  ],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "mini-kniebeuge",
+  "name": "Kniebeuge (Viertel, Mini)",
+  "kurzname": "Mini-Kniebeuge",
+  "name_en": "Mini Squat",
+  "aliases": [
+   "Mini Squat",
+   "Quarter Squat",
+   "Viertelkniebeuge",
+   "Viertel-Kniebeuge"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "kniebeuge",
+  "variant_of": "kniebeuge",
+  "progression": {
+   "vorher": [],
+   "nachher": [
+    "kniebeuge"
+   ]
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "kniebeuge",
+  "bewegung": [
+   "knie-streckung",
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps"
+   ],
+   "secondary": [
+    "gesaess",
+    "adduktoren"
+   ]
+  },
+  "koerpergewicht_anteil": 0.8,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "knie-last": 1,
+   "sprunggelenk-beugung": 1,
+   "fuss-belastung": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kniebeuge",
+  "name": "Kniebeuge (Körpergewicht)",
+  "kurzname": "Kniebeuge (Körpergewicht)",
+  "name_en": "Bodyweight Squat",
+  "aliases": [
+   "Kniebeugen",
+   "Squat",
+   "Squats",
+   "Air Squat",
+   "Bodyweight Squat"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "kniebeuge",
+  "variant_of": null,
+  "progression": {
+   "vorher": [
+    "trx-kniebeuge",
+    "mini-kniebeuge"
+   ],
+   "nachher": [
+    "sprungkniebeuge",
+    "speed-squats"
+   ]
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "kniebeuge",
+  "bewegung": [
+   "knie-streckung",
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps",
+    "gesaess"
+   ],
+   "secondary": [
+    "adduktoren",
+    "bauch-gerade"
+   ]
+  },
+  "koerpergewicht_anteil": 0.85,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "knie-beugung-tief": 2,
+   "knie-last": 1,
+   "hueft-beugung-tief": 2,
+   "sprunggelenk-beugung": 2,
+   "fuss-belastung": 2
+  },
+  "anpassungen": [
+   {
+    "id": "tiefe-box",
+    "text": "Nur bis auf einen Stuhl oder eine Box beugen (Oberschenkel über parallel).",
+    "aendert": {
+     "knie-beugung-tief": 1,
+     "sprunggelenk-beugung": 1,
+     "hueft-beugung-tief": 1
+    }
+   },
+   {
+    "id": "ferse-erhoeht",
+    "text": "Fersen auf eine flache Erhöhung (Hantelscheibe, Brett) stellen.",
+    "aendert": {
+     "sprunggelenk-beugung": 1
+    }
+   },
+   {
+    "id": "stuetze",
+    "text": "Mit den Händen an Stuhl oder Stange abstützen und Gewicht aufs andere Bein verlagern.",
+    "aendert": {
+     "fuss-belastung": 1
+    }
+   }
+  ],
+  "wger_id": 1312,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "speed-squats",
+  "name": "Kniebeuge (schnell, Speed Squats)",
+  "kurzname": "Speed Squats",
+  "name_en": "Speed Squats",
+  "aliases": [
+   "Schnelle Kniebeugen",
+   "Tempo-Kniebeugen",
+   "Squat Intervalle"
+  ],
+  "category": "beine",
+  "typ": "hiit",
+  "prioritaet": 2,
+  "familie": "kniebeuge",
+  "variant_of": null,
+  "progression": {
+   "vorher": [
+    "kniebeuge"
+   ],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit_cardio",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "kniebeuge",
+  "bewegung": [
+   "knie-streckung",
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps",
+    "gesaess"
+   ],
+   "secondary": [
+    "adduktoren",
+    "waden"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 6.0,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "knie-beugung-tief": 2,
+   "knie-last": 2,
+   "hueft-beugung-tief": 2,
+   "sprunggelenk-beugung": 2,
+   "fuss-belastung": 2,
+   "stoss": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "sumo-kniebeuge",
+  "name": "Sumo-Kniebeuge (Körpergewicht)",
+  "kurzname": "Sumo-Kniebeuge",
+  "name_en": "Bodyweight Sumo Squat",
+  "aliases": [
+   "Sumo Squat",
+   "Breite Kniebeuge"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "kniebeuge",
+  "variant_of": "kniebeuge",
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "kniebeuge",
+  "bewegung": [
+   "knie-streckung",
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps",
+    "adduktoren",
+    "gesaess"
+   ],
+   "secondary": [
+    "bauch-gerade"
+   ]
+  },
+  "koerpergewicht_anteil": 0.85,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "knie-beugung-tief": 2,
+   "knie-last": 1,
+   "hueft-beugung-tief": 2,
+   "sprunggelenk-beugung": 2,
+   "fuss-belastung": 2,
+   "hueft-aussenrotation": 1,
+   "knie-rotation": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kh-sumo-kniebeuge",
+  "name": "Sumo-Kniebeuge (Kurzhantel)",
+  "kurzname": "Sumo-Kniebeuge (Kurzhantel)",
+  "name_en": "Dumbbell Sumo Squat",
+  "aliases": [
+   "Dumbbell Sumo Squat",
+   "Plié Squat",
+   "Sumo-Kniebeuge mit Kurzhantel"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "kniebeuge",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "kurzhanteln"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "kniebeuge",
+  "bewegung": [
+   "knie-streckung",
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "adduktoren",
+    "quadrizeps",
+    "gesaess"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.0,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "knie-beugung-tief": 2,
+   "knie-last": 2,
+   "hueft-beugung-tief": 2,
+   "sprunggelenk-beugung": 2,
+   "fuss-belastung": 2,
+   "hueft-aussenrotation": 1,
+   "knie-rotation": 1,
+   "wirbelsaeule-axial": 1,
+   "griff": 2,
+   "pressatmung": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "goblet-squat",
+  "name": "Goblet Squat (Kurzhantel)",
+  "kurzname": "Goblet Squat (Kurzhantel)",
+  "name_en": "Dumbbell Goblet Squat",
+  "aliases": [
+   "Goblet Squats",
+   "Goblet-Kniebeuge",
+   "Kelchkniebeuge"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "kniebeuge",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "kurzhanteln"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "kniebeuge",
+  "bewegung": [
+   "knie-streckung",
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps",
+    "gesaess"
+   ],
+   "secondary": [
+    "adduktoren",
+    "bauch-gerade"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.0,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "knie-beugung-tief": 2,
+   "knie-last": 2,
+   "hueft-beugung-tief": 2,
+   "sprunggelenk-beugung": 2,
+   "wirbelsaeule-axial": 2,
+   "fuss-belastung": 2,
+   "pressatmung": 1,
+   "griff": 1,
+   "bauchdruck": 1
+  },
+  "anpassungen": [
+   {
+    "id": "tiefe-box",
+    "text": "Bis auf eine Box oder Bank absenken, kurz absetzen.",
+    "aendert": {
+     "knie-beugung-tief": 1,
+     "sprunggelenk-beugung": 1
+    }
+   },
+   {
+    "id": "ferse-erhoeht",
+    "text": "Fersen leicht erhöht aufstellen.",
+    "aendert": {
+     "sprunggelenk-beugung": 1
+    }
+   }
+  ],
+  "wger_id": 203,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kb-goblet-squat",
+  "name": "Goblet Squat (Kettlebell)",
+  "kurzname": "Goblet Squat (Kettlebell)",
+  "name_en": "Kettlebell Goblet Squat",
+  "aliases": [
+   "Kettlebell Goblet Squat",
+   "KB Goblet",
+   "Goblet Squat mit Kettlebell"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "kniebeuge",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "kettlebell"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "kniebeuge",
+  "bewegung": [
+   "knie-streckung",
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps",
+    "gesaess"
+   ],
+   "secondary": [
+    "adduktoren",
+    "bauch-gerade"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 4.0,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "knie-beugung-tief": 2,
+   "knie-last": 2,
+   "hueft-beugung-tief": 2,
+   "sprunggelenk-beugung": 2,
+   "wirbelsaeule-axial": 2,
+   "fuss-belastung": 2,
+   "pressatmung": 1,
+   "griff": 1,
+   "bauchdruck": 1
+  },
+  "anpassungen": [
+   {
+    "id": "tiefe-box",
+    "text": "Bis auf eine Box oder Bank absenken, kurz absetzen.",
+    "aendert": {
+     "knie-beugung-tief": 1,
+     "sprunggelenk-beugung": 1
+    }
+   }
+  ],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "box-kniebeuge-kh",
+  "name": "Box-Kniebeuge (Kurzhantel)",
+  "kurzname": "Box-Kniebeuge (Kurzhantel)",
+  "name_en": "Dumbbell Goblet Box Squat",
+  "aliases": [
+   "Goblet Box Squat",
+   "Box Squat Kurzhantel"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "kniebeuge",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "kurzhanteln"
+   ],
+   [
+    "hantelbank",
+    "stuhl",
+    "step-box"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "kniebeuge",
+  "bewegung": [
+   "knie-streckung",
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps",
+    "gesaess"
+   ],
+   "secondary": [
+    "adduktoren",
+    "bauch-gerade"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.0,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "knie-beugung-tief": 2,
+   "knie-last": 2,
+   "hueft-beugung-tief": 2,
+   "sprunggelenk-beugung": 2,
+   "wirbelsaeule-axial": 1,
+   "griff": 2,
+   "fuss-belastung": 2,
+   "pressatmung": 1,
+   "bauchdruck": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kh-kniebeuge",
+  "name": "Kniebeuge (Kurzhantel)",
+  "kurzname": "Kniebeuge (Kurzhantel)",
+  "name_en": "Dumbbell Squat",
+  "aliases": [
+   "Dumbbell Squat",
+   "KH-Kniebeuge"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "kniebeuge",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "kurzhanteln"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "kniebeuge",
+  "bewegung": [
+   "knie-streckung",
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps",
+    "gesaess"
+   ],
+   "secondary": [
+    "adduktoren",
+    "unterarme"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "pro-hand",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.0,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "knie-beugung-tief": 2,
+   "knie-last": 2,
+   "hueft-beugung-tief": 2,
+   "sprunggelenk-beugung": 2,
+   "wirbelsaeule-axial": 1,
+   "griff": 2,
+   "fuss-belastung": 2,
+   "pressatmung": 1,
+   "bauchdruck": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kh-frontkniebeuge",
+  "name": "Frontkniebeuge (Kurzhantel)",
+  "kurzname": "Frontkniebeuge (Kurzhantel)",
+  "name_en": "Dumbbell Front Squat",
+  "aliases": [
+   "Dumbbell Front Squat",
+   "KH-Frontkniebeuge",
+   "Kurzhantel-Frontkniebeuge"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "frontkniebeuge",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "kurzhanteln"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "kniebeuge",
+  "bewegung": [
+   "knie-streckung",
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps",
+    "gesaess"
+   ],
+   "secondary": [
+    "bauch-gerade",
+    "oberer-ruecken"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "pro-hand",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.0,
+  "met": 5.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "knie-beugung-tief": 2,
+   "knie-last": 2,
+   "hueft-beugung-tief": 2,
+   "sprunggelenk-beugung": 3,
+   "wirbelsaeule-axial": 2,
+   "handgelenk-streckung": 2,
+   "fuss-belastung": 2,
+   "pressatmung": 1,
+   "bauchdruck": 1,
+   "griff": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kb-frontkniebeuge",
+  "name": "Frontkniebeuge (Kettlebell, doppelt)",
+  "kurzname": "Frontkniebeuge (2 KB)",
+  "name_en": "Double Kettlebell Front Squat",
+  "aliases": [
+   "Double Kettlebell Front Squat",
+   "KB Front Squat",
+   "Doppel-Kettlebell-Frontkniebeuge"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "frontkniebeuge",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 4,
+  "equipment": [
+   [
+    "kettlebell"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "kniebeuge",
+  "bewegung": [
+   "knie-streckung",
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps",
+    "gesaess"
+   ],
+   "secondary": [
+    "bauch-gerade",
+    "oberer-ruecken"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "pro-hand",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 4.0,
+  "met": 5.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "knie-beugung-tief": 2,
+   "knie-last": 2,
+   "hueft-beugung-tief": 2,
+   "sprunggelenk-beugung": 3,
+   "wirbelsaeule-axial": 2,
+   "handgelenk-streckung": 2,
+   "fuss-belastung": 2,
+   "pressatmung": 1,
+   "bauchdruck": 1,
+   "griff": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "band-kniebeuge",
+  "name": "Kniebeuge (Band)",
+  "kurzname": "Kniebeuge (Band)",
+  "name_en": "Band Squat",
+  "aliases": [
+   "Band Squat",
+   "Banded Squat",
+   "Kniebeuge mit Band"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "kniebeuge",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "band-tube",
+    "band-loop"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": true,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "kniebeuge",
+  "bewegung": [
+   "knie-streckung",
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps",
+    "gesaess"
+   ],
+   "secondary": [
+    "adduktoren"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "knie-beugung-tief": 2,
+   "knie-last": 1,
+   "hueft-beugung-tief": 2,
+   "sprunggelenk-beugung": 2,
+   "wirbelsaeule-axial": 1,
+   "fuss-belastung": 2,
+   "griff": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "trx-kniebeuge",
+  "name": "Kniebeuge (TRX, assistiert)",
+  "kurzname": "Kniebeuge (TRX)",
+  "name_en": "TRX Assisted Squat",
+  "aliases": [
+   "TRX Squat",
+   "Assistierte Kniebeuge"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "kniebeuge",
+  "variant_of": null,
+  "progression": {
+   "vorher": [
+    "sitz-steh"
+   ],
+   "nachher": [
+    "kniebeuge"
+   ]
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "trx"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": true,
+   "moebel_last": false
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "kniebeuge",
+  "bewegung": [
+   "knie-streckung",
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps",
+    "gesaess"
+   ],
+   "secondary": [
+    "beinbeuger"
+   ]
+  },
+  "koerpergewicht_anteil": 0.6,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "knie-beugung-tief": 2,
+   "knie-last": 1,
+   "hueft-beugung-tief": 2,
+   "sprunggelenk-beugung": 2,
+   "fuss-belastung": 2,
+   "griff": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "lh-kniebeuge",
+  "name": "Kniebeuge (Langhantel)",
+  "kurzname": "Kniebeuge (Langhantel)",
+  "name_en": "Barbell Back Squat",
+  "aliases": [
+   "Back Squat",
+   "Barbell Squat",
+   "LH-Kniebeuge",
+   "Kniebeugen LH",
+   "Kniebeugen"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "kniebeuge",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 4,
+  "equipment": [
+   [
+    "langhantel"
+   ],
+   [
+    "rack"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "kniebeuge",
+  "bewegung": [
+   "knie-streckung",
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps",
+    "gesaess"
+   ],
+   "secondary": [
+    "adduktoren",
+    "unterer-ruecken",
+    "bauch-gerade"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "stange+scheiben",
+  "stangengewicht_kg": 20,
+  "gewicht_schritt_kg": 2.5,
+  "met": 5.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "knie-beugung-tief": 3,
+   "knie-last": 3,
+   "hueft-beugung-tief": 2,
+   "sprunggelenk-beugung": 2,
+   "wirbelsaeule-axial": 3,
+   "wirbelsaeule-beugung": 1,
+   "pressatmung": 3,
+   "schulter-endstellung": 1,
+   "handgelenk-streckung": 1,
+   "balance-sturz": 1,
+   "fuss-belastung": 3,
+   "bauchdruck": 3
+  },
+  "anpassungen": [
+   {
+    "id": "tiefe-box",
+    "text": "Tiefe mit Box oder Sicherheitsablagen begrenzen (Oberschenkel über parallel).",
+    "aendert": {
+     "knie-beugung-tief": 1,
+     "sprunggelenk-beugung": 1,
+     "hueft-beugung-tief": 1
+    }
+   },
+   {
+    "id": "ferse-erhoeht",
+    "text": "Gewichtheberschuhe oder Fersenkeil nutzen.",
+    "aendert": {
+     "sprunggelenk-beugung": 1
+    }
+   },
+   {
+    "id": "leichter",
+    "text": "Leichteres Gewicht (ab 10 Wdh), gleichmäßig atmen.",
+    "aendert": {
+     "pressatmung": 1,
+     "bauchdruck": 2
+    }
+   }
+  ],
+  "wger_id": 615,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "lh-kniebeuge-pause",
+  "name": "Kniebeuge (Langhantel, Pause)",
+  "kurzname": "Kniebeuge (LH, Pause)",
+  "name_en": "Paused Back Squat",
+  "aliases": [
+   "Pause Squat",
+   "Paused Squat"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "kniebeuge",
+  "variant_of": "lh-kniebeuge",
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 6,
+  "equipment": [
+   [
+    "langhantel"
+   ],
+   [
+    "rack"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "kniebeuge",
+  "bewegung": [
+   "knie-streckung",
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps",
+    "gesaess"
+   ],
+   "secondary": [
+    "adduktoren",
+    "unterer-ruecken"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "stange+scheiben",
+  "stangengewicht_kg": 20,
+  "gewicht_schritt_kg": 2.5,
+  "met": 5.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "knie-beugung-tief": 3,
+   "knie-last": 3,
+   "hueft-beugung-tief": 2,
+   "sprunggelenk-beugung": 2,
+   "wirbelsaeule-axial": 3,
+   "wirbelsaeule-beugung": 1,
+   "pressatmung": 3,
+   "schulter-endstellung": 1,
+   "handgelenk-streckung": 1,
+   "balance-sturz": 1,
+   "fuss-belastung": 3,
+   "bauchdruck": 3
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "lh-box-kniebeuge",
+  "name": "Box-Kniebeuge (Langhantel)",
+  "kurzname": "Box-Kniebeuge (Langhantel)",
+  "name_en": "Barbell Box Squat",
+  "aliases": [
+   "Barbell Box Squat",
+   "Box Squat",
+   "Box-Kniebeuge mit Langhantel"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "kniebeuge",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 4,
+  "equipment": [
+   [
+    "langhantel"
+   ],
+   [
+    "rack"
+   ],
+   [
+    "hantelbank",
+    "step-box"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "kniebeuge",
+  "bewegung": [
+   "knie-streckung",
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps",
+    "gesaess"
+   ],
+   "secondary": [
+    "beinbeuger",
+    "unterer-ruecken",
+    "adduktoren"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "stange+scheiben",
+  "stangengewicht_kg": 20,
+  "gewicht_schritt_kg": 2.5,
+  "met": 5.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "knie-beugung-tief": 2,
+   "knie-last": 3,
+   "hueft-beugung-tief": 2,
+   "sprunggelenk-beugung": 2,
+   "wirbelsaeule-axial": 3,
+   "wirbelsaeule-beugung": 1,
+   "pressatmung": 3,
+   "schulter-endstellung": 1,
+   "handgelenk-streckung": 1,
+   "balance-sturz": 1,
+   "fuss-belastung": 3,
+   "bauchdruck": 3
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "zercher-kniebeuge",
+  "name": "Zercher-Kniebeuge (Langhantel)",
+  "kurzname": "Zercher-Kniebeuge",
+  "name_en": "Zercher Squat",
+  "aliases": [
+   "Zercher Squat",
+   "Zercher Squats"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "kniebeuge",
+  "variant_of": "lh-kniebeuge",
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 7,
+  "equipment": [
+   [
+    "langhantel"
+   ],
+   [
+    "rack"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "kniebeuge",
+  "bewegung": [
+   "knie-streckung",
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps",
+    "gesaess"
+   ],
+   "secondary": [
+    "oberer-ruecken",
+    "bizeps",
+    "bauch-gerade"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "stange+scheiben",
+  "stangengewicht_kg": 20,
+  "gewicht_schritt_kg": 2.5,
+  "met": 5.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "knie-beugung-tief": 3,
+   "knie-last": 3,
+   "hueft-beugung-tief": 2,
+   "sprunggelenk-beugung": 2,
+   "wirbelsaeule-axial": 3,
+   "wirbelsaeule-beugung": 1,
+   "pressatmung": 3,
+   "balance-sturz": 1,
+   "fuss-belastung": 3,
+   "bauchdruck": 3,
+   "ellbogen": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "frontkniebeuge",
+  "name": "Frontkniebeuge (Langhantel)",
+  "kurzname": "Frontkniebeuge (Langhantel)",
+  "name_en": "Barbell Front Squat",
+  "aliases": [
+   "Front Squat",
+   "Frontsquat"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "frontkniebeuge",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 5,
+  "equipment": [
+   [
+    "langhantel"
+   ],
+   [
+    "rack"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "kniebeuge",
+  "bewegung": [
+   "knie-streckung",
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps"
+   ],
+   "secondary": [
+    "gesaess",
+    "bauch-gerade",
+    "oberer-ruecken"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "stange+scheiben",
+  "stangengewicht_kg": 20,
+  "gewicht_schritt_kg": 2.5,
+  "met": 5.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "knie-beugung-tief": 3,
+   "knie-last": 3,
+   "hueft-beugung-tief": 2,
+   "sprunggelenk-beugung": 3,
+   "wirbelsaeule-axial": 3,
+   "wirbelsaeule-beugung": 1,
+   "pressatmung": 3,
+   "handgelenk-streckung": 3,
+   "balance-sturz": 1,
+   "fuss-belastung": 3,
+   "bauchdruck": 3
+  },
+  "anpassungen": [
+   {
+    "id": "kreuzgriff",
+    "text": "Arme vor der Brust kreuzen statt Front-Rack.",
+    "aendert": {
+     "handgelenk-streckung": 1
+    }
+   }
+  ],
+  "wger_id": 257,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "mp-kniebeuge",
+  "name": "Kniebeuge (Multipresse)",
+  "kurzname": "Kniebeuge (Multipresse)",
+  "name_en": "Smith Machine Squat",
+  "aliases": [
+   "Smith Machine Squat",
+   "Multipresse Kniebeuge",
+   "Kniebeuge an der Multipresse"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "kniebeuge",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "multipresse"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "kniebeuge",
+  "bewegung": [
+   "knie-streckung",
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps",
+    "gesaess"
+   ],
+   "secondary": [
+    "adduktoren"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "stange+scheiben",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "knie-beugung-tief": 3,
+   "knie-last": 3,
+   "hueft-beugung-tief": 2,
+   "sprunggelenk-beugung": 2,
+   "wirbelsaeule-axial": 3,
+   "wirbelsaeule-beugung": 1,
+   "pressatmung": 2,
+   "fuss-belastung": 3,
+   "bauchdruck": 2
+  },
+  "anpassungen": [
+   {
+    "id": "tiefe-begrenzen",
+    "text": "Füße etwas vor die Stange stellen und die Tiefe über die Sicherheitsstopps begrenzen.",
+    "aendert": {
+     "knie-beugung-tief": 1,
+     "sprunggelenk-beugung": 1
+    }
+   }
+  ],
+  "wger_id": 1747,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "landmine-kniebeuge",
+  "name": "Kniebeuge (Landmine)",
+  "kurzname": "Kniebeuge (Landmine)",
+  "name_en": "Landmine Squat",
+  "aliases": [
+   "Landmine Squat",
+   "Landmine Squats",
+   "Landmine-Kniebeuge"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "kniebeuge",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "landmine"
+   ],
+   [
+    "langhantel"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "kniebeuge",
+  "bewegung": [
+   "knie-streckung",
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps",
+    "gesaess"
+   ],
+   "secondary": [
+    "bauch-gerade"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "scheiben-einseitig",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "knie-beugung-tief": 2,
+   "knie-last": 2,
+   "hueft-beugung-tief": 2,
+   "sprunggelenk-beugung": 2,
+   "wirbelsaeule-axial": 2,
+   "fuss-belastung": 2,
+   "pressatmung": 1,
+   "griff": 1,
+   "bauchdruck": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "hackenschmidt",
+  "name": "Hackenschmidt-Kniebeuge (Maschine)",
+  "kurzname": "Hackenschmidt",
+  "name_en": "Machine Hack Squat",
+  "aliases": [
+   "Hack Squat",
+   "Hack-Squat",
+   "Hackenschmidt Maschine"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "hackenschmidt",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "hackenschmidt-maschine"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "kniebeuge",
+  "bewegung": [
+   "knie-streckung",
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps"
+   ],
+   "secondary": [
+    "gesaess",
+    "adduktoren"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 5.0,
+  "met": 5.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "knie-beugung-tief": 2,
+   "knie-last": 3,
+   "hueft-beugung-tief": 2,
+   "sprunggelenk-beugung": 2,
+   "wirbelsaeule-axial": 2,
+   "pressatmung": 2,
+   "fuss-belastung": 3,
+   "bauchdruck": 2
+  },
+  "anpassungen": [
+   {
+    "id": "rom-90",
+    "text": "Füße höher auf die Plattform, nur bis ca. 90° Kniewinkel.",
+    "aendert": {
+     "knie-beugung-tief": 1,
+     "sprunggelenk-beugung": 1
+    }
+   }
+  ],
+  "wger_id": 1414,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "pendel-kniebeuge",
+  "name": "Pendel-Kniebeuge (Maschine)",
+  "kurzname": "Pendel-Kniebeuge (Maschine)",
+  "name_en": "Pendulum Squat",
+  "aliases": [
+   "Pendulum Squat",
+   "Pendel Squat",
+   "Pendel-Kniebeuge"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "hackenschmidt",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "pendel-kniebeuge-maschine"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "kniebeuge",
+  "bewegung": [
+   "knie-streckung",
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps"
+   ],
+   "secondary": [
+    "gesaess",
+    "adduktoren"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 5.0,
+  "met": 5.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "knie-beugung-tief": 2,
+   "knie-last": 3,
+   "hueft-beugung-tief": 2,
+   "sprunggelenk-beugung": 2,
+   "wirbelsaeule-axial": 2,
+   "pressatmung": 2,
+   "fuss-belastung": 3,
+   "bauchdruck": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "beinpresse",
+  "name": "Beinpresse (45°)",
+  "kurzname": "Beinpresse (45°)",
+  "name_en": "Leg Press",
+  "aliases": [
+   "Leg Press",
+   "Beindrücken",
+   "45-Grad-Beinpresse",
+   "Beinpresse"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "beinpresse",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "beinpresse"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "kniebeuge",
+  "bewegung": [
+   "knie-streckung",
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps",
+    "gesaess"
+   ],
+   "secondary": [
+    "adduktoren",
+    "beinbeuger"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 5.0,
+  "met": 5.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "knie-beugung-tief": 2,
+   "knie-last": 3,
+   "hueft-beugung-tief": 2,
+   "wirbelsaeule-beugung": 1,
+   "sprunggelenk-beugung": 1,
+   "pressatmung": 2,
+   "rueckenlage": 1,
+   "fuss-belastung": 2,
+   "bauchdruck": 2
+  },
+  "anpassungen": [
+   {
+    "id": "rom-90",
+    "text": "Bewegungsumfang auf ca. 90° Kniewinkel begrenzen, Knie oben nicht durchdrücken.",
+    "aendert": {
+     "knie-beugung-tief": 0,
+     "hueft-beugung-tief": 1
+    }
+   },
+   {
+    "id": "leichter",
+    "text": "Leichteres Gewicht, beim Drücken ausatmen.",
+    "aendert": {
+     "pressatmung": 1,
+     "bauchdruck": 1
+    }
+   }
+  ],
+  "wger_id": 371,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "beinpresse-horizontal",
+  "name": "Beinpresse (horizontal, sitzend)",
+  "kurzname": "Beinpresse (horizontal)",
+  "name_en": "Seated Horizontal Leg Press",
+  "aliases": [
+   "Seated Leg Press",
+   "Horizontale Beinpresse"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "beinpresse",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "beinpresse-horizontal"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "kniebeuge",
+  "bewegung": [
+   "knie-streckung",
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps",
+    "gesaess"
+   ],
+   "secondary": [
+    "beinbeuger",
+    "adduktoren"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 5.0,
+  "met": 5.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "knie-beugung-tief": 2,
+   "knie-last": 3,
+   "hueft-beugung-tief": 2,
+   "wirbelsaeule-beugung": 1,
+   "sprunggelenk-beugung": 1,
+   "pressatmung": 2,
+   "fuss-belastung": 2,
+   "bauchdruck": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "beinpresse-fuesse-hoch",
+  "name": "Beinpresse (Füße hoch)",
+  "kurzname": "Beinpresse (Füße hoch)",
+  "name_en": "Leg Press (High Foot Placement)",
+  "aliases": [
+   "High Foot Leg Press",
+   "Beinpresse Gesäßfokus"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "beinpresse",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "beinpresse",
+    "beinpresse-horizontal"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "kniebeuge",
+  "bewegung": [
+   "hueft-streckung",
+   "knie-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps",
+    "gesaess"
+   ],
+   "secondary": [
+    "adduktoren",
+    "beinbeuger"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 5.0,
+  "met": 5.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "knie-beugung-tief": 1,
+   "knie-last": 3,
+   "hueft-beugung-tief": 2,
+   "wirbelsaeule-beugung": 1,
+   "sprunggelenk-beugung": 1,
+   "pressatmung": 2,
+   "rueckenlage": 1,
+   "fuss-belastung": 2,
+   "bauchdruck": 2
+  },
+  "anpassungen": [
+   {
+    "id": "rom-90",
+    "text": "Nur bis ca. 90° Kniewinkel absenken.",
+    "aendert": {
+     "knie-beugung-tief": 0,
+     "hueft-beugung-tief": 1
+    }
+   }
+  ],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "beinpresse-einbeinig",
+  "name": "Beinpresse (einbeinig)",
+  "kurzname": "Beinpresse (einbeinig)",
+  "name_en": "Single-Leg Press",
+  "aliases": [
+   "Single-Leg Press",
+   "Einbeinige Beinpresse"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "beinpresse",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "beinpresse",
+    "beinpresse-horizontal"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "verbund",
+  "muster": "kniebeuge",
+  "bewegung": [
+   "knie-streckung",
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps",
+    "gesaess"
+   ],
+   "secondary": [
+    "adduktoren"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 5.0,
+  "met": 5.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "knie-beugung-tief": 2,
+   "knie-last": 2,
+   "hueft-beugung-tief": 2,
+   "wirbelsaeule-beugung": 1,
+   "sprunggelenk-beugung": 1,
+   "pressatmung": 1,
+   "rueckenlage": 1,
+   "fuss-belastung": 3,
+   "bauchdruck": 1
+  },
+  "anpassungen": [
+   {
+    "id": "rom-90",
+    "text": "Leichtes Gewicht, nur bis ca. 90° Kniewinkel.",
+    "aendert": {
+     "knie-beugung-tief": 1
+    }
+   }
+  ],
+  "wger_id": 2677,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "band-beinpresse-liegend",
+  "name": "Beinpresse (Band, liegend)",
+  "kurzname": "Beinpresse (Band)",
+  "name_en": "Band Lying Leg Press",
+  "aliases": [
+   "Band Leg Press",
+   "Liegende Beinpresse Band",
+   "Beinpresse liegend mit Band"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "beinpresse",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "band-tube",
+    "band-loop"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": true,
+  "unilateral": true,
+  "mechanik": "verbund",
+  "muster": "kniebeuge",
+  "bewegung": [
+   "knie-streckung",
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps",
+    "gesaess"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 3.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "knie-beugung-tief": 1,
+   "knie-last": 1,
+   "hueft-beugung-tief": 1,
+   "rueckenlage": 2,
+   "fuss-belastung": 1,
+   "boden-lagewechsel": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "wandsitz",
+  "name": "Wandsitz",
+  "kurzname": "Wandsitz",
+  "name_en": "Wall Sit",
+  "aliases": [
+   "Wall Sit",
+   "Wandsitzen",
+   "Stuhl an der Wand"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "wandsitz",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "wand"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "kniebeuge",
+  "bewegung": [
+   "knie-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps"
+   ],
+   "secondary": [
+    "gesaess"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 3.5,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "knie-beugung-tief": 1,
+   "knie-last": 2,
+   "pressatmung": 2,
+   "sprunggelenk-beugung": 1,
+   "fuss-belastung": 2
+  },
+  "anpassungen": [
+   {
+    "id": "hoeher",
+    "text": "Höher an der Wand bleiben (Kniewinkel ca. 120°).",
+    "aendert": {
+     "knie-beugung-tief": 0,
+     "knie-last": 1
+    }
+   },
+   {
+    "id": "kurz",
+    "text": "Kürzer halten (höchstens 30 s), dabei weiteratmen.",
+    "aendert": {
+     "pressatmung": 1
+    }
+   }
+  ],
+  "wger_id": 1408,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "spanish-squat",
+  "name": "Spanish Squat (Band)",
+  "kurzname": "Spanish Squat (Band)",
+  "name_en": "Banded Spanish Squat",
+  "aliases": [
+   "Spanish Squats",
+   "Band-Kniebeuge isometrisch",
+   "Spanish Squat mit Band"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "wandsitz",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "band-loop"
+   ],
+   [
+    "tueranker",
+    "rack",
+    "tisch"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": true,
+   "moebel_last": true
+  },
+  "tracking": "zeit",
+  "widerstand_stufe": true,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "kniebeuge",
+  "bewegung": [
+   "knie-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps"
+   ],
+   "secondary": [
+    "gesaess"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 3.5,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "knie-beugung-tief": 1,
+   "knie-last": 2,
+   "pressatmung": 2,
+   "sprunggelenk-beugung": 1,
+   "fuss-belastung": 2
+  },
+  "anpassungen": [
+   {
+    "id": "hoeher",
+    "text": "Weniger tief absinken, Schienbeine senkrecht halten.",
+    "aendert": {
+     "knie-last": 1
+    }
+   }
+  ],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "box-kniebeuge-einbeinig",
+  "name": "Box-Kniebeuge (einbeinig)",
+  "kurzname": "Box-Kniebeuge (einbeinig)",
+  "name_en": "Single-Leg Box Squat",
+  "aliases": [
+   "Single-Leg Box Squat",
+   "Einbeiniges Aufstehen",
+   "Einbeinige Box-Kniebeuge"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "einbeinige-kniebeuge",
+  "variant_of": null,
+  "progression": {
+   "vorher": [
+    "trx-pistol-assistiert"
+   ],
+   "nachher": [
+    "skater-kniebeuge"
+   ]
+  },
+  "schwierigkeit": 4,
+  "equipment": [
+   [
+    "hantelbank",
+    "stuhl",
+    "step-box"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": true
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "verbund",
+  "muster": "kniebeuge",
+  "bewegung": [
+   "knie-streckung",
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps",
+    "gesaess"
+   ],
+   "secondary": [
+    "gesaess-seite",
+    "adduktoren"
+   ]
+  },
+  "koerpergewicht_anteil": 0.85,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 5.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "knie-beugung-tief": 2,
+   "knie-last": 2,
+   "hueft-beugung-tief": 2,
+   "sprunggelenk-beugung": 2,
+   "fuss-stabilitaet": 2,
+   "balance-sturz": 1,
+   "fuss-belastung": 3,
+   "knie-rotation": 1,
+   "fuss-seitkippung": 1
+  },
+  "anpassungen": [
+   {
+    "id": "hohe-box",
+    "text": "Höhere Box wählen.",
+    "aendert": {
+     "knie-beugung-tief": 1
+    }
+   }
+  ],
+  "wger_id": 1948,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "trx-pistol-assistiert",
+  "name": "Pistol Squat (TRX, assistiert)",
+  "kurzname": "Pistol Squat (TRX)",
+  "name_en": "TRX Assisted Pistol Squat",
+  "aliases": [
+   "TRX Pistol",
+   "Assisted Pistol Squat",
+   "Einbeinige Kniebeuge am Schlingentrainer"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "einbeinige-kniebeuge",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": [
+    "box-kniebeuge-einbeinig"
+   ]
+  },
+  "schwierigkeit": 4,
+  "equipment": [
+   [
+    "trx"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": true,
+   "moebel_last": false
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "verbund",
+  "muster": "kniebeuge",
+  "bewegung": [
+   "knie-streckung",
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps",
+    "gesaess"
+   ],
+   "secondary": [
+    "gesaess-seite"
+   ]
+  },
+  "koerpergewicht_anteil": 0.6,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 5.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "knie-beugung-tief": 3,
+   "knie-last": 2,
+   "hueft-beugung-tief": 3,
+   "sprunggelenk-beugung": 3,
+   "fuss-stabilitaet": 2,
+   "balance-sturz": 1,
+   "fuss-belastung": 3,
+   "griff": 1,
+   "knie-rotation": 1,
+   "fuss-seitkippung": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "skater-kniebeuge",
+  "name": "Skater Squat",
+  "kurzname": "Skater Squat",
+  "name_en": "Skater Squat",
+  "aliases": [
+   "Skater Squats",
+   "Einbeinige Kniebeuge Skater"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "einbeinige-kniebeuge",
+  "variant_of": "pistol-squat",
+  "progression": {
+   "vorher": [
+    "box-kniebeuge-einbeinig"
+   ],
+   "nachher": [
+    "pistol-squat",
+    "shrimp-kniebeuge"
+   ]
+  },
+  "schwierigkeit": 6,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "verbund",
+  "muster": "kniebeuge",
+  "bewegung": [
+   "knie-streckung",
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps",
+    "gesaess"
+   ],
+   "secondary": [
+    "gesaess-seite",
+    "beinbeuger"
+   ]
+  },
+  "koerpergewicht_anteil": 0.85,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 5.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "knie-beugung-tief": 3,
+   "knie-last": 2,
+   "hueft-beugung-tief": 2,
+   "sprunggelenk-beugung": 2,
+   "fuss-stabilitaet": 2,
+   "balance-sturz": 2,
+   "fuss-belastung": 3,
+   "knien": 1,
+   "knie-rotation": 1,
+   "fuss-seitkippung": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "shrimp-kniebeuge",
+  "name": "Shrimp Squat",
+  "kurzname": "Shrimp Squat",
+  "name_en": "Shrimp Squat",
+  "aliases": [
+   "Shrimp Squats",
+   "Krabben-Kniebeuge"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "einbeinige-kniebeuge",
+  "variant_of": "pistol-squat",
+  "progression": {
+   "vorher": [
+    "skater-kniebeuge"
+   ],
+   "nachher": []
+  },
+  "schwierigkeit": 8,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "verbund",
+  "muster": "kniebeuge",
+  "bewegung": [
+   "knie-streckung",
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps",
+    "gesaess"
+   ],
+   "secondary": [
+    "gesaess-seite"
+   ]
+  },
+  "koerpergewicht_anteil": 0.85,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 5.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "knie-beugung-tief": 3,
+   "knie-last": 3,
+   "hueft-beugung-tief": 2,
+   "sprunggelenk-beugung": 2,
+   "fuss-stabilitaet": 3,
+   "balance-sturz": 2,
+   "fuss-belastung": 3,
+   "knien": 1,
+   "knie-rotation": 1,
+   "fuss-seitkippung": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "pistol-squat",
+  "name": "Pistol Squat",
+  "kurzname": "Pistol Squat",
+  "name_en": "Pistol Squat",
+  "aliases": [
+   "Pistol",
+   "Pistols",
+   "Einbeinige Kniebeuge"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "einbeinige-kniebeuge",
+  "variant_of": null,
+  "progression": {
+   "vorher": [
+    "skater-kniebeuge"
+   ],
+   "nachher": []
+  },
+  "schwierigkeit": 8,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "verbund",
+  "muster": "kniebeuge",
+  "bewegung": [
+   "knie-streckung",
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps",
+    "gesaess"
+   ],
+   "secondary": [
+    "gesaess-seite",
+    "bauch-gerade",
+    "hueftbeuger"
+   ]
+  },
+  "koerpergewicht_anteil": 0.85,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 5.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "knie-beugung-tief": 3,
+   "knie-last": 3,
+   "hueft-beugung-tief": 3,
+   "sprunggelenk-beugung": 3,
+   "fuss-stabilitaet": 3,
+   "balance-sturz": 2,
+   "fuss-belastung": 3,
+   "knie-rotation": 1,
+   "fuss-seitkippung": 1
+  },
+  "anpassungen": [
+   {
+    "id": "box",
+    "text": "Bis auf eine hohe Box absenken.",
+    "aendert": {
+     "knie-beugung-tief": 2
+    }
+   }
+  ],
+  "wger_id": 456,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "sissy-squat",
+  "name": "Sissy Squat",
+  "kurzname": "Sissy Squat",
+  "name_en": "Sissy Squat",
+  "aliases": [
+   "Sissy Squats",
+   "Sissy-Kniebeuge"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "sissy-squat",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 7,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "knie-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps"
+   ],
+   "secondary": [
+    "hueftbeuger"
+   ]
+  },
+  "koerpergewicht_anteil": 0.85,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 4.0,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "knie-beugung-tief": 3,
+   "knie-last": 3,
+   "sprunggelenk-streckung": 2,
+   "fuss-belastung": 2,
+   "balance-sturz": 1,
+   "zehen-streckung": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kosaken-kniebeuge",
+  "name": "Kosaken-Kniebeuge",
+  "kurzname": "Kosaken-Kniebeuge",
+  "name_en": "Cossack Squat",
+  "aliases": [
+   "Cossack Squat",
+   "Cossack Squats"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "kosaken-kniebeuge",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 5,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "verbund",
+  "muster": "ausfallschritt",
+  "bewegung": [
+   "knie-streckung",
+   "hueft-streckung",
+   "hueft-adduktion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps",
+    "adduktoren",
+    "gesaess"
+   ],
+   "secondary": [
+    "beinbeuger"
+   ]
+  },
+  "koerpergewicht_anteil": 0.85,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 4.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "knie-beugung-tief": 3,
+   "knie-last": 2,
+   "hueft-beugung-tief": 2,
+   "sprunggelenk-beugung": 3,
+   "fuss-stabilitaet": 2,
+   "balance-sturz": 1,
+   "knie-rotation": 2,
+   "fuss-belastung": 3,
+   "fuss-seitkippung": 2
+  },
+  "anpassungen": [
+   {
+    "id": "flach",
+    "text": "Nur flach seitlich verlagern, an einer Stange festhalten.",
+    "aendert": {
+     "knie-beugung-tief": 2,
+     "balance-sturz": 0
+    }
+   }
+  ],
+  "wger_id": 1407,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "step-down-seitlich",
+  "name": "Step-down (seitlich)",
+  "kurzname": "Step-down (seitlich)",
+  "name_en": "Lateral Step-Down",
+  "aliases": [
+   "Lateral Step-Down",
+   "Seitlicher Step-Down",
+   "Step-down",
+   "Eccentric Step-Down"
+  ],
+  "category": "beine",
+  "typ": "reha",
+  "prioritaet": 2,
+  "familie": "step-down",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "step-box",
+    "treppe"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "verbund",
+  "muster": "kniebeuge",
+  "bewegung": [
+   "knie-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps",
+    "gesaess-seite"
+   ],
+   "secondary": [
+    "gesaess",
+    "waden"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.3,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "knie-beugung-tief": 1,
+   "knie-last": 2,
+   "sprunggelenk-beugung": 1,
+   "fuss-stabilitaet": 2,
+   "balance-sturz": 1,
+   "fuss-belastung": 3,
+   "fuss-seitkippung": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "step-down",
+  "name": "Step-down (vorwärts)",
+  "kurzname": "Step-down (vorwärts)",
+  "name_en": "Eccentric Step-Down",
+  "aliases": [
+   "Forward Step-Down",
+   "Step Down",
+   "Heel Tap Step-Down"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "step-down",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "step-box",
+    "treppe"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "verbund",
+  "muster": "kniebeuge",
+  "bewegung": [
+   "knie-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps"
+   ],
+   "secondary": [
+    "gesaess-seite",
+    "gesaess"
+   ]
+  },
+  "koerpergewicht_anteil": 0.85,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "knie-beugung-tief": 1,
+   "knie-last": 2,
+   "sprunggelenk-beugung": 1,
+   "fuss-stabilitaet": 2,
+   "balance-sturz": 1,
+   "fuss-belastung": 3,
+   "fuss-seitkippung": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "step-up",
+  "name": "Step-up",
+  "kurzname": "Step-up",
+  "name_en": "Step-Up",
+  "aliases": [
+   "Step-ups",
+   "Aufsteiger",
+   "Box Step-up",
+   "Stufensteigen"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "step-up",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "step-box",
+    "treppe"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "verbund",
+  "muster": "ausfallschritt",
+  "bewegung": [
+   "knie-streckung",
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps",
+    "gesaess"
+   ],
+   "secondary": [
+    "beinbeuger",
+    "waden"
+   ]
+  },
+  "koerpergewicht_anteil": 0.85,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "knie-beugung-tief": 1,
+   "knie-last": 2,
+   "sprunggelenk-beugung": 1,
+   "hueft-beugung-tief": 1,
+   "fuss-belastung": 3,
+   "fuss-stabilitaet": 2,
+   "balance-sturz": 1,
+   "fuss-seitkippung": 1
+  },
+  "anpassungen": [
+   {
+    "id": "niedrig",
+    "text": "Niedrige Stufe (10–20 cm), Geländer nutzen.",
+    "aendert": {
+     "knie-beugung-tief": 0,
+     "balance-sturz": 0
+    }
+   }
+  ],
+  "wger_id": 981,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kh-step-up",
+  "name": "Step-up (Kurzhantel)",
+  "kurzname": "Step-up (Kurzhantel)",
+  "name_en": "Dumbbell Step-Up",
+  "aliases": [
+   "Dumbbell Step-up",
+   "Weighted Step-up",
+   "Step-up mit Kurzhanteln"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "step-up",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "kurzhanteln"
+   ],
+   [
+    "step-box",
+    "treppe"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "verbund",
+  "muster": "ausfallschritt",
+  "bewegung": [
+   "knie-streckung",
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps",
+    "gesaess"
+   ],
+   "secondary": [
+    "beinbeuger",
+    "unterarme"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "pro-hand",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.0,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "knie-beugung-tief": 1,
+   "knie-last": 2,
+   "sprunggelenk-beugung": 1,
+   "hueft-beugung-tief": 1,
+   "fuss-belastung": 3,
+   "fuss-stabilitaet": 2,
+   "balance-sturz": 1,
+   "wirbelsaeule-axial": 1,
+   "griff": 1,
+   "fuss-seitkippung": 1
+  },
+  "anpassungen": [
+   {
+    "id": "niedrig",
+    "text": "Niedrige Box (10–20 cm) wählen.",
+    "aendert": {
+     "knie-beugung-tief": 0
+    }
+   }
+  ],
+  "wger_id": 722,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "step-up-seitlich",
+  "name": "Step-up (seitlich)",
+  "kurzname": "Step-up (seitlich)",
+  "name_en": "Lateral Step-Up",
+  "aliases": [
+   "Lateral Step-up",
+   "Seitlicher Step-up"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "step-up",
+  "variant_of": "step-up",
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "step-box",
+    "treppe"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "verbund",
+  "muster": "ausfallschritt",
+  "bewegung": [
+   "knie-streckung",
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps",
+    "gesaess-seite"
+   ],
+   "secondary": [
+    "gesaess"
+   ]
+  },
+  "koerpergewicht_anteil": 0.85,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "knie-beugung-tief": 1,
+   "knie-last": 2,
+   "sprunggelenk-beugung": 1,
+   "hueft-beugung-tief": 1,
+   "fuss-belastung": 3,
+   "fuss-stabilitaet": 2,
+   "balance-sturz": 1,
+   "knie-rotation": 1,
+   "fuss-seitkippung": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "ausfallschritt",
+  "name": "Ausfallschritt (vorwärts)",
+  "kurzname": "Ausfallschritt (vorwärts)",
+  "name_en": "Forward Lunge",
+  "aliases": [
+   "Ausfallschritte",
+   "Lunges",
+   "Lunge",
+   "Forward Lunge",
+   "Ausfallschritt vorwärts"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "ausfallschritt",
+  "variant_of": null,
+  "progression": {
+   "vorher": [
+    "ausfallschritt-rueckwaerts"
+   ],
+   "nachher": [
+    "bulgarian-split-squat"
+   ]
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "ausfallschritt",
+  "bewegung": [
+   "knie-streckung",
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps",
+    "gesaess"
+   ],
+   "secondary": [
+    "adduktoren",
+    "beinbeuger"
+   ]
+  },
+  "koerpergewicht_anteil": 0.85,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "knie-beugung-tief": 2,
+   "sprunggelenk-beugung": 2,
+   "fuss-stabilitaet": 2,
+   "hueft-beugung-tief": 1,
+   "knie-rotation": 1,
+   "knien": 1,
+   "balance-sturz": 1,
+   "knie-last": 2,
+   "fuss-belastung": 3,
+   "zehen-streckung": 2
+  },
+  "anpassungen": [],
+  "wger_id": 984,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kh-ausfallschritt-vorwaerts",
+  "name": "Ausfallschritt (Kurzhantel, vorwärts)",
+  "kurzname": "Ausfallschritt (KH)",
+  "name_en": "Dumbbell Forward Lunge",
+  "aliases": [
+   "Dumbbell Lunge",
+   "KH-Ausfallschritte",
+   "Kurzhantel-Ausfallschritt vorwärts"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "ausfallschritt",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "kurzhanteln"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "ausfallschritt",
+  "bewegung": [
+   "knie-streckung",
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps",
+    "gesaess"
+   ],
+   "secondary": [
+    "beinbeuger",
+    "adduktoren"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "pro-hand",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.0,
+  "met": 5.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "knie-beugung-tief": 2,
+   "sprunggelenk-beugung": 2,
+   "fuss-stabilitaet": 2,
+   "hueft-beugung-tief": 1,
+   "knie-rotation": 1,
+   "knien": 1,
+   "balance-sturz": 1,
+   "knie-last": 2,
+   "fuss-belastung": 3,
+   "zehen-streckung": 2,
+   "wirbelsaeule-axial": 1,
+   "griff": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "ausfallschritt-rueckwaerts",
+  "name": "Ausfallschritt (rückwärts)",
+  "kurzname": "Ausfallschritt (rückwärts)",
+  "name_en": "Reverse Lunge",
+  "aliases": [
+   "Reverse Lunge",
+   "Reverse Lunges",
+   "Rückwärts-Ausfallschritt",
+   "Ausfallschritt rückwärts"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "ausfallschritt",
+  "variant_of": "ausfallschritt",
+  "progression": {
+   "vorher": [
+    "split-squat"
+   ],
+   "nachher": [
+    "ausfallschritt"
+   ]
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "ausfallschritt",
+  "bewegung": [
+   "knie-streckung",
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps",
+    "gesaess"
+   ],
+   "secondary": [
+    "adduktoren",
+    "beinbeuger"
+   ]
+  },
+  "koerpergewicht_anteil": 0.85,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "knie-beugung-tief": 2,
+   "sprunggelenk-beugung": 2,
+   "fuss-stabilitaet": 2,
+   "hueft-beugung-tief": 1,
+   "knie-rotation": 1,
+   "knien": 1,
+   "balance-sturz": 1,
+   "knie-last": 2,
+   "fuss-belastung": 3,
+   "zehen-streckung": 2
+  },
+  "anpassungen": [
+   {
+    "id": "kurzer-schritt",
+    "text": "Kurzer Schritt, hinteres Knie bleibt hoch.",
+    "aendert": {
+     "knie-beugung-tief": 1
+    }
+   },
+   {
+    "id": "festhalten",
+    "text": "Mit einer Hand an Wand oder Stuhl festhalten.",
+    "aendert": {
+     "balance-sturz": 0,
+     "fuss-stabilitaet": 1
+    }
+   },
+   {
+    "id": "stuetze",
+    "text": "An Stuhl oder Stange festhalten, das vordere Bein nur leicht belasten.",
+    "aendert": {
+     "fuss-belastung": 2
+    }
+   }
+  ],
+  "wger_id": 999,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "ausfallschritt-wechsel-schnell",
+  "name": "Ausfallschritt rückwärts (schnell im Wechsel)",
+  "kurzname": "Ausfallschritt schnell",
+  "name_en": "Alternating Reverse Lunge Intervals",
+  "aliases": [
+   "Ausfallschritte im Wechsel",
+   "Alternating Reverse Lunges",
+   "Lunge-Intervalle"
+  ],
+  "category": "beine",
+  "typ": "hiit",
+  "prioritaet": 3,
+  "familie": "ausfallschritt",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit_cardio",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "ausfallschritt",
+  "bewegung": [
+   "knie-streckung",
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps",
+    "gesaess"
+   ],
+   "secondary": [
+    "adduktoren",
+    "beinbeuger"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 6.0,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "knie-beugung-tief": 2,
+   "sprunggelenk-beugung": 2,
+   "fuss-stabilitaet": 2,
+   "hueft-beugung-tief": 1,
+   "knie-rotation": 1,
+   "knien": 1,
+   "balance-sturz": 2,
+   "knie-last": 2,
+   "fuss-belastung": 3,
+   "zehen-streckung": 2,
+   "stoss": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kh-ausfallschritt-rueckwaerts",
+  "name": "Ausfallschritt (Kurzhantel, rückwärts)",
+  "kurzname": "Ausfallschritt rückw. (KH)",
+  "name_en": "Dumbbell Reverse Lunge",
+  "aliases": [
+   "Dumbbell Reverse Lunge",
+   "KH-Ausfallschritt rückwärts",
+   "Ausfallschritt rückwärts mit Kurzhanteln"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "ausfallschritt",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "kurzhanteln"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "ausfallschritt",
+  "bewegung": [
+   "knie-streckung",
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps",
+    "gesaess"
+   ],
+   "secondary": [
+    "adduktoren",
+    "beinbeuger",
+    "unterarme"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "pro-hand",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.0,
+  "met": 5.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "knie-beugung-tief": 2,
+   "sprunggelenk-beugung": 2,
+   "fuss-stabilitaet": 2,
+   "hueft-beugung-tief": 1,
+   "knie-rotation": 1,
+   "knien": 1,
+   "balance-sturz": 1,
+   "knie-last": 2,
+   "fuss-belastung": 3,
+   "zehen-streckung": 2,
+   "wirbelsaeule-axial": 1,
+   "griff": 1
+  },
+  "anpassungen": [
+   {
+    "id": "kurzer-schritt",
+    "text": "Kurzer Schritt, nur flach absenken.",
+    "aendert": {
+     "knie-beugung-tief": 1
+    }
+   }
+  ],
+  "wger_id": 1651,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kb-ausfallschritt-rueckwaerts",
+  "name": "Ausfallschritt (Kettlebell, rückwärts)",
+  "kurzname": "Ausfallschritt rückw. (KB)",
+  "name_en": "Kettlebell Goblet Reverse Lunge",
+  "aliases": [
+   "Goblet Reverse Lunge",
+   "KB Reverse Lunge"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "ausfallschritt",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "kettlebell"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "ausfallschritt",
+  "bewegung": [
+   "knie-streckung",
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps",
+    "gesaess"
+   ],
+   "secondary": [
+    "beinbeuger",
+    "bauch-gerade"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 4.0,
+  "met": 5.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "knie-beugung-tief": 2,
+   "sprunggelenk-beugung": 2,
+   "fuss-stabilitaet": 2,
+   "hueft-beugung-tief": 1,
+   "knie-rotation": 1,
+   "knien": 1,
+   "balance-sturz": 1,
+   "knie-last": 2,
+   "fuss-belastung": 3,
+   "zehen-streckung": 2,
+   "wirbelsaeule-axial": 1,
+   "griff": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "lh-ausfallschritt-rueckwaerts",
+  "name": "Ausfallschritt (Langhantel, rückwärts)",
+  "kurzname": "Ausfallschritt rückw. (LH)",
+  "name_en": "Barbell Reverse Lunge",
+  "aliases": [
+   "Barbell Reverse Lunge",
+   "LH Reverse Lunge",
+   "Langhantel-Ausfallschritt rückwärts"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "ausfallschritt",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 5,
+  "equipment": [
+   [
+    "langhantel"
+   ],
+   [
+    "rack"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "ausfallschritt",
+  "bewegung": [
+   "knie-streckung",
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps",
+    "gesaess"
+   ],
+   "secondary": [
+    "beinbeuger",
+    "adduktoren"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "stange+scheiben",
+  "stangengewicht_kg": 20,
+  "gewicht_schritt_kg": 2.5,
+  "met": 5.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "knie-beugung-tief": 2,
+   "sprunggelenk-beugung": 2,
+   "fuss-stabilitaet": 2,
+   "hueft-beugung-tief": 1,
+   "knie-rotation": 1,
+   "knien": 1,
+   "balance-sturz": 2,
+   "knie-last": 3,
+   "fuss-belastung": 3,
+   "zehen-streckung": 2,
+   "wirbelsaeule-axial": 3,
+   "pressatmung": 2,
+   "bauchdruck": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "landmine-ausfallschritt-rueckwaerts",
+  "name": "Ausfallschritt (Landmine, rückwärts)",
+  "kurzname": "Ausfallschritt rückw. (LM)",
+  "name_en": "Landmine Reverse Lunge",
+  "aliases": [
+   "Landmine Reverse Lunge",
+   "Landmine Lunge",
+   "Landmine-Ausfallschritt rückwärts"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "ausfallschritt",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "landmine"
+   ],
+   [
+    "langhantel"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "ausfallschritt",
+  "bewegung": [
+   "knie-streckung",
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps",
+    "gesaess"
+   ],
+   "secondary": [
+    "beinbeuger"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "scheiben-einseitig",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 5.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "knie-beugung-tief": 2,
+   "sprunggelenk-beugung": 2,
+   "fuss-stabilitaet": 2,
+   "hueft-beugung-tief": 1,
+   "knie-rotation": 1,
+   "knien": 1,
+   "balance-sturz": 1,
+   "knie-last": 2,
+   "fuss-belastung": 3,
+   "zehen-streckung": 2,
+   "wirbelsaeule-axial": 1,
+   "griff": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kh-ausfallschritt-gehend",
+  "name": "Ausfallschritt gehend (Kurzhantel)",
+  "kurzname": "Ausfallschritt gehend (KH)",
+  "name_en": "Dumbbell Walking Lunge",
+  "aliases": [
+   "Walking Lunges",
+   "Dumbbell Walking Lunge",
+   "Ausfallschritte im Gehen mit Kurzhanteln"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "ausfallschritt",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 4,
+  "equipment": [
+   [
+    "kurzhanteln"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "gross",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "ausfallschritt",
+  "bewegung": [
+   "knie-streckung",
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps",
+    "gesaess"
+   ],
+   "secondary": [
+    "adduktoren",
+    "beinbeuger",
+    "unterarme"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "pro-hand",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.0,
+  "met": 5.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "knie-beugung-tief": 2,
+   "sprunggelenk-beugung": 2,
+   "fuss-stabilitaet": 2,
+   "hueft-beugung-tief": 1,
+   "knie-rotation": 1,
+   "knien": 1,
+   "balance-sturz": 1,
+   "knie-last": 2,
+   "fuss-belastung": 3,
+   "zehen-streckung": 2,
+   "wirbelsaeule-axial": 1,
+   "griff": 1
+  },
+  "anpassungen": [],
+  "wger_id": 206,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "lh-ausfallschritt-gehend",
+  "name": "Ausfallschritt gehend (Langhantel)",
+  "kurzname": "Ausfallschritt gehend (LH)",
+  "name_en": "Barbell Walking Lunge",
+  "aliases": [
+   "Barbell Walking Lunge",
+   "LH Walking Lunges",
+   "Langhantel-Ausfallschritt gehend"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "ausfallschritt",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 7,
+  "equipment": [
+   [
+    "langhantel"
+   ],
+   [
+    "rack"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "gross",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "ausfallschritt",
+  "bewegung": [
+   "knie-streckung",
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps",
+    "gesaess"
+   ],
+   "secondary": [
+    "beinbeuger",
+    "adduktoren"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "stange+scheiben",
+  "stangengewicht_kg": 20,
+  "gewicht_schritt_kg": 2.5,
+  "met": 5.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "knie-beugung-tief": 2,
+   "sprunggelenk-beugung": 2,
+   "fuss-stabilitaet": 2,
+   "hueft-beugung-tief": 1,
+   "knie-rotation": 1,
+   "knien": 1,
+   "balance-sturz": 2,
+   "knie-last": 3,
+   "fuss-belastung": 3,
+   "zehen-streckung": 2,
+   "wirbelsaeule-axial": 3,
+   "pressatmung": 2,
+   "bauchdruck": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "split-squat",
+  "name": "Split Squat",
+  "kurzname": "Split Squat",
+  "name_en": "Split Squat",
+  "aliases": [
+   "Split Squats",
+   "Statischer Ausfallschritt"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "split-squat",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": [
+    "ausfallschritt-rueckwaerts"
+   ]
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "verbund",
+  "muster": "ausfallschritt",
+  "bewegung": [
+   "knie-streckung",
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps",
+    "gesaess"
+   ],
+   "secondary": [
+    "adduktoren",
+    "beinbeuger"
+   ]
+  },
+  "koerpergewicht_anteil": 0.85,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "knie-beugung-tief": 2,
+   "knie-last": 2,
+   "hueft-beugung-tief": 1,
+   "sprunggelenk-beugung": 2,
+   "fuss-stabilitaet": 2,
+   "balance-sturz": 1,
+   "knie-rotation": 1,
+   "knien": 1,
+   "fuss-belastung": 3,
+   "zehen-streckung": 2
+  },
+  "anpassungen": [
+   {
+    "id": "kurz",
+    "text": "Kurze Bewegung, hinteres Knie bleibt über dem Boden; an Stuhl oder Wand festhalten.",
+    "aendert": {
+     "knie-beugung-tief": 1,
+     "balance-sturz": 0
+    }
+   }
+  ],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kh-split-squat",
+  "name": "Split Squat (Kurzhantel)",
+  "kurzname": "Split Squat (Kurzhantel)",
+  "name_en": "Dumbbell Split Squat",
+  "aliases": [
+   "Dumbbell Split Squat",
+   "KH Split Squat",
+   "Split Squat mit Kurzhanteln"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "split-squat",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "kurzhanteln"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "verbund",
+  "muster": "ausfallschritt",
+  "bewegung": [
+   "knie-streckung",
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps",
+    "gesaess"
+   ],
+   "secondary": [
+    "adduktoren",
+    "beinbeuger",
+    "unterarme"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "pro-hand",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.0,
+  "met": 5.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "knie-beugung-tief": 2,
+   "knie-last": 2,
+   "hueft-beugung-tief": 1,
+   "sprunggelenk-beugung": 2,
+   "fuss-stabilitaet": 2,
+   "balance-sturz": 1,
+   "knie-rotation": 1,
+   "knien": 1,
+   "fuss-belastung": 3,
+   "zehen-streckung": 2,
+   "wirbelsaeule-axial": 1,
+   "griff": 1
+  },
+  "anpassungen": [
+   {
+    "id": "kurz",
+    "text": "Nur flach absenken.",
+    "aendert": {
+     "knie-beugung-tief": 1
+    }
+   }
+  ],
+  "wger_id": 1366,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "band-split-squat",
+  "name": "Split Squat (Band)",
+  "kurzname": "Split Squat (Band)",
+  "name_en": "Band Split Squat",
+  "aliases": [
+   "Band Split Squat",
+   "Banded Split Squat",
+   "Split Squat mit Band"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "split-squat",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "band-tube",
+    "band-loop"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": true,
+  "unilateral": true,
+  "mechanik": "verbund",
+  "muster": "ausfallschritt",
+  "bewegung": [
+   "knie-streckung",
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps",
+    "gesaess"
+   ],
+   "secondary": [
+    "beinbeuger"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "knie-beugung-tief": 2,
+   "knie-last": 2,
+   "hueft-beugung-tief": 1,
+   "sprunggelenk-beugung": 2,
+   "fuss-stabilitaet": 2,
+   "balance-sturz": 1,
+   "knie-rotation": 1,
+   "knien": 1,
+   "fuss-belastung": 3,
+   "zehen-streckung": 2,
+   "wirbelsaeule-axial": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "mp-split-squat",
+  "name": "Split Squat (Multipresse)",
+  "kurzname": "Split Squat (Multipresse)",
+  "name_en": "Smith Machine Split Squat",
+  "aliases": [
+   "Smith Machine Split Squat",
+   "Multipresse Split Squat",
+   "Split Squat an der Multipresse"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "split-squat",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "multipresse"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "verbund",
+  "muster": "ausfallschritt",
+  "bewegung": [
+   "knie-streckung",
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps",
+    "gesaess"
+   ],
+   "secondary": [
+    "beinbeuger"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "stange+scheiben",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 5.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "knie-beugung-tief": 2,
+   "knie-last": 2,
+   "hueft-beugung-tief": 1,
+   "sprunggelenk-beugung": 2,
+   "fuss-stabilitaet": 2,
+   "knie-rotation": 1,
+   "knien": 1,
+   "fuss-belastung": 3,
+   "zehen-streckung": 2,
+   "wirbelsaeule-axial": 2,
+   "pressatmung": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "bulgarian-split-squat",
+  "name": "Bulgarian Split Squat",
+  "kurzname": "Bulgarian Split Squat",
+  "name_en": "Bulgarian Split Squat",
+  "aliases": [
+   "BSS",
+   "Bulgarische Kniebeuge",
+   "Bulgarian Split Squats",
+   "Bulgarischer Split Squat"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "bulgarian-split-squat",
+  "variant_of": null,
+  "progression": {
+   "vorher": [
+    "ausfallschritt"
+   ],
+   "nachher": [
+    "ausfallschritt-sprung"
+   ]
+  },
+  "schwierigkeit": 5,
+  "equipment": [
+   [
+    "hantelbank",
+    "stuhl"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": true
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "verbund",
+  "muster": "ausfallschritt",
+  "bewegung": [
+   "knie-streckung",
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps",
+    "gesaess"
+   ],
+   "secondary": [
+    "adduktoren",
+    "beinbeuger"
+   ]
+  },
+  "koerpergewicht_anteil": 0.85,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 5.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "knie-beugung-tief": 3,
+   "hueft-beugung-tief": 2,
+   "sprunggelenk-beugung": 2,
+   "fuss-stabilitaet": 2,
+   "balance-sturz": 2,
+   "knie-rotation": 1,
+   "knie-last": 3,
+   "fuss-belastung": 3,
+   "sprunggelenk-streckung": 2,
+   "fuss-seitkippung": 1
+  },
+  "anpassungen": [
+   {
+    "id": "kurz",
+    "text": "Nur flach absenken, vorderer Fuß weiter vorn.",
+    "aendert": {
+     "knie-beugung-tief": 2
+    }
+   }
+  ],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kh-bulgarian-split-squat",
+  "name": "Bulgarian Split Squat (Kurzhantel)",
+  "kurzname": "Bulgarian Split Squat (KH)",
+  "name_en": "Dumbbell Bulgarian Split Squat",
+  "aliases": [
+   "Dumbbell Bulgarian Split Squat",
+   "KH BSS",
+   "Bulgarischer Split Squat mit Kurzhanteln"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "bulgarian-split-squat",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 5,
+  "equipment": [
+   [
+    "kurzhanteln"
+   ],
+   [
+    "hantelbank",
+    "stuhl"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": true
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "verbund",
+  "muster": "ausfallschritt",
+  "bewegung": [
+   "knie-streckung",
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps",
+    "gesaess"
+   ],
+   "secondary": [
+    "adduktoren",
+    "beinbeuger",
+    "unterarme"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "pro-hand",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.0,
+  "met": 5.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "knie-beugung-tief": 3,
+   "hueft-beugung-tief": 2,
+   "sprunggelenk-beugung": 2,
+   "fuss-stabilitaet": 2,
+   "balance-sturz": 2,
+   "knie-rotation": 1,
+   "knie-last": 3,
+   "fuss-belastung": 3,
+   "sprunggelenk-streckung": 2,
+   "wirbelsaeule-axial": 1,
+   "griff": 1,
+   "fuss-seitkippung": 1
+  },
+  "anpassungen": [
+   {
+    "id": "kurz",
+    "text": "Nur flach absenken.",
+    "aendert": {
+     "knie-beugung-tief": 2
+    }
+   }
+  ],
+  "wger_id": 1706,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "lh-bulgarian-split-squat",
+  "name": "Bulgarian Split Squat (Langhantel)",
+  "kurzname": "Bulgarian Split Squat (LH)",
+  "name_en": "Barbell Bulgarian Split Squat",
+  "aliases": [
+   "Barbell Bulgarian Split Squat",
+   "LH BSS",
+   "Langhantel-Bulgarian-Split-Squat"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "bulgarian-split-squat",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 7,
+  "equipment": [
+   [
+    "langhantel"
+   ],
+   [
+    "rack"
+   ],
+   [
+    "hantelbank"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "verbund",
+  "muster": "ausfallschritt",
+  "bewegung": [
+   "knie-streckung",
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps",
+    "gesaess"
+   ],
+   "secondary": [
+    "beinbeuger",
+    "adduktoren"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "stange+scheiben",
+  "stangengewicht_kg": 20,
+  "gewicht_schritt_kg": 2.5,
+  "met": 5.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "knie-beugung-tief": 3,
+   "hueft-beugung-tief": 2,
+   "sprunggelenk-beugung": 2,
+   "fuss-stabilitaet": 2,
+   "balance-sturz": 2,
+   "knie-rotation": 1,
+   "knie-last": 3,
+   "fuss-belastung": 3,
+   "sprunggelenk-streckung": 2,
+   "wirbelsaeule-axial": 3,
+   "pressatmung": 2,
+   "bauchdruck": 2,
+   "fuss-seitkippung": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "trx-ausfallschritt-haengend",
+  "name": "Bulgarian Split Squat (TRX)",
+  "kurzname": "Bulgarian Split Squat (TRX)",
+  "name_en": "TRX Suspended Lunge",
+  "aliases": [
+   "TRX Suspended Lunge",
+   "TRX Ausfallschritt",
+   "Ausfallschritt mit Fuß im Schlingentrainer"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "bulgarian-split-squat",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 5,
+  "equipment": [
+   [
+    "trx"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": true,
+   "moebel_last": false
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "verbund",
+  "muster": "ausfallschritt",
+  "bewegung": [
+   "knie-streckung",
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps",
+    "gesaess"
+   ],
+   "secondary": [
+    "beinbeuger",
+    "gesaess-seite"
+   ]
+  },
+  "koerpergewicht_anteil": 0.85,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 5.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "knie-beugung-tief": 3,
+   "hueft-beugung-tief": 2,
+   "sprunggelenk-beugung": 2,
+   "fuss-stabilitaet": 3,
+   "balance-sturz": 3,
+   "knie-rotation": 1,
+   "knie-last": 3,
+   "fuss-belastung": 3,
+   "sprunggelenk-streckung": 2,
+   "griff": 1,
+   "fuss-seitkippung": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "seitlicher-ausfallschritt",
+  "name": "Ausfallschritt (seitlich)",
+  "kurzname": "Ausfallschritt (seitlich)",
+  "name_en": "Lateral Lunge",
+  "aliases": [
+   "Side Lunge",
+   "Lateral Lunge",
+   "Seitlicher Ausfallschritt"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "seitlicher-ausfallschritt",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "ausfallschritt",
+  "bewegung": [
+   "knie-streckung",
+   "hueft-streckung",
+   "hueft-adduktion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps",
+    "adduktoren",
+    "gesaess"
+   ],
+   "secondary": [
+    "beinbeuger"
+   ]
+  },
+  "koerpergewicht_anteil": 0.85,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 5.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "knie-beugung-tief": 2,
+   "knie-last": 2,
+   "hueft-beugung-tief": 2,
+   "sprunggelenk-beugung": 2,
+   "fuss-stabilitaet": 2,
+   "balance-sturz": 1,
+   "knie-rotation": 2,
+   "fuss-belastung": 3,
+   "fuss-seitkippung": 2
+  },
+  "anpassungen": [
+   {
+    "id": "flach",
+    "text": "Nur flach beugen, Knie über dem Fuß halten.",
+    "aendert": {
+     "knie-beugung-tief": 1,
+     "knie-rotation": 1
+    }
+   }
+  ],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kh-ausfallschritt-seitlich",
+  "name": "Ausfallschritt (Kurzhantel, seitlich)",
+  "kurzname": "Ausfallschritt seitl. (KH)",
+  "name_en": "Dumbbell Lateral Lunge",
+  "aliases": [
+   "Dumbbell Lateral Lunge",
+   "KH Side Lunge",
+   "Seitlicher Ausfallschritt mit Kurzhantel"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "seitlicher-ausfallschritt",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "kurzhanteln"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "verbund",
+  "muster": "ausfallschritt",
+  "bewegung": [
+   "knie-streckung",
+   "hueft-streckung",
+   "hueft-adduktion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "adduktoren",
+    "quadrizeps",
+    "gesaess"
+   ],
+   "secondary": [
+    "gesaess-seite"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.0,
+  "met": 5.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "knie-beugung-tief": 2,
+   "knie-last": 2,
+   "hueft-beugung-tief": 2,
+   "sprunggelenk-beugung": 2,
+   "fuss-stabilitaet": 2,
+   "balance-sturz": 1,
+   "knie-rotation": 2,
+   "fuss-belastung": 3,
+   "wirbelsaeule-axial": 1,
+   "griff": 1,
+   "fuss-seitkippung": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "sprungkniebeuge",
+  "name": "Sprungkniebeuge",
+  "kurzname": "Sprungkniebeuge",
+  "name_en": "Jump Squat",
+  "aliases": [
+   "Jump Squat",
+   "Jump Squats",
+   "Squat Jumps"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "sprung",
+  "variant_of": null,
+  "progression": {
+   "vorher": [
+    "kniebeuge"
+   ],
+   "nachher": [
+    "hocksprung"
+   ]
+  },
+  "schwierigkeit": 4,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": false,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "sprung",
+  "bewegung": [
+   "knie-streckung",
+   "hueft-streckung",
+   "plantarflexion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps",
+    "gesaess"
+   ],
+   "secondary": [
+    "waden",
+    "bauch-gerade"
+   ]
+  },
+  "koerpergewicht_anteil": 1.0,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 8.0,
+  "sek_pro_wdh": 2,
+  "belastung": {
+   "stoss": 3,
+   "knie-beugung-tief": 2,
+   "knie-last": 3,
+   "hueft-beugung-tief": 2,
+   "sprunggelenk-beugung": 2,
+   "sprunggelenk-streckung": 3,
+   "zehen-streckung": 3,
+   "fuss-stabilitaet": 1,
+   "balance-sturz": 2,
+   "fuss-belastung": 3
+  },
+  "anpassungen": [
+   {
+    "id": "ohne-absprung",
+    "text": "Ohne Absprung zügig aufrichten und auf die Zehen kommen.",
+    "aendert": {
+     "stoss": 1
+    }
+   }
+  ],
+  "wger_id": 614,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "hocksprung",
+  "name": "Hocksprung (Tuck Jump)",
+  "kurzname": "Hocksprung",
+  "name_en": "Tuck Jump",
+  "aliases": [
+   "Tuck Jump",
+   "Tuck Jumps",
+   "Knieanzug-Sprung"
+  ],
+  "category": "beine",
+  "typ": "hiit",
+  "prioritaet": 3,
+  "familie": "sprung",
+  "variant_of": "sprungkniebeuge",
+  "progression": {
+   "vorher": [
+    "sprungkniebeuge"
+   ],
+   "nachher": []
+  },
+  "schwierigkeit": 7,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": false,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "sprung",
+  "bewegung": [
+   "knie-streckung",
+   "hueft-streckung",
+   "plantarflexion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps",
+    "gesaess"
+   ],
+   "secondary": [
+    "waden",
+    "hueftbeuger"
+   ]
+  },
+  "koerpergewicht_anteil": 1.0,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 8.0,
+  "sek_pro_wdh": 2,
+  "belastung": {
+   "stoss": 3,
+   "knie-beugung-tief": 2,
+   "knie-last": 3,
+   "hueft-beugung-tief": 2,
+   "sprunggelenk-beugung": 2,
+   "sprunggelenk-streckung": 3,
+   "zehen-streckung": 3,
+   "fuss-stabilitaet": 1,
+   "balance-sturz": 2,
+   "fuss-belastung": 3
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "box-jumps",
+  "name": "Box Jump",
+  "kurzname": "Box Jump",
+  "name_en": "Box Jump",
+  "aliases": [
+   "Box Jumps",
+   "Kastensprung",
+   "Sprung auf Box"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "sprung",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 5,
+  "equipment": [
+   [
+    "step-box"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": false,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "sprung",
+  "bewegung": [
+   "knie-streckung",
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps",
+    "gesaess"
+   ],
+   "secondary": [
+    "waden",
+    "beinbeuger"
+   ]
+  },
+  "koerpergewicht_anteil": 1.0,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 8.0,
+  "sek_pro_wdh": 2,
+  "belastung": {
+   "stoss": 3,
+   "knie-beugung-tief": 2,
+   "knie-last": 2,
+   "hueft-beugung-tief": 2,
+   "sprunggelenk-beugung": 1,
+   "sprunggelenk-streckung": 3,
+   "zehen-streckung": 3,
+   "fuss-stabilitaet": 1,
+   "balance-sturz": 3,
+   "fuss-belastung": 3
+  },
+  "anpassungen": [
+   {
+    "id": "schritt",
+    "text": "Auf eine niedrige Box steigen und hinuntersteigen statt springen.",
+    "aendert": {
+     "stoss": 1
+    }
+   }
+  ],
+  "wger_id": 1373,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "standweitsprung",
+  "name": "Standweitsprung",
+  "kurzname": "Standweitsprung",
+  "name_en": "Standing Broad Jump",
+  "aliases": [
+   "Broad Jump",
+   "Weitsprung aus dem Stand"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "sprung",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 5,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "gross",
+   "leise": false,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "sprung",
+  "bewegung": [
+   "knie-streckung",
+   "hueft-streckung",
+   "plantarflexion"
+  ],
+  "griff": null,
+  "griffbreite": "breit",
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps",
+    "gesaess"
+   ],
+   "secondary": [
+    "beinbeuger",
+    "waden"
+   ]
+  },
+  "koerpergewicht_anteil": 1.0,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 8.0,
+  "sek_pro_wdh": 2,
+  "belastung": {
+   "stoss": 3,
+   "knie-beugung-tief": 2,
+   "knie-last": 3,
+   "hueft-beugung-tief": 2,
+   "sprunggelenk-beugung": 2,
+   "sprunggelenk-streckung": 3,
+   "zehen-streckung": 3,
+   "fuss-stabilitaet": 1,
+   "balance-sturz": 2,
+   "fuss-belastung": 3
+  },
+  "anpassungen": [],
+  "wger_id": 2771,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "ausfallschritt-sprung",
+  "name": "Ausfallschritt-Sprung",
+  "kurzname": "Ausfallschritt-Sprung",
+  "name_en": "Jumping Lunges",
+  "aliases": [
+   "Jumping Lunges",
+   "Split Jumps",
+   "Wechselsprung",
+   "Ausfallschritt-Sprünge"
+  ],
+  "category": "beine",
+  "typ": "hiit",
+  "prioritaet": 3,
+  "familie": "sprung",
+  "variant_of": null,
+  "progression": {
+   "vorher": [
+    "bulgarian-split-squat"
+   ],
+   "nachher": []
+  },
+  "schwierigkeit": 6,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": false,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "sprung",
+  "bewegung": [
+   "knie-streckung",
+   "hueft-streckung",
+   "plantarflexion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps",
+    "gesaess"
+   ],
+   "secondary": [
+    "waden",
+    "beinbeuger"
+   ]
+  },
+  "koerpergewicht_anteil": 1.0,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 8.0,
+  "sek_pro_wdh": 2,
+  "belastung": {
+   "stoss": 3,
+   "knie-beugung-tief": 2,
+   "knie-last": 3,
+   "hueft-beugung-tief": 1,
+   "sprunggelenk-beugung": 2,
+   "sprunggelenk-streckung": 3,
+   "zehen-streckung": 3,
+   "fuss-stabilitaet": 2,
+   "balance-sturz": 2,
+   "knie-rotation": 1,
+   "fuss-belastung": 3
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "beinstrecker",
+  "name": "Beinstrecker (Maschine)",
+  "kurzname": "Beinstrecker (Maschine)",
+  "name_en": "Leg Extension",
+  "aliases": [
+   "Leg Extension",
+   "Leg Extensions",
+   "Beinstrecken"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "beinstrecker",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "beinstrecker-maschine"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "knie-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 5.0,
+  "met": 3.0,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "knie-scherkraft": 3,
+   "knie-beugung-tief": 1,
+   "knie-last": 2
+  },
+  "anpassungen": [
+   {
+    "id": "rom-90-45",
+    "text": "Nur zwischen 90° und 45° Kniewinkel bewegen, leichtes Gewicht, langsam.",
+    "aendert": {
+     "knie-scherkraft": 2
+    }
+   }
+  ],
+  "wger_id": 369,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "beinstrecker-einbeinig",
+  "name": "Beinstrecker (Maschine, einbeinig)",
+  "kurzname": "Beinstrecker (einbeinig)",
+  "name_en": "Single-Leg Leg Extension",
+  "aliases": [
+   "Single-Leg Extension",
+   "Einbeiniger Beinstrecker"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "beinstrecker",
+  "variant_of": "beinstrecker",
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "beinstrecker-maschine"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "knie-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 5.0,
+  "met": 3.0,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "knie-scherkraft": 3,
+   "knie-beugung-tief": 1,
+   "knie-last": 2
+  },
+  "anpassungen": [
+   {
+    "id": "rom-90-45",
+    "text": "Nur zwischen 90° und 45° Kniewinkel bewegen, leichtes Gewicht.",
+    "aendert": {
+     "knie-scherkraft": 2
+    }
+   }
+  ],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "band-beinstrecker-sitzend",
+  "name": "Beinstrecker (Band, sitzend)",
+  "kurzname": "Beinstrecker (Band)",
+  "name_en": "Seated Band Leg Extension",
+  "aliases": [
+   "Band Leg Extension",
+   "Beinstrecker mit Band",
+   "Beinstrecker sitzend mit Band"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "beinstrecker",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "band-tube",
+    "band-loop"
+   ],
+   [
+    "hantelbank",
+    "stuhl",
+    "step-box"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": true,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "knie-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 3.0,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "knie-scherkraft": 2,
+   "knie-last": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "reverse-nordic",
+  "name": "Reverse Nordic",
+  "kurzname": "Reverse Nordic",
+  "name_en": "Reverse Nordic Curl",
+  "aliases": [
+   "Reverse Nordic Curl",
+   "Reverse Nordics"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "reverse-nordic",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 6,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "kniepolster"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "knie-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps"
+   ],
+   "secondary": [
+    "hueftbeuger",
+    "bauch-gerade"
+   ]
+  },
+  "koerpergewicht_anteil": 0.7,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 3.5,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "knien": 3,
+   "knie-beugung-tief": 3,
+   "knie-last": 3,
+   "sprunggelenk-streckung": 2,
+   "wirbelsaeule-streckung": 1,
+   "bauchdruck": 1,
+   "boden-lagewechsel": 1
+  },
+  "anpassungen": [
+   {
+    "id": "polster",
+    "text": "Dickes Polster oder Matte unter die Knie legen.",
+    "aendert": {
+     "knien": 2
+    }
+   }
+  ],
+  "wger_id": 909,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "terminal-knee-extension",
+  "name": "Terminale Knieextension (Band)",
+  "kurzname": "TKE (Band)",
+  "name_en": "Banded Terminal Knee Extension",
+  "aliases": [
+   "TKE",
+   "Terminal Knee Extension"
+  ],
+  "category": "beine",
+  "typ": "reha",
+  "prioritaet": 2,
+  "familie": "knie-streckung-reha",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "band-loop"
+   ],
+   [
+    "tueranker",
+    "rack",
+    "tisch"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": true,
+   "moebel_last": true
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": true,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "knie-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "knie-scherkraft": 1,
+   "knie-last": 1,
+   "fuss-belastung": 2,
+   "fuss-stabilitaet": 1
+  },
+  "anpassungen": [],
+  "wger_id": 2494,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "quadrizeps-anspannen",
+  "name": "Quadrizeps anspannen (Quad Set)",
+  "kurzname": "Quad Set",
+  "name_en": "Quad Set",
+  "aliases": [
+   "Quad Sets",
+   "Quadrizeps-Anspannung"
+  ],
+  "category": "beine",
+  "typ": "reha",
+  "prioritaet": 3,
+  "familie": "knie-streckung-reha",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "knie-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.0,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "knie-scherkraft": 1,
+   "rueckenlage": 2,
+   "boden-lagewechsel": 1
+  },
+  "anpassungen": [],
+  "wger_id": 2617,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "beinheben-gestreckt",
+  "name": "Beinheben gestreckt (Rückenlage)",
+  "kurzname": "Beinheben gestreckt",
+  "name_en": "Straight Leg Raise",
+  "aliases": [
+   "Straight Leg Raise",
+   "SLR",
+   "Gestrecktes Beinheben im Liegen"
+  ],
+  "category": "beine",
+  "typ": "reha",
+  "prioritaet": 2,
+  "familie": "knie-streckung-reha",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "hueft-beugung",
+   "knie-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps",
+    "hueftbeuger"
+   ],
+   "secondary": [
+    "bauch-gerade"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "knie-scherkraft": 1,
+   "rueckenlage": 2,
+   "bauchdruck": 2,
+   "boden-lagewechsel": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "schlitten-ziehen-rueckwaerts",
+  "name": "Schlitten ziehen (rückwärts)",
+  "kurzname": "Schlitten rückwärts",
+  "name_en": "Backward Sled Drag",
+  "aliases": [
+   "Backward Sled Drag",
+   "Sled Drag",
+   "Schlitten rückwärts ziehen",
+   "Sled Drag rückwärts",
+   "Reverse Sled Drag"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "schlitten",
+  "variant_of": "schlitten-schieben",
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "schlitten"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "gross",
+   "leise": false,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "distanz_gewicht",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "kniebeuge",
+  "bewegung": [
+   "knie-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps"
+   ],
+   "secondary": [
+    "waden",
+    "gesaess",
+    "unterarme"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 10.0,
+  "met": 7.0,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "knie-beugung-tief": 1,
+   "knie-last": 2,
+   "sprunggelenk-streckung": 1,
+   "fuss-belastung": 3,
+   "fuss-stabilitaet": 1,
+   "balance-sturz": 1,
+   "griff": 2,
+   "pressatmung": 2,
+   "bauchdruck": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "trap-bar-kreuzheben",
+  "name": "Kreuzheben (Trap-Bar)",
+  "kurzname": "Kreuzheben (Trap-Bar)",
+  "name_en": "Trap Bar Deadlift",
+  "aliases": [
+   "Trap Bar Deadlift",
+   "Hex Bar Deadlift",
+   "Hexbar-Kreuzheben",
+   "Trap-Bar-Kreuzheben",
+   "Hex-Bar-Kreuzheben"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "kreuzheben",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "trap-bar"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "hueftbeuge",
+  "bewegung": [
+   "hueft-streckung",
+   "knie-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps",
+    "gesaess",
+    "beinbeuger"
+   ],
+   "secondary": [
+    "unterer-ruecken",
+    "nacken-trapez",
+    "unterarme"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "stange+scheiben",
+  "stangengewicht_kg": 25,
+  "gewicht_schritt_kg": 2.5,
+  "met": 6.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "wirbelsaeule-axial": 3,
+   "wirbelsaeule-beugung": 3,
+   "pressatmung": 3,
+   "griff": 3,
+   "hueft-beugung-tief": 2,
+   "knie-beugung-tief": 2,
+   "sprunggelenk-beugung": 1,
+   "fuss-belastung": 3,
+   "bauchdruck": 3,
+   "knie-last": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "lh-rdl",
+  "name": "Rumänisches Kreuzheben (Langhantel)",
+  "kurzname": "RDL (Langhantel)",
+  "name_en": "Barbell Romanian Deadlift",
+  "aliases": [
+   "RDL",
+   "Romanian Deadlift",
+   "LH-RDL",
+   "Rumänisches Kreuzheben"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "rdl",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 4,
+  "equipment": [
+   [
+    "langhantel"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "hueftbeuge",
+  "bewegung": [
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "beinbeuger",
+    "gesaess"
+   ],
+   "secondary": [
+    "unterer-ruecken",
+    "unterarme"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "stange+scheiben",
+  "stangengewicht_kg": 20,
+  "gewicht_schritt_kg": 2.5,
+  "met": 4.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "hueft-beugung-tief": 2,
+   "wirbelsaeule-beugung": 2,
+   "wirbelsaeule-axial": 2,
+   "pressatmung": 2,
+   "griff": 2,
+   "fuss-belastung": 3,
+   "bauchdruck": 2
+  },
+  "anpassungen": [
+   {
+    "id": "teilweise",
+    "text": "Nur bis Kniehöhe absenken.",
+    "aendert": {
+     "hueft-beugung-tief": 1,
+     "wirbelsaeule-beugung": 1
+    }
+   },
+   {
+    "id": "leichter",
+    "text": "Leichteres Gewicht, gleichmäßig atmen.",
+    "aendert": {
+     "pressatmung": 1
+    }
+   }
+  ],
+  "wger_id": 507,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kh-rdl",
+  "name": "Rumänisches Kreuzheben (Kurzhantel)",
+  "kurzname": "RDL (Kurzhantel)",
+  "name_en": "Dumbbell Romanian Deadlift",
+  "aliases": [
+   "KH-RDL",
+   "Dumbbell RDL",
+   "Rumänisches Kreuzheben KH",
+   "Rumänisches Kreuzheben mit Kurzhanteln"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "rdl",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "kurzhanteln"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "hueftbeuge",
+  "bewegung": [
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "beinbeuger",
+    "gesaess"
+   ],
+   "secondary": [
+    "unterer-ruecken",
+    "unterarme"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "pro-hand",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.0,
+  "met": 4.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "hueft-beugung-tief": 2,
+   "wirbelsaeule-beugung": 2,
+   "wirbelsaeule-axial": 1,
+   "pressatmung": 1,
+   "griff": 2,
+   "fuss-belastung": 2,
+   "bauchdruck": 1
+  },
+  "anpassungen": [
+   {
+    "id": "rom-knie",
+    "text": "Nur bis zu den Knien absenken.",
+    "aendert": {
+     "hueft-beugung-tief": 0,
+     "wirbelsaeule-beugung": 1
+    }
+   }
+  ],
+  "wger_id": 1652,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kb-rdl",
+  "name": "Rumänisches Kreuzheben (Kettlebell)",
+  "kurzname": "RDL (Kettlebell)",
+  "name_en": "Kettlebell Romanian Deadlift",
+  "aliases": [
+   "Kettlebell RDL",
+   "KB-RDL",
+   "Rumänisches Kreuzheben mit Kettlebell"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "rdl",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "kettlebell"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "hueftbeuge",
+  "bewegung": [
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "beinbeuger",
+    "gesaess"
+   ],
+   "secondary": [
+    "unterer-ruecken",
+    "unterarme"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 4.0,
+  "met": 4.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "hueft-beugung-tief": 2,
+   "wirbelsaeule-beugung": 2,
+   "wirbelsaeule-axial": 1,
+   "pressatmung": 1,
+   "griff": 2,
+   "fuss-belastung": 2,
+   "bauchdruck": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "mp-rdl",
+  "name": "Rumänisches Kreuzheben (Multipresse)",
+  "kurzname": "RDL (Multipresse)",
+  "name_en": "Smith Machine Romanian Deadlift",
+  "aliases": [
+   "Smith Machine RDL",
+   "RDL Smith",
+   "Rumänisches Kreuzheben an der Multipresse"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "rdl",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "multipresse"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "hueftbeuge",
+  "bewegung": [
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "beinbeuger",
+    "gesaess"
+   ],
+   "secondary": [
+    "unterer-ruecken"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "stange+scheiben",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 4.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "hueft-beugung-tief": 2,
+   "wirbelsaeule-beugung": 2,
+   "wirbelsaeule-axial": 2,
+   "pressatmung": 2,
+   "griff": 1,
+   "fuss-belastung": 3,
+   "bauchdruck": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "landmine-rdl",
+  "name": "Rumänisches Kreuzheben (Landmine)",
+  "kurzname": "RDL (Landmine)",
+  "name_en": "Landmine Romanian Deadlift",
+  "aliases": [
+   "Landmine RDL",
+   "Landmine Romanian Deadlift",
+   "Landmine-RDL"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "rdl",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "landmine"
+   ],
+   [
+    "langhantel"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "hueftbeuge",
+  "bewegung": [
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "beinbeuger",
+    "gesaess"
+   ],
+   "secondary": [
+    "unterer-ruecken",
+    "unterarme"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "scheiben-einseitig",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 4.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "hueft-beugung-tief": 2,
+   "wirbelsaeule-beugung": 2,
+   "wirbelsaeule-axial": 1,
+   "pressatmung": 1,
+   "griff": 2,
+   "fuss-belastung": 2,
+   "bauchdruck": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "band-rdl",
+  "name": "Rumänisches Kreuzheben (Band)",
+  "kurzname": "RDL (Band)",
+  "name_en": "Band Romanian Deadlift",
+  "aliases": [
+   "Band RDL",
+   "Banded RDL",
+   "Rumänisches Kreuzheben mit Widerstandsband"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "rdl",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "band-tube",
+    "band-loop"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": true,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "hueftbeuge",
+  "bewegung": [
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "beinbeuger",
+    "gesaess"
+   ],
+   "secondary": [
+    "unterer-ruecken"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 4.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "hueft-beugung-tief": 2,
+   "wirbelsaeule-beugung": 1,
+   "griff": 1,
+   "fuss-belastung": 2,
+   "bauchdruck": 1,
+   "wirbelsaeule-axial": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kh-rdl-b-stance",
+  "name": "Rumänisches Kreuzheben (Kurzhantel, B-Stance)",
+  "kurzname": "RDL (KH, B-Stance)",
+  "name_en": "B-Stance Dumbbell RDL",
+  "aliases": [
+   "B-Stance RDL",
+   "Kickstand RDL",
+   "B-Stance-RDL mit Kurzhanteln"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "rdl",
+  "variant_of": "kh-rdl",
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "kurzhanteln"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "verbund",
+  "muster": "hueftbeuge",
+  "bewegung": [
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "beinbeuger",
+    "gesaess"
+   ],
+   "secondary": [
+    "unterer-ruecken"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "pro-hand",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.0,
+  "met": 4.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "hueft-beugung-tief": 2,
+   "wirbelsaeule-beugung": 2,
+   "wirbelsaeule-axial": 1,
+   "pressatmung": 1,
+   "griff": 2,
+   "fuss-belastung": 3,
+   "bauchdruck": 1,
+   "fuss-stabilitaet": 2,
+   "balance-sturz": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "lh-kreuzheben-gestreckt",
+  "name": "Kreuzheben mit gestreckten Beinen (Langhantel)",
+  "kurzname": "Steifbein-Kreuzheben (LH)",
+  "name_en": "Barbell Stiff-Leg Deadlift",
+  "aliases": [
+   "Stiff-Legged Deadlift",
+   "SLDL",
+   "Steifes Kreuzheben"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "rdl",
+  "variant_of": "lh-rdl",
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 5,
+  "equipment": [
+   [
+    "langhantel"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "hueftbeuge",
+  "bewegung": [
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "beinbeuger"
+   ],
+   "secondary": [
+    "gesaess",
+    "unterer-ruecken"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "stange+scheiben",
+  "stangengewicht_kg": 20,
+  "gewicht_schritt_kg": 2.5,
+  "met": 4.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "hueft-beugung-tief": 2,
+   "wirbelsaeule-beugung": 3,
+   "wirbelsaeule-axial": 2,
+   "pressatmung": 2,
+   "griff": 3,
+   "fuss-belastung": 3,
+   "bauchdruck": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kh-kreuzheben-gestreckt",
+  "name": "Kreuzheben mit gestreckten Beinen (Kurzhantel)",
+  "kurzname": "Steifbein-Kreuzheben (KH)",
+  "name_en": "Dumbbell Stiff-Leg Deadlift",
+  "aliases": [
+   "Dumbbell Stiff-Leg Deadlift",
+   "KH SLDL"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "rdl",
+  "variant_of": "kh-rdl",
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 4,
+  "equipment": [
+   [
+    "kurzhanteln"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "hueftbeuge",
+  "bewegung": [
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "beinbeuger"
+   ],
+   "secondary": [
+    "gesaess",
+    "unterer-ruecken"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "pro-hand",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.0,
+  "met": 4.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "hueft-beugung-tief": 2,
+   "wirbelsaeule-beugung": 2,
+   "wirbelsaeule-axial": 1,
+   "pressatmung": 1,
+   "griff": 2,
+   "fuss-belastung": 2,
+   "bauchdruck": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "rdl-einbeinig",
+  "name": "Rumänisches Kreuzheben (einbeinig)",
+  "kurzname": "RDL (einbeinig)",
+  "name_en": "Single-Leg Romanian Deadlift",
+  "aliases": [
+   "Single-Leg RDL",
+   "Einbeiniges Kreuzheben",
+   "Standwaage"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "rdl-einbeinig",
+  "variant_of": null,
+  "progression": {
+   "vorher": [
+    "good-morning"
+   ],
+   "nachher": [
+    "kh-rdl-einbeinig"
+   ]
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "verbund",
+  "muster": "hueftbeuge",
+  "bewegung": [
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "beinbeuger",
+    "gesaess"
+   ],
+   "secondary": [
+    "gesaess-seite",
+    "unterer-ruecken"
+   ]
+  },
+  "koerpergewicht_anteil": 0.85,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 4.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "fuss-stabilitaet": 3,
+   "balance-sturz": 2,
+   "hueft-beugung-tief": 2,
+   "wirbelsaeule-beugung": 1,
+   "knie-rotation": 1,
+   "fuss-belastung": 3,
+   "hueft-innenrotation": 1,
+   "fuss-seitkippung": 1
+  },
+  "anpassungen": [
+   {
+    "id": "wand",
+    "text": "Mit einer Hand an Wand oder Stuhl abstützen.",
+    "aendert": {
+     "fuss-stabilitaet": 1,
+     "balance-sturz": 0
+    }
+   }
+  ],
+  "wger_id": 1388,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kh-rdl-einbeinig",
+  "name": "Rumänisches Kreuzheben (Kurzhantel, einbeinig)",
+  "kurzname": "RDL (KH, einbeinig)",
+  "name_en": "Single-Leg Dumbbell RDL",
+  "aliases": [
+   "Single-Leg Dumbbell RDL",
+   "KH einbeiniges Kreuzheben",
+   "Einbeiniges Kreuzheben mit Kurzhantel"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "rdl-einbeinig",
+  "variant_of": null,
+  "progression": {
+   "vorher": [
+    "rdl-einbeinig"
+   ],
+   "nachher": []
+  },
+  "schwierigkeit": 4,
+  "equipment": [
+   [
+    "kurzhanteln"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "verbund",
+  "muster": "hueftbeuge",
+  "bewegung": [
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "beinbeuger",
+    "gesaess"
+   ],
+   "secondary": [
+    "gesaess-seite",
+    "unterer-ruecken"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.0,
+  "met": 4.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "fuss-stabilitaet": 3,
+   "balance-sturz": 2,
+   "hueft-beugung-tief": 2,
+   "wirbelsaeule-beugung": 1,
+   "knie-rotation": 1,
+   "griff": 1,
+   "fuss-belastung": 3,
+   "hueft-innenrotation": 1,
+   "fuss-seitkippung": 1
+  },
+  "anpassungen": [
+   {
+    "id": "wand",
+    "text": "Mit der freien Hand an der Wand abstützen.",
+    "aendert": {
+     "fuss-stabilitaet": 1,
+     "balance-sturz": 0
+    }
+   }
+  ],
+  "wger_id": 1736,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kb-rdl-einbeinig",
+  "name": "Rumänisches Kreuzheben (Kettlebell, einbeinig)",
+  "kurzname": "RDL (KB, einbeinig)",
+  "name_en": "Single-Leg Kettlebell RDL",
+  "aliases": [
+   "Single-Leg Kettlebell RDL",
+   "KB einbeiniges Kreuzheben",
+   "Einbeiniges Kettlebell-RDL"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "rdl-einbeinig",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 4,
+  "equipment": [
+   [
+    "kettlebell"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "verbund",
+  "muster": "hueftbeuge",
+  "bewegung": [
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "beinbeuger",
+    "gesaess"
+   ],
+   "secondary": [
+    "gesaess-seite",
+    "unterer-ruecken"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 4.0,
+  "met": 4.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "fuss-stabilitaet": 3,
+   "balance-sturz": 2,
+   "hueft-beugung-tief": 2,
+   "wirbelsaeule-beugung": 1,
+   "knie-rotation": 1,
+   "griff": 1,
+   "fuss-belastung": 3,
+   "hueft-innenrotation": 1,
+   "fuss-seitkippung": 1
+  },
+  "anpassungen": [
+   {
+    "id": "wand",
+    "text": "Mit der freien Hand an der Wand abstützen.",
+    "aendert": {
+     "fuss-stabilitaet": 1,
+     "balance-sturz": 0
+    }
+   }
+  ],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "good-morning",
+  "name": "Good Morning (Körpergewicht)",
+  "kurzname": "Good Morning",
+  "name_en": "Bodyweight Good Morning",
+  "aliases": [
+   "Good Mornings",
+   "Guten Morgen"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "good-morning",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": [
+    "rdl-einbeinig",
+    "kh-good-morning"
+   ]
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "hueftbeuge",
+  "bewegung": [
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "beinbeuger",
+    "unterer-ruecken"
+   ],
+   "secondary": [
+    "gesaess"
+   ]
+  },
+  "koerpergewicht_anteil": 0.5,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "hueft-beugung-tief": 1,
+   "wirbelsaeule-beugung": 2,
+   "wirbelsaeule-axial": 1,
+   "fuss-belastung": 2
+  },
+  "anpassungen": [
+   {
+    "id": "leicht",
+    "text": "Leichter, nur bis Hüfthöhe beugen, gleichmäßig atmen.",
+    "aendert": {
+     "wirbelsaeule-beugung": 1
+    }
+   }
+  ],
+  "wger_id": 1392,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "band-good-morning",
+  "name": "Good Morning (Band)",
+  "kurzname": "Good Morning (Band)",
+  "name_en": "Band Good Morning",
+  "aliases": [
+   "Band Good Morning",
+   "Banded Good Morning",
+   "Good Morning mit Band"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "good-morning",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "band-tube",
+    "band-loop"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": true,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "hueftbeuge",
+  "bewegung": [
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "beinbeuger",
+    "unterer-ruecken"
+   ],
+   "secondary": [
+    "gesaess"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "hueft-beugung-tief": 1,
+   "wirbelsaeule-beugung": 2,
+   "wirbelsaeule-axial": 1,
+   "fuss-belastung": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "lh-good-morning",
+  "name": "Good Morning (Langhantel)",
+  "kurzname": "Good Morning (Langhantel)",
+  "name_en": "Barbell Good Morning",
+  "aliases": [
+   "Barbell Good Morning",
+   "LH Good Morning"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "good-morning",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 5,
+  "equipment": [
+   [
+    "langhantel"
+   ],
+   [
+    "rack"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "hueftbeuge",
+  "bewegung": [
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "beinbeuger",
+    "unterer-ruecken"
+   ],
+   "secondary": [
+    "gesaess"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "stange+scheiben",
+  "stangengewicht_kg": 20,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "hueft-beugung-tief": 2,
+   "wirbelsaeule-beugung": 3,
+   "wirbelsaeule-axial": 3,
+   "pressatmung": 2,
+   "fuss-belastung": 3,
+   "bauchdruck": 2,
+   "schulter-endstellung": 1,
+   "handgelenk-streckung": 1,
+   "balance-sturz": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "beinbeuger-liegend",
+  "name": "Beinbeuger (Maschine, liegend)",
+  "kurzname": "Beinbeuger liegend",
+  "name_en": "Lying Leg Curl",
+  "aliases": [
+   "Lying Leg Curl",
+   "Leg Curl",
+   "Beinbeuger"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "beinbeuger",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "beinbeuger-liegend-maschine"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "knie-beugung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "beinbeuger"
+   ],
+   "secondary": [
+    "waden"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 5.0,
+  "met": 3.0,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "knie-scherkraft-hinten": 2,
+   "bauchlage": 2,
+   "boden-lagewechsel": 1
+  },
+  "anpassungen": [],
+  "wger_id": 365,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "beinbeuger-sitzend",
+  "name": "Beinbeuger (Maschine, sitzend)",
+  "kurzname": "Beinbeuger sitzend",
+  "name_en": "Seated Leg Curl",
+  "aliases": [
+   "Seated Leg Curl",
+   "Leg Curl sitzend"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "beinbeuger",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "beinbeuger-sitzend-maschine"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "knie-beugung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "beinbeuger"
+   ],
+   "secondary": [
+    "waden"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 5.0,
+  "met": 3.0,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "knie-scherkraft-hinten": 2
+  },
+  "anpassungen": [],
+  "wger_id": 366,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "beinbeuger-stehend",
+  "name": "Beinbeuger (Maschine, stehend)",
+  "kurzname": "Beinbeuger stehend",
+  "name_en": "Standing Leg Curl",
+  "aliases": [
+   "Standing Leg Curl",
+   "Leg Curl stehend"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "beinbeuger",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "beinbeuger-stehend-maschine"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "knie-beugung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "beinbeuger"
+   ],
+   "secondary": [
+    "waden"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 5.0,
+  "met": 3.0,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "knie-scherkraft-hinten": 2,
+   "fuss-belastung": 3,
+   "fuss-stabilitaet": 1
+  },
+  "anpassungen": [],
+  "wger_id": 367,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "beinbeuger-kabel-stehend",
+  "name": "Beinbeuger (Kabel, stehend)",
+  "kurzname": "Beinbeuger (Kabel, stehend)",
+  "name_en": "Standing Cable Leg Curl",
+  "aliases": [
+   "Cable Leg Curl",
+   "Kabel-Beinbeuger",
+   "Stehender Beinbeuger am Kabel"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "beinbeuger",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "kabelzug"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "knie-beugung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": "fussschlaufe",
+  "muscles_hint": {
+   "primary": [
+    "beinbeuger"
+   ],
+   "secondary": [
+    "waden"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.0,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "knie-scherkraft-hinten": 2,
+   "fuss-belastung": 3,
+   "fuss-stabilitaet": 2,
+   "balance-sturz": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kh-beinbeuger",
+  "name": "Beinbeuger (Kurzhantel, Bank)",
+  "kurzname": "Beinbeuger (KH)",
+  "name_en": "Dumbbell Lying Leg Curl",
+  "aliases": [
+   "Dumbbell Leg Curl",
+   "KH-Beinbeuger"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "beinbeuger",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "kurzhanteln"
+   ],
+   [
+    "hantelbank"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "knie-beugung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "beinbeuger"
+   ],
+   "secondary": [
+    "waden"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.0,
+  "met": 3.0,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "knie-scherkraft-hinten": 2,
+   "bauchlage": 2,
+   "boden-lagewechsel": 1,
+   "griff": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "band-beinbeuger",
+  "name": "Beinbeuger (Band)",
+  "kurzname": "Beinbeuger (Band)",
+  "name_en": "Band Leg Curl",
+  "aliases": [
+   "Band Leg Curl",
+   "Band-Beinbeuger"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "beinbeuger",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "band-tube",
+    "band-loop"
+   ],
+   [
+    "tueranker",
+    "rack",
+    "tisch"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": true,
+   "moebel_last": true
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": true,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "knie-beugung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "beinbeuger"
+   ],
+   "secondary": [
+    "waden"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 3.0,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "knie-scherkraft-hinten": 2,
+   "bauchlage": 2,
+   "boden-lagewechsel": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "ball-beinbeuger",
+  "name": "Beinbeuger (Gymnastikball)",
+  "kurzname": "Beinbeuger (Ball)",
+  "name_en": "Swiss Ball Hamstring Curl",
+  "aliases": [
+   "Swiss Ball Leg Curl",
+   "Ball Hamstring Curl",
+   "Beinbeuger auf dem Gymnastikball"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "beinbeuger-boden",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": [
+    "slider-beinbeuger"
+   ]
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "gymnastikball"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "hueftbeuge",
+  "bewegung": [
+   "knie-beugung",
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "beinbeuger",
+    "gesaess"
+   ],
+   "secondary": [
+    "unterer-ruecken",
+    "waden"
+   ]
+  },
+  "koerpergewicht_anteil": 0.3,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "knie-scherkraft-hinten": 2,
+   "rueckenlage": 2,
+   "wirbelsaeule-streckung": 1,
+   "bauchdruck": 1,
+   "fuss-belastung": 2,
+   "boden-lagewechsel": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "slider-beinbeuger",
+  "name": "Beinbeuger (Sliders)",
+  "kurzname": "Beinbeuger (Sliders)",
+  "name_en": "Slider Hamstring Curl",
+  "aliases": [
+   "Slider Leg Curl",
+   "Slider Hamstring Curl",
+   "Beinbeuger mit Sliders"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "beinbeuger-boden",
+  "variant_of": null,
+  "progression": {
+   "vorher": [
+    "ball-beinbeuger"
+   ],
+   "nachher": [
+    "nordic-curl"
+   ]
+  },
+  "schwierigkeit": 4,
+  "equipment": [
+   [
+    "sliders"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "hueftbeuge",
+  "bewegung": [
+   "knie-beugung",
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "beinbeuger",
+    "gesaess"
+   ],
+   "secondary": [
+    "waden"
+   ]
+  },
+  "koerpergewicht_anteil": 0.3,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "knie-scherkraft-hinten": 2,
+   "rueckenlage": 2,
+   "wirbelsaeule-streckung": 1,
+   "bauchdruck": 1,
+   "fuss-belastung": 2,
+   "boden-lagewechsel": 1
+  },
+  "anpassungen": [],
+  "wger_id": 1833,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "handtuch-beinbeuger",
+  "name": "Beinbeuger (Handtuch)",
+  "kurzname": "Beinbeuger (Handtuch)",
+  "name_en": "Towel Hamstring Curl",
+  "aliases": [
+   "Towel Leg Curl",
+   "Towel Hamstring Curl",
+   "Beinbeuger mit Handtuch auf glattem Boden"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "beinbeuger-boden",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 4,
+  "equipment": [
+   [
+    "handtuch"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "hueftbeuge",
+  "bewegung": [
+   "knie-beugung",
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "beinbeuger",
+    "gesaess"
+   ],
+   "secondary": [
+    "waden"
+   ]
+  },
+  "koerpergewicht_anteil": 0.3,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "knie-scherkraft-hinten": 2,
+   "rueckenlage": 2,
+   "wirbelsaeule-streckung": 1,
+   "bauchdruck": 1,
+   "fuss-belastung": 2,
+   "boden-lagewechsel": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "trx-beinbeuger",
+  "name": "Beinbeuger (TRX)",
+  "kurzname": "Beinbeuger (TRX)",
+  "name_en": "TRX Hamstring Curl",
+  "aliases": [
+   "TRX Hamstring Curl",
+   "TRX Leg Curl",
+   "Beinbeuger im Schlingentrainer"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "beinbeuger-boden",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 4,
+  "equipment": [
+   [
+    "trx"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": true,
+   "moebel_last": false
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "hueftbeuge",
+  "bewegung": [
+   "knie-beugung",
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "beinbeuger"
+   ],
+   "secondary": [
+    "gesaess",
+    "waden"
+   ]
+  },
+  "koerpergewicht_anteil": 0.3,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "knie-scherkraft-hinten": 2,
+   "rueckenlage": 2,
+   "wirbelsaeule-streckung": 1,
+   "bauchdruck": 1,
+   "fuss-belastung": 2,
+   "boden-lagewechsel": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "nordic-curl",
+  "name": "Nordic Curl",
+  "kurzname": "Nordic Curl",
+  "name_en": "Nordic Hamstring Curl",
+  "aliases": [
+   "Nordic Hamstring Curl",
+   "Nordics",
+   "Nordic Curls"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "nordic-curl",
+  "variant_of": null,
+  "progression": {
+   "vorher": [
+    "slider-beinbeuger"
+   ],
+   "nachher": []
+  },
+  "schwierigkeit": 8,
+  "equipment": [
+   [
+    "fussfixierung"
+   ]
+  ],
+  "equipment_optional": [
+   "kniepolster"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": true,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "knie-beugung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "beinbeuger"
+   ],
+   "secondary": [
+    "gesaess",
+    "waden"
+   ]
+  },
+  "koerpergewicht_anteil": 0.7,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 4.0,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "knie-scherkraft-hinten": 3,
+   "knien": 3,
+   "wirbelsaeule-streckung": 1,
+   "arm-stuetz": 1,
+   "handgelenk-streckung": 1,
+   "bauchdruck": 1,
+   "pressatmung": 1,
+   "boden-lagewechsel": 1,
+   "sprunggelenk-streckung": 2
+  },
+  "anpassungen": [
+   {
+    "id": "polster-band",
+    "text": "Dickes Polster unter die Knie, Abwärtsbewegung mit Band oder Händen abfangen.",
+    "aendert": {
+     "knien": 2
+    }
+   }
+  ],
+  "wger_id": 910,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "glute-ham-raise",
+  "name": "Glute-Ham-Raise (GHD)",
+  "kurzname": "Glute-Ham-Raise",
+  "name_en": "Glute-Ham Raise",
+  "aliases": [
+   "GHR",
+   "Glute Ham Raise"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "nordic-curl",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 7,
+  "equipment": [
+   [
+    "ghd"
+   ]
+  ],
+  "equipment_optional": [
+   "kniepolster",
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "hueftbeuge",
+  "bewegung": [
+   "knie-beugung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "beinbeuger",
+    "gesaess"
+   ],
+   "secondary": [
+    "waden",
+    "unterer-ruecken"
+   ]
+  },
+  "koerpergewicht_anteil": 0.7,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 4.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "knie-scherkraft-hinten": 3,
+   "wirbelsaeule-streckung": 2,
+   "hueft-beugung-tief": 1,
+   "bauchlage": 1,
+   "kopf-tief": 1,
+   "bauchdruck": 1,
+   "pressatmung": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "adduktoren-maschine",
+  "name": "Adduktion (Maschine)",
+  "kurzname": "Adduktion (Maschine)",
+  "name_en": "Hip Adduction Machine",
+  "aliases": [
+   "Adduktoren-Maschine",
+   "Hip Adduction",
+   "Adduktoren",
+   "Innenschenkel"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "adduktion",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "adduktoren-maschine"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "hueft-adduktion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "adduktoren"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 5.0,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "knie-rotation": 1,
+   "fuss-belastung": 1
+  },
+  "anpassungen": [],
+  "wger_id": 12,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kabel-adduktion",
+  "name": "Adduktion (Kabel, stehend)",
+  "kurzname": "Adduktion (Kabel)",
+  "name_en": "Cable Hip Adduction",
+  "aliases": [
+   "Cable Hip Adduction",
+   "Kabel-Adduktion"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "adduktion",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "kabelzug"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "hueft-adduktion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": "fussschlaufe",
+  "muscles_hint": {
+   "primary": [
+    "adduktoren"
+   ],
+   "secondary": [
+    "hueftbeuger"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "fuss-belastung": 3,
+   "fuss-stabilitaet": 2,
+   "balance-sturz": 1,
+   "knie-rotation": 1,
+   "hueft-innenrotation": 1
+  },
+  "anpassungen": [],
+  "wger_id": 1724,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "adduktion-band-stehend",
+  "name": "Adduktion (Band, stehend)",
+  "kurzname": "Adduktion (Band)",
+  "name_en": "Standing Band Hip Adduction",
+  "aliases": [
+   "Band Hip Adduction",
+   "Band-Adduktion",
+   "Hüftadduktion stehend mit Band"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "adduktion",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "band-tube",
+    "band-loop"
+   ],
+   [
+    "tueranker",
+    "rack",
+    "tisch"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": true,
+   "moebel_last": true
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": true,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "hueft-adduktion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "adduktoren"
+   ],
+   "secondary": [
+    "hueftbeuger"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "fuss-belastung": 3,
+   "fuss-stabilitaet": 2,
+   "balance-sturz": 1,
+   "knie-rotation": 1,
+   "hueft-innenrotation": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "adduktion-seitlage",
+  "name": "Adduktion (Seitlage)",
+  "kurzname": "Adduktion (Seitlage)",
+  "name_en": "Side-Lying Hip Adduction",
+  "aliases": [
+   "Side-Lying Adduction",
+   "Innenschenkel liegend"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "adduktion",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": [
+    "copenhagen-plank-kurz"
+   ]
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "hueft-adduktion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "adduktoren"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "seitlage": 2,
+   "boden-lagewechsel": 1,
+   "knie-rotation": 1
+  },
+  "anpassungen": [
+   {
+    "id": "kissen",
+    "text": "Kissen unter Hüfte und Kopf legen.",
+    "aendert": {
+     "seitlage": 1
+    }
+   }
+  ],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "ball-adduktion",
+  "name": "Adduktion (Ball zwischen den Knien)",
+  "kurzname": "Adduktion (Ball)",
+  "name_en": "Ball Squeeze Adduction",
+  "aliases": [
+   "Ball Squeeze",
+   "Adductor Squeeze",
+   "Ball zwischen den Knien zusammendrücken"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "adduktion",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "gymnastikball",
+    "medizinball"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "hueft-adduktion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "adduktoren"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.8,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "rueckenlage": 2,
+   "boden-lagewechsel": 1,
+   "fuss-belastung": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "copenhagen-plank",
+  "name": "Copenhagen Plank (lang)",
+  "kurzname": "Copenhagen Plank (lang)",
+  "name_en": "Copenhagen Plank",
+  "aliases": [
+   "Copenhagen Adduction",
+   "Copenhagen Planks"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "copenhagen",
+  "variant_of": null,
+  "progression": {
+   "vorher": [
+    "copenhagen-plank-kurz"
+   ],
+   "nachher": []
+  },
+  "schwierigkeit": 6,
+  "equipment": [
+   [
+    "hantelbank",
+    "stuhl"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": true
+  },
+  "tracking": "zeit",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "verbund",
+  "muster": "rumpf-stabil",
+  "bewegung": [
+   "hueft-adduktion",
+   "rumpf-anti-seitneigung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "adduktoren"
+   ],
+   "secondary": [
+    "bauch-seitlich",
+    "gesaess-seite"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 3.0,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "seitlage": 3,
+   "pressatmung": 2,
+   "arm-stuetz": 2,
+   "bauchdruck": 3,
+   "boden-lagewechsel": 1,
+   "knie-rotation": 1
+  },
+  "anpassungen": [
+   {
+    "id": "kurzer-hebel",
+    "text": "Knie statt Fuß auf die Bank legen (kurzer Hebel).",
+    "aendert": {
+     "knie-rotation": 0
+    }
+   }
+  ],
+  "wger_id": 1605,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "copenhagen-plank-kurz",
+  "name": "Copenhagen Plank (kurz, Knie auf Bank)",
+  "kurzname": "Copenhagen Plank (kurz)",
+  "name_en": "Short-Lever Copenhagen Plank",
+  "aliases": [
+   "Short Lever Copenhagen",
+   "Copenhagen kurzer Hebel"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "copenhagen",
+  "variant_of": "copenhagen-plank",
+  "progression": {
+   "vorher": [
+    "adduktion-seitlage"
+   ],
+   "nachher": [
+    "copenhagen-plank"
+   ]
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "hantelbank",
+    "stuhl"
+   ]
+  ],
+  "equipment_optional": [
+   "matte",
+   "kniepolster"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": true
+  },
+  "tracking": "zeit",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "verbund",
+  "muster": "rumpf-stabil",
+  "bewegung": [
+   "hueft-adduktion",
+   "rumpf-anti-seitneigung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "adduktoren"
+   ],
+   "secondary": [
+    "bauch-seitlich"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 3.0,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "seitlage": 3,
+   "pressatmung": 1,
+   "arm-stuetz": 2,
+   "bauchdruck": 2,
+   "boden-lagewechsel": 1,
+   "knien": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "band-hueftbeugung",
+  "name": "Hüftbeugung (Band, stehend)",
+  "kurzname": "Hüftbeugung (Band)",
+  "name_en": "Standing Banded Hip Flexion",
+  "aliases": [
+   "Band Hip Flexion",
+   "Hip Flexor Raise",
+   "Hüftbeugung gegen Band im Stand",
+   "Psoas-March",
+   "Hip Flexor March"
+  ],
+  "category": "beine",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "hueftbeugung",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "band-tube",
+    "band-loop"
+   ],
+   [
+    "tueranker",
+    "rack",
+    "tisch"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": true,
+   "moebel_last": true
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": true,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "hueft-beugung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "hueftbeuger"
+   ],
+   "secondary": [
+    "quadrizeps",
+    "bauch-gerade"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.5,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "fuss-belastung": 3,
+   "fuss-stabilitaet": 2,
+   "balance-sturz": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "einbeinstand",
+  "name": "Einbeinstand",
+  "kurzname": "Einbeinstand",
+  "name_en": "Single-Leg Stance",
+  "aliases": [
+   "Single-Leg Balance",
+   "Storch",
+   "Auf einem Bein stehen",
+   "Einbeinig stehen",
+   "Single Leg Balance"
+  ],
+  "category": "beine",
+  "typ": "balance",
+  "prioritaet": 1,
+  "familie": "einbeinstand",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": [
+    "einbeinstand-instabil",
+    "y-balance"
+   ]
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "verbund",
+  "muster": "balance",
+  "bewegung": [
+   "balance"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "gesaess-seite"
+   ],
+   "secondary": [
+    "waden",
+    "schienbein",
+    "bauch-seitlich"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.0,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "fuss-stabilitaet": 2,
+   "balance-sturz": 1,
+   "fuss-belastung": 3,
+   "fuss-seitkippung": 1
+  },
+  "anpassungen": [
+   {
+    "id": "wand",
+    "text": "Mit den Fingerspitzen an einer Wand abstützen.",
+    "aendert": {
+     "balance-sturz": 0
+    }
+   }
+  ],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "einbeinstand-instabil",
+  "name": "Einbeinstand (Balancekissen)",
+  "kurzname": "Einbeinstand (Balancekissen)",
+  "name_en": "Single-Leg Balance on Unstable Surface",
+  "aliases": [
+   "Balance Pad",
+   "Einbeinstand instabil",
+   "Wackelbrett",
+   "Einbeinstand auf instabiler Unterlage",
+   "Balancekissen"
+  ],
+  "category": "beine",
+  "typ": "balance",
+  "prioritaet": 2,
+  "familie": "einbeinstand",
+  "variant_of": null,
+  "progression": {
+   "vorher": [
+    "einbeinstand"
+   ],
+   "nachher": []
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "balancekissen"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "verbund",
+  "muster": "balance",
+  "bewegung": [
+   "balance"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "gesaess-seite",
+    "waden"
+   ],
+   "secondary": [
+    "schienbein",
+    "quadrizeps",
+    "bauch-seitlich"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.0,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "fuss-stabilitaet": 3,
+   "balance-sturz": 2,
+   "fuss-belastung": 3,
+   "fuss-seitkippung": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "tandemgang",
+  "name": "Tandemgang",
+  "kurzname": "Tandemgang",
+  "name_en": "Tandem Walk",
+  "aliases": [
+   "Tandem Walk",
+   "Seiltänzergang",
+   "Fuß vor Fuß",
+   "Heel-to-Toe Walk"
+  ],
+  "category": "beine",
+  "typ": "balance",
+  "prioritaet": 3,
+  "familie": "gangschule",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "balance",
+  "bewegung": [
+   "balance",
+   "lokomotion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "gesaess-seite"
+   ],
+   "secondary": [
+    "waden",
+    "schienbein",
+    "bauch-seitlich"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "fuss-stabilitaet": 2,
+   "balance-sturz": 2,
+   "fuss-belastung": 3,
+   "sprunggelenk-beugung": 1
+  },
+  "anpassungen": [
+   {
+    "id": "wand",
+    "text": "Entlang einer Wand oder eines Geländers gehen.",
+    "aendert": {
+     "balance-sturz": 1
+    }
+   }
+  ],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "y-balance",
+  "name": "Y-Balance",
+  "kurzname": "Y-Balance",
+  "name_en": "Y-Balance Reach",
+  "aliases": [
+   "Y Balance Reach",
+   "Sternreichweite",
+   "Star Excursion",
+   "Y-Balance Test"
+  ],
+  "category": "beine",
+  "typ": "balance",
+  "prioritaet": 2,
+  "familie": "einbeinstand",
+  "variant_of": null,
+  "progression": {
+   "vorher": [
+    "einbeinstand"
+   ],
+   "nachher": []
+  },
+  "schwierigkeit": 4,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "verbund",
+  "muster": "balance",
+  "bewegung": [
+   "balance",
+   "knie-beugung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps",
+    "gesaess-seite"
+   ],
+   "secondary": [
+    "gesaess",
+    "waden",
+    "bauch-seitlich"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "fuss-stabilitaet": 3,
+   "balance-sturz": 2,
+   "fuss-belastung": 3,
+   "knie-last": 2,
+   "knie-rotation": 1,
+   "hueft-beugung-tief": 1,
+   "sprunggelenk-beugung": 2,
+   "knie-beugung-tief": 1,
+   "fuss-seitkippung": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ }
+]

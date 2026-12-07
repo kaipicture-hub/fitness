@@ -1,0 +1,377 @@
+{
+  "id": "beinpresse",
+  "name": "Beinpresse",
+  "view": "side",
+  "props": [
+    {
+      "id": "boden",
+      "type": "floor"
+    },
+    {
+      "id": "rahmen",
+      "type": "rect",
+      "at": [
+        30.1,
+        2
+      ],
+      "size": [
+        223.5,
+        4
+      ],
+      "color": "dark",
+      "r": 1
+    },
+    {
+      "id": "schiene",
+      "type": "line",
+      "from": [
+        49.64,
+        55.09
+      ],
+      "to": [
+        136.86,
+        128.2
+      ],
+      "w": 5.5,
+      "color": "dark",
+      "crop": false
+    },
+    {
+      "id": "pfosten_oben",
+      "type": "line",
+      "from": [
+        132.27,
+        124.34
+      ],
+      "to": [
+        132.27,
+        3
+      ],
+      "w": 5,
+      "color": "dark",
+      "crop": false
+    },
+    {
+      "id": "pfosten_unten",
+      "type": "line",
+      "from": [
+        54.24,
+        58.95
+      ],
+      "to": [
+        54.24,
+        3
+      ],
+      "w": 5,
+      "color": "dark"
+    },
+    {
+      "id": "lehnenstuetze",
+      "type": "line",
+      "from": [
+        -37.7,
+        56.9
+      ],
+      "to": [
+        -32.62,
+        3
+      ],
+      "w": 5,
+      "color": "dark"
+    },
+    {
+      "id": "sitzstuetze",
+      "type": "line",
+      "from": [
+        5.55,
+        32.41
+      ],
+      "to": [
+        5.55,
+        3
+      ],
+      "w": 5,
+      "color": "dark"
+    },
+    {
+      "id": "griffstange",
+      "type": "line",
+      "from": [
+        14.71,
+        44.31
+      ],
+      "to": [
+        11.55,
+        33.41
+      ],
+      "w": 3,
+      "color": "dark",
+      "layer": "mid"
+    },
+    {
+      "id": "lehne",
+      "type": "rect",
+      "at": [
+        -36.62,
+        58.58
+      ],
+      "size": [
+        72,
+        8
+      ],
+      "angle": 147.36,
+      "r": 4,
+      "layer": "mid"
+    },
+    {
+      "id": "sitz",
+      "type": "rect",
+      "at": [
+        5.55,
+        35.41
+      ],
+      "size": [
+        38,
+        7.5
+      ],
+      "angle": 12,
+      "r": 3.5,
+      "layer": "mid"
+    },
+    {
+      "id": "griff",
+      "type": "circle",
+      "at": [
+        14.71,
+        44.31
+      ],
+      "r": 2.6,
+      "layer": "front"
+    },
+    {
+      "id": "schlitten",
+      "type": "poly",
+      "attach": "heel_l",
+      "points": [
+        [
+          6.62,
+          -5.04
+        ],
+        [
+          -6.37,
+          30.67
+        ],
+        [
+          6.65,
+          41.6
+        ],
+        [
+          19.65,
+          5.89
+        ]
+      ],
+      "color": "dark",
+      "layer": "mid"
+    },
+    {
+      "id": "rolle1",
+      "type": "circle",
+      "attach": "heel_l",
+      "at": [
+        10.08,
+        -3.71
+      ],
+      "r": 2.4,
+      "color": "light",
+      "layer": "mid"
+    },
+    {
+      "id": "rolle2",
+      "type": "circle",
+      "attach": "heel_l",
+      "at": [
+        17.74,
+        2.72
+      ],
+      "r": 2.4,
+      "color": "light",
+      "layer": "mid"
+    },
+    {
+      "id": "gewicht",
+      "type": "circle",
+      "attach": "heel_l",
+      "at": [
+        8.17,
+        19.56
+      ],
+      "r": 13,
+      "roller": true,
+      "layer": "mid"
+    },
+    {
+      "id": "platte",
+      "type": "poly",
+      "attach": "heel_l",
+      "points": [
+        [
+          2.96,
+          -6.37
+        ],
+        [
+          -10.04,
+          29.34
+        ],
+        [
+          -6.37,
+          30.67
+        ],
+        [
+          6.62,
+          -5.04
+        ]
+      ],
+      "layer": "mid"
+    }
+  ],
+  "keyframes": [
+    {
+      "name": "gestreckt",
+      "pose": {
+        "root": [
+          0,
+          50
+        ],
+        "trunk": -55,
+        "hip_l": 75,
+        "knee_l": 15,
+        "ankle_l": -5.0,
+        "neck": 22,
+        "shoulder_l": 40,
+        "elbow_l": 60
+      },
+      "fix": [
+        {
+          "point": "seat",
+          "at": [
+            3.81,
+            39.4
+          ]
+        },
+        {
+          "point": "upper_back",
+          "on": [
+            [
+              -36.86,
+              63.6
+            ],
+            [
+              -19.09,
+              52.38
+            ]
+          ]
+        },
+        {
+          "point": "heel_l",
+          "on": [
+            [
+              80.64,
+              95.8
+            ],
+            [
+              118.94,
+              127.94
+            ]
+          ]
+        },
+        {
+          "segment": "foot_l",
+          "angle": 200
+        },
+        {
+          "point": "grip_l",
+          "at": [
+            15.0,
+            44.0
+          ]
+        }
+      ],
+      "free": [
+        "root",
+        "trunk",
+        "hip",
+        "ankle",
+        "shoulder",
+        "elbow"
+      ],
+      "hold": 0.2
+    },
+    {
+      "name": "gebeugt",
+      "pose": {
+        "knee_l": 92
+      },
+      "fix": [
+        {
+          "point": "seat",
+          "at": "keep"
+        },
+        {
+          "point": "upper_back",
+          "on": [
+            [
+              -36.86,
+              63.6
+            ],
+            [
+              -19.09,
+              52.38
+            ]
+          ]
+        },
+        {
+          "point": "heel_l",
+          "on": [
+            [
+              80.64,
+              95.8
+            ],
+            [
+              118.94,
+              127.94
+            ]
+          ]
+        },
+        {
+          "segment": "foot_l",
+          "angle": 200
+        },
+        {
+          "point": "grip_l",
+          "at": [
+            15.0,
+            44.0
+          ]
+        }
+      ],
+      "hold": 0.2
+    }
+  ],
+  "tempo": [
+    1.6,
+    1.1
+  ],
+  "hints": [
+    {
+      "type": "arrow",
+      "point": "knee_l",
+      "from": 0,
+      "to": 1,
+      "offset": [
+        -2,
+        13
+      ],
+      "trim": 0.06
+    }
+  ]
+}

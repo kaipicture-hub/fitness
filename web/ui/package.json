@@ -1,0 +1,7 @@
+{
+  "name": "@fitness/ui",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "dependencies": { "@fitness/core": "*", "@fitness/platform": "*", "@fitness/render": "*" }
+}

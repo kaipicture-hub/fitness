@@ -1,0 +1,1492 @@
+{
+ "schema_version": 3,
+ "beschreibung": "Belastungsfaktoren für exercises.belastung (Werte 1–3, fehlend = 0 NUR wenn belastung_geprueft = true). Stufen gelten für die Standardausführung mit typischer Trainingslast. anker_ids = Referenzübungen je Stufe (maschinenlesbar, für die Kalibrierung der Batch-Befüllung). intensitaet wird von merge.py aus met berechnet.",
+ "faktoren": [
+  {
+   "id": "knie-beugung-tief",
+   "name": "Tiefe Kniebeugung",
+   "region": [
+    "knie"
+   ],
+   "beschreibung": "Knie stärker als 90° gebeugt (tiefer als parallel), aktiv unter Körpergewicht/Last oder passiv in Endstellung (z. B. Fersensitz). Der Wert berücksichtigt die Last.",
+   "stufen": {
+    "1": "kurz über 90° ohne nennenswerte Last (Ergometer oben, Aufstehen vom niedrigen Stuhl)",
+    "2": "etwa parallel mit Körpergewicht/mittlerer Last oder tiefer ohne Last (Goblet Squat bis parallel, Ausfallschritt, Rudergerät-Auslage)",
+    "3": "maximal oder tief mit hoher Last bzw. einbeinig tief (ATG-Kniebeuge, Pistol, Sissy Squat, Bulgarian Split Squat tief, Fersensitz)"
+   },
+   "standard_hinweis": "Tiefe Kniebeugung – nur so tief, wie es schmerzfrei geht (z. B. bis auf eine Box).",
+   "status": "praezisiert",
+   "anker_ids": {
+    "1": [
+     "ergometer",
+     "sitz-steh"
+    ],
+    "2": [
+     "goblet-squat",
+     "ausfallschritt-rueckwaerts",
+     "rudergeraet"
+    ],
+    "3": [
+     "pistol-squat",
+     "sissy-squat",
+     "kindhaltung",
+     "bulgarian-split-squat"
+    ]
+   }
+  },
+  {
+   "id": "knie-last",
+   "name": "Kniebelastung (Druck)",
+   "region": [
+    "knie"
+   ],
+   "beschreibung": "Kompressionslast im Knie (Kniescheiben- und Kniegelenk) bei gebeugtem, belastetem Knie, unabhängig von der Tiefe.",
+   "stufen": {
+    "1": "Körpergewicht beidbeinig, flache Beugung (Sitz-Steh, Ergometer)",
+    "2": "moderate Zusatzlast, einbeinig, Laufen oder exzentrisch abwärts (Split Squat, Step-up, Joggen, Beinpresse moderat, langer Wandsitz, Treppe abwärts, Bergabgehen, Step-down)",
+    "3": "hohe Last (schwere Kniebeuge, Beinpresse/Hackenschmidt schwer)"
+   },
+   "standard_hinweis": "Hoher Druck aufs Knie – Gewicht konservativ wählen.",
+   "status": "neu",
+   "anker_ids": {
+    "1": [
+     "sitz-steh",
+     "ergometer"
+    ],
+    "2": [
+     "split-squat",
+     "step-up",
+     "beinpresse-einbeinig",
+     "wandsitz",
+     "step-down",
+     "joggen"
+    ],
+    "3": [
+     "lh-kniebeuge",
+     "hackenschmidt",
+     "beinpresse",
+     "sissy-squat"
+    ]
+   }
+  },
+  {
+   "id": "stoss",
+   "name": "Stöße und Landungen",
+   "region": [
+    "knie",
+    "sprunggelenk",
+    "fuss",
+    "huefte",
+    "wirbelsaeule",
+    "beckenboden"
+   ],
+   "beschreibung": "Aufprall durch Springen, Laufen, Landen oder Fallenlassen des Körpers. Ersetzt knie-stoss, weil Stöße alle tragenden Gelenke und den Beckenboden betreffen.",
+   "stufen": {
+    "1": "leichte Stöße (Gehen bergab, zügiges Treppab, Wippen beim Schattenboxen)",
+    "2": "wiederholte kleine Sprünge oder Laufen (Joggen, Hampelmann, Seilspringen, Pogo)",
+    "3": "hohe Sprünge, Landungen aus Höhe, einbeinig oder Sprints (Box Jumps, Sprungkniebeuge, Burpee mit Sprung, Sprints)"
+   },
+   "standard_hinweis": "Enthält Sprünge oder Landungen.",
+   "status": "umbenannt",
+   "ersetzt": "knie-stoss",
+   "anker_ids": {
+    "1": [
+     "schattenboxen",
+     "treppensteigen"
+    ],
+    "2": [
+     "joggen",
+     "hampelmann",
+     "seilspringen",
+     "pogo-spruenge"
+    ],
+    "3": [
+     "box-jumps",
+     "sprungkniebeuge",
+     "burpee",
+     "sprints"
+    ]
+   }
+  },
+  {
+   "id": "knie-scherkraft",
+   "name": "Vordere Scherkraft im Knie",
+   "region": [
+    "knie"
+   ],
+   "beschreibung": "Vordere Scherkraft: offene Kette mit Kniestreckung gegen Widerstand am Unterschenkel. Der Unterschenkel schiebt gegenüber dem Oberschenkel nach vorn (Belastung des vorderen Kreuzbands), am größten zwischen ca. 45° und voller Streckung. Geschlossene oder kniende Ketten (Sissy Squat, Reverse Nordic) gehören vor allem zu knie-last bzw. knien.",
+   "stufen": {
+    "1": "Kniestreckung ohne Last oder nur endgradig gegen leichtes Band (TKE, Quad Set, gestrecktes Beinheben)",
+    "2": "leichte Last oder begrenzter Bewegungsumfang 90°–45° (Band-Beinstrecker, Beinstrecker mit ROM-Stopp)",
+    "3": "hohe Last über den vollen Bewegungsumfang bis 0° (Beinstrecker schwer, Kabel/Band-Kniestreckung im Stand bis zur vollen Streckung)"
+   },
+   "standard_hinweis": "Scherkraft im Knie – Bewegungsumfang und Gewicht begrenzen.",
+   "status": "praezisiert",
+   "anker_ids": {
+    "1": [
+     "terminal-knee-extension",
+     "quadrizeps-anspannen",
+     "beinheben-gestreckt"
+    ],
+    "2": [
+     "band-beinstrecker-sitzend"
+    ],
+    "3": [
+     "beinstrecker",
+     "beinstrecker-einbeinig"
+    ]
+   }
+  },
+  {
+   "id": "knie-scherkraft-hinten",
+   "name": "Hintere Scherkraft im Knie",
+   "region": [
+    "knie"
+   ],
+   "beschreibung": "Offene Kette mit Kniebeugung gegen Widerstand: Der Unterschenkel wird nach hinten gezogen (Belastung des hinteren Kreuzbands).",
+   "stufen": {
+    "1": "Kniebeugung ohne Last (Fersenrutschen)",
+    "2": "Beinbeuger-Maschine oder Band leicht bis mittel, Gymnastikball-/Slider-Beinbeuger",
+    "3": "schwere Beinbeuger, Nordic Curl, Glute-Ham-Raise"
+   },
+   "standard_hinweis": "Zug am hinteren Knie – Gewicht und Bewegungsumfang begrenzen.",
+   "status": "neu",
+   "anker_ids": {
+    "1": [
+     "fersen-rutschen"
+    ],
+    "2": [
+     "beinbeuger-sitzend",
+     "band-beinbeuger",
+     "ball-beinbeuger",
+     "slider-beinbeuger"
+    ],
+    "3": [
+     "nordic-curl",
+     "glute-ham-raise"
+    ]
+   }
+  },
+  {
+   "id": "knie-rotation",
+   "name": "Drehung/Seitwärts im Knie",
+   "region": [
+    "knie"
+   ],
+   "beschreibung": "Drehen, Seitwärtsbewegung, Richtungswechsel oder X-Bein-Stellung bei belastetem Bein.",
+   "stufen": {
+    "1": "leichte seitliche Komponente (Seitgehen mit Miniband, einbeinige Stabilisation)",
+    "2": "seitliche Ausfallschritte, Kosaken-Hocke, Brust-Beinschlag",
+    "3": "Drehen auf belastetem Bein, Richtungswechsel (Curtsy Lunge mit Last, Taube, Shuffle mit Stopps)"
+   },
+   "standard_hinweis": "Drehung oder Seitwärtsbelastung im Knie.",
+   "status": "praezisiert",
+   "anker_ids": {
+    "1": [
+     "miniband-seitgehen",
+     "rdl-einbeinig"
+    ],
+    "2": [
+     "seitlicher-ausfallschritt",
+     "kosaken-kniebeuge",
+     "schwimmen-brust"
+    ],
+    "3": [
+     "curtsy-lunge",
+     "taube",
+     "seitwaerts-shuffle"
+    ]
+   }
+  },
+  {
+   "id": "knien",
+   "name": "Knien (Druck auf die Kniescheibe)",
+   "region": [
+    "knie"
+   ],
+   "beschreibung": "Körpergewicht liegt auf der Kniescheibe.",
+   "stufen": {
+    "1": "kurz kniend mit Polster (Übergang)",
+    "2": "Vierfüßlerstand, Halbkniestand (Bird Dog, Hüftbeuger-Dehnung kniend, Turkish Get-up)",
+    "3": "längeres Knien mit Last (Kabel-Crunch kniend, Ab-Roller kniend, Nordic Curl)"
+   },
+   "standard_hinweis": "Kniend – dickes Polster unterlegen.",
+   "status": "spec",
+   "anker_ids": {
+    "1": [
+     "boden-aufstehen"
+    ],
+    "2": [
+     "bird-dog",
+     "hueftbeuger-dehnung-kniend",
+     "katze-kuh",
+     "turkish-get-up"
+    ],
+    "3": [
+     "kabel-crunch",
+     "ab-roller-kniend",
+     "nordic-curl",
+     "reverse-nordic"
+    ]
+   }
+  },
+  {
+   "id": "sprunggelenk-beugung",
+   "name": "Sprunggelenk beugen (Knie über Zehen)",
+   "region": [
+    "sprunggelenk"
+   ],
+   "beschreibung": "Dorsalflexion: Knie wandert über die Zehen, Ferse bleibt am Boden.",
+   "stufen": {
+    "1": "wenig (Gehen, Aufstehen vom Stuhl)",
+    "2": "deutlich (Kniebeuge parallel, Ausfallschritt, Wadendehnung)",
+    "3": "maximal (tiefe Hocke, Frontkniebeuge, Knie-zur-Wand-Mobilisation, Pistol)"
+   },
+   "standard_hinweis": "Braucht Beweglichkeit im Sprunggelenk – Ferse ggf. erhöht unterlegen.",
+   "status": "spec",
+   "anker_ids": {
+    "1": [
+     "gehen",
+     "sitz-steh"
+    ],
+    "2": [
+     "kniebeuge",
+     "ausfallschritt",
+     "waden-dehnung-wand"
+    ],
+    "3": [
+     "tiefe-hocke",
+     "frontkniebeuge",
+     "sprunggelenk-mobilisation",
+     "pistol-squat"
+    ]
+   }
+  },
+  {
+   "id": "sprunggelenk-streckung",
+   "name": "Sprunggelenk strecken (Zehenstand)",
+   "region": [
+    "sprunggelenk",
+    "fuss"
+   ],
+   "beschreibung": "Plantarflexion unter Last oder in Endstellung: Zehenstand, Abdruck, Fersensitz mit gestreckten Füßen.",
+   "stufen": {
+    "1": "kurzer Zehenstand ohne Last",
+    "2": "Wadenheben beidbeinig, kurzes Knien mit gestreckten Füßen",
+    "3": "Wadenheben einbeinig oder mit Last, Sprungabdruck, längerer Fersensitz (Kindhaltung)"
+   },
+   "standard_hinweis": "Zehenstand bzw. gestreckter Fuß unter Last.",
+   "status": "praezisiert",
+   "anker_ids": {
+    "1": [
+     "zehenspitzengang"
+    ],
+    "2": [
+     "wadenheben"
+    ],
+    "3": [
+     "wadenheben-einbeinig",
+     "kindhaltung",
+     "sprungkniebeuge"
+    ]
+   }
+  },
+  {
+   "id": "zehen-streckung",
+   "name": "Zehen strecken (Zehengrundgelenk)",
+   "region": [
+    "fuss"
+   ],
+   "beschreibung": "Dorsalflexion im Zehengrundgelenk unter Last: Gewicht auf aufgestellten Zehen bzw. Abrollen über die Zehen (relevant nach Fuß-/Sprunggelenkverletzung, bei steifem Großzehengrundgelenk).",
+   "stufen": {
+    "1": "Stütz auf den Zehen (Plank, Liegestütz)",
+    "2": "hinterer Fuß im Ausfallschritt oder Split Squat, Halbkniestand mit aufgestellten Zehen",
+    "3": "Sprint- und Sprungabdruck, Kniestand auf aufgestellten Zehen mit Last"
+   },
+   "standard_hinweis": "Gewicht auf den Zehen – Fuß flach aufsetzen oder Variante ohne Zehenstütz wählen.",
+   "status": "neu",
+   "anker_ids": {
+    "1": [
+     "plank",
+     "liegestuetz"
+    ],
+    "2": [
+     "ausfallschritt-rueckwaerts",
+     "split-squat",
+     "hueftbeuger-dehnung-kniend"
+    ],
+    "3": [
+     "sprints",
+     "box-jumps"
+    ]
+   }
+  },
+  {
+   "id": "fuss-belastung",
+   "name": "Gewicht auf dem Fuß (Teilbelastung)",
+   "region": [
+    "fuss",
+    "sprunggelenk",
+    "bein"
+   ],
+   "beschreibung": "Lastanteil, der durch Fuß und Bein geht (je Bein, bezogen auf das Körpergewicht KG). Maßgeblich bei ärztlich verordneter Teil- oder Entlastung (z. B. 20 kg). 0 = kein Fußdruck (Sitzen/Liegen ohne Fußkontakt). Wichtig: Gehen und Treppe sind in jeder Einbeinphase Vollbelastung (≈ 100–120 % KG).",
+   "stufen": {
+    "1": "Fußkontakt mit geringer Last, etwa bis 20–25 % KG je Bein (Fersenrutschen, Fuß drückt im Sitzen/Liegen, Ergometer ohne Widerstand, Band-Beinpresse liegend)",
+    "2": "etwa halbes bis dreiviertel KG je Bein (beidbeiniges Stehen, Kniebeuge mit Körpergewicht, Glute Bridge, Beinpresse moderat; Kreuzheben mit Kurzhanteln: (KG + Hanteln)/2 ≈ 65–85 % KG je Bein)",
+    "3": "Vollbelastung oder mehr: Gehen, Treppe, einbeinige Übungen, Laufen, Springen; schwere Lasten im Stand (Langhantel, Trap-Bar, Multipresse, Maschine auf den Schultern) oder dynamisch (Swing, Clean)"
+   },
+   "standard_hinweis": "Belastet das Bein – nur im ärztlich erlaubten Umfang (Teilbelastung beachten).",
+   "status": "praezisiert",
+   "anker_ids": {
+    "1": [
+     "fersen-rutschen",
+     "ergometer",
+     "band-beinpresse-liegend"
+    ],
+    "2": [
+     "kniebeuge",
+     "glute-bridge",
+     "beinpresse",
+     "kh-kreuzheben"
+    ],
+    "3": [
+     "gehen",
+     "treppensteigen",
+     "step-up",
+     "joggen",
+     "lh-kniebeuge"
+    ]
+   }
+  },
+  {
+   "id": "fuss-stabilitaet",
+   "name": "Einbeinstand",
+   "region": [
+    "fuss",
+    "sprunggelenk",
+    "knie"
+   ],
+   "beschreibung": "Anforderung an Sprunggelenk/Fuß, das Gleichgewicht auf einem Bein bzw. auf unebenem Untergrund zu halten (nicht: Folgen eines Sturzes, siehe balance-sturz).",
+   "stufen": {
+    "1": "kurze Einbeinphasen auf ebenem Boden oder mit Halt (Gehen, Treppe mit Geländer, beidbeiniges Wadenheben)",
+    "2": "Ausfallschritt, Step-up, Tandemgang, freier Einbeinstand, einbeiniges Wadenheben",
+    "3": "freier Einbeinstand mit Bewegung oder auf instabiler Unterlage (einbeiniges Kreuzheben, Pistol, Balancekissen, Wackelbrett, Gelände)"
+   },
+   "standard_hinweis": "Einbeinstand – anfangs an Wand oder Stuhl festhalten.",
+   "status": "spec",
+   "anker_ids": {
+    "1": [
+     "gehen",
+     "treppensteigen",
+     "wadenheben"
+    ],
+    "2": [
+     "einbeinstand",
+     "ausfallschritt",
+     "wadenheben-einbeinig",
+     "step-up",
+     "tandemgang"
+    ],
+    "3": [
+     "kh-rdl-einbeinig",
+     "pistol-squat",
+     "einbeinstand-instabil"
+    ]
+   }
+  },
+  {
+   "id": "fuss-seitkippung",
+   "name": "Fuß seitlich kippen (Inversion/Eversion)",
+   "region": [
+    "sprunggelenk",
+    "fuss"
+   ],
+   "beschreibung": "Kipp- bzw. Drehlast im unteren Sprunggelenk/Rückfuß: Inversion/Eversion (Supination/Pronation) gegen Widerstand oder unter Körpergewicht, inkl. seitlichem Abdruck, seitlicher Landung und Richtungswechsel. Nicht: reines Gleichgewicht (fuss-stabilitaet), Drehung im Knie (knie-rotation).",
+   "stufen": {
+    "1": "aktiv ohne Körpergewicht, ohne oder gegen leichten Widerstand (Fußkreisen, Fuß-ABC, Band-Eversion/-Inversion im Sitzen); auch einbeiniger Stand auf ebenem Boden",
+    "2": "unter Körpergewicht kontrolliert mit seitlicher Komponente oder unebener Untergrund (seitlicher Ausfallschritt, Kosaken-Kniebeuge, Seitgehen mit Miniband, Balancekissen, Y-Balance, Wandern im Gelände)",
+    "3": "schnell oder reaktiv seitlich, Richtungswechsel, einbeinige seitliche Landung (Seitwärts-Shuffle, Skater-Sprung, seitliche Sprünge, Wackelbrett einbeinig)"
+   },
+   "standard_hinweis": "Seitliche Last auf das Sprunggelenk – langsam, kontrolliert, ggf. mit Halt.",
+   "status": "neu",
+   "anker_ids": {
+    "1": [
+     "band-eversion",
+     "band-inversion",
+     "fusskreisen"
+    ],
+    "2": [
+     "seitlicher-ausfallschritt",
+     "einbeinstand-instabil",
+     "y-balance"
+    ],
+    "3": [
+     "seitwaerts-shuffle",
+     "skater-sprung"
+    ]
+   }
+  },
+  {
+   "id": "hueft-beugung-tief",
+   "name": "Tiefe Hüftbeugung",
+   "region": [
+    "huefte"
+   ],
+   "beschreibung": "Hüfte stärker als 90° gebeugt (Oberschenkel näher am Bauch als im aufrechten Sitzen), aktiv oder passiv, ggf. unter Last. Sitzen bis 90° zählt nicht.",
+   "stufen": {
+    "1": "knapp über 90° ohne Last (tiefes Sitzen, Ergometer, Aufstehen vom niedrigen Stuhl)",
+    "2": "deutlich über 90° mit Last (Kniebeuge bis parallel, Kreuzheben-Start, RDL bis Schienbein)",
+    "3": "maximal (tiefe Hocke, Kindhaltung, Knie zur Brust mit Zug)"
+   },
+   "standard_hinweis": "Tiefe Hüftbeugung – Bewegungsumfang begrenzen.",
+   "status": "praezisiert",
+   "anker_ids": {
+    "1": [
+     "ergometer",
+     "sitz-steh"
+    ],
+    "2": [
+     "lh-kniebeuge",
+     "kreuzheben"
+    ],
+    "3": [
+     "tiefe-hocke",
+     "kindhaltung",
+     "knie-zur-brust"
+    ]
+   }
+  },
+  {
+   "id": "hueft-innenrotation",
+   "name": "Hüfte eindrehen / Bein über die Mitte",
+   "region": [
+    "huefte"
+   ],
+   "beschreibung": "Endgradige Innenrotation der Hüfte oder Adduktion über die Körpermitte, ggf. mit Beugung (u. a. nach Hüft-Endoprothese mit hinterem Zugang relevant).",
+   "stufen": {
+    "1": "leicht (Beinpendel seitlich über die Mitte)",
+    "2": "Beine überkreuzen, 90/90-Wechsel (hinteres Bein)",
+    "3": "Curtsy Lunge, tiefe Beugung mit Eindrehen"
+   },
+   "standard_hinweis": "Hüfte wird eingedreht oder über die Körpermitte geführt.",
+   "status": "neu",
+   "anker_ids": {
+    "1": [
+     "beinpendel-seitlich"
+    ],
+    "2": [
+     "90-90-hueftwechsel"
+    ],
+    "3": [
+     "curtsy-lunge"
+    ]
+   }
+  },
+  {
+   "id": "hueft-aussenrotation",
+   "name": "Hüfte ausdrehen",
+   "region": [
+    "huefte"
+   ],
+   "beschreibung": "Endgradige Außenrotation der Hüfte, ggf. mit Beugung oder Streckung (u. a. nach Hüft-Endoprothese mit vorderem Zugang relevant).",
+   "stufen": {
+    "1": "leicht (Clamshell, Fire Hydrant)",
+    "2": "deutlich (Figur-4-Dehnung, Schmetterling, Froschdehnung flach)",
+    "3": "maximal unter Körpergewicht (Taube, tiefe Froschdehnung)"
+   },
+   "standard_hinweis": "Hüfte wird stark ausgedreht.",
+   "status": "neu",
+   "anker_ids": {
+    "1": [
+     "clamshell",
+     "fire-hydrant"
+    ],
+    "2": [
+     "figur-vier-dehnung",
+     "schmetterling"
+    ],
+    "3": [
+     "taube"
+    ]
+   }
+  },
+  {
+   "id": "wirbelsaeule-axial",
+   "name": "Last auf der Wirbelsäule",
+   "region": [
+    "wirbelsaeule"
+   ],
+   "beschreibung": "Gewicht drückt in Längsrichtung auf die Wirbelsäule. Auch Zug von unten zählt (Kabel tief, Band unter den Füßen): die Kraft läuft wie bei einer Hantel über Arme und Schultergürtel zur Wirbelsäule. Nicht: Zug am Gerät im Sitzen oder Liegen (Kabelrudern sitzend, Trizeps-Pushdown, Latzug = 0), weil die Last am Gerät bleibt.",
+   "stufen": {
+    "1": "leichte Gewichte im Stand, auch Kabel- oder Bandzug von unten (Kabel tief, Band unter den Füßen)",
+    "2": "moderate Last (Goblet Squat, KH-Schulterdrücken stehend, Farmer's Walk)",
+    "3": "schwere Langhantel auf dem Rücken oder über Kopf (Kniebeuge LH, Kreuzheben, Military Press)"
+   },
+   "standard_hinweis": "Druck auf die Wirbelsäule – Gewicht konservativ wählen.",
+   "status": "spec",
+   "anker_ids": {
+    "1": [
+     "kh-seitheben",
+     "kabel-curl"
+    ],
+    "2": [
+     "goblet-squat",
+     "kh-schulterdruecken-stehend",
+     "farmers-walk"
+    ],
+    "3": [
+     "lh-kniebeuge",
+     "kreuzheben",
+     "lh-schulterdruecken"
+    ]
+   }
+  },
+  {
+   "id": "wirbelsaeule-beugung",
+   "name": "Rücken rund unter Last",
+   "region": [
+    "wirbelsaeule"
+   ],
+   "beschreibung": "Rumpfbeugung, besonders mit Last oder Wiederholungen.",
+   "stufen": {
+    "1": "Beugung ohne Last (Katze-Kuh, Knie zur Brust)",
+    "2": "wiederholt gegen Widerstand oder vorgebeugt mit Last (Crunch, Sit-up, vorgebeugtes Rudern, Rudergerät)",
+    "3": "Heben vom Boden mit Last (Kreuzheben, Good Morning)"
+   },
+   "standard_hinweis": "Rumpfbeugung unter Last.",
+   "status": "spec",
+   "anker_ids": {
+    "1": [
+     "katze-kuh",
+     "knie-zur-brust"
+    ],
+    "2": [
+     "crunch",
+     "sit-up",
+     "kh-rudern-vorgebeugt",
+     "rudergeraet"
+    ],
+    "3": [
+     "kreuzheben",
+     "lh-good-morning",
+     "jefferson-curl"
+    ]
+   }
+  },
+  {
+   "id": "wirbelsaeule-rotation",
+   "name": "Rumpfdrehung",
+   "region": [
+    "wirbelsaeule"
+   ],
+   "beschreibung": "Drehung der Wirbelsäule.",
+   "stufen": {
+    "1": "ohne Last, langsam (Open Book, Thread the Needle)",
+    "2": "wiederholt gegen Widerstand oder mit Körpergewicht in Rumpfbeugung (Holzhacker, Russian Twist ohne Gewicht)",
+    "3": "schnell oder schwer bzw. mit Gewicht in Rumpfbeugung (Landmine-Rotation, Medizinball-Würfe, Russian Twist mit Gewicht)"
+   },
+   "standard_hinweis": "Rumpfdrehung.",
+   "status": "spec",
+   "anker_ids": {
+    "1": [
+     "open-book",
+     "thread-the-needle"
+    ],
+    "2": [
+     "holzhacker-kabel",
+     "russian-twist"
+    ],
+    "3": [
+     "landmine-rotation",
+     "medizinball-rotationswurf",
+     "russian-twist-gewicht"
+    ]
+   }
+  },
+  {
+   "id": "wirbelsaeule-streckung",
+   "name": "Hohlkreuz/Überstrecken",
+   "region": [
+    "wirbelsaeule"
+   ],
+   "beschreibung": "Streckung/Überstreckung der Lendenwirbelsäule.",
+   "stufen": {
+    "1": "leicht (Glute Bridge)",
+    "2": "deutlich (Superman, Kobra, Hyperextension oben)",
+    "3": "maximale Endstellung oder unter Last (Heraufschauender Hund, Brücke, Überkopf mit Hohlkreuz)"
+   },
+   "standard_hinweis": "Überstreckung im unteren Rücken.",
+   "status": "spec",
+   "anker_ids": {
+    "1": [
+     "glute-bridge",
+     "plank"
+    ],
+    "2": [
+     "superman",
+     "kobra",
+     "hyperextension"
+    ],
+    "3": [
+     "heraufschauender-hund"
+    ]
+   }
+  },
+  {
+   "id": "schulter-ueberkopf",
+   "name": "Arme über Kopf",
+   "region": [
+    "schulter"
+   ],
+   "beschreibung": "Arme über Schulterhöhe, besonders mit Last oder Körpergewicht.",
+   "stufen": {
+    "1": "kurz/ohne Last (Armkreisen, Hampelmann)",
+    "2": "leichte Last oder Zug von oben mit Teilgewicht (Latzug, Band-Schulterdrücken, Hängen mit Füßen am Boden)",
+    "3": "Last oder Körpergewicht über Kopf, endgradige Überkopf-Flexion unter Last oder vielfach wiederholt gegen Widerstand (Schulterdrücken, Klimmzug, Dead Hang, Handstand, Pullover, Kraulschwimmen)"
+   },
+   "standard_hinweis": "Arme über Kopf – nur im schmerzfreien Bereich.",
+   "status": "spec",
+   "anker_ids": {
+    "1": [
+     "armkreisen",
+     "hampelmann"
+    ],
+    "2": [
+     "latzug-breit",
+     "band-schulterdruecken"
+    ],
+    "3": [
+     "lh-schulterdruecken",
+     "klimmzug",
+     "dead-hang",
+     "handstand-wand",
+     "kh-pullover",
+     "schwimmen-kraul"
+    ]
+   }
+  },
+  {
+   "id": "handgelenk-streckung",
+   "name": "Stütz auf den Händen",
+   "region": [
+    "handgelenk"
+   ],
+   "beschreibung": "Handgelenk überstreckt unter Körpergewicht oder Last (Stütz auf den Händen, Front-Rack-Position). Bei arm-stuetz zählt dagegen die Last auf Schulter/Ellbogen.",
+   "stufen": {
+    "1": "erhöht/kurz (Wand-Liegestütz)",
+    "2": "Liegestütz, hoher Stütz, Vierfüßlerstand (Bird Dog, Katze-Kuh), Herabschauender Hund, Bärengang, Front-Rack mit Kurzhantel/Kettlebell",
+    "3": "Handstand, einarmiger Liegestütz, Frontkniebeuge oder Umsetzen mit Langhantel"
+   },
+   "standard_hinweis": "Stütz auf den Händen – ggf. Fäuste oder Griffe nutzen.",
+   "status": "praezisiert",
+   "anker_ids": {
+    "1": [
+     "liegestuetz-wand"
+    ],
+    "2": [
+     "liegestuetz",
+     "plank-hoch",
+     "baerengang",
+     "kb-rack-carry",
+     "bird-dog",
+     "katze-kuh",
+     "herabschauender-hund"
+    ],
+    "3": [
+     "handstand-wand",
+     "liegestuetz-einarmig",
+     "frontkniebeuge",
+     "lh-power-clean"
+    ]
+   }
+  },
+  {
+   "id": "griff",
+   "name": "Griffkraft",
+   "region": [
+    "hand",
+    "ellbogen"
+   ],
+   "beschreibung": "Festhalten/Greifen.",
+   "stufen": {
+    "1": "leichte Gewichte halten",
+    "2": "schwere Kurzhanteln, Rudern, Klimmzug",
+    "3": "maximal (schweres Kreuzheben, Farmer's Walk, Hängen, Pinch)"
+   },
+   "standard_hinweis": "Fordert die Griffkraft – Zughilfen möglich.",
+   "status": "spec",
+   "anker_ids": {
+    "1": [
+     "kh-seitheben"
+    ],
+    "2": [
+     "kh-rudern-einarmig",
+     "kb-swing",
+     "klimmzug"
+    ],
+    "3": [
+     "kreuzheben",
+     "dead-hang",
+     "farmers-walk",
+     "hantelscheibe-pinch"
+    ]
+   }
+  },
+  {
+   "id": "nacken",
+   "name": "Nacken",
+   "region": [
+    "nacken"
+   ],
+   "beschreibung": "Halsmuskulatur/HWS belastet.",
+   "stufen": {
+    "1": "Kopf abgelegt, leichte Haltearbeit, Last nur auf dem Trapez (Shrugs)",
+    "2": "Kopf frei halten (Crunch, Hollow, Brustschwimmen)",
+    "3": "direkte Last/Überstreckung (Handstand-Liegestütz, Kopfstand, Nackenbrücke)"
+   },
+   "standard_hinweis": "Belastet den Nacken – Kopf locker lassen oder abstützen.",
+   "status": "spec",
+   "anker_ids": {
+    "1": [
+     "kh-shrugs",
+     "plank"
+    ],
+    "2": [
+     "crunch",
+     "hollow-hold",
+     "schwimmen-brust"
+    ],
+    "3": [
+     "handstand-liegestuetz"
+    ]
+   }
+  },
+  {
+   "id": "pressatmung",
+   "name": "Pressatmung",
+   "region": [
+    "herz-kreislauf",
+    "rumpf"
+   ],
+   "beschreibung": "Luft anhalten/Pressen bei schweren Lasten.",
+   "stufen": {
+    "1": "moderate Lasten, kurze Haltearbeit",
+    "2": "schwere Sätze, Isometrie länger als 45–60 s (Wandsitz, langer Plank, Copenhagen Plank)",
+    "3": "maximale Lasten (schweres Kreuzheben, schwere Kniebeuge)"
+   },
+   "standard_hinweis": "Gleichmäßig weiteratmen, nicht pressen; Gewicht reduzieren.",
+   "status": "praezisiert",
+   "anker_ids": {
+    "1": [
+     "kh-bankdruecken",
+     "plank"
+    ],
+    "2": [
+     "lh-bankdruecken",
+     "beinpresse",
+     "wandsitz",
+     "copenhagen-plank"
+    ],
+    "3": [
+     "kreuzheben",
+     "lh-kniebeuge"
+    ]
+   }
+  },
+  {
+   "id": "bauchdruck",
+   "name": "Druck im Bauchraum",
+   "region": [
+    "rumpf"
+   ],
+   "beschreibung": "Erhöhter Druck im Bauch (relevant bei Rektusdiastase, Bauchwand-/Leistenbruch, Beckenboden, Schwangerschaft).",
+   "stufen": {
+    "1": "leicht: Vierfüßler-/Rückenlage-Stabilisation ohne langen Hebel, leichtes Heben (Bird Dog, Glute Bridge)",
+    "2": "Unterarmstütz (Plank), Dead Bug, Crunch, Sit-up, Beinheben",
+    "3": "schwere Lasten, langer Hebel: V-Up, Dragon Flag, Hollow Hold, schweres Kreuzheben"
+   },
+   "standard_hinweis": "Erhöht den Druck im Bauchraum.",
+   "status": "neu",
+   "anker_ids": {
+    "1": [
+     "bird-dog",
+     "glute-bridge"
+    ],
+    "2": [
+     "plank",
+     "dead-bug",
+     "crunch",
+     "sit-up",
+     "beinheben-liegend"
+    ],
+    "3": [
+     "v-up",
+     "dragon-flag",
+     "hollow-hold",
+     "kreuzheben"
+    ]
+   }
+  },
+  {
+   "id": "intensitaet",
+   "name": "Herz-Kreislauf-Intensität",
+   "region": [
+    "herz-kreislauf"
+   ],
+   "beschreibung": "Herz-Kreislauf-Spitzenbelastung bei normaler Ausführung. WIRD BERECHNET, nicht manuell befüllen: data/merge.py setzt den Wert aus met (ACSM): met < 3 → 1, 3 ≤ met ≤ 6 → 2, met > 6 → 3; typ hiit → immer 3. Für Bluthochdruck zählt beim Krafttraining vor allem pressatmung (Vorlage conditions_schema_R3 v1.1: intensitaet Vorsicht ab 3).",
+   "stufen": {
+    "1": "locker, unter 3 MET (Gehen langsam, Mobilität, Dehnen)",
+    "2": "moderat, 3–6 MET (Ergometer zügig, Krafttraining)",
+    "3": "hoch, über 6 MET oder Intervalle (Burpees, Kettlebell Swing, Battle Ropes)"
+   },
+   "standard_hinweis": "Hohe Intensität – Tempo drosseln, Pausen verlängern.",
+   "status": "berechnet",
+   "anker_ids": {
+    "1": [
+     "gehen",
+     "schulter-querzug"
+    ],
+    "2": [
+     "ergometer",
+     "kh-bankdruecken"
+    ],
+    "3": [
+     "burpee",
+     "kb-swing",
+     "battle-ropes"
+    ]
+   }
+  },
+  {
+   "id": "kopf-tief",
+   "name": "Kopf unter Herzhöhe",
+   "region": [
+    "herz-kreislauf"
+   ],
+   "beschreibung": "Kopf tiefer als das Herz.",
+   "stufen": {
+    "1": "kurz vorgebeugt",
+    "2": "länger kopfüber (Kindhaltung, Pike-Liegestütz, Negativbank)",
+    "3": "deutlich kopfüber mit Last (Handstand, Handstand-Liegestütz)"
+   },
+   "standard_hinweis": "Kopf unter Herzhöhe – langsam aufrichten.",
+   "status": "spec",
+   "anker_ids": {
+    "1": [
+     "inchworm",
+     "burpee"
+    ],
+    "2": [
+     "kindhaltung",
+     "pike-liegestuetz",
+     "crunch-negativbank"
+    ],
+    "3": [
+     "handstand-wand",
+     "handstand-liegestuetz"
+    ]
+   }
+  },
+  {
+   "id": "balance-sturz",
+   "name": "Sturzrisiko",
+   "region": [
+    "allgemein"
+   ],
+   "beschreibung": "Gleichgewicht gefordert; Sturz möglich.",
+   "stufen": {
+    "1": "Stand mit Last, kurze Einbeinphase mit Halt",
+    "2": "Laufband zügig, Gymnastikball, freier Einbeinstand mit Bewegung",
+    "3": "Sprung auf die Box, Handstand, Ab-Roller im Stand, instabil mit Last"
+   },
+   "standard_hinweis": "Erhöhtes Sturzrisiko – in der Nähe einer Wand üben.",
+   "status": "spec",
+   "anker_ids": {
+    "1": [
+     "kh-schulterdruecken-stehend",
+     "step-up"
+    ],
+    "2": [
+     "laufband-joggen",
+     "ball-crunch",
+     "kh-rdl-einbeinig",
+     "tandemgang"
+    ],
+    "3": [
+     "box-jumps",
+     "handstand-frei",
+     "ab-roller-stehend"
+    ]
+   }
+  },
+  {
+   "id": "rueckenlage",
+   "name": "Rückenlage",
+   "region": [
+    "allgemein"
+   ],
+   "beschreibung": "Flach auf dem Rücken liegen.",
+   "stufen": {
+    "1": "kurz (Übergang)",
+    "2": "länger flach (Bankdrücken, Crunch, Glute Bridge)",
+    "3": "länger als 5 min flach oder mit Last auf dem Rumpf (Bankdrücken schwer). Kopf tiefer als Herz zählt separat (kopf-tief)."
+   },
+   "standard_hinweis": "In Rückenlage.",
+   "status": "spec",
+   "anker_ids": {
+    "1": [
+     "beinpresse",
+     "kh-schraegbankdruecken"
+    ],
+    "2": [
+     "crunch",
+     "glute-bridge",
+     "kh-bankdruecken"
+    ],
+    "3": [
+     "lh-bankdruecken"
+    ]
+   }
+  },
+  {
+   "id": "bauchlage",
+   "name": "Bauchlage",
+   "region": [
+    "allgemein"
+   ],
+   "beschreibung": "Auf dem Bauch liegen.",
+   "stufen": {
+    "1": "kurz (Übergang)",
+    "2": "länger (Superman, Kobra, Beinbeuger liegend)",
+    "3": "mit Druck/Last auf dem Bauch"
+   },
+   "standard_hinweis": "In Bauchlage.",
+   "status": "spec",
+   "anker_ids": {
+    "1": [
+     "burpee"
+    ],
+    "2": [
+     "superman",
+     "kobra",
+     "beinbeuger-liegend"
+    ],
+    "3": [
+     "seal-row",
+     "kh-rudern-schraegbank"
+    ]
+   }
+  },
+  {
+   "id": "schulter-endstellung",
+   "name": "Schulter in Dehn- oder Ausholstellung",
+   "region": [
+    "schulter"
+   ],
+   "beschreibung": "Schulter unter Last am Bewegungsende: Extension hinter den Körper, endgradige horizontale Abduktion (Arm weit hinter die Körperebene) oder Ausholposition (Arm ca. 90° abgespreizt und endgradig außenrotiert, z. B. Nackendrücken, Würfe). Betrifft v. a. die vordere Kapsel. Überkopf-Flexion zählt separat (schulter-ueberkopf).",
+   "stufen": {
+    "1": "leicht (KH-Bankdrücken mit voller Tiefe, Liegestütz)",
+    "2": "deutlich (Fliegende tief, Dips/Bankdips nur bis 90° Ellbogen, Wall Ball/Medizinballwurf)",
+    "3": "maximal (Dips und Bankdips in Standardtiefe, Ring-Dips, Muscle-up, Nackendrücken, Back Lever)"
+   },
+   "standard_hinweis": "Schulter in tiefer Dehnung unter Last – Bewegungsumfang begrenzen.",
+   "status": "praezisiert",
+   "anker_ids": {
+    "1": [
+     "kh-bankdruecken",
+     "liegestuetz"
+    ],
+    "2": [
+     "kh-fliegende",
+     "wall-balls"
+    ],
+    "3": [
+     "dips-brust",
+     "dips-bank",
+     "dips-ringe",
+     "muscle-up",
+     "back-lever-gehockt"
+    ]
+   }
+  },
+  {
+   "id": "schulter-horizontal-adduktion",
+   "name": "Arm quer vor den Körper (Querzug)",
+   "region": [
+    "schulter"
+   ],
+   "beschreibung": "Horizontale Adduktion: Arm wird auf Schulterhöhe nach vorn/quer zur Körpermitte geführt, unter Last oder passiv in der Endstellung. Belastet v. a. AC-Gelenk und vordere Schulterstrukturen und verengt den Raum unter dem Schulterdach. Nicht: Überkopf-Flexion (schulter-ueberkopf), Arm weit hinter den Körper (schulter-endstellung), Innenrotation (schulter-innenrotation-last).",
+   "stufen": {
+    "1": "Drückbewegung vor der Brust, Hände bleiben vor den Schultern (Bankdrücken, Liegestütz, Brustpresse, Kabel-Brustdrücken)",
+    "2": "Arme werden unter Last vor der Brust zusammengeführt (Fliegende, Butterfly, Kabel-Crossover beidarmig, Svend Press, Archer-Liegestütz)",
+    "3": "Arm wird über die Körpermitte hinaus geführt, gegen Widerstand oder passiv in die Endstellung (einarmiges Kabel-Crossover, Querzug-Dehnung)"
+   },
+   "standard_hinweis": "Arm quer vor dem Körper – Bewegung vor der Mitte stoppen, schmerzfrei bleiben.",
+   "status": "neu",
+   "anker_ids": {
+    "1": [
+     "kh-bankdruecken",
+     "liegestuetz"
+    ],
+    "2": [
+     "kh-fliegende",
+     "butterfly-maschine",
+     "kabel-crossover"
+    ],
+    "3": [
+     "kabel-crossover-einarmig",
+     "schulter-querzug"
+    ]
+   }
+  },
+  {
+   "id": "schulter-innenrotation-last",
+   "name": "Schulter-Innenrotation unter Last",
+   "region": [
+    "schulter"
+   ],
+   "beschreibung": "Innenrotation des Oberarms gegen Widerstand oder passiv am Ende, besonders bei angehobenem Arm (Daumen/Handrücken nach unten, Ellbogen hoch): verengt den Raum unter dem Schulterdach (Impingement-Stellung, Hawkins/Neer). Nicht: Innenrotation im Hüftgelenk (hueft-innenrotation), Außenrotation (Face Pull, Außenrotation = 0).",
+   "stufen": {
+    "1": "Innenrotation mit anliegendem Arm gegen leichten Widerstand oder Arm bis Schulterhöhe mit Handflächen nach unten, leichte Last (Band-/Kabel-Innenrotation, Seitheben, Frontheben, Schulterkreisen)",
+    "2": "Arm in Schulterhöhe oder höher innenrotiert unter Last oder passiv endgradig (Aufrechtes Rudern mit Kurzhanteln/Kabel/Band, Sleeper Stretch, Kraulschwimmen)",
+    "3": "Ellbogen über Schulterhöhe bei fixierter Innenrotation und hoher Last oder endgradig unter Körpergewicht (Aufrechtes Rudern mit Langhantel, Back Lever)"
+   },
+   "standard_hinweis": "Innenrotation bei angehobenem Arm – nur im schmerzfreien Bereich, Ellbogen nicht über Schulterhöhe.",
+   "status": "neu",
+   "anker_ids": {
+    "1": [
+     "band-innenrotation",
+     "kabel-innenrotation",
+     "kh-seitheben"
+    ],
+    "2": [
+     "kh-aufrechtes-rudern",
+     "sleeper-stretch",
+     "schwimmen-kraul"
+    ],
+    "3": [
+     "lh-aufrechtes-rudern",
+     "back-lever-gehockt"
+    ]
+   }
+  },
+  {
+   "id": "ellbogen",
+   "name": "Ellbogenlast",
+   "region": [
+    "ellbogen"
+   ],
+   "beschreibung": "Last auf dem Ellbogengelenk und seinen Sehnenansätzen: Beugen/Strecken gegen hohe Last, Belastung in Endstellung oder Unterarmdrehung unter Last.",
+   "stufen": {
+    "1": "leichte Curls/Extensionen, Stütz mit gestreckten Armen",
+    "2": "Bizeps-/Trizepsisolation moderat, Klimmzug, Dips, French Press",
+    "3": "schwere Skull Crusher/JM Press, Tate Press, Muscle-up, schwere Curls in Endstellung"
+   },
+   "standard_hinweis": "Belastet den Ellbogen – Gewicht reduzieren, Endstellung meiden.",
+   "status": "praezisiert",
+   "anker_ids": {
+    "1": [
+     "band-curl",
+     "kh-kickback"
+    ],
+    "2": [
+     "kh-curl",
+     "klimmzug",
+     "dips-brust",
+     "kh-french-press"
+    ],
+    "3": [
+     "jm-press",
+     "tate-press",
+     "muscle-up"
+    ]
+   }
+  },
+  {
+   "id": "arm-stuetz",
+   "name": "Stütz auf Armen/Unterarmen",
+   "region": [
+    "schulter",
+    "ellbogen",
+    "handgelenk"
+   ],
+   "beschreibung": "Körpergewicht wird über Arme oder Unterarme abgestützt; bewertet wird die Last auf Schulter und Ellbogen, nicht der Handgelenkwinkel (dafür handgelenk-streckung). Handstand zusätzlich über schulter-ueberkopf abgrenzen.",
+   "stufen": {
+    "1": "kurz oder erhöht (Wand-Liegestütz, Übergang zum Boden)",
+    "2": "Unterarmstütz, Vierfüßlerstand, Liegestütz erhöht, Bankdips",
+    "3": "Liegestütz, Dips, Handstand, Burpee, Bärengang"
+   },
+   "standard_hinweis": "Stützt auf den Armen – erhöht oder auf Unterarmen erleichtern.",
+   "status": "neu",
+   "anker_ids": {
+    "1": [
+     "liegestuetz-wand"
+    ],
+    "2": [
+     "plank",
+     "bird-dog",
+     "dips-bank",
+     "liegestuetz-erhoeht"
+    ],
+    "3": [
+     "liegestuetz",
+     "dips-brust",
+     "handstand-wand",
+     "baerengang"
+    ]
+   }
+  },
+  {
+   "id": "boden-lagewechsel",
+   "name": "Hinlegen/Aufstehen vom Boden",
+   "region": [
+    "allgemein"
+   ],
+   "beschreibung": "Übung verlangt Hinlegen auf den bzw. Aufstehen vom Boden oder schnelle Lagewechsel (relevant bei Arthrose, Schwindel, Blutdruckmedikamenten, Schwangerschaft, im Alter).",
+   "stufen": {
+    "1": "einmal hinlegen und am Ende aufstehen (Bodenübung)",
+    "2": "mehrfache Lagewechsel (Inchworm, Turkish Get-up langsam, Sonnengruß)",
+    "3": "schnelle, wiederholte Wechsel (Burpee, Squat Thrust, Man Maker)"
+   },
+   "standard_hinweis": "Lagewechsel am Boden – langsam aufstehen, ggf. Bank/Stuhl als Hilfe.",
+   "status": "neu",
+   "anker_ids": {
+    "1": [
+     "glute-bridge",
+     "crunch"
+    ],
+    "2": [
+     "inchworm",
+     "sonnengruss",
+     "turkish-get-up"
+    ],
+    "3": [
+     "burpee",
+     "squat-thrust",
+     "man-maker"
+    ]
+   }
+  },
+  {
+   "id": "seitlage",
+   "name": "Seitenlage",
+   "region": [
+    "schulter",
+    "huefte"
+   ],
+   "beschreibung": "Liegen auf der Seite mit Druck auf Schulter oder großen Rollhügel (Trochanter).",
+   "stufen": {
+    "1": "kurz (Übergang)",
+    "2": "mehrere Wiederholungen/Minuten in Seitenlage (Clamshell, seitliches Beinheben, Open Book)",
+    "3": "Seitenlage mit Stütz/Last auf der unteren Seite (Seitstütz, Copenhagen Plank)"
+   },
+   "standard_hinweis": "In Seitenlage – Kissen unter Schulter bzw. Hüfte legen.",
+   "status": "neu",
+   "anker_ids": {
+    "1": [
+     "turkish-get-up"
+    ],
+    "2": [
+     "clamshell",
+     "seitliches-beinheben",
+     "open-book"
+    ],
+    "3": [
+     "seitstuetz",
+     "copenhagen-plank"
+    ]
+   }
+  }
+ ],
+ "referenzprofile": {
+  "_beschreibung": "Goldene Referenz für die Batch-Befüllung: 20 Profile aus Review R1 (an Faktoren v3 angepasst) plus 11 Profile aus R1-v3 für bisher fehlende Muster (Rudern, Isolation, Seitlage, Rotation, Bauchlage, Hüft-Außenrotation, Schwimmen). intensitaet entfällt (berechnet). Batch-Werte dieser Übungen dürfen davon nur begründet abweichen; Anker und Referenzprofile sind widerspruchsfrei (geprüft R1-v3).",
+  "profile": {
+   "lh-kniebeuge": {
+    "knie-beugung-tief": 3,
+    "knie-last": 3,
+    "hueft-beugung-tief": 2,
+    "sprunggelenk-beugung": 2,
+    "wirbelsaeule-axial": 3,
+    "wirbelsaeule-beugung": 1,
+    "pressatmung": 3,
+    "schulter-endstellung": 1,
+    "handgelenk-streckung": 1,
+    "balance-sturz": 1,
+    "fuss-belastung": 3,
+    "bauchdruck": 3
+   },
+   "beinpresse": {
+    "knie-beugung-tief": 2,
+    "knie-last": 3,
+    "hueft-beugung-tief": 2,
+    "wirbelsaeule-beugung": 1,
+    "sprunggelenk-beugung": 1,
+    "pressatmung": 2,
+    "rueckenlage": 1,
+    "fuss-belastung": 2,
+    "bauchdruck": 2
+   },
+   "beinstrecker": {
+    "knie-scherkraft": 3,
+    "knie-beugung-tief": 1,
+    "knie-last": 2
+   },
+   "ausfallschritt-rueckwaerts": {
+    "knie-beugung-tief": 2,
+    "sprunggelenk-beugung": 2,
+    "fuss-stabilitaet": 2,
+    "hueft-beugung-tief": 1,
+    "knie-rotation": 1,
+    "knien": 1,
+    "balance-sturz": 1,
+    "knie-last": 2,
+    "fuss-belastung": 3,
+    "zehen-streckung": 2
+   },
+   "bulgarian-split-squat": {
+    "knie-beugung-tief": 3,
+    "hueft-beugung-tief": 2,
+    "sprunggelenk-beugung": 2,
+    "fuss-stabilitaet": 2,
+    "balance-sturz": 2,
+    "knie-rotation": 1,
+    "knie-last": 3,
+    "fuss-belastung": 3,
+    "sprunggelenk-streckung": 2
+   },
+   "kh-rdl-einbeinig": {
+    "fuss-stabilitaet": 3,
+    "balance-sturz": 2,
+    "hueft-beugung-tief": 2,
+    "wirbelsaeule-beugung": 1,
+    "knie-rotation": 1,
+    "griff": 1,
+    "fuss-belastung": 3,
+    "hueft-innenrotation": 1,
+    "fuss-seitkippung": 1
+   },
+   "kreuzheben": {
+    "wirbelsaeule-axial": 3,
+    "wirbelsaeule-beugung": 3,
+    "pressatmung": 3,
+    "griff": 3,
+    "hueft-beugung-tief": 2,
+    "knie-beugung-tief": 1,
+    "sprunggelenk-beugung": 1,
+    "fuss-belastung": 3,
+    "bauchdruck": 3,
+    "knie-last": 1
+   },
+   "kb-swing": {
+    "hueft-beugung-tief": 1,
+    "wirbelsaeule-beugung": 1,
+    "griff": 2,
+    "pressatmung": 1,
+    "fuss-belastung": 3,
+    "bauchdruck": 1
+   },
+   "wadenheben-stufe": {
+    "sprunggelenk-beugung": 3,
+    "sprunggelenk-streckung": 2,
+    "fuss-stabilitaet": 1,
+    "balance-sturz": 1,
+    "fuss-belastung": 2
+   },
+   "plank": {
+    "wirbelsaeule-streckung": 1,
+    "pressatmung": 1,
+    "nacken": 1,
+    "arm-stuetz": 2,
+    "bauchdruck": 2,
+    "boden-lagewechsel": 1,
+    "zehen-streckung": 1
+   },
+   "liegestuetz": {
+    "handgelenk-streckung": 2,
+    "schulter-endstellung": 1,
+    "ellbogen": 1,
+    "wirbelsaeule-streckung": 1,
+    "arm-stuetz": 3,
+    "boden-lagewechsel": 1,
+    "zehen-streckung": 1,
+    "schulter-horizontal-adduktion": 1
+   },
+   "dips-brust": {
+    "schulter-endstellung": 3,
+    "ellbogen": 2,
+    "griff": 1,
+    "handgelenk-streckung": 1,
+    "pressatmung": 1,
+    "arm-stuetz": 3
+   },
+   "lh-schulterdruecken": {
+    "schulter-ueberkopf": 3,
+    "wirbelsaeule-axial": 3,
+    "wirbelsaeule-streckung": 2,
+    "pressatmung": 2,
+    "handgelenk-streckung": 2,
+    "ellbogen": 1,
+    "nacken": 1,
+    "balance-sturz": 1,
+    "bauchdruck": 2,
+    "fuss-belastung": 3
+   },
+   "klimmzug": {
+    "schulter-ueberkopf": 3,
+    "griff": 2,
+    "ellbogen": 2
+   },
+   "crunch": {
+    "rueckenlage": 2,
+    "wirbelsaeule-beugung": 2,
+    "nacken": 2,
+    "bauchdruck": 2,
+    "boden-lagewechsel": 1
+   },
+   "burpee": {
+    "stoss": 3,
+    "knie-beugung-tief": 2,
+    "hueft-beugung-tief": 3,
+    "sprunggelenk-beugung": 2,
+    "handgelenk-streckung": 2,
+    "wirbelsaeule-streckung": 1,
+    "kopf-tief": 1,
+    "balance-sturz": 1,
+    "boden-lagewechsel": 3,
+    "arm-stuetz": 3,
+    "fuss-belastung": 3,
+    "zehen-streckung": 2,
+    "bauchlage": 1,
+    "knie-last": 3
+   },
+   "joggen": {
+    "stoss": 2,
+    "sprunggelenk-beugung": 1,
+    "fuss-stabilitaet": 1,
+    "balance-sturz": 1,
+    "fuss-belastung": 3,
+    "sprunggelenk-streckung": 2,
+    "zehen-streckung": 2,
+    "knie-last": 2,
+    "fuss-seitkippung": 1
+   },
+   "ergometer": {
+    "knie-beugung-tief": 1,
+    "hueft-beugung-tief": 1,
+    "knie-last": 1,
+    "fuss-belastung": 1
+   },
+   "kindhaltung": {
+    "knie-beugung-tief": 3,
+    "knien": 2,
+    "hueft-beugung-tief": 3,
+    "kopf-tief": 2,
+    "wirbelsaeule-beugung": 1,
+    "sprunggelenk-streckung": 3,
+    "boden-lagewechsel": 2
+   },
+   "handstand-liegestuetz": {
+    "kopf-tief": 3,
+    "schulter-ueberkopf": 3,
+    "handgelenk-streckung": 3,
+    "nacken": 3,
+    "balance-sturz": 3,
+    "wirbelsaeule-axial": 2,
+    "wirbelsaeule-streckung": 2,
+    "pressatmung": 2,
+    "ellbogen": 1,
+    "arm-stuetz": 3
+   },
+   "kh-bankdruecken": {
+    "rueckenlage": 2,
+    "schulter-endstellung": 1,
+    "pressatmung": 1,
+    "ellbogen": 1,
+    "griff": 1,
+    "fuss-belastung": 1,
+    "schulter-horizontal-adduktion": 1
+   },
+   "kh-rudern-einarmig": {
+    "wirbelsaeule-beugung": 1,
+    "griff": 2,
+    "ellbogen": 1,
+    "knien": 1,
+    "arm-stuetz": 1,
+    "fuss-belastung": 2,
+    "pressatmung": 1
+   },
+   "kh-curl": {
+    "ellbogen": 2,
+    "griff": 1,
+    "wirbelsaeule-axial": 1,
+    "fuss-belastung": 2
+   },
+   "kh-seitheben": {
+    "schulter-ueberkopf": 1,
+    "wirbelsaeule-axial": 1,
+    "griff": 1,
+    "fuss-belastung": 2,
+    "schulter-innenrotation-last": 1
+   },
+   "seitstuetz": {
+    "seitlage": 3,
+    "arm-stuetz": 2,
+    "bauchdruck": 2,
+    "pressatmung": 1,
+    "boden-lagewechsel": 1
+   },
+   "holzhacker-kabel": {
+    "wirbelsaeule-rotation": 2,
+    "knie-rotation": 1,
+    "schulter-ueberkopf": 1,
+    "griff": 1,
+    "fuss-belastung": 2
+   },
+   "beinbeuger-liegend": {
+    "knie-scherkraft-hinten": 2,
+    "bauchlage": 2,
+    "boden-lagewechsel": 1
+   },
+   "bird-dog": {
+    "knien": 2,
+    "arm-stuetz": 2,
+    "handgelenk-streckung": 2,
+    "bauchdruck": 1,
+    "boden-lagewechsel": 1
+   },
+   "clamshell": {
+    "seitlage": 2,
+    "hueft-aussenrotation": 1,
+    "boden-lagewechsel": 1
+   },
+   "taube": {
+    "hueft-aussenrotation": 3,
+    "knie-rotation": 3,
+    "knie-beugung-tief": 2,
+    "hueft-beugung-tief": 1,
+    "arm-stuetz": 1,
+    "boden-lagewechsel": 1
+   },
+   "schwimmen-kraul": {
+    "schulter-ueberkopf": 3,
+    "wirbelsaeule-rotation": 1,
+    "wirbelsaeule-streckung": 1,
+    "nacken": 1,
+    "schulter-innenrotation-last": 2
+   }
+  }
+ },
+ "befuellregeln": [
+  "1. Bewertet wird die Standardausführung mit typischer Trainingslast (8–15 Wdh. bzw. übliche Haltezeit), nicht die Anpassung. Jeder Faktor > 0 muss sich aus der Definition des Faktors begründen lassen; im Zweifel den höheren Wert wählen.",
+  "2. Kalibrierung: Für jeden vergebenen Faktor die anker_ids derselben und der Nachbarstufe vergleichen. Steht die Übung selbst in anker_ids oder referenzprofile, gilt genau dieser Wert.",
+  "3. Varianten derselben familie dürfen sich nur in Faktoren unterscheiden, die durch Gerät, Position oder Last tatsächlich anders sind (z. B. Kurzhantel statt Langhantel: wirbelsaeule-axial und pressatmung meist eine Stufe niedriger).",
+  "4. anpassungen der Übung beachten: Jeder Faktor in aendert MUSS im Profil stehen und einen HÖHEREN Wert haben als in aendert. Passt das nicht, ist entweder das Profil zu niedrig oder die Anpassung falsch – melden, nicht still ändern.",
+  "5. Positionsfaktoren immer setzen, wenn die Position gehalten wird: rueckenlage, bauchlage, seitlage, knien, kopf-tief; jede Bodenübung boden-lagewechsel ≥ 1.",
+  "6. fuss-belastung nach Lastanteil je Bein: liegend/sitzend mit Fußdruck 1, beidbeinig stehend (auch mit leichter bis moderater Hantellast, z. B. Kreuzheben mit Kurzhanteln ≈ 65–85 % KG je Bein) 2, Gehen, Treppe, einbeinig, Laufen, Springen oder schwere Last im Stand (Langhantel, Trap-Bar, Maschine auf den Schultern) 3; Liegen/Sitzen ohne Fußdruck 0.",
+  "7. Dehn-/Mobilitätsübungen: passive Endstellungen zählen (z. B. Kindhaltung knie-beugung-tief 3), Last- und Atemfaktoren (pressatmung, wirbelsaeule-axial) meist 0.",
+  "8. intensitaet nie setzen (berechnet). Keine Diagnosen, nur Bewegungsmerkmale.",
+  "9. belastung_geprueft bleibt false, bis ein zweiter Durchgang (Prüfer, stärkstes Modell) das Profil bestätigt hat.",
+  "10. Zug von unten (Kabel tief, Band unter den Füßen) im Stand = wirbelsaeule-axial 1 (Anker kabel-curl); Zug im Sitzen/Liegen (Kabelrudern, Pushdown, Latzug) = 0.",
+  "11. Neue Faktoren (v3.1): fuss-seitkippung bei jeder seitlichen oder einbeinigen Bewegung mit Richtungswechsel, Gelände oder instabiler Unterlage; schulter-horizontal-adduktion bei jeder Drückbewegung vor der Brust (Bewegung schulter-horiz-adduktion) und bei Fliegende/Crossover/Querzug; schulter-innenrotation-last bei Seit-/Frontheben (1), Aufrechtem Rudern (2/3) und Sleeper Stretch (2). Face Pull und Außenrotation = 0."
+ ]
+}

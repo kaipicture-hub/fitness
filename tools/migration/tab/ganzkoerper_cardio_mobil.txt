@@ -1,0 +1,148 @@
+# id|name|kurzname|familie|schwierigkeit|prio|typ|aliases
+## ganzkoerper
+burpee|Burpee||burpee|5|1|hiit|Burpees;Liegestützsprung
+burpee-ohne-sprung|Burpee (ohne Sprung)||burpee|2|2|hiit|Step-Back Burpee;Low-Impact Burpee;Burpee ohne Sprung
+squat-thrust|Squat Thrust||burpee|3|3|hiit|Squat Thrusts;Halber Burpee
+man-maker|Man Maker (Kurzhantel)||burpee|8|3|hiit|Man Makers;Manmaker
+devils-press|Devil's Press (Kurzhantel)||burpee|7|3|hiit|Devils Press;Devil Press
+baerengang|Bärengang (Bear Crawl)|Bärengang|kriechen|3|2||Bear Crawl;Bear Crawls;Vierfüßlergang
+bear-plank|Bear Plank||kriechen|2|3||Bear Hold;Schwebender Vierfüßlerstand
+krabbengang|Krabbengang||kriechen|2|3||Crab Walk;Crab Crawl
+farmers-walk|Farmer's Walk (Kurzhantel)||tragen|2|1||Farmers Walk;Farmer's Carry;Bauernlauf
+kb-farmers-walk|Farmer's Walk (Kettlebell)||tragen|2|3||Kettlebell Farmer's Carry;KB Farmers Walk
+trap-bar-farmers-walk|Farmer's Walk (Trap-Bar)||tragen|3|3||Trap Bar Carry;Hex Bar Carry
+suitcase-carry|Suitcase Carry (Kurzhantel, einseitig)|Suitcase Carry|tragen|2|2||Koffertragen;Einseitiges Tragen
+kb-rack-carry|Front Rack Carry (Kettlebell)|Rack Carry (KB)|tragen|3|3||Kettlebell Rack Carry;Front Carry
+kb-ueberkopf-tragen|Waiter Walk (Kettlebell, über Kopf)|Waiter Walk (KB)|tragen|5|3||Overhead Carry;Kellnergang
+turkish-get-up|Turkish Get-up (Kettlebell)|Turkish Get-up|turkish-get-up|6|2||TGU;Türkisches Aufstehen;Get-up
+kb-clean|Clean (Kettlebell, einarmig)|KB Clean|umsetzen|4|3||Kettlebell Clean;KB-Umsetzen
+kb-clean-press|Clean & Press (Kettlebell, einarmig)|Clean & Press (KB)|umsetzen-druecken|5|3||Kettlebell Clean and Press;KB Clean Press
+kh-clean|Umsetzen (Kurzhantel)||umsetzen|4|3||Dumbbell Clean;KH-Clean
+kh-clean-press|Umsetzen & Drücken (Kurzhantel)|Clean & Press (KH)|umsetzen-druecken|5|3||Dumbbell Clean and Press;KH Clean Press
+lh-power-clean|Power Clean (Langhantel)||umsetzen|7|2||Power Clean;Umsetzen;Clean
+lh-hang-power-clean|Hang Power Clean (Langhantel)|Hang Power Clean|umsetzen|7|3||Hang Clean;Umsetzen aus dem Hang
+kb-snatch|Snatch (Kettlebell)||reissen|6|3||Kettlebell Snatch;KB-Reißen
+kh-snatch|Snatch (Kurzhantel, einarmig)|Snatch (KH)|reissen|5|3||Dumbbell Snatch;KH-Reißen
+lh-power-snatch|Power Snatch (Langhantel)||reissen|8|3||Power Snatch;Reißen
+kb-high-pull|High Pull (Kettlebell)||high-pull|4|3||Kettlebell High Pull;KB High Pull
+kh-thruster|Thruster (Kurzhantel)||thruster|4|2|hiit|Dumbbell Thruster;KH-Thruster
+kb-thruster|Thruster (Kettlebell)||thruster|4|3|hiit|Kettlebell Thruster;KB Thruster
+lh-thruster|Thruster (Langhantel)||thruster|6|3|hiit|Barbell Thruster;Thrusters
+landmine-kniebeuge-press|Kniebeuge mit Drücken (Landmine)|Squat to Press (Landmine)|thruster|3|3||Landmine Squat to Press;Landmine Thruster
+wall-balls|Wall Ball (Medizinball)|Wall Ball|thruster|4|2|hiit|Wall Balls;Wallball
+medizinball-slam|Ball Slam (Medizinball)|Ball Slam|ball-slam|2|2|hiit|Slam Ball;Med Ball Slams;Medizinball-Slams
+schlitten-schieben|Schlitten schieben||schlitten|3|2||Sled Push;Prowler Push;Schlittenschieben
+boden-aufstehen|Aufstehen vom Boden||boden-aufstehen|2|2||Floor Transfer;Vom Boden aufstehen;Floor Get-up
+## cardio
+ergometer|Fahrradergometer||radfahren|1|1||Heimtrainer;Ergometer;Spinning;Stationary Bike;Indoor Cycling
+liegeergometer|Liegeergometer||radfahren|1|2||Recumbent Bike;Liegerad
+air-bike|Air Bike||radfahren|3|2|hiit|Assault Bike;Echo Bike;Airbike;Fan Bike
+radfahren|Radfahren (draußen)|Radfahren|radfahren|2|2||Fahrrad fahren;Cycling;Biken;Radtour
+crosstrainer|Crosstrainer||crosstrainer|1|1||Elliptical;Ellipsentrainer;Cross Trainer
+rudergeraet|Rudergerät||rudern-cardio|2|1||Rowing Machine;Ruderergometer;Rower;Indoor Rowing
+ski-ergometer|Ski-Ergometer||ski-ergometer|2|3||SkiErg;Ski Erg
+armkurbel|Armkurbel-Ergometer||armkurbel|1|3||Handbike;Arm Bike;Armergometer
+laufband-gehen|Gehen (Laufband)||gehen|1|1||Treadmill Walk;Laufband gehen
+laufband-steigung|Steigungsgehen (Laufband)||gehen|2|1||Incline Walk;Bergauf gehen Laufband;12-3-30
+laufband-rueckwaerts|Rückwärtsgehen (Laufband)||gehen|2|3||Retro Walking;Backward Treadmill Walk
+gehen|Gehen (draußen)||gehen|1|1||Spazieren;Spazierengehen;Walking;Spaziergang
+nordic-walking|Nordic Walking||gehen|1|2||Walken mit Stöcken;Nordic Walk;Walking mit Stöcken
+wandern|Wandern||gehen|2|2||Hiking;Bergwandern;Wanderung
+rucking|Rucking (Gehen mit Rucksack)|Rucking|gehen|2|3||Gehen mit Gewicht;Weighted Walk;Rucksackmarsch
+laufband-joggen|Laufen (Laufband)||laufen|3|1||Treadmill Run;Laufband joggen;Joggen Laufband
+joggen|Laufen (draußen)||laufen|3|1||Joggen;Running;Jogging;Laufen gehen
+sprints|Sprints||laufen|6|2|hiit|Sprint Intervals;Sprintintervalle;Intervallsprints
+stepper|Stepper||treppensteigen|2|2||Stair Climber;Stairmaster;Treppensteiger
+treppensteigen|Treppensteigen||treppensteigen|2|2||Stair Climbing;Treppenlaufen;Treppen steigen
+schwimmen-kraul|Schwimmen (Kraul)||schwimmen|3|1||Kraulschwimmen;Freistil;Freestyle;Swimming
+schwimmen-ruecken|Schwimmen (Rücken)||schwimmen|2|3||Rückenschwimmen;Backstroke
+schwimmen-brust|Schwimmen (Brust)||schwimmen|2|2||Brustschwimmen;Breaststroke
+aqua-jogging|Aqua-Jogging||aqua|1|3||Aquajogging;Water Running;Wasserlaufen
+marschieren-stelle|Marschieren auf der Stelle|Marschieren (Stelle)|marschieren|1|2||March in Place;Auf der Stelle gehen
+step-jack|Hampelmann (ohne Sprung)|Hampelmann ohne Sprung|hampelmann|1|1||Step Jack;Low-Impact Jumping Jack;Hampelmann leise
+hampelmann|Hampelmann||hampelmann|2|1|hiit|Jumping Jacks;Jumping Jack;Hampelmänner
+plank-jacks|Plank Jacks||hampelmann|3|3|hiit|Plank Jack;Liegestütz-Hampelmann
+high-knees|High Knees||laufen-stelle|3|2|hiit|Kniehebelauf;Knieheben schnell
+anfersen|Anfersen||laufen-stelle|2|3||Butt Kicks;Butt Kickers
+a-skips|A-Skips||laufen-stelle|3|3|aufwaermen|A-Skip;Skippings;Kniehebelauf vorwärts
+seitwaerts-shuffle|Seitwärts-Shuffle||shuffle|2|3||Lateral Shuffle;Side Shuffle;Sidesteps
+seilspringen|Seilspringen||seilspringen|3|1||Jump Rope;Rope Skipping;Seilhüpfen;Springseil
+double-unders|Double Unders||seilspringen|7|3|hiit|Double Under;Doppelsprünge
+bergsteiger|Bergsteiger||bergsteiger|3|1|hiit|Mountain Climbers;Mountain Climber;Kletterer
+bergsteiger-kreuz|Bergsteiger (über Kreuz)||bergsteiger|4|3|hiit|Cross-Body Mountain Climber;Cross Mountain Climbers
+schattenboxen|Schattenboxen||boxen|1|2||Shadow Boxing;Shadowboxing;Boxen ohne Sack
+boxsack|Boxsack||boxen|2|2|hiit|Heavy Bag;Sandsack;Boxsacktraining
+battle-ropes|Battle Ropes||battle-ropes|3|2|hiit|Battle Rope;Wellen-Seile;Kampfseile
+tanz-workout|Tanz-Workout||tanzen|1|3||Aerobic;Dance Workout;Zumba;Tanzen
+## mobilitaet
+katze-kuh|Katze-Kuh||katze-kuh|1|1|mobilitaet|Cat-Cow;Katzenbuckel;Cat Cow
+kindhaltung|Kindhaltung (Child's Pose)|Kindhaltung|kindhaltung|1|2|dehnen|Child's Pose;Kinderpose;Balasana
+kobra|Kobra (Bauchlage)|Kobra|kobra|1|2|dehnen|Cobra Stretch;Cobra;Bhujangasana
+sphinx|Sphinx (Bauchlage, Unterarme)|Sphinx|kobra|1|3|dehnen|Sphinx Pose;Sphinx-Haltung
+heraufschauender-hund|Heraufschauender Hund||kobra|2|3|dehnen|Upward Dog;Upward Facing Dog
+herabschauender-hund|Herabschauender Hund||herabschauender-hund|2|1|dehnen|Downward Dog;Downdog;Adho Mukha
+sonnengruss|Sonnengruß (Yoga-Flow)|Sonnengruß|sonnengruss|3|2|aufwaermen|Sun Salutation;Surya Namaskar
+open-book|Open Book (Seitlage)|Open Book|bws-rotation|1|1|mobilitaet|BWS-Rotation;Thoracic Rotation;Buch aufschlagen
+thread-the-needle|Thread the Needle (Vierfüßler)|Thread the Needle|bws-rotation|1|2|mobilitaet|Faden einfädeln;Thoracic Thread
+bws-streckung-rolle|BWS-Streckung (Faszienrolle)||bws-streckung|1|2|mobilitaet|Thoracic Extension;Foam Roller Extension
+weltbeste-dehnung|World's Greatest Stretch||weltbeste-dehnung|3|1|aufwaermen|WGS;Weltbeste Dehnung;Spiderman mit Rotation
+ausfallschritt-rotation|Ausfallschritt mit Rumpfdrehung|Ausfallschritt mit Drehung|weltbeste-dehnung|2|3|aufwaermen|Lunge with Twist;Rotational Lunge
+skorpion|Skorpion||skorpion|3|3|aufwaermen|Scorpion Stretch;Scorpion
+hueftbeuger-dehnung-kniend|Hüftbeuger-Dehnung (Halbkniestand)|Hüftbeuger-Dehnung kniend|hueftbeuger-dehnung|1|1|dehnen|Hip Flexor Stretch;Psoas-Dehnung;Kniender Ausfallschritt Dehnung
+hueftbeuger-dehnung-stehend|Hüftbeuger-Dehnung (stehend)|Hüftbeuger-Dehnung stehend|hueftbeuger-dehnung|1|2|dehnen|Standing Hip Flexor Stretch;Hüftbeuger dehnen im Stand
+couch-stretch|Couch Stretch||hueftbeuger-dehnung|4|2|dehnen|Sofa-Dehnung;Couch-Dehnung
+quadrizeps-dehnung-stehend|Quadrizeps-Dehnung (stehend)|Quadrizeps-Dehnung|quadrizeps-dehnung|1|1|dehnen|Quad Stretch;Oberschenkel vorne dehnen
+beinbeuger-dehnung-band|Beinbeuger-Dehnung (Rückenlage, Band)|Beinbeuger-Dehnung (Band)|beinbeuger-dehnung|1|2|dehnen|Lying Hamstring Stretch;Hamstring Stretch Band
+beinbeuger-dehnung-stehend|Beinbeuger-Dehnung (stehend)||beinbeuger-dehnung|1|1|dehnen|Standing Hamstring Stretch;Oberschenkel hinten dehnen
+vorbeuge-sitzend|Vorbeuge (sitzend)||beinbeuger-dehnung|1|2|dehnen|Seated Forward Fold;Sit and Reach;Paschimottanasana
+waden-dehnung-wand|Wadendehnung (Wand)||waden-dehnung|1|1|dehnen|Calf Stretch;Wade dehnen
+soleus-dehnung|Wadendehnung (Knie gebeugt, Soleus)|Wadendehnung (Soleus)|waden-dehnung|1|3|dehnen|Soleus Stretch;Soleus dehnen
+sprunggelenk-mobilisation|Sprunggelenk-Mobilisation (Knie zur Wand)|Knie-zur-Wand|sprunggelenk-mobilisation|1|1|mobilitaet|Knee to Wall;Ankle Mobility;Dorsalflexion
+fusskreisen|Fußkreisen||sprunggelenk-mobilisation|1|3|aufwaermen|Ankle Circles;Sprunggelenk kreisen
+fuss-alphabet|Fuß-ABC||sprunggelenk-mobilisation|1|3|reha|Ankle Alphabet;Buchstaben mit dem Fuß
+figur-vier-dehnung|Figur-4-Dehnung (Rückenlage)|Figur-4-Dehnung|gesaess-dehnung|1|1|dehnen|Figure Four Stretch;Piriformis-Dehnung
+gesaess-dehnung-sitzend|Gesäßdehnung (sitzend)||gesaess-dehnung|1|2|dehnen|Seated Glute Stretch;Piriformis sitzend
+taube|Taube (Pigeon Pose)|Taube|gesaess-dehnung|3|2|dehnen|Pigeon Pose;Pigeon Stretch;Tauben-Haltung
+schmetterling|Schmetterlingsdehnung||adduktoren-dehnung|1|2|dehnen|Butterfly Stretch;Schneidersitz-Dehnung
+froschdehnung|Froschdehnung||adduktoren-dehnung|3|3|dehnen|Frog Stretch;Frosch
+adduktoren-dehnung-seitlich|Adduktorendehnung (stehend, seitlich)|Adduktorendehnung stehend|adduktoren-dehnung|1|2|dehnen|Side Lunge Stretch;Innenschenkel dehnen
+tiefe-hocke|Tiefe Hocke halten||tiefe-hocke|4|3|mobilitaet|Deep Squat Hold;Asian Squat;Malasana
+90-90-hueftwechsel|90/90-Hüftwechsel||hueft-mobilisation|3|2|mobilitaet|90/90 Hip Switch;Hip Switches
+hueft-cars|Hüft-CARs||hueft-mobilisation|3|3|mobilitaet|Hip CARs;Hüftkreisen kontrolliert
+hueftkreisen|Hüftkreisen (stehend)||hueft-mobilisation|1|3|aufwaermen|Hip Circles;Becken kreisen
+knie-zur-brust|Knie zur Brust (Rückenlage)|Knie zur Brust|knie-zur-brust|1|2|dehnen|Knee to Chest;Knie-Umarmung liegend
+knie-umarmen-gehend|Knie-Umarmen (gehend)||knie-zur-brust|1|3|aufwaermen|Walking Knee Hug;Knee Hugs
+drehdehnung-liegend|Drehdehnung (Rückenlage)||drehdehnung|1|2|dehnen|Supine Twist;Liegende Drehung
+seitdehnung-stehend|Seitdehnung (stehend)||seitdehnung|1|3|dehnen|Standing Side Stretch;Flankendehnung
+rumpfdrehen-stehend|Rumpfdrehen (stehend)||rumpfdrehen|1|3|aufwaermen|Standing Torso Twist;Oberkörper drehen
+beinpendel|Beinpendel (vor und zurück)|Beinpendel vor/zurück|beinpendel|1|2|aufwaermen|Leg Swings;Beinschwingen
+beinpendel-seitlich|Beinpendel (seitlich)||beinpendel|1|3|aufwaermen|Lateral Leg Swings;Beinschwingen seitlich
+frankenstein-walk|Frankenstein-Walk||beinpendel|2|3|aufwaermen|Frankenstein Kicks;Toy Soldier
+inchworm|Inchworm (Raupe)|Inchworm|inchworm|2|2|aufwaermen|Raupe;Walkout;Inchworms
+jefferson-curl|Jefferson Curl (Kurzhantel)|Jefferson Curl|jefferson-curl|6|3|mobilitaet|Jefferson Curls;Wirbel-für-Wirbel-Abrollen
+fersen-rutschen|Fersenrutschen (Rückenlage)|Fersenrutschen|knie-mobilisation|1|2|reha|Heel Slides;Knie beugen liegend
+knie-streckung-passiv|Kniestreckung passiv (Ferse erhöht)|Kniestreckung passiv|knie-mobilisation|1|3|reha|Heel Prop;Passive Knee Extension
+ischias-nervengleiten|Nervengleiten Ischiasnerv (sitzend)|Nervengleiten Ischias|nervengleiten|1|3|reha|Sciatic Nerve Glide;Neural Flossing
+brustdehnung-tuer|Brustdehnung (Türrahmen)||brust-dehnung|1|1|dehnen|Doorway Stretch;Pec Stretch;Brust dehnen
+massageball-brust|Brust (Massageball, Wand)|Brust-Massageball|faszienrolle|1|3|faszien|Pec Release;Lacrosse Ball Brust
+lat-dehnung-stehend|Latissimus-Dehnung (stehend)|Lat-Dehnung|lat-dehnung|1|2|dehnen|Lat Stretch;Seitlicher Rücken dehnen
+schulter-querzug|Schulterdehnung (Querzug)||schulter-dehnung|1|1|dehnen|Cross-Body Stretch;Schulter dehnen;Posterior Capsule Stretch
+sleeper-stretch|Sleeper Stretch||schulter-dehnung|1|3|dehnen|Schläferdehnung;Sleeper
+trizeps-dehnung|Trizepsdehnung (über Kopf)|Trizepsdehnung|arm-dehnung|1|2|dehnen|Triceps Stretch;Overhead Triceps Stretch
+bizeps-dehnung-wand|Bizepsdehnung (Wand)||arm-dehnung|1|3|dehnen|Biceps Stretch;Wall Biceps Stretch
+handgelenk-dehnung|Handgelenk-Dehnung||arm-dehnung|1|2|dehnen|Wrist Stretch;Unterarm dehnen
+schulter-dislokation|Schulter-Dislocates (Band)|Dislocates (Band)|schulter-mobilisation|1|2|mobilitaet|Shoulder Dislocates;Pass-throughs;Schulterdurchschwingen
+schulter-cars|Schulter-CARs||schulter-mobilisation|2|3|mobilitaet|Shoulder CARs;Kontrolliertes Schulterkreisen
+armkreisen|Armkreisen||schulter-mobilisation|1|1|aufwaermen|Arm Circles;Arme kreisen
+wand-engel|Wand-Engel||schulter-mobilisation|1|2|mobilitaet|Wall Angels;Wandengel
+codman-pendel|Codman-Pendel||schulter-mobilisation|1|3|reha|Codman Pendulum;Pendelübung Schulter
+nacken-dehnung|Nackendehnung (seitlich)|Nackendehnung|nacken-dehnung|1|2|dehnen|Neck Stretch;Nacken dehnen
+kinn-einziehen|Kinn einziehen (Chin Tuck)|Chin Tuck|nacken-dehnung|1|2|reha|Chin Tucks;Doppelkinn-Übung;Kinn zurück
+foam-roller-ruecken|Faszienrolle (oberer Rücken)||faszienrolle|1|1|faszien|Foam Rolling Rücken;Blackroll Rücken
+foam-roller-oberschenkel|Faszienrolle (Oberschenkel vorne)|Faszienrolle (Quadrizeps)|faszienrolle|1|2|faszien|Foam Roll Quads;Blackroll Oberschenkel
+foam-roller-beinbeuger|Faszienrolle (Beinbeuger)||faszienrolle|1|3|faszien|Foam Roll Hamstrings;Blackroll Beinbeuger
+foam-roller-gesaess|Faszienrolle (Gesäß)||faszienrolle|1|3|faszien|Foam Roll Glutes;Blackroll Po
+foam-roller-adduktoren|Faszienrolle (Adduktoren)||faszienrolle|1|3|faszien|Foam Roll Adductors;Blackroll Innenschenkel
+foam-roller-latissimus|Faszienrolle (Latissimus)||faszienrolle|1|3|faszien|Foam Roll Lats;Blackroll Lat
+foam-roller-waden|Faszienrolle (Waden)||faszienrolle|1|2|faszien|Foam Roll Calves;Blackroll Waden
+massageball-fuss|Fußsohle (Massageball)||faszienrolle|1|3|faszien|Plantar Fascia Release;Igelball Fuß

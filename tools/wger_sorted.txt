@@ -1,0 +1,979 @@
+1966|Abs|none (bodyweight exercise)|EN:1/2 Kneeling Thoracic Rotation|DE:Brustwirbelsäulen-Rotation im halben Kniestand
+9|Abs|Kettlebell|EN:2 Handed Kettlebell Swing|DE:None
+1924|Abs|none (bodyweight exercise)|EN:3008 Abdominal Crunch|DE:None
+2564|Abs||EN:90/90 Breathing|DE:None
+1573|Abs|none (bodyweight exercise)|EN:Ab wheel|DE:Bauchroller
+1933|Abs|Gym mat|EN:Abdominal Crunch|DE:Bauchcrunch
+1828|Abs|none (bodyweight exercise)|EN:Abdominal Draw-In|DE:Bauchnabel einziehen
+56|Abs|Gym mat|EN:Abdominal Stabilization|DE:Bauch Stabilisation
+1590|Abs|none (bodyweight exercise)|EN:Arm and neck stretch|DE:Arm- und Nackendehnung
+165|Abs||EN:Ball crunches|DE:Crunch am TRX Oder Auf Ball
+41|Abs|Barbell|EN:Barbell Ab Rollout|DE:Rollout mit der Langhantel
+1687|Abs|Dumbbell|EN:Bear crawl pull through|DE:Bear Crawl Pull Through
+1572|Abs|none (bodyweight exercise)|EN:Bird Dog|DE:Bird Dog
+2753|Abs||EN:Bird Dog (Custom)|DE:None
+1475|Abs||EN:Black Widow Knee Slides|DE:Black Widow Knee Slides
+1476|Abs|none (bodyweight exercise)|EN:Butterfly Sit Up|DE:Butterfly Sit-up
+145|Abs|Cable machine|EN:Cable Woodchoppers|DE:Holzhacker am Kabelzug
+2674|Abs|none (bodyweight exercise)|EN:Captain's Chair Knee Raise|DE:Knieheben Beinhebemaschine
+2675|Abs|none (bodyweight exercise)|EN:Captain's Chair Oblique Knee Raise|DE:Knieheben Beinhebemaschine seitlich
+1823|Abs|none (bodyweight exercise)|EN:Clamshell|DE:Clamshell (Muschel)
+1912|Abs|none (bodyweight exercise)|EN:Core Rotation|DE:Rumpfrotation
+167|Abs|Gym mat|EN:Crunches|DE:Crunches
+2704|Abs|Gym mat|EN:Crunches (Custom)|DE:None
+173|Abs|Cable machine|EN:Crunches With Cable|DE:Crunches am Seil
+2705|Abs|Cable machine|EN:Crunches With Cable (Custom)|DE:None
+174|Abs||EN:Crunches With Legs Up|DE:Crunches mit gestreckten Beinen
+172|Abs||EN:Crunches on Machine|DE:Crunches an Maschine
+2752|Abs||EN:Dead Bug (Custom)|DE:None
+2760|Abs||EN:Dead Bug Breathing (Custom)|DE:None
+178|Abs||EN:Deadbug|DE:Deadbug
+1889|Abs|Incline bench|EN:Decline Bench Leg Raise|DE:Beinheben auf der Schrägbank
+1827|Abs|Gym mat|EN:Double-Leg Abdominal Press|DE:Bauchpresse mit beiden Beinen
+1409|Abs||EN:Dragon-flag|DE:Dragon Flag
+1415|Abs|Dumbbell|EN:Dumbbell Crunches|DE:Kurzhantel-Crunches
+1650|Abs|Dumbbell|EN:Dumbbell Side Bend|DE:Seitneigung mit Kurzhantel
+1286|Abs|none (bodyweight exercise)|EN:Dynamic Planche|DE:Dynamische Planche
+1099|Abs|Kettlebell|EN:Dynamic side hold|DE:Dynamisches seitliches Halten
+1288|Abs|none (bodyweight exercise)|EN:Dynamic side plank|DE:Dynamischer Seitstütz
+235|Abs||EN:Flutter Kicks|DE:Flutter Kicks
+1238|Abs|none (bodyweight exercise)|EN:Frog stand|DE:Froschstand
+1245|Abs|none (bodyweight exercise)|EN:Front Lever|DE:None
+1307|Abs|none (bodyweight exercise)|EN:Front Plank|DE:Unterarmstütz (Plank)
+1252|Abs|Pull-up bar|EN:Front lever pull-up|DE:None
+260|Abs|none (bodyweight exercise)|EN:Full Sit Outs|DE:Full Sit Outs
+2655|Abs||EN:Gentle Reverse Kegels|DE:None
+2756|Abs|Pull-up bar|EN:Hanging Leg Raise with Hip Lift on Rings (Custom)|DE:None
+283|Abs|Pull-up bar|EN:Hanging Leg Raises|DE:Beinheben im Hang
+2707|Abs|Pull-up bar|EN:Hanging Leg Raises (Custom)|DE:None
+1411|Abs|none (bodyweight exercise)|EN:Heel Touches|DE:Fersenberührungen
+297|Abs|Gym mat|EN:Hollow Hold|DE:Hollow Hold
+1248|Abs|none (bodyweight exercise)|EN:Ice cream maker|DE:Ice Scream Maker
+171|Abs|Incline bench|EN:Incline Crunches|DE:Crunches an Schrägbank
+312|Abs|none (bodyweight exercise)|EN:Incline Plank With Alternate Floor Touch|DE:Negativ Plank Mit Abwechselnden Fuß-Kontakt
+2555|Abs||EN:Kegel Exercise|DE:None
+978|Abs|Pull-up bar|EN:Knee Raises|DE:None
+382|Abs|none (bodyweight exercise)|EN:L Hold|DE:L Sit
+1853|Abs|none (bodyweight exercise)|EN:L-Sit (Foot Supported)|DE:None
+1852|Abs|none (bodyweight exercise)|EN:L-sit|DE:L-Sit
+1779|Abs|Barbell|EN:Landmine Rotation|DE:Landmine-Rotation
+377|Abs|Gym mat|EN:Leg Raises, Lying|DE:Beinheben Liegend
+378|Abs||EN:Leg Raises, Standing|DE:Beinheben Aufrecht
+1909|Abs|none (bodyweight exercise)|EN:Leg Wheel|DE:Beinkreisen
+979|Abs|Pull-up bar|EN:Leg raises pull up bar|DE:None
+1478|Abs|none (bodyweight exercise)|EN:Levitation Crunch|DE:Levitation Crunch
+976|Abs|none (bodyweight exercise)|EN:Medicine ball booklet crunch|DE:None
+1089|Abs|Swiss Ball|EN:Medicine ball twist|DE:Medizinball-Drehung
+427|Abs||EN:Negative Crunches|DE:Crunches an Negativbank
+1293|Abs|none (bodyweight exercise)|EN:One armed push-ups|DE:None
+439|Abs|Cable machine|EN:Overhand Cable Curl|DE:None
+1194|Abs|Cable machine|EN:Pallof Press|DE:Pallof Press
+458|Abs|none (bodyweight exercise)|EN:Plank|DE:Plank
+1489|Abs|none (bodyweight exercise)|EN:Plank Jacks|DE:None
+1766|Abs|none (bodyweight exercise)|EN:Plank Reach|DE:Unterarmstütz mit Armheben
+1091|Abs|Gym mat|EN:Plank Shoulder Taps|DE:Plank Shoulder Taps
+1406|Abs|none (bodyweight exercise)|EN:Plank-to-Elbow Extension|DE:None
+2488|Abs|none (bodyweight exercise)|EN:Posterior Pelvic Tilt|DE:None
+2757|Abs||EN:Quadratus Lumborum Stretch (Custom)|DE:None
+1287|Abs|none (bodyweight exercise)|EN:Reach ups|DE:Reach-ups
+500|Abs|none (bodyweight exercise)|EN:Reverse Plank|DE:Reverse Plank
+1772|Abs|none (bodyweight exercise)|EN:Reverse crunch|DE:Reverse Crunch
+1292|Abs|Pull-up bar|EN:Reverse-grip pull-ups|DE:None
+505|Abs||EN:Roman Chair Crunch|DE:Beinheben am Roman Chair
+1374|Abs||EN:Rotary Torso Machine|DE:Bauch-Twist Gerät
+1193|Abs|Dumbbell,Gym mat,Swiss Ball|EN:Russian Twist|DE:Russian Twist
+545|Abs||EN:Scissors|DE:Schere
+1477|Abs|none (bodyweight exercise)|EN:Seated Corkscrew|DE:Sitzender Korkenzieher
+1105|Abs|none (bodyweight exercise)|EN:Seated Knee Tuck|DE:None
+556|Abs|Dumbbell|EN:Side Bends on Machine|DE:Seitliches Oberkörperbeugen am Gerät
+576|Abs|Gym mat|EN:Side Crunch|DE:None
+577|Abs|Dumbbell|EN:Side Dumbbell Trunk Flexion|DE:Seitliches Oberkörperbeugen Mit KH
+580|Abs|none (bodyweight exercise)|EN:Side Plank|DE:Side Plank
+2754|Abs||EN:Side Plank (Custom)|DE:None
+1188|Abs|Dumbbell|EN:Side bend|DE:Seitneigung
+1019|Abs|none (bodyweight exercise)|EN:Side plank right|DE:Seitenplanke rechts
+1479|Abs|none (bodyweight exercise)|EN:Sit Up Elbow Thrust|DE:Sit-Ups (Ellenbogen zum Knie)
+591|Abs||EN:Sit-ups|DE:Sit Ups
+1810|Abs|none (bodyweight exercise)|EN:Sphinx|DE:Sphinx
+607|Abs||EN:Splinter Sit-ups|DE:Splinter Sit-ups
+1426|Abs|none (bodyweight exercise)|EN:Standing Side Crunches|DE:Stehende seitliche Crunches
+2673|Abs|none (bodyweight exercise)|EN:Stomach Vacuum|DE:None
+1847|Abs|none (bodyweight exercise)|EN:Straddle L-Sit|DE:Straddle L-Sit
+1776|Abs|Dumbbell|EN:Suitcase Carry|DE:None
+1259|Abs||EN:TRX Obliques|DE:TRX Bauchmuskeln seitlich
+1246|Abs|none (bodyweight exercise)|EN:TRX roll out|DE:TRX Roll-out
+1425|Abs|none (bodyweight exercise)|EN:Toe Taps|DE:Toe Taps
+1529|Abs|Pull-up bar|EN:Toes to bar|DE:Toes to bar
+1377|Abs|none (bodyweight exercise)|EN:Torso Twist|DE:Rumpfdrehung
+672|Abs|Cable machine|EN:Trunk Rotation With Cable|DE:None
+1704|Abs|Bench|EN:Tuck L-sit|DE:Tuck L-Sit
+675|Abs|Dumbbell|EN:Turkish Get-Up|DE:Turkish Get-Up
+2689|Abs|none (bodyweight exercise)|EN:V-Up|DE:V-Up
+1090|Abs|none (bodyweight exercise)|EN:Vpushup|DE:None
+1474|Abs|none (bodyweight exercise)|EN:W-Raise|DE:W-Raise
+1648|Abs|Dumbbell|EN:Weighted Crunch|DE:Crunch mit Zusatzgewicht
+1743|Abs|Pull-up bar|EN:Windshield Wipers|DE:Scheibenwischer
+1412|Abs|none (bodyweight exercise)|EN:bicycle crunches|DE:Bicycle Crunches
+2531|Abs|none (bodyweight exercise)|EN:elbow lever|DE:None
+1103|Abs|none (bodyweight exercise)|EN:walking bridge|DE:Wandernde Brücke
+1192|Arms|Dumbbell|EN:Alternating Biceps Curls With Dumbbell|DE:Alternierende Bizeps-Curls mit Kurzhantel
+1012|Arms|Dumbbell|EN:Alternating bicep curls|DE:Abwechselnde Bizepscurls
+1567|Arms|Dumbbell|EN:Alternating dumbbell hammer curl|DE:Hammercurl mit Kurzhanteln, abwechselnd
+1606|Arms|none (bodyweight exercise)|EN:Arm Raises (T/Y/I)|DE:Armheben (T/Y/I)
+1219|Arms|none (bodyweight exercise)|EN:Australian pull-ups|DE:Australian Pull-ups (umgekehrtes Rudern)
+31|Arms|Dumbbell|EN:Axe Hold|DE:Axe Hold
+995|Arms|none (bodyweight exercise)|EN:Backward arm circles|DE:Armkreisen rückwärts
+2742|Arms|Resistance band|EN:Band Finger Extensions|DE:None
+48|Arms|Barbell,Bench|EN:Barbell Reverse Wrist Curl|DE:Langhantel-Handgelenkcurl mit Untergriff
+50|Arms|Barbell|EN:Barbell Triceps Extension|DE:Trizepsdrücken KH Über Kopf
+51|Arms|Barbell,Bench|EN:Barbell Wrist Curl|DE:Handgelenkstreckung
+1493|Arms|Cable machine|EN:Bayesian Curl|DE:None
+1320|Arms|none (bodyweight exercise)|EN:Bench Dips On Floor HD|DE:Bench Dips am Boden
+76|Arms|Barbell,Bench|EN:Bench Press Narrow Grip|DE:Bankdrücken Eng
+1280|Arms||EN:Biceps Close Grip Pull Down|DE:Bizeps-Latzug mit engem Griff
+1424|Arms||EN:Biceps Curl Machine|DE:Bizepscurl-Maschine
+95|Arms|Cable machine|EN:Biceps Curl With Cable|DE:Bizeps am Kabel
+91|Arms|Barbell|EN:Biceps Curls With Barbell|DE:Bizeps LH-Curls
+92|Arms|Dumbbell|EN:Biceps Curls With Dumbbell|DE:Bizeps KH-Curls
+2701|Arms|Dumbbell|EN:Biceps Curls With Dumbbell (Custom)|DE:None
+94|Arms|SZ-Bar|EN:Biceps Curls With SZ-bar|DE:Bizeps Curls Mit SZ-Stange
+958|Arms|none (bodyweight exercise)|EN:Biceps with TRX|DE:Bizeps mit TRX
+1483|Arms|Dumbbell|EN:Bizeps Curls Trifecta|DE:Bizeps-Curls-Trifecta
+112|Arms|none (bodyweight exercise)|EN:Body-Ups|DE:Body-Ups
+1608|Arms|none (bodyweight exercise)|EN:Bodyweight Biceps Curl|DE:Bizeps-Curl mit dem eigenen Körpergewicht
+2734|Arms||EN:Cable Back Pressure|DE:None
+1109|Arms|Cable machine|EN:Cable Concentration Curl|DE:Konzentrationscurl am Kabelzug
+2733|Arms||EN:Cable Cupping|DE:None
+1531|Arms|Cable machine|EN:Cable Curls|DE:None
+2735|Arms||EN:Cable Side Pressure|DE:None
+1662|Arms|Cable machine|EN:Cable Tri Extension - Internal Rotation|DE:Trizepsstrecken am Kabelzug mit Innenrotation
+1509|Arms|Cable machine|EN:Cable Tricep Kickback|DE:Trizeps-Kickback am Kabelzug
+1661|Arms|Cable machine|EN:Cable Triceps Press|DE:Trizepsdrücken am Kabelzug
+2736|Arms||EN:Cable Wrist Pronation|DE:None
+2737|Arms||EN:Cable Wrist Supination|DE:None
+1223|Arms|none (bodyweight exercise)|EN:Claps over the head|DE:None
+1666|Arms|Dumbbell|EN:Curl  - With Shoulder Elevated|DE:Curl mit angehobener Schulter
+2452|Arms|Barbell,Bench|EN:Curl De Muñeca Con Barra|DE:None
+974|Arms|Kettlebell|EN:Curl with kettlebell two hands|DE:Curl mit Kettlebell beidhändig
+1502|Arms|Dumbbell|EN:DB Cross Body Hammer Curls|DE:None
+1881|Arms|Dumbbell|EN:DB Wrist Extension|DE:Handgelenkstreckung mit Kurzhanteln
+182|Arms||EN:Deadhang|DE:None
+197|Arms|Bench|EN:Dips Between Two Benches|DE:Dips Zwischen 2 Bänke
+1360|Arms|Kettlebell|EN:Double Kettlebell Clean and Press|DE:Doppeltes Kettlebell Clean and Press
+1481|Arms|Cable machine,SZ-Bar|EN:Drag Pushdown|DE:Drag Pushdown
+1512|Arms|Dumbbell|EN:Drop Curl|DE:Drop Curl
+1482|Arms|Dumbbell|EN:Dumbbell Cheat Curl|DE:Kurzhantel-Cheat-Curl
+202|Arms|Dumbbell|EN:Dumbbell Concentration Curl|DE:Konzentrations-Curls
+1931|Arms|Dumbbell|EN:Dumbbell Curl|DE:Kurzhantel-Curl
+204|Arms|Dumbbell|EN:Dumbbell Incline Curl|DE:Bizeps KH-Curls Schrägbank
+211|Arms|Dumbbell|EN:Dumbbell Triceps Extension|DE:Trizepsstrecken mit Kurzhantel
+2739|Arms|Dumbbell|EN:Dumbbell Ulnar Deviation|DE:None
+1463|Arms|Dumbbell|EN:Dumbbell Underhand Dead Row|DE:Kurzhantel-Rudern im Untergriff aus dem Dead Stop
+2725|Arms|Dumbbell|EN:Dumbbell Wrist Rising|DE:None
+1226|Arms|Dumbbell|EN:Dumbbell bicep curl to press|DE:Kurzhantel-Bizeps-Curl mit Schulterdrücken
+1228|Arms|Dumbbell|EN:Dumbbell close grip bench press|DE:Kurzhantel-Bankdrücken im engen Griff
+1224|Arms|Dumbbell|EN:Dumbbell drag curls|DE:Kurzhantel-Drag-Curls
+1225|Arms|Dumbbell|EN:Dumbbell wide bicep curls|DE:Breite Bizeps-Curls mit Kurzhanteln
+208|Arms|Dumbbell|EN:Dumbbells on Scott Machine|DE:None
+1824|Arms|Bench,Dumbbell|EN:Dumbell Tate Press|DE:Tate Press mit Kurzhanteln
+1498|Arms|Bench,Dumbbell|EN:Elbows Tucked DB Bench Press|DE:None
+2744|Arms|Dumbbell|EN:Fat Grip Dumbbell Hold|DE:None
+1217|Arms|none (bodyweight exercise)|EN:Finger Pushup|DE:Fingerliegestütz
+820|Arms||EN:Fingerboard 20 mm edge|DE:Leisten hängen an 20 mm Kante
+2638|Arms|none (bodyweight exercise)|EN:FlexBar Tyler Twist|DE:None
+2636|Arms|none (bodyweight exercise)|EN:FlexBar Wrist Extension|DE:None
+2637|Arms|none (bodyweight exercise)|EN:FlexBar Wrist Flexion|DE:None
+1468|Arms|SZ-Bar|EN:Floor Skull Crusher|DE:Floor Skull Crusher
+1000|Arms|none (bodyweight exercise)|EN:Floor dips|DE:Bodensenken
+1333|Arms|Dumbbell|EN:Forearm Curls (underhand grip)|DE:None
+994|Arms|none (bodyweight exercise)|EN:Forward arm circles|DE:Armkreisen vorwärts
+1686|Arms|Dumbbell|EN:Glute Bridge Single-Arm Press|DE:Glute Bridge mit einarmigem Drücken
+272|Arms|Dumbbell|EN:Hammer Curls|DE:Hammercurls
+2738|Arms||EN:Hammer Levering|DE:None
+275|Arms|Cable machine|EN:Hammercurls on Cable|DE:Hammercurls am Seil
+279|Arms||EN:Hand Grip|DE:None
+2741|Arms||EN:Hand Gripper Squeeze|DE:None
+284|Arms|Cable machine|EN:Hercules Pillars|DE:None
+1298|Arms|Cable machine|EN:High-Cable Cross Tricep Extention - NB|DE:Trizepsstrecken über Kreuz am hohen Kabelzug
+2743|Arms||EN:Hub Lift|DE:None
+1467|Arms|Barbell|EN:Incline Close Grip Barbell Bench Press|DE:None
+911|Arms||EN:Incline Skull Crush|DE:None
+2728|Arms|Bench,Dumbbell|EN:Isometric Dumbbell Pronation Hold|DE:None
+2729|Arms|Bench,Dumbbell|EN:Isometric Wrist Curl Hold|DE:None
+2726|Arms|Dumbbell|EN:Isometric Wrist Rising Hold|DE:None
+1302|Arms|Barbell|EN:JM Press|DE:JM Press
+2727|Arms|Bench,Kettlebell|EN:Kettlebell Wrist Turnover|DE:None
+1511|Arms|Dumbbell|EN:Kong Curl|DE:Kong Curl
+1741|Arms|none (bodyweight exercise)|EN:L-Sit Pull-ups|DE:None
+1530|Arms|Bench,Dumbbell|EN:Lying Dumbbell Curls|DE:Liegende Kurzhantel-Curls
+1480|Arms|Barbell,Dumbbell|EN:Lying Triceps Extensions|DE:Liegendes Trizepsstrecken
+1490|Arms|Dumbbell,Incline bench|EN:Lying Triceps Kickback|DE:Liegender Trizeps-Kickback
+1971|Arms|Cable machine,Incline bench|EN:Mentzer Pulldown|DE:Mentzer-Latzug
+1717|Arms|Cable machine,SZ-Bar|EN:Neck extension|DE:None
+1738|Arms|Pull-up bar|EN:Neutral-grip pull-ups or TRX rows|DE:Klimmzüge im neutralen Griff oder TRX-Rudern
+1668|Arms|Cable machine|EN:One Arm Overhead Cable Tricep Extension|DE:Einarmiges Trizepsstrecken über Kopf am Kabelzug
+803|Arms|Cable machine|EN:One Arm Triceps Extensions on Cable|DE:Trizeps Seildrücken Einarmig
+1513|Arms|Cable machine|EN:Overhead Cable Tricep Extension|DE:Trizepsdrücken über Kopf am Kabelzug
+1519|Arms|SZ-Bar|EN:Overhead Triceps Extension|DE:Trizepsstrecken über Kopf
+1808|Arms||EN:Parallel Bar Hold|DE:Halten am Barren
+1703|Arms|Bench,Dumbbell|EN:Patadas traseras|DE:Kickbacks (Trizepsdrücken nach hinten)
+454|Arms|none (bodyweight exercise)|EN:Pike Push Ups|DE:Hecht-Liegestütze
+1430|Arms||EN:Plate Pinch Hold|DE:Plate Pinch Hold
+1658|Arms|Dumbbell|EN:Preacher Curl - Externally Rotated|DE:Scottcurl - nach außen rotiert
+1657|Arms|Dumbbell|EN:Preacher Curl - Internally Rotated|DE:Scott-Curl mit Innenrotation
+2539|Arms|Dumbbell,SZ-Bar|EN:Preacher Curl Isometric|DE:None
+2633|Arms||EN:Preacher Curl Machine|DE:None
+465|Arms|SZ-Bar|EN:Preacher Curls|DE:KH an Scottmaschine
+821|Arms|none (bodyweight exercise)|EN:Pullup on fingerboard|DE:Klimmzug an Leiste
+985|Arms|none (bodyweight exercise)|EN:Push-up rotations|DE:Liegestütz-Drehungen
+1216|Arms||EN:Recruitment Pulls|DE:Recruitment Pulls
+1114|Arms||EN:Rest (for timed workouts)|DE:None
+493|Arms|SZ-Bar|EN:Reverse Bar Curl|DE:None
+495|Arms|Barbell,Dumbbell|EN:Reverse Curl|DE:Reverse Curls
+914|Arms|Cable machine,SZ-Bar|EN:Reverse EZ Bar Cable Curls|DE:None
+1290|Arms|Barbell|EN:Reverse Grip Barbell Curls|DE:Langhantel-Curls im Obergriff
+913|Arms|SZ-Bar|EN:Reverse Preacher Curl (Close Grip)|DE:None
+2745|Arms||EN:Rice Bucket Training|DE:None
+501|Arms||EN:Ring Dips|DE:None
+1485|Arms|Cable machine,SZ-Bar|EN:Rocking Triceps Pushdown|DE:Rocking Triceps Pushdown
+2755|Arms|Dumbbell|EN:Seated Dumbbell Biceps Curl (Custom)|DE:None
+1289|Arms|Dumbbell|EN:Seated Dumbbell Curls|DE:Sitzende Kurzhantel-Curls
+549|Arms|Bench,Dumbbell|EN:Seated Triceps Press|DE:Trizepsdrücken im Sitzen
+1448|Arms|Bench,Dumbbell|EN:Seated W Curl|DE:Sitzender W-Curl
+1209|Arms|none (bodyweight exercise)|EN:Shoulder width three-point push-up|DE:Schulterbreite Dreipunkt-Liegestütze
+584|Arms|Dumbbell|EN:Single-arm Preacher Curl|DE:Einarmiger Scott-Curl
+1969|Arms|Cable machine|EN:Single-arm cable pushdown|DE:Einarmiges Trizepsdrücken am Kabelzug
+245|Arms|Bench,Dumbbell|EN:Skullcrusher Dumbbells|DE:Frenchpress KH
+246|Arms|Bench,SZ-Bar|EN:Skullcrusher SZ-bar|DE:Frenchpress SZ-Stange
+804|Arms|none (bodyweight exercise)|EN:Sloper hanging|DE:Sloper hängen
+598|Arms||EN:Smith Machine Close-grip Bench Press|DE:Enges Bankdrücken an der Multipresse
+1465|Arms|Incline bench|EN:Spider Curl|DE:Spider Curl
+621|Arms|Dumbbell|EN:Standing Bicep Curl|DE:Bizeps-Curl im Stehen
+623|Arms||EN:Standing Rope Forearm|DE:Unterarmtraining mit Rollstange im Stehen
+1232|Arms|none (bodyweight exercise)|EN:Standing biceps stretch left|DE:Stehende Bizepsdehnung links
+1233|Arms|none (bodyweight exercise)|EN:Standing biceps stretch right|DE:Stehende Bizepsdehnung rechts
+912|Arms|Cable machine|EN:Straight Bar Cable Curls|DE:None
+1266|Arms||EN:TRX Tricep Extension|DE:TRX Trizepsstrecken
+1269|Arms||EN:TRX dips|DE:TRX Dips
+1261|Arms||EN:TRX gorilla biceps curl|DE:TRX Gorilla-Bizeps-Curl
+1260|Arms||EN:TRX hammer curl|DE:TRX Hammer-Curl
+2732|Arms|Pull-up bar|EN:Towel Grip Dead Hang|DE:None
+655|Arms|Dumbbell|EN:Tricep Dumbbell Kickback|DE:Kick-Backs
+805|Arms|Cable machine|EN:Tricep Pushdown on Cable|DE:Trizepsdrücken am Kabelzug
+1900|Arms|Cable machine|EN:Tricep Rope Pushdowns|DE:Trizepsdrücken am Seil
+1372|Arms||EN:Triceps Dips (Assisted)|DE:None
+659|Arms|Cable machine|EN:Triceps Extensions on Cable|DE:Trizeps Seildrücken
+660|Arms|Cable machine|EN:Triceps Extensions on Cable With Bar|DE:Trizeps Seildrücken Mit Stange
+1336|Arms|Dumbbell|EN:Triceps Overhead (Dumbbell)|DE:Trizepsdrücken über Kopf (Kurzhantel)
+1185|Arms|Cable machine|EN:Triceps Pushdown|DE:None
+2716|Arms|Cable machine|EN:Triceps Pushdown (Custom)|DE:None
+2541|Arms|Cable machine|EN:Triceps Pushdown Isometric|DE:None
+661|Arms||EN:Triceps on Machine|DE:Trizepsmaschine
+2684|Arms|none (bodyweight exercise)|EN:Triceps push up|DE:None
+1230|Arms|none (bodyweight exercise)|EN:Triceps stretch left|DE:Trizepsdehnung links
+1231|Arms|none (bodyweight exercise)|EN:Triceps stretch right|DE:Trizepsdehnung rechts
+1262|Arms||EN:Trx Single Arm Bicep Curl|DE:TRX einarmiger Bizeps-Curl
+713|Arms|none (bodyweight exercise)|EN:Wall Pushup|DE:None
+2740|Arms||EN:Wrist Roller|DE:None
+2686|Arms|none (bodyweight exercise)|EN:Wrist Stretch|DE:Handgelenks-Dehnung
+2543|Arms||EN:Wrist circles|DE:None
+1771|Arms|Cable machine|EN:Wrist curl, cable|DE:Handgelenk-Curl am Kabelzug
+1205|Arms|Dumbbell|EN:Wrist curl, dumbbells|DE:Handgelenk-Curl mit Kurzhanteln
+2680|Arms|none (bodyweight exercise)|EN:Wrist rocks|DE:None
+1683|Arms|Dumbbell|EN:Zottman curl|DE:Zottman-Curl
+1218|Arms|none (bodyweight exercise)|EN:knee push-ups|DE:Liegestütze auf den Knien
+975|Arms|Kettlebell|EN:one-handed kettlebell curls|DE:Einarmige Kettlebell-Curls
+1462|Arms|none (bodyweight exercise)|EN:punches|DE:None
+1470|Back|Cable machine|EN:1-Arm Half-Kneeling Lat Pulldown|DE:None
+2690|Back|Pull-up bar|EN:Active Hang|DE:None
+1486|Back|Cable machine|EN:Alternating High Cable Row|DE:Abwechselndes hohes Kabelrudern
+1501|Back|Dumbbell|EN:Alternative DB Gorilla rows|DE:Alternatives Gorilla-Rudern mit Kurzhanteln
+1545|Back||EN:Archer Pull Up|DE:Archer-Klimmzug
+1929|Back|Resistance band|EN:Assisted Pull-Up|DE:Unterstützter Klimmzug
+1737|Back||EN:Assisted chin-ups|DE:None
+1742|Back|Pull-up bar|EN:Back Lever|DE:None
+1263|Back|none (bodyweight exercise)|EN:Back bridge|DE:Rückenbrücke
+1010|Back|none (bodyweight exercise)|EN:Back neck stretch|DE:Nackendehnung
+1005|Back|none (bodyweight exercise)|EN:Backward shoulder rotation|DE:Rückwärtsdrehung der Schulter
+1380|Back|Resistance band|EN:Band pull-aparts|DE:Band Pull-Aparts
+1877|Back|Resistance band|EN:Banded Scapular Retraction|DE:Schulter-Rückzieher
+1700|Back|Barbell|EN:Barbell Romanian Deadlift (RDL)|DE:Rumänisches Kreuzheben mit Langhantel (RDL)
+1698|Back|Barbell|EN:Barbell Row (Overhand)|DE:Langhantelrudern (Obergriff)
+1699|Back|Barbell|EN:Barbell Row (Underhand)|DE:Langhantelrudern (Untergriff)
+2719|Back|Barbell|EN:Barbell Row (Underhand) (Custom)|DE:None
+81|Back|Bench,Dumbbell|EN:Bent Over Dumbbell Rows (Single Arm)|DE:Rudern Einarmig KH
+2669|Back|Dumbbell|EN:Bent Over Dumbbell Rows (Two Arms)|DE:None
+2762|Back|Dumbbell|EN:Bent Over Row|DE:Kurzhantel-Rudern vorgebeugt
+83|Back|Barbell|EN:Bent Over Rowing|DE:Rudern Vorgebeugt LH
+84|Back|Barbell|EN:Bent Over Rowing Reverse|DE:Rudern Vorgebeugt LH Reverse
+1082|Back||EN:Bent over row to external rotation|DE:Vorgebeugtes Rudern mit Außenrotation
+1363|Back||EN:Blackroll|DE:None
+1577|Back|none (bodyweight exercise)|EN:Bretzel stretch|DE:Bretzel-Dehnung
+1908|Back|none (bodyweight exercise)|EN:Butterfly Superman|DE:None
+1938|Back||EN:Cat-Cow|DE:None
+1002|Back|none (bodyweight exercise)|EN:Child's pose|DE:Kinderpose
+152|Back|Pull-up bar|EN:Chin Up|DE:Chin-ups
+1006|Back|none (bodyweight exercise)|EN:Chin tuck|DE:Schluckübungen
+1282|Back|Pull-up bar|EN:Chin-up Isometric Hold|DE:None
+1015|Back|none (bodyweight exercise)|EN:Clockwise neck circles|DE:Halskreise im Uhrzeigersinn
+158|Back||EN:Close-grip Lat Pull Down|DE:Latzug Eng
+1127|Back|Cable machine|EN:Close-grip supinated lat pulldown|DE:Latzug mit engem Untergriff
+1450|Back|none (bodyweight exercise)|EN:Cobra Stretch|DE:Kobra-Dehnung
+1016|Back|none (bodyweight exercise)|EN:Counterclockwise neck circles|DE:Nackenkreise gegen den Uhrzeigersinn
+1458|Back|Cable machine|EN:Cross-Body Cable Y-Raise|DE:None
+184|Back|Barbell|EN:Deadlifts|DE:Kreuzheben
+189|Back|Barbell|EN:Deficit Deadlift|DE:Defizit Kreuzheben
+1639|Back|Dumbbell|EN:Dumbbell Bent Over Face Pull|DE:Face Pull mit Kurzhanteln in vorgebeugter Haltung
+1087|Back|Dumbbell|EN:Dumbbell Hang Power Cleans|DE:Hang Power Cleans mit Kurzhanteln
+1027|Back|Bench|EN:Elevated prayer stretch|DE:Erhöhte Gebets-Dehnung
+1921|Back|none (bodyweight exercise)|EN:Extreme Lat Stretch|DE:None
+1732|Back|Resistance band|EN:Face pulls with yellow/green band|DE:Face Pulls mit gelbem/grünem Band
+1004|Back|none (bodyweight exercise)|EN:Forward shoulder rotation|DE:Vorwärtsdrehung der Schulter
+259|Back|Barbell,SZ-Bar|EN:Front Pull narrow|DE:Frontziehen Eng
+516|Back||EN:Front Wood Chop|DE:Rückenstrecker im Stehen
+1214|Back|Pull-up bar|EN:Front lever tuck|DE:Front Lever Tuck
+1011|Back|none (bodyweight exercise)|EN:Front neck stretch|DE:Nackenstütze vorne
+258|Back|Barbell,SZ-Bar|EN:Front pull wide|DE:Frontziehen Breit
+1018|Back|none (bodyweight exercise)|EN:Head tilts|DE:Kopf neigen
+1303|Back|Dumbbell|EN:Helms Row|DE:Helms Row
+1492|Back|Cable machine|EN:High Row|DE:None
+1137|Back|Cable machine|EN:High-pulley pullover|DE:Pullover am hohen Kabelzug
+292|Back|none (bodyweight exercise)|EN:Hip Raise, Lying|DE:Hüftheben in Rückenlage
+1101|Back|Pull-up bar|EN:Horizontal traction isometry|DE:None
+1487|Back||EN:Hyper Y W Combo|DE:Hyper Y-W-Kombination
+301|Back||EN:Hyperextensions|DE:Hyperextensions
+828|Back|Dumbbell,Incline bench|EN:Incline Bench Reverse Fly|DE:Reverse Fly auf der Schrägbank
+1283|Back|Bench,Dumbbell|EN:Incline Chest-Supported Dumbbell Row|DE:Schrägbank-Kurzhantelrudern mit Brustauflage
+310|Back|Dumbbell,Incline bench|EN:Incline Dumbbell Row|DE:Rudern KH Auf Schrägbank
+2678|Back|none (bodyweight exercise)|EN:Incline Row - Rings|DE:None
+1138|Back|Cable machine|EN:Incline bench pulldown|DE:None
+1927|Back|Pull-up bar|EN:Inverted Lat Pull Down|DE:Latzug mit Untergriff
+1702|Back|Cable machine|EN:Jalón al pecho con agarre ancho|DE:Latzug zur Brust mit weitem Griff
+2748|Back|Pull-up bar|EN:Jumping Pull-Up|DE:None
+2672|Back|Barbell,Bench|EN:Kelso Shrugs|DE:None
+1003|Back|Kettlebell|EN:Kettlebell deadlifts|DE:Kettlebell Kreuzheben
+1970|Back|Kettlebell|EN:Kettlebell sumo high pull|DE:Kettlebell Sumo High Pull
+1910|Back|none (bodyweight exercise)|EN:Kneeling Superman|DE:Kniender Superman
+1471|Back||EN:Kroc Row|DE:None
+1434|Back|Dumbbell|EN:Lat Pull DB|DE:None
+354|Back||EN:Lat Pull Down (Leaning Back)|DE:None
+355|Back||EN:Lat Pull Down (Straight Back)|DE:Latzug
+1659|Back|Cable machine|EN:Lat Pulldown - Cross Body Single Arm|DE:Latzug einarmig über Kreuz
+2540|Back|Cable machine|EN:Lat Pulldown Isometric|DE:None
+1514|Back|none (bodyweight exercise)|EN:Lateral Walk|DE:Seitwärtsgehen (Lateral Walk)
+1013|Back|none (bodyweight exercise)|EN:Left levator scapulae stretch|DE:Dehnung des linken Schulterblattes
+380|Back||EN:Leverage Machine Iso Row|DE:None
+394|Back|Cable machine|EN:Long-Pulley (low Row)|DE:Long-Pulley
+395|Back|Cable machine|EN:Long-Pulley, Narrow|DE:Long-Pulley (eng)
+1348|Back||EN:Lower Back Extensions|DE:Rückenstrecker (unterer Rücken)
+923|Back|Dumbbell|EN:Lying Dumbbell Row SS Seated Shrug|DE:None
+1304|Back|Barbell|EN:Meadows Row|DE:Meadows Row
+1635|Back|Cable machine,Incline bench|EN:Modified pulldown|DE:None
+423|Back|Pull-up bar|EN:Muscle up|DE:Muscle-up
+1017|Back|none (bodyweight exercise)|EN:Neck half circles|DE:Nacken-Halbkreise
+1510|Back|Cable machine|EN:Neutral Grip Lat Pulldown|DE:None
+1136|Back|Cable machine|EN:Neutral-grip chest pulldown|DE:Latzug zur Brust mit neutralem Griff
+1186|Back|Cable machine|EN:One Arm Bent Row|DE:None
+1701|Back|Dumbbell|EN:One-Arm Heavy Row|DE:Schweres einarmiges Rudern
+1822|Back|none (bodyweight exercise)|EN:Open Book|DE:Buch aufschlagen (Open Book)
+448|Back|Barbell|EN:Pendelay Rows|DE:Pendelay Rows
+2623|Back||EN:Plate-Loaded Lat Pulldown|DE:None
+468|Back||EN:Prone Scapular Retraction - Arms at Side|DE:Schulterblatt-Retraktion in Bauchlage – Arme seitlich
+477|Back||EN:Pull Ups on Machine|DE:Klimmzüge an Maschine
+2731|Back|Pull-up bar|EN:Pull-Up Top Position Hold|DE:None
+1696|Back||EN:Pull-Ups (Neutral Grip)|DE:Klimmzüge (neutraler Griff)
+1695|Back|none (bodyweight exercise)|EN:Pull-Ups (Wide Grip)|DE:Klimmzüge (weiter Griff)
+1537|Back|Pull-up bar|EN:Pull-up Isometric Hold|DE:None
+475|Back|Pull-up bar|EN:Pull-ups|DE:Klimmzüge
+2715|Back|Pull-up bar|EN:Pull-ups (Custom)|DE:None
+1905|Back|Cable machine|EN:Pullback|DE:Pullback
+1273|Back|Dumbbell|EN:Pullover|DE:None
+1384|Back||EN:Pullover Machine|DE:None
+957|Back|none (bodyweight exercise)|EN:Quadriped Arm and Leg Raise|DE:Arm- und Beinheben im Vierfüßlerstand
+1028|Back|none (bodyweight exercise)|EN:Quadruped thoracic rotation left|DE:Brustwirbelsäulen-Rotation im Vierfüßlerstand links
+1029|Back|none (bodyweight exercise)|EN:Quadruped thoracic rotation right|DE:Brustwirbelsäulen-Rotation im Vierfüßlerstand rechts
+484|Back||EN:Rack Deadlift|DE:Rack Deadlift
+1718|Back|Cable machine|EN:Remo alto polea alta|DE:None
+1119|Back||EN:Remo maquina agarre estrecho|DE:None
+1120|Back||EN:Remo maquina agarre estrecho supino|DE:None
+490|Back|Dumbbell|EN:Renegade Row|DE:Renegade Row
+1473|Back|Cable machine|EN:Reverse Cable Flye|DE:None
+1215|Back|none (bodyweight exercise)|EN:Reverse Snow Angel|DE:Reverse Snow Angel
+1433|Back|none (bodyweight exercise)|EN:Reverse Wood Chops|DE:Umgekehrte Holzhacker
+1014|Back|none (bodyweight exercise)|EN:Right levator scapulae stretch|DE:Dehnung des rechten Schulterblattes
+1399|Back|none (bodyweight exercise)|EN:Roll Down|DE:Roll Down
+2747|Back||EN:Rope Climb|DE:None
+1634|Back|Cable machine,Incline bench|EN:Rope Pullover/row|DE:Seilzug-Pullover/Rudern
+508|Back|Barbell,Dumbbell,Pull-up bar|EN:Row|DE:Rudern
+512|Back||EN:Rowing seated, narrow grip|DE:Rudern Sitzend, Eng
+674|Back|none (bodyweight exercise)|EN:Rowing with TRX band|DE:TRX Rudern
+510|Back||EN:Rowing, Lying on Bench|DE:None
+513|Back||EN:Rowing, T-bar|DE:T-Bar Rudern (breit)
+1435|Back|Pull-up bar|EN:Scapula Pulls|DE:None
+2681|Back|none (bodyweight exercise)|EN:Scapular Pushups|DE:None
+1207|Back|none (bodyweight exercise)|EN:Scorpion Kick|DE:Skorpion-Kick
+1143|Back||EN:Seated Back Extension Machine|DE:None
+2635|Back|Resistance band|EN:Seated Band Row|DE:None
+922|Back|Cable machine|EN:Seated Cable Mid Trap Shrug|DE:None
+1117|Back|Cable machine|EN:Seated Cable Row|DE:Sitzendes Rudern am Kabelzug
+1725|Back||EN:Seated Row (Machine)|DE:Rudern im Sitzen (Maschine)
+2720|Back||EN:Seated Row (Machine) (Custom)|DE:None
+1928|Back|Cable machine|EN:Seated V-Grip Row|DE:Sitzendes Rudern mit V-Griff
+1098|Back|Dumbbell|EN:Seated rear delt rise|DE:None
+562|Back|Cable machine|EN:Shotgun Row|DE:Shotgun Row
+1730|Back|Cable machine|EN:Side Lateral Raise (Cable)|DE:None
+1727|Back|Cable machine|EN:Side Straight-Arm Pulldown (Cable)|DE:Seitlicher Überzug mit gestrecktem Arm am Kabelzug
+1861|Back|none (bodyweight exercise)|EN:Side stretch|DE:None
+1022|Back|Kettlebell|EN:Single Arm Plank to Row|DE:None
+1637|Back|Cable machine,Incline bench|EN:Single arm row|DE:Einarmiges Rudern
+2773|Back|none (bodyweight exercise)|EN:Single-Arm Backpack Row|DE:None
+2663|Back|Cable machine|EN:Single-Arm Cable Row with Rotation (Floor)|DE:Rudern am Kabelzug mit Rotation
+1972|Back|Cable machine|EN:Single-Arm Lat Pulldown|DE:Einarmiger Latzug
+2722|Back|Cable machine|EN:Single-Arm Lat Pulldown (Custom)|DE:None
+1394|Back|Gym mat|EN:Sit & Reach|DE:Sit & Reach
+1210|Back|none (bodyweight exercise)|EN:Skydiver with arms in T-position|DE:Fallschirmspringer in T-Position
+2730|Back|Pull-up bar|EN:Slow Eccentric Pull-Up Negative|DE:None
+1447|Back|Barbell|EN:Snatch OL|DE:Snatch (Reißen)
+1726|Back|Cable machine|EN:Straight-Arm Pulldown (Cable)|DE:Überzüge mit gestreckten Armen am Kabelzug
+628|Back|Cable machine|EN:Straight-arm Pull Down (bar Attachment)|DE:Lat-Ziehen Mit Gesteckten Armen Mit (Stange)
+2712|Back|Cable machine|EN:Straight-arm Pull Down (bar Attachment) (Custom)|DE:None
+629|Back|Cable machine|EN:Straight-arm Pull Down (rope Attachment)|DE:Lat-Zug am Seil
+636|Back|Gym mat|EN:Superman|DE:Superman
+1583|Back|Barbell,Bench|EN:Supine press|DE:None
+919|Back|Barbell|EN:T-Bar row|DE:None
+959|Back|none (bodyweight exercise)|EN:TRX Rows|DE:None
+2746|Back|Pull-up bar|EN:Towel Pull-Up|DE:None
+1455|Back||EN:Towel Superman|DE:Handtuch-Superman
+1834|Back|none (bodyweight exercise)|EN:Trap-3 Raise|DE:Trap-3-Raise
+1607|Back|none (bodyweight exercise)|EN:Typewriter Pull-ups|DE:Typewriter-Klimmzüge
+684|Back||EN:Underhand Lat Pull Down|DE:Latzug im Untergriff
+1621|Back|Bench,Cable machine|EN:Unilateral Cable row|DE:Einarmiges Rudern am Kabelzug
+1381|Back||EN:Upper Back|DE:Upper Back
+695|Back|Cable machine|EN:V-Bar Pulldown|DE:None
+716|Back|none (bodyweight exercise)|EN:Wall Slides|DE:Wandgleiten
+2676|Back|Bench|EN:Weighted neck flexion|DE:None
+723|Back|Cable machine|EN:Wide-grip Pulldown|DE:Latzug Breit
+2713|Back|Cable machine|EN:Wide-grip Pulldown (Custom)|DE:None
+1125|Back|Cable machine|EN:Wide-grip supinated lat pulldown|DE:Latzug mit weitem Untergriff
+1083|Back||EN:YWTs|DE:YWTs
+1244|Back|Gym mat|EN:Yoga exercise: Cow-cat|DE:Yoga-Übung: Katze-Kuh
+980|Back|Pull-up bar|EN:commando pull-ups|DE:Commando Pull-ups
+1967|Back|Dumbbell|EN:lento avanti seduto|DE:None
+146|Calves||EN:Calf Press Using Leg Press Machine|DE:Wadendrücken an Beinpresse
+148|Calves||EN:Calf Raises on Hackenschmitt Machine|DE:Wadenheben an Hackenschmidt
+1203|Calves|none (bodyweight exercise)|EN:Calf raises, left leg|DE:Wadenheben, linkes Bein
+702|Calves||EN:Calf raises, one legged|DE:Wadenheben, Einbenig
+1021|Calves|none (bodyweight exercise)|EN:Calf raises, right leg|DE:Wadenheben rechtes Bein
+2661|Calves|Dumbbell|EN:Dumbbell Calf Raise|DE:None
+1603|Calves|Resistance band|EN:Leg curl with elastic|DE:None
+2768|Calves|none (bodyweight exercise)|EN:Pogo jumps|DE:None
+1915|Calves|Resistance band|EN:Quadruped Hip Abduction|DE:Hüftabduktion im Vierfüßlerstand
+1620|Calves|Dumbbell|EN:Seated Dumbbell Calf Raise|DE:Sitzendes Wadenheben mit Kurzhantel
+590|Calves||EN:Sitting Calf Raises|DE:Wadenheben Sitzend
+622|Calves||EN:Standing Calf Raises|DE:Wadenheben Stehend
+2666|Calves|none (bodyweight exercise)|EN:Step Calf Stretch|DE:None
+1876|Calves|none (bodyweight exercise)|EN:Supported Calf Stretch|DE:None
+1200|Calves|none (bodyweight exercise)|EN:Tibialis raises|DE:None
+1115|Cardio|Dumbbell|EN:3D lunge warmup|DE:3D-Ausfallschritt zum Aufwärmen
+2670|Cardio|none (bodyweight exercise)|EN:Alternate Walking|DE:None
+1092|Cardio|none (bodyweight exercise)|EN:Bag training|DE:Sandsacktraining
+1525|Cardio||EN:Ball Slams|DE:Ball Slams
+1524|Cardio||EN:Battle Ropes|DE:Battle Ropes
+1630|Cardio|Bench,Dumbbell,Kettlebell|EN:Blaze|DE:Blaze
+2482|Cardio||EN:Bobbing Exhale Drill|DE:None
+2542|Cardio||EN:Boxing|DE:None
+1579|Cardio|none (bodyweight exercise)|EN:Bronco|DE:Bronco
+1449|Cardio||EN:ClimbMill|DE:ClimbMill
+2695|Cardio||EN:Controlled Brisk Swim|DE:None
+2487|Cardio||EN:Cool-Down Swim|DE:None
+177|Cardio|none (bodyweight exercise)|EN:Cycling|DE:Fahrrad fahren
+1204|Cardio||EN:Cycling cardio session|DE:None
+1940|Cardio||EN:Diaphragmatic Breathing|DE:None
+2480|Cardio||EN:Easy Continuous Swim (Freestyle)|DE:None
+962|Cardio|none (bodyweight exercise)|EN:Elliptical|DE:Crosstrainer
+2692|Cardio||EN:Exhale and Body-position Swim Drill|DE:None
+1592|Cardio|none (bodyweight exercise)|EN:Guided or free meditation|DE:Geführte oder freie Meditation
+285|Cardio||EN:High Knee Jumps|DE:Hohe Knie-Sprünge
+1318|Cardio|none (bodyweight exercise)|EN:High Knee Skips HD|DE:High Knee Skips
+983|Cardio|none (bodyweight exercise)|EN:High knees|DE:Knie hoch
+319|Cardio||EN:Jogging|DE:Joggen
+993|Cardio|none (bodyweight exercise)|EN:Jump rope: basic jumps|DE:Seilspringen: Grundsprünge
+1314|Cardio|none (bodyweight exercise)|EN:Jumping Jack HD|DE:Hampelmann HD
+2481|Cardio||EN:Kick with Board|DE:None
+1584|Cardio|none (bodyweight exercise)|EN:March or jog in place|DE:Auf der Stelle marschieren oder joggen
+2671|Cardio|none (bodyweight exercise)|EN:Radio Taiso|DE:None
+2486|Cardio||EN:Recovery Bobbing|DE:None
+1376|Cardio||EN:Recumbent Bike|DE:None
+2549|Cardio||EN:Retro Treadmill Walking|DE:None
+1093|Cardio|none (bodyweight exercise)|EN:Rowing Machine|DE:Rudergerät
+527|Cardio|none (bodyweight exercise)|EN:Run|DE:Rennen
+529|Cardio|none (bodyweight exercise)|EN:Run - Interval Training|DE:HIIT
+530|Cardio||EN:Run - Treadmill|DE:Laufen an Laufband
+1574|Cardio||EN:Schwimmen|DE:None
+2484|Cardio||EN:Side-Kick Breathing (Kickboard)|DE:None
+1526|Cardio||EN:Ski Machine|DE:Ski-Maschine
+595|Cardio||EN:Skipping - Standard|DE:Seilspringen
+1523|Cardio||EN:Sled Push|DE:Schlitten schieben
+1548|Cardio|none (bodyweight exercise)|EN:Stair Master|DE:Stair Master
+624|Cardio||EN:Stationary Bike|DE:None
+1618|Cardio|none (bodyweight exercise)|EN:Stationary bike cardio|DE:Cardio auf dem Heimtrainer
+1962|Cardio|none (bodyweight exercise)|EN:Step Jack|DE:Step Jack
+2485|Cardio||EN:Stroke-and-Roll Drill|DE:None
+927|Cardio|none (bodyweight exercise)|EN:Suspended crossess|DE:None
+961|Cardio||EN:Swimming 50m sprints|DE:None
+1285|Cardio|none (bodyweight exercise)|EN:Talons fesses|DE:None
+1615|Cardio|none (bodyweight exercise)|EN:Treadmill Cardio|DE:Laufband-Cardio
+1104|Cardio|none (bodyweight exercise)|EN:Walking|DE:None
+2483|Cardio||EN:Wall-Hold Rotation|DE:None
+908|Cardio||EN:Zone 2 Running|DE:None
+1373|Cardio|none (bodyweight exercise)|EN:box jumps|DE:Boxsprünge
+997|Chest|none (bodyweight exercise)|EN:4-count burpees|DE:Burpees mit 4 Zählzeiten
+57|Chest|none (bodyweight exercise)|EN:Bear Walk 2|DE:Bear Walk
+73|Chest|Barbell,Bench|EN:Bench Press|DE:Bankdrücken LH
+2700|Chest|Barbell,Bench|EN:Bench Press (Custom)|DE:None
+2536|Chest|Barbell,Bench|EN:Bench Press Isometric|DE:None
+75|Chest|Bench,Dumbbell|EN:Benchpress Dumbbells|DE:Bankdrücken KH
+1469|Chest|Cable machine|EN:Bent over Cable Flye|DE:None
+132|Chest||EN:Burpees|DE:Burpees
+135|Chest||EN:Butterfly|DE:Butterfly
+2702|Chest||EN:Butterfly (Custom)|DE:None
+137|Chest||EN:Butterfly Narrow Grip|DE:Butterfly Eng
+1656|Chest|Cable machine|EN:Cable Chest Press - Decline|DE:Brustdrücken am Kabelzug - negativ geneigt
+1660|Chest|Cable machine|EN:Cable Chest Press - Incline|DE:Brustdrücken am Kabelzug auf der Schrägbank
+323|Chest|Cable machine|EN:Cable Cross-over|DE:Kabelcross
+1691|Chest|Cable machine|EN:Cable Fly Lower Chest|DE:Kabelzug-Fly für die untere Brust
+1689|Chest|Cable machine|EN:Cable Fly Middle Chest|DE:Kabelzug-Fly für die mittlere Brust
+1690|Chest|Cable machine|EN:Cable Fly Upper Chest|DE:Kabelzug-Fly für die obere Brust
+1457|Chest|Cable machine|EN:Cable Press Around|DE:Cable Press Around
+129|Chest||EN:Chest Press|DE:Brustpresse
+1554|Chest|none (bodyweight exercise)|EN:Clap Push-UP|DE:Liegestütz mit Klatschen
+1086|Chest|none (bodyweight exercise)|EN:Close-grip Press-ups|DE:Liegestütze mit engem Griff
+161|Chest|Dumbbell|EN:Cross-Bench Dumbbell Pullovers|DE:Pull-Over KH
+1497|Chest|Bench,Dumbbell|EN:DB Underhand bench press|DE:None
+1496|Chest|Dumbbell|EN:DB Upper Chest Variation|DE:Kurzhantel-Variation für die obere Brust
+185|Chest|Barbell,Bench|EN:Decline Bench Press Barbell|DE:Negativ Bankdrücken
+186|Chest|Bench,Dumbbell|EN:Decline Bench Press Dumbbell|DE:Negativ Bankdrücken KH
+1591|Chest|none (bodyweight exercise)|EN:Deep breathing (standing or seated)|DE:None
+1777|Chest|none (bodyweight exercise)|EN:Deficit Push ups|DE:None
+386|Chest|none (bodyweight exercise)|EN:Diamond push ups|DE:Liegestüzten Diamond
+194|Chest|none (bodyweight exercise)|EN:Dips|DE:Dips
+2706|Chest|none (bodyweight exercise)|EN:Dips (Custom)|DE:None
+1713|Chest|none (bodyweight exercise)|EN:Doorway Pectoral Stretch|DE:Brustdehnung im Türrahmen
+1084|Chest|Dumbbell|EN:Dumbbell Floor Press|DE:Kurzhantel-Bodendrücken
+1353|Chest|Dumbbell|EN:Dumbbell Hex Press|DE:Hex Press mit Kurzhanteln
+801|Chest|Dumbbell|EN:Dumbbell Push-Up|DE:None
+2529|Chest|none (bodyweight exercise)|EN:Explosive Push-Ups|DE:None
+1919|Chest|none (bodyweight exercise)|EN:Extreme Pec Stretch|DE:None
+1694|Chest|Bench|EN:Flat Machine Press|DE:Brustdrücken an der Maschine (flach)
+237|Chest|Cable machine|EN:Fly With Cable|DE:None
+238|Chest|Dumbbell|EN:Fly With Dumbbells|DE:Fliegende KH Flachbank
+239|Chest|Bench,Dumbbell|EN:Fly With Dumbbells, Decline Bench|DE:Negativ Fliegende Mit KH
+1831|Chest||EN:Hammerstrength Decline Chest Press|DE:Hammer-Strength-Bankdrücken negativ (Decline)
+1001|Chest|none (bodyweight exercise)|EN:High plank|DE:Hohe Planke
+1508|Chest||EN:High-Incline Smith Machine Press|DE:None
+538|Chest|Barbell,Incline bench|EN:Incline Bench Press - Barbell|DE:Schrägbankdrücken LH
+537|Chest|Dumbbell,Incline bench|EN:Incline Bench Press - Dumbbell|DE:Schrägbankdrücken KH
+539|Chest||EN:Incline Bench Press - MP|DE:Schrägbankdrücken MP
+308|Chest|Dumbbell,Incline bench|EN:Incline Dumbbell Fly|DE:Fliegende KH Schrägbank
+1716|Chest|Bench|EN:Incline Shoulder Press Up|DE:Schulterdrücken auf der Bank (Scapular Push-up)
+1693|Chest|Dumbbell|EN:Incline Static Hold|DE:Statisches Halten auf der Schrägbank
+1198|Chest|none (bodyweight exercise)|EN:Inverted Rows|DE:Inverted Rows (umgekehrtes Rudern)
+314|Chest|none (bodyweight exercise)|EN:Isometric Wipers|DE:Isometric Wipers
+1546|Chest|Barbell|EN:Larsen Press|DE:None
+1918|Chest||EN:Legend Chest Press|DE:None
+1773|Chest||EN:Legend Incline Bench Press|DE:None
+379|Chest||EN:Leverage Machine Chest Press|DE:None
+1270|Chest|Cable machine|EN:Low Pulley Cable Fly|DE:Kabel-Fly am unteren Kabelzug
+1296|Chest|Cable machine|EN:Low-Cable Cross-Over - NB|DE:Low-Cable Cross-Over am Kabelzug
+2723|Chest||EN:Machine Incline Chest Press (Custom)|DE:None
+926|Chest||EN:Machine chest fly|DE:None
+996|Chest|none (bodyweight exercise)|EN:Mountain climbers|DE:Bergsteiger
+1461|Chest|Bench,Dumbbell|EN:No Leg Drive Dumbbell Chest Press|DE:Kurzhantel-Brustdrücken ohne Beineinsatz
+998|Chest|none (bodyweight exercise)|EN:No push-up burpees|DE:Keine Liegestütz-Burpees
+1484|Chest|Cable machine,SZ-Bar|EN:Omni Cable Cross-over|DE:Omni Cable Crossover
+687|Chest|Barbell|EN:Overhead Press|DE:None
+445|Chest|Barbell,Bench|EN:Pause Bench|DE:Pause Bench
+1904|Chest||EN:Pec Deck|DE:None
+1436|Chest|Barbell|EN:Pin Bench Press BB|DE:Pin Bench Press LH
+683|Chest|Barbell|EN:Power Clean|DE:Umsetzen
+1551|Chest|none (bodyweight exercise)|EN:Push-Up|DE:Liegestütz
+1111|Chest|Bench,Incline bench|EN:Push-Ups | Incline|DE:Liegestütze | erhöht (Incline)
+1112|Chest|Bench,Incline bench|EN:Push-Ups | Decline|DE:Liegestütze | abfallend (Decline)
+1113|Chest||EN:Push-Ups | Parallettes|DE:Liegestütze | Parallettes
+498|Chest|Barbell,Bench|EN:Reverse Grip Bench Press|DE:None
+1832|Chest||EN:Ring Support Hold|DE:Stützhalt an den Ringen
+2530|Chest|none (bodyweight exercise)|EN:Russian Push Ups|DE:None
+1094|Chest|Bench|EN:Seated Bench Press|DE:Brustpresse im Sitzen
+1922|Chest|Cable machine|EN:Seated Cable chest fly|DE:Butterfly am Kabelzug
+583|Chest||EN:Side to Side Push Ups|DE:Liegestütze seitlich
+925|Chest||EN:Smith Machine Slight Incline Press|DE:Schrägbankdrücken an der Smith-Maschine
+2528|Chest||EN:Squat Sky Reach Stretch|DE:None
+1778|Chest||EN:Supino inclinado|DE:None
+2763|Chest|none (bodyweight exercise)|EN:TRX/Rings Chest Fly|DE:None
+2767|Chest||EN:TRX/Rings Dip|DE:None
+2764|Chest|none (bodyweight exercise)|EN:TRX/Rings Push-Up|DE:None
+1451|Chest|none (bodyweight exercise)|EN:Torso rotation stretch|DE:Rumpfrotations-Dehnung
+2679|Chest||EN:Tyson push-ups|DE:None
+688|Chest|Pull-up bar|EN:Upper External Oblique|DE:None
+1902|Chest|none (bodyweight exercise)|EN:Weighted push-ups|DE:Liegestütze mit Zusatzgewicht
+1964|Chest|none (bodyweight exercise)|EN:Wide Push-Up|DE:Breiter Liegestütz
+1948|Legs|none (bodyweight exercise)|EN:1 Leg Box Squat|DE:Einbeinige Box-Kniebeuge
+2613|Legs|none (bodyweight exercise)|EN:90/90 Hip Switches|DE:None
+1096|Legs|none (bodyweight exercise)|EN:Abduction while standing|DE:Abduktion im Stand
+2614|Legs|none (bodyweight exercise)|EN:Adductor Rock Backs|DE:None
+1102|Legs|none (bodyweight exercise)|EN:Alternate back lunges|DE:None
+1864|Legs||EN:Ankle Roll|DE:None
+2770|Legs|none (bodyweight exercise)|EN:Approach Jump|DE:None
+1141|Legs|none (bodyweight exercise)|EN:Arabesque|DE:Arabeske
+2494|Legs|Resistance band|EN:Band Terminal Knee extension|DE:None
+1865|Legs||EN:Banded Ankle Mobility|DE:None
+1842|Legs|Resistance band|EN:Banded Clamshell|DE:Clamshell mit Band
+2665|Legs|Resistance band|EN:Banded Monster Walk|DE:None
+1801|Legs|Barbell|EN:Barbell Full Squat|DE:Tiefe Kniebeuge mit Langhantel
+43|Legs|Barbell|EN:Barbell Hack Squats|DE:None
+46|Legs|Barbell|EN:Barbell Lunges Standing|DE:Stehende Ausfallschritte mit Langhantel
+802|Legs|Barbell|EN:Barbell Lunges Walking|DE:None
+1830|Legs|Barbell|EN:Barbell Step Back Lunge|DE:Ausfallschritt nach hinten mit Langhantel
+1935|Legs||EN:Belt Squat|DE:Belt Squat
+1840|Legs|none (bodyweight exercise)|EN:Bent-Leg Hamstring Stretch|DE:None
+1953|Legs||EN:Bent-knee Iron Cross|DE:None
+1312|Legs|none (bodyweight exercise)|EN:Bodyweight Squat HD|DE:Kniebeuge mit Körpergewicht
+1324|Legs|none (bodyweight exercise)|EN:Bodyweight lunge HD|DE:Ausfallschritt mit Körpergewicht
+977|Legs|none (bodyweight exercise)|EN:Box squat|DE:Box Squat
+124|Legs||EN:Braced Squat|DE:Goblet-Kniebeuge mit Scheibe
+2750|Legs|Dumbbell|EN:Bulgarian Split Squat (Custom)|DE:None
+1706|Legs|Dumbbell|EN:Bulgarian Squat with Dumbbells|DE:Bulgarische Kniebeuge mit Kurzhanteln
+988|Legs|none (bodyweight exercise)|EN:Bulgarian split squats left|DE:Bulgarische geteilte Kniebeugen links
+989|Legs|none (bodyweight exercise)|EN:Bulgarian split squats right|DE:Bulgarische geteilte Kniebeugen rechts
+1843|Legs|none (bodyweight exercise)|EN:Butterfly Stretch|DE:Schmetterlingsdehnung
+1131|Legs|Cable machine|EN:Cable glute extension|DE:Gesäßstrecken am Kabelzug
+1751|Legs|Cable machine|EN:Cable pull through|DE:Cable Pull Through
+1466|Legs||EN:Calf Raise using Hack Squat Machine|DE:None
+1854|Legs|none (bodyweight exercise)|EN:Calves foam roller|DE:None
+1911|Legs|none (bodyweight exercise)|EN:Cat Plank|DE:Katzen-Plank
+2449|Legs|none (bodyweight exercise)|EN:Clamshell to Reverse Clamshell|DE:Clamshell zu Reverse Clamshell
+1438|Legs|Barbell|EN:Clean|DE:None
+1605|Legs|Bench|EN:Copenhagen Adduction Exercise|DE:Copenhagen-Adduktion
+1407|Legs||EN:Cossack squat|DE:Kosaken-Kniebeuge
+2525|Legs|Bench|EN:Couch Stretch|DE:None
+2769|Legs|none (bodyweight exercise)|EN:Countermovement Jump (CMJ)|DE:None
+1400|Legs|none (bodyweight exercise)|EN:Crossbody Hamstring Stretch|DE:Dehnung der hinteren Oberschenkelmuskulatur über Kreuz
+1395|Legs|none (bodyweight exercise)|EN:Crossbody Leg Swings|DE:Beinschwingen über Kreuz
+1361|Legs|Kettlebell|EN:Double Kettlebell Front Squat|DE:None
+1243|Legs|none (bodyweight exercise)|EN:Double Leg Calf Raise|DE:Beidbeiniges Wadenheben
+1201|Legs|none (bodyweight exercise)|EN:Dragon squat|DE:Dragon Squat
+1370|Legs|Dumbbell|EN:Dumbbell Deadlift|DE:None
+1503|Legs|Dumbbell|EN:Dumbbell Frog Press|DE:None
+1640|Legs|Dumbbell|EN:Dumbbell Front Squat|DE:Frontkniebeuge mit Kurzhanteln
+203|Legs|Dumbbell|EN:Dumbbell Goblet Squat|DE:Goblet Squat mit Kurzhantel
+1642|Legs|Dumbbell|EN:Dumbbell Hip Thrust|DE:Hip Thrust mit Kurzhantel
+205|Legs|Dumbbell|EN:Dumbbell Lunges Standing|DE:Ausfallschritte Stehend
+206|Legs|Dumbbell|EN:Dumbbell Lunges Walking|DE:Ausfallschritte im Gehen
+1651|Legs|Dumbbell|EN:Dumbbell Rear Lunge|DE:Rückwärtiger Ausfallschritt mit Kurzhanteln
+1652|Legs|Dumbbell|EN:Dumbbell Romanian Deadlift|DE:Rumänisches Kreuzheben mit Kurzhanteln
+1653|Legs||EN:Dumbbell Side Squat|DE:Seitliche Kniebeuge mit Kurzhantel
+1234|Legs|Dumbbell|EN:Dumbbell Single-leg Hip Thrust|DE:Einbeiniger Hip Thrust mit Kurzhantel
+1366|Legs|Dumbbell|EN:Dumbbell Split Squat|DE:Dumbbell Split Squat
+1684|Legs|Dumbbell|EN:Dumbbell Thruster|DE:Kurzhantel-Thruster
+2682|Legs|Dumbbell|EN:Dumbbell cyclist squat|DE:None
+1616|Legs|Dumbbell|EN:Dumbbell donkey kick|DE:Eselstritt mit Kurzhantel
+1116|Legs|Dumbbell|EN:Dumbbell farmer's carry|DE:None
+1088|Legs|Dumbbell|EN:Dumbbell sumo deadlift|DE:Sumo-Kreuzheben mit Kurzhantel
+1391|Legs|none (bodyweight exercise)|EN:Elephant Walks|DE:Elephant Walks
+2615|Legs|none (bodyweight exercise)|EN:Elevated Hamstring Stretch|DE:None
+1241|Legs|Resistance band|EN:Exercise Band Dorsiflexion|DE:None
+1242|Legs|Resistance band|EN:Exercise Band Plantarflexion|DE:Plantarflexion mit Widerstandsband
+1956|Legs||EN:Fire Hydrant Circles|DE:None
+1950|Legs||EN:Foam Roll IT Band|DE:None
+1860|Legs|none (bodyweight exercise)|EN:Foam Roller Adductors|DE:None
+1856|Legs|none (bodyweight exercise)|EN:Foam Roller Anterior tibialis|DE:None
+1859|Legs|none (bodyweight exercise)|EN:Foam Roller Gluteus|DE:None
+1857|Legs|none (bodyweight exercise)|EN:Foam Roller Iliotibial band|DE:None
+1858|Legs|none (bodyweight exercise)|EN:Foam Roller quadriceps|DE:None
+1844|Legs|none (bodyweight exercise)|EN:Frog Stretch|DE:Froschdehnung
+2527|Legs|Gym mat|EN:Front Split Stretch|DE:None
+257|Legs|Barbell|EN:Front Squats|DE:Front Kniebeuge
+265|Legs||EN:Glute Bridge|DE:Brücke Auf Dem Ball
+1528|Legs||EN:Glute Drive|DE:Glute Drive
+1723|Legs||EN:Glute Kickback (Machine)|DE:None
+2478|Legs|Bench|EN:Glute-Ham Raise|DE:None
+1392|Legs|none (bodyweight exercise)|EN:Good Morning|DE:Good Morning
+1414|Legs||EN:Hack Squats|DE:Hack Squats
+2717|Legs||EN:Hack Squats (Custom)|DE:None
+1398|Legs|none (bodyweight exercise)|EN:Hamstring Chokes|DE:Hamstring Chokes
+1855|Legs|none (bodyweight exercise)|EN:Hamstring Foam roller|DE:None
+1387|Legs|none (bodyweight exercise)|EN:Hamstring Kicks|DE:Hamstring-Kicks
+2656|Legs||EN:Happy Baby|DE:None
+291|Legs||EN:Hindu Squats|DE:Hindu-Kniebeugen
+2447|Legs|Kettlebell|EN:Hip Airplane|DE:Hip Airplane
+1906|Legs|none (bodyweight exercise)|EN:Hip Bridge|DE:Hüftbrücke
+1862|Legs||EN:Hip Circles|DE:None
+1863|Legs||EN:Hip Crossover|DE:None
+1867|Legs|none (bodyweight exercise)|EN:Hip Flexor Stretch|DE:None
+294|Legs|Barbell,Bench|EN:Hip Thrust|DE:Beckenheben
+2751|Legs|Barbell|EN:Hip Thrust (Custom)|DE:None
+1578|Legs|Barbell|EN:Hip hinge|DE:Hip Hinge
+2618|Legs|Resistance band|EN:Hip-Out and Hip-In Lateral Steps|DE:None
+1846|Legs|none (bodyweight exercise)|EN:Horse Stance (Side Splits)|DE:Reiterstellung (Seitspagat)
+1733|Legs|none (bodyweight exercise)|EN:Isometric Squat to Failure|DE:Isometrische Kniebeuge bis zum Muskelversagen
+320|Legs||EN:Jumping Jacks|DE:Hampelmann
+1641|Legs|Dumbbell,Kettlebell|EN:Kettlebell One Legged Deadlift|DE:Einbeiniges Kreuzheben mit Kettlebell
+960|Legs|Kettlebell|EN:Kettlebell Swing|DE:Kettlebell Swing
+331|Legs|Kettlebell|EN:Kettlebell Swings|DE:Kettlebell Swings
+1688|Legs|Barbell|EN:Kickstand RDL|DE:None
+1452|Legs|none (bodyweight exercise)|EN:Knee to Chest Stretch|DE:Knie-zur-Brust-Dehnung
+990|Legs|none (bodyweight exercise)|EN:Kneeling kickbacks|DE:Kniende Rückschläge
+1829|Legs|Barbell|EN:Landmine Squat to Press|DE:Landmine Kniebeuge mit Überkopfdrücken
+2772|Legs|none (bodyweight exercise)|EN:Lateral Bound to Stick|DE:None
+1325|Legs|none (bodyweight exercise)|EN:Lateral Push Off|DE:None
+364|Legs||EN:Leg Curl|DE:Beinbeuger
+365|Legs||EN:Leg Curls (laying)|DE:Beinbeuger Liegend
+366|Legs||EN:Leg Curls (sitting)|DE:None
+2708|Legs||EN:Leg Curls (sitting) (Custom)|DE:None
+367|Legs||EN:Leg Curls (standing)|DE:Beinbeuger Stehend
+369|Legs||EN:Leg Extension|DE:Beinstrecker (Leg Extension)
+2709|Legs||EN:Leg Extension (Custom)|DE:None
+2535|Legs||EN:Leg Extension Isometric|DE:None
+371|Legs||EN:Leg Press|DE:Beinpresse
+2749|Legs||EN:Leg Press (Custom)|DE:None
+1515|Legs||EN:Leg Press Toe Press|DE:None
+375|Legs||EN:Leg Press on Hackenschmidt Machine|DE:Kniebeuge an Hackenschmidtmaschine
+373|Legs||EN:Leg Presses (narrow)|DE:Beinpresse Eng
+374|Legs||EN:Leg Presses (wide)|DE:Beinpresse (weit)
+376|Legs||EN:Leg Raise|DE:Beine heben
+1670|Legs|none (bodyweight exercise)|EN:Leg Swings (Front–Back)|DE:Beinpendel (vor und zurück)
+1589|Legs|none (bodyweight exercise)|EN:Leg and hip stretch|DE:None
+1949|Legs||EN:Limber 11|DE:Limber 11
+2526|Legs|Resistance band|EN:Long Lunge Pulse Stretch|DE:None
+397|Legs|Barbell|EN:Low Box Squat - Wide Stance|DE:Box Squat mit weitem Stand
+1868|Legs|none (bodyweight exercise)|EN:Lunge with Twist Stretch|DE:None
+984|Legs|none (bodyweight exercise)|EN:Lunges|DE:Ausfallschritte
+1869|Legs|none (bodyweight exercise)|EN:Lying Figure Four Stretch|DE:None
+1870|Legs|Resistance band|EN:Lying Hamstring Stretch with Band|DE:None
+1748|Legs||EN:Machine Hip Abduction|DE:Hüftabduktion an der Maschine
+1132|Legs||EN:Machine glute extension|DE:Gesäßstrecken an der Maschine
+1965|Legs|none (bodyweight exercise)|EN:Marching High Knees|DE:Knieheben im Stand
+910|Legs||EN:Nordic Curl|DE:Nordic Curl
+441|Legs||EN:Overhead Squat|DE:Überkopfkniebeuge
+1464|Legs||EN:Pause Hack Squats|DE:Hack Squats mit Pause
+2662|Legs|Barbell|EN:Paused Squats|DE:Pausiertes Kniebeugen
+1521|Legs||EN:Pendular hack|DE:None
+1527|Legs|none (bodyweight exercise)|EN:Pendulum Squat|DE:Pendelkniebeube
+1872|Legs|none (bodyweight exercise)|EN:Pigeon Stretch|DE:None
+1437|Legs|Barbell|EN:Pin Squat|DE:Pin Squat
+456|Legs||EN:Pistol Squat|DE:Einbeinige Kniebeuge
+1020|Legs|none (bodyweight exercise)|EN:Pistol squats right|DE:Einbeinige Kniebeugen rechts
+1410|Legs|none (bodyweight exercise)|EN:Plank with Alternating Leg Lift|DE:None
+1275|Legs|Resistance band|EN:Plantarflexion Stretch with Band|DE:None
+1208|Legs|none (bodyweight exercise)|EN:Prisoner Squat|DE:Prisoner Squat
+2759|Legs||EN:Prone Leg Kickback (Custom)|DE:None
+2617|Legs|Gym mat|EN:Quad Sets|DE:None
+2687|Legs|none (bodyweight exercise)|EN:Quadriceps Stretch|DE:Quadrizeps-Dehnung
+1960|Legs|none (bodyweight exercise)|EN:Rear-foot-elevated Hip Flexor Stretch|DE:Hüftbeuger-Dehnung mit erhöhtem hinterem Fuß
+2448|Legs|none (bodyweight exercise)|EN:Reverse Clamshell|DE:Reverse Clamshell
+1809|Legs|Bench|EN:Reverse Hyperextension|DE:Umgekehrte Hyperextension
+909|Legs||EN:Reverse Nordic Curl|DE:None
+2620|Legs||EN:Reverse V-Squat|DE:None
+999|Legs|none (bodyweight exercise)|EN:Reverse lunges|DE:Umgekehrte Ausfallschritte
+1954|Legs||EN:Roll-overs into V-sits|DE:None
+507|Legs|Barbell|EN:Romanian Deadlift|DE:Rumänisches Kreuzheben
+2710|Legs|Barbell|EN:Romanian Deadlift (Custom)|DE:None
+1874|Legs|none (bodyweight exercise)|EN:Runners Lunge Stretch|DE:None
+1952|Legs||EN:SMR Glutes (lax ball)|DE:None
+1672|Legs|none (bodyweight exercise)|EN:Seated Hip Abduction|DE:Hüftabduktion sitzend
+2718|Legs|none (bodyweight exercise)|EN:Seated Hip Abduction (Custom)|DE:None
+12|Legs||EN:Seated Hip Adduction|DE:Adduktoren-Maschine
+2699|Legs||EN:Seated Hip Adduction (Custom)|DE:None
+2664|Legs|none (bodyweight exercise)|EN:Seated Knee Extension with Overpressure|DE:None
+1845|Legs|none (bodyweight exercise)|EN:Seated Pancake Good Morning|DE:Sitzendes Good Morning mit weitem Stand (Pancake)
+1959|Legs|none (bodyweight exercise)|EN:Seated Piriformis Stretch|DE:Sitzende Piriformis-Dehnung
+1884|Legs|none (bodyweight exercise)|EN:Shinbox IR Stretch|DE:Shinbox-Innenrotations-Dehnung
+1739|Legs|none (bodyweight exercise)|EN:Shrimp Squat|DE:None
+1202|Legs|none (bodyweight exercise)|EN:Side Lying Hip Abduction|DE:Hüftabduktion in Seitenlage
+1195|Legs|none (bodyweight exercise)|EN:Side Slides + Squats|DE:Seitliche Slides + Kniebeugen
+986|Legs|none (bodyweight exercise)|EN:Side split squats left|DE:Seitliche Kniebeugen links
+987|Legs|none (bodyweight exercise)|EN:Side split squats right|DE:Seitliche Kniebeugen rechts
+71|Legs||EN:Single Leg Extension|DE:Beinstrecker Einbeinig
+1740|Legs|none (bodyweight exercise)|EN:Single Leg Glute Bridge|DE:None
+1393|Legs|none (bodyweight exercise)|EN:Single Leg Hamstring Stretch|DE:Einbeiniges Dehnen der hinteren Oberschenkelmuskulatur
+1388|Legs|none (bodyweight exercise)|EN:Single Leg RDL|DE:Einbeiniges Kreuzheben mit gestreckten Beinen (Single Leg RDL)
+2677|Legs||EN:Single leg press|DE:None
+2667|Legs|none (bodyweight exercise)|EN:Single-Leg Balance with Eyes Closed|DE:None
+2668|Legs|Kettlebell|EN:Single-Leg Balance with Kettlebell Circles|DE:None
+1736|Legs|Dumbbell|EN:Single-Leg Deadlift with Dumbbell|DE:Einbeiniges Kreuzheben mit Kurzhantel
+1734|Legs|Kettlebell|EN:Single-Leg Lunge with Kettlebell:|DE:Einbeiniger Ausfallschritt mit Kettlebell
+2619|Legs|none (bodyweight exercise)|EN:Single-Leg Soft-Landing Holds|DE:None
+2616|Legs|none (bodyweight exercise)|EN:Single-leg BOSU balance|DE:None
+1294|Legs|none (bodyweight exercise)|EN:Single-leg hamstring curl|DE:None
+1735|Legs|Incline bench|EN:Single-leg side glute press|DE:Einbeinige seitliche Gesäßpresse
+1274|Legs|none (bodyweight exercise)|EN:Sitting Calf Stretch (Dorsiflexion)|DE:None
+1604|Legs|Barbell|EN:Sliding Lateral Lunge|DE:Seitlicher Ausfallschritt mit Slider
+1963|Legs|none (bodyweight exercise)|EN:Slow Squat|DE:Langsame Kniebeuge
+1593|Legs|Barbell|EN:Smith Machine Split Squat|DE:Split-Kniebeuge an der Smith-Maschine
+1747|Legs||EN:Smith machine squat|DE:Kniebeuge in der Multipresse
+1576|Legs||EN:Snap Down|DE:Snap Down
+1839|Legs|none (bodyweight exercise)|EN:Solo Hip Flexor Stretch|DE:None
+604|Legs||EN:Speed Deadlift|DE:None
+991|Legs|none (bodyweight exercise)|EN:Split squats left|DE:Geteilte Kniebeugen links
+992|Legs|none (bodyweight exercise)|EN:Split squats right|DE:Geteilte Kniebeugen rechts
+2645|Legs||EN:Squat -> Stand Coordination|DE:None
+614|Legs||EN:Squat Jumps|DE:Tiefe Hocksprünge
+616|Legs|none (bodyweight exercise)|EN:Squat Thrust|DE:Hocksprung
+615|Legs|Barbell|EN:Squats|DE:Kniebeuge
+341|Legs||EN:Squats on Multipress|DE:Kniebeuge an Multipresse - Eng
+1724|Legs|Cable machine|EN:Standing Adduction (Cable)|DE:Adduktion im Stehen (Kabelzug)
+2771|Legs|none (bodyweight exercise)|EN:Standing Broad Jump|DE:None
+1239|Legs|none (bodyweight exercise)|EN:Standing Calf Stretch|DE:Stehende Wadendehnung
+1875|Legs|none (bodyweight exercise)|EN:Standing IT Band Stretch|DE:None
+2758|Legs||EN:Standing Leg Lift with External Rotation (Custom)|DE:None
+1396|Legs|none (bodyweight exercise)|EN:Standing Pancake|DE:Stehender Pancake
+1397|Legs|none (bodyweight exercise)|EN:Standing Pancake Good Morning|DE:Stehendes Good Morning mit weitem Stand (Pancake)
+1240|Legs|none (bodyweight exercise)|EN:Standing Soleus Stretch|DE:None
+981|Legs|Bench|EN:Step-ups|DE:Steigungen
+627|Legs|Barbell|EN:Stiff-legged Deadlifts|DE:None
+2761|Legs|none (bodyweight exercise)|EN:Straight Leg Hamstring Stretch|DE:Dehnung hintere Oberschenkelmuskulatur
+630|Legs||EN:Sumo Deadlift|DE:Sumo Kreuzheben
+632|Legs|none (bodyweight exercise)|EN:Sumo Squats|DE:Sumo Kniebeuge
+1886|Legs|Dumbbell|EN:Supine Hip Abduction|DE:Hüftabduktion in Rückenlage
+2696|Legs|none (bodyweight exercise)|EN:Supported Deep Squat Hold|DE:None
+2557|Legs|none (bodyweight exercise)|EN:Supported Split Squat|DE:None
+650|Legs|Barbell|EN:Thruster|DE:Thruster
+1390|Legs|none (bodyweight exercise)|EN:Toe Touch|DE:Zehenberührung
+1803|Legs||EN:Trap Bar Squat|DE:Trap-Bar-Kniebeuge
+1913|Legs|none (bodyweight exercise)|EN:Unilateral Hip Thrust|DE:None
+1907|Legs|none (bodyweight exercise)|EN:Unilateral Lunges|DE:None
+1196|Legs|none (bodyweight exercise)|EN:Wall Drills|DE:Wand-Drills
+718|Legs|none (bodyweight exercise)|EN:Wall Squat|DE:Wall Squat
+1100|Legs|Swiss Ball|EN:Wall balls|DE:None
+1408|Legs||EN:Wall-sit|DE:Wandsitz
+722|Legs||EN:Weighted Step-ups|DE:None
+1804|Legs|none (bodyweight exercise)|EN:ankle dorsiflexion rocks|DE:Wippen in die Sprunggelenk-Dorsalflexion
+1947|Legs|Dumbbell|EN:dumbbell snatch|DE:Kurzhantel-Reißen (Dumbbell Snatch)
+1612|Legs|Kettlebell|EN:kettlebell sumo deadlift|DE:Sumo-Kreuzheben mit Kettlebell
+1613|Legs|Resistance band|EN:rubber band glute kickback|DE:Glute Kickback mit Widerstandsband
+1680|Legs|Bench|EN:seated figure four|DE:Figur-Vier-Dehnung im Sitzen
+1754|Shoulders|Dumbbell|EN:45° lateral raises|DE:None
+2533|Shoulders|Pull-up bar|EN:Arch Hang|DE:None
+20|Shoulders|Dumbbell|EN:Arnold Shoulder Press|DE:Arnold Press
+1826|Shoulders|Resistance band|EN:Band pull-apart with external rotation|DE:Band Pull-Apart mit Außenrotation
+2622|Shoulders|Resistance band|EN:Banded Front Raise|DE:None
+1838|Shoulders|Resistance band|EN:Banded Shoulder Drills|DE:Schulterübungen mit Band
+1638|Shoulders|Dumbbell|EN:Barbell Clean and press|DE:Umsetzen und Drücken mit der Langhantel
+1925|Shoulders|Barbell|EN:Barbell Silverback Shrug|DE:Langhantel-Silverback-Shrug
+1807|Shoulders|Cable machine|EN:Behind the Back Cable Lateral Raise|DE:Seitheben am Kabelzug hinter dem Rücken
+79|Shoulders|Dumbbell|EN:Bent High Pulls|DE:Vorgebeugtes High Pull
+82|Shoulders|Bench,Dumbbell|EN:Bent-over Lateral Raises|DE:Vorgebeugtes Seitheben
+2621|Shoulders|none (bodyweight exercise)|EN:Box Handstand Push-up|DE:None
+915|Shoulders||EN:Bus Drivers|DE:None
+1710|Shoulders|Bench|EN:Butchers Block Stretch|DE:Butcher's Block Dehnung
+139|Shoulders||EN:Butterfly Reverse|DE:Butterfly Reverse
+2703|Shoulders||EN:Butterfly Reverse (Custom)|DE:None
+142|Shoulders|Cable machine|EN:Cable External Rotation|DE:Außenrotation am Kabelzug
+1745|Shoulders|Cable machine|EN:Cable Front Raise with a small bar|DE:Frontheben am Kabelzug mit kurzer Stange
+1378|Shoulders|Cable machine|EN:Cable Lateral Raises (Single Arm)|DE:Seitheben am Kabelzug (einarmig)
+822|Shoulders|Cable machine|EN:Cable Rear Delt Fly|DE:Reverse Butterfly am Kabel
+1936|Shoulders|Cable machine|EN:Cable Rear-Delt Fly (single arm)|DE:Reverse Butterfly am Kabel (einarmig)
+1472|Shoulders|Cable machine|EN:Cable Shrug-In|DE:None
+1774|Shoulders|none (bodyweight exercise)|EN:Chair dips|DE:Dips am Stuhl
+1825|Shoulders|Bench,Dumbbell|EN:Chest-Supported Rear Delt Raise|DE:Reverse Flys für die hintere Schulter mit Brustauflage
+1446|Shoulders|Barbell|EN:Clean and Jerk OL|DE:None
+1901|Shoulders|Barbell|EN:Clean and Press|DE:Umsetzen und Stoßen
+2685|Shoulders|none (bodyweight exercise)|EN:Cross-Body Stretch|DE:Cross-Body Stretch
+1536|Shoulders|none (bodyweight exercise)|EN:Delt Stretch|DE:None
+1556|Shoulders|Dumbbell|EN:Devil’s Press|DE:Devil's Press
+193|Shoulders|Bench|EN:Diagonal Shoulder Press|DE:Diagonales Schulterdrücken
+1504|Shoulders|Dumbbell|EN:Dumbbell Bradford press|DE:Bradford-Drücken mit Kurzhanteln
+2724|Shoulders|Dumbbell|EN:Dumbbell Lateral Raise (Custom)|DE:None
+1602|Shoulders|Dumbbell|EN:Dumbbell Scaption|DE:Kurzhantel-Scaption
+1429|Shoulders|Dumbbell|EN:Dumbbell Shoulder Rotations|DE:Schulterrotationen mit Kurzhantel
+1227|Shoulders|Dumbbell|EN:Dumbbell rear delt row|DE:Kurzhantel-Rudern für die hintere Schulter
+1835|Shoulders|Barbell|EN:External Rotation Stretch|DE:Dehnung mit Außenrotation
+1920|Shoulders|none (bodyweight exercise)|EN:Extreme Shoulder Stretch|DE:None
+222|Shoulders|Cable machine|EN:Facepull|DE:Face Pulls
+2694|Shoulders||EN:Feet-assisted Straight-bar Support|DE:None
+1833|Shoulders||EN:Floor Glider Hamstring Curls|DE:Beinbeuger am Boden mit Glidern
+1731|Shoulders|Cable machine|EN:Front Raise (Cable)|DE:None
+256|Shoulders|Barbell,Dumbbell|EN:Front Raises|DE:Frontheben am Kabel
+254|Shoulders||EN:Front Raises with Plates|DE:Frontheben Mit Scheibe
+1516|Shoulders||EN:Handstand|DE:Handstand
+282|Shoulders|none (bodyweight exercise)|EN:Handstand Pushup|DE:Handstand-Liegestütz
+1007|Shoulders|none (bodyweight exercise)|EN:Head turns|DE:Kopf drehen
+289|Shoulders||EN:High Pull|DE:High Pull
+1882|Shoulders|Cable machine|EN:High-Cable Lateral Raise|DE:Seitheben am hohen Kabelzug
+1080|Shoulders||EN:Hindu Pushups|DE:Hindu-Liegestütze
+1712|Shoulders|none (bodyweight exercise)|EN:Horizontal Shoulder Flexion Stretch|DE:Dehnung der horizontalen Schulterflexion
+1879|Shoulders|Dumbbell|EN:Incline DB Y-Raise|DE:Y-Raise mit Kurzhanteln auf der Schrägbank
+2721|Shoulders|Dumbbell|EN:Incline DB Y-Raise (Custom)|DE:None
+1441|Shoulders|Dumbbell|EN:Incline OHP DB|DE:Schrägbank-Schulterdrücken mit Kurzhanteln
+1914|Shoulders||EN:Isometria alle parallele|DE:Isometrisches Halten am Barren
+1445|Shoulders|Barbell|EN:Jerk OL|DE:Jerk (Stoßen)
+1442|Shoulders|Dumbbell|EN:Kreis Press DB|DE:Kreis-Press mit Kurzhanteln
+346|Shoulders|Barbell|EN:Landmine press|DE:Landmine-Press, Einarmig
+2538|Shoulders|Dumbbell|EN:Lateral Raise Isometric|DE:None
+348|Shoulders|Dumbbell|EN:Lateral Raises|DE:Seitheben KH
+349|Shoulders|Cable machine|EN:Lateral Rows on Cable, One Armed|DE:Seitheben am Kabel, Einarmig
+351|Shoulders|Dumbbell|EN:Lateral-to-Front Raises|DE:Seitheben zum Frontheben
+2624|Shoulders|Cable machine|EN:Lean-Away Cable Lateral Raise|DE:None
+1008|Shoulders|none (bodyweight exercise)|EN:Left neck stretch|DE:Linke Nackendehnung
+406|Shoulders|Dumbbell|EN:Lying Rotator Cuff Exercise|DE:Rotatorenmanschette im Liegen
+1654|Shoulders|Gym mat|EN:Machine Lateral Raise|DE:Seitheben an der Maschine
+1744|Shoulders||EN:Machine Side Lateral Raises|DE:Seitheben an der Maschine
+418|Shoulders|SZ-Bar|EN:Military Press mit SZ-Bar|DE:Military Press mit SZ-Stange
+1939|Shoulders||EN:Neck CARs|DE:None
+1893|Shoulders|Barbell|EN:Overhead Barbell Press|DE:Langhantel-Überkopfdrücken
+2537|Shoulders|Barbell|EN:Overhead Press Isometric|DE:None
+1775|Shoulders||EN:Pec deck rear delt fly|DE:Reverse Butterfly für die hintere Schulter
+1580|Shoulders|Barbell|EN:Perpendicular Unilateral Landmine Row|DE:Einarmiges Landmine-Rudern (senkrecht)
+2691|Shoulders|none (bodyweight exercise)|EN:Pike Hold (Floor)|DE:None
+1439|Shoulders|Barbell|EN:Pin OHP|DE:None
+2532|Shoulders|none (bodyweight exercise)|EN:Planche Lean Hold|DE:None
+1284|Shoulders|none (bodyweight exercise)|EN:Pseudo Planche Push-up|DE:Pseudo-Planche-Liegestütz
+1440|Shoulders|Barbell|EN:Push OHP|DE:Push Press
+478|Shoulders||EN:Push Press|DE:Push Press
+487|Shoulders|Dumbbell|EN:Rear Delt Raises|DE:Reverse Flys (hintere Schulter)
+1709|Shoulders|Cable machine|EN:Reverse Fly Standing|DE:Reverse Fly im Stehen
+1009|Shoulders|none (bodyweight exercise)|EN:Right neck stretch|DE:Rechte Nackendehnung
+918|Shoulders|Dumbbell|EN:Seated Dumbbell Side Lateral|DE:None
+2714|Shoulders|Dumbbell|EN:Seated Dumbbell Side Lateral (Custom)|DE:None
+1841|Shoulders|none (bodyweight exercise)|EN:Seated Shoulder Extension Stretch|DE:Sitzende Schulterextensions-Dehnung
+2523|Shoulders||EN:Serratus Wall Slide Stretch|DE:None
+1714|Shoulders|Dumbbell|EN:Shoulder Dumbbell Pendular Exercise|DE:Pendelübung für die Schulter mit Kurzhantel
+1729|Shoulders|Cable machine|EN:Shoulder External Rotation (Cable)|DE:Außenrotation der Schulter am Kabelzug
+1715|Shoulders|Dumbbell|EN:Shoulder External Rotation with Dumbbell|DE:Außenrotation der Schulter mit Kurzhantel
+2693|Shoulders|none (bodyweight exercise)|EN:Shoulder Flexion Wall Stretch|DE:None
+1728|Shoulders|Cable machine|EN:Shoulder Internal Rotation (Cable)|DE:Innenrotation der Schulter am Kabelzug
+566|Shoulders|Barbell|EN:Shoulder Press, Barbell|DE:Schulterdrücken LH
+567|Shoulders|Dumbbell|EN:Shoulder Press, Dumbbells|DE:Schulterdrücken KH
+543|Shoulders||EN:Shoulder Press, on Machine|DE:Schultermaschine
+2711|Shoulders||EN:Shoulder Press, on Machine (Custom)|DE:None
+569|Shoulders||EN:Shoulder Press, on Multi Press|DE:Frontdrücken MP
+1338|Shoulders|Dumbbell|EN:Shoulder Raise (Dumbbell)|DE:Schulterheben (Kurzhantel)
+1443|Shoulders|Dumbbell|EN:Shoulder Raise Side and Front DB|DE:Seitheben und Frontheben mit Kurzhanteln
+570|Shoulders|none (bodyweight exercise)|EN:Shoulder Shrug|DE:Schulterzucken
+1755|Shoulders|Cable machine|EN:Shoulder Y-pull cable|DE:None
+1081|Shoulders||EN:Shoulder dislocates|DE:Schulterdislokationen
+575|Shoulders||EN:Shrugs on Multipress|DE:Shrugs an der MP
+571|Shoulders|Barbell|EN:Shrugs, Barbells|DE:Shrugs LH
+572|Shoulders|Dumbbell|EN:Shrugs, Dumbbells|DE:Shrugs KH
+1753|Shoulders|Cable machine|EN:Side lateral raise - Back (Cable)|DE:None
+1752|Shoulders|Cable machine|EN:Side lateral raise - Front (Cable)|DE:None
+1582|Shoulders|Barbell,Bench,Dumbbell|EN:Side-laying interior rotation|DE:Innenrotation in Seitenlage
+578|Shoulders||EN:Side-lying External Rotation|DE:Außenrotation in Seitenlage
+1968|Shoulders|Dumbbell|EN:Single-arm dumbbell shoulder press|DE:Einarmiges Schulterdrücken mit Kurzhantel
+1711|Shoulders|none (bodyweight exercise)|EN:Sleeper Stretch|DE:Sleeper Stretch
+916|Shoulders|Incline bench|EN:Smith Press|DE:None
+599|Shoulders|Barbell|EN:Snatch|DE:Reißen (Snatch)
+1575|Shoulders|Barbell|EN:Standing Dowel Shoulder press|DE:None
+917|Shoulders|Cable machine,SZ-Bar|EN:Straight Bar Cable Front Raise|DE:None
+2766|Shoulders|none (bodyweight exercise)|EN:TRX/Rings Face Pull|DE:None
+2765|Shoulders|none (bodyweight exercise)|EN:TRX/Rings Y Raise|DE:None
+1581|Shoulders|Barbell,Bench,Dumbbell|EN:Trap press|DE:Trapez-Press
+1916|Shoulders|none (bodyweight exercise)|EN:Tuck planche|DE:None
+694|Shoulders|Dumbbell|EN:Upright Row w/ Dumbbells|DE:Aufrechtes Rudern mit Kurzhanteln
+693|Shoulders|SZ-Bar|EN:Upright Row, SZ-bar|DE:Rudern Aufrecht ß-Stange
+691|Shoulders||EN:Upright Row, on Multi Press|DE:Rudern Aufrecht MP
+1679|Shoulders||EN:Wall Angels|DE:Wall Angels
+711|Shoulders|none (bodyweight exercise)|EN:Wall Handstand|DE:Handstand Gegen Die Wand
+2454|Shoulders|none (bodyweight exercise)|EN:YTW Raises|DE:None
+1885|Shoulders|Dumbbell,Incline bench|EN:YTWL Exercise|DE:YTWL-Übung
+1795|Shoulders|Cable machine|EN:unilateral cross body cable pull down|DE:Einarmiger Cable Pulldown über Kreuz

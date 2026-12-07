@@ -1,0 +1,811 @@
+{
+ "version": 1,
+ "beschreibungen": [
+  {
+   "id": "liegestuetz",
+   "kurz": "Klassische Druckübung für Brust, Schultervorderseite und Trizeps, bei der der ganze Rumpf mitarbeitet.",
+   "ausgangsposition": "Hände etwas unterhalb der Schultern, Arme gestreckt. Körper bildet eine Linie von Kopf bis Ferse.",
+   "schritte": [
+    {
+     "text": "Spann Bauch und Gesäß fest an.",
+     "phase": "oben"
+    },
+    {
+     "text": "Senk die Brust kontrolliert ab, Ellbogen etwa 45° schräg nach hinten.",
+     "phase": "unten"
+    },
+    {
+     "text": "Stopp mit der Brust eine Faustbreite über dem Boden.",
+     "phase": "unten"
+    },
+    {
+     "text": "Drück dich kraftvoll zurück, bis die Arme gestreckt sind.",
+     "phase": "oben"
+    }
+   ],
+   "cues": [
+    "Körper bildet eine Linie.",
+    "Brust bis kurz über den Boden.",
+    "Und hoch drücken."
+   ],
+   "fehler": [
+    {
+     "titel": "Hüfte hängt durch",
+     "korrektur": "Bauch und Gesäß anspannen, Hüfte bleibt auf einer Linie mit Schultern und Fersen.",
+     "pose_fehler": "huefte-haengt"
+    },
+    {
+     "titel": "Ellbogen stehen weit ab",
+     "korrektur": "Hände etwas tiefer setzen, Ellbogen etwa 45° nach hinten führen.",
+     "pose_fehler": "ellbogen-90"
+    },
+    {
+     "titel": "Kopf sackt nach vorn",
+     "korrektur": "Blick auf einen Punkt knapp vor den Händen, Nacken lang."
+    }
+   ],
+   "atmung": "Beim Absenken einatmen, beim Hochdrücken ausatmen.",
+   "tempo": {
+    "art": "wdh",
+    "exz": 2,
+    "halt_exz": 0,
+    "kon": 1,
+    "halt_kon": 0,
+    "text": "2 s ab, ohne Pause kraftvoll hoch."
+   },
+   "tipps": {
+    "einsteiger": {
+     "text": "Leg die Knie ab oder stütz die Hände erhöht ab. Oder übe zuerst das langsame Absenken.",
+     "progression": [
+      "liegestuetz-negativ"
+     ],
+     "anpassungen": [
+      "knie",
+      "erhoeht"
+     ]
+    },
+    "profi": {
+     "text": "Heb die Füße an oder rück die Hände enger zusammen. Zusätzlich: 1 s Pause unten.",
+     "progression": [
+      "liegestuetz-fuesse-erhoeht",
+      "liegestuetz-diamant"
+     ],
+     "anpassungen": []
+    }
+   },
+   "sicherheit": "kraft"
+  },
+  {
+   "id": "latzug-breit",
+   "kurz": "Zugübung für die breiten Rückenmuskeln, die auch Schulterblätter und Bizeps fordert.",
+   "ausgangsposition": "Greif die Stange im Obergriff, etwa anderthalbmal schulterbreit. Oberschenkel unter dem Polster, Brust offen, Arme fast gestreckt.",
+   "schritte": [
+    {
+     "text": "Zieh die Schultern erst nach unten, weg von den Ohren.",
+     "phase": "oben"
+    },
+    {
+     "text": "Zieh die Stange vor dem Gesicht zur oberen Brust.",
+     "phase": "unten"
+    },
+    {
+     "text": "Führ die Ellbogen dabei nach unten zu den Rippen.",
+     "phase": "unten"
+    },
+    {
+     "text": "Lehn dich dabei nur leicht zurück.",
+     "phase": "unten"
+    },
+    {
+     "text": "Lass die Stange kontrolliert nach oben, bis die Arme fast gestreckt sind.",
+     "phase": "oben"
+    }
+   ],
+   "cues": [
+    "Schultern nach unten ziehen.",
+    "Ellbogen zu den Rippen.",
+    "Langsam zurück."
+   ],
+   "fehler": [
+    {
+     "titel": "Schwung aus dem Oberkörper",
+     "korrektur": "Lehn dich nur 10–20° zurück, Oberkörper bleibt ruhig.",
+     "pose_fehler": "schwung"
+    },
+    {
+     "titel": "Stange hinter dem Kopf",
+     "korrektur": "Zieh die Stange immer vor dem Gesicht zur Brust."
+    },
+    {
+     "titel": "Schultern hochgezogen",
+     "korrektur": "Senk die Schultern vor jedem Zug, Nacken bleibt lang."
+    }
+   ],
+   "atmung": "Beim Ziehen ausatmen, beim Zurückführen einatmen.",
+   "tempo": {
+    "art": "wdh",
+    "exz": 3,
+    "halt_exz": 0,
+    "kon": 2,
+    "halt_kon": 1,
+    "text": "2 s ziehen, 1 s halten, 3 s zurück."
+   },
+   "tipps": {
+    "einsteiger": {
+     "text": "Greif enger im Neutralgriff und zieh nur bis zum Kinn.",
+     "progression": [],
+     "anpassungen": [
+      "neutral-eng"
+     ]
+    },
+    "profi": {
+     "text": "Halte unten 1–2 s die Spannung und führ langsam zurück.",
+     "progression": [],
+     "anpassungen": []
+    }
+   },
+   "sicherheit": "kraft"
+  },
+  {
+   "id": "kh-bankdruecken",
+   "kurz": "Drückübung für Brust, Schultervorderseite und Trizeps mit freiem Bewegungsweg der Hanteln.",
+   "ausgangsposition": "Leg dich mit Rücken und Kopf auf die Bank, Füße fest am Boden. Hanteln über den Schultern, Arme fast gestreckt.",
+   "schritte": [
+    {
+     "text": "Zieh die Schulterblätter zusammen und drück sie in die Bank.",
+     "phase": "oben"
+    },
+    {
+     "text": "Senk die Hanteln seitlich zur Brust, Ellbogen 45–60° vom Körper.",
+     "phase": "unten"
+    },
+    {
+     "text": "Halt die Unterarme dabei senkrecht.",
+     "phase": "unten"
+    },
+    {
+     "text": "Drück die Hanteln auf einer Linie nach oben.",
+     "phase": "oben"
+    }
+   ],
+   "cues": [
+    "Schulterblätter zusammen.",
+    "Langsam zur Brust.",
+    "Drück hoch."
+   ],
+   "fehler": [
+    {
+     "titel": "Ellbogen weit abgespreizt",
+     "korrektur": "Führ die Ellbogen etwa 45–60° schräg vom Körper weg, nicht seitlich auf Schulterhöhe.",
+     "pose_fehler": "ellbogen-90"
+    },
+    {
+     "titel": "Rücken wölbt sich stark",
+     "korrektur": "Füße fest am Boden, Schulterblätter und Gesäß bleiben auf der Bank."
+    },
+    {
+     "titel": "Hanteln driften nach vorn",
+     "korrektur": "Drück sie senkrecht über die Schultern, nicht zum Gesicht."
+    }
+   ],
+   "atmung": "Beim Absenken einatmen, beim Drücken ausatmen.",
+   "tempo": {
+    "art": "wdh",
+    "exz": 3,
+    "halt_exz": 0,
+    "kon": 1,
+    "halt_kon": 0,
+    "text": "3 s ab, kraftvoll hoch."
+   },
+   "tipps": {
+    "einsteiger": {
+     "text": "Nimm Neutralgriff, Ellbogen dicht am Körper, oder liege auf einer leichten Schrägbank.",
+     "progression": [],
+     "anpassungen": [
+      "neutral",
+      "schraeg-30"
+     ]
+    },
+    "profi": {
+     "text": "Pausiere 1 s unten, bevor du hochdrückst.",
+     "progression": [],
+     "anpassungen": []
+    }
+   },
+   "sicherheit": "kraft-frei"
+  },
+  {
+   "id": "kh-rdl",
+   "kurz": "Kreuzheben mit leicht gebeugten Knien trainiert Gesäß und Beinrückseite und lehrt die Hüftbeuge.",
+   "ausgangsposition": "Stell dich hüftbreit hin, Knie leicht gebeugt. Hanteln vor den Oberschenkeln, Schultern zurück, Rücken gerade.",
+   "schritte": [
+    {
+     "text": "Schieb die Hüfte weit nach hinten, als wolltest du dich anlehnen.",
+     "phase": "stand"
+    },
+    {
+     "text": "Senk die Hanteln eng am Bein, so tief der Rücken gerade bleibt.",
+     "phase": "unten"
+    },
+    {
+     "text": "Halt den Rücken dabei gerade, Blick zum Boden vor dir.",
+     "phase": "unten"
+    },
+    {
+     "text": "Schieb die Hüfte nach vorn und richte dich auf.",
+     "phase": "stand"
+    }
+   ],
+   "cues": [
+    "Hüfte nach hinten schieben.",
+    "Hanteln eng am Bein.",
+    "Hüfte nach vorn, aufrichten."
+   ],
+   "fehler": [
+    {
+     "titel": "Runder Rücken",
+     "korrektur": "Geh nur so tief, wie der Rücken gerade bleibt.",
+     "pose_fehler": "runder-ruecken"
+    },
+    {
+     "titel": "Knie beugen zu stark",
+     "korrektur": "Knie bleiben leicht gebeugt, die Hüfte macht die Bewegung."
+    },
+    {
+     "titel": "Hanteln weit vom Körper",
+     "korrektur": "Führ die Hanteln eng am Bein, über dem Mittelfuß."
+    }
+   ],
+   "atmung": "Beim Absenken einatmen, beim Aufrichten ausatmen.",
+   "tempo": {
+    "art": "wdh",
+    "exz": 3,
+    "halt_exz": 1,
+    "kon": 1,
+    "halt_kon": 0,
+    "text": "3 s ab, 1 s unten, kräftig aufrichten."
+   },
+   "tipps": {
+    "einsteiger": {
+     "text": "Senk die Hanteln nur bis knapp über die Knie.",
+     "progression": [],
+     "anpassungen": [
+      "rom-knie"
+     ]
+    },
+    "profi": {
+     "text": "Halt unten 2 s und steig langsamer auf.",
+     "progression": [],
+     "anpassungen": []
+    }
+   },
+   "sicherheit": "kraft-frei"
+  },
+  {
+   "id": "kh-seitheben",
+   "kurz": "Isolationsübung für die seitliche Schulter, die die Schultern breiter wirken lässt.",
+   "ausgangsposition": "Steh aufrecht, Hanteln seitlich neben den Oberschenkeln. Ellbogen leicht gebeugt, Schultern entspannt.",
+   "schritte": [
+    {
+     "text": "Heb die Arme seitlich und leicht nach vorn an.",
+     "phase": "unten"
+    },
+    {
+     "text": "Lass die Ellbogen führen, die Hände bleiben auf Ellbogenhöhe.",
+     "phase": "oben"
+    },
+    {
+     "text": "Stopp auf Schulterhöhe, die Schultern bleiben unten.",
+     "phase": "oben"
+    },
+    {
+     "text": "Senk die Hanteln langsam zurück.",
+     "phase": "unten"
+    }
+   ],
+   "cues": [
+    "Ellbogen führen.",
+    "Nur bis Schulterhöhe."
+   ],
+   "fehler": [
+    {
+     "titel": "Arme über Schulterhöhe",
+     "korrektur": "Heb nur bis Schulterhöhe, Schultern bleiben unten.",
+     "pose_fehler": "zu-hoch"
+    },
+    {
+     "titel": "Schwung aus dem Körper",
+     "korrektur": "Nimm weniger Gewicht, der Oberkörper bleibt ruhig."
+    },
+    {
+     "titel": "Hände höher als Ellbogen",
+     "korrektur": "Der Ellbogen führt, die Hand bleibt auf gleicher Höhe."
+    }
+   ],
+   "atmung": "Beim Heben ausatmen, beim Senken einatmen.",
+   "tempo": {
+    "art": "wdh",
+    "exz": 3,
+    "halt_exz": 0,
+    "kon": 2,
+    "halt_kon": 1,
+    "text": "2 s heben, 1 s halten, 3 s senken."
+   },
+   "tipps": {
+    "einsteiger": {
+     "text": "Heb nur bis knapp unter Schulterhöhe.",
+     "progression": [],
+     "anpassungen": [
+      "schulterhoehe"
+     ]
+    },
+    "profi": {
+     "text": "Halt oben 2 s oder nimm eine Pause auf halber Höhe.",
+     "progression": [],
+     "anpassungen": []
+    }
+   },
+   "sicherheit": "kraft-frei"
+  },
+  {
+   "id": "kabel-rudern-sitzend",
+   "kurz": "Zugübung für den mittleren Rücken und die Schulterblätter, geführt am Kabelzug.",
+   "ausgangsposition": "Setz dich aufrecht, Füße fest an der Platte, Knie leicht gebeugt. Greif den V-Griff, Arme gestreckt, Oberkörper leicht vorgeneigt.",
+   "schritte": [
+    {
+     "text": "Halt den Rücken gerade, Arme gestreckt, Oberkörper leicht vorgeneigt.",
+     "phase": "vorn"
+    },
+    {
+     "text": "Richte den Oberkörper auf, die Arme bleiben noch gestreckt.",
+     "phase": "aufrecht"
+    },
+    {
+     "text": "Zieh den Griff zum Oberbauch, Ellbogen eng am Körper.",
+     "phase": "hinten"
+    },
+    {
+     "text": "Zieh die Schulterblätter am Ende zusammen und halte kurz.",
+     "phase": "hinten"
+    },
+    {
+     "text": "Streck zuerst die Arme, dann neig den Oberkörper vor.",
+     "phase": "zurueck"
+    }
+   ],
+   "cues": [
+    "Brust raus.",
+    "Schulterblätter zusammen.",
+    "Halten, dann langsam zurück."
+   ],
+   "fehler": [
+    {
+     "titel": "Runder Rücken beim Vorlehnen",
+     "korrektur": "Lehn dich aus der Hüfte vor, der Rücken bleibt gerade.",
+     "pose_fehler": "runder-ruecken"
+    },
+    {
+     "titel": "Oberkörper schwingt",
+     "korrektur": "Nimm weniger Gewicht, der Oberkörper bleibt fast aufrecht."
+    },
+    {
+     "titel": "Schultern ziehen zu den Ohren",
+     "korrektur": "Senk die Schultern, bevor du ziehst."
+    }
+   ],
+   "atmung": "Beim Ziehen ausatmen, beim Zurückführen einatmen.",
+   "tempo": {
+    "art": "wdh",
+    "exz": 2,
+    "halt_exz": 0,
+    "kon": 1,
+    "halt_kon": 1,
+    "text": "1 s ziehen, 1 s halten, 2 s zurück."
+   },
+   "tipps": {
+    "einsteiger": {
+     "text": "Wähle ein leichtes Gewicht und halte nur kurz.",
+     "progression": [],
+     "anpassungen": []
+    },
+    "profi": {
+     "text": "Halt hinten 2 s und führ langsam zurück.",
+     "progression": [],
+     "anpassungen": []
+    }
+   },
+   "sicherheit": "kraft"
+  },
+  {
+   "id": "beinpresse",
+   "kurz": "Beinübung an der Maschine für Oberschenkelvorderseite, Gesäß und Beinrückseite mit gestütztem Rücken.",
+   "ausgangsposition": "Lehn Rücken und Kopf ans Polster. Füße hüftbreit auf die Platte, Knie fast gestreckt, nicht durchgedrückt.",
+   "schritte": [
+    {
+     "text": "Löse die Sicherung und halte die Griffe.",
+     "phase": "gestreckt"
+    },
+    {
+     "text": "Senk die Platte kontrolliert, bis die Knie rechtwinklig gebeugt sind.",
+     "phase": "gebeugt"
+    },
+    {
+     "text": "Halt dabei das Becken am Polster, Knie zeigen über die Zehen.",
+     "phase": "gebeugt"
+    },
+    {
+     "text": "Drück die Platte durch die ganze Sohle zurück.",
+     "phase": "gestreckt"
+    }
+   ],
+   "cues": [
+    "Rücken bleibt am Polster.",
+    "Knie über die Zehen.",
+    "Durch die ganze Sohle drücken."
+   ],
+   "fehler": [
+    {
+     "titel": "Knie fallen nach innen",
+     "korrektur": "Knie zeigen über den 2. und 3. Zeh, nicht nach innen.",
+     "pose_fehler": "knie-innen"
+    },
+    {
+     "titel": "Becken hebt ab",
+     "korrektur": "Geh nur so tief, dass das Becken am Polster bleibt."
+    },
+    {
+     "titel": "Knie ganz durchgedrückt",
+     "korrektur": "Stopp oben mit leicht gebeugten Knien."
+    }
+   ],
+   "atmung": "Beim Absenken einatmen, beim Drücken ausatmen.",
+   "tempo": {
+    "art": "wdh",
+    "exz": 3,
+    "halt_exz": 0,
+    "kon": 2,
+    "halt_kon": 0,
+    "text": "3 s ab, 2 s hoch, ohne Pause oben."
+   },
+   "tipps": {
+    "einsteiger": {
+     "text": "Begrenz den Weg auf etwa 90° Kniewinkel und nimm weniger Gewicht.",
+     "progression": [],
+     "anpassungen": [
+      "rom-90",
+      "leichter"
+     ]
+    },
+    "profi": {
+     "text": "Halt unten 1 s und steigere das Gewicht schrittweise.",
+     "progression": [],
+     "anpassungen": []
+    }
+   },
+   "sicherheit": "kraft"
+  },
+  {
+   "id": "crunch",
+   "kurz": "Grundübung für die gerade Bauchmuskulatur im Liegen, mit kurzem Bewegungsweg.",
+   "ausgangsposition": "Leg dich auf den Rücken, Knie gebeugt, Füße flach am Boden. Fingerspitzen an den Schläfen, Ellbogen offen.",
+   "schritte": [
+    {
+     "text": "Atme aus und roll Schultern und oberen Rücken ein.",
+     "phase": "unten"
+    },
+    {
+     "text": "Heb sie vom Boden, der untere Rücken bleibt liegen.",
+     "phase": "oben"
+    },
+    {
+     "text": "Halt das Kinn eine Faustbreite von der Brust.",
+     "phase": "oben"
+    },
+    {
+     "text": "Roll Wirbel für Wirbel langsam wieder ab.",
+     "phase": "unten"
+    }
+   ],
+   "cues": [
+    "Ausatmen und einrollen.",
+    "Hände stützen nur."
+   ],
+   "fehler": [
+    {
+     "titel": "Am Kopf ziehen",
+     "korrektur": "Hände stützen nur, die Kraft kommt aus dem Bauch.",
+     "pose_fehler": "nacken-ziehen"
+    },
+    {
+     "titel": "Mit Schwung hochschnellen",
+     "korrektur": "Roll langsam ein, nimm dir 2 s für den Weg hoch."
+    },
+    {
+     "titel": "Zu weit aufsetzen",
+     "korrektur": "Heb nur die Schulterblätter, der untere Rücken bleibt am Boden."
+    }
+   ],
+   "atmung": "Beim Einrollen ausatmen, beim Abrollen einatmen.",
+   "tempo": {
+    "art": "wdh",
+    "exz": 2,
+    "halt_exz": 0,
+    "kon": 1,
+    "halt_kon": 1,
+    "text": "1 s hoch, 1 s halten, 2 s ab."
+   },
+   "tipps": {
+    "einsteiger": {
+     "text": "Heb nur die Schulterblätter an, Hände stützen den Kopf.",
+     "progression": [],
+     "anpassungen": [
+      "klein",
+      "kopf-stuetzen"
+     ]
+    },
+    "profi": {
+     "text": "Wechsle zum Sit-up mit größerem Weg.",
+     "progression": [
+      "sit-up"
+     ],
+     "anpassungen": []
+    }
+   },
+   "sicherheit": "kraft"
+  },
+  {
+   "id": "glute-bridge",
+   "kurz": "Basisübung für das Gesäß in Rückenlage, ohne Gerät und gut für den Einstieg.",
+   "ausgangsposition": "Leg dich auf den Rücken, Knie gebeugt, Füße hüftbreit flach am Boden. Arme liegen seitlich.",
+   "schritte": [
+    {
+     "text": "Drück die Fersen in den Boden.",
+     "phase": "unten"
+    },
+    {
+     "text": "Heb das Becken, bis Knie, Hüfte und Schultern eine Linie bilden.",
+     "phase": "oben"
+    },
+    {
+     "text": "Spann das Gesäß oben fest an und halte kurz.",
+     "phase": "oben"
+    },
+    {
+     "text": "Senk das Becken langsam zurück zum Boden.",
+     "phase": "unten"
+    }
+   ],
+   "cues": [
+    "Durch die Fersen drücken.",
+    "Gesäß fest anspannen."
+   ],
+   "fehler": [
+    {
+     "titel": "Knie fallen nach innen",
+     "korrektur": "Knie bleiben über den Füßen, leicht nach außen.",
+     "pose_fehler": "knie-innen"
+    },
+    {
+     "titel": "Hohlkreuz oben",
+     "korrektur": "Rippen unten lassen, nur bis zur geraden Linie heben."
+    },
+    {
+     "titel": "Gewicht auf den Zehen",
+     "korrektur": "Drück bewusst durch die Fersen."
+    }
+   ],
+   "atmung": "Beim Anheben ausatmen, beim Senken einatmen.",
+   "tempo": {
+    "art": "wdh",
+    "exz": 2,
+    "halt_exz": 0,
+    "kon": 1,
+    "halt_kon": 2,
+    "text": "1 s hoch, 2 s oben halten, 2 s ab."
+   },
+   "tipps": {
+    "einsteiger": {
+     "text": "Heb das Becken nur halb an und halte kurz.",
+     "progression": [],
+     "anpassungen": [
+      "rom-teil"
+     ]
+    },
+    "profi": {
+     "text": "Probier Glute Bridge im Marschieren oder Hip Thrust.",
+     "progression": [
+      "glute-bridge-marsch",
+      "hip-thrust"
+     ],
+     "anpassungen": []
+    }
+   },
+   "sicherheit": "kraft"
+  },
+  {
+   "id": "plank",
+   "kurz": "Haltübung für den ganzen Rumpf: Bauch, Gesäß und Schultern halten den Körper gerade.",
+   "ausgangsposition": "Stütz dich auf die Unterarme, Ellbogen unter den Schultern. Füße hüftbreit auf den Zehen.",
+   "schritte": [
+    {
+     "text": "Spann Bauch und Gesäß fest an.",
+     "phase": "halten"
+    },
+    {
+     "text": "Bring den Körper in eine Linie von Kopf bis Ferse.",
+     "phase": "halten"
+    },
+    {
+     "text": "Blick zum Boden, Nacken lang.",
+     "phase": "halten"
+    },
+    {
+     "text": "Halt die Position und atme ruhig weiter.",
+     "phase": "halten2"
+    }
+   ],
+   "cues": [
+    "Bauch fest, Körper gerade.",
+    "Ruhig weiteratmen."
+   ],
+   "fehler": [
+    {
+     "titel": "Hüfte hängt durch",
+     "korrektur": "Bauch und Gesäß anspannen, Hüfte bleibt auf einer Linie mit Schultern und Fersen.",
+     "pose_fehler": "huefte-haengt"
+    },
+    {
+     "titel": "Gesäß ragt nach oben",
+     "korrektur": "Senk die Hüfte, bis Schultern, Hüfte und Fersen eine Linie bilden."
+    },
+    {
+     "titel": "Atem anhalten",
+     "korrektur": "Atme ruhig weiter, zähl dabei die Sekunden."
+    }
+   ],
+   "atmung": "Ruhig und gleichmäßig weiteratmen, nicht anhalten.",
+   "tempo": {
+    "art": "halten",
+    "halten_s": [
+     20,
+     60
+    ],
+    "seiten": 1,
+    "text": "20–60 s halten, mit sauberer Haltung beenden."
+   },
+   "tipps": {
+    "einsteiger": {
+     "text": "Leg die Knie ab oder stütz die Unterarme erhöht ab. Halt 20–30 s.",
+     "progression": [],
+     "anpassungen": [
+      "knie",
+      "erhoeht",
+      "kurz"
+     ]
+    },
+    "profi": {
+     "text": "Wechsle zu Plank mit Schultertippen.",
+     "progression": [
+      "plank-schultertippen"
+     ],
+     "anpassungen": []
+    }
+   },
+   "sicherheit": "kraft"
+  },
+  {
+   "id": "hueftbeuger-dehnung-kniend",
+   "kurz": "Dehnt die Vorderseite der Hüfte, die im Sitzen oft verkürzt ist.",
+   "ausgangsposition": "Geh in den Halbkniestand, ein Knie auf dem Boden, das andere Bein vorn. Oberkörper aufrecht, Hände an der Hüfte.",
+   "schritte": [
+    {
+     "text": "Kipp das Becken leicht nach hinten, Gesäß spannt an."
+    },
+    {
+     "text": "Schieb die Hüfte langsam nach vorn, bis du vorn im Hüftbereich einen Zug spürst."
+    },
+    {
+     "text": "Halt den Oberkörper aufrecht, Rippen unten, kein Hohlkreuz."
+    },
+    {
+     "text": "Halt die Position, dann wechsle die Seite."
+    }
+   ],
+   "cues": [
+    "Becken kippen, Gesäß fest.",
+    "Rippen unten, Oberkörper aufrecht."
+   ],
+   "fehler": [
+    {
+     "titel": "Hohlkreuz",
+     "korrektur": "Spann das Gesäß an und kipp das Becken nach hinten."
+    },
+    {
+     "titel": "Oberkörper lehnt nach vorn",
+     "korrektur": "Richte dich auf, Schultern über der Hüfte."
+    },
+    {
+     "titel": "Knie kippt nach innen",
+     "korrektur": "Vorderes Knie zeigt über die Zehen."
+    }
+   ],
+   "atmung": "Ruhig weiteratmen, beim Ausatmen etwas weiter nach vorn.",
+   "tempo": {
+    "art": "halten",
+    "halten_s": [
+     30,
+     45
+    ],
+    "seiten": 2,
+    "text": "30–45 s halten, dann die Seite wechseln."
+   },
+   "tipps": {
+    "einsteiger": {
+     "text": "Leg ein dickes Polster unter das hintere Knie.",
+     "progression": [],
+     "anpassungen": [
+      "polster"
+     ]
+    },
+    "profi": null
+   },
+   "sicherheit": "dehnen"
+  },
+  {
+   "id": "laufband-joggen",
+   "kurz": "Ausdauerlauf auf dem Laufband, gut dosierbar bei Tempo und Steigung.",
+   "ausgangsposition": "Stell die Füße auf die Seitenflächen, starte das Band langsam und steig erst bei laufendem Band auf.",
+   "schritte": [
+    {
+     "text": "Lauf dich 5 Minuten im lockeren Tempo ein."
+    },
+    {
+     "text": "Steigere das Tempo auf eine Stufe, bei der du noch sprechen kannst."
+    },
+    {
+     "text": "Halt den Oberkörper aufrecht, Blick geradeaus, Schultern locker."
+    },
+    {
+     "text": "Setz die Füße unter dem Körper auf, nicht weit davor."
+    },
+    {
+     "text": "Reduziere das Tempo am Ende und geh 3–5 Minuten aus."
+    }
+   ],
+   "cues": [
+    "Aufrecht, Schultern locker.",
+    "Kurze, leichte Schritte."
+   ],
+   "fehler": [
+    {
+     "titel": "Zu große Schritte",
+     "korrektur": "Mach kürzere, schnellere Schritte, Füße landen unter dem Körper."
+    },
+    {
+     "titel": "Am Geländer festhalten",
+     "korrektur": "Lass die Arme locker schwingen, nimm das Tempo zurück."
+    },
+    {
+     "titel": "Zu schnell gestartet",
+     "korrektur": "Starte langsam, finde ein Tempo, bei dem du sprechen kannst."
+    }
+   ],
+   "atmung": "Atme gleichmäßig im Rhythmus der Schritte, ohne zu pressen.",
+   "tempo": {
+    "art": "dauer",
+    "text": "20–40 Min. im Sprechtempo, dann nach Gefühl steigern."
+   },
+   "tipps": {
+    "einsteiger": {
+     "text": "Beginn mit zügigem Gehen und wechsle zwischen Gehen und Laufen.",
+     "progression": [
+      "laufband-gehen"
+     ],
+     "anpassungen": []
+    },
+    "profi": null
+   },
+   "sicherheit": "cardio"
+  }
+ ]
+}

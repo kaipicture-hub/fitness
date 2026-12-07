@@ -1,0 +1,7 @@
+{
+ "schema_version": 3,
+ "anzahl": 702,
+ "quelle": "data/parts/*.json",
+ "erzeugt_von": "data/merge.py",
+ "belastung_geprueft": 702
+}

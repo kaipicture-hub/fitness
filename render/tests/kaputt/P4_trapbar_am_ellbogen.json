@@ -1,0 +1,309 @@
+{
+  "id": "trap-bar-kreuzheben",
+  "version": 2,
+  "views": [
+    {
+      "id": "seite",
+      "cam": "side",
+      "yaw": 12,
+      "titel": "Seite"
+    },
+    {
+      "id": "front",
+      "cam": "front",
+      "pitch": 6,
+      "titel": "Front"
+    }
+  ],
+  "props": [
+    {
+      "type": "floor",
+      "cx": 0,
+      "w": 230,
+      "d": 140
+    },
+    {
+      "type": "trapbar",
+      "x": 0,
+      "griff_y": 26.0,
+      "griff_z": 20.0,
+      "attach": "elbow_l"
+    }
+  ],
+  "keyframes": [
+    {
+      "name": "boden",
+      "pose": {
+        "root": [
+          -30,
+          48.0
+        ],
+        "trunk": 46.0,
+        "hip_l": 118,
+        "hip_abd_l": 4,
+        "knee_l": 100,
+        "ankle_l": 18,
+        "neck": -4,
+        "spine": 0,
+        "shoulder_l": 40,
+        "shoulder_plane_l": 28,
+        "elbow_l": 2
+      },
+      "fix": [
+        {
+          "point": "heel_l",
+          "at": [
+            -10,
+            0,
+            14
+          ]
+        },
+        {
+          "point": "ball_l",
+          "on": "floor"
+        },
+        {
+          "point": "root",
+          "at": [
+            -30,
+            48.0,
+            null
+          ]
+        },
+        {
+          "point": "grip_l",
+          "at": [
+            0,
+            26.0,
+            20.0
+          ]
+        }
+      ],
+      "free": [
+        "trunk",
+        "neck",
+        "leg",
+        "arm"
+      ],
+      "hold": 0.3,
+      "linear": [
+        {
+          "point": "grip_l",
+          "free": [
+            "arm"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "lockout",
+      "pose": {
+        "trunk": 0,
+        "hip_l": 0,
+        "knee_l": 3,
+        "spine": 0,
+        "neck": 0,
+        "shoulder_l": 4,
+        "shoulder_plane_l": 80,
+        "elbow_l": 2
+      },
+      "fix": [
+        {
+          "point": "heel_l",
+          "at": "keep"
+        },
+        {
+          "point": "ball_l",
+          "at": "keep"
+        },
+        {
+          "point": "grip_l",
+          "at": [
+            null,
+            78,
+            20.0
+          ]
+        }
+      ],
+      "free": [
+        "root",
+        "trunk",
+        "neck",
+        "leg",
+        "arm"
+      ],
+      "hold": 0.3
+    }
+  ],
+  "tempo": [
+    {
+      "dauer": 1.2,
+      "typ": "konzentrisch"
+    },
+    {
+      "dauer": 2.2,
+      "typ": "exzentrisch"
+    }
+  ],
+  "end_keyframe": "lockout",
+  "phasen": {
+    "boden": {
+      "titel": "Start",
+      "sr": "Hüfte tief, Brust offen, Rücken gerade, Arme gestreckt an den Seitengriffen."
+    },
+    "lockout": {
+      "titel": "Oben",
+      "sr": "Aufrecht, Knie und Hüfte gestreckt, Griffe an den Oberschenkeln."
+    }
+  },
+  "cues": [
+    {
+      "phase": "boden",
+      "offset": 0,
+      "text": "Brust raus, Rücken gerade.",
+      "wdh": "erste"
+    },
+    {
+      "phase": "lockout",
+      "offset": -0.3,
+      "text": "Hüfte nach vorn.",
+      "wdh": "erste"
+    }
+  ],
+  "pfeile": [
+    {
+      "point": "shoulder_l",
+      "von": "boden",
+      "nach": "lockout",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "views": [
+        "seite"
+      ]
+    }
+  ],
+  "fehler": [
+    {
+      "id": "runder-ruecken",
+      "titel": "Runder Rücken",
+      "text": "Rücken von Anfang an gerade, Brust offen.",
+      "marker": {
+        "point": "upper_back",
+        "r": 13,
+        "views": [
+          "seite"
+        ],
+        "kf": [
+          "boden"
+        ]
+      },
+      "keyframes": {
+        "boden": {
+          "pose": {
+            "spine": 32,
+            "neck": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "huefte-schiesst",
+      "titel": "Hüfte schießt hoch",
+      "text": "Hüfte und Schultern steigen gleichzeitig.",
+      "marker": {
+        "point": "root",
+        "r": 13,
+        "views": [
+          "seite"
+        ],
+        "kf": [
+          "boden"
+        ]
+      },
+      "keyframes": {
+        "boden": {
+          "pose": {
+            "trunk": 70,
+            "hip_l": 118,
+            "knee_l": 40,
+            "shoulder_l": 70
+          },
+          "fix": [
+            {
+              "point": "heel_l",
+              "at": [
+                -10,
+                0,
+                14
+              ]
+            },
+            {
+              "point": "ball_l",
+              "on": "floor"
+            },
+            {
+              "point": "grip_l",
+              "at": [
+                null,
+                31,
+                20.0
+              ]
+            }
+          ],
+          "free": [
+            "root",
+            "trunk",
+            "neck",
+            "leg",
+            "arm"
+          ]
+        }
+      }
+    },
+    {
+      "id": "stange-schwingt",
+      "titel": "Stange vor dem Körper",
+      "text": "Griffe bleiben auf Höhe der Mitte des Fußes.",
+      "marker": {
+        "point": "grip_l",
+        "r": 12,
+        "views": [
+          "seite"
+        ],
+        "kf": [
+          "boden"
+        ]
+      },
+      "keyframes": {
+        "boden": {
+          "linear": [],
+          "fix": [
+            {
+              "point": "heel_l",
+              "at": [
+                -10,
+                0,
+                14
+              ]
+            },
+            {
+              "point": "ball_l",
+              "on": "floor"
+            },
+            {
+              "point": "grip_l",
+              "at": [
+                17,
+                26.0,
+                20.0
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

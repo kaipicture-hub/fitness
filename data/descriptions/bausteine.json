@@ -1,0 +1,15 @@
+{
+ "version": 1,
+ "sicherheit": {
+  "kraft": "Wähle ein Gewicht, mit dem die Technik sauber bleibt. Bei Schmerz (nicht bei Muskelbrennen) brich die Übung ab.",
+  "kraft-frei": "Wähle ein Gewicht, mit dem die Technik sauber bleibt. Bei schweren Sätzen sichere dich ab oder trainiere mit Partner. Bei Schmerz brich ab.",
+  "dehnen": "Dehne bis zu einem deutlichen Zug, nie bis zum Schmerz. Wippe nicht, atme ruhig weiter.",
+  "sanft": "Beweg dich nur im angenehmen Bereich, ohne Gewicht und ohne Kraftaufwand bis zur Erschöpfung. Mach lieber kleine Bewegungen als große. Bei Schmerz, Kribbeln, Taubheit oder ausstrahlendem Schmerz hör auf.",
+  "cardio": "Steigere Tempo und Dauer langsam. Bei Schwindel, Brustschmerz oder Atemnot beende die Einheit und hol ärztlichen Rat ein.",
+  "balance": "Stell dich nahe an eine Wand, einen Stuhl oder Türrahmen, an dem du dich halten kannst. Räum Stolperfallen weg und steh auf rutschfestem Boden. Beginn mit kurzen Zeiten und steigere langsam. Verlierst du das Gleichgewicht, fang dich mit der Hand ab.",
+  "plyometrie": "Spring nur aufgewärmt und auf ebenem, rutschfestem Boden. Lande weich und federnd mit leicht gebeugten Knien. Bei Boxen wähle nur eine Höhe, die du sicher landest. Hör auf, sobald die Landungen schwer oder unsauber werden.",
+  "faszien": "Roll langsam und mit mäßigem Druck, nie bis zum Schmerz. Meide Gelenke und Knochenvorsprünge und atme ruhig weiter. Bei stechendem oder ausstrahlendem Schmerz hör auf.",
+  "olympisch": "Technik vor Gewicht: Lerne die Bewegung zuerst mit leichtem Gewicht oder Besenstiel. Sorge für freien Raum und festen Boden. Verlierst du die Kontrolle, lass das Gewicht vom Körper weg fallen oder setz es ab, statt es zu halten.",
+  "kopfueber": "Übe Handstand zuerst an einer Wand, mit freiem Raum und weichem Boden. Kippst du, roll dich seitlich ab, statt rückwärts durchzufallen. Bei Schwindel oder Druck im Kopf komm sofort herunter."
+ }
+}

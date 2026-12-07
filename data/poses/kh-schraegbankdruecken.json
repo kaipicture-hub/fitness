@@ -1,0 +1,583 @@
+{
+  "id": "kh-schraegbankdruecken",
+  "version": 2,
+  "views": [
+    {
+      "id": "seite",
+      "cam": "side",
+      "yaw": 12,
+      "titel": "Seite"
+    },
+    {
+      "id": "front",
+      "cam": "front",
+      "pitch": 58,
+      "titel": "Front (Fußende)"
+    }
+  ],
+  "props": [
+    {
+      "type": "floor",
+      "cx": 0,
+      "w": 230,
+      "d": 140
+    },
+    {
+      "type": "schraegbank",
+      "winkel": 30,
+      "pivot": [
+        26.0,
+        43.0
+      ],
+      "w": 30,
+      "lehne_laenge": 98,
+      "sitz_laenge": 34
+    },
+    {
+      "type": "dumbbell",
+      "attach": "grip_l",
+      "axis": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "type": "dumbbell",
+      "attach": "grip_r",
+      "axis": [
+        0,
+        0,
+        1
+      ]
+    }
+  ],
+  "keyframes": [
+    {
+      "name": "oben",
+      "pose": {
+        "root": [
+          10,
+          53
+        ],
+        "trunk": -60,
+        "hip_l": 30,
+        "hip_abd_l": 12,
+        "knee_l": 95,
+        "ankle_l": 0,
+        "neck": 0,
+        "shoulder_l": 111,
+        "shoulder_plane_l": -11,
+        "elbow_l": 6,
+        "wrist_l": 0
+      },
+      "fix": [
+        {
+          "point": "heel_l",
+          "at": [
+            62,
+            0,
+            null
+          ]
+        },
+        {
+          "point": "ball_l",
+          "on": "floor"
+        },
+        {
+          "segment": "uarm_l",
+          "dir": [
+            0.05,
+            1,
+            -0.04
+          ],
+          "weight": 0.6
+        },
+        {
+          "segment": "farm_l",
+          "dir": [
+            0,
+            1,
+            -0.06
+          ],
+          "weight": 0.6
+        },
+        {
+          "point": "upper_back",
+          "on": [
+            [
+              26.0,
+              43.0
+            ],
+            [
+              -56.27,
+              90.5
+            ]
+          ]
+        },
+        {
+          "point": "head_back",
+          "on": [
+            [
+              26.0,
+              43.0
+            ],
+            [
+              -56.27,
+              90.5
+            ]
+          ]
+        },
+        {
+          "point": "seat",
+          "on": {
+            "y": 43.0
+          }
+        }
+      ],
+      "free": [
+        "root",
+        "trunk",
+        "neck",
+        "leg",
+        "arm"
+      ],
+      "hold": 0.25,
+      "linear": []
+    },
+    {
+      "name": "unten",
+      "pose": {
+        "shoulder_l": 45,
+        "shoulder_plane_l": 95,
+        "elbow_l": 115,
+        "scap_pro_l": -3
+      },
+      "fix": [
+        {
+          "point": "heel_l",
+          "at": "keep"
+        },
+        {
+          "point": "ball_l",
+          "on": "floor"
+        },
+        {
+          "segment": "farm_l",
+          "dir": [
+            0,
+            1,
+            0
+          ],
+          "weight": 1.2
+        },
+        {
+          "point": "upper_back",
+          "on": [
+            [
+              26.0,
+              43.0
+            ],
+            [
+              -56.27,
+              90.5
+            ]
+          ]
+        },
+        {
+          "point": "head_back",
+          "on": [
+            [
+              26.0,
+              43.0
+            ],
+            [
+              -56.27,
+              90.5
+            ]
+          ]
+        },
+        {
+          "point": "seat",
+          "on": {
+            "y": 43.0
+          }
+        },
+        {
+          "point": "grip_l",
+          "to": "chest_mid",
+          "offset": [
+            -5,
+            13.5,
+            null
+          ]
+        }
+      ],
+      "hold": 0.15
+    }
+  ],
+  "tempo": [
+    {
+      "dauer": 1.5,
+      "typ": "exzentrisch"
+    },
+    {
+      "dauer": 1.0,
+      "typ": "konzentrisch"
+    }
+  ],
+  "end_keyframe": "unten",
+  "phasen": {
+    "oben": {
+      "titel": "Oben",
+      "sr": "Hanteln über der oberen Brust, Arme fast gestreckt. Rücken liegt an der 30-Grad-Lehne, Schulterblätter zusammen, Füße fest am Boden."
+    },
+    "unten": {
+      "titel": "Unten",
+      "sr": "Hanteln seitlich neben der oberen Brust, Unterarme senkrecht, Ellbogen etwa 45 Grad schräg vom Körper und etwa auf Schulterhöhe."
+    }
+  },
+  "cues": [
+    {
+      "phase": "oben",
+      "offset": 0,
+      "text": "Schulterblätter in die Bank.",
+      "wdh": "erste"
+    },
+    {
+      "phase": "unten",
+      "offset": -0.6,
+      "text": "Bahn über der oberen Brust.",
+      "wdh": "erste"
+    },
+    {
+      "phase": "unten",
+      "offset": 0.1,
+      "text": "Drück hoch.",
+      "wdh": "jede"
+    }
+  ],
+  "pfeile": [
+    {
+      "point": "grip_l",
+      "von": "oben",
+      "nach": "unten",
+      "offset": [
+        14,
+        4,
+        0
+      ],
+      "beide_enden": true,
+      "views": [
+        "seite"
+      ]
+    },
+    {
+      "point": "elbow_l",
+      "von": "oben",
+      "nach": "unten",
+      "offset": [
+        0,
+        0,
+        10
+      ],
+      "views": [
+        "front"
+      ]
+    }
+  ],
+  "fehler": [
+    {
+      "id": "bank-zu-steil",
+      "titel": "Bank zu steil",
+      "text": "Neigung auf etwa 30° stellen. Steiler wird es zum Schulterdrücken.",
+      "marker": {
+        "point": "upper_back",
+        "r": 14,
+        "views": [
+          "seite"
+        ],
+        "kf": [
+          "unten"
+        ]
+      },
+      "props": [
+        {
+          "type": "floor",
+          "cx": 0,
+          "w": 230,
+          "d": 140
+        },
+        {
+          "type": "schraegbank",
+          "winkel": 60,
+          "pivot": [
+            26.0,
+            43.0
+          ],
+          "w": 30,
+          "lehne_laenge": 84,
+          "sitz_laenge": 34
+        },
+        {
+          "type": "dumbbell",
+          "attach": "grip_l",
+          "axis": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "type": "dumbbell",
+          "attach": "grip_r",
+          "axis": [
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "keyframes": {
+        "oben": {
+          "pose": {
+            "trunk": -30,
+            "hip_l": 55,
+            "knee_l": 95,
+            "shoulder_l": 141,
+            "shoulder_plane_l": -15
+          },
+          "fix": [
+            {
+              "point": "heel_l",
+              "at": [
+                62,
+                0,
+                null
+              ]
+            },
+            {
+              "point": "ball_l",
+              "on": "floor"
+            },
+            {
+              "segment": "uarm_l",
+              "dir": [
+                0.05,
+                1,
+                -0.04
+              ],
+              "weight": 0.6
+            },
+            {
+              "segment": "farm_l",
+              "dir": [
+                0,
+                1,
+                -0.06
+              ],
+              "weight": 0.6
+            },
+            {
+              "point": "seat",
+              "on": {
+                "y": 43.0
+              }
+            },
+            {
+              "point": "upper_back",
+              "on": [
+                [
+                  26.0,
+                  43.0
+                ],
+                [
+                  -14.0,
+                  112.28
+                ]
+              ]
+            },
+            {
+              "point": "head_back",
+              "on": [
+                [
+                  26.0,
+                  43.0
+                ],
+                [
+                  -14.0,
+                  112.28
+                ]
+              ]
+            },
+            {
+              "point": "seat",
+              "on": {
+                "y": 43.0
+              }
+            }
+          ],
+          "linear": []
+        },
+        "unten": {
+          "pose": {
+            "trunk": -30,
+            "hip_l": 55,
+            "knee_l": 95,
+            "shoulder_l": 45,
+            "shoulder_plane_l": 95
+          },
+          "fix": [
+            {
+              "point": "heel_l",
+              "at": "keep"
+            },
+            {
+              "point": "ball_l",
+              "on": "floor"
+            },
+            {
+              "segment": "farm_l",
+              "dir": [
+                0,
+                1,
+                0
+              ],
+              "weight": 1.2
+            },
+            {
+              "point": "seat",
+              "on": {
+                "y": 43.0
+              }
+            },
+            {
+              "point": "grip_l",
+              "to": "chest_mid",
+              "offset": [
+                -5,
+                13.5,
+                null
+              ]
+            },
+            {
+              "point": "upper_back",
+              "on": [
+                [
+                  26.0,
+                  43.0
+                ],
+                [
+                  -14.0,
+                  112.28
+                ]
+              ]
+            },
+            {
+              "point": "head_back",
+              "on": [
+                [
+                  26.0,
+                  43.0
+                ],
+                [
+                  -14.0,
+                  112.28
+                ]
+              ]
+            },
+            {
+              "point": "seat",
+              "on": {
+                "y": 43.0
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "stange-zum-hals",
+      "titel": "Hanteln fallen nach oben zum Hals",
+      "text": "Hanteln gerade neben die obere Brust senken, nicht zum Hals führen.",
+      "marker": {
+        "point": "grip_l",
+        "r": 11,
+        "views": [
+          "seite"
+        ],
+        "kf": [
+          "unten"
+        ]
+      },
+      "keyframes": {
+        "unten": {
+          "fix": [
+            {
+              "point": "heel_l",
+              "at": "keep"
+            },
+            {
+              "point": "ball_l",
+              "on": "floor"
+            },
+            {
+              "segment": "farm_l",
+              "dir": [
+                0,
+                1,
+                0
+              ],
+              "weight": 1.2
+            },
+            {
+              "point": "upper_back",
+              "on": [
+                [
+                  26.0,
+                  43.0
+                ],
+                [
+                  -56.27,
+                  90.5
+                ]
+              ]
+            },
+            {
+              "point": "head_back",
+              "on": [
+                [
+                  26.0,
+                  43.0
+                ],
+                [
+                  -56.27,
+                  90.5
+                ]
+              ]
+            },
+            {
+              "point": "seat",
+              "on": {
+                "y": 43.0
+              }
+            },
+            {
+              "point": "grip_l",
+              "to": "chest_mid",
+              "offset": [
+                -22,
+                16,
+                null
+              ]
+            }
+          ],
+          "pose": {
+            "shoulder_l": 70,
+            "elbow_l": 90
+          }
+        }
+      }
+    }
+  ]
+}

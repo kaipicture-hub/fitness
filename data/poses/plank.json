@@ -1,0 +1,166 @@
+{
+  "id": "plank",
+  "version": 2,
+  "isometric": true,
+  "views": [
+    {
+      "id": "seite",
+      "cam": "side",
+      "yaw": 12,
+      "titel": "Seite"
+    },
+    {
+      "id": "front",
+      "cam": "front",
+      "pitch": 38,
+      "titel": "Front (Kopfende)"
+    }
+  ],
+  "props": [
+    {
+      "type": "floor",
+      "cx": -30,
+      "w": 220,
+      "d": 110
+    },
+    {
+      "type": "mat",
+      "x": [
+        -112,
+        64
+      ],
+      "w": 66
+    }
+  ],
+  "hands": {
+    "both": "fist"
+  },
+  "keyframes": [
+    {
+      "name": "halten",
+      "pose": {
+        "root": [
+          -10,
+          38
+        ],
+        "trunk": 81,
+        "hip_l": 0,
+        "knee_l": 0,
+        "ankle_l": 12,
+        "neck": 0,
+        "shoulder_l": 81,
+        "shoulder_plane_l": 0,
+        "elbow_l": 90
+      },
+      "fix": [
+        {
+          "point": "toe_tip_l",
+          "at": [
+            -100,
+            1.6,
+            null
+          ]
+        },
+        {
+          "point": "forearm_under_l",
+          "on": {
+            "y": 1.6,
+            "z": 17
+          }
+        },
+        {
+          "point": "forearm_under_end_l",
+          "on": {
+            "y": 1.6
+          }
+        },
+        {
+          "segment": "uarm_l",
+          "dir": [
+            0,
+            -1,
+            0
+          ],
+          "weight": 0.6
+        }
+      ],
+      "free": [
+        "root",
+        "trunk",
+        "arm",
+        "ankle"
+      ],
+      "hold": 1.6
+    },
+    {
+      "name": "halten2",
+      "hold": 1.6
+    }
+  ],
+  "tempo": [
+    {
+      "dauer": 0
+    },
+    {
+      "dauer": 0
+    }
+  ],
+  "end_keyframe": "halten",
+  "phasen": {
+    "halten": {
+      "titel": "Halten",
+      "sr": "Unterarme am Boden, Ellbogen unter den Schultern, der Körper bildet eine gerade Linie von Kopf bis Ferse."
+    },
+    "halten2": {
+      "titel": "Halten",
+      "sr": "Position halten, ruhig weiteratmen."
+    }
+  },
+  "cues": [
+    {
+      "phase": "halten",
+      "offset": 0.2,
+      "text": "Bauch fest, Körper gerade.",
+      "wdh": "erste"
+    },
+    {
+      "phase": "halten2",
+      "offset": 0.5,
+      "text": "Ruhig weiteratmen.",
+      "wdh": "erste"
+    }
+  ],
+  "pfeile": [],
+  "fehler": [
+    {
+      "id": "huefte-haengt",
+      "titel": "Hüfte hängt durch",
+      "text": "Bauch und Gesäß anspannen, die Hüfte bleibt auf einer Linie mit Schultern und Fersen.",
+      "marker": {
+        "point": "root",
+        "r": 13,
+        "views": [
+          "seite"
+        ],
+        "kf": [
+          "halten",
+          "halten2"
+        ]
+      },
+      "keyframes": {
+        "halten": {
+          "pose": {
+            "hip_l": -16,
+            "spine": -12
+          }
+        },
+        "halten2": {
+          "pose": {
+            "hip_l": -16,
+            "spine": -12
+          }
+        }
+      }
+    }
+  ]
+}

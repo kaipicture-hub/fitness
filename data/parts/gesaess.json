@@ -1,0 +1,4073 @@
+[
+ {
+  "id": "plank-rueckwaerts",
+  "name": "Umgekehrter Stütz (Reverse Plank)",
+  "kurzname": "Reverse Plank",
+  "name_en": "Reverse Plank",
+  "aliases": [
+   "Rückwärtsstütz",
+   "Reverse Planks"
+  ],
+  "category": "gesaess",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "plank-rueckwaerts",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "rumpf-stabil",
+  "bewegung": [
+   "hueft-streckung",
+   "rumpf-anti-beugung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "gesaess",
+    "unterer-ruecken"
+   ],
+   "secondary": [
+    "beinbeuger",
+    "trizeps",
+    "schulter-hinten"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 3.0,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "arm-stuetz": 2,
+   "bauchdruck": 1,
+   "boden-lagewechsel": 1,
+   "fuss-belastung": 2,
+   "handgelenk-streckung": 2,
+   "nacken": 1,
+   "pressatmung": 1,
+   "schulter-endstellung": 2,
+   "wirbelsaeule-streckung": 1
+  },
+  "anpassungen": [],
+  "wger_id": 500,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "hackenschmidt-reverse",
+  "name": "Hackenschmidt-Kniebeuge (umgekehrt)",
+  "kurzname": "Hackenschmidt (umgekehrt)",
+  "name_en": "Reverse Hack Squat",
+  "aliases": [
+   "Reverse Hack Squat",
+   "Umgekehrter Hack Squat",
+   "Umgekehrte Hackenschmidt-Kniebeuge"
+  ],
+  "category": "gesaess",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "hackenschmidt",
+  "variant_of": "hackenschmidt",
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "hackenschmidt-maschine"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "kniebeuge",
+  "bewegung": [
+   "knie-streckung",
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "gesaess",
+    "quadrizeps"
+   ],
+   "secondary": [
+    "beinbeuger"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 5.0,
+  "met": 5.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "bauchdruck": 2,
+   "fuss-belastung": 3,
+   "hueft-beugung-tief": 2,
+   "knie-beugung-tief": 2,
+   "knie-last": 3,
+   "pressatmung": 2,
+   "sprunggelenk-beugung": 2,
+   "wirbelsaeule-axial": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "skater-sprung",
+  "name": "Skater-Sprung",
+  "kurzname": "Skater-Sprung",
+  "name_en": "Skater Jumps",
+  "aliases": [
+   "Skater Jumps",
+   "Skaters",
+   "Eisschnellläufer",
+   "Lateral Bounds"
+  ],
+  "category": "gesaess",
+  "typ": "hiit",
+  "prioritaet": 3,
+  "familie": "sprung",
+  "variant_of": null,
+  "progression": {
+   "vorher": [
+    "skater-schritt"
+   ],
+   "nachher": []
+  },
+  "schwierigkeit": 4,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": false,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "sprung",
+  "bewegung": [
+   "knie-streckung",
+   "hueft-streckung",
+   "plantarflexion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "gesaess-seite",
+    "gesaess",
+    "quadrizeps"
+   ],
+   "secondary": [
+    "adduktoren",
+    "waden"
+   ]
+  },
+  "koerpergewicht_anteil": 1.0,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 8.0,
+  "sek_pro_wdh": 2,
+  "belastung": {
+   "balance-sturz": 3,
+   "fuss-belastung": 3,
+   "fuss-stabilitaet": 3,
+   "hueft-innenrotation": 1,
+   "knie-beugung-tief": 2,
+   "knie-last": 3,
+   "knie-rotation": 3,
+   "sprunggelenk-beugung": 2,
+   "sprunggelenk-streckung": 3,
+   "stoss": 3,
+   "zehen-streckung": 3,
+   "fuss-seitkippung": 3
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "band-kreuzheben",
+  "name": "Kreuzheben (Band)",
+  "kurzname": "Kreuzheben (Band)",
+  "name_en": "Band Deadlift",
+  "aliases": [
+   "Band Deadlift",
+   "Banded Deadlift",
+   "Kreuzheben mit Band"
+  ],
+  "category": "gesaess",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "kreuzheben",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "band-tube",
+    "band-loop"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": true,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "hueftbeuge",
+  "bewegung": [
+   "hueft-streckung",
+   "knie-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "gesaess",
+    "beinbeuger"
+   ],
+   "secondary": [
+    "unterer-ruecken",
+    "quadrizeps"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 6.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "bauchdruck": 1,
+   "fuss-belastung": 2,
+   "griff": 1,
+   "hueft-beugung-tief": 1,
+   "pressatmung": 1,
+   "sprunggelenk-beugung": 1,
+   "wirbelsaeule-axial": 1,
+   "wirbelsaeule-beugung": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "curtsy-lunge",
+  "name": "Curtsy Lunge",
+  "kurzname": "Curtsy Lunge",
+  "name_en": "Curtsy Lunge",
+  "aliases": [
+   "Knicks-Ausfallschritt",
+   "Curtsy Lunges",
+   "Überkreuz-Ausfallschritt"
+  ],
+  "category": "gesaess",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "ausfallschritt",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 4,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "ausfallschritt",
+  "bewegung": [
+   "knie-streckung",
+   "hueft-streckung",
+   "hueft-adduktion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "gesaess",
+    "gesaess-seite",
+    "quadrizeps"
+   ],
+   "secondary": [
+    "adduktoren"
+   ]
+  },
+  "koerpergewicht_anteil": 0.85,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 5.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "balance-sturz": 2,
+   "fuss-belastung": 3,
+   "fuss-stabilitaet": 2,
+   "hueft-beugung-tief": 1,
+   "hueft-innenrotation": 3,
+   "knie-beugung-tief": 2,
+   "knie-last": 2,
+   "knie-rotation": 3,
+   "knien": 1,
+   "sprunggelenk-beugung": 2,
+   "zehen-streckung": 2,
+   "fuss-seitkippung": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "skater-schritt",
+  "name": "Skater-Schritt (ohne Sprung)",
+  "kurzname": "Skater-Schritt",
+  "name_en": "Low-Impact Skater",
+  "aliases": [
+   "Skater Step",
+   "Eisschnellläufer-Schritt",
+   "Skater leise"
+  ],
+  "category": "gesaess",
+  "typ": "hiit",
+  "prioritaet": 2,
+  "familie": "seitlicher-ausfallschritt",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": [
+    "skater-sprung"
+   ]
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit_cardio",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "ausfallschritt",
+  "bewegung": [
+   "hueft-abduktion",
+   "knie-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "gesaess-seite",
+    "gesaess"
+   ],
+   "secondary": [
+    "quadrizeps",
+    "adduktoren"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 5.0,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "balance-sturz": 2,
+   "fuss-belastung": 3,
+   "fuss-stabilitaet": 2,
+   "hueft-innenrotation": 1,
+   "knie-beugung-tief": 1,
+   "knie-last": 2,
+   "knie-rotation": 2,
+   "sprunggelenk-beugung": 1,
+   "stoss": 1,
+   "fuss-seitkippung": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "glute-bridge",
+  "name": "Glute Bridge",
+  "kurzname": "Glute Bridge",
+  "name_en": "Glute Bridge",
+  "aliases": [
+   "Beckenheben",
+   "Hüftbrücke",
+   "Bridge",
+   "Glute Bridges"
+  ],
+  "category": "gesaess",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "glute-bridge",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": [
+    "glute-bridge-marsch",
+    "hip-thrust"
+   ]
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "matte",
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "hueftbeuge",
+  "bewegung": [
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "gesaess"
+   ],
+   "secondary": [
+    "beinbeuger",
+    "unterer-ruecken"
+   ]
+  },
+  "koerpergewicht_anteil": 0.5,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "bauchdruck": 1,
+   "boden-lagewechsel": 1,
+   "fuss-belastung": 2,
+   "rueckenlage": 2,
+   "wirbelsaeule-streckung": 1
+  },
+  "anpassungen": [
+   {
+    "id": "bett",
+    "text": "Auf dem Bett oder einer Bank liegend ausführen.",
+    "aendert": {
+     "boden-lagewechsel": 0
+    }
+   },
+   {
+    "id": "kein-hohlkreuz",
+    "text": "Oben nur kurz halten, nicht ins Hohlkreuz drücken.",
+    "aendert": {
+     "wirbelsaeule-streckung": 0
+    }
+   },
+   {
+    "id": "rom-teil",
+    "text": "Becken nur halb anheben, nicht bis zur Streckung.",
+    "aendert": {
+     "wirbelsaeule-streckung": 0,
+     "bauchdruck": 0
+    }
+   }
+  ],
+  "wger_id": 1906,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "glute-bridge-einbeinig",
+  "name": "Glute Bridge (einbeinig)",
+  "kurzname": "Glute Bridge (einbeinig)",
+  "name_en": "Single-Leg Glute Bridge",
+  "aliases": [
+   "Single-Leg Glute Bridge",
+   "Einbeiniges Beckenheben",
+   "Einbeinige Glute Bridge"
+  ],
+  "category": "gesaess",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "glute-bridge",
+  "variant_of": "glute-bridge",
+  "progression": {
+   "vorher": [
+    "glute-bridge-marsch"
+   ],
+   "nachher": [
+    "hip-thrust-einbeinig"
+   ]
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "matte",
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "verbund",
+  "muster": "hueftbeuge",
+  "bewegung": [
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "gesaess"
+   ],
+   "secondary": [
+    "beinbeuger",
+    "gesaess-seite",
+    "unterer-ruecken"
+   ]
+  },
+  "koerpergewicht_anteil": 0.5,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "bauchdruck": 1,
+   "boden-lagewechsel": 1,
+   "fuss-belastung": 3,
+   "fuss-stabilitaet": 1,
+   "rueckenlage": 2,
+   "wirbelsaeule-streckung": 1
+  },
+  "anpassungen": [],
+  "wger_id": 1740,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "glute-bridge-marsch",
+  "name": "Glute Bridge mit Marschieren",
+  "kurzname": "Glute Bridge Marsch",
+  "name_en": "Glute Bridge March",
+  "aliases": [
+   "Glute Bridge March",
+   "Marching Bridge"
+  ],
+  "category": "gesaess",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "glute-bridge",
+  "variant_of": "glute-bridge",
+  "progression": {
+   "vorher": [
+    "glute-bridge"
+   ],
+   "nachher": [
+    "glute-bridge-einbeinig"
+   ]
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "matte",
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "hueftbeuge",
+  "bewegung": [
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "gesaess"
+   ],
+   "secondary": [
+    "beinbeuger",
+    "bauch-gerade",
+    "gesaess-seite"
+   ]
+  },
+  "koerpergewicht_anteil": 0.5,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "bauchdruck": 1,
+   "boden-lagewechsel": 1,
+   "fuss-belastung": 3,
+   "fuss-stabilitaet": 1,
+   "rueckenlage": 2,
+   "wirbelsaeule-streckung": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "glute-bridge-kh",
+  "name": "Glute Bridge (Kurzhantel)",
+  "kurzname": "Glute Bridge (Kurzhantel)",
+  "name_en": "Dumbbell Glute Bridge",
+  "aliases": [
+   "Dumbbell Glute Bridge",
+   "KH Glute Bridge",
+   "Glute Bridge mit Kurzhantel"
+  ],
+  "category": "gesaess",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "glute-bridge",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "kurzhanteln"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "hueftbeuge",
+  "bewegung": [
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "gesaess"
+   ],
+   "secondary": [
+    "beinbeuger"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.0,
+  "met": 3.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "bauchdruck": 1,
+   "boden-lagewechsel": 1,
+   "fuss-belastung": 2,
+   "griff": 1,
+   "pressatmung": 1,
+   "rueckenlage": 2,
+   "wirbelsaeule-streckung": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "lh-glute-bridge",
+  "name": "Glute Bridge (Langhantel)",
+  "kurzname": "Glute Bridge (Langhantel)",
+  "name_en": "Barbell Glute Bridge",
+  "aliases": [
+   "Barbell Glute Bridge",
+   "LH Glute Bridge",
+   "Langhantel-Glute-Bridge"
+  ],
+  "category": "gesaess",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "glute-bridge",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "langhantel"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "hueftbeuge",
+  "bewegung": [
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "gesaess"
+   ],
+   "secondary": [
+    "beinbeuger"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "stange+scheiben",
+  "stangengewicht_kg": 20,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "bauchdruck": 2,
+   "boden-lagewechsel": 1,
+   "fuss-belastung": 2,
+   "griff": 1,
+   "pressatmung": 2,
+   "rueckenlage": 3,
+   "wirbelsaeule-streckung": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "glute-bridge-miniband",
+  "name": "Glute Bridge (Miniband)",
+  "kurzname": "Glute Bridge (Miniband)",
+  "name_en": "Banded Glute Bridge",
+  "aliases": [
+   "Banded Glute Bridge",
+   "Glute Bridge Band Knie",
+   "Glute Bridge mit Miniband"
+  ],
+  "category": "gesaess",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "glute-bridge",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "miniband"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": true,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "hueftbeuge",
+  "bewegung": [
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "gesaess",
+    "gesaess-seite"
+   ],
+   "secondary": [
+    "beinbeuger"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 3.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "bauchdruck": 1,
+   "boden-lagewechsel": 1,
+   "fuss-belastung": 2,
+   "rueckenlage": 2,
+   "wirbelsaeule-streckung": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "band-glute-bridge",
+  "name": "Glute Bridge (Band über der Hüfte)",
+  "kurzname": "Glute Bridge (Band)",
+  "name_en": "Banded Glute Bridge (Band over Hips)",
+  "aliases": [
+   "Band Glute Bridge",
+   "Resistance Band Bridge",
+   "Glute Bridge mit Band über der Hüfte"
+  ],
+  "category": "gesaess",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "glute-bridge",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "band-loop"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": true,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "hueftbeuge",
+  "bewegung": [
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "gesaess"
+   ],
+   "secondary": [
+    "beinbeuger"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 3.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "bauchdruck": 1,
+   "boden-lagewechsel": 1,
+   "fuss-belastung": 2,
+   "rueckenlage": 2,
+   "wirbelsaeule-streckung": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "frog-pumps",
+  "name": "Frog Pumps",
+  "kurzname": "Frog Pumps",
+  "name_en": "Frog Pumps",
+  "aliases": [
+   "Froschbrücke",
+   "Frog Pump"
+  ],
+  "category": "gesaess",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "glute-bridge",
+  "variant_of": "glute-bridge",
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "matte",
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "hueftbeuge",
+  "bewegung": [
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "gesaess"
+   ],
+   "secondary": [
+    "gesaess-seite",
+    "beinbeuger"
+   ]
+  },
+  "koerpergewicht_anteil": 0.5,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "bauchdruck": 1,
+   "boden-lagewechsel": 1,
+   "fuss-belastung": 2,
+   "hueft-aussenrotation": 2,
+   "hueft-beugung-tief": 1,
+   "knie-beugung-tief": 1,
+   "rueckenlage": 2,
+   "wirbelsaeule-streckung": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "hip-thrust",
+  "name": "Hip Thrust (Körpergewicht)",
+  "kurzname": "Hip Thrust (KG)",
+  "name_en": "Bodyweight Hip Thrust",
+  "aliases": [
+   "Bodyweight Hip Thrust",
+   "Hip Thrusts ohne Gewicht"
+  ],
+  "category": "gesaess",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "hip-thrust",
+  "variant_of": null,
+  "progression": {
+   "vorher": [
+    "glute-bridge"
+   ],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "hantelbank",
+    "stuhl"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": true
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "hueftbeuge",
+  "bewegung": [
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "gesaess"
+   ],
+   "secondary": [
+    "beinbeuger",
+    "quadrizeps"
+   ]
+  },
+  "koerpergewicht_anteil": 0.6,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 4.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "bauchdruck": 1,
+   "boden-lagewechsel": 1,
+   "fuss-belastung": 2,
+   "rueckenlage": 2,
+   "wirbelsaeule-streckung": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "lh-hip-thrust",
+  "name": "Hip Thrust (Langhantel)",
+  "kurzname": "Hip Thrust (Langhantel)",
+  "name_en": "Barbell Hip Thrust",
+  "aliases": [
+   "Hip Thrust",
+   "Hip Thrusts",
+   "Barbell Hip Thrust",
+   "Beckenheben LH"
+  ],
+  "category": "gesaess",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "hip-thrust",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 4,
+  "equipment": [
+   [
+    "langhantel"
+   ],
+   [
+    "hantelbank"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "hueftbeuge",
+  "bewegung": [
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "gesaess"
+   ],
+   "secondary": [
+    "beinbeuger",
+    "quadrizeps",
+    "adduktoren"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "stange+scheiben",
+  "stangengewicht_kg": 20,
+  "gewicht_schritt_kg": 2.5,
+  "met": 4.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "bauchdruck": 2,
+   "boden-lagewechsel": 1,
+   "fuss-belastung": 2,
+   "griff": 1,
+   "pressatmung": 2,
+   "rueckenlage": 3,
+   "wirbelsaeule-streckung": 2
+  },
+  "anpassungen": [],
+  "wger_id": 294,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kh-hip-thrust",
+  "name": "Hip Thrust (Kurzhantel)",
+  "kurzname": "Hip Thrust (Kurzhantel)",
+  "name_en": "Dumbbell Hip Thrust",
+  "aliases": [
+   "Dumbbell Hip Thrust",
+   "KH Hip Thrust",
+   "Hip Thrust mit Kurzhantel"
+  ],
+  "category": "gesaess",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "hip-thrust",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "kurzhanteln"
+   ],
+   [
+    "hantelbank",
+    "stuhl"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": true
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "hueftbeuge",
+  "bewegung": [
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "gesaess"
+   ],
+   "secondary": [
+    "beinbeuger",
+    "quadrizeps"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.0,
+  "met": 4.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "bauchdruck": 1,
+   "boden-lagewechsel": 1,
+   "fuss-belastung": 2,
+   "griff": 1,
+   "pressatmung": 1,
+   "rueckenlage": 2,
+   "wirbelsaeule-streckung": 1
+  },
+  "anpassungen": [],
+  "wger_id": 1642,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "mp-hip-thrust",
+  "name": "Hip Thrust (Multipresse)",
+  "kurzname": "Hip Thrust (Multipresse)",
+  "name_en": "Smith Machine Hip Thrust",
+  "aliases": [
+   "Smith Machine Hip Thrust",
+   "Multipresse Hip Thrust",
+   "Hip Thrust an der Multipresse"
+  ],
+  "category": "gesaess",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "hip-thrust",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "multipresse"
+   ],
+   [
+    "hantelbank"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "hueftbeuge",
+  "bewegung": [
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "gesaess"
+   ],
+   "secondary": [
+    "beinbeuger"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "stange+scheiben",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 4.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "bauchdruck": 2,
+   "boden-lagewechsel": 1,
+   "fuss-belastung": 2,
+   "griff": 1,
+   "pressatmung": 2,
+   "rueckenlage": 3,
+   "wirbelsaeule-streckung": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "hip-thrust-einbeinig",
+  "name": "Hip Thrust (einbeinig)",
+  "kurzname": "Hip Thrust (einbeinig)",
+  "name_en": "Single-Leg Hip Thrust",
+  "aliases": [
+   "Single-Leg Hip Thrust",
+   "Einbeiniger Hip Thrust"
+  ],
+  "category": "gesaess",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "hip-thrust",
+  "variant_of": null,
+  "progression": {
+   "vorher": [
+    "glute-bridge-einbeinig"
+   ],
+   "nachher": []
+  },
+  "schwierigkeit": 4,
+  "equipment": [
+   [
+    "hantelbank",
+    "stuhl"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": true
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "verbund",
+  "muster": "hueftbeuge",
+  "bewegung": [
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "gesaess"
+   ],
+   "secondary": [
+    "beinbeuger",
+    "gesaess-seite"
+   ]
+  },
+  "koerpergewicht_anteil": 0.6,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 4.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "bauchdruck": 1,
+   "boden-lagewechsel": 1,
+   "fuss-belastung": 3,
+   "fuss-stabilitaet": 1,
+   "rueckenlage": 2,
+   "wirbelsaeule-streckung": 1
+  },
+  "anpassungen": [],
+  "wger_id": 1913,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "glute-maschine",
+  "name": "Hip Thrust (Maschine)",
+  "kurzname": "Hip Thrust (Maschine)",
+  "name_en": "Hip Thrust Machine",
+  "aliases": [
+   "Glute Drive",
+   "Hip Thrust Machine",
+   "Glute Maschine"
+  ],
+  "category": "gesaess",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "hip-thrust",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "glute-drive-maschine"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "hueftbeuge",
+  "bewegung": [
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "gesaess"
+   ],
+   "secondary": [
+    "beinbeuger"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 5.0,
+  "met": 4.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "bauchdruck": 1,
+   "fuss-belastung": 2,
+   "pressatmung": 1,
+   "rueckenlage": 1,
+   "wirbelsaeule-streckung": 1
+  },
+  "anpassungen": [],
+  "wger_id": 1528,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "glute-kickback-maschine",
+  "name": "Glute Kickback (Maschine)",
+  "kurzname": "Glute Kickback (Maschine)",
+  "name_en": "Machine Glute Kickback",
+  "aliases": [
+   "Glute Kickback Machine",
+   "Gesäßkickback Maschine",
+   "Gesäß-Kickback an der Maschine"
+  ],
+  "category": "gesaess",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "glute-kickback",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "kickback-maschine"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "gesaess"
+   ],
+   "secondary": [
+    "beinbeuger"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 5.0,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "fuss-belastung": 3,
+   "fuss-stabilitaet": 1,
+   "griff": 1,
+   "wirbelsaeule-streckung": 1
+  },
+  "anpassungen": [],
+  "wger_id": 1723,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kabel-gesaess-kickback",
+  "name": "Glute Kickback (Kabel)",
+  "kurzname": "Glute Kickback (Kabel)",
+  "name_en": "Cable Glute Kickback",
+  "aliases": [
+   "Cable Kickback",
+   "Kabel-Kickback Gesäß",
+   "Glute Kickbacks",
+   "Gesäß-Kickback am Kabel"
+  ],
+  "category": "gesaess",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "glute-kickback",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "kabelzug"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": "fussschlaufe",
+  "muscles_hint": {
+   "primary": [
+    "gesaess"
+   ],
+   "secondary": [
+    "beinbeuger"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "balance-sturz": 1,
+   "fuss-belastung": 3,
+   "fuss-stabilitaet": 2,
+   "griff": 1,
+   "wirbelsaeule-streckung": 1
+  },
+  "anpassungen": [],
+  "wger_id": 1131,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kabel-kickback-gebeugt",
+  "name": "Glute Kickback (Kabel, vorgebeugt)",
+  "kurzname": "Kickback vorgebeugt (Kabel)",
+  "name_en": "Bent-Over Cable Glute Kickback",
+  "aliases": [
+   "Bent-Over Cable Kickback",
+   "Kabel-Kickback gebeugt"
+  ],
+  "category": "gesaess",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "glute-kickback",
+  "variant_of": "kabel-gesaess-kickback",
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "kabelzug"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": "fussschlaufe",
+  "muscles_hint": {
+   "primary": [
+    "gesaess"
+   ],
+   "secondary": [
+    "beinbeuger"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "balance-sturz": 1,
+   "fuss-belastung": 3,
+   "fuss-stabilitaet": 2,
+   "griff": 1,
+   "wirbelsaeule-beugung": 1,
+   "wirbelsaeule-streckung": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "band-kickback",
+  "name": "Glute Kickback (Band)",
+  "kurzname": "Glute Kickback (Band)",
+  "name_en": "Band Glute Kickback",
+  "aliases": [
+   "Band Glute Kickback",
+   "Band-Kickback Gesäß"
+  ],
+  "category": "gesaess",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "glute-kickback",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "band-tube",
+    "band-loop"
+   ],
+   [
+    "tueranker",
+    "rack",
+    "tisch"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": true,
+   "moebel_last": true
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": true,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "gesaess"
+   ],
+   "secondary": [
+    "beinbeuger"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "balance-sturz": 1,
+   "fuss-belastung": 3,
+   "fuss-stabilitaet": 2,
+   "wirbelsaeule-streckung": 1
+  },
+  "anpassungen": [],
+  "wger_id": 1613,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kickback-stehend",
+  "name": "Glute Kickback (stehend, Körpergewicht)",
+  "kurzname": "Glute Kickback (stehend)",
+  "name_en": "Standing Glute Kickback",
+  "aliases": [
+   "Standing Glute Kickback",
+   "Kickback im Stand"
+  ],
+  "category": "gesaess",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "glute-kickback",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "gesaess"
+   ],
+   "secondary": [
+    "beinbeuger"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "balance-sturz": 1,
+   "fuss-belastung": 3,
+   "fuss-stabilitaet": 2,
+   "wirbelsaeule-streckung": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "eselstritt",
+  "name": "Eselstritt (Vierfüßlerstand)",
+  "kurzname": "Eselstritt",
+  "name_en": "Donkey Kick",
+  "aliases": [
+   "Donkey Kicks",
+   "Donkey Kick",
+   "Kickback kniend"
+  ],
+  "category": "gesaess",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "glute-kickback",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "matte",
+   "kniepolster"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "gesaess"
+   ],
+   "secondary": [
+    "beinbeuger"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "arm-stuetz": 2,
+   "bauchdruck": 1,
+   "boden-lagewechsel": 1,
+   "handgelenk-streckung": 2,
+   "knien": 2,
+   "wirbelsaeule-streckung": 1
+  },
+  "anpassungen": [
+   {
+    "id": "polster",
+    "text": "Polster unter das Stützknie.",
+    "aendert": {
+     "knien": 1
+    }
+   }
+  ],
+  "wger_id": 990,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "beinheben-bauchlage",
+  "name": "Beinheben (Bauchlage)",
+  "kurzname": "Beinheben (Bauchlage)",
+  "name_en": "Prone Leg Lift",
+  "aliases": [
+   "Prone Leg Lift",
+   "Prone Hip Extension",
+   "Beinheben in Bauchlage"
+  ],
+  "category": "gesaess",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "glute-kickback",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "gesaess"
+   ],
+   "secondary": [
+    "beinbeuger",
+    "unterer-ruecken"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "bauchlage": 2,
+   "boden-lagewechsel": 1,
+   "wirbelsaeule-streckung": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "reverse-hyperextension",
+  "name": "Reverse Hyperextension (Bank)",
+  "kurzname": "Reverse Hyperextension",
+  "name_en": "Reverse Hyperextension",
+  "aliases": [
+   "Reverse Hyper",
+   "Umgekehrte Hyperextension"
+  ],
+  "category": "gesaess",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "reverse-hyperextension",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "hantelbank",
+    "tisch"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": true
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "hueftbeuge",
+  "bewegung": [
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "gesaess"
+   ],
+   "secondary": [
+    "beinbeuger",
+    "unterer-ruecken"
+   ]
+  },
+  "koerpergewicht_anteil": 0.35,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "bauchdruck": 1,
+   "bauchlage": 2,
+   "griff": 1,
+   "wirbelsaeule-beugung": 1,
+   "wirbelsaeule-streckung": 2
+  },
+  "anpassungen": [],
+  "wger_id": 1809,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "hyperextension-45-gesaess",
+  "name": "Hyperextension (45°, Gesäß)",
+  "kurzname": "Hyperextension (Gesäß)",
+  "name_en": "45° Back Extension (Glute Bias)",
+  "aliases": [
+   "45 Degree Hip Extension",
+   "Glute Hyperextension",
+   "45°-Rückenstrecker mit Gesäßfokus"
+  ],
+  "category": "gesaess",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "hyperextension",
+  "variant_of": "hyperextension",
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "hyperextension-bank"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "hueftbeuge",
+  "bewegung": [
+   "hueft-streckung",
+   "rumpf-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "gesaess"
+   ],
+   "secondary": [
+    "beinbeuger",
+    "unterer-ruecken"
+   ]
+  },
+  "koerpergewicht_anteil": 0.5,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "bauchlage": 1,
+   "fuss-belastung": 1,
+   "hueft-beugung-tief": 1,
+   "kopf-tief": 1,
+   "wirbelsaeule-beugung": 1,
+   "wirbelsaeule-streckung": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kabel-pull-through",
+  "name": "Pull-through (Kabel)",
+  "kurzname": "Pull-through (Kabel)",
+  "name_en": "Cable Pull-Through",
+  "aliases": [
+   "Cable Pull-Through",
+   "Pull Through"
+  ],
+  "category": "gesaess",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "pull-through",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "kabelzug"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "hueftbeuge",
+  "bewegung": [
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": "seil",
+  "muscles_hint": {
+   "primary": [
+    "gesaess",
+    "beinbeuger"
+   ],
+   "secondary": [
+    "unterer-ruecken"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "bauchdruck": 1,
+   "fuss-belastung": 2,
+   "griff": 1,
+   "hueft-beugung-tief": 1,
+   "pressatmung": 1,
+   "wirbelsaeule-axial": 1,
+   "wirbelsaeule-beugung": 1
+  },
+  "anpassungen": [],
+  "wger_id": 1751,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "band-pull-through",
+  "name": "Pull-through (Band)",
+  "kurzname": "Pull-through (Band)",
+  "name_en": "Band Pull-Through",
+  "aliases": [
+   "Band Pull-Through",
+   "Band Pull Through",
+   "Pull-Through mit Widerstandsband"
+  ],
+  "category": "gesaess",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "pull-through",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "band-tube",
+    "band-loop"
+   ],
+   [
+    "tueranker",
+    "rack",
+    "tisch"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": true,
+   "moebel_last": true
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": true,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "hueftbeuge",
+  "bewegung": [
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "gesaess",
+    "beinbeuger"
+   ],
+   "secondary": [
+    "unterer-ruecken"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "fuss-belastung": 2,
+   "griff": 1,
+   "hueft-beugung-tief": 1,
+   "wirbelsaeule-beugung": 1,
+   "wirbelsaeule-axial": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kb-swing",
+  "name": "Kettlebell Swing",
+  "kurzname": "Kettlebell Swing",
+  "name_en": "Kettlebell Swing",
+  "aliases": [
+   "KB Swing",
+   "Swings",
+   "Kettlebell Swings",
+   "Russian Swing",
+   "KB-Swing"
+  ],
+  "category": "gesaess",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "kb-swing",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 4,
+  "equipment": [
+   [
+    "kettlebell"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "hueftbeuge",
+  "bewegung": [
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "gesaess",
+    "beinbeuger"
+   ],
+   "secondary": [
+    "unterer-ruecken",
+    "bauch-gerade",
+    "schulter-vorne",
+    "unterarme"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 4.0,
+  "met": 8.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "bauchdruck": 1,
+   "fuss-belastung": 3,
+   "griff": 2,
+   "hueft-beugung-tief": 1,
+   "pressatmung": 1,
+   "wirbelsaeule-beugung": 1
+  },
+  "anpassungen": [
+   {
+    "id": "leichter",
+    "text": "Leichtere Kettlebell, beim Hochschwingen ausatmen.",
+    "aendert": {
+     "pressatmung": 0
+    }
+   }
+  ],
+  "wger_id": 960,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kb-swing-einarmig",
+  "name": "Kettlebell Swing (einarmig)",
+  "kurzname": "KB Swing (einarmig)",
+  "name_en": "Single-Arm Kettlebell Swing",
+  "aliases": [
+   "One-Arm Kettlebell Swing",
+   "Einarmiger Swing",
+   "Einarmiger Kettlebell Swing"
+  ],
+  "category": "gesaess",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "kb-swing",
+  "variant_of": "kb-swing",
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 5,
+  "equipment": [
+   [
+    "kettlebell"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "verbund",
+  "muster": "hueftbeuge",
+  "bewegung": [
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "gesaess",
+    "beinbeuger"
+   ],
+   "secondary": [
+    "unterer-ruecken",
+    "bauch-seitlich",
+    "unterarme"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 4.0,
+  "met": 8.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "bauchdruck": 1,
+   "fuss-belastung": 3,
+   "griff": 2,
+   "hueft-beugung-tief": 1,
+   "pressatmung": 1,
+   "wirbelsaeule-beugung": 1,
+   "wirbelsaeule-rotation": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kb-swing-amerikanisch",
+  "name": "Kettlebell Swing (amerikanisch)",
+  "kurzname": "KB Swing (amerikanisch)",
+  "name_en": "American Kettlebell Swing",
+  "aliases": [
+   "American Kettlebell Swing",
+   "American Swing",
+   "Amerikanischer Kettlebell-Swing"
+  ],
+  "category": "gesaess",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "kb-swing",
+  "variant_of": "kb-swing",
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 5,
+  "equipment": [
+   [
+    "kettlebell"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "hueftbeuge",
+  "bewegung": [
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "gesaess",
+    "beinbeuger"
+   ],
+   "secondary": [
+    "schulter-vorne",
+    "unterer-ruecken"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 4.0,
+  "met": 8.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "bauchdruck": 1,
+   "fuss-belastung": 3,
+   "griff": 2,
+   "hueft-beugung-tief": 1,
+   "pressatmung": 1,
+   "schulter-ueberkopf": 3,
+   "wirbelsaeule-axial": 2,
+   "wirbelsaeule-beugung": 1,
+   "wirbelsaeule-streckung": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kb-kreuzheben",
+  "name": "Kreuzheben (Kettlebell)",
+  "kurzname": "Kreuzheben (Kettlebell)",
+  "name_en": "Kettlebell Deadlift",
+  "aliases": [
+   "Kettlebell Deadlift",
+   "KB-Kreuzheben",
+   "Kettlebell-Kreuzheben",
+   "KB-Deadlift"
+  ],
+  "category": "gesaess",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "kreuzheben",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "kettlebell"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "hueftbeuge",
+  "bewegung": [
+   "hueft-streckung",
+   "knie-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "gesaess",
+    "beinbeuger"
+   ],
+   "secondary": [
+    "quadrizeps",
+    "unterer-ruecken",
+    "unterarme"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 4.0,
+  "met": 6.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "bauchdruck": 2,
+   "fuss-belastung": 2,
+   "griff": 2,
+   "hueft-beugung-tief": 2,
+   "knie-beugung-tief": 1,
+   "pressatmung": 2,
+   "sprunggelenk-beugung": 1,
+   "wirbelsaeule-axial": 2,
+   "wirbelsaeule-beugung": 3,
+   "knie-last": 1
+  },
+  "anpassungen": [],
+  "wger_id": 1003,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kh-kreuzheben",
+  "name": "Kreuzheben (Kurzhantel)",
+  "kurzname": "Kreuzheben (Kurzhantel)",
+  "name_en": "Dumbbell Deadlift",
+  "aliases": [
+   "Dumbbell Deadlift",
+   "KH-Kreuzheben",
+   "Kurzhantel-Kreuzheben"
+  ],
+  "category": "gesaess",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "kreuzheben",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "kurzhanteln"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "hueftbeuge",
+  "bewegung": [
+   "hueft-streckung",
+   "knie-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "gesaess",
+    "beinbeuger"
+   ],
+   "secondary": [
+    "quadrizeps",
+    "unterer-ruecken",
+    "unterarme",
+    "nacken-trapez"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "pro-hand",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.0,
+  "met": 6.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "bauchdruck": 2,
+   "fuss-belastung": 2,
+   "griff": 2,
+   "hueft-beugung-tief": 2,
+   "knie-beugung-tief": 1,
+   "pressatmung": 2,
+   "sprunggelenk-beugung": 1,
+   "wirbelsaeule-axial": 2,
+   "wirbelsaeule-beugung": 3,
+   "knie-last": 1
+  },
+  "anpassungen": [],
+  "wger_id": 1370,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kb-sumo-kreuzheben",
+  "name": "Sumo-Kreuzheben (Kettlebell)",
+  "kurzname": "Sumo-Kreuzheben (Kettlebell)",
+  "name_en": "Kettlebell Sumo Deadlift",
+  "aliases": [
+   "Kettlebell Sumo Deadlift",
+   "KB Sumo",
+   "Sumo-Kreuzheben mit Kettlebell"
+  ],
+  "category": "gesaess",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "sumo-kreuzheben",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "kettlebell"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "hueftbeuge",
+  "bewegung": [
+   "hueft-streckung",
+   "knie-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "gesaess",
+    "adduktoren",
+    "quadrizeps"
+   ],
+   "secondary": [
+    "beinbeuger",
+    "unterer-ruecken"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 4.0,
+  "met": 6.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "bauchdruck": 2,
+   "fuss-belastung": 2,
+   "griff": 2,
+   "hueft-aussenrotation": 1,
+   "hueft-beugung-tief": 2,
+   "knie-beugung-tief": 2,
+   "pressatmung": 1,
+   "sprunggelenk-beugung": 1,
+   "wirbelsaeule-axial": 2,
+   "wirbelsaeule-beugung": 1,
+   "knie-last": 2
+  },
+  "anpassungen": [
+   {
+    "id": "erhoeht",
+    "text": "Kettlebell auf eine Erhöhung stellen.",
+    "aendert": {
+     "knie-beugung-tief": 1,
+     "hueft-beugung-tief": 1
+    }
+   }
+  ],
+  "wger_id": 1612,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kh-sumo-kreuzheben",
+  "name": "Sumo-Kreuzheben (Kurzhantel)",
+  "kurzname": "Sumo-Kreuzheben (Kurzhantel)",
+  "name_en": "Dumbbell Sumo Deadlift",
+  "aliases": [
+   "Dumbbell Sumo Deadlift",
+   "KH Sumo",
+   "Sumo-Kreuzheben mit Kurzhantel"
+  ],
+  "category": "gesaess",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "sumo-kreuzheben",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "kurzhanteln"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "hueftbeuge",
+  "bewegung": [
+   "hueft-streckung",
+   "knie-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "gesaess",
+    "adduktoren",
+    "quadrizeps"
+   ],
+   "secondary": [
+    "beinbeuger",
+    "unterer-ruecken"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.0,
+  "met": 6.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "bauchdruck": 2,
+   "fuss-belastung": 2,
+   "griff": 2,
+   "hueft-aussenrotation": 1,
+   "hueft-beugung-tief": 2,
+   "knie-beugung-tief": 2,
+   "pressatmung": 1,
+   "sprunggelenk-beugung": 1,
+   "wirbelsaeule-axial": 2,
+   "wirbelsaeule-beugung": 1,
+   "knie-last": 2
+  },
+  "anpassungen": [
+   {
+    "id": "erhoeht",
+    "text": "Hantel auf eine Erhöhung stellen.",
+    "aendert": {
+     "knie-beugung-tief": 1,
+     "hueft-beugung-tief": 1
+    }
+   }
+  ],
+  "wger_id": 1088,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "lh-sumo-kreuzheben",
+  "name": "Sumo-Kreuzheben (Langhantel)",
+  "kurzname": "Sumo-Kreuzheben (Langhantel)",
+  "name_en": "Barbell Sumo Deadlift",
+  "aliases": [
+   "Sumo Deadlift",
+   "Sumo Kreuzheben LH"
+  ],
+  "category": "gesaess",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "sumo-kreuzheben",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 5,
+  "equipment": [
+   [
+    "langhantel"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "hueftbeuge",
+  "bewegung": [
+   "hueft-streckung",
+   "knie-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "gesaess",
+    "adduktoren",
+    "quadrizeps"
+   ],
+   "secondary": [
+    "beinbeuger",
+    "unterer-ruecken",
+    "unterarme"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "stange+scheiben",
+  "stangengewicht_kg": 20,
+  "gewicht_schritt_kg": 2.5,
+  "met": 6.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "bauchdruck": 3,
+   "fuss-belastung": 3,
+   "griff": 3,
+   "hueft-aussenrotation": 1,
+   "hueft-beugung-tief": 2,
+   "knie-beugung-tief": 2,
+   "pressatmung": 3,
+   "sprunggelenk-beugung": 1,
+   "wirbelsaeule-axial": 3,
+   "wirbelsaeule-beugung": 2,
+   "knie-last": 2
+  },
+  "anpassungen": [
+   {
+    "id": "erhoeht",
+    "text": "Hantel erhöht ablegen.",
+    "aendert": {
+     "knie-beugung-tief": 1,
+     "hueft-beugung-tief": 1
+    }
+   }
+  ],
+  "wger_id": 630,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "hip-airplane",
+  "name": "Hip Airplane",
+  "kurzname": "Hip Airplane",
+  "name_en": "Hip Airplane",
+  "aliases": [
+   "Hüft-Flugzeug",
+   "Airplane"
+  ],
+  "category": "gesaess",
+  "typ": "balance",
+  "prioritaet": 3,
+  "familie": "hip-airplane",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 6,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "verbund",
+  "muster": "balance",
+  "bewegung": [
+   "hueft-rotation",
+   "balance"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "gesaess",
+    "gesaess-seite"
+   ],
+   "secondary": [
+    "beinbeuger",
+    "bauch-seitlich"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "balance-sturz": 2,
+   "fuss-belastung": 3,
+   "fuss-stabilitaet": 3,
+   "hueft-aussenrotation": 2,
+   "hueft-innenrotation": 2,
+   "knie-last": 1,
+   "knie-rotation": 2,
+   "wirbelsaeule-rotation": 1,
+   "fuss-seitkippung": 2
+  },
+  "anpassungen": [],
+  "wger_id": 2447,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "clamshell",
+  "name": "Clamshell",
+  "kurzname": "Clamshell",
+  "name_en": "Clamshell",
+  "aliases": [
+   "Muschel",
+   "Clamshells",
+   "Clam Shell"
+  ],
+  "category": "gesaess",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "clamshell",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "hueft-aussenrotation"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "gesaess-seite"
+   ],
+   "secondary": [
+    "gesaess"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.3,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "boden-lagewechsel": 1,
+   "hueft-aussenrotation": 1,
+   "seitlage": 2
+  },
+  "anpassungen": [
+   {
+    "id": "kissen",
+    "text": "Kissen unter Hüfte und Kopf legen.",
+    "aendert": {
+     "seitlage": 1
+    }
+   },
+   {
+    "id": "bett",
+    "text": "Auf dem Bett ausführen.",
+    "aendert": {
+     "boden-lagewechsel": 0
+    }
+   }
+  ],
+  "wger_id": 1823,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "clamshell-miniband",
+  "name": "Clamshell (Miniband)",
+  "kurzname": "Clamshell (Miniband)",
+  "name_en": "Banded Clamshell",
+  "aliases": [
+   "Banded Clamshell",
+   "Muschel mit Band",
+   "Clamshell mit Miniband"
+  ],
+  "category": "gesaess",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "clamshell",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "miniband"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": true,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "hueft-aussenrotation"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "gesaess-seite"
+   ],
+   "secondary": [
+    "gesaess"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.3,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "boden-lagewechsel": 1,
+   "hueft-aussenrotation": 1,
+   "seitlage": 2
+  },
+  "anpassungen": [],
+  "wger_id": 1842,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "seitstuetz-clamshell",
+  "name": "Clamshell im Seitstütz",
+  "kurzname": "Clamshell im Seitstütz",
+  "name_en": "Side Plank Clamshell",
+  "aliases": [
+   "Side Plank Clamshell",
+   "Seitstütz Muschel",
+   "Seitstütz mit Clamshell"
+  ],
+  "category": "gesaess",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "clamshell",
+  "variant_of": "clamshell",
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 4,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "verbund",
+  "muster": "rumpf-stabil",
+  "bewegung": [
+   "hueft-aussenrotation",
+   "rumpf-anti-seitneigung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "gesaess-seite",
+    "bauch-seitlich"
+   ],
+   "secondary": [
+    "gesaess"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.3,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "arm-stuetz": 2,
+   "bauchdruck": 2,
+   "boden-lagewechsel": 1,
+   "hueft-aussenrotation": 1,
+   "pressatmung": 1,
+   "seitlage": 3
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "seitliches-beinheben",
+  "name": "Abduktion (Seitlage)",
+  "kurzname": "Abduktion (Seitlage)",
+  "name_en": "Side-Lying Hip Abduction",
+  "aliases": [
+   "Seitliches Beinheben",
+   "Side-Lying Leg Raise",
+   "Side Leg Raise",
+   "Seitliches Beinheben in Seitenlage"
+  ],
+  "category": "gesaess",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "abduktion",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "hueft-abduktion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "gesaess-seite"
+   ],
+   "secondary": [
+    "gesaess"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.5,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "boden-lagewechsel": 1,
+   "seitlage": 2
+  },
+  "anpassungen": [
+   {
+    "id": "kissen",
+    "text": "Kissen unter Hüfte und Kopf legen.",
+    "aendert": {
+     "seitlage": 1
+    }
+   }
+  ],
+  "wger_id": 1202,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "stehende-abduktion",
+  "name": "Abduktion (stehend)",
+  "kurzname": "Abduktion (stehend)",
+  "name_en": "Standing Hip Abduction",
+  "aliases": [
+   "Standing Hip Abduction",
+   "Bein seitlich heben",
+   "Abduktion im Stand"
+  ],
+  "category": "gesaess",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "abduktion",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "hueft-abduktion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "gesaess-seite"
+   ],
+   "secondary": [
+    "gesaess"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.5,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "balance-sturz": 1,
+   "fuss-belastung": 3,
+   "fuss-stabilitaet": 2
+  },
+  "anpassungen": [],
+  "wger_id": 1096,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "abduktoren-maschine",
+  "name": "Abduktion (Maschine)",
+  "kurzname": "Abduktion (Maschine)",
+  "name_en": "Hip Abduction Machine",
+  "aliases": [
+   "Abduktoren-Maschine",
+   "Hip Abduction Machine",
+   "Außenschenkel"
+  ],
+  "category": "gesaess",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "abduktion",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "abduktoren-maschine"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "hueft-abduktion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "gesaess-seite"
+   ],
+   "secondary": [
+    "gesaess"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 5.0,
+  "met": 2.5,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "fuss-belastung": 1,
+   "knie-rotation": 1
+  },
+  "anpassungen": [],
+  "wger_id": 1748,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kabel-abduktion",
+  "name": "Abduktion (Kabel, stehend)",
+  "kurzname": "Abduktion (Kabel)",
+  "name_en": "Cable Hip Abduction",
+  "aliases": [
+   "Cable Hip Abduction",
+   "Kabel-Abduktion"
+  ],
+  "category": "gesaess",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "abduktion",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "kabelzug"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "hueft-abduktion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": "fussschlaufe",
+  "muscles_hint": {
+   "primary": [
+    "gesaess-seite"
+   ],
+   "secondary": [
+    "gesaess"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 2.5,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "balance-sturz": 1,
+   "fuss-belastung": 3,
+   "fuss-stabilitaet": 2,
+   "griff": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "miniband-abduktion-sitzend",
+  "name": "Abduktion (Miniband, sitzend)",
+  "kurzname": "Abduktion (Miniband)",
+  "name_en": "Seated Banded Hip Abduction",
+  "aliases": [
+   "Seated Banded Abduction",
+   "Miniband sitzend",
+   "Sitzende Abduktion mit Miniband"
+  ],
+  "category": "gesaess",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "abduktion",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "miniband"
+   ],
+   [
+    "stuhl",
+    "hantelbank",
+    "step-box"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": true,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "hueft-abduktion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "gesaess-seite"
+   ],
+   "secondary": [
+    "gesaess"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.5,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "fuss-belastung": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "fire-hydrant",
+  "name": "Fire Hydrant",
+  "kurzname": "Fire Hydrant",
+  "name_en": "Fire Hydrant",
+  "aliases": [
+   "Fire Hydrants",
+   "Hydrant",
+   "Hund am Baum"
+  ],
+  "category": "gesaess",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "abduktion",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "matte",
+   "kniepolster"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "hueft-abduktion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "gesaess-seite"
+   ],
+   "secondary": [
+    "gesaess"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.5,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "arm-stuetz": 2,
+   "bauchdruck": 1,
+   "boden-lagewechsel": 1,
+   "handgelenk-streckung": 2,
+   "hueft-aussenrotation": 1,
+   "knien": 2
+  },
+  "anpassungen": [
+   {
+    "id": "polster",
+    "text": "Polster unter das Stützknie.",
+    "aendert": {
+     "knien": 1
+    }
+   }
+  ],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "miniband-fire-hydrant",
+  "name": "Fire Hydrant (Miniband)",
+  "kurzname": "Fire Hydrant (Miniband)",
+  "name_en": "Banded Fire Hydrant",
+  "aliases": [
+   "Banded Fire Hydrant",
+   "Fire Hydrant Band",
+   "Fire Hydrant mit Miniband"
+  ],
+  "category": "gesaess",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "abduktion",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "miniband"
+   ]
+  ],
+  "equipment_optional": [
+   "matte",
+   "kniepolster"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": true,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "hueft-abduktion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "gesaess-seite"
+   ],
+   "secondary": [
+    "gesaess"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.5,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "arm-stuetz": 2,
+   "bauchdruck": 1,
+   "boden-lagewechsel": 1,
+   "handgelenk-streckung": 2,
+   "hueft-aussenrotation": 1,
+   "knien": 2
+  },
+  "anpassungen": [
+   {
+    "id": "polster",
+    "text": "Dickes Polster oder Matte unter die Knie legen.",
+    "aendert": {
+     "knien": 1
+    }
+   }
+  ],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "miniband-seitgehen",
+  "name": "Seitgehen (Miniband)",
+  "kurzname": "Seitgehen (Miniband)",
+  "name_en": "Banded Lateral Walk",
+  "aliases": [
+   "Lateral Band Walk",
+   "Band Walk",
+   "Seitwärtsgehen Band",
+   "Seitgehen mit Miniband"
+  ],
+  "category": "gesaess",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "miniband-walk",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "miniband"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": true,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "hueft-abduktion",
+   "lokomotion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "gesaess-seite"
+   ],
+   "secondary": [
+    "gesaess",
+    "quadrizeps"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 3.0,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "balance-sturz": 1,
+   "fuss-belastung": 3,
+   "fuss-stabilitaet": 1,
+   "knie-last": 1,
+   "knie-rotation": 1,
+   "fuss-seitkippung": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "monster-walk",
+  "name": "Monster Walk (Miniband)",
+  "kurzname": "Monster Walk (Miniband)",
+  "name_en": "Banded Monster Walk",
+  "aliases": [
+   "Monster Walks",
+   "Monstergang",
+   "Monster Walk mit Miniband"
+  ],
+  "category": "gesaess",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "miniband-walk",
+  "variant_of": "miniband-seitgehen",
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "miniband"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": true,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "hueft-abduktion",
+   "lokomotion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "gesaess-seite"
+   ],
+   "secondary": [
+    "gesaess",
+    "quadrizeps"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 3.0,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "balance-sturz": 1,
+   "fuss-belastung": 3,
+   "fuss-stabilitaet": 1,
+   "knie-last": 1,
+   "knie-rotation": 1,
+   "fuss-seitkippung": 1
+  },
+  "anpassungen": [],
+  "wger_id": 2665,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "hip-hitch",
+  "name": "Hip Hitch (Stufe)",
+  "kurzname": "Hip Hitch (Stufe)",
+  "name_en": "Hip Hitch",
+  "aliases": [
+   "Pelvic Drop",
+   "Becken heben im Stand",
+   "Hip Hike"
+  ],
+  "category": "gesaess",
+  "typ": "reha",
+  "prioritaet": 3,
+  "familie": "hip-hitch",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "step-box",
+    "treppe"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "hueft-abduktion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "gesaess-seite"
+   ],
+   "secondary": [
+    "bauch-seitlich"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.3,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "balance-sturz": 2,
+   "fuss-belastung": 3,
+   "fuss-stabilitaet": 2,
+   "knie-last": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ }
+]

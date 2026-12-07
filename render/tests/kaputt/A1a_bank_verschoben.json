@@ -1,0 +1,334 @@
+{
+  "id": "kh-bankdruecken",
+  "version": 2,
+  "views": [
+    {
+      "id": "seite",
+      "cam": "side",
+      "yaw": 12,
+      "titel": "Seite"
+    },
+    {
+      "id": "front",
+      "cam": "front",
+      "pitch": 60,
+      "titel": "Front (Fußende)"
+    }
+  ],
+  "props": [
+    {
+      "type": "floor",
+      "cx": 0,
+      "w": 230,
+      "d": 140
+    },
+    {
+      "type": "bench",
+      "x": [
+        40,
+        150
+      ],
+      "height": 43,
+      "w": 30
+    },
+    {
+      "type": "dumbbell",
+      "attach": "grip_l",
+      "axis": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "type": "dumbbell",
+      "attach": "grip_r",
+      "axis": [
+        0,
+        0,
+        1
+      ]
+    }
+  ],
+  "keyframes": [
+    {
+      "name": "oben",
+      "pose": {
+        "root": [
+          10,
+          53
+        ],
+        "trunk": -90,
+        "hip_l": -10,
+        "hip_abd_l": 12,
+        "knee_l": 95,
+        "ankle_l": 0,
+        "neck": 0,
+        "shoulder_l": 90,
+        "shoulder_plane_l": 10,
+        "elbow_l": 6,
+        "wrist_l": 0
+      },
+      "fix": [
+        {
+          "point": "upper_back",
+          "on": {
+            "y": 43
+          }
+        },
+        {
+          "point": "pelvis_back",
+          "on": {
+            "y": 43
+          }
+        },
+        {
+          "point": "head_back",
+          "on": {
+            "y": 43
+          }
+        },
+        {
+          "point": "heel_l",
+          "at": [
+            62,
+            0,
+            null
+          ]
+        },
+        {
+          "point": "ball_l",
+          "on": "floor"
+        },
+        {
+          "segment": "uarm_l",
+          "dir": [
+            0.05,
+            1,
+            -0.04
+          ],
+          "weight": 0.6
+        },
+        {
+          "segment": "farm_l",
+          "dir": [
+            0,
+            1,
+            -0.06
+          ],
+          "weight": 0.6
+        }
+      ],
+      "free": [
+        "root",
+        "trunk",
+        "neck",
+        "leg",
+        "arm"
+      ],
+      "hold": 0.25,
+      "linear": [
+        {
+          "point": "grip_l",
+          "free": [
+            "arm"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "unten",
+      "pose": {
+        "shoulder_l": 52,
+        "shoulder_plane_l": 95,
+        "elbow_l": 95,
+        "scap_pro_l": -3
+      },
+      "fix": [
+        {
+          "point": "upper_back",
+          "on": {
+            "y": 43
+          }
+        },
+        {
+          "point": "pelvis_back",
+          "on": {
+            "y": 43
+          }
+        },
+        {
+          "point": "head_back",
+          "on": {
+            "y": 43
+          }
+        },
+        {
+          "point": "heel_l",
+          "at": "keep"
+        },
+        {
+          "point": "ball_l",
+          "on": "floor"
+        },
+        {
+          "point": "elbow_l",
+          "on": {
+            "y": 46
+          }
+        },
+        {
+          "segment": "farm_l",
+          "dir": [
+            0,
+            1,
+            0
+          ],
+          "weight": 1.2
+        },
+        {
+          "point": "grip_l",
+          "to": "sternum_low",
+          "offset": [
+            3,
+            null,
+            null
+          ]
+        }
+      ],
+      "hold": 0.15
+    }
+  ],
+  "tempo": [
+    {
+      "dauer": 1.5,
+      "typ": "exzentrisch"
+    },
+    {
+      "dauer": 1.0,
+      "typ": "konzentrisch"
+    }
+  ],
+  "end_keyframe": "unten",
+  "phasen": {
+    "oben": {
+      "titel": "Oben",
+      "sr": "Hanteln über den Schultern, Arme fast gestreckt, Rücken und Kopf liegen auf der Bank, Füße fest am Boden."
+    },
+    "unten": {
+      "titel": "Unten",
+      "sr": "Hanteln seitlich knapp über der Brust, Unterarme senkrecht, Ellbogen etwa auf Höhe der Bank und schräg vom Körper weg."
+    }
+  },
+  "cues": [
+    {
+      "phase": "oben",
+      "offset": 0,
+      "text": "Schulterblätter zusammen.",
+      "wdh": "erste"
+    },
+    {
+      "phase": "unten",
+      "offset": -0.6,
+      "text": "Langsam zur Brust.",
+      "wdh": "erste"
+    },
+    {
+      "phase": "unten",
+      "offset": 0.1,
+      "text": "Drück hoch.",
+      "wdh": "jede"
+    }
+  ],
+  "pfeile": [
+    {
+      "point": "grip_l",
+      "von": "oben",
+      "nach": "unten",
+      "offset": [
+        16,
+        0,
+        0
+      ],
+      "beide_enden": true,
+      "views": [
+        "seite"
+      ]
+    },
+    {
+      "point": "elbow_l",
+      "von": "oben",
+      "nach": "unten",
+      "offset": [
+        0,
+        0,
+        10
+      ],
+      "views": [
+        "front"
+      ]
+    }
+  ],
+  "fehler": [
+    {
+      "id": "ellbogen-90",
+      "titel": "Ellbogen zu weit abgespreizt",
+      "text": "Ellbogen nicht im rechten Winkel zur Seite (T-Form), sondern etwa 45–60° vom Körper weg führen.",
+      "marker": {
+        "point": "elbow_l",
+        "r": 9,
+        "views": [
+          "front"
+        ],
+        "kf": [
+          "unten"
+        ]
+      },
+      "keyframes": {
+        "unten": {
+          "pose": {
+            "shoulder_l": 84,
+            "shoulder_plane_l": 92
+          },
+          "fix": [
+            {
+              "point": "upper_back",
+              "on": {
+                "y": 43
+              }
+            },
+            {
+              "point": "pelvis_back",
+              "on": {
+                "y": 43
+              }
+            },
+            {
+              "point": "head_back",
+              "on": {
+                "y": 43
+              }
+            },
+            {
+              "point": "heel_l",
+              "at": "keep"
+            },
+            {
+              "point": "ball_l",
+              "on": "floor"
+            },
+            {
+              "segment": "farm_l",
+              "dir": [
+                0,
+                1,
+                0
+              ],
+              "weight": 0.5
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

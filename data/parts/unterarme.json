@@ -1,0 +1,1388 @@
+[
+ {
+  "id": "kh-handgelenk-curl",
+  "name": "Handgelenkcurl (Kurzhantel)",
+  "kurzname": "Handgelenkcurl (Kurzhantel)",
+  "name_en": "Dumbbell Wrist Curl",
+  "aliases": [
+   "Wrist Curl",
+   "Handgelenk-Curl",
+   "Unterarmcurl",
+   "Handgelenk-Curl mit Kurzhanteln"
+  ],
+  "category": "unterarme",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "handgelenkcurl",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "kurzhanteln"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "handgelenk-beugung"
+  ],
+  "griff": "unter",
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "unterarme"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "pro-hand",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.0,
+  "met": 2.0,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "ellbogen": 1,
+   "griff": 1,
+   "handgelenk-streckung": 2,
+   "fuss-belastung": 1
+  },
+  "anpassungen": [],
+  "wger_id": 1205,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "lh-handgelenk-curl",
+  "name": "Handgelenkcurl (Langhantel)",
+  "kurzname": "Handgelenkcurl (Langhantel)",
+  "name_en": "Barbell Wrist Curl",
+  "aliases": [
+   "Barbell Wrist Curl",
+   "LH-Handgelenkcurl",
+   "Handgelenk-Curl mit Langhantel"
+  ],
+  "category": "unterarme",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "handgelenkcurl",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "langhantel"
+   ],
+   [
+    "hantelbank"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "handgelenk-beugung"
+  ],
+  "griff": "unter",
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "unterarme"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "stange+scheiben",
+  "stangengewicht_kg": 20,
+  "gewicht_schritt_kg": 2.5,
+  "met": 2.0,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "ellbogen": 1,
+   "griff": 1,
+   "handgelenk-streckung": 2,
+   "fuss-belastung": 1
+  },
+  "anpassungen": [],
+  "wger_id": 51,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "band-handgelenk-curl",
+  "name": "Handgelenkcurl (Band)",
+  "kurzname": "Handgelenkcurl (Band)",
+  "name_en": "Band Wrist Curl",
+  "aliases": [
+   "Band Wrist Curl",
+   "Band-Handgelenkcurl",
+   "Handgelenk-Curl mit Widerstandsband"
+  ],
+  "category": "unterarme",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "handgelenkcurl",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "band-tube",
+    "band-loop"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": true,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "handgelenk-beugung"
+  ],
+  "griff": "unter",
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "unterarme"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.0,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "ellbogen": 1,
+   "griff": 1,
+   "handgelenk-streckung": 1,
+   "fuss-belastung": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kh-handgelenk-strecken",
+  "name": "Handgelenkstrecken (Kurzhantel)",
+  "kurzname": "Handgelenkstrecken (KH)",
+  "name_en": "Dumbbell Wrist Extension",
+  "aliases": [
+   "Reverse Wrist Curl",
+   "Wrist Extension",
+   "Reverse Handgelenkcurl",
+   "Reverse Handgelenk-Curl mit Kurzhanteln"
+  ],
+  "category": "unterarme",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "handgelenkstrecken",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "kurzhanteln"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "handgelenk-streckung"
+  ],
+  "griff": "ober",
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "unterarme"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "pro-hand",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.0,
+  "met": 2.0,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "ellbogen": 1,
+   "griff": 1,
+   "handgelenk-streckung": 1,
+   "fuss-belastung": 1
+  },
+  "anpassungen": [],
+  "wger_id": 1881,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "lh-handgelenk-strecken",
+  "name": "Handgelenkstrecken (Langhantel)",
+  "kurzname": "Handgelenkstrecken (LH)",
+  "name_en": "Barbell Reverse Wrist Curl",
+  "aliases": [
+   "Barbell Wrist Extension",
+   "Reverse Wrist Curl LH",
+   "Handgelenkstrecken mit Langhantel"
+  ],
+  "category": "unterarme",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "handgelenkstrecken",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "langhantel"
+   ],
+   [
+    "hantelbank"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "handgelenk-streckung"
+  ],
+  "griff": "ober",
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "unterarme"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "stange+scheiben",
+  "stangengewicht_kg": 20,
+  "gewicht_schritt_kg": 2.5,
+  "met": 2.0,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "ellbogen": 1,
+   "griff": 1,
+   "handgelenk-streckung": 1,
+   "fuss-belastung": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kh-reverse-curl",
+  "name": "Reverse Curl (Kurzhantel)",
+  "kurzname": "Reverse Curl (Kurzhantel)",
+  "name_en": "Dumbbell Reverse Curl",
+  "aliases": [
+   "Reverse Curls",
+   "Obergriff-Curl"
+  ],
+  "category": "unterarme",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "reverse-curl",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "kurzhanteln"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "ellbogen-beugung"
+  ],
+  "griff": "ober",
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "unterarme",
+    "bizeps"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "pro-hand",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.0,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "ellbogen": 2,
+   "griff": 2,
+   "handgelenk-streckung": 1,
+   "wirbelsaeule-axial": 1,
+   "fuss-belastung": 2
+  },
+  "anpassungen": [],
+  "wger_id": 495,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "sz-reverse-curl",
+  "name": "Reverse Curl (SZ-Stange)",
+  "kurzname": "Reverse Curl (SZ-Stange)",
+  "name_en": "EZ-Bar Reverse Curl",
+  "aliases": [
+   "EZ-Bar Reverse Curl",
+   "Reverse Curl SZ",
+   "Reverse Curl mit SZ-Stange"
+  ],
+  "category": "unterarme",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "reverse-curl",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "sz-stange"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "ellbogen-beugung"
+  ],
+  "griff": "ober",
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "unterarme",
+    "bizeps"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "stange+scheiben",
+  "stangengewicht_kg": 10,
+  "gewicht_schritt_kg": 2.5,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "ellbogen": 2,
+   "griff": 2,
+   "handgelenk-streckung": 1,
+   "wirbelsaeule-axial": 1,
+   "fuss-belastung": 2
+  },
+  "anpassungen": [],
+  "wger_id": 493,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "lh-reverse-curl",
+  "name": "Reverse Curl (Langhantel)",
+  "kurzname": "Reverse Curl (Langhantel)",
+  "name_en": "Barbell Reverse Curl",
+  "aliases": [
+   "Barbell Reverse Curl",
+   "Reverse Curl LH",
+   "Reverse Curl mit Langhantel"
+  ],
+  "category": "unterarme",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "reverse-curl",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "langhantel"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "ellbogen-beugung"
+  ],
+  "griff": "ober",
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "unterarme",
+    "bizeps"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "stange+scheiben",
+  "stangengewicht_kg": 20,
+  "gewicht_schritt_kg": 2.5,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "ellbogen": 2,
+   "griff": 2,
+   "handgelenk-streckung": 1,
+   "wirbelsaeule-axial": 1,
+   "fuss-belastung": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kh-unterarm-rotation",
+  "name": "Unterarmdrehung (Kurzhantel)",
+  "kurzname": "Unterarmdrehung (Kurzhantel)",
+  "name_en": "Dumbbell Forearm Pronation/Supination",
+  "aliases": [
+   "Pronation Supination",
+   "Wrist Rotation",
+   "Tennisarm-Übung",
+   "Unterarm-Rotation",
+   "Hammer-Drehen"
+  ],
+  "category": "unterarme",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "unterarm-rotation",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "kurzhanteln"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "unterarm-rotation"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "unterarme"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.0,
+  "met": 2.0,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "ellbogen": 2,
+   "griff": 2,
+   "fuss-belastung": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "dead-hang",
+  "name": "Hängen (passiv, Dead Hang)",
+  "kurzname": "Hängen (Dead Hang)",
+  "name_en": "Dead Hang",
+  "aliases": [
+   "Dead Hang",
+   "Deadhang",
+   "Hängen an der Stange"
+  ],
+  "category": "unterarme",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "haengen",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "klimmzugstange"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "griffkraft",
+   "scapula-depression"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "unterarme"
+   ],
+   "secondary": [
+    "latissimus",
+    "oberer-ruecken"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.5,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "schulter-ueberkopf": 3,
+   "griff": 3,
+   "ellbogen": 1,
+   "pressatmung": 1
+  },
+  "anpassungen": [
+   {
+    "id": "fuesse",
+    "text": "Füße am Boden lassen, nur teilweise ins Hängen gehen.",
+    "aendert": {
+     "griff": 2,
+     "schulter-ueberkopf": 2
+    }
+   }
+  ],
+  "wger_id": 182,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "handtuch-haengen",
+  "name": "Hängen (Handtuch)",
+  "kurzname": "Hängen (Handtuch)",
+  "name_en": "Towel Dead Hang",
+  "aliases": [
+   "Towel Hang",
+   "Towel Dead Hang",
+   "Hängen am Handtuch"
+  ],
+  "category": "unterarme",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "haengen",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 4,
+  "equipment": [
+   [
+    "klimmzugstange"
+   ],
+   [
+    "handtuch"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "griffkraft",
+   "scapula-depression"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "unterarme"
+   ],
+   "secondary": [
+    "latissimus",
+    "bizeps"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.5,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "schulter-ueberkopf": 3,
+   "griff": 3,
+   "ellbogen": 1,
+   "pressatmung": 1
+  },
+  "anpassungen": [],
+  "wger_id": 2732,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "unterarmroller",
+  "name": "Unterarmroller",
+  "kurzname": "Unterarmroller",
+  "name_en": "Wrist Roller",
+  "aliases": [
+   "Wrist Roller",
+   "Rollstange"
+  ],
+  "category": "unterarme",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "unterarmroller",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "unterarmroller"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "handgelenk-beugung",
+   "handgelenk-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "unterarme"
+   ],
+   "secondary": [
+    "schulter-vorne"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 5.0,
+  "met": 2.5,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "griff": 2,
+   "ellbogen": 1,
+   "handgelenk-streckung": 1,
+   "schulter-ueberkopf": 1,
+   "wirbelsaeule-axial": 1,
+   "fuss-belastung": 2
+  },
+  "anpassungen": [],
+  "wger_id": 2740,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kb-bottoms-up-halten",
+  "name": "Bottoms-up halten (Kettlebell)",
+  "kurzname": "Bottoms-up halten (KB)",
+  "name_en": "Kettlebell Bottoms-Up Hold",
+  "aliases": [
+   "Bottoms-Up Hold",
+   "KB Bottoms Up Hold",
+   "Kettlebell Bottoms-Up halten"
+  ],
+  "category": "unterarme",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "griffkraft",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 4,
+  "equipment": [
+   [
+    "kettlebell"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit_gewicht",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "griffkraft"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "unterarme"
+   ],
+   "secondary": [
+    "schulter-vorne",
+    "schulter-hinten"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 4.0,
+  "met": 2.0,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "griff": 2,
+   "handgelenk-streckung": 2,
+   "ellbogen": 1,
+   "wirbelsaeule-axial": 1,
+   "balance-sturz": 1,
+   "fuss-belastung": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "hantelscheibe-pinch",
+  "name": "Pinch Grip (Hantelscheiben)",
+  "kurzname": "Pinch Grip (Scheiben)",
+  "name_en": "Plate Pinch Hold",
+  "aliases": [
+   "Plate Pinch",
+   "Scheiben-Pinch",
+   "Pinch Hold",
+   "Hantelscheiben-Pinch halten"
+  ],
+  "category": "unterarme",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "griffkraft",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "hantelscheibe"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit_gewicht",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "griffkraft"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "unterarme"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 2.0,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "griff": 3,
+   "wirbelsaeule-axial": 1,
+   "fuss-belastung": 2
+  },
+  "anpassungen": [],
+  "wger_id": 1430,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "handtrainer",
+  "name": "Handtrainer (Gripper)",
+  "kurzname": "Handtrainer (Gripper)",
+  "name_en": "Hand Gripper Squeeze",
+  "aliases": [
+   "Hand Gripper",
+   "Griffkraft",
+   "Gripper"
+  ],
+  "category": "unterarme",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "griffkraft",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "handtrainer"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "griffkraft"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "unterarme"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.0,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "griff": 2,
+   "ellbogen": 1
+  },
+  "anpassungen": [],
+  "wger_id": 2741,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "isometrischer-handgriff",
+  "name": "Handgriff isometrisch (Handtrainer)",
+  "kurzname": "Handgriff isometrisch",
+  "name_en": "Isometric Handgrip Training",
+  "aliases": [
+   "Isometric Handgrip",
+   "Handgriff halten",
+   "IHG",
+   "Handgrip isometrisch"
+  ],
+  "category": "unterarme",
+  "typ": "reha",
+  "prioritaet": 3,
+  "familie": "griffkraft",
+  "variant_of": "handtrainer",
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "handtrainer"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "griffkraft"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "unterarme"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.0,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "griff": 2,
+   "ellbogen": 1,
+   "pressatmung": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "handtuch-auswringen",
+  "name": "Handtuch auswringen",
+  "kurzname": "Handtuch auswringen",
+  "name_en": "Towel Wring",
+  "aliases": [
+   "Towel Wring",
+   "Towel Twist"
+  ],
+  "category": "unterarme",
+  "typ": "reha",
+  "prioritaet": 3,
+  "familie": "griffkraft",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "handtuch"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "griffkraft"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "unterarme"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "griff": 2,
+   "ellbogen": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "faustschluss",
+  "name": "Faustschluss (schnell öffnen/schließen)",
+  "kurzname": "Faustschluss",
+  "name_en": "Fist Clenches",
+  "aliases": [
+   "Fist Clenches",
+   "Hand öffnen schließen"
+  ],
+  "category": "unterarme",
+  "typ": "reha",
+  "prioritaet": 3,
+  "familie": "griffkraft",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "griffkraft"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "unterarme"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "griff": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "band-fingerstrecken",
+  "name": "Fingerstrecken (Band)",
+  "kurzname": "Fingerstrecken (Band)",
+  "name_en": "Band Finger Extension",
+  "aliases": [
+   "Finger Extensions",
+   "Band Finger Extension",
+   "Fingerstrecken gegen Gummiband"
+  ],
+  "category": "unterarme",
+  "typ": "reha",
+  "prioritaet": 3,
+  "familie": "fingerstrecken",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "miniband",
+    "band-loop"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": true,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "finger-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "unterarme"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 1.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "griff": 1
+  },
+  "anpassungen": [],
+  "wger_id": 2742,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "fingerliegestuetz",
+  "name": "Liegestütz (Fingerspitzen)",
+  "kurzname": "Liegestütz (Fingerspitzen)",
+  "name_en": "Fingertip Push-Up",
+  "aliases": [
+   "Fingertip Push-up",
+   "Fingerliegestütz",
+   "Fingerspitzen-Liegestütz"
+  ],
+  "category": "unterarme",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "liegestuetz",
+  "variant_of": "liegestuetz",
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 7,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "druecken-horizontal",
+  "bewegung": [
+   "griffkraft",
+   "schulter-horiz-adduktion",
+   "ellbogen-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "unterarme",
+    "brust"
+   ],
+   "secondary": [
+    "trizeps",
+    "schulter-vorne"
+   ]
+  },
+  "koerpergewicht_anteil": 0.64,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.8,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "handgelenk-streckung": 3,
+   "schulter-endstellung": 1,
+   "ellbogen": 1,
+   "wirbelsaeule-streckung": 1,
+   "arm-stuetz": 3,
+   "boden-lagewechsel": 1,
+   "zehen-streckung": 1,
+   "griff": 2,
+   "schulter-horizontal-adduktion": 1
+  },
+  "anpassungen": [],
+  "wger_id": 1217,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ }
+]

@@ -1,0 +1,395 @@
+{
+  "id": "latzug-breit",
+  "version": 2,
+  "views": [
+    {
+      "id": "ruecken",
+      "cam": "back",
+      "titel": "Rücken"
+    },
+    {
+      "id": "seite",
+      "cam": "side",
+      "yaw": 14,
+      "titel": "Seite"
+    }
+  ],
+  "props": [
+    {
+      "type": "floor",
+      "cx": 10,
+      "w": 160,
+      "d": 120
+    },
+    {
+      "type": "box",
+      "at": [
+        -4,
+        41,
+        0
+      ],
+      "size": [
+        40,
+        6,
+        38
+      ],
+      "bias": 8
+    },
+    {
+      "type": "box",
+      "at": [
+        -4,
+        20,
+        0
+      ],
+      "size": [
+        6,
+        36,
+        6
+      ],
+      "color": "equip_dark"
+    },
+    {
+      "type": "box",
+      "at": [
+        62,
+        95,
+        0
+      ],
+      "size": [
+        10,
+        190,
+        12
+      ],
+      "color": "equip_dark",
+      "crop": false
+    },
+    {
+      "type": "box",
+      "at": [
+        34,
+        190,
+        0
+      ],
+      "size": [
+        66,
+        5,
+        6
+      ],
+      "color": "equip_dark",
+      "crop": false
+    },
+    {
+      "type": "roller",
+      "at": [
+        34,
+        66,
+        0
+      ],
+      "r": 5.4,
+      "length": 46
+    },
+    {
+      "type": "box",
+      "at": [
+        48,
+        66,
+        0
+      ],
+      "size": [
+        28,
+        3,
+        3
+      ],
+      "color": "equip_dark"
+    },
+    {
+      "type": "cable",
+      "pulley": [
+        6,
+        186,
+        0
+      ],
+      "to": "grip_l+grip_r",
+      "handle": "none"
+    },
+    {
+      "type": "bar",
+      "from": "grip_r",
+      "to": "grip_l",
+      "extend": 12
+    }
+  ],
+  "keyframes": [
+    {
+      "name": "oben",
+      "pose": {
+        "root": [
+          0,
+          53
+        ],
+        "trunk": -8,
+        "hip_l": 82,
+        "hip_abd_l": 8,
+        "knee_l": 85,
+        "neck": 0,
+        "shoulder_l": 160,
+        "shoulder_plane_l": 48,
+        "elbow_l": 14,
+        "scap_elev_l": 3,
+        "wrist_l": 0
+      },
+      "fix": [
+        {
+          "point": "seat",
+          "at": [
+            -5.5,
+            44.2
+          ]
+        },
+        {
+          "point": "heel_l",
+          "on": "floor"
+        },
+        {
+          "point": "ball_l",
+          "on": "floor"
+        },
+        {
+          "point": "grip_l",
+          "at": [
+            6,
+            null,
+            40
+          ]
+        }
+      ],
+      "free": [
+        "root",
+        "leg",
+        "shoulder",
+        "shoulder_plane",
+        "shoulder_rot",
+        "elbow",
+        "scap"
+      ],
+      "hold": 0.2,
+      "linear": [
+        {
+          "point": "grip_l",
+          "free": [
+            "shoulder",
+            "shoulder_plane",
+            "shoulder_rot",
+            "elbow",
+            "scap"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "unten",
+      "pose": {
+        "trunk": -16,
+        "shoulder_l": 56,
+        "shoulder_plane_l": 114,
+        "elbow_l": 118,
+        "neck": -4,
+        "scap_elev_l": -6,
+        "scap_pro_l": -3,
+        "shoulder_rot_l": -22
+      },
+      "fix": [
+        {
+          "point": "seat",
+          "on": {
+            "y": 44.2
+          }
+        },
+        {
+          "point": "heel_l",
+          "at": "keep"
+        },
+        {
+          "point": "ball_l",
+          "on": "floor"
+        },
+        {
+          "point": "grip_l",
+          "at": [
+            3.7,
+            null,
+            40
+          ]
+        },
+        {
+          "point": "grip_l",
+          "to": "shoulder_l",
+          "offset": [
+            null,
+            -5.5,
+            null
+          ]
+        },
+        {
+          "segment": "farm_l",
+          "dir": [
+            null,
+            null,
+            0
+          ],
+          "weight": 0.5
+        },
+        {
+          "point": "grip_l",
+          "to": "chest",
+          "offset": [
+            12,
+            null,
+            null
+          ]
+        },
+        {
+          "segment": "farm_l",
+          "dir": [
+            0,
+            1,
+            0
+          ],
+          "weight": 0.8
+        }
+      ],
+      "hold": 0.3,
+      "free": [
+        "root",
+        "leg",
+        "arm",
+        "scap"
+      ],
+      "linear": [
+        {
+          "point": "grip_l",
+          "free": [
+            "shoulder",
+            "shoulder_plane",
+            "shoulder_rot",
+            "elbow",
+            "scap"
+          ]
+        }
+      ]
+    }
+  ],
+  "tempo": [
+    {
+      "dauer": 1.0,
+      "typ": "konzentrisch"
+    },
+    {
+      "dauer": 1.6,
+      "typ": "exzentrisch"
+    }
+  ],
+  "end_keyframe": "unten",
+  "phasen": {
+    "oben": {
+      "titel": "Oben",
+      "sr": "Arme fast gestreckt über dem Kopf, Griff etwa eineinhalbfache Schulterbreite, Oberschenkel unter dem Polster."
+    },
+    "unten": {
+      "titel": "Unten",
+      "sr": "Stange vor dem Gesicht bis zur oberen Brust gezogen, Ellbogen zeigen nach unten an die Rippen, Oberkörper leicht zurückgelehnt."
+    }
+  },
+  "cues": [
+    {
+      "phase": "oben",
+      "offset": 0,
+      "text": "Schultern nach unten ziehen.",
+      "wdh": "erste"
+    },
+    {
+      "phase": "unten",
+      "offset": -0.4,
+      "text": "Ellbogen zu den Rippen.",
+      "wdh": "erste"
+    },
+    {
+      "phase": "unten",
+      "offset": 0.15,
+      "text": "Langsam zurück.",
+      "wdh": "jede"
+    }
+  ],
+  "pfeile": [
+    {
+      "point": "elbow_l",
+      "von": "oben",
+      "nach": "unten",
+      "offset": [
+        0,
+        0,
+        10
+      ],
+      "views": [
+        "ruecken"
+      ]
+    },
+    {
+      "point": "elbow_r",
+      "von": "oben",
+      "nach": "unten",
+      "offset": [
+        0,
+        0,
+        -10
+      ],
+      "views": [
+        "ruecken"
+      ]
+    },
+    {
+      "point": "grip_l",
+      "von": "oben",
+      "nach": "unten",
+      "offset": [
+        18,
+        0,
+        0
+      ],
+      "views": [
+        "seite"
+      ]
+    }
+  ],
+  "fehler": [
+    {
+      "id": "schwung",
+      "titel": "Schwung aus dem Oberkörper",
+      "text": "Nicht weit nach hinten fallen lassen. Oberkörper bleibt ruhig, nur 10–20° zurückgelehnt.",
+      "marker": {
+        "point": "low_back",
+        "r": 14,
+        "views": [
+          "seite"
+        ],
+        "kf": [
+          "unten"
+        ]
+      },
+      "keyframes": {
+        "unten": {
+          "pose": {
+            "trunk": -38,
+            "spine": -10,
+            "shoulder_plane_l": 112,
+            "elbow_l": 100,
+            "shoulder_l": 56,
+            "scap_pro_l": 5,
+            "shoulder_rot_l": 9
+          }
+        }
+      }
+    }
+  ]
+}

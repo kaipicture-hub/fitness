@@ -1,0 +1,753 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "conditions.schema.json",
+ "title": "Beschwerden-Datenbank (data/conditions.json)",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "schema_version",
+  "regionen",
+  "lexikon",
+  "conditions"
+ ],
+ "properties": {
+  "schema_version": {
+   "type": "string"
+  },
+  "faktoren": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/faktor"
+   },
+   "description": "Optional: Register liegt in data/factors.json (gleiches Format) – hier nur, falls conditions.json eigenständig ausgeliefert wird"
+  },
+  "regionen": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/region"
+   }
+  },
+  "lexikon": {
+   "$ref": "#/$defs/lexikon"
+  },
+  "conditions": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/condition"
+   }
+  },
+  "seitenmodell": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "werte",
+    "frage",
+    "optionen",
+    "texte"
+   ],
+   "properties": {
+    "werte": {
+     "type": "array",
+     "items": {
+      "enum": [
+       "links",
+       "rechts",
+       "beide",
+       "unklar"
+      ]
+     }
+    },
+    "frage": {
+     "type": "string"
+    },
+    "hilfe": {
+     "type": "string"
+    },
+    "regel_einseitig": {
+     "type": "string"
+    },
+    "regel_unklar": {
+     "type": "string"
+    },
+    "optionen": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "text"
+      ],
+      "properties": {
+       "id": {
+        "enum": [
+         "links",
+         "rechts",
+         "beide",
+         "unklar"
+        ]
+       },
+       "text": {
+        "type": "string"
+       },
+       "unklar": {
+        "type": "boolean"
+       }
+      }
+     }
+    },
+    "texte": {
+     "type": "object"
+    }
+   }
+  },
+  "beschreibung": {
+   "type": "string"
+  },
+  "texte": {
+   "type": "object"
+  }
+ },
+ "$defs": {
+  "id": {
+   "type": "string",
+   "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+  },
+  "grenze": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "vorsicht_ab": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "minimum": 1,
+     "maximum": 3
+    },
+    "ausblenden_ab": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "minimum": 1,
+     "maximum": 3
+    },
+    "hinweis_ab": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "minimum": 1,
+     "maximum": 3,
+     "description": "Nur Hinweistext (Status bleibt ok), ab diesem Faktorwert"
+    }
+   },
+   "required": [
+    "vorsicht_ab",
+    "ausblenden_ab"
+   ]
+  },
+  "grenzen": {
+   "type": "object",
+   "propertyNames": {
+    "type": "string",
+    "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+   },
+   "additionalProperties": {
+    "$ref": "#/$defs/grenze"
+   }
+  },
+  "faktor": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "id",
+    "name",
+    "region",
+    "beschreibung",
+    "stufen",
+    "standard_hinweis"
+   ],
+   "properties": {
+    "id": {
+     "$ref": "#/$defs/id"
+    },
+    "name": {
+     "type": "string",
+     "maxLength": 40
+    },
+    "region": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/id"
+     },
+     "minItems": 1
+    },
+    "beschreibung": {
+     "type": "string"
+    },
+    "stufen": {
+     "type": "object",
+     "required": [
+      "1",
+      "2",
+      "3"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "1": {
+       "type": "string"
+      },
+      "2": {
+       "type": "string"
+      },
+      "3": {
+       "type": "string"
+      }
+     }
+    },
+    "standard_hinweis": {
+     "type": "string",
+     "description": "Fallback-Text, wenn die Beschwerde keinen eigenen Text für diesen Faktor hat"
+    },
+    "status": {
+     "enum": [
+      "spec",
+      "neu",
+      "umbenannt",
+      "praezisiert",
+      "vorschlag"
+     ]
+    },
+    "ersetzt": {
+     "type": "string",
+     "description": "alte Faktor-ID (Migration)"
+    }
+   }
+  },
+  "region": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "id",
+    "name",
+    "begriffe"
+   ],
+   "properties": {
+    "id": {
+     "$ref": "#/$defs/id"
+    },
+    "name": {
+     "type": "string"
+    },
+    "begriffe": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "normalisierte Schlagwörter (ae/oe/ue/ss, klein)"
+    },
+    "koerperkarte": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Muskel-/Zonen-IDs für Antippen auf der Körperfigur"
+    },
+    "generisch_condition": {
+     "type": "string",
+     "description": "Auffang-Beschwerde, wenn nur die Region erkannt wird"
+    },
+    "glied": {
+     "enum": [
+      "bein",
+      "arm"
+     ],
+     "description": "Gliedmaße der Region (nur Bein/Arm-Regionen)"
+    }
+   }
+  },
+  "lexikon": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "arten",
+    "negationen",
+    "seiten",
+    "trenner",
+    "fuzzy"
+   ],
+   "properties": {
+    "arten": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "object",
+      "required": [
+       "begriffe"
+      ],
+      "properties": {
+       "begriffe": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "ohne_region_fragen": {
+        "type": "string"
+       },
+       "ohne_region_optionen": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "description": "Condition-IDs"
+       }
+      }
+     }
+    },
+    "negationen": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "negation_fenster": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "seiten": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    },
+    "trenner": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Satz-/Aufzählungstrenner: Region+Art müssen im selben Abschnitt stehen"
+    },
+    "fuzzy": {
+     "type": "object",
+     "required": [
+      "min_laenge_1_fehler",
+      "min_laenge_2_fehler",
+      "kompositum_min_laenge"
+     ],
+     "properties": {
+      "min_laenge_1_fehler": {
+       "type": "integer"
+      },
+      "min_laenge_2_fehler": {
+       "type": "integer"
+      },
+      "kompositum_min_laenge": {
+       "type": "integer"
+      }
+     }
+    },
+    "negationen_nach": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Wörter NACH dem Treffer, die ihn aufheben (gesund, ok, normal …); bis zu 2 Füllwörter (ist, sind …) dazwischen"
+    }
+   }
+  },
+  "option": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "id",
+    "text"
+   ],
+   "properties": {
+    "id": {
+     "$ref": "#/$defs/id"
+    },
+    "text": {
+     "type": "string",
+     "maxLength": 70
+    },
+    "unklar": {
+     "type": "boolean",
+     "description": "'Weiß nicht' – Engine wertet konservativ"
+    }
+   }
+  },
+  "bedingung": {
+   "type": "object",
+   "description": "Alle Schlüssel = Frage-IDs, Werte = erlaubte Options-IDs. Alle Einträge müssen zutreffen (UND). Leeres Objekt = immer.",
+   "propertyNames": {
+    "type": "string",
+    "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+   },
+   "additionalProperties": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    },
+    "minItems": 1
+   }
+  },
+  "rueckfrage": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "id",
+    "frage",
+    "typ",
+    "optionen"
+   ],
+   "properties": {
+    "id": {
+     "$ref": "#/$defs/id"
+    },
+    "frage": {
+     "type": "string",
+     "maxLength": 90
+    },
+    "hilfe": {
+     "type": "string",
+     "description": "Aufklappbarer Selbsttest / Erklärung"
+    },
+    "typ": {
+     "enum": [
+      "einfach",
+      "mehrfach"
+     ]
+    },
+    "optionen": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/option"
+     },
+     "minItems": 2
+    },
+    "standard": {
+     "type": "string",
+     "description": "Option, die gilt, solange nicht beantwortet (konservativ)"
+    },
+    "zeige_wenn": {
+     "$ref": "#/$defs/bedingung"
+    },
+    "antwort_aus_text": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "muster",
+       "option"
+      ],
+      "properties": {
+       "muster": {
+        "type": "string",
+        "description": "Regex auf normalisierten Freitext"
+       },
+       "option": {
+        "type": "string"
+       }
+      }
+     },
+     "description": "Vorbelegung aus Freitext – wird nur vorgeschlagen, Nutzer bestätigt"
+    }
+   }
+  },
+  "regel": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "id",
+    "wenn"
+   ],
+   "properties": {
+    "id": {
+     "$ref": "#/$defs/id"
+    },
+    "wenn": {
+     "$ref": "#/$defs/bedingung"
+    },
+    "modus": {
+     "enum": [
+      "verschaerfen",
+      "ersetzen"
+     ],
+     "default": "verschaerfen",
+     "description": "ersetzen: setzt Grenzen (auch lockern), wird VOR allen verschaerfen-Regeln angewandt; verschaerfen: nimmt je Wert das Minimum"
+    },
+    "grenzen": {
+     "$ref": "#/$defs/grenzen"
+    },
+    "hinweis_global": {
+     "$ref": "#/$defs/banner"
+    },
+    "sperre": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "muskel",
+       "status"
+      ],
+      "properties": {
+       "typ": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "muskel": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "minItems": 1
+       },
+       "status": {
+        "enum": [
+         "vorsicht",
+         "ausblenden"
+        ]
+       }
+      }
+     },
+     "description": "Pauschale Sperre für Übungen (typ, Haupt-/Nebenmuskel aus muscles_hint), wenn kein Faktor passt"
+    }
+   }
+  },
+  "banner": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "stufe",
+    "text"
+   ],
+   "properties": {
+    "stufe": {
+     "enum": [
+      "info",
+      "warnung",
+      "stopp"
+     ]
+    },
+    "text": {
+     "type": "string"
+    }
+   }
+  },
+  "hinweistexte": {
+   "type": "object",
+   "propertyNames": {
+    "type": "string",
+    "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+   },
+   "additionalProperties": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "vorsicht": {
+      "type": "string"
+     },
+     "ausblenden": {
+      "type": "string"
+     },
+     "hinweis": {
+      "type": "string",
+      "description": "Text bei hinweis_ab (Status ok)"
+     }
+    }
+   }
+  },
+  "empfehlung": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "uebung",
+    "text"
+   ],
+   "properties": {
+    "uebung": {
+     "$ref": "#/$defs/id"
+    },
+    "text": {
+     "type": "string"
+    },
+    "max_status": {
+     "enum": [
+      "ok",
+      "vorsicht"
+     ],
+     "default": "vorsicht",
+     "description": "Deckelt den Status trotz Grenzwerten (therapeutische Übung)"
+    },
+    "nicht_wenn": {
+     "$ref": "#/$defs/bedingung"
+    }
+   }
+  },
+  "condition": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "id",
+    "name",
+    "kategorie",
+    "region",
+    "erkennung",
+    "rueckfragen",
+    "basis_grenzen",
+    "regeln",
+    "hinweistexte",
+    "info"
+   ],
+   "properties": {
+    "id": {
+     "$ref": "#/$defs/id"
+    },
+    "name": {
+     "type": "string",
+     "maxLength": 40
+    },
+    "name_kurz": {
+     "type": "string",
+     "maxLength": 24
+    },
+    "kategorie": {
+     "enum": [
+      "verletzung",
+      "verschleiss",
+      "nach-op",
+      "erkrankung",
+      "zustand"
+     ]
+    },
+    "region": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/id"
+     },
+     "minItems": 1
+    },
+    "seitenbezogen": {
+     "type": "boolean",
+     "description": "true → App fragt automatisch 'Welche Seite?' (links/rechts/beide), sofern nicht aus Text erkannt"
+    },
+    "erkennung": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "phrasen"
+     ],
+     "properties": {
+      "phrasen": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "description": "Fachbegriffe/Synonyme, normalisiert; Treffer = sicher"
+      },
+      "kombinationen": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "required": [
+         "region",
+         "art"
+        ],
+        "properties": {
+         "region": {
+          "type": "string"
+         },
+         "art": {
+          "type": "string"
+         }
+        }
+       },
+       "description": "Region + Art im selben Abschnitt (Lexikon) = Treffer"
+      },
+      "umgangssprache": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "nicht_verwechseln_mit": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "description": "Condition-IDs, bei Gleichstand Rückfrage 'Meinst du …?'"
+      }
+     }
+    },
+    "rueckfragen": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/rueckfrage"
+     }
+    },
+    "basis_grenzen": {
+     "$ref": "#/$defs/grenzen"
+    },
+    "regeln": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/regel"
+     }
+    },
+    "hinweistexte": {
+     "$ref": "#/$defs/hinweistexte"
+    },
+    "empfohlen": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/empfehlung"
+     }
+    },
+    "warnzeichen": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Wann sofort ärztlich abklären – einmalig beim Anlegen + in Detailansicht",
+     "minItems": 3
+    },
+    "info": {
+     "type": "string",
+     "description": "Kurzer Einordnungstext inkl. 'keine Diagnose'-Hinweis"
+    },
+    "testfaelle": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "eingabe",
+       "erwartet"
+      ],
+      "properties": {
+       "eingabe": {
+        "type": "string"
+       },
+       "erwartet": {
+        "type": "boolean"
+       }
+      }
+     }
+    },
+    "glied": {
+     "enum": [
+      "bein",
+      "arm"
+     ],
+     "description": "Gliedmaße der Beschwerde (aus region abgeleitet, nur bei seitenbezogen); bestimmt, welche einseitigen Übungen seitenweise bewertet werden"
+    }
+   }
+  }
+ }
+}

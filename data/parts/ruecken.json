@@ -1,0 +1,6072 @@
+[
+ {
+  "id": "klimmzug",
+  "name": "Klimmzug",
+  "kurzname": "Klimmzug",
+  "name_en": "Pull-Up",
+  "aliases": [
+   "Klimmzüge",
+   "Pull-up",
+   "Pull-ups",
+   "Pullups",
+   "Obergriff-Klimmzug"
+  ],
+  "category": "ruecken",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "klimmzug",
+  "variant_of": null,
+  "progression": {
+   "vorher": [
+    "klimmzug-negativ",
+    "klimmzug-assist-maschine"
+   ],
+   "nachher": [
+    "klimmzug-weit",
+    "muscle-up"
+   ]
+  },
+  "schwierigkeit": 5,
+  "equipment": [
+   [
+    "klimmzugstange"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "ziehen-vertikal",
+  "bewegung": [
+   "schulter-adduktion",
+   "ellbogen-beugung"
+  ],
+  "griff": "ober",
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "latissimus"
+   ],
+   "secondary": [
+    "bizeps",
+    "oberer-ruecken",
+    "unterarme"
+   ]
+  },
+  "koerpergewicht_anteil": 1.0,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 5.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "ellbogen": 2,
+   "griff": 2,
+   "schulter-ueberkopf": 3
+  },
+  "anpassungen": [
+   {
+    "id": "neutral",
+    "text": "Neutraler Griff (Handflächen zueinander).",
+    "aendert": {
+     "ellbogen": 1
+    }
+   }
+  ],
+  "wger_id": 475,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "klimmzug-weit",
+  "name": "Klimmzug (breit)",
+  "kurzname": "Klimmzug (breit)",
+  "name_en": "Wide-Grip Pull-Up",
+  "aliases": [
+   "Breiter Klimmzug",
+   "Wide-Grip Pull-up",
+   "Klimmzug mit weitem Griff"
+  ],
+  "category": "ruecken",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "klimmzug",
+  "variant_of": "klimmzug",
+  "progression": {
+   "vorher": [
+    "klimmzug"
+   ],
+   "nachher": [
+    "klimmzug-l-sitz"
+   ]
+  },
+  "schwierigkeit": 6,
+  "equipment": [
+   [
+    "klimmzugstange"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "ziehen-vertikal",
+  "bewegung": [
+   "schulter-adduktion",
+   "ellbogen-beugung"
+  ],
+  "griff": "ober",
+  "griffbreite": "breit",
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "latissimus"
+   ],
+   "secondary": [
+    "oberer-ruecken",
+    "bizeps",
+    "unterarme"
+   ]
+  },
+  "koerpergewicht_anteil": 1.0,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 5.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "ellbogen": 2,
+   "griff": 2,
+   "schulter-ueberkopf": 3
+  },
+  "anpassungen": [],
+  "wger_id": 1695,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "klimmzug-neutral",
+  "name": "Klimmzug (neutraler Griff)",
+  "kurzname": "Klimmzug (neutral)",
+  "name_en": "Neutral-Grip Pull-Up",
+  "aliases": [
+   "Neutral-Grip Pull-up",
+   "Hammergriff-Klimmzug",
+   "Klimmzug mit neutralem Griff"
+  ],
+  "category": "ruecken",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "klimmzug",
+  "variant_of": "klimmzug",
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 5,
+  "equipment": [
+   [
+    "klimmzugstange"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "ziehen-vertikal",
+  "bewegung": [
+   "schulter-adduktion",
+   "ellbogen-beugung"
+  ],
+  "griff": "neutral",
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "latissimus"
+   ],
+   "secondary": [
+    "bizeps",
+    "oberer-ruecken",
+    "unterarme"
+   ]
+  },
+  "koerpergewicht_anteil": 1.0,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 5.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "ellbogen": 1,
+   "griff": 2,
+   "schulter-ueberkopf": 3
+  },
+  "anpassungen": [],
+  "wger_id": 1696,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "chin-up",
+  "name": "Chin-up (Klimmzug im Untergriff)",
+  "kurzname": "Chin-up",
+  "name_en": "Chin-Up",
+  "aliases": [
+   "Untergriff-Klimmzug",
+   "Chin-ups",
+   "Chinups",
+   "Klimmzug Untergriff"
+  ],
+  "category": "ruecken",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "klimmzug",
+  "variant_of": "klimmzug",
+  "progression": {
+   "vorher": [
+    "chin-up-negativ"
+   ],
+   "nachher": []
+  },
+  "schwierigkeit": 4,
+  "equipment": [
+   [
+    "klimmzugstange"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "ziehen-vertikal",
+  "bewegung": [
+   "schulter-adduktion",
+   "ellbogen-beugung"
+  ],
+  "griff": "unter",
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "latissimus",
+    "bizeps"
+   ],
+   "secondary": [
+    "oberer-ruecken",
+    "unterarme"
+   ]
+  },
+  "koerpergewicht_anteil": 1.0,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 5.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "ellbogen": 2,
+   "griff": 2,
+   "schulter-ueberkopf": 3
+  },
+  "anpassungen": [
+   {
+    "id": "neutral",
+    "text": "Neutraler Griff (Handflächen zueinander) statt Untergriff.",
+    "aendert": {
+     "ellbogen": 1
+    }
+   }
+  ],
+  "wger_id": 152,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "chin-up-negativ",
+  "name": "Chin-up (negativ)",
+  "kurzname": "Chin-up (negativ)",
+  "name_en": "Negative Chin-Up",
+  "aliases": [
+   "Negativer Chin-up",
+   "Negative Chin-up"
+  ],
+  "category": "ruecken",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "klimmzug",
+  "variant_of": "chin-up",
+  "progression": {
+   "vorher": [
+    "chin-up-band"
+   ],
+   "nachher": [
+    "chin-up"
+   ]
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "klimmzugstange"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "ziehen-vertikal",
+  "bewegung": [
+   "schulter-adduktion",
+   "ellbogen-beugung"
+  ],
+  "griff": "unter",
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "latissimus",
+    "bizeps"
+   ],
+   "secondary": [
+    "oberer-ruecken"
+   ]
+  },
+  "koerpergewicht_anteil": 1.0,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 5.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "ellbogen": 2,
+   "griff": 2,
+   "schulter-ueberkopf": 3
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "chin-up-band",
+  "name": "Chin-up (Band)",
+  "kurzname": "Chin-up (Band)",
+  "name_en": "Band-Assisted Chin-Up",
+  "aliases": [
+   "Band-Assisted Chin-up",
+   "Chin-up mit Band",
+   "Chin-up mit Bandunterstützung"
+  ],
+  "category": "ruecken",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "klimmzug",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": [
+    "chin-up-negativ"
+   ]
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "klimmzugstange"
+   ],
+   [
+    "band-loop"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": true,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "ziehen-vertikal",
+  "bewegung": [
+   "schulter-adduktion",
+   "ellbogen-beugung"
+  ],
+  "griff": "unter",
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "latissimus",
+    "bizeps"
+   ],
+   "secondary": [
+    "oberer-ruecken"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 5.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "ellbogen": 2,
+   "griff": 2,
+   "schulter-ueberkopf": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "klimmzug-band",
+  "name": "Klimmzug (Band)",
+  "kurzname": "Klimmzug (Band)",
+  "name_en": "Band-Assisted Pull-Up",
+  "aliases": [
+   "Band-Assisted Pull-up",
+   "Unterstützter Klimmzug",
+   "Klimmzug mit Bandunterstützung"
+  ],
+  "category": "ruecken",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "klimmzug",
+  "variant_of": null,
+  "progression": {
+   "vorher": [
+    "klimmzug-springend"
+   ],
+   "nachher": [
+    "klimmzug-negativ"
+   ]
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "klimmzugstange"
+   ],
+   [
+    "band-loop"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": true,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "ziehen-vertikal",
+  "bewegung": [
+   "schulter-adduktion",
+   "ellbogen-beugung"
+  ],
+  "griff": "ober",
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "latissimus"
+   ],
+   "secondary": [
+    "bizeps",
+    "oberer-ruecken"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 5.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "ellbogen": 2,
+   "griff": 2,
+   "schulter-ueberkopf": 2
+  },
+  "anpassungen": [],
+  "wger_id": 1929,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "klimmzug-negativ",
+  "name": "Klimmzug (negativ)",
+  "kurzname": "Klimmzug (negativ)",
+  "name_en": "Negative Pull-Up",
+  "aliases": [
+   "Negative Pull-up",
+   "Exzentrischer Klimmzug"
+  ],
+  "category": "ruecken",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "klimmzug",
+  "variant_of": "klimmzug",
+  "progression": {
+   "vorher": [
+    "klimmzug-band"
+   ],
+   "nachher": [
+    "klimmzug"
+   ]
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "klimmzugstange"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "ziehen-vertikal",
+  "bewegung": [
+   "schulter-adduktion",
+   "ellbogen-beugung"
+  ],
+  "griff": "ober",
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "latissimus"
+   ],
+   "secondary": [
+    "bizeps",
+    "oberer-ruecken",
+    "unterarme"
+   ]
+  },
+  "koerpergewicht_anteil": 1.0,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 5.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "ellbogen": 2,
+   "griff": 2,
+   "schulter-ueberkopf": 3
+  },
+  "anpassungen": [],
+  "wger_id": 2730,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "klimmzug-springend",
+  "name": "Klimmzug (mit Absprung)",
+  "kurzname": "Klimmzug (Absprung)",
+  "name_en": "Jumping Pull-Up",
+  "aliases": [
+   "Jumping Pull-up",
+   "Sprungklimmzug",
+   "Klimmzug mit Absprung"
+  ],
+  "category": "ruecken",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "klimmzug",
+  "variant_of": "klimmzug",
+  "progression": {
+   "vorher": [
+    "scapula-pull"
+   ],
+   "nachher": [
+    "klimmzug-band"
+   ]
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "klimmzugstange"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "ziehen-vertikal",
+  "bewegung": [
+   "schulter-adduktion",
+   "ellbogen-beugung"
+  ],
+  "griff": "ober",
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "latissimus"
+   ],
+   "secondary": [
+    "bizeps",
+    "oberer-ruecken",
+    "quadrizeps"
+   ]
+  },
+  "koerpergewicht_anteil": 0.5,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 5.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "ellbogen": 2,
+   "fuss-belastung": 2,
+   "griff": 2,
+   "schulter-ueberkopf": 2,
+   "sprunggelenk-streckung": 1,
+   "stoss": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "klimmzug-aktiv-haengen",
+  "name": "Aktives Hängen",
+  "kurzname": "Aktives Hängen",
+  "name_en": "Active Hang",
+  "aliases": [
+   "Active Hang",
+   "Aktiver Hang",
+   "Schulterblätter aktiv hängen"
+  ],
+  "category": "ruecken",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "haengen",
+  "variant_of": "scapula-pull",
+  "progression": {
+   "vorher": [],
+   "nachher": [
+    "scapula-pull"
+   ]
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "klimmzugstange"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "griffkraft",
+   "scapula-depression"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "latissimus",
+    "oberer-ruecken"
+   ],
+   "secondary": [
+    "unterarme"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.5,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "ellbogen": 1,
+   "griff": 3,
+   "schulter-ueberkopf": 3,
+   "pressatmung": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "scapula-pull",
+  "name": "Scapula Pull-up",
+  "kurzname": "Scapula Pull-up",
+  "name_en": "Scapular Pull-Up",
+  "aliases": [
+   "Schulterblatt-Klimmzug",
+   "Scapular Pull-up",
+   "Scap Pulls"
+  ],
+  "category": "ruecken",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "haengen",
+  "variant_of": null,
+  "progression": {
+   "vorher": [
+    "klimmzug-aktiv-haengen"
+   ],
+   "nachher": [
+    "klimmzug-springend"
+   ]
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "klimmzugstange"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "griffkraft",
+   "scapula-depression"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "oberer-ruecken",
+    "latissimus"
+   ],
+   "secondary": [
+    "nacken-trapez"
+   ]
+  },
+  "koerpergewicht_anteil": 1.0,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.5,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "ellbogen": 1,
+   "griff": 3,
+   "schulter-ueberkopf": 3
+  },
+  "anpassungen": [],
+  "wger_id": 1435,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "klimmzug-assist-maschine",
+  "name": "Klimmzug (assistiert, Maschine)",
+  "kurzname": "Klimmzug (assistiert)",
+  "name_en": "Assisted Pull-Up Machine",
+  "aliases": [
+   "Assisted Pull-up",
+   "Klimmzugmaschine",
+   "Gravitron",
+   "Klimmzug an der Assist-Maschine"
+  ],
+  "category": "ruecken",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "klimmzug",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": [
+    "klimmzug"
+   ]
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "klimmzug-assist-maschine"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "assistiert",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "ziehen-vertikal",
+  "bewegung": [
+   "schulter-adduktion",
+   "ellbogen-beugung"
+  ],
+  "griff": "ober",
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "latissimus"
+   ],
+   "secondary": [
+    "bizeps",
+    "oberer-ruecken"
+   ]
+  },
+  "koerpergewicht_anteil": 1.0,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 5.0,
+  "met": 5.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "ellbogen": 2,
+   "griff": 2,
+   "knien": 2,
+   "schulter-ueberkopf": 2
+  },
+  "anpassungen": [],
+  "wger_id": 477,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "klimmzug-l-sitz",
+  "name": "Klimmzug (L-Sitz)",
+  "kurzname": "Klimmzug (L-Sitz)",
+  "name_en": "L-Sit Pull-Up",
+  "aliases": [
+   "L-Sit Pull-up",
+   "L-Sitz-Klimmzug"
+  ],
+  "category": "ruecken",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "klimmzug",
+  "variant_of": "klimmzug",
+  "progression": {
+   "vorher": [
+    "klimmzug-weit"
+   ],
+   "nachher": [
+    "klimmzug-archer"
+   ]
+  },
+  "schwierigkeit": 8,
+  "equipment": [
+   [
+    "klimmzugstange"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "ziehen-vertikal",
+  "bewegung": [
+   "schulter-adduktion",
+   "ellbogen-beugung"
+  ],
+  "griff": "ober",
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "latissimus",
+    "bauch-gerade"
+   ],
+   "secondary": [
+    "bizeps",
+    "hueftbeuger",
+    "oberer-ruecken"
+   ]
+  },
+  "koerpergewicht_anteil": 1.0,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 5.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "bauchdruck": 2,
+   "ellbogen": 2,
+   "griff": 2,
+   "hueft-beugung-tief": 1,
+   "pressatmung": 1,
+   "schulter-ueberkopf": 3
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "klimmzug-archer",
+  "name": "Archer-Klimmzug",
+  "kurzname": "Archer-Klimmzug",
+  "name_en": "Archer Pull-Up",
+  "aliases": [
+   "Archer Pull-up",
+   "Bogenschützen-Klimmzug"
+  ],
+  "category": "ruecken",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "klimmzug",
+  "variant_of": "klimmzug",
+  "progression": {
+   "vorher": [
+    "klimmzug-l-sitz"
+   ],
+   "nachher": [
+    "klimmzug-einarmig-assistiert",
+    "klimmzug-typewriter"
+   ]
+  },
+  "schwierigkeit": 8,
+  "equipment": [
+   [
+    "klimmzugstange"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "verbund",
+  "muster": "ziehen-vertikal",
+  "bewegung": [
+   "schulter-adduktion",
+   "ellbogen-beugung"
+  ],
+  "griff": "ober",
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "latissimus"
+   ],
+   "secondary": [
+    "bizeps",
+    "oberer-ruecken",
+    "unterarme"
+   ]
+  },
+  "koerpergewicht_anteil": 1.0,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 5.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "ellbogen": 3,
+   "griff": 3,
+   "schulter-ueberkopf": 3
+  },
+  "anpassungen": [],
+  "wger_id": 1545,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "klimmzug-typewriter",
+  "name": "Typewriter-Klimmzug",
+  "kurzname": "Typewriter-Klimmzug",
+  "name_en": "Typewriter Pull-Up",
+  "aliases": [
+   "Typewriter Pull-up",
+   "Schreibmaschinen-Klimmzug"
+  ],
+  "category": "ruecken",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "klimmzug",
+  "variant_of": "klimmzug-archer",
+  "progression": {
+   "vorher": [
+    "klimmzug-archer"
+   ],
+   "nachher": []
+  },
+  "schwierigkeit": 8,
+  "equipment": [
+   [
+    "klimmzugstange"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "ziehen-vertikal",
+  "bewegung": [
+   "schulter-adduktion",
+   "ellbogen-beugung"
+  ],
+  "griff": "ober",
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "latissimus"
+   ],
+   "secondary": [
+    "bizeps",
+    "oberer-ruecken",
+    "schulter-hinten"
+   ]
+  },
+  "koerpergewicht_anteil": 1.0,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 5.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "ellbogen": 3,
+   "griff": 3,
+   "schulter-ueberkopf": 3
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "klimmzug-einarmig-assistiert",
+  "name": "Klimmzug (einarmig, assistiert)",
+  "kurzname": "Klimmzug (einarmig, ass.)",
+  "name_en": "Assisted One-Arm Pull-Up",
+  "aliases": [
+   "One-Arm Pull-up Progression",
+   "Einarmiger Klimmzug"
+  ],
+  "category": "ruecken",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "klimmzug",
+  "variant_of": null,
+  "progression": {
+   "vorher": [
+    "klimmzug-archer"
+   ],
+   "nachher": []
+  },
+  "schwierigkeit": 9,
+  "equipment": [
+   [
+    "klimmzugstange"
+   ],
+   [
+    "handtuch"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "verbund",
+  "muster": "ziehen-vertikal",
+  "bewegung": [
+   "schulter-adduktion",
+   "ellbogen-beugung"
+  ],
+  "griff": "ober",
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "latissimus"
+   ],
+   "secondary": [
+    "bizeps",
+    "unterarme",
+    "bauch-seitlich"
+   ]
+  },
+  "koerpergewicht_anteil": 1.0,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 5.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "ellbogen": 3,
+   "griff": 3,
+   "schulter-ueberkopf": 3
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "muscle-up",
+  "name": "Muscle-up (Stange)",
+  "kurzname": "Muscle-up (Stange)",
+  "name_en": "Muscle-Up",
+  "aliases": [
+   "Muscle Up",
+   "Bar Muscle-up",
+   "Muscle-Up"
+  ],
+  "category": "ruecken",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "muscle-up",
+  "variant_of": null,
+  "progression": {
+   "vorher": [
+    "klimmzug"
+   ],
+   "nachher": [
+    "muscle-up-ringe"
+   ]
+  },
+  "schwierigkeit": 9,
+  "equipment": [
+   [
+    "klimmzugstange"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "ziehen-vertikal",
+  "bewegung": [
+   "schulter-adduktion",
+   "schulter-extension",
+   "ellbogen-beugung",
+   "ellbogen-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "latissimus",
+    "trizeps"
+   ],
+   "secondary": [
+    "bizeps",
+    "brust",
+    "schulter-vorne",
+    "bauch-gerade"
+   ]
+  },
+  "koerpergewicht_anteil": 1.0,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 6.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "arm-stuetz": 3,
+   "ellbogen": 3,
+   "griff": 3,
+   "pressatmung": 1,
+   "schulter-endstellung": 3,
+   "schulter-ueberkopf": 3,
+   "wirbelsaeule-streckung": 1
+  },
+  "anpassungen": [],
+  "wger_id": 423,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "muscle-up-ringe",
+  "name": "Muscle-up (Ringe)",
+  "kurzname": "Muscle-up (Ringe)",
+  "name_en": "Ring Muscle-Up",
+  "aliases": [
+   "Ring Muscle-up",
+   "Ring-Muscle-up",
+   "Muscle-Up an Ringen"
+  ],
+  "category": "ruecken",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "muscle-up",
+  "variant_of": null,
+  "progression": {
+   "vorher": [
+    "muscle-up"
+   ],
+   "nachher": []
+  },
+  "schwierigkeit": 9,
+  "equipment": [
+   [
+    "ringe"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": true,
+   "moebel_last": false
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "ziehen-vertikal",
+  "bewegung": [
+   "schulter-adduktion",
+   "schulter-extension",
+   "ellbogen-beugung",
+   "ellbogen-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "latissimus",
+    "trizeps"
+   ],
+   "secondary": [
+    "brust",
+    "bizeps",
+    "schulter-vorne"
+   ]
+  },
+  "koerpergewicht_anteil": 1.0,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 6.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "arm-stuetz": 3,
+   "balance-sturz": 1,
+   "ellbogen": 3,
+   "griff": 3,
+   "pressatmung": 1,
+   "schulter-endstellung": 3,
+   "schulter-ueberkopf": 3,
+   "wirbelsaeule-streckung": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "front-lever-gehockt",
+  "name": "Front Lever (gehockt)",
+  "kurzname": "Front Lever (gehockt)",
+  "name_en": "Tuck Front Lever",
+  "aliases": [
+   "Tuck Front Lever",
+   "Front Lever Tuck",
+   "Front Lever gehockt"
+  ],
+  "category": "ruecken",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "front-lever",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": [
+    "front-lever"
+   ]
+  },
+  "schwierigkeit": 7,
+  "equipment": [
+   [
+    "klimmzugstange"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "ziehen-vertikal",
+  "bewegung": [
+   "schulter-extension",
+   "rumpf-anti-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "latissimus",
+    "bauch-gerade"
+   ],
+   "secondary": [
+    "oberer-ruecken",
+    "schulter-hinten",
+    "trizeps"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 4.0,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "bauchdruck": 2,
+   "ellbogen": 2,
+   "griff": 3,
+   "hueft-beugung-tief": 2,
+   "knie-beugung-tief": 1,
+   "nacken": 1,
+   "pressatmung": 1,
+   "schulter-ueberkopf": 3
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "front-lever",
+  "name": "Front Lever",
+  "kurzname": "Front Lever",
+  "name_en": "Front Lever",
+  "aliases": [
+   "Frontlever",
+   "Front Lever Hold"
+  ],
+  "category": "ruecken",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "front-lever",
+  "variant_of": "front-lever-gehockt",
+  "progression": {
+   "vorher": [
+    "front-lever-gehockt"
+   ],
+   "nachher": []
+  },
+  "schwierigkeit": 10,
+  "equipment": [
+   [
+    "klimmzugstange"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "ziehen-vertikal",
+  "bewegung": [
+   "schulter-extension",
+   "rumpf-anti-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "latissimus",
+    "bauch-gerade"
+   ],
+   "secondary": [
+    "oberer-ruecken",
+    "schulter-hinten",
+    "trizeps",
+    "gesaess"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 4.0,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "bauchdruck": 3,
+   "ellbogen": 2,
+   "griff": 3,
+   "nacken": 1,
+   "pressatmung": 1,
+   "schulter-ueberkopf": 3
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "back-lever-gehockt",
+  "name": "Back Lever (gehockt)",
+  "kurzname": "Back Lever (gehockt)",
+  "name_en": "Tuck Back Lever",
+  "aliases": [
+   "Tuck Back Lever",
+   "Backlever"
+  ],
+  "category": "ruecken",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "back-lever",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 7,
+  "equipment": [
+   [
+    "klimmzugstange"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "ziehen-vertikal",
+  "bewegung": [
+   "schulter-extension",
+   "rumpf-anti-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "latissimus",
+    "schulter-vorne"
+   ],
+   "secondary": [
+    "bizeps",
+    "brust",
+    "bauch-gerade"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 4.0,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "ellbogen": 2,
+   "griff": 3,
+   "hueft-beugung-tief": 2,
+   "knie-beugung-tief": 1,
+   "nacken": 1,
+   "pressatmung": 1,
+   "schulter-endstellung": 3,
+   "schulter-ueberkopf": 3,
+   "wirbelsaeule-streckung": 1,
+   "schulter-innenrotation-last": 3
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "latzug-breit",
+  "name": "Latzug (breit)",
+  "kurzname": "Latzug (breit)",
+  "name_en": "Wide-Grip Lat Pulldown",
+  "aliases": [
+   "Latziehen",
+   "Lat Pulldown",
+   "Lat-Zug",
+   "Latzug zur Brust",
+   "Lat Zug",
+   "Latzug breit zur Brust"
+  ],
+  "category": "ruecken",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "latzug",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "latzug-maschine"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "ziehen-vertikal",
+  "bewegung": [
+   "schulter-adduktion",
+   "ellbogen-beugung"
+  ],
+  "griff": "ober",
+  "griffbreite": "breit",
+  "aufsatz": "breite-stange",
+  "muscles_hint": {
+   "primary": [
+    "latissimus"
+   ],
+   "secondary": [
+    "bizeps",
+    "oberer-ruecken"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 5.0,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "ellbogen": 2,
+   "fuss-belastung": 1,
+   "griff": 1,
+   "schulter-ueberkopf": 2
+  },
+  "anpassungen": [
+   {
+    "id": "neutral-eng",
+    "text": "Enger Neutralgriff statt breiter Stange, nur bis zum Kinn ziehen.",
+    "aendert": {
+     "ellbogen": 1,
+     "schulter-ueberkopf": 1
+    }
+   }
+  ],
+  "wger_id": 723,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "latzug-eng",
+  "name": "Latzug (eng, V-Griff)",
+  "kurzname": "Latzug (eng)",
+  "name_en": "Close-Grip Lat Pulldown",
+  "aliases": [
+   "Close-Grip Pulldown",
+   "V-Griff-Latzug",
+   "Latziehen eng"
+  ],
+  "category": "ruecken",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "latzug",
+  "variant_of": "latzug-breit",
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "latzug-maschine"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "ziehen-vertikal",
+  "bewegung": [
+   "schulter-adduktion",
+   "ellbogen-beugung"
+  ],
+  "griff": "neutral",
+  "griffbreite": "eng",
+  "aufsatz": "v-griff",
+  "muscles_hint": {
+   "primary": [
+    "latissimus"
+   ],
+   "secondary": [
+    "bizeps",
+    "oberer-ruecken"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 5.0,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "ellbogen": 2,
+   "fuss-belastung": 1,
+   "griff": 1,
+   "schulter-ueberkopf": 2
+  },
+  "anpassungen": [],
+  "wger_id": 158,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "latzug-untergriff",
+  "name": "Latzug (Untergriff)",
+  "kurzname": "Latzug (Untergriff)",
+  "name_en": "Underhand Lat Pulldown",
+  "aliases": [
+   "Underhand Pulldown",
+   "Reverse-Grip Lat Pulldown",
+   "Latzug im Untergriff"
+  ],
+  "category": "ruecken",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "latzug",
+  "variant_of": "latzug-breit",
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "latzug-maschine"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "ziehen-vertikal",
+  "bewegung": [
+   "schulter-adduktion",
+   "ellbogen-beugung"
+  ],
+  "griff": "unter",
+  "griffbreite": null,
+  "aufsatz": "stange",
+  "muscles_hint": {
+   "primary": [
+    "latissimus",
+    "bizeps"
+   ],
+   "secondary": [
+    "oberer-ruecken"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 5.0,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "ellbogen": 2,
+   "fuss-belastung": 1,
+   "griff": 1,
+   "schulter-ueberkopf": 2
+  },
+  "anpassungen": [],
+  "wger_id": 684,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "latzug-iso-lateral",
+  "name": "Latzug (Maschine, iso-lateral)",
+  "kurzname": "Latzug (iso-lateral)",
+  "name_en": "Iso-Lateral Lat Pulldown (Plate-Loaded)",
+  "aliases": [
+   "Iso-Lateral Pulldown",
+   "Hammer Strength Pulldown",
+   "Hammer Strength Latzug"
+  ],
+  "category": "ruecken",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "latzug",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "latzug-iso-maschine"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "ziehen-vertikal",
+  "bewegung": [
+   "schulter-adduktion",
+   "ellbogen-beugung"
+  ],
+  "griff": "ober",
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "latissimus"
+   ],
+   "secondary": [
+    "bizeps",
+    "oberer-ruecken"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "pro-seite",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "ellbogen": 2,
+   "fuss-belastung": 1,
+   "griff": 1,
+   "schulter-ueberkopf": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "latzug-einarmig",
+  "name": "Latzug (Kabel, einarmig)",
+  "kurzname": "Latzug (Kabel, einarmig)",
+  "name_en": "Single-Arm Cable Lat Pulldown",
+  "aliases": [
+   "Single-Arm Lat Pulldown",
+   "Einarmiger Latzug",
+   "Einarmiger Latzug am Kabel"
+  ],
+  "category": "ruecken",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "latzug",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "kabelzug"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "verbund",
+  "muster": "ziehen-vertikal",
+  "bewegung": [
+   "schulter-adduktion",
+   "ellbogen-beugung"
+  ],
+  "griff": "ober",
+  "griffbreite": null,
+  "aufsatz": "einzelgriff",
+  "muscles_hint": {
+   "primary": [
+    "latissimus"
+   ],
+   "secondary": [
+    "bizeps",
+    "oberer-ruecken"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "ellbogen": 2,
+   "fuss-belastung": 1,
+   "griff": 1,
+   "schulter-ueberkopf": 2
+  },
+  "anpassungen": [],
+  "wger_id": 1972,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "band-latzug",
+  "name": "Latzug (Band)",
+  "kurzname": "Latzug (Band)",
+  "name_en": "Band Lat Pulldown",
+  "aliases": [
+   "Band Lat Pulldown",
+   "Latziehen mit Band",
+   "Latzug mit Widerstandsband"
+  ],
+  "category": "ruecken",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "latzug",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "band-tube",
+    "band-loop"
+   ],
+   [
+    "tueranker",
+    "rack",
+    "klimmzugstange"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": true,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": true,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "ziehen-vertikal",
+  "bewegung": [
+   "schulter-adduktion",
+   "ellbogen-beugung"
+  ],
+  "griff": "ober",
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "latissimus"
+   ],
+   "secondary": [
+    "bizeps",
+    "oberer-ruecken"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "ellbogen": 1,
+   "fuss-belastung": 2,
+   "griff": 1,
+   "schulter-ueberkopf": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "band-latzug-auseinanderziehen",
+  "name": "Latzug (Band, ohne Anker)",
+  "kurzname": "Latzug (Band, frei)",
+  "name_en": "Overhead Band Pull-Apart Pulldown",
+  "aliases": [
+   "Band Pull-down ohne Türanker",
+   "Band-Zug über Kopf"
+  ],
+  "category": "ruecken",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "latzug",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "band-tube",
+    "band-loop"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": true,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "ziehen-vertikal",
+  "bewegung": [
+   "schulter-adduktion",
+   "ellbogen-beugung"
+  ],
+  "griff": "ober",
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "latissimus",
+    "oberer-ruecken"
+   ],
+   "secondary": [
+    "schulter-hinten"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "ellbogen": 1,
+   "fuss-belastung": 2,
+   "griff": 1,
+   "schulter-ueberkopf": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "boden-latzug-bauchlage",
+  "name": "Latzug (Bauchlage, Boden)",
+  "kurzname": "Boden-Latzug (Bauchlage)",
+  "name_en": "Prone Floor Lat Pulldown",
+  "aliases": [
+   "Prone Lat Pulldown",
+   "Floor Pulldown",
+   "Boden-Latzug",
+   "Superman-Latzug"
+  ],
+  "category": "ruecken",
+  "typ": "aufwaermen",
+  "prioritaet": 3,
+  "familie": "latzug",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "schulter-adduktion",
+   "ellbogen-beugung"
+  ],
+  "griff": "ober",
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "latissimus",
+    "oberer-ruecken"
+   ],
+   "secondary": [
+    "schulter-hinten",
+    "unterer-ruecken"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 3.5,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "bauchlage": 2,
+   "boden-lagewechsel": 1,
+   "ellbogen": 1,
+   "schulter-ueberkopf": 1,
+   "wirbelsaeule-streckung": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "handtuch-latzug-isometrisch",
+  "name": "Latzug (Handtuch, isometrisch)",
+  "kurzname": "Latzug (Handtuch)",
+  "name_en": "Isometric Towel Lat Pulldown",
+  "aliases": [
+   "Towel Lat Pulldown",
+   "Isometrischer Latzug",
+   "Isometrischer Handtuch-Latzug"
+  ],
+  "category": "ruecken",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "latzug",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "handtuch"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "ziehen-vertikal",
+  "bewegung": [
+   "schulter-adduktion",
+   "ellbogen-beugung"
+  ],
+  "griff": "ober",
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "latissimus"
+   ],
+   "secondary": [
+    "bizeps",
+    "oberer-ruecken",
+    "unterarme"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 3.5,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "ellbogen": 1,
+   "fuss-belastung": 2,
+   "pressatmung": 1,
+   "schulter-ueberkopf": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "boden-gleitzug",
+  "name": "Gleitzug (Boden)",
+  "kurzname": "Gleitzug (Boden)",
+  "name_en": "Prone Floor Slide Pull",
+  "aliases": [
+   "Floor Slide Pull",
+   "Body Drag Pull",
+   "Gleitzug am Boden",
+   "Floor Pull"
+  ],
+  "category": "ruecken",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "gleitzug",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 4,
+  "equipment": [
+   [
+    "handtuch"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "ziehen-vertikal",
+  "bewegung": [
+   "schulter-extension",
+   "ellbogen-beugung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "latissimus"
+   ],
+   "secondary": [
+    "bizeps",
+    "bauch-gerade",
+    "schulter-hinten"
+   ]
+  },
+  "koerpergewicht_anteil": 0.6,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "arm-stuetz": 1,
+   "bauchdruck": 2,
+   "boden-lagewechsel": 1,
+   "ellbogen": 1,
+   "knien": 2,
+   "schulter-endstellung": 1,
+   "schulter-ueberkopf": 3,
+   "wirbelsaeule-streckung": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kabel-ueberzug",
+  "name": "Überzug (Kabel, gestreckte Arme)",
+  "kurzname": "Überzug (Kabel)",
+  "name_en": "Straight-Arm Cable Pulldown",
+  "aliases": [
+   "Straight-Arm Pulldown",
+   "Lat Pullover Kabel",
+   "Überzüge am Kabel"
+  ],
+  "category": "ruecken",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "ueberzug",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "kabelzug"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "schulter-extension"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": "stange",
+  "muscles_hint": {
+   "primary": [
+    "latissimus"
+   ],
+   "secondary": [
+    "trizeps",
+    "saegemuskel"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.0,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "ellbogen": 1,
+   "fuss-belastung": 2,
+   "schulter-ueberkopf": 2
+  },
+  "anpassungen": [],
+  "wger_id": 628,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "band-ueberzug",
+  "name": "Überzug (Band, gestreckte Arme)",
+  "kurzname": "Überzug (Band)",
+  "name_en": "Band Straight-Arm Pulldown",
+  "aliases": [
+   "Band Straight-Arm Pulldown",
+   "Band-Überzug"
+  ],
+  "category": "ruecken",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "ueberzug",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "band-tube",
+    "band-loop"
+   ],
+   [
+    "tueranker",
+    "rack",
+    "klimmzugstange"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": true,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": true,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "schulter-extension"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "latissimus"
+   ],
+   "secondary": [
+    "trizeps"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 3.0,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "ellbogen": 1,
+   "fuss-belastung": 2,
+   "schulter-ueberkopf": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kh-rudern-einarmig",
+  "name": "Rudern (Kurzhantel, einarmig)",
+  "kurzname": "Rudern (KH, einarmig)",
+  "name_en": "One-Arm Dumbbell Row",
+  "aliases": [
+   "Kurzhantelrudern",
+   "KH-Rudern",
+   "One-Arm Row",
+   "Einarmiges Rudern",
+   "Dumbbell Row",
+   "Einarmiges Kurzhantelrudern"
+  ],
+  "category": "ruecken",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "rudern",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "kurzhanteln"
+   ],
+   [
+    "hantelbank",
+    "stuhl"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "verbund",
+  "muster": "ziehen-horizontal",
+  "bewegung": [
+   "schulter-extension",
+   "scapula-retraktion",
+   "ellbogen-beugung"
+  ],
+  "griff": "neutral",
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "latissimus",
+    "oberer-ruecken"
+   ],
+   "secondary": [
+    "bizeps",
+    "schulter-hinten"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.0,
+  "met": 4.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "arm-stuetz": 1,
+   "ellbogen": 1,
+   "fuss-belastung": 2,
+   "griff": 2,
+   "knien": 1,
+   "pressatmung": 1,
+   "wirbelsaeule-beugung": 1
+  },
+  "anpassungen": [],
+  "wger_id": 81,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kh-rudern-vorgebeugt",
+  "name": "Rudern vorgebeugt (Kurzhantel)",
+  "kurzname": "Rudern vorgebeugt (KH)",
+  "name_en": "Bent-Over Dumbbell Row",
+  "aliases": [
+   "Bent-Over Dumbbell Row",
+   "Vorgebeugtes KH-Rudern"
+  ],
+  "category": "ruecken",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "rudern",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "kurzhanteln"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "ziehen-horizontal",
+  "bewegung": [
+   "schulter-extension",
+   "scapula-retraktion",
+   "ellbogen-beugung"
+  ],
+  "griff": "neutral",
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "latissimus",
+    "oberer-ruecken"
+   ],
+   "secondary": [
+    "bizeps",
+    "schulter-hinten",
+    "unterer-ruecken"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "pro-hand",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.0,
+  "met": 4.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "bauchdruck": 1,
+   "ellbogen": 1,
+   "fuss-belastung": 2,
+   "griff": 2,
+   "pressatmung": 1,
+   "wirbelsaeule-axial": 1,
+   "wirbelsaeule-beugung": 2
+  },
+  "anpassungen": [
+   {
+    "id": "abstuetzen",
+    "text": "Stirn oder freie Hand an einer Bank abstützen.",
+    "aendert": {
+     "wirbelsaeule-beugung": 1
+    }
+   }
+  ],
+  "wger_id": 2762,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kh-rudern-schraegbank",
+  "name": "Rudern (Kurzhantel, Brustauflage)",
+  "kurzname": "Rudern (KH, Brustauflage)",
+  "name_en": "Chest-Supported Dumbbell Row",
+  "aliases": [
+   "Chest-Supported Row",
+   "Incline Row",
+   "Brustgestütztes Rudern"
+  ],
+  "category": "ruecken",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "rudern",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "kurzhanteln"
+   ],
+   [
+    "schraegbank"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "ziehen-horizontal",
+  "bewegung": [
+   "schulter-extension",
+   "scapula-retraktion",
+   "ellbogen-beugung"
+  ],
+  "griff": "ober",
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "oberer-ruecken",
+    "latissimus"
+   ],
+   "secondary": [
+    "bizeps",
+    "schulter-hinten"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "pro-hand",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.0,
+  "met": 4.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "bauchlage": 3,
+   "ellbogen": 1,
+   "fuss-belastung": 1,
+   "griff": 2,
+   "nacken": 1,
+   "pressatmung": 1
+  },
+  "anpassungen": [],
+  "wger_id": 1283,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "renegade-row",
+  "name": "Renegade Row (Kurzhantel)",
+  "kurzname": "Renegade Row (Kurzhantel)",
+  "name_en": "Renegade Row",
+  "aliases": [
+   "Plank Row",
+   "Liegestütz-Rudern",
+   "Renegade Row"
+  ],
+  "category": "ruecken",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "renegade-row",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 5,
+  "equipment": [
+   [
+    "kurzhanteln"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "ziehen-horizontal",
+  "bewegung": [
+   "schulter-extension",
+   "ellbogen-beugung",
+   "rumpf-anti-rotation"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "latissimus",
+    "oberer-ruecken"
+   ],
+   "secondary": [
+    "bauch-gerade",
+    "bauch-seitlich",
+    "trizeps",
+    "brust",
+    "bizeps"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "pro-hand",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.0,
+  "met": 5.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "arm-stuetz": 3,
+   "balance-sturz": 1,
+   "bauchdruck": 2,
+   "boden-lagewechsel": 1,
+   "ellbogen": 1,
+   "griff": 2,
+   "handgelenk-streckung": 2,
+   "nacken": 1,
+   "pressatmung": 1,
+   "schulter-endstellung": 1,
+   "wirbelsaeule-rotation": 1,
+   "wirbelsaeule-streckung": 1,
+   "zehen-streckung": 1
+  },
+  "anpassungen": [],
+  "wger_id": 490,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kb-rudern",
+  "name": "Rudern (Kettlebell, einarmig)",
+  "kurzname": "Rudern (KB, einarmig)",
+  "name_en": "Single-Arm Kettlebell Row",
+  "aliases": [
+   "Kettlebell Row",
+   "KB-Rudern",
+   "Einarmiges Kettlebell-Rudern"
+  ],
+  "category": "ruecken",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "rudern",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "kettlebell"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "verbund",
+  "muster": "ziehen-horizontal",
+  "bewegung": [
+   "schulter-extension",
+   "scapula-retraktion",
+   "ellbogen-beugung"
+  ],
+  "griff": "neutral",
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "latissimus",
+    "oberer-ruecken"
+   ],
+   "secondary": [
+    "bizeps",
+    "schulter-hinten"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 4.0,
+  "met": 4.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "arm-stuetz": 1,
+   "ellbogen": 1,
+   "fuss-belastung": 2,
+   "griff": 2,
+   "pressatmung": 1,
+   "wirbelsaeule-beugung": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kb-gorilla-rudern",
+  "name": "Gorilla-Rudern (Kettlebell)",
+  "kurzname": "Gorilla-Rudern (Kettlebell)",
+  "name_en": "Kettlebell Gorilla Row",
+  "aliases": [
+   "Gorilla Row",
+   "Kettlebell Gorilla Row",
+   "Gorilla-Rudern mit Kettlebells"
+  ],
+  "category": "ruecken",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "rudern",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 4,
+  "equipment": [
+   [
+    "kettlebell"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "ziehen-horizontal",
+  "bewegung": [
+   "schulter-extension",
+   "scapula-retraktion",
+   "ellbogen-beugung"
+  ],
+  "griff": "neutral",
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "latissimus",
+    "oberer-ruecken"
+   ],
+   "secondary": [
+    "bizeps",
+    "unterer-ruecken",
+    "bauch-gerade"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "pro-hand",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 4.0,
+  "met": 4.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "bauchdruck": 1,
+   "ellbogen": 1,
+   "fuss-belastung": 2,
+   "griff": 2,
+   "hueft-beugung-tief": 2,
+   "knie-beugung-tief": 2,
+   "pressatmung": 1,
+   "sprunggelenk-beugung": 1,
+   "wirbelsaeule-axial": 1,
+   "wirbelsaeule-beugung": 2
+  },
+  "anpassungen": [
+   {
+    "id": "hoeher",
+    "text": "Höhere Hockposition, Hanteln erhöht abstellen.",
+    "aendert": {
+     "knie-beugung-tief": 1
+    }
+   }
+  ],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "lh-rudern",
+  "name": "Rudern vorgebeugt (Langhantel)",
+  "kurzname": "Rudern vorgebeugt (LH)",
+  "name_en": "Barbell Bent-Over Row",
+  "aliases": [
+   "Langhantelrudern",
+   "LH-Rudern",
+   "Barbell Row",
+   "Bent-Over Row"
+  ],
+  "category": "ruecken",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "rudern",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 4,
+  "equipment": [
+   [
+    "langhantel"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "ziehen-horizontal",
+  "bewegung": [
+   "schulter-extension",
+   "scapula-retraktion",
+   "ellbogen-beugung"
+  ],
+  "griff": "ober",
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "latissimus",
+    "oberer-ruecken"
+   ],
+   "secondary": [
+    "bizeps",
+    "schulter-hinten",
+    "unterer-ruecken"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "stange+scheiben",
+  "stangengewicht_kg": 20,
+  "gewicht_schritt_kg": 2.5,
+  "met": 4.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "bauchdruck": 2,
+   "ellbogen": 1,
+   "fuss-belastung": 3,
+   "griff": 2,
+   "pressatmung": 2,
+   "wirbelsaeule-axial": 2,
+   "wirbelsaeule-beugung": 2
+  },
+  "anpassungen": [
+   {
+    "id": "aufrechter",
+    "text": "Oberkörper steiler (ca. 45°), leichteres Gewicht.",
+    "aendert": {
+     "wirbelsaeule-beugung": 1,
+     "pressatmung": 1
+    }
+   }
+  ],
+  "wger_id": 1698,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "lh-rudern-untergriff",
+  "name": "Rudern vorgebeugt (Langhantel, Untergriff)",
+  "kurzname": "Rudern (LH, Untergriff)",
+  "name_en": "Underhand Barbell Row",
+  "aliases": [
+   "Yates Row",
+   "Underhand Barbell Row",
+   "Untergriff-Rudern",
+   "Langhantelrudern im Untergriff"
+  ],
+  "category": "ruecken",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "rudern",
+  "variant_of": "lh-rudern",
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 4,
+  "equipment": [
+   [
+    "langhantel"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "ziehen-horizontal",
+  "bewegung": [
+   "schulter-extension",
+   "scapula-retraktion",
+   "ellbogen-beugung"
+  ],
+  "griff": "unter",
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "latissimus",
+    "oberer-ruecken"
+   ],
+   "secondary": [
+    "bizeps",
+    "unterer-ruecken"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "stange+scheiben",
+  "stangengewicht_kg": 20,
+  "gewicht_schritt_kg": 2.5,
+  "met": 4.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "bauchdruck": 2,
+   "ellbogen": 2,
+   "fuss-belastung": 3,
+   "griff": 2,
+   "pressatmung": 2,
+   "wirbelsaeule-axial": 2,
+   "wirbelsaeule-beugung": 2
+  },
+  "anpassungen": [],
+  "wger_id": 1699,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "pendlay-row",
+  "name": "Pendlay Row (Langhantel)",
+  "kurzname": "Pendlay Row (Langhantel)",
+  "name_en": "Pendlay Row",
+  "aliases": [
+   "Pendlay-Rudern",
+   "Dead-Stop Row",
+   "Pendlay Row"
+  ],
+  "category": "ruecken",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "rudern",
+  "variant_of": "lh-rudern",
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 5,
+  "equipment": [
+   [
+    "langhantel"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": false,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "ziehen-horizontal",
+  "bewegung": [
+   "schulter-extension",
+   "scapula-retraktion",
+   "ellbogen-beugung"
+  ],
+  "griff": "ober",
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "latissimus",
+    "oberer-ruecken"
+   ],
+   "secondary": [
+    "bizeps",
+    "unterer-ruecken",
+    "schulter-hinten"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "stange+scheiben",
+  "stangengewicht_kg": 20,
+  "gewicht_schritt_kg": 2.5,
+  "met": 4.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "bauchdruck": 2,
+   "ellbogen": 1,
+   "fuss-belastung": 3,
+   "griff": 2,
+   "hueft-beugung-tief": 1,
+   "pressatmung": 2,
+   "wirbelsaeule-axial": 2,
+   "wirbelsaeule-beugung": 3
+  },
+  "anpassungen": [],
+  "wger_id": 448,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "seal-row",
+  "name": "Seal Row (Langhantel)",
+  "kurzname": "Seal Row (Langhantel)",
+  "name_en": "Seal Row",
+  "aliases": [
+   "Seal Rows",
+   "Bankrudern bäuchlings"
+  ],
+  "category": "ruecken",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "rudern",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 4,
+  "equipment": [
+   [
+    "langhantel"
+   ],
+   [
+    "seal-row-bank",
+    "hantelbank"
+   ],
+   [
+    "seal-row-bank",
+    "step-box"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "ziehen-horizontal",
+  "bewegung": [
+   "schulter-extension",
+   "scapula-retraktion",
+   "ellbogen-beugung"
+  ],
+  "griff": "ober",
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "oberer-ruecken",
+    "latissimus"
+   ],
+   "secondary": [
+    "bizeps",
+    "schulter-hinten"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "stange+scheiben",
+  "stangengewicht_kg": 20,
+  "gewicht_schritt_kg": 2.5,
+  "met": 4.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "bauchlage": 3,
+   "boden-lagewechsel": 1,
+   "ellbogen": 1,
+   "griff": 2,
+   "nacken": 1,
+   "pressatmung": 1,
+   "wirbelsaeule-streckung": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "mp-rudern",
+  "name": "Rudern vorgebeugt (Multipresse)",
+  "kurzname": "Rudern vorgebeugt (MP)",
+  "name_en": "Smith Machine Bent-Over Row",
+  "aliases": [
+   "Smith Machine Row",
+   "Multipresse Rudern",
+   "Vorgebeugtes Rudern an der Multipresse"
+  ],
+  "category": "ruecken",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "rudern",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "multipresse"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "ziehen-horizontal",
+  "bewegung": [
+   "schulter-extension",
+   "scapula-retraktion",
+   "ellbogen-beugung"
+  ],
+  "griff": "ober",
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "latissimus",
+    "oberer-ruecken"
+   ],
+   "secondary": [
+    "bizeps",
+    "schulter-hinten",
+    "unterer-ruecken"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "stange+scheiben",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 4.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "bauchdruck": 2,
+   "ellbogen": 1,
+   "fuss-belastung": 3,
+   "griff": 2,
+   "pressatmung": 2,
+   "wirbelsaeule-axial": 2,
+   "wirbelsaeule-beugung": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "t-bar-rudern",
+  "name": "T-Bar-Rudern",
+  "kurzname": "T-Bar-Rudern",
+  "name_en": "T-Bar Row",
+  "aliases": [
+   "T-Bar Row",
+   "T-Hantel-Rudern"
+  ],
+  "category": "ruecken",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "rudern",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 4,
+  "equipment": [
+   [
+    "t-bar"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "ziehen-horizontal",
+  "bewegung": [
+   "schulter-extension",
+   "scapula-retraktion",
+   "ellbogen-beugung"
+  ],
+  "griff": "neutral",
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "latissimus",
+    "oberer-ruecken"
+   ],
+   "secondary": [
+    "bizeps",
+    "unterer-ruecken",
+    "schulter-hinten"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 5.0,
+  "met": 4.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "bauchdruck": 2,
+   "ellbogen": 1,
+   "fuss-belastung": 3,
+   "griff": 2,
+   "pressatmung": 2,
+   "wirbelsaeule-axial": 2,
+   "wirbelsaeule-beugung": 2
+  },
+  "anpassungen": [],
+  "wger_id": 513,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "t-bar-rudern-brustgestuetzt",
+  "name": "T-Bar-Rudern (Brustauflage)",
+  "kurzname": "T-Bar-Rudern (Brustauflage)",
+  "name_en": "Chest-Supported T-Bar Row",
+  "aliases": [
+   "Chest-Supported T-Bar Row",
+   "Brustgestütztes T-Bar-Rudern"
+  ],
+  "category": "ruecken",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "rudern",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "t-bar-brustauflage-maschine"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "ziehen-horizontal",
+  "bewegung": [
+   "schulter-extension",
+   "scapula-retraktion",
+   "ellbogen-beugung"
+  ],
+  "griff": "neutral",
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "oberer-ruecken",
+    "latissimus"
+   ],
+   "secondary": [
+    "bizeps",
+    "schulter-hinten"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 5.0,
+  "met": 4.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "bauchlage": 2,
+   "ellbogen": 1,
+   "fuss-belastung": 2,
+   "griff": 2,
+   "pressatmung": 1,
+   "wirbelsaeule-beugung": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "landmine-t-bar-rudern",
+  "name": "T-Bar-Rudern (Landmine)",
+  "kurzname": "T-Bar-Rudern (Landmine)",
+  "name_en": "Landmine T-Bar Row",
+  "aliases": [
+   "Landmine T-Bar Row",
+   "T-Bar Landmine"
+  ],
+  "category": "ruecken",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "rudern",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 4,
+  "equipment": [
+   [
+    "landmine"
+   ],
+   [
+    "langhantel"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "ziehen-horizontal",
+  "bewegung": [
+   "schulter-extension",
+   "scapula-retraktion",
+   "ellbogen-beugung"
+  ],
+  "griff": "neutral",
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "latissimus",
+    "oberer-ruecken"
+   ],
+   "secondary": [
+    "bizeps",
+    "schulter-hinten",
+    "unterer-ruecken"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "scheiben-einseitig",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 4.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "bauchdruck": 2,
+   "ellbogen": 1,
+   "fuss-belastung": 3,
+   "griff": 2,
+   "pressatmung": 2,
+   "wirbelsaeule-axial": 2,
+   "wirbelsaeule-beugung": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "landmine-rudern",
+  "name": "Meadows Row (Landmine, einarmig)",
+  "kurzname": "Meadows Row",
+  "name_en": "Meadows Row",
+  "aliases": [
+   "Meadows Rows",
+   "Landmine-Rudern einarmig"
+  ],
+  "category": "ruecken",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "rudern",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 5,
+  "equipment": [
+   [
+    "landmine"
+   ],
+   [
+    "langhantel"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "verbund",
+  "muster": "ziehen-horizontal",
+  "bewegung": [
+   "schulter-extension",
+   "scapula-retraktion",
+   "ellbogen-beugung"
+  ],
+  "griff": "neutral",
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "latissimus",
+    "oberer-ruecken"
+   ],
+   "secondary": [
+    "bizeps",
+    "schulter-hinten"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "scheiben-einseitig",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 4.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "arm-stuetz": 1,
+   "ellbogen": 1,
+   "fuss-belastung": 2,
+   "griff": 2,
+   "pressatmung": 1,
+   "wirbelsaeule-axial": 1,
+   "wirbelsaeule-beugung": 1
+  },
+  "anpassungen": [],
+  "wger_id": 1304,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kabel-rudern-sitzend",
+  "name": "Rudern sitzend (Kabel, V-Griff)",
+  "kurzname": "Kabelrudern sitzend",
+  "name_en": "Seated Cable Row",
+  "aliases": [
+   "Seated Cable Row",
+   "Kabelrudern",
+   "Low Row",
+   "Rudern am Kabel"
+  ],
+  "category": "ruecken",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "rudern",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "kabelzug"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "ziehen-horizontal",
+  "bewegung": [
+   "schulter-extension",
+   "scapula-retraktion",
+   "ellbogen-beugung"
+  ],
+  "griff": "neutral",
+  "griffbreite": null,
+  "aufsatz": "v-griff",
+  "muscles_hint": {
+   "primary": [
+    "latissimus",
+    "oberer-ruecken"
+   ],
+   "secondary": [
+    "bizeps",
+    "schulter-hinten"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 4.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "ellbogen": 1,
+   "fuss-belastung": 1,
+   "griff": 1,
+   "wirbelsaeule-beugung": 2
+  },
+  "anpassungen": [],
+  "wger_id": 1117,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kabel-rudern-breit",
+  "name": "Rudern sitzend (Kabel, breit)",
+  "kurzname": "Kabelrudern (breit)",
+  "name_en": "Wide-Grip Seated Cable Row",
+  "aliases": [
+   "Wide-Grip Cable Row",
+   "Breites Kabelrudern",
+   "Kabelrudern mit breitem Griff"
+  ],
+  "category": "ruecken",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "rudern",
+  "variant_of": "kabel-rudern-sitzend",
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "kabelzug"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "ziehen-horizontal",
+  "bewegung": [
+   "schulter-extension",
+   "scapula-retraktion",
+   "ellbogen-beugung"
+  ],
+  "griff": "ober",
+  "griffbreite": "breit",
+  "aufsatz": "breite-stange",
+  "muscles_hint": {
+   "primary": [
+    "oberer-ruecken",
+    "schulter-hinten"
+   ],
+   "secondary": [
+    "latissimus",
+    "bizeps"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 4.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "ellbogen": 1,
+   "fuss-belastung": 1,
+   "griff": 1,
+   "wirbelsaeule-beugung": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kabel-rudern-einarmig",
+  "name": "Rudern (Kabel, einarmig)",
+  "kurzname": "Rudern (Kabel, einarmig)",
+  "name_en": "Single-Arm Cable Row",
+  "aliases": [
+   "Single-Arm Cable Row",
+   "Einarmiges Kabelrudern"
+  ],
+  "category": "ruecken",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "rudern",
+  "variant_of": "kabel-rudern-sitzend",
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "kabelzug"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "verbund",
+  "muster": "ziehen-horizontal",
+  "bewegung": [
+   "schulter-extension",
+   "scapula-retraktion",
+   "ellbogen-beugung"
+  ],
+  "griff": "ober",
+  "griffbreite": null,
+  "aufsatz": "einzelgriff",
+  "muscles_hint": {
+   "primary": [
+    "latissimus",
+    "oberer-ruecken"
+   ],
+   "secondary": [
+    "bizeps",
+    "bauch-seitlich"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 4.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "ellbogen": 1,
+   "fuss-belastung": 2,
+   "griff": 1,
+   "wirbelsaeule-beugung": 1,
+   "wirbelsaeule-rotation": 1
+  },
+  "anpassungen": [],
+  "wger_id": 1621,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "ruder-maschine",
+  "name": "Rudern (Maschine)",
+  "kurzname": "Rudern (Maschine)",
+  "name_en": "Seated Machine Row",
+  "aliases": [
+   "Seated Row Machine",
+   "Rudermaschine",
+   "Maschinenrudern"
+  ],
+  "category": "ruecken",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "rudern",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "ruder-maschine-sitzend"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "ziehen-horizontal",
+  "bewegung": [
+   "schulter-extension",
+   "scapula-retraktion",
+   "ellbogen-beugung"
+  ],
+  "griff": "neutral",
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "oberer-ruecken",
+    "latissimus"
+   ],
+   "secondary": [
+    "bizeps",
+    "schulter-hinten"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 5.0,
+  "met": 4.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "ellbogen": 1,
+   "fuss-belastung": 1,
+   "griff": 1
+  },
+  "anpassungen": [],
+  "wger_id": 1725,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "ruder-maschine-iso-lateral",
+  "name": "Rudern (Maschine, iso-lateral)",
+  "kurzname": "Rudern (iso-lateral)",
+  "name_en": "Iso-Lateral Row (Plate-Loaded)",
+  "aliases": [
+   "Iso-Lateral Row",
+   "Hammer Strength Row",
+   "Hammer Strength Rudern"
+  ],
+  "category": "ruecken",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "rudern",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "ruder-iso-maschine"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "ziehen-horizontal",
+  "bewegung": [
+   "schulter-extension",
+   "scapula-retraktion",
+   "ellbogen-beugung"
+  ],
+  "griff": "ober",
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "latissimus",
+    "oberer-ruecken"
+   ],
+   "secondary": [
+    "bizeps",
+    "schulter-hinten"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "pro-seite",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 4.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "ellbogen": 1,
+   "fuss-belastung": 1,
+   "griff": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "umgekehrtes-rudern",
+  "name": "Umgekehrtes Rudern (Stange)",
+  "kurzname": "Umgekehrtes Rudern (Stange)",
+  "name_en": "Inverted Row",
+  "aliases": [
+   "Australian Pull-up",
+   "Inverted Row",
+   "Australian Pullups"
+  ],
+  "category": "ruecken",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "umgekehrtes-rudern",
+  "variant_of": null,
+  "progression": {
+   "vorher": [
+    "tisch-rudern"
+   ],
+   "nachher": [
+    "ringe-rudern"
+   ]
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "multipresse",
+    "rack"
+   ],
+   [
+    "multipresse",
+    "langhantel"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "ziehen-horizontal",
+  "bewegung": [
+   "schulter-extension",
+   "scapula-retraktion",
+   "ellbogen-beugung"
+  ],
+  "griff": "ober",
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "oberer-ruecken",
+    "latissimus"
+   ],
+   "secondary": [
+    "bizeps",
+    "schulter-hinten",
+    "bauch-gerade"
+   ]
+  },
+  "koerpergewicht_anteil": 0.6,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 4.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "bauchdruck": 1,
+   "boden-lagewechsel": 1,
+   "ellbogen": 1,
+   "fuss-belastung": 1,
+   "griff": 2,
+   "wirbelsaeule-streckung": 1
+  },
+  "anpassungen": [],
+  "wger_id": 1198,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "tisch-rudern",
+  "name": "Umgekehrtes Rudern (Tisch)",
+  "kurzname": "Umgekehrtes Rudern (Tisch)",
+  "name_en": "Table Inverted Row",
+  "aliases": [
+   "Tischrudern",
+   "Table Row",
+   "Rudern unter dem Tisch"
+  ],
+  "category": "ruecken",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "umgekehrtes-rudern",
+  "variant_of": null,
+  "progression": {
+   "vorher": [
+    "trx-rudern"
+   ],
+   "nachher": [
+    "umgekehrtes-rudern"
+   ]
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "tisch"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": true
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "ziehen-horizontal",
+  "bewegung": [
+   "schulter-extension",
+   "scapula-retraktion",
+   "ellbogen-beugung"
+  ],
+  "griff": "ober",
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "oberer-ruecken",
+    "latissimus"
+   ],
+   "secondary": [
+    "bizeps",
+    "schulter-hinten",
+    "bauch-gerade"
+   ]
+  },
+  "koerpergewicht_anteil": 0.55,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 4.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "bauchdruck": 1,
+   "boden-lagewechsel": 1,
+   "ellbogen": 1,
+   "fuss-belastung": 1,
+   "griff": 2,
+   "wirbelsaeule-streckung": 1,
+   "rueckenlage": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "tisch-rudern-untergriff",
+  "name": "Umgekehrtes Rudern (Tisch, Untergriff)",
+  "kurzname": "Tischrudern (Untergriff)",
+  "name_en": "Underhand Table Row",
+  "aliases": [
+   "Underhand Table Row",
+   "Tischrudern Untergriff",
+   "Rudern unter dem Tisch im Untergriff"
+  ],
+  "category": "ruecken",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "umgekehrtes-rudern",
+  "variant_of": "tisch-rudern",
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "tisch"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": true
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "ziehen-horizontal",
+  "bewegung": [
+   "schulter-extension",
+   "scapula-retraktion",
+   "ellbogen-beugung"
+  ],
+  "griff": "unter",
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "latissimus",
+    "bizeps"
+   ],
+   "secondary": [
+    "oberer-ruecken"
+   ]
+  },
+  "koerpergewicht_anteil": 0.55,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 4.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "bauchdruck": 1,
+   "boden-lagewechsel": 1,
+   "ellbogen": 2,
+   "fuss-belastung": 1,
+   "griff": 2,
+   "wirbelsaeule-streckung": 1,
+   "rueckenlage": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "ringe-rudern",
+  "name": "Umgekehrtes Rudern (Ringe)",
+  "kurzname": "Umgekehrtes Rudern (Ringe)",
+  "name_en": "Ring Row",
+  "aliases": [
+   "Ring Row",
+   "Ringrudern",
+   "Rudern an Ringen"
+  ],
+  "category": "ruecken",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "umgekehrtes-rudern",
+  "variant_of": null,
+  "progression": {
+   "vorher": [
+    "umgekehrtes-rudern"
+   ],
+   "nachher": []
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "ringe"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": true,
+   "moebel_last": false
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "ziehen-horizontal",
+  "bewegung": [
+   "schulter-extension",
+   "scapula-retraktion",
+   "ellbogen-beugung"
+  ],
+  "griff": "ober",
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "oberer-ruecken",
+    "latissimus"
+   ],
+   "secondary": [
+    "bizeps",
+    "schulter-hinten",
+    "bauch-gerade"
+   ]
+  },
+  "koerpergewicht_anteil": 0.6,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 4.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "balance-sturz": 1,
+   "bauchdruck": 1,
+   "boden-lagewechsel": 1,
+   "ellbogen": 1,
+   "fuss-belastung": 1,
+   "griff": 2,
+   "wirbelsaeule-streckung": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "trx-rudern",
+  "name": "Umgekehrtes Rudern (TRX)",
+  "kurzname": "Umgekehrtes Rudern (TRX)",
+  "name_en": "TRX Row",
+  "aliases": [
+   "TRX Row",
+   "TRX-Rudern",
+   "Schlingentrainer-Rudern"
+  ],
+  "category": "ruecken",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "umgekehrtes-rudern",
+  "variant_of": null,
+  "progression": {
+   "vorher": [
+    "tuerrahmen-rudern"
+   ],
+   "nachher": [
+    "tisch-rudern"
+   ]
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "trx"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": true,
+   "moebel_last": false
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "ziehen-horizontal",
+  "bewegung": [
+   "schulter-extension",
+   "scapula-retraktion",
+   "ellbogen-beugung"
+  ],
+  "griff": "ober",
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "oberer-ruecken",
+    "latissimus"
+   ],
+   "secondary": [
+    "bizeps",
+    "schulter-hinten",
+    "bauch-gerade"
+   ]
+  },
+  "koerpergewicht_anteil": 0.5,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 4.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "balance-sturz": 1,
+   "bauchdruck": 1,
+   "boden-lagewechsel": 1,
+   "ellbogen": 1,
+   "fuss-belastung": 1,
+   "griff": 2,
+   "wirbelsaeule-streckung": 1
+  },
+  "anpassungen": [],
+  "wger_id": 674,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "trx-power-pull",
+  "name": "Power Pull (TRX, einarmig)",
+  "kurzname": "Power Pull (TRX, einarmig)",
+  "name_en": "TRX Power Pull",
+  "aliases": [
+   "TRX Power Pull",
+   "Rudern mit Rotation"
+  ],
+  "category": "ruecken",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "trx-power-pull",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 5,
+  "equipment": [
+   [
+    "trx"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": true,
+   "moebel_last": false
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "verbund",
+  "muster": "ziehen-horizontal",
+  "bewegung": [
+   "schulter-extension",
+   "ellbogen-beugung",
+   "rumpf-rotation"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "oberer-ruecken",
+    "bauch-seitlich"
+   ],
+   "secondary": [
+    "latissimus",
+    "bizeps",
+    "schulter-hinten"
+   ]
+  },
+  "koerpergewicht_anteil": 0.6,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 4.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "balance-sturz": 1,
+   "bauchdruck": 1,
+   "boden-lagewechsel": 1,
+   "ellbogen": 1,
+   "fuss-belastung": 1,
+   "griff": 2,
+   "wirbelsaeule-rotation": 1,
+   "wirbelsaeule-streckung": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "tuerrahmen-rudern",
+  "name": "Rudern (Türrahmen)",
+  "kurzname": "Rudern (Türrahmen)",
+  "name_en": "Doorframe Row",
+  "aliases": [
+   "Doorframe Row",
+   "Türrahmen-Rudern",
+   "Rudern an der Tür",
+   "Rudern am Türrahmen",
+   "Türrahmen-Zug"
+  ],
+  "category": "ruecken",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "tuerrahmen-rudern",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": [
+    "trx-rudern"
+   ]
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "tuer"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": true,
+   "moebel_last": true
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "verbund",
+  "muster": "ziehen-horizontal",
+  "bewegung": [
+   "schulter-extension",
+   "scapula-retraktion",
+   "ellbogen-beugung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "oberer-ruecken",
+    "latissimus"
+   ],
+   "secondary": [
+    "bizeps",
+    "schulter-hinten",
+    "unterarme"
+   ]
+  },
+  "koerpergewicht_anteil": 0.5,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "balance-sturz": 1,
+   "ellbogen": 1,
+   "fuss-belastung": 1,
+   "griff": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "handtuch-rudern-tuer",
+  "name": "Rudern (Handtuch, Tür)",
+  "kurzname": "Rudern (Handtuch, Tür)",
+  "name_en": "Door Towel Row",
+  "aliases": [
+   "Towel Door Row",
+   "Handtuch-Rudern",
+   "Handtuch-Rudern an der Tür"
+  ],
+  "category": "ruecken",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "tuerrahmen-rudern",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "handtuch"
+   ],
+   [
+    "tuer"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": true,
+   "moebel_last": true
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "ziehen-horizontal",
+  "bewegung": [
+   "schulter-extension",
+   "scapula-retraktion",
+   "ellbogen-beugung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "oberer-ruecken",
+    "latissimus"
+   ],
+   "secondary": [
+    "bizeps",
+    "unterarme"
+   ]
+  },
+  "koerpergewicht_anteil": 0.45,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "balance-sturz": 1,
+   "ellbogen": 1,
+   "fuss-belastung": 1,
+   "griff": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "band-rudern-sitzend",
+  "name": "Rudern sitzend (Band)",
+  "kurzname": "Rudern sitzend (Band)",
+  "name_en": "Seated Band Row",
+  "aliases": [
+   "Seated Band Row",
+   "Band-Rudern sitzend"
+  ],
+  "category": "ruecken",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "rudern",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "band-tube",
+    "band-loop"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": true,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "ziehen-horizontal",
+  "bewegung": [
+   "schulter-extension",
+   "scapula-retraktion",
+   "ellbogen-beugung"
+  ],
+  "griff": "neutral",
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "oberer-ruecken",
+    "latissimus"
+   ],
+   "secondary": [
+    "bizeps",
+    "schulter-hinten"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 4.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "boden-lagewechsel": 1,
+   "ellbogen": 1,
+   "fuss-belastung": 1,
+   "griff": 1,
+   "wirbelsaeule-beugung": 1
+  },
+  "anpassungen": [],
+  "wger_id": 2635,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "band-rudern-vorgebeugt",
+  "name": "Rudern vorgebeugt (Band)",
+  "kurzname": "Rudern vorgebeugt (Band)",
+  "name_en": "Band Bent-Over Row",
+  "aliases": [
+   "Bent-Over Band Row",
+   "Band-Rudern ohne Anker"
+  ],
+  "category": "ruecken",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "rudern",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "band-tube",
+    "band-loop"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": true,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "ziehen-horizontal",
+  "bewegung": [
+   "schulter-extension",
+   "scapula-retraktion",
+   "ellbogen-beugung"
+  ],
+  "griff": "ober",
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "latissimus",
+    "oberer-ruecken"
+   ],
+   "secondary": [
+    "bizeps",
+    "schulter-hinten",
+    "unterer-ruecken"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 4.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "ellbogen": 1,
+   "fuss-belastung": 2,
+   "griff": 1,
+   "wirbelsaeule-beugung": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "band-rudern-einarmig",
+  "name": "Rudern (Band, einarmig)",
+  "kurzname": "Rudern (Band, einarmig)",
+  "name_en": "Single-Arm Band Row",
+  "aliases": [
+   "Single-Arm Band Row",
+   "Einarmiges Band-Rudern"
+  ],
+  "category": "ruecken",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "rudern",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "band-tube",
+    "band-loop"
+   ],
+   [
+    "tueranker",
+    "rack"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": true,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": true,
+  "unilateral": true,
+  "mechanik": "verbund",
+  "muster": "ziehen-horizontal",
+  "bewegung": [
+   "schulter-extension",
+   "scapula-retraktion",
+   "ellbogen-beugung"
+  ],
+  "griff": "ober",
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "latissimus",
+    "oberer-ruecken"
+   ],
+   "secondary": [
+    "bizeps",
+    "schulter-hinten"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 4.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "ellbogen": 1,
+   "fuss-belastung": 2,
+   "griff": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "reverse-snow-angel",
+  "name": "Reverse Snow Angel",
+  "kurzname": "Reverse Snow Angel",
+  "name_en": "Reverse Snow Angel",
+  "aliases": [
+   "Schneeengel Bauchlage",
+   "Prone Snow Angel"
+  ],
+  "category": "ruecken",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "reverse-snow-angel",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "schulter-adduktion",
+   "scapula-retraktion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "oberer-ruecken",
+    "schulter-hinten"
+   ],
+   "secondary": [
+    "nacken-trapez",
+    "unterer-ruecken"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.5,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "bauchlage": 2,
+   "boden-lagewechsel": 1,
+   "nacken": 1,
+   "schulter-endstellung": 1,
+   "schulter-ueberkopf": 1,
+   "wirbelsaeule-streckung": 2
+  },
+  "anpassungen": [],
+  "wger_id": 1215,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "superman",
+  "name": "Superman",
+  "kurzname": "Superman",
+  "name_en": "Superman",
+  "aliases": [
+   "Superman-Übung",
+   "Supermans"
+  ],
+  "category": "ruecken",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "superman",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": [
+    "superman-schwimmer"
+   ]
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "rumpf-stabil",
+  "bewegung": [
+   "rumpf-streckung",
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "unterer-ruecken"
+   ],
+   "secondary": [
+    "gesaess",
+    "oberer-ruecken"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.5,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "bauchlage": 2,
+   "boden-lagewechsel": 1,
+   "nacken": 1,
+   "wirbelsaeule-streckung": 2
+  },
+  "anpassungen": [
+   {
+    "id": "klein",
+    "text": "Arme und Beine nur wenige Zentimeter anheben.",
+    "aendert": {
+     "wirbelsaeule-streckung": 1
+    }
+   }
+  ],
+  "wger_id": 636,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "equipment_optional": [
+   "matte"
+  ],
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "belastung": {
+   "bauchlage": 2,
+   "boden-lagewechsel": 1,
+   "nacken": 1,
+   "wirbelsaeule-streckung": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training",
+  "id": "rueckenheben-bauchlage",
+  "name": "Rückenheben (Bauchlage, Hände am Kopf)",
+  "kurzname": "Rückenheben (Bauchlage)",
+  "name_en": "Prone Back Extension (Hands Behind Head)",
+  "aliases": [
+   "Rückenheber Boden",
+   "Rückenstrecken Bauchlage",
+   "Back Extension Floor"
+  ],
+  "category": "ruecken",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "superman",
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "tracking": "wdh",
+  "mechanik": "isolation",
+  "muster": "rumpf-stabil",
+  "bewegung": [
+   "rumpf-streckung"
+  ],
+  "muscles_hint": {
+   "primary": [
+    "unterer-ruecken"
+   ],
+   "secondary": [
+    "gesaess",
+    "oberer-ruecken"
+   ]
+  },
+  "met": 3.0,
+  "sek_pro_wdh": 3,
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  }
+ },
+ {
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "equipment_optional": [
+   "matte"
+  ],
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "belastung": {
+   "bauchlage": 2,
+   "boden-lagewechsel": 1,
+   "nacken": 1,
+   "pressatmung": 1,
+   "wirbelsaeule-streckung": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training",
+  "id": "superman-halten",
+  "name": "Superman (Halten)",
+  "kurzname": "Superman (Halten)",
+  "name_en": "Superman Hold",
+  "aliases": [
+   "Superman statisch",
+   "Rückenstrecker halten",
+   "Prone Hold"
+  ],
+  "category": "ruecken",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "superman",
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "tracking": "zeit",
+  "mechanik": "isolation",
+  "muster": "rumpf-stabil",
+  "bewegung": [
+   "rumpf-streckung",
+   "hueft-streckung"
+  ],
+  "muscles_hint": {
+   "primary": [
+    "unterer-ruecken"
+   ],
+   "secondary": [
+    "gesaess",
+    "oberer-ruecken"
+   ]
+  },
+  "met": 2.5,
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "sek_pro_wdh": null
+ },
+ {
+  "id": "superman-schwimmer",
+  "name": "Superman im Wechsel (Schwimmer)",
+  "kurzname": "Superman Schwimmer",
+  "name_en": "Superman Swimmers",
+  "aliases": [
+   "Swimmers",
+   "Schwimmer Bauchlage",
+   "Alternating Superman"
+  ],
+  "category": "ruecken",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "superman",
+  "variant_of": null,
+  "progression": {
+   "vorher": [
+    "superman"
+   ],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "rumpf-stabil",
+  "bewegung": [
+   "rumpf-streckung",
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "unterer-ruecken"
+   ],
+   "secondary": [
+    "gesaess",
+    "oberer-ruecken",
+    "schulter-hinten"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 3.0,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "bauchlage": 2,
+   "boden-lagewechsel": 1,
+   "nacken": 1,
+   "wirbelsaeule-streckung": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "equipment_optional": [
+   "matte"
+  ],
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "belastung": {
+   "bauchlage": 2,
+   "boden-lagewechsel": 1,
+   "nacken": 1,
+   "wirbelsaeule-streckung": 2
+  },
+  "anpassungen": [
+   {
+    "id": "klein",
+    "text": "Arm und Bein nur wenige Zentimeter anheben.",
+    "aendert": {
+     "wirbelsaeule-streckung": 1
+    }
+   }
+  ],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training",
+  "id": "superman-diagonal",
+  "name": "Superman diagonal (Bauchlage)",
+  "kurzname": "Superman diagonal",
+  "name_en": "Superman Alternating Arm and Leg Raise",
+  "aliases": [
+   "Diagonales Rückenheben in Bauchlage",
+   "Schwimmer-Heben",
+   "Alternating Superman",
+   "Prone Opposite Arm Leg Raise"
+  ],
+  "category": "ruecken",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "superman",
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "tracking": "wdh",
+  "mechanik": "isolation",
+  "muster": "rumpf-stabil",
+  "bewegung": [
+   "rumpf-streckung",
+   "hueft-streckung",
+   "rumpf-anti-rotation"
+  ],
+  "muscles_hint": {
+   "primary": [
+    "unterer-ruecken"
+   ],
+   "secondary": [
+    "gesaess",
+    "schulter-hinten",
+    "bauch-gerade"
+   ]
+  },
+  "met": 2.8,
+  "sek_pro_wdh": 4,
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  }
+ },
+ {
+  "id": "hyperextension",
+  "name": "Hyperextension (Rücken)",
+  "kurzname": "Hyperextension (Rücken)",
+  "name_en": "Back Extension",
+  "aliases": [
+   "Hyperextensions",
+   "Rückenstrecker",
+   "Back Extension"
+  ],
+  "category": "ruecken",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "hyperextension",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "hyperextension-bank"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "hueftbeuge",
+  "bewegung": [
+   "hueft-streckung",
+   "rumpf-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "unterer-ruecken",
+    "gesaess"
+   ],
+   "secondary": [
+    "beinbeuger"
+   ]
+  },
+  "koerpergewicht_anteil": 0.5,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "bauchlage": 1,
+   "fuss-belastung": 1,
+   "hueft-beugung-tief": 1,
+   "kopf-tief": 1,
+   "wirbelsaeule-beugung": 1,
+   "wirbelsaeule-streckung": 2
+  },
+  "anpassungen": [
+   {
+    "id": "bis-gerade",
+    "text": "Nur bis zur geraden Körperlinie heben, nicht ins Hohlkreuz.",
+    "aendert": {
+     "wirbelsaeule-streckung": 1
+    }
+   }
+  ],
+  "wger_id": 301,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "hyperextension-ball",
+  "name": "Hyperextension (Gymnastikball)",
+  "kurzname": "Hyperextension (Ball)",
+  "name_en": "Swiss Ball Back Extension",
+  "aliases": [
+   "Swiss Ball Back Extension",
+   "Rückenstrecken auf dem Ball",
+   "Rückenstrecken auf dem Gymnastikball"
+  ],
+  "category": "ruecken",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "hyperextension",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "gymnastikball"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "hueftbeuge",
+  "bewegung": [
+   "hueft-streckung",
+   "rumpf-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "unterer-ruecken"
+   ],
+   "secondary": [
+    "gesaess",
+    "beinbeuger"
+   ]
+  },
+  "koerpergewicht_anteil": 0.5,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "balance-sturz": 2,
+   "bauchlage": 2,
+   "fuss-belastung": 1,
+   "hueft-beugung-tief": 1,
+   "kopf-tief": 1,
+   "wirbelsaeule-beugung": 1,
+   "wirbelsaeule-streckung": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "rueckenstrecker-maschine",
+  "name": "Rückenstrecker (Maschine)",
+  "kurzname": "Rückenstrecker (Maschine)",
+  "name_en": "Back Extension Machine",
+  "aliases": [
+   "Back Extension Machine",
+   "Lower Back Machine",
+   "Rückenstrecker-Maschine"
+  ],
+  "category": "ruecken",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "rueckenstrecker",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "rueckenstrecker-maschine"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "rumpf-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "unterer-ruecken"
+   ],
+   "secondary": [
+    "gesaess"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 5.0,
+  "met": 3.0,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "fuss-belastung": 1,
+   "pressatmung": 1,
+   "wirbelsaeule-axial": 1,
+   "wirbelsaeule-beugung": 2,
+   "wirbelsaeule-streckung": 2
+  },
+  "anpassungen": [],
+  "wger_id": 1143,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kreuzheben",
+  "name": "Kreuzheben (Langhantel)",
+  "kurzname": "Kreuzheben (Langhantel)",
+  "name_en": "Barbell Deadlift",
+  "aliases": [
+   "Kreuzheben",
+   "Deadlift",
+   "Deadlifts",
+   "Conventional Deadlift"
+  ],
+  "category": "ruecken",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "kreuzheben",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 5,
+  "equipment": [
+   [
+    "langhantel"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": false,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "hueftbeuge",
+  "bewegung": [
+   "hueft-streckung",
+   "knie-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "unterer-ruecken",
+    "gesaess",
+    "beinbeuger"
+   ],
+   "secondary": [
+    "quadrizeps",
+    "latissimus",
+    "unterarme",
+    "nacken-trapez"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "stange+scheiben",
+  "stangengewicht_kg": 20,
+  "gewicht_schritt_kg": 2.5,
+  "met": 6.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "bauchdruck": 3,
+   "fuss-belastung": 3,
+   "griff": 3,
+   "hueft-beugung-tief": 2,
+   "knie-beugung-tief": 1,
+   "pressatmung": 3,
+   "sprunggelenk-beugung": 1,
+   "wirbelsaeule-axial": 3,
+   "wirbelsaeule-beugung": 3,
+   "knie-last": 1
+  },
+  "anpassungen": [
+   {
+    "id": "erhoeht",
+    "text": "Hantel erhöht ablegen (Blöcke oder Rack), Start mit höherer Hüfte.",
+    "aendert": {
+     "hueft-beugung-tief": 1,
+     "wirbelsaeule-beugung": 1,
+     "knie-beugung-tief": 0,
+     "knie-last": 0
+    }
+   },
+   {
+    "id": "leichter",
+    "text": "Leichteres Gewicht, gleichmäßig ausatmen, keine Maximalversuche.",
+    "aendert": {
+     "pressatmung": 1,
+     "bauchdruck": 2
+    }
+   }
+  ],
+  "wger_id": 184,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kreuzheben-defizit",
+  "name": "Kreuzheben (Langhantel, Defizit)",
+  "kurzname": "Kreuzheben (Defizit)",
+  "name_en": "Deficit Deadlift",
+  "aliases": [
+   "Deficit Deadlift",
+   "Defizit-Kreuzheben"
+  ],
+  "category": "ruecken",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "kreuzheben",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 7,
+  "equipment": [
+   [
+    "langhantel"
+   ],
+   [
+    "step-box",
+    "hantelscheibe"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": false,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "hueftbeuge",
+  "bewegung": [
+   "hueft-streckung",
+   "knie-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "unterer-ruecken",
+    "gesaess",
+    "beinbeuger"
+   ],
+   "secondary": [
+    "quadrizeps",
+    "unterarme",
+    "nacken-trapez"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "stange+scheiben",
+  "stangengewicht_kg": 20,
+  "gewicht_schritt_kg": 2.5,
+  "met": 6.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "bauchdruck": 3,
+   "fuss-belastung": 3,
+   "griff": 3,
+   "hueft-beugung-tief": 2,
+   "knie-beugung-tief": 2,
+   "pressatmung": 3,
+   "sprunggelenk-beugung": 2,
+   "wirbelsaeule-axial": 3,
+   "wirbelsaeule-beugung": 3,
+   "knie-last": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "rack-pull",
+  "name": "Rack Pull (Langhantel)",
+  "kurzname": "Rack Pull (Langhantel)",
+  "name_en": "Rack Pull",
+  "aliases": [
+   "Rack Deadlift",
+   "Kreuzheben ab Knie",
+   "Block Pull"
+  ],
+  "category": "ruecken",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "kreuzheben",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 4,
+  "equipment": [
+   [
+    "langhantel"
+   ],
+   [
+    "rack"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": false,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "hueftbeuge",
+  "bewegung": [
+   "hueft-streckung",
+   "knie-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "unterer-ruecken",
+    "gesaess"
+   ],
+   "secondary": [
+    "beinbeuger",
+    "nacken-trapez",
+    "unterarme",
+    "latissimus"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "stange+scheiben",
+  "stangengewicht_kg": 20,
+  "gewicht_schritt_kg": 2.5,
+  "met": 6.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "bauchdruck": 3,
+   "fuss-belastung": 3,
+   "griff": 3,
+   "hueft-beugung-tief": 2,
+   "pressatmung": 3,
+   "wirbelsaeule-axial": 3,
+   "wirbelsaeule-beugung": 3
+  },
+  "anpassungen": [
+   {
+    "id": "knie-hoehe",
+    "text": "Stange auf Kniehöhe ablegen statt auf Schienbeinhöhe.",
+    "aendert": {
+     "hueft-beugung-tief": 1,
+     "wirbelsaeule-beugung": 1
+    }
+   }
+  ],
+  "wger_id": 484,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kh-good-morning",
+  "name": "Good Morning (Kurzhantel)",
+  "kurzname": "Good Morning (KH)",
+  "name_en": "Dumbbell Good Morning",
+  "aliases": [
+   "KH Good Morning",
+   "Good Mornings Kurzhantel",
+   "Kurzhantel-Good-Morning"
+  ],
+  "category": "ruecken",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "good-morning",
+  "variant_of": null,
+  "progression": {
+   "vorher": [
+    "good-morning"
+   ],
+   "nachher": []
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "kurzhanteln"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "hueftbeuge",
+  "bewegung": [
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "unterer-ruecken",
+    "beinbeuger"
+   ],
+   "secondary": [
+    "gesaess"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.0,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "bauchdruck": 1,
+   "fuss-belastung": 2,
+   "griff": 1,
+   "hueft-beugung-tief": 1,
+   "pressatmung": 1,
+   "wirbelsaeule-axial": 2,
+   "wirbelsaeule-beugung": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "equipment_optional": [],
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 4.0,
+  "belastung": {
+   "bauchdruck": 1,
+   "fuss-belastung": 2,
+   "griff": 1,
+   "hueft-beugung-tief": 1,
+   "pressatmung": 1,
+   "wirbelsaeule-axial": 2,
+   "wirbelsaeule-beugung": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training",
+  "id": "kb-good-morning",
+  "name": "Good Morning (Kettlebell)",
+  "kurzname": "Good Morning (KB)",
+  "name_en": "Kettlebell Good Morning",
+  "aliases": [
+   "KB Good Morning",
+   "Good Morning Kettlebell",
+   "Kettlebell-Good-Morning"
+  ],
+  "category": "ruecken",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "good-morning",
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "kettlebell"
+   ]
+  ],
+  "tracking": "gewicht_wdh",
+  "mechanik": "verbund",
+  "muster": "hueftbeuge",
+  "bewegung": [
+   "hueft-streckung"
+  ],
+  "muscles_hint": {
+   "primary": [
+    "unterer-ruecken",
+    "beinbeuger"
+   ],
+   "secondary": [
+    "gesaess"
+   ]
+  },
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  }
+ }
+]

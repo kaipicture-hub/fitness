@@ -1,0 +1,3160 @@
+[
+ {
+  "id": "ergometer",
+  "name": "Fahrradergometer",
+  "kurzname": "Fahrradergometer",
+  "name_en": "Stationary Bike",
+  "aliases": [
+   "Heimtrainer",
+   "Ergometer",
+   "Spinning",
+   "Stationary Bike",
+   "Indoor Cycling"
+  ],
+  "category": "cardio",
+  "typ": "cardio",
+  "prioritaet": 1,
+  "familie": "radfahren",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "ergometer"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit_cardio",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "cardio",
+  "bewegung": [
+   "zyklisch-beine"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps"
+   ],
+   "secondary": [
+    "gesaess",
+    "beinbeuger",
+    "waden"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 6.8,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "knie-beugung-tief": 1,
+   "hueft-beugung-tief": 1,
+   "knie-last": 1,
+   "fuss-belastung": 1
+  },
+  "anpassungen": [
+   {
+    "id": "sattel-hoch",
+    "text": "Sattel höher stellen, geringer Widerstand, hohe Trittfrequenz.",
+    "aendert": {
+     "knie-beugung-tief": 0
+    }
+   }
+  ],
+  "wger_id": 1618,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "liegeergometer",
+  "name": "Liegeergometer",
+  "kurzname": "Liegeergometer",
+  "name_en": "Recumbent Bike",
+  "aliases": [
+   "Recumbent Bike",
+   "Liegerad"
+  ],
+  "category": "cardio",
+  "typ": "cardio",
+  "prioritaet": 2,
+  "familie": "radfahren",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "liegeergometer"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit_cardio",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "cardio",
+  "bewegung": [
+   "zyklisch-beine"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps"
+   ],
+   "secondary": [
+    "gesaess",
+    "beinbeuger"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 5.5,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "knie-beugung-tief": 1,
+   "hueft-beugung-tief": 1,
+   "knie-last": 1,
+   "fuss-belastung": 1,
+   "rueckenlage": 1
+  },
+  "anpassungen": [],
+  "wger_id": 1376,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "air-bike",
+  "name": "Air Bike",
+  "kurzname": "Air Bike",
+  "name_en": "Air Bike",
+  "aliases": [
+   "Assault Bike",
+   "Echo Bike",
+   "Airbike",
+   "Fan Bike"
+  ],
+  "category": "cardio",
+  "typ": "hiit",
+  "prioritaet": 2,
+  "familie": "radfahren",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "air-bike"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": false,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit_cardio",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "cardio",
+  "bewegung": [
+   "zyklisch-ganzkoerper"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps",
+    "schulter-vorne"
+   ],
+   "secondary": [
+    "gesaess",
+    "latissimus",
+    "trizeps",
+    "brust"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 9.0,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "knie-beugung-tief": 1,
+   "hueft-beugung-tief": 1,
+   "knie-last": 1,
+   "fuss-belastung": 1,
+   "griff": 1,
+   "ellbogen": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "radfahren",
+  "name": "Radfahren (draußen)",
+  "kurzname": "Radfahren",
+  "name_en": "Outdoor Cycling",
+  "aliases": [
+   "Fahrrad fahren",
+   "Cycling",
+   "Biken",
+   "Radtour"
+  ],
+  "category": "cardio",
+  "typ": "cardio",
+  "prioritaet": 2,
+  "familie": "radfahren",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "fahrrad"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "gross",
+   "leise": true,
+   "draussen": true,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "distanz_zeit",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "cardio",
+  "bewegung": [
+   "zyklisch-beine"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps"
+   ],
+   "secondary": [
+    "gesaess",
+    "beinbeuger",
+    "waden"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 7.5,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "knie-beugung-tief": 1,
+   "hueft-beugung-tief": 1,
+   "knie-last": 1,
+   "fuss-belastung": 1,
+   "balance-sturz": 2,
+   "griff": 1,
+   "handgelenk-streckung": 1,
+   "nacken": 1,
+   "wirbelsaeule-beugung": 1
+  },
+  "anpassungen": [],
+  "wger_id": 177,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "crosstrainer",
+  "name": "Crosstrainer",
+  "kurzname": "Crosstrainer",
+  "name_en": "Elliptical Trainer",
+  "aliases": [
+   "Elliptical",
+   "Ellipsentrainer",
+   "Cross Trainer"
+  ],
+  "category": "cardio",
+  "typ": "cardio",
+  "prioritaet": 1,
+  "familie": "crosstrainer",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "crosstrainer"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit_cardio",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "cardio",
+  "bewegung": [
+   "zyklisch-ganzkoerper"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps",
+    "gesaess"
+   ],
+   "secondary": [
+    "beinbeuger",
+    "waden",
+    "schulter-vorne",
+    "latissimus"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 5.0,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "knie-last": 1,
+   "fuss-belastung": 2,
+   "balance-sturz": 1,
+   "griff": 1,
+   "sprunggelenk-beugung": 1
+  },
+  "anpassungen": [],
+  "wger_id": 962,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "rudergeraet",
+  "name": "Rudergerät",
+  "kurzname": "Rudergerät",
+  "name_en": "Rowing Machine",
+  "aliases": [
+   "Rowing Machine",
+   "Ruderergometer",
+   "Rower",
+   "Indoor Rowing",
+   "Rudern Cardio"
+  ],
+  "category": "cardio",
+  "typ": "cardio",
+  "prioritaet": 1,
+  "familie": "rudern-cardio",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "rudergeraet"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "distanz_zeit",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "cardio",
+  "bewegung": [
+   "zyklisch-ganzkoerper"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "latissimus",
+    "quadrizeps"
+   ],
+   "secondary": [
+    "gesaess",
+    "beinbeuger",
+    "oberer-ruecken",
+    "bizeps",
+    "bauch-gerade"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 7.0,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "knie-beugung-tief": 2,
+   "hueft-beugung-tief": 2,
+   "wirbelsaeule-beugung": 2,
+   "sprunggelenk-beugung": 2,
+   "knie-last": 1,
+   "fuss-belastung": 2,
+   "griff": 2,
+   "ellbogen": 1,
+   "pressatmung": 1,
+   "bauchdruck": 1
+  },
+  "anpassungen": [
+   {
+    "id": "kurze-auslage",
+    "text": "In der Auslage nicht ganz nach vorn rollen.",
+    "aendert": {
+     "knie-beugung-tief": 1,
+     "hueft-beugung-tief": 1
+    }
+   },
+   {
+    "id": "aufrecht",
+    "text": "Aufrechter Oberkörper, nur Zug aus Armen und Rücken, leichter Widerstand.",
+    "aendert": {
+     "wirbelsaeule-beugung": 1
+    }
+   }
+  ],
+  "wger_id": 1093,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "ski-ergometer",
+  "name": "Ski-Ergometer",
+  "kurzname": "Ski-Ergometer",
+  "name_en": "SkiErg",
+  "aliases": [
+   "SkiErg",
+   "Ski Erg"
+  ],
+  "category": "cardio",
+  "typ": "cardio",
+  "prioritaet": 3,
+  "familie": "ski-ergometer",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "ski-ergometer"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "distanz_zeit",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "cardio",
+  "bewegung": [
+   "zyklisch-ganzkoerper"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "latissimus",
+    "trizeps"
+   ],
+   "secondary": [
+    "bauch-gerade",
+    "schulter-vorne",
+    "gesaess"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 7.0,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "schulter-ueberkopf": 2,
+   "hueft-beugung-tief": 1,
+   "wirbelsaeule-beugung": 2,
+   "knie-last": 1,
+   "fuss-belastung": 2,
+   "griff": 1,
+   "ellbogen": 1,
+   "bauchdruck": 1
+  },
+  "anpassungen": [],
+  "wger_id": 1526,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "armkurbel",
+  "name": "Armkurbel-Ergometer",
+  "kurzname": "Armkurbel-Ergometer",
+  "name_en": "Upper Body Ergometer",
+  "aliases": [
+   "Handbike",
+   "Arm Bike",
+   "Armergometer"
+  ],
+  "category": "cardio",
+  "typ": "cardio",
+  "prioritaet": 3,
+  "familie": "armkurbel",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "armergometer"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit_cardio",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "cardio",
+  "bewegung": [
+   "zyklisch-arme"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "schulter-vorne",
+    "latissimus"
+   ],
+   "secondary": [
+    "trizeps",
+    "bizeps",
+    "oberer-ruecken"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 4.0,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "griff": 1,
+   "ellbogen": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "laufband-gehen",
+  "name": "Gehen (Laufband)",
+  "kurzname": "Gehen (Laufband)",
+  "name_en": "Treadmill Walking",
+  "aliases": [
+   "Treadmill Walk",
+   "Laufband gehen",
+   "Gehen auf dem Laufband"
+  ],
+  "category": "cardio",
+  "typ": "cardio",
+  "prioritaet": 1,
+  "familie": "gehen",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": [
+    "laufband-steigung",
+    "laufband-joggen"
+   ]
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "laufband"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "distanz_zeit",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "cardio",
+  "bewegung": [
+   "lokomotion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps",
+    "gesaess"
+   ],
+   "secondary": [
+    "waden",
+    "beinbeuger"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 3.5,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "stoss": 1,
+   "sprunggelenk-beugung": 1,
+   "fuss-belastung": 3,
+   "fuss-stabilitaet": 1,
+   "balance-sturz": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "laufband-steigung",
+  "name": "Steigungsgehen (Laufband)",
+  "kurzname": "Steigungsgehen (Laufband)",
+  "name_en": "Incline Treadmill Walking",
+  "aliases": [
+   "Incline Walk",
+   "Bergauf gehen Laufband",
+   "12-3-30",
+   "Steigungsgehen auf dem Laufband"
+  ],
+  "category": "cardio",
+  "typ": "cardio",
+  "prioritaet": 1,
+  "familie": "gehen",
+  "variant_of": "laufband-gehen",
+  "progression": {
+   "vorher": [
+    "laufband-gehen"
+   ],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "laufband"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "distanz_zeit",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "cardio",
+  "bewegung": [
+   "lokomotion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "gesaess",
+    "waden"
+   ],
+   "secondary": [
+    "quadrizeps",
+    "beinbeuger"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 6.0,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "stoss": 1,
+   "sprunggelenk-beugung": 2,
+   "fuss-belastung": 3,
+   "fuss-stabilitaet": 1,
+   "balance-sturz": 2,
+   "knie-last": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "laufband-rueckwaerts",
+  "name": "Rückwärtsgehen (Laufband)",
+  "kurzname": "Rückwärtsgehen (Laufband)",
+  "name_en": "Backward Treadmill Walk",
+  "aliases": [
+   "Retro Walking",
+   "Backward Treadmill Walk"
+  ],
+  "category": "cardio",
+  "typ": "cardio",
+  "prioritaet": 3,
+  "familie": "gehen",
+  "variant_of": "laufband-gehen",
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "laufband"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "distanz_zeit",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "cardio",
+  "bewegung": [
+   "lokomotion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps"
+   ],
+   "secondary": [
+    "waden",
+    "gesaess"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 4.0,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "stoss": 1,
+   "sprunggelenk-beugung": 1,
+   "fuss-belastung": 3,
+   "fuss-stabilitaet": 1,
+   "balance-sturz": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "gehen",
+  "name": "Gehen (draußen)",
+  "kurzname": "Gehen (draußen)",
+  "name_en": "Walking",
+  "aliases": [
+   "Spazieren",
+   "Spazierengehen",
+   "Walking",
+   "Spaziergang",
+   "Gehen / Spazierengehen"
+  ],
+  "category": "cardio",
+  "typ": "cardio",
+  "prioritaet": 1,
+  "familie": "gehen",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": [
+    "joggen"
+   ]
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "gross",
+   "leise": true,
+   "draussen": true,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "distanz_zeit",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "cardio",
+  "bewegung": [
+   "lokomotion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps",
+    "gesaess"
+   ],
+   "secondary": [
+    "waden",
+    "beinbeuger"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 3.5,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "stoss": 1,
+   "sprunggelenk-beugung": 1,
+   "fuss-belastung": 3,
+   "fuss-stabilitaet": 1
+  },
+  "anpassungen": [
+   {
+    "id": "eben",
+    "text": "Ebene Strecken und gedämpfte Schuhe wählen.",
+    "aendert": {
+     "stoss": 0
+    }
+   },
+   {
+    "id": "stoecke",
+    "text": "Mit Walking-Stöcken oder Gehhilfe gehen.",
+    "aendert": {
+     "fuss-belastung": 2
+    }
+   }
+  ],
+  "wger_id": 1104,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "nordic-walking",
+  "name": "Nordic Walking",
+  "kurzname": "Nordic Walking",
+  "name_en": "Nordic Walking",
+  "aliases": [
+   "Walken mit Stöcken",
+   "Nordic Walk",
+   "Walking mit Stöcken"
+  ],
+  "category": "cardio",
+  "typ": "cardio",
+  "prioritaet": 2,
+  "familie": "gehen",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "nordic-walking-stoecke"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "gross",
+   "leise": true,
+   "draussen": true,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "distanz_zeit",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "cardio",
+  "bewegung": [
+   "lokomotion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps",
+    "gesaess",
+    "latissimus"
+   ],
+   "secondary": [
+    "waden",
+    "trizeps",
+    "schulter-vorne"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 4.8,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "stoss": 1,
+   "sprunggelenk-beugung": 1,
+   "fuss-belastung": 3,
+   "fuss-stabilitaet": 1,
+   "griff": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "wandern",
+  "name": "Wandern",
+  "kurzname": "Wandern",
+  "name_en": "Hiking",
+  "aliases": [
+   "Hiking",
+   "Bergwandern",
+   "Wanderung",
+   "Trekking"
+  ],
+  "category": "cardio",
+  "typ": "cardio",
+  "prioritaet": 2,
+  "familie": "gehen",
+  "variant_of": "gehen",
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "gross",
+   "leise": true,
+   "draussen": true,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "distanz_zeit",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "cardio",
+  "bewegung": [
+   "lokomotion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps",
+    "gesaess"
+   ],
+   "secondary": [
+    "waden",
+    "beinbeuger"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 6.0,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "stoss": 1,
+   "sprunggelenk-beugung": 2,
+   "fuss-belastung": 3,
+   "fuss-stabilitaet": 2,
+   "balance-sturz": 2,
+   "knie-last": 2,
+   "fuss-seitkippung": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "rucking",
+  "name": "Rucking (Gehen mit Rucksack)",
+  "kurzname": "Rucking",
+  "name_en": "Rucking",
+  "aliases": [
+   "Gehen mit Gewicht",
+   "Weighted Walk",
+   "Rucksackmarsch"
+  ],
+  "category": "cardio",
+  "typ": "cardio",
+  "prioritaet": 3,
+  "familie": "gehen",
+  "variant_of": "gehen",
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "gross",
+   "leise": true,
+   "draussen": true,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "distanz_zeit",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "cardio",
+  "bewegung": [
+   "lokomotion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps",
+    "gesaess"
+   ],
+   "secondary": [
+    "waden",
+    "nacken-trapez",
+    "bauch-gerade"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 6.5,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "stoss": 1,
+   "sprunggelenk-beugung": 1,
+   "fuss-belastung": 3,
+   "fuss-stabilitaet": 1,
+   "balance-sturz": 1,
+   "knie-last": 2,
+   "wirbelsaeule-axial": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "laufband-joggen",
+  "name": "Laufen (Laufband)",
+  "kurzname": "Laufen (Laufband)",
+  "name_en": "Treadmill Running",
+  "aliases": [
+   "Treadmill Run",
+   "Laufband joggen",
+   "Joggen Laufband",
+   "Joggen auf dem Laufband"
+  ],
+  "category": "cardio",
+  "typ": "cardio",
+  "prioritaet": 1,
+  "familie": "laufen",
+  "variant_of": null,
+  "progression": {
+   "vorher": [
+    "laufband-gehen"
+   ],
+   "nachher": []
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "laufband"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": false,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "distanz_zeit",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "cardio",
+  "bewegung": [
+   "lokomotion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps",
+    "waden"
+   ],
+   "secondary": [
+    "gesaess",
+    "beinbeuger"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 8.0,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "stoss": 2,
+   "sprunggelenk-beugung": 1,
+   "fuss-stabilitaet": 1,
+   "balance-sturz": 2,
+   "fuss-belastung": 3,
+   "sprunggelenk-streckung": 2,
+   "zehen-streckung": 2,
+   "knie-last": 2
+  },
+  "anpassungen": [],
+  "wger_id": 530,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "joggen",
+  "name": "Laufen (draußen)",
+  "kurzname": "Laufen (draußen)",
+  "name_en": "Running",
+  "aliases": [
+   "Joggen",
+   "Running",
+   "Jogging",
+   "Laufen gehen",
+   "Laufen"
+  ],
+  "category": "cardio",
+  "typ": "cardio",
+  "prioritaet": 1,
+  "familie": "laufen",
+  "variant_of": null,
+  "progression": {
+   "vorher": [
+    "gehen"
+   ],
+   "nachher": [
+    "sprints"
+   ]
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "gross",
+   "leise": false,
+   "draussen": true,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "distanz_zeit",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "cardio",
+  "bewegung": [
+   "lokomotion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps",
+    "waden"
+   ],
+   "secondary": [
+    "gesaess",
+    "beinbeuger"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 8.0,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "stoss": 2,
+   "sprunggelenk-beugung": 1,
+   "fuss-stabilitaet": 1,
+   "balance-sturz": 1,
+   "fuss-belastung": 3,
+   "sprunggelenk-streckung": 2,
+   "zehen-streckung": 2,
+   "knie-last": 2,
+   "fuss-seitkippung": 1
+  },
+  "anpassungen": [],
+  "wger_id": 319,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "sprints",
+  "name": "Sprints",
+  "kurzname": "Sprints",
+  "name_en": "Sprint Intervals",
+  "aliases": [
+   "Sprint Intervals",
+   "Sprintintervalle",
+   "Intervallsprints",
+   "Sprinten",
+   "HIIT-Sprints"
+  ],
+  "category": "cardio",
+  "typ": "hiit",
+  "prioritaet": 2,
+  "familie": "laufen",
+  "variant_of": "joggen",
+  "progression": {
+   "vorher": [
+    "joggen"
+   ],
+   "nachher": []
+  },
+  "schwierigkeit": 6,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "gross",
+   "leise": false,
+   "draussen": true,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "distanz_zeit",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "cardio",
+  "bewegung": [
+   "lokomotion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps",
+    "gesaess",
+    "beinbeuger"
+   ],
+   "secondary": [
+    "waden",
+    "hueftbeuger"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 10.0,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "stoss": 3,
+   "knie-last": 3,
+   "sprunggelenk-beugung": 1,
+   "fuss-stabilitaet": 1,
+   "balance-sturz": 2,
+   "fuss-belastung": 3,
+   "sprunggelenk-streckung": 3,
+   "zehen-streckung": 3
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "stepper",
+  "name": "Stepper",
+  "kurzname": "Stepper",
+  "name_en": "Stair Climber",
+  "aliases": [
+   "Stair Climber",
+   "Stairmaster",
+   "Treppensteiger",
+   "Stepper / Treppensteiger"
+  ],
+  "category": "cardio",
+  "typ": "cardio",
+  "prioritaet": 2,
+  "familie": "treppensteigen",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "stepper"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit_cardio",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "cardio",
+  "bewegung": [
+   "lokomotion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps",
+    "gesaess"
+   ],
+   "secondary": [
+    "waden",
+    "beinbeuger"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 7.5,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "knie-last": 2,
+   "sprunggelenk-beugung": 1,
+   "fuss-belastung": 3,
+   "fuss-stabilitaet": 1,
+   "balance-sturz": 1,
+   "griff": 1
+  },
+  "anpassungen": [
+   {
+    "id": "kleine-schritte",
+    "text": "Kleine Schritte, Geländer leicht nutzen.",
+    "aendert": {
+     "knie-last": 1
+    }
+   }
+  ],
+  "wger_id": 1548,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "treppensteigen",
+  "name": "Treppensteigen",
+  "kurzname": "Treppensteigen",
+  "name_en": "Stair Climbing",
+  "aliases": [
+   "Stair Climbing",
+   "Treppenlaufen",
+   "Treppen steigen"
+  ],
+  "category": "cardio",
+  "typ": "cardio",
+  "prioritaet": 2,
+  "familie": "treppensteigen",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "treppe"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": false,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit_cardio",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "cardio",
+  "bewegung": [
+   "lokomotion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps",
+    "gesaess"
+   ],
+   "secondary": [
+    "waden"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 8.0,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "stoss": 1,
+   "knie-last": 2,
+   "sprunggelenk-beugung": 2,
+   "fuss-belastung": 3,
+   "fuss-stabilitaet": 1,
+   "balance-sturz": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "schwimmen-kraul",
+  "name": "Schwimmen (Kraul)",
+  "kurzname": "Schwimmen (Kraul)",
+  "name_en": "Swimming (Freestyle)",
+  "aliases": [
+   "Kraulschwimmen",
+   "Freistil",
+   "Freestyle",
+   "Swimming"
+  ],
+  "category": "cardio",
+  "typ": "cardio",
+  "prioritaet": 1,
+  "familie": "schwimmen",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "schwimmbad"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "distanz_zeit",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "cardio",
+  "bewegung": [
+   "zyklisch-ganzkoerper"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "latissimus",
+    "schulter-vorne"
+   ],
+   "secondary": [
+    "trizeps",
+    "bauch-gerade",
+    "gesaess"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 7.0,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "schulter-ueberkopf": 3,
+   "wirbelsaeule-rotation": 1,
+   "wirbelsaeule-streckung": 1,
+   "nacken": 1,
+   "schulter-innenrotation-last": 2
+  },
+  "anpassungen": [
+   {
+    "id": "kurze-zuege",
+    "text": "Mit Pull-Buoy und kurzen Zügen statt voller Überkopf-Bewegung.",
+    "aendert": {
+     "schulter-ueberkopf": 2
+    }
+   }
+  ],
+  "wger_id": 2480,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "schwimmen-ruecken",
+  "name": "Schwimmen (Rücken)",
+  "kurzname": "Schwimmen (Rücken)",
+  "name_en": "Swimming (Backstroke)",
+  "aliases": [
+   "Rückenschwimmen",
+   "Backstroke"
+  ],
+  "category": "cardio",
+  "typ": "cardio",
+  "prioritaet": 3,
+  "familie": "schwimmen",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "schwimmbad"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "distanz_zeit",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "cardio",
+  "bewegung": [
+   "zyklisch-ganzkoerper"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "latissimus",
+    "schulter-hinten"
+   ],
+   "secondary": [
+    "trizeps",
+    "unterer-ruecken",
+    "gesaess"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 4.8,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "schulter-ueberkopf": 3,
+   "wirbelsaeule-rotation": 1,
+   "nacken": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "schwimmen-brust",
+  "name": "Schwimmen (Brust)",
+  "kurzname": "Schwimmen (Brust)",
+  "name_en": "Swimming (Breaststroke)",
+  "aliases": [
+   "Brustschwimmen",
+   "Breaststroke",
+   "Brust schwimmen"
+  ],
+  "category": "cardio",
+  "typ": "cardio",
+  "prioritaet": 2,
+  "familie": "schwimmen",
+  "variant_of": "schwimmen-kraul",
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "schwimmbad"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "distanz_zeit",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "cardio",
+  "bewegung": [
+   "zyklisch-ganzkoerper"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "brust",
+    "adduktoren",
+    "quadrizeps"
+   ],
+   "secondary": [
+    "latissimus",
+    "gesaess",
+    "schulter-vorne"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 5.3,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "knie-rotation": 2,
+   "nacken": 2,
+   "schulter-ueberkopf": 1,
+   "hueft-aussenrotation": 1,
+   "wirbelsaeule-streckung": 1,
+   "sprunggelenk-streckung": 1,
+   "fuss-seitkippung": 1,
+   "schulter-horizontal-adduktion": 1
+  },
+  "anpassungen": [
+   {
+    "id": "kraul-beine",
+    "text": "Mit Kraul-Beinschlag statt Brust-Beinschlag schwimmen.",
+    "aendert": {
+     "knie-rotation": 0
+    }
+   }
+  ],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "aqua-jogging",
+  "name": "Aqua-Jogging",
+  "kurzname": "Aqua-Jogging",
+  "name_en": "Aqua Jogging",
+  "aliases": [
+   "Aquajogging",
+   "Water Running",
+   "Wasserlaufen"
+  ],
+  "category": "cardio",
+  "typ": "cardio",
+  "prioritaet": 3,
+  "familie": "aqua",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "schwimmbad"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit_cardio",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "cardio",
+  "bewegung": [
+   "zyklisch-ganzkoerper"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps",
+    "gesaess"
+   ],
+   "secondary": [
+    "beinbeuger",
+    "hueftbeuger"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 5.0,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "knie-last": 1,
+   "fuss-belastung": 1,
+   "balance-sturz": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "marschieren-stelle",
+  "name": "Marschieren auf der Stelle",
+  "kurzname": "Marschieren (Stelle)",
+  "name_en": "March in Place",
+  "aliases": [
+   "March in Place",
+   "Auf der Stelle gehen"
+  ],
+  "category": "cardio",
+  "typ": "cardio",
+  "prioritaet": 2,
+  "familie": "marschieren",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit_cardio",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "cardio",
+  "bewegung": [
+   "lokomotion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "hueftbeuger",
+    "quadrizeps"
+   ],
+   "secondary": [
+    "waden"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 3.5,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "fuss-belastung": 3,
+   "fuss-stabilitaet": 1,
+   "balance-sturz": 1
+  },
+  "anpassungen": [],
+  "wger_id": 1584,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "step-jack",
+  "name": "Hampelmann (ohne Sprung)",
+  "kurzname": "Hampelmann ohne Sprung",
+  "name_en": "Step Jack",
+  "aliases": [
+   "Step Jack",
+   "Low-Impact Jumping Jack",
+   "Hampelmann leise"
+  ],
+  "category": "cardio",
+  "typ": "cardio",
+  "prioritaet": 1,
+  "familie": "hampelmann",
+  "variant_of": "hampelmann",
+  "progression": {
+   "vorher": [],
+   "nachher": [
+    "hampelmann"
+   ]
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit_cardio",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "cardio",
+  "bewegung": [
+   "zyklisch-ganzkoerper"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "schulter-seite",
+    "gesaess-seite"
+   ],
+   "secondary": [
+    "waden",
+    "quadrizeps"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 4.0,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "stoss": 1,
+   "schulter-ueberkopf": 1,
+   "fuss-belastung": 2,
+   "balance-sturz": 1
+  },
+  "anpassungen": [],
+  "wger_id": 1962,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "hampelmann",
+  "name": "Hampelmann",
+  "kurzname": "Hampelmann",
+  "name_en": "Jumping Jacks",
+  "aliases": [
+   "Jumping Jacks",
+   "Jumping Jack",
+   "Hampelmänner"
+  ],
+  "category": "cardio",
+  "typ": "hiit",
+  "prioritaet": 1,
+  "familie": "hampelmann",
+  "variant_of": null,
+  "progression": {
+   "vorher": [
+    "step-jack"
+   ],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": false,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit_cardio",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "cardio",
+  "bewegung": [
+   "zyklisch-ganzkoerper"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "waden",
+    "schulter-seite"
+   ],
+   "secondary": [
+    "gesaess-seite",
+    "quadrizeps"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 8.0,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "stoss": 2,
+   "schulter-ueberkopf": 1,
+   "fuss-belastung": 3,
+   "knie-last": 1,
+   "sprunggelenk-streckung": 2,
+   "zehen-streckung": 2
+  },
+  "anpassungen": [],
+  "wger_id": 320,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "plank-jacks",
+  "name": "Plank Jacks",
+  "kurzname": "Plank Jacks",
+  "name_en": "Plank Jacks",
+  "aliases": [
+   "Plank Jack",
+   "Liegestütz-Hampelmann"
+  ],
+  "category": "cardio",
+  "typ": "hiit",
+  "prioritaet": 3,
+  "familie": "hampelmann",
+  "variant_of": "hampelmann",
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": false,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit_cardio",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "cardio",
+  "bewegung": [
+   "zyklisch-ganzkoerper"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bauch-gerade",
+    "gesaess-seite"
+   ],
+   "secondary": [
+    "schulter-vorne"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 7.0,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "stoss": 1,
+   "arm-stuetz": 3,
+   "handgelenk-streckung": 2,
+   "wirbelsaeule-streckung": 1,
+   "nacken": 1,
+   "bauchdruck": 2,
+   "boden-lagewechsel": 1,
+   "zehen-streckung": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "high-knees",
+  "name": "High Knees",
+  "kurzname": "High Knees",
+  "name_en": "High Knees",
+  "aliases": [
+   "Kniehebelauf",
+   "Knieheben schnell"
+  ],
+  "category": "cardio",
+  "typ": "hiit",
+  "prioritaet": 2,
+  "familie": "laufen-stelle",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": false,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit_cardio",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "cardio",
+  "bewegung": [
+   "lokomotion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "hueftbeuger",
+    "quadrizeps"
+   ],
+   "secondary": [
+    "waden",
+    "bauch-gerade"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 8.0,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "stoss": 2,
+   "knie-last": 2,
+   "fuss-belastung": 3,
+   "sprunggelenk-streckung": 2,
+   "zehen-streckung": 2,
+   "balance-sturz": 1,
+   "fuss-stabilitaet": 1
+  },
+  "anpassungen": [],
+  "wger_id": 983,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "anfersen",
+  "name": "Anfersen",
+  "kurzname": "Anfersen",
+  "name_en": "Butt Kicks",
+  "aliases": [
+   "Butt Kicks",
+   "Butt Kickers"
+  ],
+  "category": "cardio",
+  "typ": "cardio",
+  "prioritaet": 3,
+  "familie": "laufen-stelle",
+  "variant_of": "high-knees",
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": false,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit_cardio",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "cardio",
+  "bewegung": [
+   "lokomotion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "beinbeuger"
+   ],
+   "secondary": [
+    "waden",
+    "quadrizeps"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 7.0,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "stoss": 2,
+   "knie-last": 2,
+   "fuss-belastung": 3,
+   "sprunggelenk-streckung": 2,
+   "zehen-streckung": 2,
+   "balance-sturz": 1,
+   "fuss-stabilitaet": 1,
+   "knie-beugung-tief": 1,
+   "knie-scherkraft-hinten": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "a-skips",
+  "name": "A-Skips",
+  "kurzname": "A-Skips",
+  "name_en": "A-Skips",
+  "aliases": [
+   "A-Skip",
+   "Skippings",
+   "Kniehebelauf vorwärts"
+  ],
+  "category": "cardio",
+  "typ": "aufwaermen",
+  "prioritaet": 3,
+  "familie": "laufen-stelle",
+  "variant_of": "high-knees",
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "gross",
+   "leise": false,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit_cardio",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "cardio",
+  "bewegung": [
+   "hueft-beugung",
+   "lokomotion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "hueftbeuger",
+    "waden"
+   ],
+   "secondary": [
+    "quadrizeps"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 6.0,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "stoss": 2,
+   "knie-last": 1,
+   "fuss-belastung": 3,
+   "sprunggelenk-streckung": 2,
+   "zehen-streckung": 2,
+   "balance-sturz": 1,
+   "fuss-stabilitaet": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "seitwaerts-shuffle",
+  "name": "Seitwärts-Shuffle",
+  "kurzname": "Seitwärts-Shuffle",
+  "name_en": "Lateral Shuffle",
+  "aliases": [
+   "Lateral Shuffle",
+   "Side Shuffle",
+   "Sidesteps"
+  ],
+  "category": "cardio",
+  "typ": "cardio",
+  "prioritaet": 3,
+  "familie": "shuffle",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "gross",
+   "leise": false,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit_cardio",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "cardio",
+  "bewegung": [
+   "lokomotion",
+   "hueft-abduktion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "gesaess-seite",
+    "quadrizeps"
+   ],
+   "secondary": [
+    "adduktoren",
+    "waden"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 7.0,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "stoss": 1,
+   "knie-rotation": 3,
+   "knie-last": 2,
+   "sprunggelenk-beugung": 1,
+   "fuss-belastung": 3,
+   "fuss-stabilitaet": 2,
+   "balance-sturz": 2,
+   "fuss-seitkippung": 3
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "seilspringen",
+  "name": "Seilspringen",
+  "kurzname": "Seilspringen",
+  "name_en": "Jump Rope",
+  "aliases": [
+   "Jump Rope",
+   "Rope Skipping",
+   "Seilhüpfen",
+   "Springseil"
+  ],
+  "category": "cardio",
+  "typ": "cardio",
+  "prioritaet": 1,
+  "familie": "seilspringen",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": [
+    "double-unders"
+   ]
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "springseil"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": false,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit_cardio",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "cardio",
+  "bewegung": [
+   "plantarflexion",
+   "zyklisch-ganzkoerper"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "waden"
+   ],
+   "secondary": [
+    "quadrizeps",
+    "schulter-vorne"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 11.0,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "stoss": 2,
+   "knie-last": 2,
+   "fuss-belastung": 3,
+   "sprunggelenk-streckung": 2,
+   "zehen-streckung": 2,
+   "balance-sturz": 1,
+   "fuss-stabilitaet": 1
+  },
+  "anpassungen": [],
+  "wger_id": 595,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "double-unders",
+  "name": "Double Unders",
+  "kurzname": "Double Unders",
+  "name_en": "Double Unders",
+  "aliases": [
+   "Double Under",
+   "Doppelsprünge"
+  ],
+  "category": "cardio",
+  "typ": "hiit",
+  "prioritaet": 3,
+  "familie": "seilspringen",
+  "variant_of": "seilspringen",
+  "progression": {
+   "vorher": [
+    "seilspringen"
+   ],
+   "nachher": []
+  },
+  "schwierigkeit": 7,
+  "equipment": [
+   [
+    "springseil"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": false,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "cardio",
+  "bewegung": [
+   "plantarflexion",
+   "zyklisch-ganzkoerper"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "waden"
+   ],
+   "secondary": [
+    "quadrizeps",
+    "schulter-vorne",
+    "unterarme"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 12.0,
+  "sek_pro_wdh": 2,
+  "belastung": {
+   "stoss": 3,
+   "knie-last": 2,
+   "fuss-belastung": 3,
+   "sprunggelenk-streckung": 3,
+   "zehen-streckung": 3,
+   "balance-sturz": 2,
+   "fuss-stabilitaet": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "bergsteiger",
+  "name": "Bergsteiger",
+  "kurzname": "Bergsteiger",
+  "name_en": "Mountain Climbers",
+  "aliases": [
+   "Mountain Climbers",
+   "Mountain Climber",
+   "Kletterer"
+  ],
+  "category": "cardio",
+  "typ": "hiit",
+  "prioritaet": 1,
+  "familie": "bergsteiger",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": [
+    "bergsteiger-kreuz"
+   ]
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit_cardio",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "cardio",
+  "bewegung": [
+   "hueft-beugung",
+   "rumpf-anti-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bauch-gerade",
+    "hueftbeuger"
+   ],
+   "secondary": [
+    "schulter-vorne",
+    "quadrizeps"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 8.0,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "handgelenk-streckung": 2,
+   "arm-stuetz": 3,
+   "zehen-streckung": 2,
+   "stoss": 1,
+   "hueft-beugung-tief": 1,
+   "wirbelsaeule-streckung": 1,
+   "nacken": 1,
+   "bauchdruck": 2,
+   "boden-lagewechsel": 1,
+   "knie-beugung-tief": 1
+  },
+  "anpassungen": [
+   {
+    "id": "erhoeht",
+    "text": "Hände erhöht auf einer Bank, langsames Tempo.",
+    "aendert": {
+     "handgelenk-streckung": 1,
+     "arm-stuetz": 2
+    }
+   }
+  ],
+  "wger_id": 996,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "bergsteiger-kreuz",
+  "name": "Bergsteiger (über Kreuz)",
+  "kurzname": "Bergsteiger (über Kreuz)",
+  "name_en": "Cross-Body Mountain Climber",
+  "aliases": [
+   "Cross-Body Mountain Climber",
+   "Cross Mountain Climbers",
+   "Bergsteiger über Kreuz"
+  ],
+  "category": "cardio",
+  "typ": "hiit",
+  "prioritaet": 3,
+  "familie": "bergsteiger",
+  "variant_of": "bergsteiger",
+  "progression": {
+   "vorher": [
+    "bergsteiger"
+   ],
+   "nachher": []
+  },
+  "schwierigkeit": 4,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit_cardio",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "cardio",
+  "bewegung": [
+   "hueft-beugung",
+   "rumpf-anti-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bauch-seitlich",
+    "hueftbeuger"
+   ],
+   "secondary": [
+    "schulter-vorne",
+    "bauch-gerade"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 8.0,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "handgelenk-streckung": 2,
+   "arm-stuetz": 3,
+   "zehen-streckung": 2,
+   "stoss": 1,
+   "hueft-beugung-tief": 1,
+   "wirbelsaeule-streckung": 1,
+   "wirbelsaeule-rotation": 1,
+   "hueft-innenrotation": 1,
+   "nacken": 1,
+   "bauchdruck": 2,
+   "boden-lagewechsel": 1,
+   "knie-beugung-tief": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "schattenboxen",
+  "name": "Schattenboxen",
+  "kurzname": "Schattenboxen",
+  "name_en": "Shadow Boxing",
+  "aliases": [
+   "Shadow Boxing",
+   "Shadowboxing",
+   "Boxen ohne Sack"
+  ],
+  "category": "cardio",
+  "typ": "cardio",
+  "prioritaet": 2,
+  "familie": "boxen",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit_cardio",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "cardio",
+  "bewegung": [
+   "schlagen",
+   "rumpf-rotation"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "schulter-vorne",
+    "bauch-seitlich"
+   ],
+   "secondary": [
+    "trizeps",
+    "bauch-gerade"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 5.5,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "stoss": 1,
+   "knie-rotation": 1,
+   "wirbelsaeule-rotation": 1,
+   "fuss-belastung": 2,
+   "fuss-stabilitaet": 1,
+   "balance-sturz": 1,
+   "ellbogen": 1,
+   "fuss-seitkippung": 1,
+   "schulter-horizontal-adduktion": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "schattenboxen-kniebeuge",
+  "name": "Schattenboxen mit Kniebeuge",
+  "kurzname": "Schattenboxen + Kniebeuge",
+  "name_en": "Shadow Boxing Squats",
+  "aliases": [
+   "Boxen mit Squats",
+   "Punch Squats",
+   "Squat Punches"
+  ],
+  "category": "cardio",
+  "typ": "hiit",
+  "prioritaet": 3,
+  "familie": "boxen",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit_cardio",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "cardio",
+  "bewegung": [
+   "schlagen",
+   "knie-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "schulter-vorne",
+    "quadrizeps"
+   ],
+   "secondary": [
+    "bauch-seitlich",
+    "gesaess"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 6.5,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "stoss": 1,
+   "knie-beugung-tief": 2,
+   "knie-last": 1,
+   "hueft-beugung-tief": 1,
+   "sprunggelenk-beugung": 2,
+   "knie-rotation": 1,
+   "wirbelsaeule-rotation": 1,
+   "fuss-belastung": 2,
+   "fuss-stabilitaet": 1,
+   "balance-sturz": 1,
+   "ellbogen": 1,
+   "fuss-seitkippung": 1,
+   "schulter-horizontal-adduktion": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "boxsack",
+  "name": "Boxsack",
+  "kurzname": "Boxsack",
+  "name_en": "Heavy Bag Boxing",
+  "aliases": [
+   "Heavy Bag",
+   "Sandsack",
+   "Boxsacktraining",
+   "Boxsack-Training"
+  ],
+  "category": "cardio",
+  "typ": "hiit",
+  "prioritaet": 2,
+  "familie": "boxen",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "boxsack"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": false,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit_cardio",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "cardio",
+  "bewegung": [
+   "schlagen",
+   "rumpf-rotation"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "schulter-vorne",
+    "bauch-seitlich"
+   ],
+   "secondary": [
+    "trizeps",
+    "brust",
+    "waden"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 7.5,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "stoss": 1,
+   "knie-rotation": 1,
+   "wirbelsaeule-rotation": 2,
+   "fuss-belastung": 2,
+   "fuss-stabilitaet": 1,
+   "balance-sturz": 1,
+   "ellbogen": 2,
+   "fuss-seitkippung": 1,
+   "schulter-horizontal-adduktion": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "battle-ropes",
+  "name": "Battle Ropes",
+  "kurzname": "Battle Ropes",
+  "name_en": "Battle Ropes",
+  "aliases": [
+   "Battle Rope",
+   "Wellen-Seile",
+   "Kampfseile"
+  ],
+  "category": "cardio",
+  "typ": "hiit",
+  "prioritaet": 2,
+  "familie": "battle-ropes",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "battle-ropes"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "gross",
+   "leise": false,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit_cardio",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "cardio",
+  "bewegung": [
+   "schulter-flexion",
+   "zyklisch-arme"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "schulter-vorne",
+    "unterarme"
+   ],
+   "secondary": [
+    "bauch-gerade",
+    "trizeps",
+    "bizeps"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 9.0,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "schulter-ueberkopf": 2,
+   "griff": 2,
+   "ellbogen": 1,
+   "knie-last": 1,
+   "fuss-belastung": 2,
+   "bauchdruck": 1,
+   "balance-sturz": 1
+  },
+  "anpassungen": [],
+  "wger_id": 1524,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "tanz-workout",
+  "name": "Tanz-Workout",
+  "kurzname": "Tanz-Workout",
+  "name_en": "Dance Workout",
+  "aliases": [
+   "Aerobic",
+   "Dance Workout",
+   "Zumba",
+   "Tanzen",
+   "Tanz-/Aerobic-Workout"
+  ],
+  "category": "cardio",
+  "typ": "cardio",
+  "prioritaet": 3,
+  "familie": "tanzen",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": false,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit_cardio",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "cardio",
+  "bewegung": [
+   "zyklisch-ganzkoerper"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps",
+    "gesaess"
+   ],
+   "secondary": [
+    "waden",
+    "schulter-vorne"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 5.0,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "stoss": 1,
+   "knie-rotation": 1,
+   "knie-last": 1,
+   "wirbelsaeule-rotation": 1,
+   "schulter-ueberkopf": 1,
+   "fuss-belastung": 3,
+   "fuss-stabilitaet": 1,
+   "balance-sturz": 1,
+   "fuss-seitkippung": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ }
+]

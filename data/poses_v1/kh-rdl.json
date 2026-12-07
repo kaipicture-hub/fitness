@@ -1,0 +1,108 @@
+{
+  "id": "kh-rdl",
+  "name": "Rumänisches Kreuzheben mit Kurzhanteln",
+  "view": "side",
+  "props": [
+    {
+      "id": "boden",
+      "type": "floor"
+    },
+    {
+      "id": "kh_r",
+      "type": "dumbbell",
+      "attach": "grip_r",
+      "orient": "end"
+    },
+    {
+      "id": "kh_l",
+      "type": "dumbbell",
+      "attach": "grip_l",
+      "orient": "end"
+    }
+  ],
+  "keyframes": [
+    {
+      "name": "stand",
+      "pose": {
+        "root": [
+          0,
+          93
+        ],
+        "trunk": 0,
+        "hip_l": 3,
+        "knee_l": 6,
+        "ankle_l": 3
+      },
+      "abs": {
+        "uarm_l": 6,
+        "farm_l": 6,
+        "hand_l": 6
+      },
+      "fix": [
+        {
+          "point": "heel_l",
+          "at": [
+            -4,
+            0
+          ]
+        },
+        {
+          "point": "ball_l",
+          "on": "floor"
+        }
+      ],
+      "free": [
+        "root",
+        "ankle"
+      ],
+      "hold": 0.3
+    },
+    {
+      "name": "unten",
+      "pose": {
+        "trunk": 72,
+        "spine": 0,
+        "hip_l": 88,
+        "knee_l": 18,
+        "neck": -18
+      },
+      "abs": {
+        "uarm_l": 0,
+        "farm_l": 0,
+        "hand_l": 0
+      },
+      "fix": [
+        {
+          "point": "heel_l",
+          "at": "keep"
+        },
+        {
+          "point": "ball_l",
+          "on": "floor"
+        }
+      ],
+      "free": [
+        "root",
+        "ankle"
+      ],
+      "hold": 0.2
+    }
+  ],
+  "tempo": [
+    1.5,
+    1.1
+  ],
+  "hints": [
+    {
+      "type": "arrow",
+      "point": "grip_l",
+      "from": 0,
+      "to": 1,
+      "offset": [
+        13,
+        0
+      ],
+      "trim": 0.06
+    }
+  ]
+}

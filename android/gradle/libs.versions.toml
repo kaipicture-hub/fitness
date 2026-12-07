@@ -1,0 +1,19 @@
+# Versionen: TODO(in CI prüfen) – offline nicht verifizierbar. Bei Fehlschlag „Could not resolve" / „requires Gradle x":
+# Versionen nach der Kompatibilitätstabelle von AGP anheben (Dependabot-Gradle-Updates sind aktiv).
+[versions]
+agp = "8.13.0"            # TODO(in CI prüfen): AGP 8.13 braucht Gradle >= 8.13 (Wrapper: 8.14.3), JDK 17+
+kotlin = "2.2.20"         # TODO(in CI prüfen): zu AGP passende Kotlin-Version
+coreKtx = "1.16.1"        # TODO(in CI prüfen)
+activityKtx = "1.10.1"    # TODO(in CI prüfen)
+webkit = "1.14.0"         # TODO(in CI prüfen): androidx.webkit (WebViewAssetLoader, WebMessageListener)
+junit = "4.13.2"
+
+[libraries]
+androidx-core-ktx = { module = "androidx.core:core-ktx", version.ref = "coreKtx" }
+androidx-activity-ktx = { module = "androidx.activity:activity-ktx", version.ref = "activityKtx" }
+androidx-webkit = { module = "androidx.webkit:webkit", version.ref = "webkit" }
+junit = { module = "junit:junit", version.ref = "junit" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }

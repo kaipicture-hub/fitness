@@ -1,0 +1,89 @@
+{
+  "id": "kh-seitheben",
+  "name": "Seitheben mit Kurzhanteln",
+  "view": "front",
+  "props": [
+    {
+      "id": "boden",
+      "type": "floor"
+    },
+    {
+      "id": "kh_l",
+      "type": "dumbbell",
+      "attach": "grip_l",
+      "orient": "end"
+    },
+    {
+      "id": "kh_r",
+      "type": "dumbbell",
+      "attach": "grip_r",
+      "orient": "end"
+    }
+  ],
+  "keyframes": [
+    {
+      "name": "unten",
+      "pose": {
+        "root": [
+          0,
+          93
+        ],
+        "shoulder_l": 14,
+        "elbow_l": 12,
+        "hip_l": 5,
+        "shoulder_r": 14,
+        "elbow_r": 12,
+        "hip_r": 5
+      },
+      "fix": [
+        {
+          "point": "sole_l",
+          "at": [
+            null,
+            0
+          ]
+        }
+      ],
+      "free": [
+        "root_y"
+      ],
+      "hold": 0.3
+    },
+    {
+      "name": "oben",
+      "pose": {
+        "shoulder_l": 86,
+        "elbow_l": 14,
+        "shoulder_r": 86,
+        "elbow_r": 14
+      },
+      "hold": 0.25
+    }
+  ],
+  "tempo": [
+    1.1,
+    1.5
+  ],
+  "hints": [
+    {
+      "type": "arrow",
+      "point": "grip_l",
+      "from": 0,
+      "to": 1,
+      "offset": [
+        12,
+        0
+      ]
+    },
+    {
+      "type": "arrow",
+      "point": "grip_r",
+      "from": 0,
+      "to": 1,
+      "offset": [
+        -12,
+        0
+      ]
+    }
+  ]
+}

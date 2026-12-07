@@ -1,0 +1,826 @@
+{
+ "schema_version": "0.2-entwurf",
+ "hinweis": "je_100g sind gerundete Näherungswerte (Quelle je Zutat), im Opus-Review plausibilisiert, aber NICHT gegen einen BLS-4.0-Abruf geprüft. Vor Release gegen BLS 4.0 / Packung prüfen (verifiziert=false). KH immer ohne Ballaststoffe (EU-Konvention).",
+ "zutaten": {
+  "mager_quark": {
+   "id": "mager_quark",
+   "name": "Magerquark",
+   "je_100g": {
+    "kcal": 67,
+    "protein_g": 12,
+    "fett_g": 0.3,
+    "kh_g": 4,
+    "ballaststoffe_g": 0
+   },
+   "stueck_g": null,
+   "quelle": "Näherungswert aus dt. Nährwerttabellen (gerundet); BLS-4.0-Abgleich offen – Zieleintrag: Speisequark mager",
+   "allergene": [
+    "milch"
+   ],
+   "allergene_moeglich": [],
+   "verifiziert": false,
+   "pruefung": "Opus-Review 07.12.2026: plausibilisiert aus Fachwissen (Souci-Fachmann-Kraut / USDA SR Legacy / typische dt. Etiketten), nicht live abgerufen; BLS-4.0-Abgleich offen"
+  },
+  "skyr": {
+   "id": "skyr",
+   "name": "Skyr natur",
+   "je_100g": {
+    "kcal": 63,
+    "protein_g": 11,
+    "fett_g": 0.2,
+    "kh_g": 4,
+    "ballaststoffe_g": 0
+   },
+   "stueck_g": null,
+   "quelle": "Packungsangabe Handelsware",
+   "allergene": [
+    "milch"
+   ],
+   "allergene_moeglich": [],
+   "verifiziert": false,
+   "pruefung": "Opus-Review 07.12.2026: plausibilisiert aus Fachwissen (Souci-Fachmann-Kraut / USDA SR Legacy / typische dt. Etiketten), nicht live abgerufen; BLS-4.0-Abgleich offen"
+  },
+  "joghurt_15": {
+   "id": "joghurt_15",
+   "name": "Naturjoghurt 1,5 % Fett",
+   "je_100g": {
+    "kcal": 47,
+    "protein_g": 4.0,
+    "fett_g": 1.5,
+    "kh_g": 4.7,
+    "ballaststoffe_g": 0
+   },
+   "stueck_g": null,
+   "quelle": "Näherungswert aus dt. Nährwerttabellen (gerundet); BLS-4.0-Abgleich offen – Zieleintrag: Joghurt 1,5 % Fett",
+   "allergene": [
+    "milch"
+   ],
+   "allergene_moeglich": [],
+   "verifiziert": false,
+   "pruefung": "Opus-Review 07.12.2026: plausibilisiert aus Fachwissen (Souci-Fachmann-Kraut / USDA SR Legacy / typische dt. Etiketten), nicht live abgerufen; BLS-4.0-Abgleich offen – geändert: Protein 4,5→4,0, KH 5→4,7: dt. Etiketten 1,5 % typ. 3,7–4,3 g Protein; Energiebilanz passte nicht (51 statt 47 kcal)."
+  },
+  "huettenkaese": {
+   "id": "huettenkaese",
+   "name": "Hüttenkäse (körniger Frischkäse)",
+   "je_100g": {
+    "kcal": 98,
+    "protein_g": 12.5,
+    "fett_g": 4.3,
+    "kh_g": 2.7,
+    "ballaststoffe_g": 0
+   },
+   "stueck_g": null,
+   "quelle": "USDA FDC: Cottage cheese, creamed (Näherung)",
+   "allergene": [
+    "milch"
+   ],
+   "allergene_moeglich": [],
+   "verifiziert": false,
+   "pruefung": "Opus-Review 07.12.2026: plausibilisiert aus Fachwissen (Souci-Fachmann-Kraut / USDA SR Legacy / typische dt. Etiketten), nicht live abgerufen; BLS-4.0-Abgleich offen"
+  },
+  "ei": {
+   "id": "ei",
+   "name": "Ei (Größe M, roh, ohne Schale)",
+   "je_100g": {
+    "kcal": 137,
+    "protein_g": 12.5,
+    "fett_g": 9.3,
+    "kh_g": 0.7,
+    "ballaststoffe_g": 0
+   },
+   "stueck_g": 50,
+   "quelle": "Näherungswert aus dt. Nährwerttabellen (gerundet); BLS-4.0-Abgleich offen – Zieleintrag: Hühnerei Vollei",
+   "allergene": [
+    "ei"
+   ],
+   "allergene_moeglich": [],
+   "verifiziert": false,
+   "pruefung": "Opus-Review 07.12.2026: plausibilisiert aus Fachwissen (Souci-Fachmann-Kraut / USDA SR Legacy / typische dt. Etiketten), nicht live abgerufen; BLS-4.0-Abgleich offen – geändert: Stückgewicht 55→50 g: Größe M = 53–63 g mit Schale, essbarer Anteil ca. 88 %."
+  },
+  "haehnchenbrust": {
+   "id": "haehnchenbrust",
+   "name": "Hähnchenbrust, roh",
+   "je_100g": {
+    "kcal": 106,
+    "protein_g": 23,
+    "fett_g": 1.2,
+    "kh_g": 0,
+    "ballaststoffe_g": 0
+   },
+   "stueck_g": null,
+   "quelle": "Näherungswert aus dt. Nährwerttabellen (gerundet); BLS-4.0-Abgleich offen – Zieleintrag: Hähnchen Brustfleisch ohne Haut",
+   "allergene": [],
+   "allergene_moeglich": [],
+   "verifiziert": false,
+   "pruefung": "Opus-Review 07.12.2026: plausibilisiert aus Fachwissen (Souci-Fachmann-Kraut / USDA SR Legacy / typische dt. Etiketten), nicht live abgerufen; BLS-4.0-Abgleich offen"
+  },
+  "putenbrust": {
+   "id": "putenbrust",
+   "name": "Putenbrust, roh",
+   "je_100g": {
+    "kcal": 105,
+    "protein_g": 24,
+    "fett_g": 1,
+    "kh_g": 0,
+    "ballaststoffe_g": 0
+   },
+   "stueck_g": null,
+   "quelle": "Näherungswert aus dt. Nährwerttabellen (gerundet); BLS-4.0-Abgleich offen – Zieleintrag: Pute Brustfleisch ohne Haut",
+   "allergene": [],
+   "allergene_moeglich": [],
+   "verifiziert": false,
+   "pruefung": "Opus-Review 07.12.2026: plausibilisiert aus Fachwissen (Souci-Fachmann-Kraut / USDA SR Legacy / typische dt. Etiketten), nicht live abgerufen; BLS-4.0-Abgleich offen"
+  },
+  "thunfisch_dose": {
+   "id": "thunfisch_dose",
+   "name": "Thunfisch im eigenen Saft, abgetropft",
+   "je_100g": {
+    "kcal": 110,
+    "protein_g": 25,
+    "fett_g": 1,
+    "kh_g": 0,
+    "ballaststoffe_g": 0
+   },
+   "stueck_g": null,
+   "quelle": "Packungsangabe Handelsware",
+   "allergene": [
+    "fisch"
+   ],
+   "allergene_moeglich": [],
+   "verifiziert": false,
+   "pruefung": "Opus-Review 07.12.2026: plausibilisiert aus Fachwissen (Souci-Fachmann-Kraut / USDA SR Legacy / typische dt. Etiketten), nicht live abgerufen; BLS-4.0-Abgleich offen"
+  },
+  "seelachs": {
+   "id": "seelachs",
+   "name": "Seelachsfilet, roh",
+   "je_100g": {
+    "kcal": 75,
+    "protein_g": 17,
+    "fett_g": 0.9,
+    "kh_g": 0,
+    "ballaststoffe_g": 0
+   },
+   "stueck_g": null,
+   "quelle": "Näherungswert aus dt. Nährwerttabellen (gerundet); BLS-4.0-Abgleich offen – Zieleintrag: Seelachs (Köhler)",
+   "allergene": [
+    "fisch"
+   ],
+   "allergene_moeglich": [],
+   "verifiziert": false,
+   "pruefung": "Opus-Review 07.12.2026: plausibilisiert aus Fachwissen (Souci-Fachmann-Kraut / USDA SR Legacy / typische dt. Etiketten), nicht live abgerufen; BLS-4.0-Abgleich offen"
+  },
+  "kabeljau": {
+   "id": "kabeljau",
+   "name": "Kabeljaufilet, roh",
+   "je_100g": {
+    "kcal": 77,
+    "protein_g": 17.8,
+    "fett_g": 0.7,
+    "kh_g": 0,
+    "ballaststoffe_g": 0
+   },
+   "stueck_g": null,
+   "quelle": "Näherungswert aus dt. Nährwerttabellen (gerundet); BLS-4.0-Abgleich offen – Zieleintrag: Kabeljau",
+   "allergene": [
+    "fisch"
+   ],
+   "allergene_moeglich": [],
+   "verifiziert": false,
+   "pruefung": "Opus-Review 07.12.2026: plausibilisiert aus Fachwissen (Souci-Fachmann-Kraut / USDA SR Legacy / typische dt. Etiketten), nicht live abgerufen; BLS-4.0-Abgleich offen"
+  },
+  "garnelen": {
+   "id": "garnelen",
+   "name": "Garnelen, roh (TK)",
+   "je_100g": {
+    "kcal": 85,
+    "protein_g": 18,
+    "fett_g": 1,
+    "kh_g": 0.5,
+    "ballaststoffe_g": 0
+   },
+   "stueck_g": null,
+   "quelle": "USDA FDC: Shrimp, raw (Näherung)",
+   "allergene": [
+    "krebstiere"
+   ],
+   "allergene_moeglich": [],
+   "verifiziert": false,
+   "pruefung": "Opus-Review 07.12.2026: plausibilisiert aus Fachwissen (Souci-Fachmann-Kraut / USDA SR Legacy / typische dt. Etiketten), nicht live abgerufen; BLS-4.0-Abgleich offen"
+  },
+  "tofu": {
+   "id": "tofu",
+   "name": "Tofu natur",
+   "je_100g": {
+    "kcal": 120,
+    "protein_g": 13,
+    "fett_g": 7,
+    "kh_g": 1,
+    "ballaststoffe_g": 1
+   },
+   "stueck_g": null,
+   "quelle": "Packungsangabe Handelsware",
+   "allergene": [
+    "soja"
+   ],
+   "allergene_moeglich": [],
+   "verifiziert": false,
+   "pruefung": "Opus-Review 07.12.2026: plausibilisiert aus Fachwissen (Souci-Fachmann-Kraut / USDA SR Legacy / typische dt. Etiketten), nicht live abgerufen; BLS-4.0-Abgleich offen"
+  },
+  "linsen_rot": {
+   "id": "linsen_rot",
+   "name": "Rote Linsen, trocken",
+   "je_100g": {
+    "kcal": 340,
+    "protein_g": 24,
+    "fett_g": 1.5,
+    "kh_g": 50,
+    "ballaststoffe_g": 11
+   },
+   "stueck_g": null,
+   "quelle": "Näherungswert aus dt. Nährwerttabellen (gerundet); BLS-4.0-Abgleich offen – Zieleintrag: Linsen, trocken",
+   "allergene": [],
+   "allergene_moeglich": [],
+   "verifiziert": false,
+   "pruefung": "Opus-Review 07.12.2026: plausibilisiert aus Fachwissen (Souci-Fachmann-Kraut / USDA SR Legacy / typische dt. Etiketten), nicht live abgerufen; BLS-4.0-Abgleich offen"
+  },
+  "kichererbsen": {
+   "id": "kichererbsen",
+   "name": "Kichererbsen, Dose, abgetropft",
+   "je_100g": {
+    "kcal": 120,
+    "protein_g": 7,
+    "fett_g": 2.5,
+    "kh_g": 15,
+    "ballaststoffe_g": 5
+   },
+   "stueck_g": null,
+   "quelle": "Packungsangabe Handelsware",
+   "allergene": [],
+   "allergene_moeglich": [],
+   "verifiziert": false,
+   "pruefung": "Opus-Review 07.12.2026: plausibilisiert aus Fachwissen (Souci-Fachmann-Kraut / USDA SR Legacy / typische dt. Etiketten), nicht live abgerufen; BLS-4.0-Abgleich offen"
+  },
+  "kidneybohnen": {
+   "id": "kidneybohnen",
+   "name": "Kidneybohnen, Dose, abgetropft",
+   "je_100g": {
+    "kcal": 100,
+    "protein_g": 7,
+    "fett_g": 0.5,
+    "kh_g": 14,
+    "ballaststoffe_g": 6
+   },
+   "stueck_g": null,
+   "quelle": "Packungsangabe Handelsware",
+   "allergene": [],
+   "allergene_moeglich": [],
+   "verifiziert": false,
+   "pruefung": "Opus-Review 07.12.2026: plausibilisiert aus Fachwissen (Souci-Fachmann-Kraut / USDA SR Legacy / typische dt. Etiketten), nicht live abgerufen; BLS-4.0-Abgleich offen"
+  },
+  "weisse_bohnen": {
+   "id": "weisse_bohnen",
+   "name": "Weiße Bohnen, Dose, abgetropft",
+   "je_100g": {
+    "kcal": 95,
+    "protein_g": 6.5,
+    "fett_g": 0.5,
+    "kh_g": 14,
+    "ballaststoffe_g": 5
+   },
+   "stueck_g": null,
+   "quelle": "Packungsangabe Handelsware",
+   "allergene": [],
+   "allergene_moeglich": [],
+   "verifiziert": false,
+   "pruefung": "Opus-Review 07.12.2026: plausibilisiert aus Fachwissen (Souci-Fachmann-Kraut / USDA SR Legacy / typische dt. Etiketten), nicht live abgerufen; BLS-4.0-Abgleich offen"
+  },
+  "edamame": {
+   "id": "edamame",
+   "name": "Edamame, TK, ausgelöst",
+   "je_100g": {
+    "kcal": 121,
+    "protein_g": 11.9,
+    "fett_g": 5.2,
+    "kh_g": 3.7,
+    "ballaststoffe_g": 5.2
+   },
+   "stueck_g": null,
+   "quelle": "USDA FDC: Edamame, frozen, prepared (KH ohne Ballaststoffe umgerechnet)",
+   "allergene": [
+    "soja"
+   ],
+   "allergene_moeglich": [],
+   "verifiziert": false,
+   "pruefung": "Opus-Review 07.12.2026: plausibilisiert aus Fachwissen (Souci-Fachmann-Kraut / USDA SR Legacy / typische dt. Etiketten), nicht live abgerufen; BLS-4.0-Abgleich offen – geändert: KH 8,9→3,7: USDA-KH enthalten Ballaststoffe (5,2 g) – in DE/EU werden KH ohne Ballaststoffe angegeben (Doppelzählung)."
+  },
+  "champignons": {
+   "id": "champignons",
+   "name": "Champignons",
+   "je_100g": {
+    "kcal": 18,
+    "protein_g": 2.9,
+    "fett_g": 0.3,
+    "kh_g": 0.6,
+    "ballaststoffe_g": 1.9
+   },
+   "stueck_g": null,
+   "quelle": "Näherungswert aus dt. Nährwerttabellen (gerundet); BLS-4.0-Abgleich offen – Zieleintrag: Champignon",
+   "allergene": [],
+   "allergene_moeglich": [],
+   "verifiziert": false,
+   "pruefung": "Opus-Review 07.12.2026: plausibilisiert aus Fachwissen (Souci-Fachmann-Kraut / USDA SR Legacy / typische dt. Etiketten), nicht live abgerufen; BLS-4.0-Abgleich offen – geändert: kcal 22→18, KH 0,3→0,6, Bst 1,5→1,9: Souci-Fachmann-Kraut Zuchtchampignon (ca. 15–20 kcal)."
+  },
+  "zucchini": {
+   "id": "zucchini",
+   "name": "Zucchini",
+   "je_100g": {
+    "kcal": 19,
+    "protein_g": 1.5,
+    "fett_g": 0.4,
+    "kh_g": 2.1,
+    "ballaststoffe_g": 1.1
+   },
+   "stueck_g": null,
+   "quelle": "Näherungswert aus dt. Nährwerttabellen (gerundet); BLS-4.0-Abgleich offen – Zieleintrag: Zucchini",
+   "allergene": [],
+   "allergene_moeglich": [],
+   "verifiziert": false,
+   "pruefung": "Opus-Review 07.12.2026: plausibilisiert aus Fachwissen (Souci-Fachmann-Kraut / USDA SR Legacy / typische dt. Etiketten), nicht live abgerufen; BLS-4.0-Abgleich offen – geändert: Protein 2→1,5: Souci ca. 1,6 g, USDA 1,2 g."
+  },
+  "tomate": {
+   "id": "tomate",
+   "name": "Tomate",
+   "je_100g": {
+    "kcal": 18,
+    "protein_g": 0.9,
+    "fett_g": 0.2,
+    "kh_g": 2.6,
+    "ballaststoffe_g": 1.2
+   },
+   "stueck_g": 100,
+   "quelle": "Näherungswert aus dt. Nährwerttabellen (gerundet); BLS-4.0-Abgleich offen – Zieleintrag: Tomate",
+   "allergene": [],
+   "allergene_moeglich": [],
+   "verifiziert": false,
+   "pruefung": "Opus-Review 07.12.2026: plausibilisiert aus Fachwissen (Souci-Fachmann-Kraut / USDA SR Legacy / typische dt. Etiketten), nicht live abgerufen; BLS-4.0-Abgleich offen"
+  },
+  "gurke": {
+   "id": "gurke",
+   "name": "Salatgurke",
+   "je_100g": {
+    "kcal": 12,
+    "protein_g": 0.6,
+    "fett_g": 0.2,
+    "kh_g": 1.8,
+    "ballaststoffe_g": 0.5
+   },
+   "stueck_g": null,
+   "quelle": "Näherungswert aus dt. Nährwerttabellen (gerundet); BLS-4.0-Abgleich offen – Zieleintrag: Gurke",
+   "allergene": [],
+   "allergene_moeglich": [],
+   "verifiziert": false,
+   "pruefung": "Opus-Review 07.12.2026: plausibilisiert aus Fachwissen (Souci-Fachmann-Kraut / USDA SR Legacy / typische dt. Etiketten), nicht live abgerufen; BLS-4.0-Abgleich offen"
+  },
+  "paprika": {
+   "id": "paprika",
+   "name": "Paprika rot",
+   "je_100g": {
+    "kcal": 37,
+    "protein_g": 1,
+    "fett_g": 0.3,
+    "kh_g": 6,
+    "ballaststoffe_g": 2
+   },
+   "stueck_g": null,
+   "quelle": "Näherungswert aus dt. Nährwerttabellen (gerundet); BLS-4.0-Abgleich offen – Zieleintrag: Paprika rot",
+   "allergene": [],
+   "allergene_moeglich": [],
+   "verifiziert": false,
+   "pruefung": "Opus-Review 07.12.2026: plausibilisiert aus Fachwissen (Souci-Fachmann-Kraut / USDA SR Legacy / typische dt. Etiketten), nicht live abgerufen; BLS-4.0-Abgleich offen"
+  },
+  "spinat": {
+   "id": "spinat",
+   "name": "Blattspinat",
+   "je_100g": {
+    "kcal": 23,
+    "protein_g": 2.9,
+    "fett_g": 0.4,
+    "kh_g": 0.6,
+    "ballaststoffe_g": 2.6
+   },
+   "stueck_g": null,
+   "quelle": "Näherungswert aus dt. Nährwerttabellen (gerundet); BLS-4.0-Abgleich offen – Zieleintrag: Spinat",
+   "allergene": [],
+   "allergene_moeglich": [],
+   "verifiziert": false,
+   "pruefung": "Opus-Review 07.12.2026: plausibilisiert aus Fachwissen (Souci-Fachmann-Kraut / USDA SR Legacy / typische dt. Etiketten), nicht live abgerufen; BLS-4.0-Abgleich offen"
+  },
+  "brokkoli": {
+   "id": "brokkoli",
+   "name": "Brokkoli",
+   "je_100g": {
+    "kcal": 34,
+    "protein_g": 3.7,
+    "fett_g": 0.4,
+    "kh_g": 2.7,
+    "ballaststoffe_g": 3
+   },
+   "stueck_g": null,
+   "quelle": "Näherungswert aus dt. Nährwerttabellen (gerundet); BLS-4.0-Abgleich offen – Zieleintrag: Brokkoli",
+   "allergene": [],
+   "allergene_moeglich": [],
+   "verifiziert": false,
+   "pruefung": "Opus-Review 07.12.2026: plausibilisiert aus Fachwissen (Souci-Fachmann-Kraut / USDA SR Legacy / typische dt. Etiketten), nicht live abgerufen; BLS-4.0-Abgleich offen"
+  },
+  "blumenkohl": {
+   "id": "blumenkohl",
+   "name": "Blumenkohl",
+   "je_100g": {
+    "kcal": 25,
+    "protein_g": 2.5,
+    "fett_g": 0.3,
+    "kh_g": 2.3,
+    "ballaststoffe_g": 2.9
+   },
+   "stueck_g": null,
+   "quelle": "Näherungswert aus dt. Nährwerttabellen (gerundet); BLS-4.0-Abgleich offen – Zieleintrag: Blumenkohl",
+   "allergene": [],
+   "allergene_moeglich": [],
+   "verifiziert": false,
+   "pruefung": "Opus-Review 07.12.2026: plausibilisiert aus Fachwissen (Souci-Fachmann-Kraut / USDA SR Legacy / typische dt. Etiketten), nicht live abgerufen; BLS-4.0-Abgleich offen"
+  },
+  "karotte": {
+   "id": "karotte",
+   "name": "Möhre",
+   "je_100g": {
+    "kcal": 35,
+    "protein_g": 0.9,
+    "fett_g": 0.2,
+    "kh_g": 7,
+    "ballaststoffe_g": 3
+   },
+   "stueck_g": null,
+   "quelle": "Näherungswert aus dt. Nährwerttabellen (gerundet); BLS-4.0-Abgleich offen – Zieleintrag: Möhre",
+   "allergene": [],
+   "allergene_moeglich": [],
+   "verifiziert": false,
+   "pruefung": "Opus-Review 07.12.2026: plausibilisiert aus Fachwissen (Souci-Fachmann-Kraut / USDA SR Legacy / typische dt. Etiketten), nicht live abgerufen; BLS-4.0-Abgleich offen"
+  },
+  "zwiebel": {
+   "id": "zwiebel",
+   "name": "Zwiebel",
+   "je_100g": {
+    "kcal": 28,
+    "protein_g": 1.2,
+    "fett_g": 0.3,
+    "kh_g": 5,
+    "ballaststoffe_g": 1.7
+   },
+   "stueck_g": null,
+   "quelle": "Näherungswert aus dt. Nährwerttabellen (gerundet); BLS-4.0-Abgleich offen – Zieleintrag: Zwiebel",
+   "allergene": [],
+   "allergene_moeglich": [],
+   "verifiziert": false,
+   "pruefung": "Opus-Review 07.12.2026: plausibilisiert aus Fachwissen (Souci-Fachmann-Kraut / USDA SR Legacy / typische dt. Etiketten), nicht live abgerufen; BLS-4.0-Abgleich offen"
+  },
+  "knoblauch": {
+   "id": "knoblauch",
+   "name": "Knoblauch",
+   "je_100g": {
+    "kcal": 140,
+    "protein_g": 6,
+    "fett_g": 0.1,
+    "kh_g": 28,
+    "ballaststoffe_g": 2
+   },
+   "stueck_g": 3,
+   "quelle": "USDA FDC: Garlic, raw (Näherung)",
+   "allergene": [],
+   "allergene_moeglich": [],
+   "verifiziert": false,
+   "pruefung": "Opus-Review 07.12.2026: plausibilisiert aus Fachwissen (Souci-Fachmann-Kraut / USDA SR Legacy / typische dt. Etiketten), nicht live abgerufen; BLS-4.0-Abgleich offen"
+  },
+  "kohlrabi": {
+   "id": "kohlrabi",
+   "name": "Kohlrabi",
+   "je_100g": {
+    "kcal": 25,
+    "protein_g": 1.7,
+    "fett_g": 0.1,
+    "kh_g": 3.7,
+    "ballaststoffe_g": 1.4
+   },
+   "stueck_g": null,
+   "quelle": "Näherungswert aus dt. Nährwerttabellen (gerundet); BLS-4.0-Abgleich offen – Zieleintrag: Kohlrabi",
+   "allergene": [],
+   "allergene_moeglich": [],
+   "verifiziert": false,
+   "pruefung": "Opus-Review 07.12.2026: plausibilisiert aus Fachwissen (Souci-Fachmann-Kraut / USDA SR Legacy / typische dt. Etiketten), nicht live abgerufen; BLS-4.0-Abgleich offen"
+  },
+  "sauerkraut": {
+   "id": "sauerkraut",
+   "name": "Sauerkraut",
+   "je_100g": {
+    "kcal": 17,
+    "protein_g": 1.1,
+    "fett_g": 0.3,
+    "kh_g": 1.3,
+    "ballaststoffe_g": 2
+   },
+   "stueck_g": null,
+   "quelle": "Näherungswert aus dt. Nährwerttabellen (gerundet); BLS-4.0-Abgleich offen – Zieleintrag: Sauerkraut",
+   "allergene": [],
+   "allergene_moeglich": [],
+   "verifiziert": false,
+   "pruefung": "Opus-Review 07.12.2026: plausibilisiert aus Fachwissen (Souci-Fachmann-Kraut / USDA SR Legacy / typische dt. Etiketten), nicht live abgerufen; BLS-4.0-Abgleich offen"
+  },
+  "rucola": {
+   "id": "rucola",
+   "name": "Rucola",
+   "je_100g": {
+    "kcal": 25,
+    "protein_g": 2.6,
+    "fett_g": 0.7,
+    "kh_g": 2,
+    "ballaststoffe_g": 1.6
+   },
+   "stueck_g": null,
+   "quelle": "USDA FDC: Arugula, raw",
+   "allergene": [],
+   "allergene_moeglich": [],
+   "verifiziert": false,
+   "pruefung": "Opus-Review 07.12.2026: plausibilisiert aus Fachwissen (Souci-Fachmann-Kraut / USDA SR Legacy / typische dt. Etiketten), nicht live abgerufen; BLS-4.0-Abgleich offen"
+  },
+  "kuerbis": {
+   "id": "kuerbis",
+   "name": "Hokkaido-Kürbis",
+   "je_100g": {
+    "kcal": 45,
+    "protein_g": 1.0,
+    "fett_g": 0.1,
+    "kh_g": 9.7,
+    "ballaststoffe_g": 2.0
+   },
+   "stueck_g": null,
+   "quelle": "USDA FDC: Butternut squash, raw (KH ohne Ballaststoffe) als vorsichtige Näherung; generischer Gartenkürbis-Wert (ca. 25 kcal) unterschätzt Hokkaido",
+   "allergene": [],
+   "allergene_moeglich": [],
+   "verifiziert": false,
+   "pruefung": "Opus-Review 07.12.2026: plausibilisiert aus Fachwissen (Souci-Fachmann-Kraut / USDA SR Legacy / typische dt. Etiketten), nicht live abgerufen; BLS-4.0-Abgleich offen – geändert: kcal 28→45, KH 5→9,7: Hokkaido (C. maxima) hat deutlich mehr Trockenmasse als Gartenkürbis; vorsichtige Näherung bis zum BLS-Abgleich."
+  },
+  "dosentomaten": {
+   "id": "dosentomaten",
+   "name": "Tomaten, stückig (Dose)",
+   "je_100g": {
+    "kcal": 21,
+    "protein_g": 1.2,
+    "fett_g": 0.2,
+    "kh_g": 3.5,
+    "ballaststoffe_g": 1
+   },
+   "stueck_g": null,
+   "quelle": "Packungsangabe Handelsware",
+   "allergene": [],
+   "allergene_moeglich": [],
+   "verifiziert": false,
+   "pruefung": "Opus-Review 07.12.2026: plausibilisiert aus Fachwissen (Souci-Fachmann-Kraut / USDA SR Legacy / typische dt. Etiketten), nicht live abgerufen; BLS-4.0-Abgleich offen"
+  },
+  "himbeeren": {
+   "id": "himbeeren",
+   "name": "Himbeeren (frisch oder TK)",
+   "je_100g": {
+    "kcal": 36,
+    "protein_g": 1.3,
+    "fett_g": 0.3,
+    "kh_g": 4.8,
+    "ballaststoffe_g": 4.7
+   },
+   "stueck_g": null,
+   "quelle": "Näherungswert aus dt. Nährwerttabellen (gerundet); BLS-4.0-Abgleich offen – Zieleintrag: Himbeere",
+   "allergene": [],
+   "allergene_moeglich": [],
+   "verifiziert": false,
+   "pruefung": "Opus-Review 07.12.2026: plausibilisiert aus Fachwissen (Souci-Fachmann-Kraut / USDA SR Legacy / typische dt. Etiketten), nicht live abgerufen; BLS-4.0-Abgleich offen"
+  },
+  "apfel": {
+   "id": "apfel",
+   "name": "Apfel",
+   "je_100g": {
+    "kcal": 54,
+    "protein_g": 0.3,
+    "fett_g": 0.4,
+    "kh_g": 11.5,
+    "ballaststoffe_g": 2
+   },
+   "stueck_g": 150,
+   "quelle": "Näherungswert aus dt. Nährwerttabellen (gerundet); BLS-4.0-Abgleich offen – Zieleintrag: Apfel",
+   "allergene": [],
+   "allergene_moeglich": [],
+   "verifiziert": false,
+   "pruefung": "Opus-Review 07.12.2026: plausibilisiert aus Fachwissen (Souci-Fachmann-Kraut / USDA SR Legacy / typische dt. Etiketten), nicht live abgerufen; BLS-4.0-Abgleich offen"
+  },
+  "haferflocken": {
+   "id": "haferflocken",
+   "name": "Haferflocken (zart oder kernig)",
+   "je_100g": {
+    "kcal": 372,
+    "protein_g": 13.5,
+    "fett_g": 7,
+    "kh_g": 59,
+    "ballaststoffe_g": 10
+   },
+   "stueck_g": null,
+   "quelle": "Packungsangabe Handelsware",
+   "allergene": [
+    "gluten"
+   ],
+   "allergene_moeglich": [],
+   "verifiziert": false,
+   "pruefung": "Opus-Review 07.12.2026: plausibilisiert aus Fachwissen (Souci-Fachmann-Kraut / USDA SR Legacy / typische dt. Etiketten), nicht live abgerufen; BLS-4.0-Abgleich offen"
+  },
+  "knaeckebrot": {
+   "id": "knaeckebrot",
+   "name": "Knäckebrot, Vollkorn",
+   "je_100g": {
+    "kcal": 330,
+    "protein_g": 10,
+    "fett_g": 1.5,
+    "kh_g": 60,
+    "ballaststoffe_g": 14
+   },
+   "stueck_g": 10,
+   "quelle": "Packungsangabe Handelsware",
+   "allergene": [
+    "gluten"
+   ],
+   "allergene_moeglich": [],
+   "verifiziert": false,
+   "pruefung": "Opus-Review 07.12.2026: plausibilisiert aus Fachwissen (Souci-Fachmann-Kraut / USDA SR Legacy / typische dt. Etiketten), nicht live abgerufen; BLS-4.0-Abgleich offen"
+  },
+  "leinsamen": {
+   "id": "leinsamen",
+   "name": "Leinsamen, geschrotet",
+   "je_100g": {
+    "kcal": 534,
+    "protein_g": 18,
+    "fett_g": 42,
+    "kh_g": 2,
+    "ballaststoffe_g": 27
+   },
+   "stueck_g": null,
+   "quelle": "USDA FDC: Flaxseed (Näherung)",
+   "allergene": [],
+   "allergene_moeglich": [],
+   "verifiziert": false,
+   "pruefung": "Opus-Review 07.12.2026: plausibilisiert aus Fachwissen (Souci-Fachmann-Kraut / USDA SR Legacy / typische dt. Etiketten), nicht live abgerufen; BLS-4.0-Abgleich offen"
+  },
+  "olivenoel": {
+   "id": "olivenoel",
+   "name": "Olivenöl / Rapsöl",
+   "je_100g": {
+    "kcal": 900,
+    "protein_g": 0,
+    "fett_g": 100,
+    "kh_g": 0,
+    "ballaststoffe_g": 0
+   },
+   "stueck_g": null,
+   "quelle": "Näherungswert aus dt. Nährwerttabellen (gerundet); BLS-4.0-Abgleich offen – Zieleintrag: Speiseöl (gerundet)",
+   "allergene": [],
+   "allergene_moeglich": [],
+   "verifiziert": false,
+   "pruefung": "Opus-Review 07.12.2026: plausibilisiert aus Fachwissen (Souci-Fachmann-Kraut / USDA SR Legacy / typische dt. Etiketten), nicht live abgerufen; BLS-4.0-Abgleich offen"
+  },
+  "sojasauce": {
+   "id": "sojasauce",
+   "name": "Sojasauce",
+   "je_100g": {
+    "kcal": 60,
+    "protein_g": 8,
+    "fett_g": 0,
+    "kh_g": 5,
+    "ballaststoffe_g": 0
+   },
+   "stueck_g": null,
+   "quelle": "Packungsangabe Handelsware",
+   "allergene": [
+    "soja",
+    "gluten"
+   ],
+   "allergene_moeglich": [],
+   "verifiziert": false,
+   "pruefung": "Opus-Review 07.12.2026: plausibilisiert aus Fachwissen (Souci-Fachmann-Kraut / USDA SR Legacy / typische dt. Etiketten), nicht live abgerufen; BLS-4.0-Abgleich offen"
+  },
+  "senf": {
+   "id": "senf",
+   "name": "Senf, mittelscharf",
+   "je_100g": {
+    "kcal": 80,
+    "protein_g": 6,
+    "fett_g": 5,
+    "kh_g": 4,
+    "ballaststoffe_g": 0
+   },
+   "stueck_g": null,
+   "quelle": "Packungsangabe Handelsware",
+   "allergene": [
+    "senf"
+   ],
+   "allergene_moeglich": [],
+   "verifiziert": false,
+   "pruefung": "Opus-Review 07.12.2026: plausibilisiert aus Fachwissen (Souci-Fachmann-Kraut / USDA SR Legacy / typische dt. Etiketten), nicht live abgerufen; BLS-4.0-Abgleich offen"
+  },
+  "tomatenmark": {
+   "id": "tomatenmark",
+   "name": "Tomatenmark",
+   "je_100g": {
+    "kcal": 80,
+    "protein_g": 4.5,
+    "fett_g": 0.5,
+    "kh_g": 14,
+    "ballaststoffe_g": 4
+   },
+   "stueck_g": null,
+   "quelle": "Packungsangabe Handelsware",
+   "allergene": [],
+   "allergene_moeglich": [],
+   "verifiziert": false,
+   "pruefung": "Opus-Review 07.12.2026: plausibilisiert aus Fachwissen (Souci-Fachmann-Kraut / USDA SR Legacy / typische dt. Etiketten), nicht live abgerufen; BLS-4.0-Abgleich offen"
+  },
+  "gemuesebruehe": {
+   "id": "gemuesebruehe",
+   "name": "Gemüsebrühe (fertig, verdünnt)",
+   "je_100g": {
+    "kcal": 5,
+    "protein_g": 0.2,
+    "fett_g": 0.1,
+    "kh_g": 0.8,
+    "ballaststoffe_g": 0
+   },
+   "stueck_g": null,
+   "quelle": "Packungsangabe Handelsware (Pulver 1 TL/250 ml)",
+   "allergene": [],
+   "allergene_moeglich": [
+    "sellerie",
+    "gluten"
+   ],
+   "verifiziert": false,
+   "pruefung": "Opus-Review 07.12.2026: plausibilisiert aus Fachwissen (Souci-Fachmann-Kraut / USDA SR Legacy / typische dt. Etiketten), nicht live abgerufen; BLS-4.0-Abgleich offen"
+  },
+  "milch_15": {
+   "id": "milch_15",
+   "name": "Milch 1,5 % Fett",
+   "je_100g": {
+    "kcal": 47,
+    "protein_g": 3.4,
+    "fett_g": 1.5,
+    "kh_g": 4.9,
+    "ballaststoffe_g": 0
+   },
+   "stueck_g": null,
+   "quelle": "Näherungswert aus dt. Nährwerttabellen (gerundet); BLS-4.0-Abgleich offen – Zieleintrag: Milch 1,5 %",
+   "allergene": [
+    "milch"
+   ],
+   "allergene_moeglich": [],
+   "verifiziert": false,
+   "pruefung": "Opus-Review 07.12.2026: plausibilisiert aus Fachwissen (Souci-Fachmann-Kraut / USDA SR Legacy / typische dt. Etiketten), nicht live abgerufen; BLS-4.0-Abgleich offen"
+  },
+  "kartoffel": {
+   "id": "kartoffel",
+   "name": "Kartoffel, roh",
+   "je_100g": {
+    "kcal": 72,
+    "protein_g": 2,
+    "fett_g": 0.1,
+    "kh_g": 15,
+    "ballaststoffe_g": 2
+   },
+   "stueck_g": null,
+   "quelle": "Näherungswert aus dt. Nährwerttabellen (gerundet); BLS-4.0-Abgleich offen – Zieleintrag: Kartoffel",
+   "allergene": [],
+   "allergene_moeglich": [],
+   "verifiziert": false,
+   "pruefung": "Opus-Review 07.12.2026: plausibilisiert aus Fachwissen (Souci-Fachmann-Kraut / USDA SR Legacy / typische dt. Etiketten), nicht live abgerufen; BLS-4.0-Abgleich offen"
+  },
+  "kakao": {
+   "id": "kakao",
+   "name": "Backkakao, stark entölt, ungesüßt",
+   "je_100g": {
+    "kcal": 300,
+    "protein_g": 21,
+    "fett_g": 11,
+    "kh_g": 11,
+    "ballaststoffe_g": 33
+   },
+   "stueck_g": null,
+   "quelle": "Typische dt. Etikettangabe stark entölt (ca. 11 % Fett); USDA-Wert enthielt Ballaststoffe in den KH",
+   "allergene": [],
+   "allergene_moeglich": [
+    "milch"
+   ],
+   "verifiziert": false,
+   "pruefung": "Opus-Review 07.12.2026: plausibilisiert aus Fachwissen (Souci-Fachmann-Kraut / USDA SR Legacy / typische dt. Etiketten), nicht live abgerufen; BLS-4.0-Abgleich offen – geändert: kcal 228→300, KH 57,9→11, Fett 13,7→11: USDA-KH enthielten Ballaststoffe (Doppelzählung); stark entölt = ca. 10–12 % Fett."
+  }
+ }
+}

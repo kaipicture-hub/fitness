@@ -1,0 +1,7821 @@
+{
+ "liegestuetz": {
+  "primary": [
+   "brust"
+  ],
+  "secondary": [
+   "schulter-vorne",
+   "trizeps",
+   "bauch-gerade"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "liegestuetz-wand": {
+  "primary": [
+   "brust"
+  ],
+  "secondary": [
+   "schulter-vorne",
+   "trizeps"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "liegestuetz-erhoeht": {
+  "primary": [
+   "brust"
+  ],
+  "secondary": [
+   "schulter-vorne",
+   "trizeps",
+   "bauch-gerade"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "liegestuetz-knie": {
+  "primary": [
+   "brust"
+  ],
+  "secondary": [
+   "schulter-vorne",
+   "trizeps"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "liegestuetz-negativ": {
+  "primary": [
+   "brust"
+  ],
+  "secondary": [
+   "trizeps",
+   "schulter-vorne"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "liegestuetz-fuesse-erhoeht": {
+  "primary": [
+   "brust",
+   "schulter-vorne"
+  ],
+  "secondary": [
+   "trizeps",
+   "bauch-gerade"
+  ],
+  "art": "kraft",
+  "geaendert": true,
+  "grund": "Füße erhöht: Last verlagert zur vorderen Schulter"
+ },
+ "liegestuetz-breit": {
+  "primary": [
+   "brust"
+  ],
+  "secondary": [
+   "schulter-vorne",
+   "trizeps"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "liegestuetz-eng": {
+  "primary": [
+   "brust",
+   "trizeps"
+  ],
+  "secondary": [
+   "schulter-vorne"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "liegestuetz-griffe": {
+  "primary": [
+   "brust"
+  ],
+  "secondary": [
+   "schulter-vorne",
+   "trizeps",
+   "bauch-gerade"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "liegestuetz-defizit": {
+  "primary": [
+   "brust"
+  ],
+  "secondary": [
+   "schulter-vorne",
+   "trizeps"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "liegestuetz-band": {
+  "primary": [
+   "brust"
+  ],
+  "secondary": [
+   "schulter-vorne",
+   "trizeps"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "liegestuetz-hindu": {
+  "primary": [
+   "brust",
+   "schulter-vorne"
+  ],
+  "secondary": [
+   "trizeps",
+   "unterer-ruecken"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "liegestuetz-spiderman": {
+  "primary": [
+   "brust"
+  ],
+  "secondary": [
+   "trizeps",
+   "bauch-seitlich",
+   "hueftbeuger"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "liegestuetz-klatsch": {
+  "primary": [
+   "brust"
+  ],
+  "secondary": [
+   "schulter-vorne",
+   "trizeps"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "liegestuetz-archer": {
+  "primary": [
+   "brust"
+  ],
+  "secondary": [
+   "schulter-vorne",
+   "trizeps",
+   "bauch-seitlich"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "liegestuetz-pseudo-planche": {
+  "primary": [
+   "brust",
+   "schulter-vorne"
+  ],
+  "secondary": [
+   "trizeps",
+   "bauch-gerade",
+   "unterarme"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "liegestuetz-einarmig": {
+  "primary": [
+   "brust"
+  ],
+  "secondary": [
+   "schulter-vorne",
+   "trizeps",
+   "bauch-seitlich",
+   "bauch-gerade"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "liegestuetz-ringe": {
+  "primary": [
+   "brust"
+  ],
+  "secondary": [
+   "trizeps",
+   "schulter-vorne",
+   "bauch-gerade"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "trx-liegestuetz": {
+  "primary": [
+   "brust"
+  ],
+  "secondary": [
+   "schulter-vorne",
+   "trizeps",
+   "bauch-gerade"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "trx-fliegende": {
+  "primary": [
+   "brust"
+  ],
+  "secondary": [
+   "schulter-vorne",
+   "bauch-gerade"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "ringe-fliegende": {
+  "primary": [
+   "brust"
+  ],
+  "secondary": [
+   "schulter-vorne",
+   "bauch-gerade"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kh-bankdruecken": {
+  "primary": [
+   "brust"
+  ],
+  "secondary": [
+   "schulter-vorne",
+   "trizeps"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kh-bankdruecken-neutral": {
+  "primary": [
+   "brust",
+   "trizeps"
+  ],
+  "secondary": [
+   "schulter-vorne"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kh-schraegbankdruecken": {
+  "primary": [
+   "brust",
+   "schulter-vorne"
+  ],
+  "secondary": [
+   "trizeps"
+  ],
+  "art": "kraft",
+  "geaendert": true,
+  "grund": "Schrägbank: vordere Schulter gleichwertig zur Brust"
+ },
+ "kh-negativ-bankdruecken": {
+  "primary": [
+   "brust"
+  ],
+  "secondary": [
+   "trizeps",
+   "schulter-vorne"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kh-bodendruecken": {
+  "primary": [
+   "brust",
+   "trizeps"
+  ],
+  "secondary": [
+   "schulter-vorne"
+  ],
+  "art": "kraft",
+  "geaendert": true,
+  "grund": "Bodendrücken: verkürzter Weg, Trizeps gleichwertig"
+ },
+ "kh-hex-press": {
+  "primary": [
+   "brust"
+  ],
+  "secondary": [
+   "trizeps",
+   "schulter-vorne"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kh-fliegende": {
+  "primary": [
+   "brust"
+  ],
+  "secondary": [
+   "schulter-vorne"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kh-fliegende-schraeg": {
+  "primary": [
+   "brust"
+  ],
+  "secondary": [
+   "schulter-vorne"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kh-fliegende-boden": {
+  "primary": [
+   "brust"
+  ],
+  "secondary": [
+   "schulter-vorne"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kh-pullover": {
+  "primary": [
+   "brust",
+   "latissimus"
+  ],
+  "secondary": [
+   "trizeps",
+   "saegemuskel"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kb-bodendruecken": {
+  "primary": [
+   "brust",
+   "trizeps"
+  ],
+  "secondary": [
+   "schulter-vorne",
+   "bauch-seitlich"
+  ],
+  "art": "kraft",
+  "geaendert": true,
+  "grund": "Bodendrücken: verkürzter Weg, Trizeps gleichwertig"
+ },
+ "band-brustdruecken": {
+  "primary": [
+   "brust"
+  ],
+  "secondary": [
+   "schulter-vorne",
+   "trizeps"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "band-fliegende": {
+  "primary": [
+   "brust"
+  ],
+  "secondary": [
+   "schulter-vorne"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "lh-bankdruecken": {
+  "primary": [
+   "brust"
+  ],
+  "secondary": [
+   "schulter-vorne",
+   "trizeps"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "lh-bankdruecken-pause": {
+  "primary": [
+   "brust"
+  ],
+  "secondary": [
+   "schulter-vorne",
+   "trizeps"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "lh-schraegbankdruecken": {
+  "primary": [
+   "brust",
+   "schulter-vorne"
+  ],
+  "secondary": [
+   "trizeps"
+  ],
+  "art": "kraft",
+  "geaendert": true,
+  "grund": "Schrägbank: vordere Schulter gleichwertig zur Brust"
+ },
+ "lh-negativ-bankdruecken": {
+  "primary": [
+   "brust"
+  ],
+  "secondary": [
+   "trizeps",
+   "schulter-vorne"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "lh-bodendruecken": {
+  "primary": [
+   "brust",
+   "trizeps"
+  ],
+  "secondary": [
+   "schulter-vorne"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "mp-bankdruecken": {
+  "primary": [
+   "brust"
+  ],
+  "secondary": [
+   "schulter-vorne",
+   "trizeps"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "mp-schraegbankdruecken": {
+  "primary": [
+   "brust",
+   "schulter-vorne"
+  ],
+  "secondary": [
+   "trizeps"
+  ],
+  "art": "kraft",
+  "geaendert": true,
+  "grund": "Schrägbank: vordere Schulter gleichwertig zur Brust"
+ },
+ "brustpresse-maschine": {
+  "primary": [
+   "brust"
+  ],
+  "secondary": [
+   "schulter-vorne",
+   "trizeps"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "brustpresse-schraeg-maschine": {
+  "primary": [
+   "brust",
+   "schulter-vorne"
+  ],
+  "secondary": [
+   "trizeps"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "brustpresse-iso-lateral": {
+  "primary": [
+   "brust"
+  ],
+  "secondary": [
+   "schulter-vorne",
+   "trizeps"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "butterfly-maschine": {
+  "primary": [
+   "brust"
+  ],
+  "secondary": [
+   "schulter-vorne"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kabel-crossover": {
+  "primary": [
+   "brust"
+  ],
+  "secondary": [
+   "schulter-vorne"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kabel-fliegende-tief": {
+  "primary": [
+   "brust"
+  ],
+  "secondary": [
+   "schulter-vorne"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kabel-crossover-einarmig": {
+  "primary": [
+   "brust"
+  ],
+  "secondary": [
+   "schulter-vorne"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kabel-fliegende-bank": {
+  "primary": [
+   "brust"
+  ],
+  "secondary": [
+   "schulter-vorne"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kabel-brustdruecken": {
+  "primary": [
+   "brust"
+  ],
+  "secondary": [
+   "schulter-vorne",
+   "trizeps",
+   "bauch-gerade"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kabel-schraegbankdruecken": {
+  "primary": [
+   "brust",
+   "schulter-vorne"
+  ],
+  "secondary": [
+   "trizeps"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "svend-press": {
+  "primary": [
+   "brust"
+  ],
+  "secondary": [
+   "schulter-vorne",
+   "trizeps"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "landmine-brustpresse": {
+  "primary": [
+   "brust",
+   "schulter-vorne"
+  ],
+  "secondary": [
+   "trizeps",
+   "bauch-gerade"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "dips-brust": {
+  "primary": [
+   "brust",
+   "trizeps"
+  ],
+  "secondary": [
+   "schulter-vorne"
+  ],
+  "art": "kraft",
+  "geaendert": true,
+  "grund": "Dips: Brust und Trizeps beide Hauptmuskel (wie Assistiert/Ringe)"
+ },
+ "dips-assistiert": {
+  "primary": [
+   "brust",
+   "trizeps"
+  ],
+  "secondary": [
+   "schulter-vorne"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "dips-ringe": {
+  "primary": [
+   "brust",
+   "trizeps"
+  ],
+  "secondary": [
+   "schulter-vorne"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "medizinball-brustpass": {
+  "primary": [
+   "brust",
+   "trizeps"
+  ],
+  "secondary": [
+   "schulter-vorne"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "klimmzug": {
+  "primary": [
+   "latissimus"
+  ],
+  "secondary": [
+   "bizeps",
+   "oberer-ruecken",
+   "unterarme"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "klimmzug-weit": {
+  "primary": [
+   "latissimus"
+  ],
+  "secondary": [
+   "oberer-ruecken",
+   "bizeps",
+   "unterarme"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "klimmzug-neutral": {
+  "primary": [
+   "latissimus"
+  ],
+  "secondary": [
+   "bizeps",
+   "oberer-ruecken",
+   "unterarme"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "chin-up": {
+  "primary": [
+   "latissimus",
+   "bizeps"
+  ],
+  "secondary": [
+   "oberer-ruecken",
+   "unterarme"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "chin-up-negativ": {
+  "primary": [
+   "latissimus",
+   "bizeps"
+  ],
+  "secondary": [
+   "oberer-ruecken"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "chin-up-band": {
+  "primary": [
+   "latissimus",
+   "bizeps"
+  ],
+  "secondary": [
+   "oberer-ruecken"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "klimmzug-band": {
+  "primary": [
+   "latissimus"
+  ],
+  "secondary": [
+   "bizeps",
+   "oberer-ruecken"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "klimmzug-negativ": {
+  "primary": [
+   "latissimus"
+  ],
+  "secondary": [
+   "bizeps",
+   "oberer-ruecken",
+   "unterarme"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "klimmzug-springend": {
+  "primary": [
+   "latissimus"
+  ],
+  "secondary": [
+   "bizeps",
+   "oberer-ruecken",
+   "unterarme"
+  ],
+  "art": "kraft",
+  "geaendert": true,
+  "grund": "Beinabdruck ist kein relevanter Synergist"
+ },
+ "klimmzug-aktiv-haengen": {
+  "primary": [
+   "latissimus",
+   "oberer-ruecken"
+  ],
+  "secondary": [
+   "unterarme"
+  ],
+  "art": "stabilisation",
+  "geaendert": false
+ },
+ "scapula-pull": {
+  "primary": [
+   "oberer-ruecken",
+   "latissimus"
+  ],
+  "secondary": [
+   "nacken-trapez"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "klimmzug-assist-maschine": {
+  "primary": [
+   "latissimus"
+  ],
+  "secondary": [
+   "bizeps",
+   "oberer-ruecken"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "klimmzug-l-sitz": {
+  "primary": [
+   "latissimus",
+   "bauch-gerade"
+  ],
+  "secondary": [
+   "bizeps",
+   "hueftbeuger",
+   "oberer-ruecken"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "klimmzug-archer": {
+  "primary": [
+   "latissimus"
+  ],
+  "secondary": [
+   "bizeps",
+   "oberer-ruecken",
+   "unterarme"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "klimmzug-typewriter": {
+  "primary": [
+   "latissimus"
+  ],
+  "secondary": [
+   "bizeps",
+   "oberer-ruecken",
+   "schulter-hinten"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "klimmzug-einarmig-assistiert": {
+  "primary": [
+   "latissimus"
+  ],
+  "secondary": [
+   "bizeps",
+   "unterarme",
+   "bauch-seitlich"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "muscle-up": {
+  "primary": [
+   "latissimus",
+   "trizeps"
+  ],
+  "secondary": [
+   "bizeps",
+   "brust",
+   "schulter-vorne",
+   "bauch-gerade"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "muscle-up-ringe": {
+  "primary": [
+   "latissimus",
+   "trizeps"
+  ],
+  "secondary": [
+   "brust",
+   "bizeps",
+   "schulter-vorne"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "front-lever-gehockt": {
+  "primary": [
+   "latissimus",
+   "bauch-gerade"
+  ],
+  "secondary": [
+   "oberer-ruecken",
+   "schulter-hinten",
+   "trizeps"
+  ],
+  "art": "stabilisation",
+  "geaendert": false
+ },
+ "front-lever": {
+  "primary": [
+   "latissimus",
+   "bauch-gerade"
+  ],
+  "secondary": [
+   "oberer-ruecken",
+   "schulter-hinten",
+   "trizeps",
+   "gesaess"
+  ],
+  "art": "stabilisation",
+  "geaendert": false
+ },
+ "back-lever-gehockt": {
+  "primary": [
+   "latissimus",
+   "schulter-vorne"
+  ],
+  "secondary": [
+   "bizeps",
+   "brust",
+   "bauch-gerade"
+  ],
+  "art": "stabilisation",
+  "geaendert": false
+ },
+ "latzug-breit": {
+  "primary": [
+   "latissimus"
+  ],
+  "secondary": [
+   "bizeps",
+   "oberer-ruecken"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "latzug-eng": {
+  "primary": [
+   "latissimus"
+  ],
+  "secondary": [
+   "bizeps",
+   "oberer-ruecken"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "latzug-untergriff": {
+  "primary": [
+   "latissimus",
+   "bizeps"
+  ],
+  "secondary": [
+   "oberer-ruecken"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "latzug-iso-lateral": {
+  "primary": [
+   "latissimus"
+  ],
+  "secondary": [
+   "bizeps",
+   "oberer-ruecken"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "latzug-einarmig": {
+  "primary": [
+   "latissimus"
+  ],
+  "secondary": [
+   "bizeps",
+   "oberer-ruecken"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "band-latzug": {
+  "primary": [
+   "latissimus"
+  ],
+  "secondary": [
+   "bizeps",
+   "oberer-ruecken"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "band-latzug-auseinanderziehen": {
+  "primary": [
+   "latissimus",
+   "oberer-ruecken"
+  ],
+  "secondary": [
+   "schulter-hinten"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "boden-latzug-bauchlage": {
+  "primary": [
+   "latissimus",
+   "oberer-ruecken"
+  ],
+  "secondary": [
+   "schulter-hinten",
+   "unterer-ruecken"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "handtuch-latzug-isometrisch": {
+  "primary": [
+   "latissimus"
+  ],
+  "secondary": [
+   "bizeps",
+   "oberer-ruecken",
+   "unterarme"
+  ],
+  "art": "stabilisation",
+  "geaendert": false
+ },
+ "boden-gleitzug": {
+  "primary": [
+   "latissimus"
+  ],
+  "secondary": [
+   "bizeps",
+   "bauch-gerade",
+   "schulter-hinten"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kabel-ueberzug": {
+  "primary": [
+   "latissimus"
+  ],
+  "secondary": [
+   "trizeps",
+   "saegemuskel"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "band-ueberzug": {
+  "primary": [
+   "latissimus"
+  ],
+  "secondary": [
+   "trizeps"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kh-rudern-einarmig": {
+  "primary": [
+   "latissimus",
+   "oberer-ruecken"
+  ],
+  "secondary": [
+   "bizeps",
+   "schulter-hinten"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kh-rudern-vorgebeugt": {
+  "primary": [
+   "latissimus",
+   "oberer-ruecken"
+  ],
+  "secondary": [
+   "bizeps",
+   "schulter-hinten",
+   "unterer-ruecken"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kh-rudern-schraegbank": {
+  "primary": [
+   "oberer-ruecken",
+   "latissimus"
+  ],
+  "secondary": [
+   "bizeps",
+   "schulter-hinten"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "renegade-row": {
+  "primary": [
+   "latissimus",
+   "oberer-ruecken"
+  ],
+  "secondary": [
+   "bizeps",
+   "bauch-gerade",
+   "bauch-seitlich",
+   "trizeps"
+  ],
+  "art": "kraft",
+  "geaendert": true,
+  "grund": "Stabilisatoren auf 4 gekürzt"
+ },
+ "kb-rudern": {
+  "primary": [
+   "latissimus",
+   "oberer-ruecken"
+  ],
+  "secondary": [
+   "bizeps",
+   "schulter-hinten"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kb-gorilla-rudern": {
+  "primary": [
+   "latissimus",
+   "oberer-ruecken"
+  ],
+  "secondary": [
+   "bizeps",
+   "unterer-ruecken",
+   "bauch-gerade"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "lh-rudern": {
+  "primary": [
+   "latissimus",
+   "oberer-ruecken"
+  ],
+  "secondary": [
+   "bizeps",
+   "schulter-hinten",
+   "unterer-ruecken"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "lh-rudern-untergriff": {
+  "primary": [
+   "latissimus",
+   "oberer-ruecken"
+  ],
+  "secondary": [
+   "bizeps",
+   "unterer-ruecken"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "pendlay-row": {
+  "primary": [
+   "latissimus",
+   "oberer-ruecken"
+  ],
+  "secondary": [
+   "bizeps",
+   "unterer-ruecken",
+   "schulter-hinten"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "seal-row": {
+  "primary": [
+   "oberer-ruecken",
+   "latissimus"
+  ],
+  "secondary": [
+   "bizeps",
+   "schulter-hinten"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "mp-rudern": {
+  "primary": [
+   "latissimus",
+   "oberer-ruecken"
+  ],
+  "secondary": [
+   "bizeps",
+   "schulter-hinten",
+   "unterer-ruecken"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "t-bar-rudern": {
+  "primary": [
+   "latissimus",
+   "oberer-ruecken"
+  ],
+  "secondary": [
+   "bizeps",
+   "unterer-ruecken",
+   "schulter-hinten"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "t-bar-rudern-brustgestuetzt": {
+  "primary": [
+   "oberer-ruecken",
+   "latissimus"
+  ],
+  "secondary": [
+   "bizeps",
+   "schulter-hinten"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "landmine-t-bar-rudern": {
+  "primary": [
+   "latissimus",
+   "oberer-ruecken"
+  ],
+  "secondary": [
+   "bizeps",
+   "schulter-hinten",
+   "unterer-ruecken"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "landmine-rudern": {
+  "primary": [
+   "latissimus",
+   "oberer-ruecken"
+  ],
+  "secondary": [
+   "bizeps",
+   "schulter-hinten"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kabel-rudern-sitzend": {
+  "primary": [
+   "latissimus",
+   "oberer-ruecken"
+  ],
+  "secondary": [
+   "bizeps",
+   "schulter-hinten"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kabel-rudern-breit": {
+  "primary": [
+   "oberer-ruecken",
+   "schulter-hinten"
+  ],
+  "secondary": [
+   "latissimus",
+   "bizeps"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kabel-rudern-einarmig": {
+  "primary": [
+   "latissimus",
+   "oberer-ruecken"
+  ],
+  "secondary": [
+   "bizeps",
+   "schulter-hinten",
+   "bauch-seitlich"
+  ],
+  "art": "kraft",
+  "geaendert": true,
+  "grund": "wie die übrigen einarmigen Ruderübungen (Familie rudern): hintere Schulter als Nebenmuskel ergänzt"
+ },
+ "ruder-maschine": {
+  "primary": [
+   "oberer-ruecken",
+   "latissimus"
+  ],
+  "secondary": [
+   "bizeps",
+   "schulter-hinten"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "ruder-maschine-iso-lateral": {
+  "primary": [
+   "latissimus",
+   "oberer-ruecken"
+  ],
+  "secondary": [
+   "bizeps",
+   "schulter-hinten"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "umgekehrtes-rudern": {
+  "primary": [
+   "oberer-ruecken",
+   "latissimus"
+  ],
+  "secondary": [
+   "bizeps",
+   "schulter-hinten",
+   "bauch-gerade"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "tisch-rudern": {
+  "primary": [
+   "oberer-ruecken",
+   "latissimus"
+  ],
+  "secondary": [
+   "bizeps",
+   "schulter-hinten",
+   "bauch-gerade"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "tisch-rudern-untergriff": {
+  "primary": [
+   "latissimus",
+   "bizeps"
+  ],
+  "secondary": [
+   "oberer-ruecken"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "ringe-rudern": {
+  "primary": [
+   "oberer-ruecken",
+   "latissimus"
+  ],
+  "secondary": [
+   "bizeps",
+   "schulter-hinten",
+   "bauch-gerade"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "trx-rudern": {
+  "primary": [
+   "oberer-ruecken",
+   "latissimus"
+  ],
+  "secondary": [
+   "bizeps",
+   "schulter-hinten",
+   "bauch-gerade"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "trx-power-pull": {
+  "primary": [
+   "oberer-ruecken",
+   "latissimus"
+  ],
+  "secondary": [
+   "bizeps",
+   "schulter-hinten",
+   "bauch-seitlich"
+  ],
+  "art": "kraft",
+  "geaendert": true,
+  "grund": "Rückenzug; Bauch seitlich nur Stabilisator"
+ },
+ "tuerrahmen-rudern": {
+  "primary": [
+   "oberer-ruecken",
+   "latissimus"
+  ],
+  "secondary": [
+   "bizeps",
+   "schulter-hinten",
+   "unterarme"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "handtuch-rudern-tuer": {
+  "primary": [
+   "oberer-ruecken",
+   "latissimus"
+  ],
+  "secondary": [
+   "bizeps",
+   "unterarme"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "band-rudern-sitzend": {
+  "primary": [
+   "oberer-ruecken",
+   "latissimus"
+  ],
+  "secondary": [
+   "bizeps",
+   "schulter-hinten"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "band-rudern-vorgebeugt": {
+  "primary": [
+   "latissimus",
+   "oberer-ruecken"
+  ],
+  "secondary": [
+   "bizeps",
+   "schulter-hinten",
+   "unterer-ruecken"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "band-rudern-einarmig": {
+  "primary": [
+   "latissimus",
+   "oberer-ruecken"
+  ],
+  "secondary": [
+   "bizeps",
+   "schulter-hinten"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "reverse-snow-angel": {
+  "primary": [
+   "oberer-ruecken",
+   "schulter-hinten"
+  ],
+  "secondary": [
+   "nacken-trapez",
+   "unterer-ruecken"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "superman": {
+  "primary": [
+   "unterer-ruecken"
+  ],
+  "secondary": [
+   "gesaess",
+   "oberer-ruecken"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "rueckenheben-bauchlage": {
+  "primary": [
+   "unterer-ruecken"
+  ],
+  "secondary": [
+   "gesaess",
+   "oberer-ruecken"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "superman-halten": {
+  "primary": [
+   "unterer-ruecken"
+  ],
+  "secondary": [
+   "gesaess",
+   "oberer-ruecken"
+  ],
+  "art": "stabilisation",
+  "geaendert": false
+ },
+ "superman-schwimmer": {
+  "primary": [
+   "unterer-ruecken"
+  ],
+  "secondary": [
+   "gesaess",
+   "oberer-ruecken",
+   "schulter-hinten"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "superman-diagonal": {
+  "primary": [
+   "unterer-ruecken"
+  ],
+  "secondary": [
+   "gesaess",
+   "schulter-hinten",
+   "bauch-gerade"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "hyperextension": {
+  "primary": [
+   "unterer-ruecken",
+   "gesaess"
+  ],
+  "secondary": [
+   "beinbeuger"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "hyperextension-ball": {
+  "primary": [
+   "unterer-ruecken",
+   "gesaess"
+  ],
+  "secondary": [
+   "beinbeuger"
+  ],
+  "art": "kraft",
+  "geaendert": true,
+  "grund": "wie Hyperextension (gleiche Familie)"
+ },
+ "rueckenstrecker-maschine": {
+  "primary": [
+   "unterer-ruecken"
+  ],
+  "secondary": [
+   "gesaess"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kreuzheben": {
+  "primary": [
+   "unterer-ruecken",
+   "gesaess",
+   "beinbeuger"
+  ],
+  "secondary": [
+   "quadrizeps",
+   "latissimus",
+   "unterarme",
+   "nacken-trapez"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kreuzheben-defizit": {
+  "primary": [
+   "unterer-ruecken",
+   "gesaess",
+   "beinbeuger"
+  ],
+  "secondary": [
+   "quadrizeps",
+   "unterarme",
+   "nacken-trapez"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "rack-pull": {
+  "primary": [
+   "unterer-ruecken",
+   "gesaess"
+  ],
+  "secondary": [
+   "beinbeuger",
+   "nacken-trapez",
+   "unterarme",
+   "latissimus"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kh-good-morning": {
+  "primary": [
+   "unterer-ruecken",
+   "beinbeuger"
+  ],
+  "secondary": [
+   "gesaess"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kb-good-morning": {
+  "primary": [
+   "unterer-ruecken",
+   "beinbeuger"
+  ],
+  "secondary": [
+   "gesaess"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kh-schulterdruecken": {
+  "primary": [
+   "schulter-vorne"
+  ],
+  "secondary": [
+   "schulter-seite",
+   "trizeps"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kh-schulterdruecken-stehend": {
+  "primary": [
+   "schulter-vorne"
+  ],
+  "secondary": [
+   "schulter-seite",
+   "trizeps",
+   "bauch-gerade"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kh-schulterdruecken-einarmig": {
+  "primary": [
+   "schulter-vorne"
+  ],
+  "secondary": [
+   "schulter-seite",
+   "trizeps",
+   "bauch-seitlich"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "arnold-press": {
+  "primary": [
+   "schulter-vorne",
+   "schulter-seite"
+  ],
+  "secondary": [
+   "trizeps"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kb-schulterdruecken": {
+  "primary": [
+   "schulter-vorne"
+  ],
+  "secondary": [
+   "schulter-seite",
+   "trizeps",
+   "bauch-seitlich"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kb-bottoms-up-press": {
+  "primary": [
+   "schulter-vorne"
+  ],
+  "secondary": [
+   "schulter-seite",
+   "trizeps",
+   "unterarme"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "lh-schulterdruecken": {
+  "primary": [
+   "schulter-vorne"
+  ],
+  "secondary": [
+   "schulter-seite",
+   "trizeps",
+   "bauch-gerade"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "lh-schulterdruecken-sitzend": {
+  "primary": [
+   "schulter-vorne"
+  ],
+  "secondary": [
+   "schulter-seite",
+   "trizeps"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "z-press": {
+  "primary": [
+   "schulter-vorne"
+  ],
+  "secondary": [
+   "schulter-seite",
+   "trizeps",
+   "bauch-gerade"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "mp-schulterdruecken": {
+  "primary": [
+   "schulter-vorne"
+  ],
+  "secondary": [
+   "schulter-seite",
+   "trizeps"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "schulterpresse-maschine": {
+  "primary": [
+   "schulter-vorne"
+  ],
+  "secondary": [
+   "schulter-seite",
+   "trizeps"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "band-schulterdruecken": {
+  "primary": [
+   "schulter-vorne"
+  ],
+  "secondary": [
+   "schulter-seite",
+   "trizeps"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "landmine-press": {
+  "primary": [
+   "schulter-vorne"
+  ],
+  "secondary": [
+   "brust",
+   "trizeps",
+   "bauch-seitlich"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "landmine-press-kniend": {
+  "primary": [
+   "schulter-vorne"
+  ],
+  "secondary": [
+   "brust",
+   "trizeps",
+   "saegemuskel",
+   "bauch-seitlich"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "push-press": {
+  "primary": [
+   "schulter-vorne"
+  ],
+  "secondary": [
+   "schulter-seite",
+   "trizeps",
+   "quadrizeps",
+   "gesaess"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kh-push-press": {
+  "primary": [
+   "schulter-vorne"
+  ],
+  "secondary": [
+   "trizeps",
+   "quadrizeps",
+   "gesaess"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kb-push-press": {
+  "primary": [
+   "schulter-vorne"
+  ],
+  "secondary": [
+   "trizeps",
+   "quadrizeps",
+   "gesaess"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "pike-liegestuetz": {
+  "primary": [
+   "schulter-vorne"
+  ],
+  "secondary": [
+   "trizeps",
+   "schulter-seite"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "pike-liegestuetz-erhoeht": {
+  "primary": [
+   "schulter-vorne"
+  ],
+  "secondary": [
+   "trizeps",
+   "schulter-seite"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "handstand-liegestuetz": {
+  "primary": [
+   "schulter-vorne"
+  ],
+  "secondary": [
+   "trizeps",
+   "schulter-seite",
+   "nacken-trapez"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "handstand-liegestuetz-frei": {
+  "primary": [
+   "schulter-vorne",
+   "trizeps"
+  ],
+  "secondary": [
+   "schulter-seite",
+   "bauch-gerade"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "handstand-wand": {
+  "primary": [
+   "schulter-vorne"
+  ],
+  "secondary": [
+   "trizeps",
+   "bauch-gerade",
+   "nacken-trapez"
+  ],
+  "art": "stabilisation",
+  "geaendert": false
+ },
+ "handstand-wand-brust": {
+  "primary": [
+   "schulter-vorne"
+  ],
+  "secondary": [
+   "trizeps",
+   "bauch-gerade",
+   "unterarme"
+  ],
+  "art": "stabilisation",
+  "geaendert": false
+ },
+ "handstand-frei": {
+  "primary": [
+   "schulter-vorne"
+  ],
+  "secondary": [
+   "trizeps",
+   "bauch-gerade",
+   "unterarme"
+  ],
+  "art": "stabilisation",
+  "geaendert": false
+ },
+ "planche-lean": {
+  "primary": [
+   "schulter-vorne"
+  ],
+  "secondary": [
+   "brust",
+   "trizeps",
+   "bauch-gerade",
+   "unterarme"
+  ],
+  "art": "stabilisation",
+  "geaendert": false
+ },
+ "planche-gehockt": {
+  "primary": [
+   "schulter-vorne"
+  ],
+  "secondary": [
+   "brust",
+   "trizeps",
+   "bauch-gerade"
+  ],
+  "art": "stabilisation",
+  "geaendert": false
+ },
+ "kraehe": {
+  "primary": [
+   "schulter-vorne",
+   "bauch-gerade"
+  ],
+  "secondary": [
+   "trizeps",
+   "unterarme"
+  ],
+  "art": "stabilisation",
+  "geaendert": false
+ },
+ "kh-seitheben": {
+  "primary": [
+   "schulter-seite"
+  ],
+  "secondary": [
+   "schulter-vorne",
+   "nacken-trapez"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kh-seitheben-sitzend": {
+  "primary": [
+   "schulter-seite"
+  ],
+  "secondary": [
+   "schulter-vorne"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kh-seitheben-weggelehnt": {
+  "primary": [
+   "schulter-seite"
+  ],
+  "secondary": [
+   "schulter-vorne"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kabel-seitheben": {
+  "primary": [
+   "schulter-seite"
+  ],
+  "secondary": [
+   "schulter-vorne"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "seitheben-maschine": {
+  "primary": [
+   "schulter-seite"
+  ],
+  "secondary": [
+   "schulter-vorne"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "band-seitheben": {
+  "primary": [
+   "schulter-seite"
+  ],
+  "secondary": [
+   "schulter-vorne"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "seitheben-isometrisch-wand": {
+  "primary": [
+   "schulter-seite"
+  ],
+  "secondary": [
+   "nacken-trapez"
+  ],
+  "art": "stabilisation",
+  "geaendert": true,
+  "grund": "Isometrie: Nacken als Mitspieler ergänzt"
+ },
+ "kh-lu-heben": {
+  "primary": [
+   "schulter-seite",
+   "schulter-vorne"
+  ],
+  "secondary": [
+   "nacken-trapez"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kh-scaption": {
+  "primary": [
+   "schulter-vorne",
+   "schulter-seite"
+  ],
+  "secondary": [
+   "oberer-ruecken",
+   "saegemuskel"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kh-frontheben": {
+  "primary": [
+   "schulter-vorne"
+  ],
+  "secondary": [
+   "schulter-seite",
+   "brust"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kabel-frontheben": {
+  "primary": [
+   "schulter-vorne"
+  ],
+  "secondary": [
+   "schulter-seite"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "band-frontheben": {
+  "primary": [
+   "schulter-vorne"
+  ],
+  "secondary": [
+   "schulter-seite"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "scheiben-frontheben": {
+  "primary": [
+   "schulter-vorne"
+  ],
+  "secondary": [
+   "schulter-seite"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kh-reverse-fly": {
+  "primary": [
+   "schulter-hinten"
+  ],
+  "secondary": [
+   "oberer-ruecken",
+   "nacken-trapez"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kh-reverse-fly-schraegbank": {
+  "primary": [
+   "schulter-hinten"
+  ],
+  "secondary": [
+   "oberer-ruecken"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "reverse-butterfly": {
+  "primary": [
+   "schulter-hinten"
+  ],
+  "secondary": [
+   "oberer-ruecken"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kabel-reverse-fly": {
+  "primary": [
+   "schulter-hinten"
+  ],
+  "secondary": [
+   "oberer-ruecken"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "band-reverse-fly": {
+  "primary": [
+   "schulter-hinten"
+  ],
+  "secondary": [
+   "oberer-ruecken"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "band-pull-apart": {
+  "primary": [
+   "schulter-hinten",
+   "oberer-ruecken"
+  ],
+  "secondary": [
+   "nacken-trapez"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "face-pull": {
+  "primary": [
+   "schulter-hinten",
+   "oberer-ruecken"
+  ],
+  "secondary": [
+   "nacken-trapez",
+   "bizeps",
+   "rotatorenmanschette-aussen"
+  ],
+  "art": "kraft",
+  "geaendert": true,
+  "grund": "Face Pull: Außenrotatoren der Rotatorenmanschette arbeiten mit"
+ },
+ "band-face-pull": {
+  "primary": [
+   "schulter-hinten",
+   "oberer-ruecken"
+  ],
+  "secondary": [
+   "nacken-trapez",
+   "bizeps",
+   "rotatorenmanschette-aussen"
+  ],
+  "art": "kraft",
+  "geaendert": true,
+  "grund": "Face Pull: Außenrotatoren der Rotatorenmanschette arbeiten mit"
+ },
+ "trx-face-pull": {
+  "primary": [
+   "schulter-hinten",
+   "oberer-ruecken"
+  ],
+  "secondary": [
+   "nacken-trapez",
+   "bizeps",
+   "rotatorenmanschette-aussen"
+  ],
+  "art": "kraft",
+  "geaendert": true,
+  "grund": "Face Pull: Außenrotatoren der Rotatorenmanschette arbeiten mit"
+ },
+ "kh-y-heben-schraegbank": {
+  "primary": [
+   "schulter-seite",
+   "oberer-ruecken"
+  ],
+  "secondary": [
+   "schulter-hinten",
+   "nacken-trapez"
+  ],
+  "art": "kraft",
+  "geaendert": true,
+  "grund": "Y-Heben: unterer Trapez (oberer Rücken) trägt die Bewegung, nicht der Nacken"
+ },
+ "kabel-y-heben": {
+  "primary": [
+   "schulter-seite",
+   "oberer-ruecken"
+  ],
+  "secondary": [
+   "schulter-hinten",
+   "nacken-trapez"
+  ],
+  "art": "kraft",
+  "geaendert": true,
+  "grund": "Y-Heben: unterer Trapez (oberer Rücken) trägt die Bewegung, nicht der Nacken"
+ },
+ "trx-y-heben": {
+  "primary": [
+   "schulter-seite",
+   "oberer-ruecken"
+  ],
+  "secondary": [
+   "schulter-hinten",
+   "nacken-trapez"
+  ],
+  "art": "kraft",
+  "geaendert": true,
+  "grund": "Y-Heben: unterer Trapez (oberer Rücken) trägt die Bewegung, nicht der Nacken"
+ },
+ "ytw-heben": {
+  "primary": [
+   "schulter-hinten",
+   "oberer-ruecken"
+  ],
+  "secondary": [
+   "nacken-trapez",
+   "unterer-ruecken"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kh-aufrechtes-rudern": {
+  "primary": [
+   "schulter-seite",
+   "nacken-trapez"
+  ],
+  "secondary": [
+   "bizeps",
+   "schulter-vorne"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "lh-aufrechtes-rudern": {
+  "primary": [
+   "schulter-seite",
+   "nacken-trapez"
+  ],
+  "secondary": [
+   "bizeps"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kabel-aufrechtes-rudern": {
+  "primary": [
+   "schulter-seite",
+   "nacken-trapez"
+  ],
+  "secondary": [
+   "bizeps"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "band-aufrechtes-rudern": {
+  "primary": [
+   "schulter-seite",
+   "nacken-trapez"
+  ],
+  "secondary": [
+   "bizeps"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kh-aussenrotation-seitlage": {
+  "primary": [
+   "rotatorenmanschette-aussen",
+   "schulter-hinten"
+  ],
+  "secondary": [
+   "oberer-ruecken"
+  ],
+  "art": "kraft",
+  "geaendert": true,
+  "grund": "Außenrotation: Außenrotatoren der Rotatorenmanschette (Infraspinatus/Teres minor) sind Hauptmuskel, hintere Schulter und Rückenmitte helfen"
+ },
+ "kabel-aussenrotation": {
+  "primary": [
+   "rotatorenmanschette-aussen",
+   "schulter-hinten"
+  ],
+  "secondary": [
+   "oberer-ruecken"
+  ],
+  "art": "kraft",
+  "geaendert": true,
+  "grund": "Außenrotation: Außenrotatoren der Rotatorenmanschette (Infraspinatus/Teres minor) sind Hauptmuskel, hintere Schulter und Rückenmitte helfen"
+ },
+ "band-aussenrotation": {
+  "primary": [
+   "rotatorenmanschette-aussen",
+   "schulter-hinten"
+  ],
+  "secondary": [
+   "oberer-ruecken"
+  ],
+  "art": "kraft",
+  "geaendert": true,
+  "grund": "Außenrotation: Außenrotatoren der Rotatorenmanschette (Infraspinatus/Teres minor) sind Hauptmuskel, hintere Schulter und Rückenmitte helfen"
+ },
+ "kh-cuban-press": {
+  "primary": [
+   "rotatorenmanschette-aussen",
+   "schulter-hinten"
+  ],
+  "secondary": [
+   "oberer-ruecken",
+   "schulter-seite",
+   "schulter-vorne"
+  ],
+  "art": "kraft",
+  "geaendert": true,
+  "grund": "Cuban Press: Außenrotatoren der Rotatorenmanschette sind Hauptarbeit"
+ },
+ "kabel-innenrotation": {
+  "primary": [
+   "rotatorenmanschette-innen",
+   "schulter-vorne"
+  ],
+  "secondary": [
+   "brust",
+   "latissimus"
+  ],
+  "art": "kraft",
+  "geaendert": true,
+  "grund": "Innenrotation: Subscapularis (Rotatorenmanschette innen) ist Hauptmuskel, Brust/Latissimus als Synergisten"
+ },
+ "band-innenrotation": {
+  "primary": [
+   "rotatorenmanschette-innen",
+   "schulter-vorne"
+  ],
+  "secondary": [
+   "brust",
+   "latissimus"
+  ],
+  "art": "kraft",
+  "geaendert": true,
+  "grund": "Innenrotation: Subscapularis (Rotatorenmanschette innen) ist Hauptmuskel, Brust/Latissimus als Synergisten"
+ },
+ "kb-halo": {
+  "primary": [
+   "schulter-vorne",
+   "schulter-seite"
+  ],
+  "secondary": [
+   "schulter-hinten",
+   "nacken-trapez",
+   "bauch-gerade"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kh-shrugs": {
+  "primary": [
+   "nacken-trapez"
+  ],
+  "secondary": [
+   "unterarme"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "lh-shrugs": {
+  "primary": [
+   "nacken-trapez"
+  ],
+  "secondary": [
+   "unterarme"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "trap-bar-shrugs": {
+  "primary": [
+   "nacken-trapez"
+  ],
+  "secondary": [
+   "unterarme"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kabel-shrugs": {
+  "primary": [
+   "nacken-trapez"
+  ],
+  "secondary": [
+   "unterarme"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "band-shrugs": {
+  "primary": [
+   "nacken-trapez"
+  ],
+  "secondary": [
+   "unterarme"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "scapula-liegestuetz": {
+  "primary": [
+   "saegemuskel"
+  ],
+  "secondary": [
+   "schulter-vorne",
+   "brust"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "band-serratus-punch": {
+  "primary": [
+   "saegemuskel"
+  ],
+  "secondary": [
+   "schulter-vorne"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kh-serratus-punch": {
+  "primary": [
+   "saegemuskel"
+  ],
+  "secondary": [
+   "schulter-vorne",
+   "brust"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "wand-gleiten": {
+  "primary": [
+   "saegemuskel"
+  ],
+  "secondary": [
+   "schulter-vorne",
+   "oberer-ruecken"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "nacken-isometrie": {
+  "primary": [
+   "nacken-trapez"
+  ],
+  "secondary": [
+   "halsbeuger"
+  ],
+  "art": "stabilisation",
+  "geaendert": true,
+  "grund": "Nackenisometrie nach vorn: Halsbeuger arbeiten mit"
+ },
+ "kh-curl": {
+  "primary": [
+   "bizeps"
+  ],
+  "secondary": [
+   "unterarme"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kh-curl-abwechselnd": {
+  "primary": [
+   "bizeps"
+  ],
+  "secondary": [
+   "unterarme"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "hammercurl": {
+  "primary": [
+   "bizeps",
+   "unterarme"
+  ],
+  "secondary": [],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kh-hammercurl-kreuz": {
+  "primary": [
+   "bizeps",
+   "unterarme"
+  ],
+  "secondary": [],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kh-curl-schraegbank": {
+  "primary": [
+   "bizeps"
+  ],
+  "secondary": [
+   "unterarme"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "konzentrationscurl": {
+  "primary": [
+   "bizeps"
+  ],
+  "secondary": [
+   "unterarme"
+  ],
+  "art": "kraft",
+  "geaendert": true,
+  "grund": "Curl-Familie: Unterarm als Synergist einheitlich"
+ },
+ "spider-curl": {
+  "primary": [
+   "bizeps"
+  ],
+  "secondary": [
+   "unterarme"
+  ],
+  "art": "kraft",
+  "geaendert": true,
+  "grund": "Curl-Familie: Unterarm als Synergist einheitlich"
+ },
+ "zottman-curl": {
+  "primary": [
+   "bizeps",
+   "unterarme"
+  ],
+  "secondary": [],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kh-scottcurl": {
+  "primary": [
+   "bizeps"
+  ],
+  "secondary": [
+   "unterarme"
+  ],
+  "art": "kraft",
+  "geaendert": true,
+  "grund": "Curl-Familie: Unterarm als Synergist einheitlich"
+ },
+ "kh-scottcurl-schraegbank": {
+  "primary": [
+   "bizeps"
+  ],
+  "secondary": [
+   "unterarme"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "sz-curl": {
+  "primary": [
+   "bizeps"
+  ],
+  "secondary": [
+   "unterarme"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "lh-curl": {
+  "primary": [
+   "bizeps"
+  ],
+  "secondary": [
+   "unterarme"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "lh-drag-curl": {
+  "primary": [
+   "bizeps"
+  ],
+  "secondary": [
+   "unterarme"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "sz-scottcurl": {
+  "primary": [
+   "bizeps"
+  ],
+  "secondary": [
+   "unterarme"
+  ],
+  "art": "kraft",
+  "geaendert": true,
+  "grund": "Curl-Familie: Unterarm als Synergist einheitlich"
+ },
+ "kabel-scottcurl": {
+  "primary": [
+   "bizeps"
+  ],
+  "secondary": [
+   "unterarme"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kabel-curl": {
+  "primary": [
+   "bizeps"
+  ],
+  "secondary": [
+   "unterarme"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kabel-curl-einarmig": {
+  "primary": [
+   "bizeps"
+  ],
+  "secondary": [
+   "unterarme"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kabel-curl-ueberkopf": {
+  "primary": [
+   "bizeps"
+  ],
+  "secondary": [
+   "unterarme"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "bayesian-curl": {
+  "primary": [
+   "bizeps"
+  ],
+  "secondary": [
+   "unterarme"
+  ],
+  "art": "kraft",
+  "geaendert": true,
+  "grund": "Curl-Familie: Unterarm als Synergist einheitlich"
+ },
+ "kabel-hammercurl-seil": {
+  "primary": [
+   "bizeps",
+   "unterarme"
+  ],
+  "secondary": [],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "bizeps-maschine": {
+  "primary": [
+   "bizeps"
+  ],
+  "secondary": [
+   "unterarme"
+  ],
+  "art": "kraft",
+  "geaendert": true,
+  "grund": "Curl-Familie: Unterarm als Synergist einheitlich"
+ },
+ "kb-curl": {
+  "primary": [
+   "bizeps"
+  ],
+  "secondary": [
+   "unterarme"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kb-curl-einarmig": {
+  "primary": [
+   "bizeps"
+  ],
+  "secondary": [
+   "unterarme"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "band-curl": {
+  "primary": [
+   "bizeps"
+  ],
+  "secondary": [
+   "unterarme"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "band-hammercurl": {
+  "primary": [
+   "bizeps",
+   "unterarme"
+  ],
+  "secondary": [],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "trx-bizepscurl": {
+  "primary": [
+   "bizeps"
+  ],
+  "secondary": [
+   "unterarme",
+   "bauch-gerade"
+  ],
+  "art": "kraft",
+  "geaendert": true,
+  "grund": "Curl-Familie: Unterarm ergänzt"
+ },
+ "ringe-bizepscurl": {
+  "primary": [
+   "bizeps"
+  ],
+  "secondary": [
+   "unterarme",
+   "bauch-gerade"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "bizepscurl-tisch": {
+  "primary": [
+   "bizeps"
+  ],
+  "secondary": [
+   "unterarme",
+   "bauch-gerade"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "bizepscurl-handtuch": {
+  "primary": [
+   "bizeps"
+  ],
+  "secondary": [
+   "unterarme"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "bizepscurl-selbstwiderstand": {
+  "primary": [
+   "bizeps"
+  ],
+  "secondary": [
+   "unterarme"
+  ],
+  "art": "kraft",
+  "geaendert": true,
+  "grund": "Unterarm statt Trizeps (Trizeps ist hier nur Gegenspieler)"
+ },
+ "liegestuetz-diamant": {
+  "primary": [
+   "trizeps",
+   "brust"
+  ],
+  "secondary": [
+   "schulter-vorne"
+  ],
+  "art": "kraft",
+  "geaendert": true,
+  "grund": "Diamant-Liegestütz: Brust bleibt Hauptmuskel (Familie), Trizeps zuerst"
+ },
+ "trizeps-strecken-koerpergewicht": {
+  "primary": [
+   "trizeps"
+  ],
+  "secondary": [
+   "bauch-gerade"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "dips-boden": {
+  "primary": [
+   "trizeps"
+  ],
+  "secondary": [
+   "schulter-vorne"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "dips-bank": {
+  "primary": [
+   "trizeps"
+  ],
+  "secondary": [
+   "schulter-vorne",
+   "brust"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "dips-trizeps": {
+  "primary": [
+   "trizeps"
+  ],
+  "secondary": [
+   "brust",
+   "schulter-vorne"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "dips-negativ": {
+  "primary": [
+   "trizeps",
+   "brust"
+  ],
+  "secondary": [
+   "schulter-vorne"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "dips-stuetz-halten": {
+  "primary": [
+   "trizeps"
+  ],
+  "secondary": [
+   "schulter-vorne",
+   "brust",
+   "nacken-trapez"
+  ],
+  "art": "stabilisation",
+  "geaendert": false
+ },
+ "ringe-stuetz": {
+  "primary": [
+   "trizeps"
+  ],
+  "secondary": [
+   "schulter-vorne",
+   "brust",
+   "bauch-gerade"
+  ],
+  "art": "stabilisation",
+  "geaendert": false
+ },
+ "dips-maschine": {
+  "primary": [
+   "trizeps"
+  ],
+  "secondary": [
+   "brust",
+   "schulter-vorne"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kh-kickback": {
+  "primary": [
+   "trizeps"
+  ],
+  "secondary": [],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kabel-kickback": {
+  "primary": [
+   "trizeps"
+  ],
+  "secondary": [],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "band-trizeps-kickback": {
+  "primary": [
+   "trizeps"
+  ],
+  "secondary": [
+   "schulter-hinten"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kh-trizeps-ueberkopf": {
+  "primary": [
+   "trizeps"
+  ],
+  "secondary": [],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kh-trizeps-ueberkopf-einarmig": {
+  "primary": [
+   "trizeps"
+  ],
+  "secondary": [],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kb-trizeps-ueberkopf": {
+  "primary": [
+   "trizeps"
+  ],
+  "secondary": [],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "sz-trizeps-ueberkopf": {
+  "primary": [
+   "trizeps"
+  ],
+  "secondary": [],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kabel-trizeps-ueberkopf": {
+  "primary": [
+   "trizeps"
+  ],
+  "secondary": [],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "band-trizeps-ueberkopf": {
+  "primary": [
+   "trizeps"
+  ],
+  "secondary": [],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kh-french-press": {
+  "primary": [
+   "trizeps"
+  ],
+  "secondary": [],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "sz-french-press": {
+  "primary": [
+   "trizeps"
+  ],
+  "secondary": [],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "lh-french-press": {
+  "primary": [
+   "trizeps"
+  ],
+  "secondary": [],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "tate-press": {
+  "primary": [
+   "trizeps"
+  ],
+  "secondary": [],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "jm-press": {
+  "primary": [
+   "trizeps"
+  ],
+  "secondary": [
+   "brust",
+   "schulter-vorne"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "trx-trizepsstrecken": {
+  "primary": [
+   "trizeps"
+  ],
+  "secondary": [
+   "bauch-gerade"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kh-bankdruecken-eng": {
+  "primary": [
+   "trizeps",
+   "brust"
+  ],
+  "secondary": [
+   "schulter-vorne"
+  ],
+  "art": "kraft",
+  "geaendert": true,
+  "grund": "Enger Griff: Trizeps und Brust beide Hauptmuskel"
+ },
+ "lh-bankdruecken-eng": {
+  "primary": [
+   "trizeps",
+   "brust"
+  ],
+  "secondary": [
+   "schulter-vorne"
+  ],
+  "art": "kraft",
+  "geaendert": true,
+  "grund": "Enger Griff: Trizeps und Brust beide Hauptmuskel"
+ },
+ "mp-bankdruecken-eng": {
+  "primary": [
+   "trizeps",
+   "brust"
+  ],
+  "secondary": [
+   "schulter-vorne"
+  ],
+  "art": "kraft",
+  "geaendert": true,
+  "grund": "Enger Griff: Trizeps und Brust beide Hauptmuskel"
+ },
+ "kabel-trizeps-stange": {
+  "primary": [
+   "trizeps"
+  ],
+  "secondary": [],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kabel-trizeps-seil": {
+  "primary": [
+   "trizeps"
+  ],
+  "secondary": [],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kabel-trizeps-einarmig": {
+  "primary": [
+   "trizeps"
+  ],
+  "secondary": [],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kabel-trizeps-untergriff": {
+  "primary": [
+   "trizeps"
+  ],
+  "secondary": [
+   "unterarme"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kabel-trizeps-kreuz": {
+  "primary": [
+   "trizeps"
+  ],
+  "secondary": [],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "band-trizepsdruecken": {
+  "primary": [
+   "trizeps"
+  ],
+  "secondary": [],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "trizeps-maschine": {
+  "primary": [
+   "trizeps"
+  ],
+  "secondary": [],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kh-handgelenk-curl": {
+  "primary": [
+   "unterarme"
+  ],
+  "secondary": [],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "lh-handgelenk-curl": {
+  "primary": [
+   "unterarme"
+  ],
+  "secondary": [],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "band-handgelenk-curl": {
+  "primary": [
+   "unterarme"
+  ],
+  "secondary": [],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kh-handgelenk-strecken": {
+  "primary": [
+   "unterarme"
+  ],
+  "secondary": [],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "lh-handgelenk-strecken": {
+  "primary": [
+   "unterarme"
+  ],
+  "secondary": [],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kh-reverse-curl": {
+  "primary": [
+   "unterarme",
+   "bizeps"
+  ],
+  "secondary": [],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "sz-reverse-curl": {
+  "primary": [
+   "unterarme",
+   "bizeps"
+  ],
+  "secondary": [],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "lh-reverse-curl": {
+  "primary": [
+   "unterarme",
+   "bizeps"
+  ],
+  "secondary": [],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kh-unterarm-rotation": {
+  "primary": [
+   "unterarme"
+  ],
+  "secondary": [],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "dead-hang": {
+  "primary": [
+   "unterarme"
+  ],
+  "secondary": [
+   "latissimus",
+   "oberer-ruecken"
+  ],
+  "art": "stabilisation",
+  "geaendert": false
+ },
+ "handtuch-haengen": {
+  "primary": [
+   "unterarme"
+  ],
+  "secondary": [
+   "latissimus",
+   "bizeps"
+  ],
+  "art": "stabilisation",
+  "geaendert": false
+ },
+ "unterarmroller": {
+  "primary": [
+   "unterarme"
+  ],
+  "secondary": [
+   "schulter-vorne"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kb-bottoms-up-halten": {
+  "primary": [
+   "unterarme"
+  ],
+  "secondary": [
+   "schulter-vorne",
+   "schulter-hinten"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "hantelscheibe-pinch": {
+  "primary": [
+   "unterarme"
+  ],
+  "secondary": [],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "handtrainer": {
+  "primary": [
+   "unterarme"
+  ],
+  "secondary": [],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "isometrischer-handgriff": {
+  "primary": [
+   "unterarme"
+  ],
+  "secondary": [],
+  "art": "stabilisation",
+  "geaendert": false
+ },
+ "handtuch-auswringen": {
+  "primary": [
+   "unterarme"
+  ],
+  "secondary": [],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "faustschluss": {
+  "primary": [
+   "unterarme"
+  ],
+  "secondary": [],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "band-fingerstrecken": {
+  "primary": [
+   "unterarme"
+  ],
+  "secondary": [],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "fingerliegestuetz": {
+  "primary": [
+   "unterarme",
+   "brust"
+  ],
+  "secondary": [
+   "trizeps",
+   "schulter-vorne"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "plank": {
+  "primary": [
+   "bauch-gerade"
+  ],
+  "secondary": [
+   "bauch-seitlich",
+   "schulter-vorne",
+   "gesaess"
+  ],
+  "art": "stabilisation",
+  "geaendert": false
+ },
+ "plank-hoch": {
+  "primary": [
+   "bauch-gerade"
+  ],
+  "secondary": [
+   "bauch-seitlich",
+   "schulter-vorne",
+   "trizeps",
+   "brust"
+  ],
+  "art": "stabilisation",
+  "geaendert": false
+ },
+ "plank-schultertippen": {
+  "primary": [
+   "bauch-gerade",
+   "bauch-seitlich"
+  ],
+  "secondary": [
+   "schulter-vorne",
+   "trizeps"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "plank-zu-hund": {
+  "primary": [
+   "bauch-gerade",
+   "schulter-vorne"
+  ],
+  "secondary": [
+   "beinbeuger",
+   "trizeps"
+  ],
+  "art": "cardio",
+  "geaendert": false
+ },
+ "plank-gewicht": {
+  "primary": [
+   "bauch-gerade"
+  ],
+  "secondary": [
+   "bauch-seitlich",
+   "schulter-vorne"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "body-saw": {
+  "primary": [
+   "bauch-gerade"
+  ],
+  "secondary": [
+   "schulter-vorne",
+   "latissimus"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "seitstuetz": {
+  "primary": [
+   "bauch-seitlich"
+  ],
+  "secondary": [
+   "bauch-gerade",
+   "gesaess-seite"
+  ],
+  "art": "stabilisation",
+  "geaendert": false
+ },
+ "seitstuetz-knie": {
+  "primary": [
+   "bauch-seitlich"
+  ],
+  "secondary": [
+   "bauch-gerade",
+   "gesaess-seite"
+  ],
+  "art": "stabilisation",
+  "geaendert": false
+ },
+ "seitstuetz-hueftheben": {
+  "primary": [
+   "bauch-seitlich"
+  ],
+  "secondary": [
+   "bauch-gerade",
+   "gesaess-seite"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "seitstuetz-rotation": {
+  "primary": [
+   "bauch-seitlich"
+  ],
+  "secondary": [
+   "schulter-vorne",
+   "oberer-ruecken"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "crunch": {
+  "primary": [
+   "bauch-gerade"
+  ],
+  "secondary": [],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "crunch-gewicht": {
+  "primary": [
+   "bauch-gerade"
+  ],
+  "secondary": [],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "crunch-reverse": {
+  "primary": [
+   "bauch-gerade"
+  ],
+  "secondary": [
+   "hueftbeuger"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "crunch-schraeg": {
+  "primary": [
+   "bauch-seitlich"
+  ],
+  "secondary": [
+   "bauch-gerade"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "fahrrad-crunch": {
+  "primary": [
+   "bauch-seitlich",
+   "bauch-gerade"
+  ],
+  "secondary": [
+   "hueftbeuger"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "knie-ellbogen-stehend": {
+  "primary": [
+   "bauch-seitlich",
+   "hueftbeuger"
+  ],
+  "secondary": [
+   "bauch-gerade"
+  ],
+  "art": "cardio",
+  "geaendert": false
+ },
+ "fersentippen": {
+  "primary": [
+   "bauch-seitlich"
+  ],
+  "secondary": [
+   "bauch-gerade"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "crunch-negativbank": {
+  "primary": [
+   "bauch-gerade"
+  ],
+  "secondary": [
+   "hueftbeuger"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "ball-crunch": {
+  "primary": [
+   "bauch-gerade"
+  ],
+  "secondary": [],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kabel-crunch": {
+  "primary": [
+   "bauch-gerade"
+  ],
+  "secondary": [],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "band-crunch-kniend": {
+  "primary": [
+   "bauch-gerade"
+  ],
+  "secondary": [
+   "bauch-seitlich"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "bauchmaschine": {
+  "primary": [
+   "bauch-gerade"
+  ],
+  "secondary": [],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "mcgill-curl-up": {
+  "primary": [
+   "bauch-gerade"
+  ],
+  "secondary": [
+   "bauch-seitlich"
+  ],
+  "art": "stabilisation",
+  "geaendert": false
+ },
+ "sit-up": {
+  "primary": [
+   "bauch-gerade"
+  ],
+  "secondary": [
+   "hueftbeuger"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "sit-up-negativbank": {
+  "primary": [
+   "bauch-gerade",
+   "hueftbeuger"
+  ],
+  "secondary": [
+   "bauch-seitlich"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "v-up": {
+  "primary": [
+   "bauch-gerade"
+  ],
+  "secondary": [
+   "hueftbeuger"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "tuck-up": {
+  "primary": [
+   "bauch-gerade",
+   "hueftbeuger"
+  ],
+  "secondary": [],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "hollow-hold": {
+  "primary": [
+   "bauch-gerade"
+  ],
+  "secondary": [
+   "hueftbeuger"
+  ],
+  "art": "stabilisation",
+  "geaendert": false
+ },
+ "hollow-hold-gehockt": {
+  "primary": [
+   "bauch-gerade"
+  ],
+  "secondary": [
+   "hueftbeuger"
+  ],
+  "art": "stabilisation",
+  "geaendert": false
+ },
+ "hollow-rock": {
+  "primary": [
+   "bauch-gerade"
+  ],
+  "secondary": [
+   "hueftbeuger"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "dead-bug": {
+  "primary": [
+   "bauch-gerade"
+  ],
+  "secondary": [
+   "hueftbeuger",
+   "bauch-seitlich"
+  ],
+  "art": "stabilisation",
+  "geaendert": false
+ },
+ "bird-dog": {
+  "primary": [
+   "bauch-gerade",
+   "unterer-ruecken"
+  ],
+  "secondary": [
+   "gesaess",
+   "schulter-hinten"
+  ],
+  "art": "stabilisation",
+  "geaendert": false
+ },
+ "beinheben-liegend": {
+  "primary": [
+   "bauch-gerade",
+   "hueftbeuger"
+  ],
+  "secondary": [],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "flutter-kicks": {
+  "primary": [
+   "bauch-gerade",
+   "hueftbeuger"
+  ],
+  "secondary": [],
+  "art": "stabilisation",
+  "geaendert": false
+ },
+ "knieheben-haengend": {
+  "primary": [
+   "bauch-gerade",
+   "hueftbeuger"
+  ],
+  "secondary": [
+   "unterarme"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "beinheben-haengend": {
+  "primary": [
+   "bauch-gerade",
+   "hueftbeuger"
+  ],
+  "secondary": [
+   "unterarme",
+   "bauch-seitlich"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "toes-to-bar": {
+  "primary": [
+   "bauch-gerade",
+   "hueftbeuger"
+  ],
+  "secondary": [
+   "latissimus",
+   "unterarme"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "knieheben-dip-station": {
+  "primary": [
+   "bauch-gerade",
+   "hueftbeuger"
+  ],
+  "secondary": [
+   "trizeps"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "scheibenwischer-liegend": {
+  "primary": [
+   "bauch-seitlich"
+  ],
+  "secondary": [
+   "bauch-gerade",
+   "hueftbeuger"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "scheibenwischer-haengend": {
+  "primary": [
+   "bauch-seitlich",
+   "bauch-gerade"
+  ],
+  "secondary": [
+   "hueftbeuger",
+   "latissimus",
+   "unterarme"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "russian-twist": {
+  "primary": [
+   "bauch-seitlich"
+  ],
+  "secondary": [
+   "bauch-gerade",
+   "hueftbeuger"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "russian-twist-gewicht": {
+  "primary": [
+   "bauch-seitlich"
+  ],
+  "secondary": [
+   "bauch-gerade",
+   "hueftbeuger"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "l-sitz": {
+  "primary": [
+   "bauch-gerade",
+   "hueftbeuger"
+  ],
+  "secondary": [
+   "trizeps",
+   "quadrizeps"
+  ],
+  "art": "stabilisation",
+  "geaendert": false
+ },
+ "l-sitz-gehockt": {
+  "primary": [
+   "bauch-gerade",
+   "hueftbeuger"
+  ],
+  "secondary": [
+   "trizeps",
+   "schulter-vorne"
+  ],
+  "art": "stabilisation",
+  "geaendert": false
+ },
+ "l-sitz-paralletten": {
+  "primary": [
+   "bauch-gerade",
+   "hueftbeuger"
+  ],
+  "secondary": [
+   "trizeps",
+   "schulter-vorne",
+   "quadrizeps"
+  ],
+  "art": "stabilisation",
+  "geaendert": false
+ },
+ "dragon-flag": {
+  "primary": [
+   "bauch-gerade"
+  ],
+  "secondary": [
+   "hueftbeuger",
+   "latissimus"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "dragon-flag-negativ": {
+  "primary": [
+   "bauch-gerade"
+  ],
+  "secondary": [
+   "hueftbeuger",
+   "latissimus"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "ab-roller-kniend": {
+  "primary": [
+   "bauch-gerade"
+  ],
+  "secondary": [
+   "latissimus",
+   "hueftbeuger",
+   "schulter-vorne"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "ab-roller-stehend": {
+  "primary": [
+   "bauch-gerade"
+  ],
+  "secondary": [
+   "latissimus",
+   "hueftbeuger",
+   "schulter-vorne"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "ball-rollout": {
+  "primary": [
+   "bauch-gerade"
+  ],
+  "secondary": [
+   "latissimus",
+   "schulter-vorne"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "stir-the-pot": {
+  "primary": [
+   "bauch-gerade",
+   "bauch-seitlich"
+  ],
+  "secondary": [
+   "schulter-vorne"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "ball-klappmesser": {
+  "primary": [
+   "bauch-gerade",
+   "hueftbeuger"
+  ],
+  "secondary": [
+   "schulter-vorne"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "slider-knieanzug": {
+  "primary": [
+   "bauch-gerade",
+   "hueftbeuger"
+  ],
+  "secondary": [
+   "schulter-vorne"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "trx-knieanzug": {
+  "primary": [
+   "bauch-gerade",
+   "hueftbeuger"
+  ],
+  "secondary": [
+   "schulter-vorne",
+   "trizeps"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "trx-pike": {
+  "primary": [
+   "bauch-gerade",
+   "hueftbeuger"
+  ],
+  "secondary": [
+   "schulter-vorne",
+   "trizeps"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "pallof-press": {
+  "primary": [
+   "bauch-seitlich"
+  ],
+  "secondary": [
+   "bauch-gerade"
+  ],
+  "art": "stabilisation",
+  "geaendert": false
+ },
+ "pallof-press-band": {
+  "primary": [
+   "bauch-seitlich"
+  ],
+  "secondary": [
+   "bauch-gerade"
+  ],
+  "art": "stabilisation",
+  "geaendert": false
+ },
+ "pallof-press-isometrisch-band": {
+  "primary": [
+   "bauch-seitlich"
+  ],
+  "secondary": [
+   "bauch-gerade"
+  ],
+  "art": "stabilisation",
+  "geaendert": false
+ },
+ "holzhacker-kabel": {
+  "primary": [
+   "bauch-seitlich"
+  ],
+  "secondary": [
+   "bauch-gerade",
+   "schulter-vorne"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "holzhacker-kabel-tief-hoch": {
+  "primary": [
+   "bauch-seitlich"
+  ],
+  "secondary": [
+   "schulter-vorne",
+   "gesaess"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "holzhacker-band": {
+  "primary": [
+   "bauch-seitlich"
+  ],
+  "secondary": [
+   "bauch-gerade",
+   "schulter-vorne"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kh-holzhacker": {
+  "primary": [
+   "bauch-seitlich"
+  ],
+  "secondary": [
+   "schulter-vorne",
+   "gesaess",
+   "quadrizeps"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kh-seitbeugen": {
+  "primary": [
+   "bauch-seitlich"
+  ],
+  "secondary": [
+   "unterer-ruecken"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kb-windmill": {
+  "primary": [
+   "bauch-seitlich"
+  ],
+  "secondary": [
+   "schulter-vorne",
+   "gesaess-seite",
+   "beinbeuger"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "rotationsmaschine": {
+  "primary": [
+   "bauch-seitlich"
+  ],
+  "secondary": [
+   "bauch-gerade"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "landmine-rotation": {
+  "primary": [
+   "bauch-seitlich"
+  ],
+  "secondary": [
+   "schulter-vorne",
+   "bauch-gerade"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "medizinball-rotationswurf": {
+  "primary": [
+   "bauch-seitlich"
+  ],
+  "secondary": [
+   "gesaess",
+   "schulter-vorne"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kb-around-the-world": {
+  "primary": [
+   "bauch-seitlich"
+  ],
+  "secondary": [
+   "bauch-gerade",
+   "unterarme",
+   "schulter-vorne"
+  ],
+  "art": "kraft",
+  "geaendert": true,
+  "grund": "Anti-Rotation: seitliche Bauchmuskeln, Unterarm nur Griff"
+ },
+ "stomach-vacuum": {
+  "primary": [
+   "bauch-tief"
+  ],
+  "secondary": [
+   "bauch-seitlich",
+   "zwerchfell",
+   "beckenboden"
+  ],
+  "art": "stabilisation",
+  "geaendert": true,
+  "grund": "Vakuum: Querer Bauchmuskel ist Hauptmuskel, Zwerchfell hebt mit; ersetzt Näherung über schräge Bauchmuskeln"
+ },
+ "zwerchfellatmung": {
+  "primary": [
+   "zwerchfell"
+  ],
+  "secondary": [
+   "bauch-tief",
+   "bauch-seitlich",
+   "beckenboden"
+  ],
+  "art": "stabilisation",
+  "geaendert": true,
+  "grund": "Zwerchfellatmung: Zwerchfell ist Hauptmuskel, querer Bauchmuskel spannt gegen"
+ },
+ "beckenboden-training": {
+  "primary": [
+   "beckenboden"
+  ],
+  "secondary": [
+   "bauch-tief"
+  ],
+  "art": "stabilisation",
+  "geaendert": true,
+  "grund": "Beckenbodentraining: querer Bauchmuskel spannt mit (ersetzt schräge Bauchmuskeln)"
+ },
+ "sitz-steh": {
+  "primary": [
+   "quadrizeps",
+   "gesaess"
+  ],
+  "secondary": [
+   "adduktoren",
+   "bauch-gerade"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "mini-kniebeuge": {
+  "primary": [
+   "quadrizeps"
+  ],
+  "secondary": [
+   "gesaess",
+   "adduktoren"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kniebeuge": {
+  "primary": [
+   "quadrizeps",
+   "gesaess"
+  ],
+  "secondary": [
+   "adduktoren",
+   "bauch-gerade"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "speed-squats": {
+  "primary": [
+   "quadrizeps",
+   "gesaess"
+  ],
+  "secondary": [
+   "adduktoren",
+   "waden"
+  ],
+  "art": "cardio",
+  "geaendert": false
+ },
+ "sumo-kniebeuge": {
+  "primary": [
+   "quadrizeps",
+   "adduktoren",
+   "gesaess"
+  ],
+  "secondary": [
+   "bauch-gerade"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kh-sumo-kniebeuge": {
+  "primary": [
+   "quadrizeps",
+   "adduktoren",
+   "gesaess"
+  ],
+  "secondary": [],
+  "art": "kraft",
+  "geaendert": true,
+  "grund": "Reihenfolge wie Sumo-Kniebeuge (Körpergewicht)"
+ },
+ "goblet-squat": {
+  "primary": [
+   "quadrizeps",
+   "gesaess"
+  ],
+  "secondary": [
+   "adduktoren",
+   "bauch-gerade"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kb-goblet-squat": {
+  "primary": [
+   "quadrizeps",
+   "gesaess"
+  ],
+  "secondary": [
+   "adduktoren",
+   "bauch-gerade"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "box-kniebeuge-kh": {
+  "primary": [
+   "quadrizeps",
+   "gesaess"
+  ],
+  "secondary": [
+   "adduktoren",
+   "bauch-gerade"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kh-kniebeuge": {
+  "primary": [
+   "quadrizeps",
+   "gesaess"
+  ],
+  "secondary": [
+   "adduktoren",
+   "unterarme"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kh-frontkniebeuge": {
+  "primary": [
+   "quadrizeps"
+  ],
+  "secondary": [
+   "gesaess",
+   "bauch-gerade",
+   "oberer-ruecken"
+  ],
+  "art": "kraft",
+  "geaendert": true,
+  "grund": "Frontkniebeuge: Quadrizeps dominant (wie Langhantel-Variante)"
+ },
+ "kb-frontkniebeuge": {
+  "primary": [
+   "quadrizeps"
+  ],
+  "secondary": [
+   "gesaess",
+   "bauch-gerade",
+   "oberer-ruecken"
+  ],
+  "art": "kraft",
+  "geaendert": true,
+  "grund": "Frontkniebeuge: Quadrizeps dominant (wie Langhantel-Variante)"
+ },
+ "band-kniebeuge": {
+  "primary": [
+   "quadrizeps",
+   "gesaess"
+  ],
+  "secondary": [
+   "adduktoren"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "trx-kniebeuge": {
+  "primary": [
+   "quadrizeps",
+   "gesaess"
+  ],
+  "secondary": [
+   "beinbeuger"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "lh-kniebeuge": {
+  "primary": [
+   "quadrizeps",
+   "gesaess"
+  ],
+  "secondary": [
+   "adduktoren",
+   "unterer-ruecken",
+   "bauch-gerade"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "lh-kniebeuge-pause": {
+  "primary": [
+   "quadrizeps",
+   "gesaess"
+  ],
+  "secondary": [
+   "adduktoren",
+   "unterer-ruecken"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "lh-box-kniebeuge": {
+  "primary": [
+   "quadrizeps",
+   "gesaess"
+  ],
+  "secondary": [
+   "beinbeuger",
+   "unterer-ruecken",
+   "adduktoren"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "zercher-kniebeuge": {
+  "primary": [
+   "quadrizeps",
+   "gesaess"
+  ],
+  "secondary": [
+   "oberer-ruecken",
+   "bizeps",
+   "bauch-gerade"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "frontkniebeuge": {
+  "primary": [
+   "quadrizeps"
+  ],
+  "secondary": [
+   "gesaess",
+   "bauch-gerade",
+   "oberer-ruecken"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "mp-kniebeuge": {
+  "primary": [
+   "quadrizeps",
+   "gesaess"
+  ],
+  "secondary": [
+   "adduktoren"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "landmine-kniebeuge": {
+  "primary": [
+   "quadrizeps",
+   "gesaess"
+  ],
+  "secondary": [
+   "bauch-gerade"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "hackenschmidt": {
+  "primary": [
+   "quadrizeps"
+  ],
+  "secondary": [
+   "gesaess",
+   "adduktoren"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "pendel-kniebeuge": {
+  "primary": [
+   "quadrizeps"
+  ],
+  "secondary": [
+   "gesaess",
+   "adduktoren"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "beinpresse": {
+  "primary": [
+   "quadrizeps",
+   "gesaess"
+  ],
+  "secondary": [
+   "adduktoren",
+   "beinbeuger"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "beinpresse-horizontal": {
+  "primary": [
+   "quadrizeps",
+   "gesaess"
+  ],
+  "secondary": [
+   "beinbeuger",
+   "adduktoren"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "beinpresse-fuesse-hoch": {
+  "primary": [
+   "quadrizeps",
+   "gesaess"
+  ],
+  "secondary": [
+   "adduktoren",
+   "beinbeuger"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "beinpresse-einbeinig": {
+  "primary": [
+   "quadrizeps",
+   "gesaess"
+  ],
+  "secondary": [
+   "adduktoren"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "band-beinpresse-liegend": {
+  "primary": [
+   "quadrizeps",
+   "gesaess"
+  ],
+  "secondary": [],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "wandsitz": {
+  "primary": [
+   "quadrizeps"
+  ],
+  "secondary": [
+   "gesaess"
+  ],
+  "art": "stabilisation",
+  "geaendert": false
+ },
+ "spanish-squat": {
+  "primary": [
+   "quadrizeps"
+  ],
+  "secondary": [
+   "gesaess"
+  ],
+  "art": "stabilisation",
+  "geaendert": false
+ },
+ "box-kniebeuge-einbeinig": {
+  "primary": [
+   "quadrizeps",
+   "gesaess"
+  ],
+  "secondary": [
+   "gesaess-seite",
+   "adduktoren"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "trx-pistol-assistiert": {
+  "primary": [
+   "quadrizeps",
+   "gesaess"
+  ],
+  "secondary": [
+   "gesaess-seite"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "skater-kniebeuge": {
+  "primary": [
+   "quadrizeps",
+   "gesaess"
+  ],
+  "secondary": [
+   "gesaess-seite",
+   "beinbeuger"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "shrimp-kniebeuge": {
+  "primary": [
+   "quadrizeps",
+   "gesaess"
+  ],
+  "secondary": [
+   "gesaess-seite"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "pistol-squat": {
+  "primary": [
+   "quadrizeps",
+   "gesaess"
+  ],
+  "secondary": [
+   "gesaess-seite",
+   "bauch-gerade",
+   "hueftbeuger"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "sissy-squat": {
+  "primary": [
+   "quadrizeps"
+  ],
+  "secondary": [
+   "hueftbeuger"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kosaken-kniebeuge": {
+  "primary": [
+   "quadrizeps",
+   "adduktoren",
+   "gesaess"
+  ],
+  "secondary": [
+   "beinbeuger"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "step-down-seitlich": {
+  "primary": [
+   "quadrizeps",
+   "gesaess-seite"
+  ],
+  "secondary": [
+   "gesaess",
+   "waden"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "step-down": {
+  "primary": [
+   "quadrizeps"
+  ],
+  "secondary": [
+   "gesaess-seite",
+   "gesaess"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "step-up": {
+  "primary": [
+   "quadrizeps",
+   "gesaess"
+  ],
+  "secondary": [
+   "beinbeuger",
+   "waden"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kh-step-up": {
+  "primary": [
+   "quadrizeps",
+   "gesaess"
+  ],
+  "secondary": [
+   "beinbeuger",
+   "unterarme"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "step-up-seitlich": {
+  "primary": [
+   "quadrizeps",
+   "gesaess-seite"
+  ],
+  "secondary": [
+   "gesaess"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "ausfallschritt": {
+  "primary": [
+   "quadrizeps",
+   "gesaess"
+  ],
+  "secondary": [
+   "adduktoren",
+   "beinbeuger"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kh-ausfallschritt-vorwaerts": {
+  "primary": [
+   "quadrizeps",
+   "gesaess"
+  ],
+  "secondary": [
+   "beinbeuger",
+   "adduktoren"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "ausfallschritt-rueckwaerts": {
+  "primary": [
+   "quadrizeps",
+   "gesaess"
+  ],
+  "secondary": [
+   "adduktoren",
+   "beinbeuger"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "ausfallschritt-wechsel-schnell": {
+  "primary": [
+   "quadrizeps",
+   "gesaess"
+  ],
+  "secondary": [
+   "adduktoren",
+   "beinbeuger"
+  ],
+  "art": "cardio",
+  "geaendert": false
+ },
+ "kh-ausfallschritt-rueckwaerts": {
+  "primary": [
+   "quadrizeps",
+   "gesaess"
+  ],
+  "secondary": [
+   "adduktoren",
+   "beinbeuger",
+   "unterarme"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kb-ausfallschritt-rueckwaerts": {
+  "primary": [
+   "quadrizeps",
+   "gesaess"
+  ],
+  "secondary": [
+   "beinbeuger",
+   "bauch-gerade"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "lh-ausfallschritt-rueckwaerts": {
+  "primary": [
+   "quadrizeps",
+   "gesaess"
+  ],
+  "secondary": [
+   "beinbeuger",
+   "adduktoren"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "landmine-ausfallschritt-rueckwaerts": {
+  "primary": [
+   "quadrizeps",
+   "gesaess"
+  ],
+  "secondary": [
+   "beinbeuger"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kh-ausfallschritt-gehend": {
+  "primary": [
+   "quadrizeps",
+   "gesaess"
+  ],
+  "secondary": [
+   "adduktoren",
+   "beinbeuger",
+   "unterarme"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "lh-ausfallschritt-gehend": {
+  "primary": [
+   "quadrizeps",
+   "gesaess"
+  ],
+  "secondary": [
+   "beinbeuger",
+   "adduktoren"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "split-squat": {
+  "primary": [
+   "quadrizeps",
+   "gesaess"
+  ],
+  "secondary": [
+   "adduktoren",
+   "beinbeuger"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kh-split-squat": {
+  "primary": [
+   "quadrizeps",
+   "gesaess"
+  ],
+  "secondary": [
+   "adduktoren",
+   "beinbeuger",
+   "unterarme"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "band-split-squat": {
+  "primary": [
+   "quadrizeps",
+   "gesaess"
+  ],
+  "secondary": [
+   "beinbeuger"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "mp-split-squat": {
+  "primary": [
+   "quadrizeps",
+   "gesaess"
+  ],
+  "secondary": [
+   "beinbeuger"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "bulgarian-split-squat": {
+  "primary": [
+   "quadrizeps",
+   "gesaess"
+  ],
+  "secondary": [
+   "adduktoren",
+   "beinbeuger"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kh-bulgarian-split-squat": {
+  "primary": [
+   "quadrizeps",
+   "gesaess"
+  ],
+  "secondary": [
+   "adduktoren",
+   "beinbeuger",
+   "unterarme"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "lh-bulgarian-split-squat": {
+  "primary": [
+   "quadrizeps",
+   "gesaess"
+  ],
+  "secondary": [
+   "beinbeuger",
+   "adduktoren"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "trx-ausfallschritt-haengend": {
+  "primary": [
+   "quadrizeps",
+   "gesaess"
+  ],
+  "secondary": [
+   "beinbeuger",
+   "gesaess-seite"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "seitlicher-ausfallschritt": {
+  "primary": [
+   "quadrizeps",
+   "adduktoren",
+   "gesaess"
+  ],
+  "secondary": [
+   "beinbeuger"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kh-ausfallschritt-seitlich": {
+  "primary": [
+   "adduktoren",
+   "quadrizeps",
+   "gesaess"
+  ],
+  "secondary": [
+   "gesaess-seite"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "sprungkniebeuge": {
+  "primary": [
+   "quadrizeps",
+   "gesaess"
+  ],
+  "secondary": [
+   "waden",
+   "bauch-gerade"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "hocksprung": {
+  "primary": [
+   "quadrizeps",
+   "gesaess"
+  ],
+  "secondary": [
+   "waden",
+   "hueftbeuger"
+  ],
+  "art": "cardio",
+  "geaendert": false
+ },
+ "box-jumps": {
+  "primary": [
+   "quadrizeps",
+   "gesaess"
+  ],
+  "secondary": [
+   "waden",
+   "beinbeuger"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "standweitsprung": {
+  "primary": [
+   "quadrizeps",
+   "gesaess"
+  ],
+  "secondary": [
+   "beinbeuger",
+   "waden"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "ausfallschritt-sprung": {
+  "primary": [
+   "quadrizeps",
+   "gesaess"
+  ],
+  "secondary": [
+   "waden",
+   "beinbeuger"
+  ],
+  "art": "cardio",
+  "geaendert": false
+ },
+ "beinstrecker": {
+  "primary": [
+   "quadrizeps"
+  ],
+  "secondary": [],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "beinstrecker-einbeinig": {
+  "primary": [
+   "quadrizeps"
+  ],
+  "secondary": [],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "band-beinstrecker-sitzend": {
+  "primary": [
+   "quadrizeps"
+  ],
+  "secondary": [],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "reverse-nordic": {
+  "primary": [
+   "quadrizeps"
+  ],
+  "secondary": [
+   "hueftbeuger",
+   "bauch-gerade"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "terminal-knee-extension": {
+  "primary": [
+   "quadrizeps"
+  ],
+  "secondary": [],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "quadrizeps-anspannen": {
+  "primary": [
+   "quadrizeps"
+  ],
+  "secondary": [],
+  "art": "stabilisation",
+  "geaendert": false
+ },
+ "beinheben-gestreckt": {
+  "primary": [
+   "quadrizeps",
+   "hueftbeuger"
+  ],
+  "secondary": [
+   "bauch-gerade"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "schlitten-ziehen-rueckwaerts": {
+  "primary": [
+   "quadrizeps"
+  ],
+  "secondary": [
+   "waden",
+   "gesaess",
+   "unterarme"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "trap-bar-kreuzheben": {
+  "primary": [
+   "quadrizeps",
+   "gesaess",
+   "beinbeuger"
+  ],
+  "secondary": [
+   "unterer-ruecken",
+   "nacken-trapez",
+   "unterarme"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "lh-rdl": {
+  "primary": [
+   "beinbeuger",
+   "gesaess"
+  ],
+  "secondary": [
+   "unterer-ruecken",
+   "unterarme"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kh-rdl": {
+  "primary": [
+   "beinbeuger",
+   "gesaess"
+  ],
+  "secondary": [
+   "unterer-ruecken",
+   "unterarme"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kb-rdl": {
+  "primary": [
+   "beinbeuger",
+   "gesaess"
+  ],
+  "secondary": [
+   "unterer-ruecken",
+   "unterarme"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "mp-rdl": {
+  "primary": [
+   "beinbeuger",
+   "gesaess"
+  ],
+  "secondary": [
+   "unterer-ruecken"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "landmine-rdl": {
+  "primary": [
+   "beinbeuger",
+   "gesaess"
+  ],
+  "secondary": [
+   "unterer-ruecken",
+   "unterarme"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "band-rdl": {
+  "primary": [
+   "beinbeuger",
+   "gesaess"
+  ],
+  "secondary": [
+   "unterer-ruecken"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kh-rdl-b-stance": {
+  "primary": [
+   "beinbeuger",
+   "gesaess"
+  ],
+  "secondary": [
+   "unterer-ruecken"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "lh-kreuzheben-gestreckt": {
+  "primary": [
+   "beinbeuger"
+  ],
+  "secondary": [
+   "gesaess",
+   "unterer-ruecken"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kh-kreuzheben-gestreckt": {
+  "primary": [
+   "beinbeuger"
+  ],
+  "secondary": [
+   "gesaess",
+   "unterer-ruecken"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "rdl-einbeinig": {
+  "primary": [
+   "beinbeuger",
+   "gesaess"
+  ],
+  "secondary": [
+   "gesaess-seite",
+   "unterer-ruecken"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kh-rdl-einbeinig": {
+  "primary": [
+   "beinbeuger",
+   "gesaess"
+  ],
+  "secondary": [
+   "gesaess-seite",
+   "unterer-ruecken"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kb-rdl-einbeinig": {
+  "primary": [
+   "beinbeuger",
+   "gesaess"
+  ],
+  "secondary": [
+   "gesaess-seite",
+   "unterer-ruecken"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "good-morning": {
+  "primary": [
+   "beinbeuger",
+   "unterer-ruecken"
+  ],
+  "secondary": [
+   "gesaess"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "band-good-morning": {
+  "primary": [
+   "beinbeuger",
+   "unterer-ruecken"
+  ],
+  "secondary": [
+   "gesaess"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "lh-good-morning": {
+  "primary": [
+   "beinbeuger",
+   "unterer-ruecken"
+  ],
+  "secondary": [
+   "gesaess"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "beinbeuger-liegend": {
+  "primary": [
+   "beinbeuger"
+  ],
+  "secondary": [
+   "waden"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "beinbeuger-sitzend": {
+  "primary": [
+   "beinbeuger"
+  ],
+  "secondary": [
+   "waden"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "beinbeuger-stehend": {
+  "primary": [
+   "beinbeuger"
+  ],
+  "secondary": [
+   "waden"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "beinbeuger-kabel-stehend": {
+  "primary": [
+   "beinbeuger"
+  ],
+  "secondary": [
+   "waden"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kh-beinbeuger": {
+  "primary": [
+   "beinbeuger"
+  ],
+  "secondary": [
+   "waden"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "band-beinbeuger": {
+  "primary": [
+   "beinbeuger"
+  ],
+  "secondary": [
+   "waden"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "ball-beinbeuger": {
+  "primary": [
+   "beinbeuger",
+   "gesaess"
+  ],
+  "secondary": [
+   "unterer-ruecken",
+   "waden"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "slider-beinbeuger": {
+  "primary": [
+   "beinbeuger",
+   "gesaess"
+  ],
+  "secondary": [
+   "waden"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "handtuch-beinbeuger": {
+  "primary": [
+   "beinbeuger",
+   "gesaess"
+  ],
+  "secondary": [
+   "waden"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "trx-beinbeuger": {
+  "primary": [
+   "beinbeuger"
+  ],
+  "secondary": [
+   "gesaess",
+   "waden"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "nordic-curl": {
+  "primary": [
+   "beinbeuger"
+  ],
+  "secondary": [
+   "gesaess",
+   "waden"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "glute-ham-raise": {
+  "primary": [
+   "beinbeuger",
+   "gesaess"
+  ],
+  "secondary": [
+   "waden",
+   "unterer-ruecken"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "adduktoren-maschine": {
+  "primary": [
+   "adduktoren"
+  ],
+  "secondary": [],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kabel-adduktion": {
+  "primary": [
+   "adduktoren"
+  ],
+  "secondary": [
+   "hueftbeuger"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "adduktion-band-stehend": {
+  "primary": [
+   "adduktoren"
+  ],
+  "secondary": [
+   "hueftbeuger"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "adduktion-seitlage": {
+  "primary": [
+   "adduktoren"
+  ],
+  "secondary": [],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "ball-adduktion": {
+  "primary": [
+   "adduktoren"
+  ],
+  "secondary": [],
+  "art": "stabilisation",
+  "geaendert": false
+ },
+ "copenhagen-plank": {
+  "primary": [
+   "adduktoren"
+  ],
+  "secondary": [
+   "bauch-seitlich",
+   "gesaess-seite"
+  ],
+  "art": "stabilisation",
+  "geaendert": false
+ },
+ "copenhagen-plank-kurz": {
+  "primary": [
+   "adduktoren"
+  ],
+  "secondary": [
+   "bauch-seitlich"
+  ],
+  "art": "stabilisation",
+  "geaendert": false
+ },
+ "band-hueftbeugung": {
+  "primary": [
+   "hueftbeuger"
+  ],
+  "secondary": [
+   "quadrizeps",
+   "bauch-gerade"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "einbeinstand": {
+  "primary": [
+   "gesaess-seite"
+  ],
+  "secondary": [
+   "waden",
+   "schienbein",
+   "bauch-seitlich"
+  ],
+  "art": "stabilisation",
+  "geaendert": false
+ },
+ "einbeinstand-instabil": {
+  "primary": [
+   "gesaess-seite",
+   "waden"
+  ],
+  "secondary": [
+   "schienbein",
+   "quadrizeps",
+   "bauch-seitlich"
+  ],
+  "art": "stabilisation",
+  "geaendert": false
+ },
+ "tandemgang": {
+  "primary": [
+   "gesaess-seite"
+  ],
+  "secondary": [
+   "waden",
+   "schienbein",
+   "bauch-seitlich"
+  ],
+  "art": "stabilisation",
+  "geaendert": false
+ },
+ "y-balance": {
+  "primary": [
+   "quadrizeps",
+   "gesaess-seite"
+  ],
+  "secondary": [
+   "gesaess",
+   "waden",
+   "bauch-seitlich"
+  ],
+  "art": "stabilisation",
+  "geaendert": false
+ },
+ "plank-rueckwaerts": {
+  "primary": [
+   "gesaess",
+   "unterer-ruecken"
+  ],
+  "secondary": [
+   "beinbeuger",
+   "trizeps",
+   "schulter-hinten"
+  ],
+  "art": "stabilisation",
+  "geaendert": false
+ },
+ "hackenschmidt-reverse": {
+  "primary": [
+   "gesaess",
+   "quadrizeps"
+  ],
+  "secondary": [
+   "beinbeuger"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "skater-sprung": {
+  "primary": [
+   "gesaess-seite",
+   "gesaess",
+   "quadrizeps"
+  ],
+  "secondary": [
+   "adduktoren",
+   "waden"
+  ],
+  "art": "cardio",
+  "geaendert": false
+ },
+ "band-kreuzheben": {
+  "primary": [
+   "gesaess",
+   "beinbeuger"
+  ],
+  "secondary": [
+   "unterer-ruecken",
+   "quadrizeps"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "curtsy-lunge": {
+  "primary": [
+   "gesaess",
+   "gesaess-seite",
+   "quadrizeps"
+  ],
+  "secondary": [
+   "adduktoren"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "skater-schritt": {
+  "primary": [
+   "gesaess-seite",
+   "gesaess"
+  ],
+  "secondary": [
+   "quadrizeps",
+   "adduktoren"
+  ],
+  "art": "cardio",
+  "geaendert": false
+ },
+ "glute-bridge": {
+  "primary": [
+   "gesaess"
+  ],
+  "secondary": [
+   "beinbeuger",
+   "unterer-ruecken"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "glute-bridge-einbeinig": {
+  "primary": [
+   "gesaess"
+  ],
+  "secondary": [
+   "beinbeuger",
+   "gesaess-seite",
+   "unterer-ruecken"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "glute-bridge-marsch": {
+  "primary": [
+   "gesaess"
+  ],
+  "secondary": [
+   "beinbeuger",
+   "bauch-gerade",
+   "gesaess-seite"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "glute-bridge-kh": {
+  "primary": [
+   "gesaess"
+  ],
+  "secondary": [
+   "beinbeuger"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "lh-glute-bridge": {
+  "primary": [
+   "gesaess"
+  ],
+  "secondary": [
+   "beinbeuger"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "glute-bridge-miniband": {
+  "primary": [
+   "gesaess",
+   "gesaess-seite"
+  ],
+  "secondary": [
+   "beinbeuger"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "band-glute-bridge": {
+  "primary": [
+   "gesaess"
+  ],
+  "secondary": [
+   "beinbeuger"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "frog-pumps": {
+  "primary": [
+   "gesaess"
+  ],
+  "secondary": [
+   "gesaess-seite",
+   "beinbeuger"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "hip-thrust": {
+  "primary": [
+   "gesaess"
+  ],
+  "secondary": [
+   "beinbeuger",
+   "quadrizeps"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "lh-hip-thrust": {
+  "primary": [
+   "gesaess"
+  ],
+  "secondary": [
+   "beinbeuger",
+   "quadrizeps",
+   "adduktoren"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kh-hip-thrust": {
+  "primary": [
+   "gesaess"
+  ],
+  "secondary": [
+   "beinbeuger",
+   "quadrizeps"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "mp-hip-thrust": {
+  "primary": [
+   "gesaess"
+  ],
+  "secondary": [
+   "beinbeuger"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "hip-thrust-einbeinig": {
+  "primary": [
+   "gesaess"
+  ],
+  "secondary": [
+   "beinbeuger",
+   "gesaess-seite"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "glute-maschine": {
+  "primary": [
+   "gesaess"
+  ],
+  "secondary": [
+   "beinbeuger"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "glute-kickback-maschine": {
+  "primary": [
+   "gesaess"
+  ],
+  "secondary": [
+   "beinbeuger"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kabel-gesaess-kickback": {
+  "primary": [
+   "gesaess"
+  ],
+  "secondary": [
+   "beinbeuger"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kabel-kickback-gebeugt": {
+  "primary": [
+   "gesaess"
+  ],
+  "secondary": [
+   "beinbeuger"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "band-kickback": {
+  "primary": [
+   "gesaess"
+  ],
+  "secondary": [
+   "beinbeuger"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kickback-stehend": {
+  "primary": [
+   "gesaess"
+  ],
+  "secondary": [
+   "beinbeuger"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "eselstritt": {
+  "primary": [
+   "gesaess"
+  ],
+  "secondary": [
+   "beinbeuger"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "beinheben-bauchlage": {
+  "primary": [
+   "gesaess"
+  ],
+  "secondary": [
+   "beinbeuger",
+   "unterer-ruecken"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "reverse-hyperextension": {
+  "primary": [
+   "gesaess"
+  ],
+  "secondary": [
+   "beinbeuger",
+   "unterer-ruecken"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "hyperextension-45-gesaess": {
+  "primary": [
+   "gesaess"
+  ],
+  "secondary": [
+   "beinbeuger",
+   "unterer-ruecken"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kabel-pull-through": {
+  "primary": [
+   "gesaess",
+   "beinbeuger"
+  ],
+  "secondary": [
+   "unterer-ruecken"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "band-pull-through": {
+  "primary": [
+   "gesaess",
+   "beinbeuger"
+  ],
+  "secondary": [
+   "unterer-ruecken"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kb-swing": {
+  "primary": [
+   "gesaess",
+   "beinbeuger"
+  ],
+  "secondary": [
+   "unterer-ruecken",
+   "bauch-gerade",
+   "schulter-vorne",
+   "unterarme"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kb-swing-einarmig": {
+  "primary": [
+   "gesaess",
+   "beinbeuger"
+  ],
+  "secondary": [
+   "unterer-ruecken",
+   "bauch-seitlich",
+   "unterarme"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kb-swing-amerikanisch": {
+  "primary": [
+   "gesaess",
+   "beinbeuger"
+  ],
+  "secondary": [
+   "schulter-vorne",
+   "unterer-ruecken"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kb-kreuzheben": {
+  "primary": [
+   "gesaess",
+   "beinbeuger"
+  ],
+  "secondary": [
+   "quadrizeps",
+   "unterer-ruecken",
+   "unterarme"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kh-kreuzheben": {
+  "primary": [
+   "gesaess",
+   "beinbeuger"
+  ],
+  "secondary": [
+   "quadrizeps",
+   "unterer-ruecken",
+   "unterarme",
+   "nacken-trapez"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kb-sumo-kreuzheben": {
+  "primary": [
+   "gesaess",
+   "adduktoren",
+   "quadrizeps"
+  ],
+  "secondary": [
+   "beinbeuger",
+   "unterer-ruecken"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kh-sumo-kreuzheben": {
+  "primary": [
+   "gesaess",
+   "adduktoren",
+   "quadrizeps"
+  ],
+  "secondary": [
+   "beinbeuger",
+   "unterer-ruecken"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "lh-sumo-kreuzheben": {
+  "primary": [
+   "gesaess",
+   "adduktoren",
+   "quadrizeps"
+  ],
+  "secondary": [
+   "beinbeuger",
+   "unterer-ruecken",
+   "unterarme"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "hip-airplane": {
+  "primary": [
+   "gesaess",
+   "gesaess-seite"
+  ],
+  "secondary": [
+   "beinbeuger",
+   "bauch-seitlich",
+   "hueftrotatoren"
+  ],
+  "art": "stabilisation",
+  "geaendert": true,
+  "grund": "Hüftaußenrotation: Hüftrotatoren arbeiten mit"
+ },
+ "clamshell": {
+  "primary": [
+   "gesaess-seite"
+  ],
+  "secondary": [
+   "gesaess",
+   "hueftrotatoren"
+  ],
+  "art": "kraft",
+  "geaendert": true,
+  "grund": "Hüftaußenrotation: Hüftrotatoren arbeiten mit"
+ },
+ "clamshell-miniband": {
+  "primary": [
+   "gesaess-seite"
+  ],
+  "secondary": [
+   "gesaess",
+   "hueftrotatoren"
+  ],
+  "art": "kraft",
+  "geaendert": true,
+  "grund": "Hüftaußenrotation: Hüftrotatoren arbeiten mit"
+ },
+ "seitstuetz-clamshell": {
+  "primary": [
+   "gesaess-seite",
+   "bauch-seitlich"
+  ],
+  "secondary": [
+   "gesaess",
+   "hueftrotatoren"
+  ],
+  "art": "kraft",
+  "geaendert": true,
+  "grund": "Hüftaußenrotation: Hüftrotatoren arbeiten mit"
+ },
+ "seitliches-beinheben": {
+  "primary": [
+   "gesaess-seite"
+  ],
+  "secondary": [
+   "gesaess"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "stehende-abduktion": {
+  "primary": [
+   "gesaess-seite"
+  ],
+  "secondary": [
+   "gesaess"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "abduktoren-maschine": {
+  "primary": [
+   "gesaess-seite"
+  ],
+  "secondary": [
+   "gesaess"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kabel-abduktion": {
+  "primary": [
+   "gesaess-seite"
+  ],
+  "secondary": [
+   "gesaess"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "miniband-abduktion-sitzend": {
+  "primary": [
+   "gesaess-seite"
+  ],
+  "secondary": [
+   "gesaess"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "fire-hydrant": {
+  "primary": [
+   "gesaess-seite"
+  ],
+  "secondary": [
+   "gesaess"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "miniband-fire-hydrant": {
+  "primary": [
+   "gesaess-seite"
+  ],
+  "secondary": [
+   "gesaess"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "miniband-seitgehen": {
+  "primary": [
+   "gesaess-seite"
+  ],
+  "secondary": [
+   "gesaess",
+   "quadrizeps"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "monster-walk": {
+  "primary": [
+   "gesaess-seite"
+  ],
+  "secondary": [
+   "gesaess",
+   "quadrizeps"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "hip-hitch": {
+  "primary": [
+   "gesaess-seite"
+  ],
+  "secondary": [
+   "bauch-seitlich"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "wadenheben": {
+  "primary": [
+   "waden"
+  ],
+  "secondary": [],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "wadenheben-einbeinig": {
+  "primary": [
+   "waden"
+  ],
+  "secondary": [],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "wadenheben-stufe": {
+  "primary": [
+   "waden"
+  ],
+  "secondary": [],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "wadenheben-exzentrisch": {
+  "primary": [
+   "waden"
+  ],
+  "secondary": [],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kh-wadenheben": {
+  "primary": [
+   "waden"
+  ],
+  "secondary": [],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kh-wadenheben-einbeinig": {
+  "primary": [
+   "waden"
+  ],
+  "secondary": [],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kb-wadenheben-einbeinig": {
+  "primary": [
+   "waden"
+  ],
+  "secondary": [],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "lh-wadenheben": {
+  "primary": [
+   "waden"
+  ],
+  "secondary": [],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "mp-wadenheben": {
+  "primary": [
+   "waden"
+  ],
+  "secondary": [],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "wadenmaschine-stehend": {
+  "primary": [
+   "waden"
+  ],
+  "secondary": [],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "beinpresse-wadendruecken": {
+  "primary": [
+   "waden"
+  ],
+  "secondary": [],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "wadenmaschine-sitzend": {
+  "primary": [
+   "waden"
+  ],
+  "secondary": [],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kh-wadenheben-sitzend": {
+  "primary": [
+   "waden"
+  ],
+  "secondary": [],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "wadenheben-gebeugt": {
+  "primary": [
+   "waden"
+  ],
+  "secondary": [],
+  "art": "kraft",
+  "geaendert": true,
+  "grund": "Soleus-Heben: Quadrizeps kein Synergist"
+ },
+ "band-wadendruecken": {
+  "primary": [
+   "waden"
+  ],
+  "secondary": [],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "zehenspitzengang": {
+  "primary": [
+   "waden"
+  ],
+  "secondary": [],
+  "art": "stabilisation",
+  "geaendert": false
+ },
+ "fersengang": {
+  "primary": [
+   "schienbein"
+  ],
+  "secondary": [],
+  "art": "stabilisation",
+  "geaendert": false
+ },
+ "tibialis-heben": {
+  "primary": [
+   "schienbein"
+  ],
+  "secondary": [],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "band-dorsalflexion": {
+  "primary": [
+   "schienbein"
+  ],
+  "secondary": [],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "band-eversion": {
+  "primary": [
+   "wadenbeinmuskeln"
+  ],
+  "secondary": [
+   "waden"
+  ],
+  "art": "kraft",
+  "geaendert": true,
+  "grund": "Eversion: Wadenbeinmuskeln (Peroneus) statt Schienbeinmuskel (Tibialis anterior ist Inversor)"
+ },
+ "band-inversion": {
+  "primary": [
+   "schienbein",
+   "waden"
+  ],
+  "secondary": [],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kurzer-fuss": {
+  "primary": [
+   "fussmuskeln"
+  ],
+  "secondary": [
+   "schienbein",
+   "waden"
+  ],
+  "art": "stabilisation",
+  "geaendert": false
+ },
+ "pogo-spruenge": {
+  "primary": [
+   "waden"
+  ],
+  "secondary": [
+   "schienbein",
+   "quadrizeps"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "burpee": {
+  "primary": [
+   "quadrizeps",
+   "brust"
+  ],
+  "secondary": [
+   "gesaess",
+   "schulter-vorne",
+   "trizeps",
+   "bauch-gerade"
+  ],
+  "art": "cardio",
+  "geaendert": true,
+  "grund": "Nebenmuskeln auf 4 gekürzt (Waden nur Sprung)"
+ },
+ "burpee-ohne-sprung": {
+  "primary": [
+   "brust",
+   "quadrizeps"
+  ],
+  "secondary": [
+   "gesaess",
+   "schulter-vorne",
+   "trizeps",
+   "bauch-gerade"
+  ],
+  "art": "cardio",
+  "geaendert": false
+ },
+ "inchworm-liegestuetz": {
+  "primary": [
+   "brust",
+   "bauch-gerade"
+  ],
+  "secondary": [
+   "beinbeuger",
+   "schulter-vorne",
+   "trizeps"
+  ],
+  "art": "cardio",
+  "geaendert": false
+ },
+ "squat-thrust": {
+  "primary": [
+   "quadrizeps",
+   "bauch-gerade"
+  ],
+  "secondary": [
+   "schulter-vorne",
+   "hueftbeuger"
+  ],
+  "art": "cardio",
+  "geaendert": false
+ },
+ "man-maker": {
+  "primary": [
+   "brust",
+   "schulter-vorne",
+   "quadrizeps"
+  ],
+  "secondary": [
+   "latissimus",
+   "trizeps",
+   "gesaess",
+   "bauch-gerade"
+  ],
+  "art": "cardio",
+  "geaendert": false
+ },
+ "devils-press": {
+  "primary": [
+   "schulter-vorne",
+   "gesaess"
+  ],
+  "secondary": [
+   "brust",
+   "trizeps",
+   "beinbeuger"
+  ],
+  "art": "cardio",
+  "geaendert": false
+ },
+ "baerengang": {
+  "primary": [
+   "bauch-gerade",
+   "schulter-vorne"
+  ],
+  "secondary": [
+   "quadrizeps",
+   "trizeps",
+   "hueftbeuger"
+  ],
+  "art": "stabilisation",
+  "geaendert": false
+ },
+ "baerengang-stelle": {
+  "primary": [
+   "bauch-gerade",
+   "schulter-vorne"
+  ],
+  "secondary": [
+   "quadrizeps",
+   "trizeps"
+  ],
+  "art": "cardio",
+  "geaendert": false
+ },
+ "bear-plank": {
+  "primary": [
+   "bauch-gerade"
+  ],
+  "secondary": [
+   "schulter-vorne",
+   "quadrizeps",
+   "trizeps"
+  ],
+  "art": "stabilisation",
+  "geaendert": false
+ },
+ "krabbengang": {
+  "primary": [
+   "trizeps",
+   "gesaess"
+  ],
+  "secondary": [
+   "schulter-hinten",
+   "bauch-gerade"
+  ],
+  "art": "stabilisation",
+  "geaendert": false
+ },
+ "farmers-walk": {
+  "primary": [
+   "unterarme",
+   "nacken-trapez"
+  ],
+  "secondary": [
+   "gesaess",
+   "bauch-gerade",
+   "bauch-seitlich",
+   "quadrizeps"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kb-farmers-walk": {
+  "primary": [
+   "unterarme",
+   "nacken-trapez"
+  ],
+  "secondary": [
+   "gesaess",
+   "bauch-gerade",
+   "bauch-seitlich"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "trap-bar-farmers-walk": {
+  "primary": [
+   "unterarme",
+   "nacken-trapez"
+  ],
+  "secondary": [
+   "gesaess",
+   "quadrizeps",
+   "bauch-gerade"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "suitcase-carry": {
+  "primary": [
+   "bauch-seitlich",
+   "unterarme"
+  ],
+  "secondary": [
+   "nacken-trapez",
+   "gesaess-seite",
+   "bauch-gerade"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kb-rack-carry": {
+  "primary": [
+   "bauch-gerade",
+   "oberer-ruecken"
+  ],
+  "secondary": [
+   "schulter-vorne",
+   "bizeps",
+   "unterarme"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kb-ueberkopf-tragen": {
+  "primary": [
+   "schulter-vorne",
+   "bauch-seitlich"
+  ],
+  "secondary": [
+   "nacken-trapez",
+   "trizeps",
+   "bauch-gerade"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "turkish-get-up": {
+  "primary": [
+   "schulter-vorne",
+   "bauch-gerade"
+  ],
+  "secondary": [
+   "bauch-seitlich",
+   "gesaess",
+   "trizeps",
+   "quadrizeps"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kb-clean": {
+  "primary": [
+   "gesaess",
+   "beinbeuger"
+  ],
+  "secondary": [
+   "unterarme",
+   "nacken-trapez",
+   "bizeps"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kb-clean-press": {
+  "primary": [
+   "schulter-vorne",
+   "gesaess"
+  ],
+  "secondary": [
+   "beinbeuger",
+   "trizeps",
+   "unterarme"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kh-clean": {
+  "primary": [
+   "gesaess",
+   "beinbeuger"
+  ],
+  "secondary": [
+   "nacken-trapez",
+   "quadrizeps",
+   "unterarme"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kh-clean-press": {
+  "primary": [
+   "schulter-vorne",
+   "gesaess"
+  ],
+  "secondary": [
+   "beinbeuger",
+   "trizeps",
+   "quadrizeps"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "lh-power-clean": {
+  "primary": [
+   "gesaess",
+   "beinbeuger",
+   "nacken-trapez"
+  ],
+  "secondary": [
+   "quadrizeps",
+   "unterer-ruecken",
+   "unterarme"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "lh-hang-power-clean": {
+  "primary": [
+   "gesaess",
+   "beinbeuger",
+   "nacken-trapez"
+  ],
+  "secondary": [
+   "quadrizeps",
+   "unterarme"
+  ],
+  "art": "kraft",
+  "geaendert": true,
+  "grund": "wie Power Clean (gleiche Familie)"
+ },
+ "kb-snatch": {
+  "primary": [
+   "gesaess",
+   "beinbeuger",
+   "schulter-vorne"
+  ],
+  "secondary": [
+   "nacken-trapez",
+   "unterarme",
+   "bauch-gerade"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kh-snatch": {
+  "primary": [
+   "gesaess",
+   "beinbeuger",
+   "schulter-vorne"
+  ],
+  "secondary": [
+   "quadrizeps",
+   "nacken-trapez"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "lh-power-snatch": {
+  "primary": [
+   "gesaess",
+   "beinbeuger",
+   "schulter-vorne"
+  ],
+  "secondary": [
+   "nacken-trapez",
+   "quadrizeps",
+   "trizeps"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kb-high-pull": {
+  "primary": [
+   "gesaess",
+   "nacken-trapez"
+  ],
+  "secondary": [
+   "beinbeuger",
+   "schulter-seite",
+   "schulter-hinten"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "kh-thruster": {
+  "primary": [
+   "quadrizeps",
+   "gesaess",
+   "schulter-vorne"
+  ],
+  "secondary": [
+   "trizeps",
+   "bauch-gerade"
+  ],
+  "art": "cardio",
+  "geaendert": true,
+  "grund": "Thruster: Gesäß ist Hauptantrieb der Kniebeuge"
+ },
+ "kb-thruster": {
+  "primary": [
+   "quadrizeps",
+   "gesaess",
+   "schulter-vorne"
+  ],
+  "secondary": [
+   "trizeps",
+   "bauch-gerade"
+  ],
+  "art": "cardio",
+  "geaendert": true,
+  "grund": "Thruster: Gesäß ist Hauptantrieb der Kniebeuge"
+ },
+ "lh-thruster": {
+  "primary": [
+   "quadrizeps",
+   "gesaess",
+   "schulter-vorne"
+  ],
+  "secondary": [
+   "trizeps",
+   "bauch-gerade"
+  ],
+  "art": "cardio",
+  "geaendert": true,
+  "grund": "Thruster: Gesäß ist Hauptantrieb der Kniebeuge"
+ },
+ "landmine-kniebeuge-press": {
+  "primary": [
+   "quadrizeps",
+   "gesaess",
+   "schulter-vorne"
+  ],
+  "secondary": [
+   "trizeps",
+   "bauch-gerade"
+  ],
+  "art": "kraft",
+  "geaendert": true,
+  "grund": "Thruster: Gesäß ist Hauptantrieb der Kniebeuge"
+ },
+ "wall-balls": {
+  "primary": [
+   "quadrizeps",
+   "gesaess",
+   "schulter-vorne"
+  ],
+  "secondary": [
+   "trizeps",
+   "bauch-gerade"
+  ],
+  "art": "cardio",
+  "geaendert": true,
+  "grund": "Thruster: Gesäß ist Hauptantrieb der Kniebeuge"
+ },
+ "medizinball-slam": {
+  "primary": [
+   "latissimus",
+   "bauch-gerade"
+  ],
+  "secondary": [
+   "schulter-vorne",
+   "trizeps",
+   "gesaess"
+  ],
+  "art": "cardio",
+  "geaendert": false
+ },
+ "schlitten-schieben": {
+  "primary": [
+   "quadrizeps",
+   "gesaess"
+  ],
+  "secondary": [
+   "waden",
+   "schulter-vorne",
+   "trizeps"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "boden-aufstehen": {
+  "primary": [
+   "quadrizeps",
+   "gesaess"
+  ],
+  "secondary": [
+   "bauch-gerade",
+   "schulter-vorne",
+   "trizeps"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "ergometer": {
+  "primary": [
+   "quadrizeps"
+  ],
+  "secondary": [
+   "gesaess",
+   "beinbeuger",
+   "waden"
+  ],
+  "art": "cardio",
+  "geaendert": false
+ },
+ "liegeergometer": {
+  "primary": [
+   "quadrizeps"
+  ],
+  "secondary": [
+   "gesaess",
+   "beinbeuger"
+  ],
+  "art": "cardio",
+  "geaendert": false
+ },
+ "air-bike": {
+  "primary": [
+   "quadrizeps",
+   "schulter-vorne"
+  ],
+  "secondary": [
+   "gesaess",
+   "latissimus",
+   "trizeps",
+   "brust"
+  ],
+  "art": "cardio",
+  "geaendert": false
+ },
+ "radfahren": {
+  "primary": [
+   "quadrizeps"
+  ],
+  "secondary": [
+   "gesaess",
+   "beinbeuger",
+   "waden"
+  ],
+  "art": "cardio",
+  "geaendert": false
+ },
+ "crosstrainer": {
+  "primary": [
+   "quadrizeps",
+   "gesaess"
+  ],
+  "secondary": [
+   "beinbeuger",
+   "waden",
+   "schulter-vorne",
+   "latissimus"
+  ],
+  "art": "cardio",
+  "geaendert": false
+ },
+ "rudergeraet": {
+  "primary": [
+   "latissimus",
+   "quadrizeps"
+  ],
+  "secondary": [
+   "gesaess",
+   "beinbeuger",
+   "oberer-ruecken",
+   "bizeps"
+  ],
+  "art": "cardio",
+  "geaendert": true,
+  "grund": "Nebenmuskeln auf 4 gekürzt"
+ },
+ "ski-ergometer": {
+  "primary": [
+   "latissimus",
+   "trizeps"
+  ],
+  "secondary": [
+   "bauch-gerade",
+   "schulter-vorne",
+   "gesaess"
+  ],
+  "art": "cardio",
+  "geaendert": false
+ },
+ "armkurbel": {
+  "primary": [
+   "schulter-vorne",
+   "latissimus"
+  ],
+  "secondary": [
+   "trizeps",
+   "bizeps",
+   "oberer-ruecken"
+  ],
+  "art": "cardio",
+  "geaendert": false
+ },
+ "laufband-gehen": {
+  "primary": [
+   "quadrizeps",
+   "gesaess"
+  ],
+  "secondary": [
+   "waden",
+   "beinbeuger"
+  ],
+  "art": "cardio",
+  "geaendert": false
+ },
+ "laufband-steigung": {
+  "primary": [
+   "gesaess",
+   "waden"
+  ],
+  "secondary": [
+   "quadrizeps",
+   "beinbeuger"
+  ],
+  "art": "cardio",
+  "geaendert": false
+ },
+ "laufband-rueckwaerts": {
+  "primary": [
+   "quadrizeps"
+  ],
+  "secondary": [
+   "waden",
+   "gesaess"
+  ],
+  "art": "cardio",
+  "geaendert": false
+ },
+ "gehen": {
+  "primary": [
+   "quadrizeps",
+   "gesaess"
+  ],
+  "secondary": [
+   "waden",
+   "beinbeuger"
+  ],
+  "art": "cardio",
+  "geaendert": false
+ },
+ "nordic-walking": {
+  "primary": [
+   "quadrizeps",
+   "gesaess",
+   "latissimus"
+  ],
+  "secondary": [
+   "waden",
+   "trizeps",
+   "schulter-vorne"
+  ],
+  "art": "cardio",
+  "geaendert": false
+ },
+ "wandern": {
+  "primary": [
+   "quadrizeps",
+   "gesaess"
+  ],
+  "secondary": [
+   "waden",
+   "beinbeuger"
+  ],
+  "art": "cardio",
+  "geaendert": false
+ },
+ "rucking": {
+  "primary": [
+   "quadrizeps",
+   "gesaess"
+  ],
+  "secondary": [
+   "waden",
+   "nacken-trapez",
+   "bauch-gerade"
+  ],
+  "art": "cardio",
+  "geaendert": false
+ },
+ "laufband-joggen": {
+  "primary": [
+   "quadrizeps",
+   "waden"
+  ],
+  "secondary": [
+   "gesaess",
+   "beinbeuger"
+  ],
+  "art": "cardio",
+  "geaendert": false
+ },
+ "joggen": {
+  "primary": [
+   "quadrizeps",
+   "waden"
+  ],
+  "secondary": [
+   "gesaess",
+   "beinbeuger"
+  ],
+  "art": "cardio",
+  "geaendert": false
+ },
+ "sprints": {
+  "primary": [
+   "quadrizeps",
+   "gesaess",
+   "beinbeuger"
+  ],
+  "secondary": [
+   "waden",
+   "hueftbeuger"
+  ],
+  "art": "cardio",
+  "geaendert": false
+ },
+ "stepper": {
+  "primary": [
+   "quadrizeps",
+   "gesaess"
+  ],
+  "secondary": [
+   "waden",
+   "beinbeuger"
+  ],
+  "art": "cardio",
+  "geaendert": false
+ },
+ "treppensteigen": {
+  "primary": [
+   "quadrizeps",
+   "gesaess"
+  ],
+  "secondary": [
+   "waden"
+  ],
+  "art": "cardio",
+  "geaendert": false
+ },
+ "schwimmen-kraul": {
+  "primary": [
+   "latissimus",
+   "schulter-vorne"
+  ],
+  "secondary": [
+   "trizeps",
+   "bauch-gerade",
+   "gesaess"
+  ],
+  "art": "cardio",
+  "geaendert": false
+ },
+ "schwimmen-ruecken": {
+  "primary": [
+   "latissimus",
+   "schulter-hinten"
+  ],
+  "secondary": [
+   "trizeps",
+   "unterer-ruecken",
+   "gesaess"
+  ],
+  "art": "cardio",
+  "geaendert": false
+ },
+ "schwimmen-brust": {
+  "primary": [
+   "brust",
+   "adduktoren",
+   "quadrizeps"
+  ],
+  "secondary": [
+   "latissimus",
+   "gesaess",
+   "schulter-vorne"
+  ],
+  "art": "cardio",
+  "geaendert": false
+ },
+ "aqua-jogging": {
+  "primary": [
+   "quadrizeps",
+   "gesaess"
+  ],
+  "secondary": [
+   "beinbeuger",
+   "hueftbeuger"
+  ],
+  "art": "cardio",
+  "geaendert": false
+ },
+ "marschieren-stelle": {
+  "primary": [
+   "hueftbeuger",
+   "quadrizeps"
+  ],
+  "secondary": [
+   "waden"
+  ],
+  "art": "cardio",
+  "geaendert": false
+ },
+ "step-jack": {
+  "primary": [
+   "schulter-seite",
+   "gesaess-seite"
+  ],
+  "secondary": [
+   "waden",
+   "quadrizeps"
+  ],
+  "art": "cardio",
+  "geaendert": false
+ },
+ "hampelmann": {
+  "primary": [
+   "schulter-seite",
+   "gesaess-seite"
+  ],
+  "secondary": [
+   "waden",
+   "quadrizeps"
+  ],
+  "art": "cardio",
+  "geaendert": true,
+  "grund": "wie Step Jack (gleiche Familie)"
+ },
+ "plank-jacks": {
+  "primary": [
+   "bauch-gerade",
+   "gesaess-seite"
+  ],
+  "secondary": [
+   "schulter-vorne"
+  ],
+  "art": "cardio",
+  "geaendert": false
+ },
+ "high-knees": {
+  "primary": [
+   "hueftbeuger",
+   "quadrizeps"
+  ],
+  "secondary": [
+   "waden",
+   "bauch-gerade"
+  ],
+  "art": "cardio",
+  "geaendert": false
+ },
+ "anfersen": {
+  "primary": [
+   "beinbeuger"
+  ],
+  "secondary": [
+   "waden",
+   "quadrizeps"
+  ],
+  "art": "cardio",
+  "geaendert": false
+ },
+ "a-skips": {
+  "primary": [
+   "hueftbeuger",
+   "waden"
+  ],
+  "secondary": [
+   "quadrizeps"
+  ],
+  "art": "cardio",
+  "geaendert": false
+ },
+ "seitwaerts-shuffle": {
+  "primary": [
+   "gesaess-seite",
+   "quadrizeps"
+  ],
+  "secondary": [
+   "adduktoren",
+   "waden"
+  ],
+  "art": "cardio",
+  "geaendert": false
+ },
+ "seilspringen": {
+  "primary": [
+   "waden"
+  ],
+  "secondary": [
+   "quadrizeps",
+   "schulter-vorne"
+  ],
+  "art": "cardio",
+  "geaendert": false
+ },
+ "double-unders": {
+  "primary": [
+   "waden"
+  ],
+  "secondary": [
+   "quadrizeps",
+   "schulter-vorne",
+   "unterarme"
+  ],
+  "art": "cardio",
+  "geaendert": false
+ },
+ "bergsteiger": {
+  "primary": [
+   "bauch-gerade",
+   "hueftbeuger"
+  ],
+  "secondary": [
+   "schulter-vorne",
+   "quadrizeps"
+  ],
+  "art": "cardio",
+  "geaendert": false
+ },
+ "bergsteiger-kreuz": {
+  "primary": [
+   "bauch-seitlich",
+   "hueftbeuger"
+  ],
+  "secondary": [
+   "schulter-vorne",
+   "bauch-gerade"
+  ],
+  "art": "cardio",
+  "geaendert": false
+ },
+ "schattenboxen": {
+  "primary": [
+   "schulter-vorne",
+   "bauch-seitlich"
+  ],
+  "secondary": [
+   "trizeps",
+   "bauch-gerade"
+  ],
+  "art": "cardio",
+  "geaendert": false
+ },
+ "schattenboxen-kniebeuge": {
+  "primary": [
+   "schulter-vorne",
+   "quadrizeps"
+  ],
+  "secondary": [
+   "bauch-seitlich",
+   "gesaess"
+  ],
+  "art": "cardio",
+  "geaendert": false
+ },
+ "boxsack": {
+  "primary": [
+   "schulter-vorne",
+   "bauch-seitlich"
+  ],
+  "secondary": [
+   "trizeps",
+   "brust",
+   "waden"
+  ],
+  "art": "cardio",
+  "geaendert": false
+ },
+ "battle-ropes": {
+  "primary": [
+   "schulter-vorne",
+   "unterarme"
+  ],
+  "secondary": [
+   "bauch-gerade",
+   "trizeps",
+   "bizeps"
+  ],
+  "art": "cardio",
+  "geaendert": false
+ },
+ "tanz-workout": {
+  "primary": [
+   "quadrizeps",
+   "gesaess"
+  ],
+  "secondary": [
+   "waden",
+   "schulter-vorne"
+  ],
+  "art": "cardio",
+  "geaendert": false
+ },
+ "katze-kuh": {
+  "primary": [
+   "unterer-ruecken"
+  ],
+  "secondary": [
+   "oberer-ruecken",
+   "bauch-gerade"
+  ],
+  "art": "dehnung",
+  "geaendert": false
+ },
+ "kindhaltung": {
+  "primary": [
+   "unterer-ruecken",
+   "latissimus"
+  ],
+  "secondary": [
+   "gesaess"
+  ],
+  "art": "dehnung",
+  "geaendert": false
+ },
+ "kobra": {
+  "primary": [
+   "bauch-gerade"
+  ],
+  "secondary": [
+   "hueftbeuger"
+  ],
+  "art": "dehnung",
+  "geaendert": false
+ },
+ "sphinx": {
+  "primary": [
+   "bauch-gerade"
+  ],
+  "secondary": [
+   "hueftbeuger"
+  ],
+  "art": "dehnung",
+  "geaendert": false
+ },
+ "heraufschauender-hund": {
+  "primary": [
+   "bauch-gerade",
+   "hueftbeuger"
+  ],
+  "secondary": [
+   "brust",
+   "unterer-ruecken"
+  ],
+  "art": "dehnung",
+  "geaendert": false
+ },
+ "herabschauender-hund": {
+  "primary": [
+   "beinbeuger",
+   "waden"
+  ],
+  "secondary": [
+   "latissimus",
+   "schulter-vorne"
+  ],
+  "art": "dehnung",
+  "geaendert": false
+ },
+ "sonnengruss": {
+  "primary": [
+   "beinbeuger",
+   "hueftbeuger"
+  ],
+  "secondary": [
+   "schulter-vorne",
+   "brust",
+   "bauch-gerade"
+  ],
+  "art": "dehnung",
+  "geaendert": false
+ },
+ "open-book": {
+  "primary": [
+   "brust",
+   "bauch-seitlich"
+  ],
+  "secondary": [
+   "oberer-ruecken"
+  ],
+  "art": "dehnung",
+  "geaendert": true,
+  "grund": "Dehnung: gedehnt werden Brust und seitliche Rumpfmuskeln"
+ },
+ "thread-the-needle": {
+  "primary": [
+   "oberer-ruecken",
+   "schulter-hinten"
+  ],
+  "secondary": [
+   "bauch-seitlich"
+  ],
+  "art": "dehnung",
+  "geaendert": true,
+  "grund": "Dehnung: hintere Schulter und oberer Rücken"
+ },
+ "bws-streckung-rolle": {
+  "primary": [
+   "oberer-ruecken"
+  ],
+  "secondary": [
+   "brust",
+   "bauch-gerade"
+  ],
+  "art": "dehnung",
+  "geaendert": false
+ },
+ "weltbeste-dehnung": {
+  "primary": [
+   "hueftbeuger",
+   "beinbeuger"
+  ],
+  "secondary": [
+   "adduktoren",
+   "oberer-ruecken",
+   "gesaess"
+  ],
+  "art": "dehnung",
+  "geaendert": false
+ },
+ "ausfallschritt-rotation": {
+  "primary": [
+   "hueftbeuger",
+   "bauch-seitlich"
+  ],
+  "secondary": [
+   "quadrizeps",
+   "gesaess"
+  ],
+  "art": "dehnung",
+  "geaendert": false
+ },
+ "skorpion": {
+  "primary": [
+   "hueftbeuger",
+   "bauch-seitlich"
+  ],
+  "secondary": [
+   "brust",
+   "unterer-ruecken"
+  ],
+  "art": "dehnung",
+  "geaendert": false
+ },
+ "hueftbeuger-dehnung-kniend": {
+  "primary": [
+   "hueftbeuger"
+  ],
+  "secondary": [
+   "quadrizeps"
+  ],
+  "art": "dehnung",
+  "geaendert": false
+ },
+ "hueftbeuger-dehnung-stehend": {
+  "primary": [
+   "hueftbeuger"
+  ],
+  "secondary": [
+   "quadrizeps"
+  ],
+  "art": "dehnung",
+  "geaendert": false
+ },
+ "couch-stretch": {
+  "primary": [
+   "hueftbeuger",
+   "quadrizeps"
+  ],
+  "secondary": [],
+  "art": "dehnung",
+  "geaendert": false
+ },
+ "quadrizeps-dehnung-stehend": {
+  "primary": [
+   "quadrizeps"
+  ],
+  "secondary": [
+   "hueftbeuger"
+  ],
+  "art": "dehnung",
+  "geaendert": false
+ },
+ "beinbeuger-dehnung-band": {
+  "primary": [
+   "beinbeuger"
+  ],
+  "secondary": [
+   "waden"
+  ],
+  "art": "dehnung",
+  "geaendert": false
+ },
+ "beinbeuger-dehnung-stehend": {
+  "primary": [
+   "beinbeuger"
+  ],
+  "secondary": [
+   "waden"
+  ],
+  "art": "dehnung",
+  "geaendert": false
+ },
+ "vorbeuge-sitzend": {
+  "primary": [
+   "beinbeuger"
+  ],
+  "secondary": [
+   "unterer-ruecken",
+   "waden"
+  ],
+  "art": "dehnung",
+  "geaendert": false
+ },
+ "waden-dehnung-wand": {
+  "primary": [
+   "waden"
+  ],
+  "secondary": [],
+  "art": "dehnung",
+  "geaendert": false
+ },
+ "soleus-dehnung": {
+  "primary": [
+   "waden"
+  ],
+  "secondary": [],
+  "art": "dehnung",
+  "geaendert": false
+ },
+ "sprunggelenk-mobilisation": {
+  "primary": [
+   "waden"
+  ],
+  "secondary": [
+   "schienbein"
+  ],
+  "art": "dehnung",
+  "geaendert": false
+ },
+ "fusskreisen": {
+  "primary": [
+   "schienbein",
+   "waden"
+  ],
+  "secondary": [
+   "wadenbeinmuskeln"
+  ],
+  "art": "dehnung",
+  "geaendert": true,
+  "grund": "Fußkreisen: Wadenbeinmuskeln bewegen den Fuß nach außen"
+ },
+ "fuss-alphabet": {
+  "primary": [
+   "schienbein"
+  ],
+  "secondary": [
+   "waden"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "figur-vier-dehnung": {
+  "primary": [
+   "gesaess",
+   "hueftrotatoren"
+  ],
+  "secondary": [
+   "gesaess-seite"
+  ],
+  "art": "dehnung",
+  "geaendert": true,
+  "grund": "Dehnung der tiefen Hüftrotatoren (Piriformis) neben dem Gesäß; Familie gesaess-dehnung einheitlich"
+ },
+ "gesaess-dehnung-sitzend": {
+  "primary": [
+   "gesaess",
+   "hueftrotatoren"
+  ],
+  "secondary": [
+   "gesaess-seite"
+  ],
+  "art": "dehnung",
+  "geaendert": true,
+  "grund": "Dehnung der tiefen Hüftrotatoren (Piriformis) neben dem Gesäß; Familie gesaess-dehnung einheitlich"
+ },
+ "taube": {
+  "primary": [
+   "gesaess",
+   "hueftrotatoren"
+  ],
+  "secondary": [
+   "gesaess-seite"
+  ],
+  "art": "dehnung",
+  "geaendert": true,
+  "grund": "Dehnung der tiefen Hüftrotatoren (Piriformis) neben dem Gesäß; Familie gesaess-dehnung einheitlich"
+ },
+ "schmetterling": {
+  "primary": [
+   "adduktoren"
+  ],
+  "secondary": [],
+  "art": "dehnung",
+  "geaendert": false
+ },
+ "froschdehnung": {
+  "primary": [
+   "adduktoren"
+  ],
+  "secondary": [
+   "gesaess"
+  ],
+  "art": "dehnung",
+  "geaendert": false
+ },
+ "adduktoren-dehnung-seitlich": {
+  "primary": [
+   "adduktoren"
+  ],
+  "secondary": [
+   "beinbeuger"
+  ],
+  "art": "dehnung",
+  "geaendert": false
+ },
+ "tiefe-hocke": {
+  "primary": [
+   "adduktoren",
+   "gesaess"
+  ],
+  "secondary": [
+   "waden",
+   "unterer-ruecken"
+  ],
+  "art": "dehnung",
+  "geaendert": false
+ },
+ "90-90-hueftwechsel": {
+  "primary": [
+   "gesaess",
+   "hueftrotatoren"
+  ],
+  "secondary": [
+   "gesaess-seite",
+   "adduktoren",
+   "hueftbeuger"
+  ],
+  "art": "dehnung",
+  "geaendert": true,
+  "grund": "Hüftwechsel: Außen-/Innenrotation, Hüftrotatoren und Gesäß werden gedehnt"
+ },
+ "hueft-cars": {
+  "primary": [
+   "gesaess",
+   "hueftbeuger"
+  ],
+  "secondary": [
+   "gesaess-seite",
+   "adduktoren",
+   "hueftrotatoren"
+  ],
+  "art": "dehnung",
+  "geaendert": true,
+  "grund": "Hüftaußenrotation: Hüftrotatoren arbeiten mit"
+ },
+ "hueftkreisen": {
+  "primary": [
+   "hueftbeuger"
+  ],
+  "secondary": [
+   "gesaess-seite",
+   "unterer-ruecken"
+  ],
+  "art": "dehnung",
+  "geaendert": false
+ },
+ "knie-zur-brust": {
+  "primary": [
+   "unterer-ruecken",
+   "gesaess"
+  ],
+  "secondary": [],
+  "art": "dehnung",
+  "geaendert": false
+ },
+ "knie-umarmen-gehend": {
+  "primary": [
+   "gesaess"
+  ],
+  "secondary": [
+   "hueftbeuger"
+  ],
+  "art": "dehnung",
+  "geaendert": false
+ },
+ "drehdehnung-liegend": {
+  "primary": [
+   "unterer-ruecken",
+   "bauch-seitlich"
+  ],
+  "secondary": [
+   "gesaess"
+  ],
+  "art": "dehnung",
+  "geaendert": false
+ },
+ "seitdehnung-stehend": {
+  "primary": [
+   "latissimus",
+   "bauch-seitlich"
+  ],
+  "secondary": [],
+  "art": "dehnung",
+  "geaendert": false
+ },
+ "rumpfdrehen-stehend": {
+  "primary": [
+   "bauch-seitlich"
+  ],
+  "secondary": [
+   "oberer-ruecken"
+  ],
+  "art": "dehnung",
+  "geaendert": false
+ },
+ "beinpendel": {
+  "primary": [
+   "hueftbeuger",
+   "beinbeuger"
+  ],
+  "secondary": [
+   "gesaess"
+  ],
+  "art": "dehnung",
+  "geaendert": false
+ },
+ "beinpendel-seitlich": {
+  "primary": [
+   "adduktoren",
+   "gesaess-seite"
+  ],
+  "secondary": [],
+  "art": "dehnung",
+  "geaendert": false
+ },
+ "frankenstein-walk": {
+  "primary": [
+   "beinbeuger"
+  ],
+  "secondary": [
+   "hueftbeuger"
+  ],
+  "art": "dehnung",
+  "geaendert": false
+ },
+ "inchworm": {
+  "primary": [
+   "beinbeuger",
+   "schulter-vorne"
+  ],
+  "secondary": [
+   "bauch-gerade",
+   "trizeps"
+  ],
+  "art": "dehnung",
+  "geaendert": false
+ },
+ "jefferson-curl": {
+  "primary": [
+   "unterer-ruecken",
+   "beinbeuger"
+  ],
+  "secondary": [],
+  "art": "dehnung",
+  "geaendert": false
+ },
+ "fersen-rutschen": {
+  "primary": [
+   "beinbeuger"
+  ],
+  "secondary": [
+   "quadrizeps"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "knie-streckung-passiv": {
+  "primary": [
+   "beinbeuger"
+  ],
+  "secondary": [
+   "waden"
+  ],
+  "art": "stabilisation",
+  "geaendert": false
+ },
+ "ischias-nervengleiten": {
+  "primary": [
+   "beinbeuger"
+  ],
+  "secondary": [
+   "unterer-ruecken",
+   "waden"
+  ],
+  "art": "kraft",
+  "geaendert": false
+ },
+ "brustdehnung-tuer": {
+  "primary": [
+   "brust"
+  ],
+  "secondary": [
+   "schulter-vorne"
+  ],
+  "art": "dehnung",
+  "geaendert": false
+ },
+ "massageball-brust": {
+  "primary": [
+   "brust"
+  ],
+  "secondary": [
+   "schulter-vorne"
+  ],
+  "art": "dehnung",
+  "geaendert": false
+ },
+ "lat-dehnung-stehend": {
+  "primary": [
+   "latissimus"
+  ],
+  "secondary": [
+   "saegemuskel"
+  ],
+  "art": "dehnung",
+  "geaendert": false
+ },
+ "schulter-querzug": {
+  "primary": [
+   "schulter-hinten"
+  ],
+  "secondary": [
+   "oberer-ruecken"
+  ],
+  "art": "dehnung",
+  "geaendert": false
+ },
+ "sleeper-stretch": {
+  "primary": [
+   "schulter-hinten",
+   "rotatorenmanschette-aussen"
+  ],
+  "secondary": [],
+  "art": "dehnung",
+  "geaendert": true,
+  "grund": "Dehnung: hintere Schulter und Außenrotatoren der Rotatorenmanschette werden gedehnt"
+ },
+ "trizeps-dehnung": {
+  "primary": [
+   "trizeps"
+  ],
+  "secondary": [
+   "latissimus"
+  ],
+  "art": "dehnung",
+  "geaendert": false
+ },
+ "bizeps-dehnung-wand": {
+  "primary": [
+   "bizeps"
+  ],
+  "secondary": [
+   "brust",
+   "schulter-vorne"
+  ],
+  "art": "dehnung",
+  "geaendert": false
+ },
+ "handgelenk-dehnung": {
+  "primary": [
+   "unterarme"
+  ],
+  "secondary": [],
+  "art": "dehnung",
+  "geaendert": false
+ },
+ "schulter-dislokation": {
+  "primary": [
+   "brust",
+   "schulter-vorne"
+  ],
+  "secondary": [
+   "schulter-hinten",
+   "oberer-ruecken"
+  ],
+  "art": "dehnung",
+  "geaendert": true,
+  "grund": "Dehnung/Mobilität: Brust und vordere Schulter werden gedehnt"
+ },
+ "schulter-cars": {
+  "primary": [
+   "schulter-vorne",
+   "schulter-seite",
+   "schulter-hinten"
+  ],
+  "secondary": [
+   "oberer-ruecken"
+  ],
+  "art": "dehnung",
+  "geaendert": false
+ },
+ "armkreisen": {
+  "primary": [
+   "schulter-vorne",
+   "schulter-seite",
+   "schulter-hinten"
+  ],
+  "secondary": [],
+  "art": "dehnung",
+  "geaendert": false
+ },
+ "wand-engel": {
+  "primary": [
+   "oberer-ruecken",
+   "schulter-hinten"
+  ],
+  "secondary": [
+   "nacken-trapez"
+  ],
+  "art": "dehnung",
+  "geaendert": false
+ },
+ "codman-pendel": {
+  "primary": [
+   "schulter-vorne",
+   "schulter-hinten"
+  ],
+  "secondary": [
+   "schulter-seite"
+  ],
+  "art": "stabilisation",
+  "geaendert": false
+ },
+ "nacken-dehnung": {
+  "primary": [
+   "nacken-trapez"
+  ],
+  "secondary": [],
+  "art": "dehnung",
+  "geaendert": false
+ },
+ "kinn-einziehen": {
+  "primary": [
+   "halsbeuger",
+   "nacken-trapez"
+  ],
+  "secondary": [
+   "oberer-ruecken"
+  ],
+  "art": "kraft",
+  "geaendert": true,
+  "grund": "Kinn einziehen: tiefe Halsbeuger arbeiten, Nackenstrecker werden gedehnt (nicht oberer Trapez als Hauptmuskel)"
+ },
+ "foam-roller-ruecken": {
+  "primary": [
+   "oberer-ruecken"
+  ],
+  "secondary": [
+   "latissimus"
+  ],
+  "art": "dehnung",
+  "geaendert": false
+ },
+ "foam-roller-oberschenkel": {
+  "primary": [
+   "quadrizeps"
+  ],
+  "secondary": [],
+  "art": "dehnung",
+  "geaendert": false
+ },
+ "foam-roller-beinbeuger": {
+  "primary": [
+   "beinbeuger"
+  ],
+  "secondary": [],
+  "art": "dehnung",
+  "geaendert": false
+ },
+ "foam-roller-gesaess": {
+  "primary": [
+   "gesaess"
+  ],
+  "secondary": [
+   "gesaess-seite"
+  ],
+  "art": "dehnung",
+  "geaendert": false
+ },
+ "foam-roller-adduktoren": {
+  "primary": [
+   "adduktoren"
+  ],
+  "secondary": [],
+  "art": "dehnung",
+  "geaendert": false
+ },
+ "foam-roller-latissimus": {
+  "primary": [
+   "latissimus"
+  ],
+  "secondary": [],
+  "art": "dehnung",
+  "geaendert": false
+ },
+ "foam-roller-waden": {
+  "primary": [
+   "waden"
+  ],
+  "secondary": [],
+  "art": "dehnung",
+  "geaendert": false
+ },
+ "massageball-fuss": {
+  "primary": [
+   "fussmuskeln"
+  ],
+  "secondary": [],
+  "art": "dehnung",
+  "geaendert": false
+ }
+}

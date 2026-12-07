@@ -1,0 +1,1506 @@
+{
+ "schema_version": "0.2-entwurf",
+ "beschreibung": "Fasttag-Rezepte (Entwurf, Opus-Review 07.12.2026). Eigene Texte. Allergene nach EU-LMIV Anhang II aus den Zutaten abgeleitet (allergene_moeglich = je nach Produkt, Etikett prüfen). Nährwerte = Summe aus data/nutrition/zutaten_basis.json (Werte je 100 g, Näherung, noch nicht gegen BLS 4.0 verifiziert). Keine Diagnose, keine Therapie.",
+ "fasttag_richtwert_kcal": 500,
+ "rezepte": [
+  {
+   "id": "quark-beeren-bowl",
+   "titel": "Quark-Beeren-Bowl",
+   "kategorie": "fruehstueck",
+   "portionen": 1,
+   "zeit_min": 5,
+   "tags": [
+    "vegetarisch",
+    "ohne-kochen"
+   ],
+   "fasttag_geeignet": true,
+   "allergene": [
+    "milch"
+   ],
+   "allergene_moeglich": [],
+   "zutaten": [
+    {
+     "lebensmittel_id": "mager_quark",
+     "menge_g": 200,
+     "anzeige": "200 g Magerquark"
+    },
+    {
+     "lebensmittel_id": "himbeeren",
+     "menge_g": 80,
+     "anzeige": "80 g Himbeeren"
+    },
+    {
+     "lebensmittel_id": "leinsamen",
+     "menge_g": 5,
+     "anzeige": "1 TL geschrotete Leinsamen"
+    }
+   ],
+   "schritte": [
+    "Quark in eine Schale geben und glatt rühren.",
+    "Himbeeren darauf verteilen, Leinsamen darüberstreuen.",
+    "Bei Bedarf mit Zimt oder Süßstoff abschmecken."
+   ],
+   "tipp": "TK-Himbeeren vorher kurz durcherhitzen (z. B. im Topf aufkochen) und abkühlen lassen – das BfR rät dazu bei TK-Beeren, die nicht gegart gegessen werden. Mit Joghurt statt Quark wird es cremiger, hat aber weniger Eiweiß.",
+   "naehrwerte_je_portion": {
+    "kcal": 190,
+    "protein_g": 25.9,
+    "fett_g": 2.9,
+    "kh_g": 11.9,
+    "ballaststoffe_g": 5.1
+   },
+   "protein_kcal_anteil_pct": 55,
+   "nur_geschmack_zusaetze": "Salz, Pfeffer, Kräuter, Gewürze, Zitronensaft und Süßstoff sind nicht eingerechnet (praktisch 0 kcal)."
+  },
+  {
+   "id": "skyr-apfel-zimt",
+   "titel": "Skyr mit Apfel und Zimt",
+   "kategorie": "fruehstueck",
+   "portionen": 1,
+   "zeit_min": 7,
+   "tags": [
+    "vegetarisch",
+    "ohne-kochen"
+   ],
+   "fasttag_geeignet": true,
+   "allergene": [
+    "gluten",
+    "milch"
+   ],
+   "allergene_moeglich": [],
+   "zutaten": [
+    {
+     "lebensmittel_id": "skyr",
+     "menge_g": 200,
+     "anzeige": "200 g Skyr"
+    },
+    {
+     "lebensmittel_id": "apfel",
+     "menge_g": 100,
+     "anzeige": "2/3 Apfel, gerieben"
+    },
+    {
+     "lebensmittel_id": "haferflocken",
+     "menge_g": 20,
+     "anzeige": "2 EL Haferflocken"
+    }
+   ],
+   "schritte": [
+    "Apfel waschen und grob raspeln.",
+    "Skyr mit Apfel und Haferflocken verrühren.",
+    "Mit reichlich Zimt bestäuben, kurz durchziehen lassen."
+   ],
+   "tipp": "Haferflocken weglassen spart etwa 75 kcal.",
+   "naehrwerte_je_portion": {
+    "kcal": 254,
+    "protein_g": 25.0,
+    "fett_g": 2.2,
+    "kh_g": 31.3,
+    "ballaststoffe_g": 4.0
+   },
+   "protein_kcal_anteil_pct": 39,
+   "nur_geschmack_zusaetze": "Salz, Pfeffer, Kräuter, Gewürze, Zitronensaft und Süßstoff sind nicht eingerechnet (praktisch 0 kcal)."
+  },
+  {
+   "id": "kakao-quark",
+   "titel": "Kakao-Quark",
+   "kategorie": "fruehstueck",
+   "portionen": 1,
+   "zeit_min": 3,
+   "tags": [
+    "vegetarisch",
+    "ohne-kochen"
+   ],
+   "fasttag_geeignet": true,
+   "allergene": [
+    "milch"
+   ],
+   "allergene_moeglich": [],
+   "zutaten": [
+    {
+     "lebensmittel_id": "mager_quark",
+     "menge_g": 200,
+     "anzeige": "200 g Magerquark"
+    },
+    {
+     "lebensmittel_id": "kakao",
+     "menge_g": 5,
+     "anzeige": "1 TL Backkakao"
+    },
+    {
+     "lebensmittel_id": "milch_15",
+     "menge_g": 30,
+     "anzeige": "3 EL Milch"
+    }
+   ],
+   "schritte": [
+    "Kakao mit der Milch glatt rühren.",
+    "Quark unterheben, bis eine gleichmäßige Creme entsteht.",
+    "Nach Geschmack mit Süßstoff oder Vanille abrunden."
+   ],
+   "tipp": "Sättigt als Snack am späten Nachmittag.",
+   "naehrwerte_je_portion": {
+    "kcal": 163,
+    "protein_g": 26.1,
+    "fett_g": 1.6,
+    "kh_g": 10.0,
+    "ballaststoffe_g": 1.7
+   },
+   "protein_kcal_anteil_pct": 64,
+   "nur_geschmack_zusaetze": "Salz, Pfeffer, Kräuter, Gewürze, Zitronensaft und Süßstoff sind nicht eingerechnet (praktisch 0 kcal)."
+  },
+  {
+   "id": "ruehrei-spinat",
+   "titel": "Rührei mit Spinat",
+   "kategorie": "fruehstueck",
+   "portionen": 1,
+   "zeit_min": 10,
+   "tags": [
+    "vegetarisch",
+    "glutenfrei"
+   ],
+   "fasttag_geeignet": true,
+   "allergene": [
+    "ei"
+   ],
+   "allergene_moeglich": [],
+   "zutaten": [
+    {
+     "lebensmittel_id": "ei",
+     "menge_g": 100,
+     "anzeige": "2 Eier (Größe M)"
+    },
+    {
+     "lebensmittel_id": "spinat",
+     "menge_g": 100,
+     "anzeige": "100 g Blattspinat"
+    },
+    {
+     "lebensmittel_id": "zwiebel",
+     "menge_g": 20,
+     "anzeige": "1/4 Zwiebel"
+    },
+    {
+     "lebensmittel_id": "olivenoel",
+     "menge_g": 3,
+     "anzeige": "3 g Öl (gut ½ TL)"
+    }
+   ],
+   "schritte": [
+    "Zwiebel fein würfeln und im Öl glasig dünsten.",
+    "Spinat dazugeben und zusammenfallen lassen.",
+    "Eier verquirlen, darübergießen und unter Rühren stocken lassen.",
+    "Mit Salz, Pfeffer und Muskat würzen."
+   ],
+   "tipp": "TK-Spinat vorher auftauen und ausdrücken.",
+   "naehrwerte_je_portion": {
+    "kcal": 193,
+    "protein_g": 15.6,
+    "fett_g": 12.8,
+    "kh_g": 2.3,
+    "ballaststoffe_g": 2.9
+   },
+   "protein_kcal_anteil_pct": 32,
+   "nur_geschmack_zusaetze": "Salz, Pfeffer, Kräuter, Gewürze, Zitronensaft und Süßstoff sind nicht eingerechnet (praktisch 0 kcal)."
+  },
+  {
+   "id": "pilz-omelett",
+   "titel": "Pilz-Omelett",
+   "kategorie": "fruehstueck",
+   "portionen": 1,
+   "zeit_min": 12,
+   "tags": [
+    "vegetarisch",
+    "glutenfrei"
+   ],
+   "fasttag_geeignet": true,
+   "allergene": [
+    "ei"
+   ],
+   "allergene_moeglich": [],
+   "zutaten": [
+    {
+     "lebensmittel_id": "ei",
+     "menge_g": 100,
+     "anzeige": "2 Eier (Größe M)"
+    },
+    {
+     "lebensmittel_id": "champignons",
+     "menge_g": 100,
+     "anzeige": "100 g Champignons"
+    },
+    {
+     "lebensmittel_id": "olivenoel",
+     "menge_g": 3,
+     "anzeige": "3 g Öl (gut ½ TL)"
+    }
+   ],
+   "schritte": [
+    "Champignons in Scheiben schneiden und im Öl anbraten, bis das Wasser verdampft ist.",
+    "Eier verquirlen, würzen und über die Pilze gießen.",
+    "Bei kleiner Hitze stocken lassen, zusammenklappen."
+   ],
+   "tipp": "Eine Handvoll Petersilie bringt Frische ohne Kalorien.",
+   "naehrwerte_je_portion": {
+    "kcal": 182,
+    "protein_g": 15.4,
+    "fett_g": 12.6,
+    "kh_g": 1.3,
+    "ballaststoffe_g": 1.9
+   },
+   "protein_kcal_anteil_pct": 34,
+   "nur_geschmack_zusaetze": "Salz, Pfeffer, Kräuter, Gewürze, Zitronensaft und Süßstoff sind nicht eingerechnet (praktisch 0 kcal)."
+  },
+  {
+   "id": "huettenkaese-teller",
+   "titel": "Hüttenkäse-Gemüse-Teller",
+   "kategorie": "fruehstueck",
+   "portionen": 1,
+   "zeit_min": 8,
+   "tags": [
+    "vegetarisch",
+    "ohne-kochen"
+   ],
+   "fasttag_geeignet": true,
+   "allergene": [
+    "gluten",
+    "milch"
+   ],
+   "allergene_moeglich": [],
+   "zutaten": [
+    {
+     "lebensmittel_id": "huettenkaese",
+     "menge_g": 150,
+     "anzeige": "150 g Hüttenkäse"
+    },
+    {
+     "lebensmittel_id": "gurke",
+     "menge_g": 100,
+     "anzeige": "1/3 Gurke"
+    },
+    {
+     "lebensmittel_id": "tomate",
+     "menge_g": 100,
+     "anzeige": "1 Tomate"
+    },
+    {
+     "lebensmittel_id": "knaeckebrot",
+     "menge_g": 20,
+     "anzeige": "2 Scheiben Knäckebrot"
+    }
+   ],
+   "schritte": [
+    "Gurke und Tomate in Scheiben schneiden.",
+    "Hüttenkäse mit Pfeffer und Kräutern anrichten.",
+    "Knäckebrot dazu essen."
+   ],
+   "tipp": "Ohne Knäckebrot sind es rund 65 kcal weniger.",
+   "naehrwerte_je_portion": {
+    "kcal": 243,
+    "protein_g": 22.2,
+    "fett_g": 7.1,
+    "kh_g": 20.5,
+    "ballaststoffe_g": 4.5
+   },
+   "protein_kcal_anteil_pct": 37,
+   "nur_geschmack_zusaetze": "Salz, Pfeffer, Kräuter, Gewürze, Zitronensaft und Süßstoff sind nicht eingerechnet (praktisch 0 kcal)."
+  },
+  {
+   "id": "overnight-oats-light",
+   "titel": "Overnight Oats light",
+   "kategorie": "fruehstueck",
+   "portionen": 1,
+   "zeit_min": 5,
+   "tags": [
+    "vegetarisch",
+    "vorbereiten"
+   ],
+   "fasttag_geeignet": true,
+   "allergene": [
+    "gluten",
+    "milch"
+   ],
+   "allergene_moeglich": [],
+   "zutaten": [
+    {
+     "lebensmittel_id": "haferflocken",
+     "menge_g": 30,
+     "anzeige": "3 EL Haferflocken"
+    },
+    {
+     "lebensmittel_id": "skyr",
+     "menge_g": 120,
+     "anzeige": "120 g Skyr"
+    },
+    {
+     "lebensmittel_id": "milch_15",
+     "menge_g": 60,
+     "anzeige": "60 ml Milch"
+    },
+    {
+     "lebensmittel_id": "himbeeren",
+     "menge_g": 50,
+     "anzeige": "50 g Himbeeren"
+    }
+   ],
+   "schritte": [
+    "Haferflocken, Skyr und Milch in ein Glas rühren.",
+    "Über Nacht im Kühlschrank quellen lassen.",
+    "Morgens mit Himbeeren toppen."
+   ],
+   "tipp": "Am Vorabend angesetzt, ist das Frühstück morgens sofort fertig. TK-Himbeeren vorher kurz durcherhitzen (BfR-Empfehlung für TK-Beeren).",
+   "naehrwerte_je_portion": {
+    "kcal": 233,
+    "protein_g": 19.9,
+    "fett_g": 3.4,
+    "kh_g": 27.8,
+    "ballaststoffe_g": 5.3
+   },
+   "protein_kcal_anteil_pct": 34,
+   "nur_geschmack_zusaetze": "Salz, Pfeffer, Kräuter, Gewürze, Zitronensaft und Süßstoff sind nicht eingerechnet (praktisch 0 kcal)."
+  },
+  {
+   "id": "thunfisch-bohnen-salat",
+   "titel": "Thunfisch-Bohnen-Salat",
+   "kategorie": "mittag",
+   "portionen": 1,
+   "zeit_min": 10,
+   "tags": [
+    "pescetarisch",
+    "ohne-kochen",
+    "glutenfrei"
+   ],
+   "fasttag_geeignet": true,
+   "allergene": [
+    "fisch",
+    "milch",
+    "senf"
+   ],
+   "allergene_moeglich": [],
+   "zutaten": [
+    {
+     "lebensmittel_id": "thunfisch_dose",
+     "menge_g": 80,
+     "anzeige": "1 kleine Dose Thunfisch im eigenen Saft"
+    },
+    {
+     "lebensmittel_id": "kidneybohnen",
+     "menge_g": 60,
+     "anzeige": "60 g Kidneybohnen"
+    },
+    {
+     "lebensmittel_id": "gurke",
+     "menge_g": 150,
+     "anzeige": "1/2 Gurke"
+    },
+    {
+     "lebensmittel_id": "paprika",
+     "menge_g": 50,
+     "anzeige": "1/3 Paprika"
+    },
+    {
+     "lebensmittel_id": "joghurt_15",
+     "menge_g": 50,
+     "anzeige": "50 g Joghurt"
+    },
+    {
+     "lebensmittel_id": "senf",
+     "menge_g": 5,
+     "anzeige": "1 TL Senf"
+    }
+   ],
+   "schritte": [
+    "Gurke und Paprika würfeln.",
+    "Joghurt mit Senf, Salz und Pfeffer zum Dressing verrühren.",
+    "Thunfisch und Bohnen mit dem Gemüse vermengen, Dressing unterheben."
+   ],
+   "tipp": "Bohnen vorher gut abspülen.",
+   "naehrwerte_je_portion": {
+    "kcal": 212,
+    "protein_g": 27.9,
+    "fett_g": 2.5,
+    "kh_g": 16.7,
+    "ballaststoffe_g": 5.3
+   },
+   "protein_kcal_anteil_pct": 53,
+   "nur_geschmack_zusaetze": "Salz, Pfeffer, Kräuter, Gewürze, Zitronensaft und Süßstoff sind nicht eingerechnet (praktisch 0 kcal)."
+  },
+  {
+   "id": "haehnchen-gemuesepfanne",
+   "titel": "Hähnchen-Gemüse-Pfanne",
+   "kategorie": "mittag",
+   "portionen": 1,
+   "zeit_min": 20,
+   "tags": [
+    "glutenfrei-moeglich"
+   ],
+   "fasttag_geeignet": true,
+   "allergene": [
+    "gluten",
+    "soja"
+   ],
+   "allergene_moeglich": [],
+   "zutaten": [
+    {
+     "lebensmittel_id": "haehnchenbrust",
+     "menge_g": 120,
+     "anzeige": "120 g Hähnchenbrust"
+    },
+    {
+     "lebensmittel_id": "paprika",
+     "menge_g": 100,
+     "anzeige": "1 kleine Paprika"
+    },
+    {
+     "lebensmittel_id": "zucchini",
+     "menge_g": 100,
+     "anzeige": "1/2 Zucchini"
+    },
+    {
+     "lebensmittel_id": "zwiebel",
+     "menge_g": 30,
+     "anzeige": "1/2 kleine Zwiebel"
+    },
+    {
+     "lebensmittel_id": "olivenoel",
+     "menge_g": 4,
+     "anzeige": "4 g Öl (knapp 1 TL)"
+    },
+    {
+     "lebensmittel_id": "sojasauce",
+     "menge_g": 5,
+     "anzeige": "1 TL Sojasauce"
+    }
+   ],
+   "schritte": [
+    "Fleisch in Streifen schneiden, Gemüse in mundgerechte Stücke.",
+    "Öl erhitzen, Fleisch rundum anbraten, bis es innen nicht mehr rosa ist, und herausnehmen.",
+    "Zwiebel und Gemüse 5 bis 6 Minuten braten.",
+    "Fleisch zurückgeben, mit Sojasauce und Pfeffer abschmecken."
+   ],
+   "tipp": "Antihaft-Pfanne verwenden, dann reicht wenig Öl.",
+   "naehrwerte_je_portion": {
+    "kcal": 231,
+    "protein_g": 30.9,
+    "fett_g": 6.2,
+    "kh_g": 9.8,
+    "ballaststoffe_g": 3.6
+   },
+   "protein_kcal_anteil_pct": 54,
+   "nur_geschmack_zusaetze": "Salz, Pfeffer, Kräuter, Gewürze, Zitronensaft und Süßstoff sind nicht eingerechnet (praktisch 0 kcal)."
+  },
+  {
+   "id": "pute-brokkoli-pfanne",
+   "titel": "Pute mit Brokkoli und Knoblauch",
+   "kategorie": "mittag",
+   "portionen": 1,
+   "zeit_min": 20,
+   "tags": [
+    "glutenfrei-moeglich"
+   ],
+   "fasttag_geeignet": true,
+   "allergene": [
+    "gluten",
+    "soja"
+   ],
+   "allergene_moeglich": [],
+   "zutaten": [
+    {
+     "lebensmittel_id": "putenbrust",
+     "menge_g": 120,
+     "anzeige": "120 g Putenbrust"
+    },
+    {
+     "lebensmittel_id": "brokkoli",
+     "menge_g": 200,
+     "anzeige": "200 g Brokkoli"
+    },
+    {
+     "lebensmittel_id": "knoblauch",
+     "menge_g": 3,
+     "anzeige": "1 Zehe Knoblauch"
+    },
+    {
+     "lebensmittel_id": "olivenoel",
+     "menge_g": 4,
+     "anzeige": "4 g Öl (knapp 1 TL)"
+    },
+    {
+     "lebensmittel_id": "sojasauce",
+     "menge_g": 8,
+     "anzeige": "2 TL Sojasauce"
+    }
+   ],
+   "schritte": [
+    "Brokkoli in Röschen teilen und 3 Minuten in Salzwasser vorgaren.",
+    "Putenbrust in Streifen anbraten, bis sie durchgegart ist.",
+    "Knoblauch und Brokkoli zugeben, mit einem Schuss Kochwasser und Sojasauce ablöschen.",
+    "Kurz einkochen lassen."
+   ],
+   "tipp": "Sehr hohes Eiweiß-zu-Kalorien-Verhältnis.",
+   "naehrwerte_je_portion": {
+    "kcal": 239,
+    "protein_g": 37.0,
+    "fett_g": 6.0,
+    "kh_g": 6.6,
+    "ballaststoffe_g": 6.1
+   },
+   "protein_kcal_anteil_pct": 62,
+   "nur_geschmack_zusaetze": "Salz, Pfeffer, Kräuter, Gewürze, Zitronensaft und Süßstoff sind nicht eingerechnet (praktisch 0 kcal)."
+  },
+  {
+   "id": "rote-linsen-suppe",
+   "titel": "Rote-Linsen-Suppe",
+   "kategorie": "mittag",
+   "portionen": 1,
+   "zeit_min": 25,
+   "tags": [
+    "vegan",
+    "glutenfrei"
+   ],
+   "fasttag_geeignet": true,
+   "allergene": [],
+   "allergene_moeglich": [
+    "gluten",
+    "sellerie"
+   ],
+   "zutaten": [
+    {
+     "lebensmittel_id": "linsen_rot",
+     "menge_g": 40,
+     "anzeige": "40 g rote Linsen"
+    },
+    {
+     "lebensmittel_id": "karotte",
+     "menge_g": 80,
+     "anzeige": "1 Möhre"
+    },
+    {
+     "lebensmittel_id": "zwiebel",
+     "menge_g": 40,
+     "anzeige": "1/2 Zwiebel"
+    },
+    {
+     "lebensmittel_id": "dosentomaten",
+     "menge_g": 100,
+     "anzeige": "100 g stückige Tomaten"
+    },
+    {
+     "lebensmittel_id": "gemuesebruehe",
+     "menge_g": 300,
+     "anzeige": "300 ml Gemüsebrühe"
+    },
+    {
+     "lebensmittel_id": "olivenoel",
+     "menge_g": 3,
+     "anzeige": "3 g Öl (gut ½ TL)"
+    }
+   ],
+   "schritte": [
+    "Zwiebel und Möhre würfeln, im Öl anschwitzen.",
+    "Linsen, Tomaten und Brühe zugeben.",
+    "15 bis 20 Minuten köcheln, bis die Linsen zerfallen.",
+    "Mit Kreuzkümmel, Salz und Zitronensaft würzen."
+   ],
+   "tipp": "Lässt sich gut auf Vorrat kochen und einfrieren.",
+   "naehrwerte_je_portion": {
+    "kcal": 238,
+    "protein_g": 12.6,
+    "fett_g": 4.4,
+    "kh_g": 33.5,
+    "ballaststoffe_g": 8.5
+   },
+   "protein_kcal_anteil_pct": 21,
+   "nur_geschmack_zusaetze": "Salz, Pfeffer, Kräuter, Gewürze, Zitronensaft und Süßstoff sind nicht eingerechnet (praktisch 0 kcal)."
+  },
+  {
+   "id": "weisse-bohnen-tomatensuppe",
+   "titel": "Weiße-Bohnen-Tomatensuppe",
+   "kategorie": "mittag",
+   "portionen": 1,
+   "zeit_min": 20,
+   "tags": [
+    "vegan",
+    "glutenfrei"
+   ],
+   "fasttag_geeignet": true,
+   "allergene": [],
+   "allergene_moeglich": [],
+   "zutaten": [
+    {
+     "lebensmittel_id": "weisse_bohnen",
+     "menge_g": 120,
+     "anzeige": "120 g weiße Bohnen"
+    },
+    {
+     "lebensmittel_id": "dosentomaten",
+     "menge_g": 200,
+     "anzeige": "200 g stückige Tomaten"
+    },
+    {
+     "lebensmittel_id": "zwiebel",
+     "menge_g": 40,
+     "anzeige": "1/2 Zwiebel"
+    },
+    {
+     "lebensmittel_id": "knoblauch",
+     "menge_g": 3,
+     "anzeige": "1 Zehe Knoblauch"
+    },
+    {
+     "lebensmittel_id": "tomatenmark",
+     "menge_g": 10,
+     "anzeige": "2 TL Tomatenmark"
+    },
+    {
+     "lebensmittel_id": "olivenoel",
+     "menge_g": 3,
+     "anzeige": "3 g Öl (gut ½ TL)"
+    }
+   ],
+   "schritte": [
+    "Zwiebel und Knoblauch im Öl andünsten, Tomatenmark kurz mitrösten.",
+    "Tomaten und Bohnen zugeben, 10 Minuten köcheln.",
+    "Einen Teil mit dem Stabmixer pürieren.",
+    "Mit Oregano, Salz und Pfeffer abschmecken."
+   ],
+   "tipp": "Reich an Ballaststoffen – das sättigt viele gut.",
+   "naehrwerte_je_portion": {
+    "kcal": 206,
+    "protein_g": 11.3,
+    "fett_g": 4.2,
+    "kh_g": 28.0,
+    "ballaststoffe_g": 9.1
+   },
+   "protein_kcal_anteil_pct": 22,
+   "nur_geschmack_zusaetze": "Salz, Pfeffer, Kräuter, Gewürze, Zitronensaft und Süßstoff sind nicht eingerechnet (praktisch 0 kcal)."
+  },
+  {
+   "id": "garnelen-zucchini",
+   "titel": "Garnelen auf Zucchini-Spaghetti",
+   "kategorie": "abend",
+   "portionen": 1,
+   "zeit_min": 15,
+   "tags": [
+    "pescetarisch",
+    "glutenfrei"
+   ],
+   "fasttag_geeignet": true,
+   "allergene": [
+    "krebstiere"
+   ],
+   "allergene_moeglich": [],
+   "zutaten": [
+    {
+     "lebensmittel_id": "garnelen",
+     "menge_g": 120,
+     "anzeige": "120 g Garnelen"
+    },
+    {
+     "lebensmittel_id": "zucchini",
+     "menge_g": 300,
+     "anzeige": "1 große Zucchini"
+    },
+    {
+     "lebensmittel_id": "knoblauch",
+     "menge_g": 4,
+     "anzeige": "1 Zehe Knoblauch"
+    },
+    {
+     "lebensmittel_id": "tomate",
+     "menge_g": 100,
+     "anzeige": "1 Tomate"
+    },
+    {
+     "lebensmittel_id": "olivenoel",
+     "menge_g": 5,
+     "anzeige": "5 g Öl (1 TL)"
+    }
+   ],
+   "schritte": [
+    "Zucchini mit dem Sparschäler oder Spiralschneider zu Streifen schneiden.",
+    "Garnelen mit Knoblauch im Öl 2 bis 3 Minuten anbraten, bis sie rundum rosa und durchgegart sind.",
+    "Tomatenwürfel und Zucchini zugeben, 2 Minuten mitgaren.",
+    "Mit Zitrone, Salz und Pfeffer abschmecken."
+   ],
+   "tipp": "Zucchini nicht zu lange garen, sonst wird sie wässrig.",
+   "naehrwerte_je_portion": {
+    "kcal": 228,
+    "protein_g": 27.2,
+    "fett_g": 7.6,
+    "kh_g": 10.6,
+    "ballaststoffe_g": 4.6
+   },
+   "protein_kcal_anteil_pct": 48,
+   "nur_geschmack_zusaetze": "Salz, Pfeffer, Kräuter, Gewürze, Zitronensaft und Süßstoff sind nicht eingerechnet (praktisch 0 kcal)."
+  },
+  {
+   "id": "kabeljau-gemuese",
+   "titel": "Kabeljau auf Kohlrabi-Möhren-Bett",
+   "kategorie": "abend",
+   "portionen": 1,
+   "zeit_min": 25,
+   "tags": [
+    "pescetarisch",
+    "glutenfrei"
+   ],
+   "fasttag_geeignet": true,
+   "allergene": [
+    "fisch",
+    "senf"
+   ],
+   "allergene_moeglich": [],
+   "zutaten": [
+    {
+     "lebensmittel_id": "kabeljau",
+     "menge_g": 200,
+     "anzeige": "200 g Kabeljaufilet"
+    },
+    {
+     "lebensmittel_id": "kohlrabi",
+     "menge_g": 150,
+     "anzeige": "1/2 Kohlrabi"
+    },
+    {
+     "lebensmittel_id": "karotte",
+     "menge_g": 100,
+     "anzeige": "1 Möhre"
+    },
+    {
+     "lebensmittel_id": "olivenoel",
+     "menge_g": 5,
+     "anzeige": "5 g Öl (1 TL)"
+    },
+    {
+     "lebensmittel_id": "senf",
+     "menge_g": 5,
+     "anzeige": "1 TL Senf"
+    }
+   ],
+   "schritte": [
+    "Kohlrabi und Möhre in dünne Stifte schneiden, im Öl 5 Minuten dünsten.",
+    "Fisch salzen, mit Senf bestreichen und auf das Gemüse legen.",
+    "Zugedeckt 8 bis 10 Minuten bei mittlerer Hitze garen, bis der Fisch nicht mehr glasig ist."
+   ],
+   "tipp": "Tiefkühlfisch langsam im Kühlschrank auftauen.",
+   "naehrwerte_je_portion": {
+    "kcal": 276,
+    "protein_g": 39.3,
+    "fett_g": 7.0,
+    "kh_g": 12.8,
+    "ballaststoffe_g": 5.1
+   },
+   "protein_kcal_anteil_pct": 57,
+   "nur_geschmack_zusaetze": "Salz, Pfeffer, Kräuter, Gewürze, Zitronensaft und Süßstoff sind nicht eingerechnet (praktisch 0 kcal)."
+  },
+  {
+   "id": "seelachs-ofengemuese",
+   "titel": "Seelachs mit Ofengemüse",
+   "kategorie": "abend",
+   "portionen": 1,
+   "zeit_min": 30,
+   "tags": [
+    "pescetarisch",
+    "glutenfrei"
+   ],
+   "fasttag_geeignet": true,
+   "allergene": [
+    "fisch"
+   ],
+   "allergene_moeglich": [],
+   "zutaten": [
+    {
+     "lebensmittel_id": "seelachs",
+     "menge_g": 180,
+     "anzeige": "180 g Seelachsfilet"
+    },
+    {
+     "lebensmittel_id": "blumenkohl",
+     "menge_g": 200,
+     "anzeige": "200 g Blumenkohl"
+    },
+    {
+     "lebensmittel_id": "paprika",
+     "menge_g": 100,
+     "anzeige": "1 Paprika"
+    },
+    {
+     "lebensmittel_id": "olivenoel",
+     "menge_g": 5,
+     "anzeige": "5 g Öl (1 TL)"
+    }
+   ],
+   "schritte": [
+    "Ofen auf 200 °C vorheizen.",
+    "Blumenkohl und Paprika mit dem Öl mischen, 15 Minuten backen.",
+    "Fisch dazulegen und weitere 10 bis 12 Minuten garen.",
+    "Mit Zitrone und Kräutern servieren."
+   ],
+   "tipp": "Alles auf einem Blech: wenig Abwasch.",
+   "naehrwerte_je_portion": {
+    "kcal": 267,
+    "protein_g": 36.6,
+    "fett_g": 7.5,
+    "kh_g": 10.6,
+    "ballaststoffe_g": 7.8
+   },
+   "protein_kcal_anteil_pct": 55,
+   "nur_geschmack_zusaetze": "Salz, Pfeffer, Kräuter, Gewürze, Zitronensaft und Süßstoff sind nicht eingerechnet (praktisch 0 kcal)."
+  },
+  {
+   "id": "tofu-gemuese-pfanne",
+   "titel": "Tofu-Gemüse-Pfanne",
+   "kategorie": "abend",
+   "portionen": 1,
+   "zeit_min": 20,
+   "tags": [
+    "vegan"
+   ],
+   "fasttag_geeignet": true,
+   "allergene": [
+    "gluten",
+    "soja"
+   ],
+   "allergene_moeglich": [],
+   "zutaten": [
+    {
+     "lebensmittel_id": "tofu",
+     "menge_g": 150,
+     "anzeige": "150 g Tofu"
+    },
+    {
+     "lebensmittel_id": "brokkoli",
+     "menge_g": 150,
+     "anzeige": "150 g Brokkoli"
+    },
+    {
+     "lebensmittel_id": "champignons",
+     "menge_g": 100,
+     "anzeige": "100 g Champignons"
+    },
+    {
+     "lebensmittel_id": "sojasauce",
+     "menge_g": 10,
+     "anzeige": "2 TL Sojasauce"
+    },
+    {
+     "lebensmittel_id": "olivenoel",
+     "menge_g": 5,
+     "anzeige": "5 g Öl (1 TL)"
+    }
+   ],
+   "schritte": [
+    "Tofu abtropfen lassen und würfeln.",
+    "Im Öl rundum knusprig anbraten.",
+    "Pilze und Brokkoli zugeben und 6 Minuten braten.",
+    "Mit Sojasauce ablöschen."
+   ],
+   "tipp": "Tofu vorher kurz mit Küchenpapier pressen: wird knuspriger.",
+   "naehrwerte_je_portion": {
+    "kcal": 300,
+    "protein_g": 28.8,
+    "fett_g": 16.4,
+    "kh_g": 6.7,
+    "ballaststoffe_g": 7.9
+   },
+   "protein_kcal_anteil_pct": 38,
+   "nur_geschmack_zusaetze": "Salz, Pfeffer, Kräuter, Gewürze, Zitronensaft und Süßstoff sind nicht eingerechnet (praktisch 0 kcal)."
+  },
+  {
+   "id": "tofu-ruehrei",
+   "titel": "Tofu-Rührei",
+   "kategorie": "fruehstueck",
+   "portionen": 1,
+   "zeit_min": 10,
+   "tags": [
+    "vegan"
+   ],
+   "fasttag_geeignet": true,
+   "allergene": [
+    "gluten",
+    "soja"
+   ],
+   "allergene_moeglich": [],
+   "zutaten": [
+    {
+     "lebensmittel_id": "tofu",
+     "menge_g": 150,
+     "anzeige": "150 g Tofu"
+    },
+    {
+     "lebensmittel_id": "paprika",
+     "menge_g": 80,
+     "anzeige": "1/2 Paprika"
+    },
+    {
+     "lebensmittel_id": "zwiebel",
+     "menge_g": 20,
+     "anzeige": "1/4 Zwiebel"
+    },
+    {
+     "lebensmittel_id": "sojasauce",
+     "menge_g": 5,
+     "anzeige": "1 TL Sojasauce"
+    },
+    {
+     "lebensmittel_id": "olivenoel",
+     "menge_g": 4,
+     "anzeige": "4 g Öl (knapp 1 TL)"
+    }
+   ],
+   "schritte": [
+    "Tofu mit der Gabel zerbröseln.",
+    "Zwiebel und Paprika im Öl anbraten.",
+    "Tofu zugeben, 5 Minuten braten.",
+    "Mit Sojasauce, Kurkuma und Pfeffer würzen."
+   ],
+   "tipp": "Kurkuma färbt eierähnlich gelb.",
+   "naehrwerte_je_portion": {
+    "kcal": 254,
+    "protein_g": 20.9,
+    "fett_g": 14.8,
+    "kh_g": 7.6,
+    "ballaststoffe_g": 3.4
+   },
+   "protein_kcal_anteil_pct": 33,
+   "nur_geschmack_zusaetze": "Salz, Pfeffer, Kräuter, Gewürze, Zitronensaft und Süßstoff sind nicht eingerechnet (praktisch 0 kcal)."
+  },
+  {
+   "id": "kichererbsen-spinat",
+   "titel": "Kichererbsen-Spinat-Pfanne",
+   "kategorie": "mittag",
+   "portionen": 1,
+   "zeit_min": 15,
+   "tags": [
+    "vegetarisch",
+    "glutenfrei"
+   ],
+   "fasttag_geeignet": true,
+   "allergene": [
+    "milch"
+   ],
+   "allergene_moeglich": [],
+   "zutaten": [
+    {
+     "lebensmittel_id": "kichererbsen",
+     "menge_g": 120,
+     "anzeige": "120 g Kichererbsen"
+    },
+    {
+     "lebensmittel_id": "spinat",
+     "menge_g": 200,
+     "anzeige": "200 g Blattspinat"
+    },
+    {
+     "lebensmittel_id": "zwiebel",
+     "menge_g": 40,
+     "anzeige": "1/2 Zwiebel"
+    },
+    {
+     "lebensmittel_id": "knoblauch",
+     "menge_g": 3,
+     "anzeige": "1 Zehe Knoblauch"
+    },
+    {
+     "lebensmittel_id": "olivenoel",
+     "menge_g": 4,
+     "anzeige": "4 g Öl (knapp 1 TL)"
+    },
+    {
+     "lebensmittel_id": "joghurt_15",
+     "menge_g": 50,
+     "anzeige": "50 g Joghurt"
+    }
+   ],
+   "schritte": [
+    "Zwiebel und Knoblauch im Öl anbraten.",
+    "Kichererbsen zugeben und 3 Minuten mitbraten.",
+    "Spinat unterheben, bis er zusammenfällt.",
+    "Mit Kreuzkümmel würzen, Joghurt als Klecks darauf geben."
+   ],
+   "tipp": "Auch mit TK-Spinat gut machbar.",
+   "naehrwerte_je_portion": {
+    "kcal": 265,
+    "protein_g": 16.9,
+    "fett_g": 8.7,
+    "kh_g": 24.4,
+    "ballaststoffe_g": 11.9
+   },
+   "protein_kcal_anteil_pct": 26,
+   "nur_geschmack_zusaetze": "Salz, Pfeffer, Kräuter, Gewürze, Zitronensaft und Süßstoff sind nicht eingerechnet (praktisch 0 kcal)."
+  },
+  {
+   "id": "chili-ohne-fleisch",
+   "titel": "Schnelles Bohnen-Chili",
+   "kategorie": "abend",
+   "portionen": 1,
+   "zeit_min": 25,
+   "tags": [
+    "vegan",
+    "glutenfrei"
+   ],
+   "fasttag_geeignet": true,
+   "allergene": [],
+   "allergene_moeglich": [],
+   "zutaten": [
+    {
+     "lebensmittel_id": "kidneybohnen",
+     "menge_g": 120,
+     "anzeige": "120 g Kidneybohnen"
+    },
+    {
+     "lebensmittel_id": "dosentomaten",
+     "menge_g": 200,
+     "anzeige": "200 g stückige Tomaten"
+    },
+    {
+     "lebensmittel_id": "paprika",
+     "menge_g": 100,
+     "anzeige": "1 Paprika"
+    },
+    {
+     "lebensmittel_id": "zwiebel",
+     "menge_g": 40,
+     "anzeige": "1/2 Zwiebel"
+    },
+    {
+     "lebensmittel_id": "tomatenmark",
+     "menge_g": 10,
+     "anzeige": "2 TL Tomatenmark"
+    },
+    {
+     "lebensmittel_id": "olivenoel",
+     "menge_g": 3,
+     "anzeige": "3 g Öl (gut ½ TL)"
+    }
+   ],
+   "schritte": [
+    "Zwiebel und Paprika würfeln und im Öl anbraten.",
+    "Tomatenmark kurz mitrösten, Tomaten und Bohnen zugeben.",
+    "15 Minuten köcheln lassen.",
+    "Mit Chili, Paprikapulver und Kreuzkümmel abschmecken."
+   ],
+   "tipp": "Schmeckt am nächsten Tag noch besser.",
+   "naehrwerte_je_portion": {
+    "kcal": 245,
+    "protein_g": 12.7,
+    "fett_g": 4.5,
+    "kh_g": 33.2,
+    "ballaststoffe_g": 12.3
+   },
+   "protein_kcal_anteil_pct": 21,
+   "nur_geschmack_zusaetze": "Salz, Pfeffer, Kräuter, Gewürze, Zitronensaft und Süßstoff sind nicht eingerechnet (praktisch 0 kcal)."
+  },
+  {
+   "id": "edamame-salat",
+   "titel": "Edamame-Rucola-Salat",
+   "kategorie": "mittag",
+   "portionen": 1,
+   "zeit_min": 10,
+   "tags": [
+    "vegan"
+   ],
+   "fasttag_geeignet": true,
+   "allergene": [
+    "gluten",
+    "soja"
+   ],
+   "allergene_moeglich": [],
+   "zutaten": [
+    {
+     "lebensmittel_id": "edamame",
+     "menge_g": 100,
+     "anzeige": "100 g Edamame"
+    },
+    {
+     "lebensmittel_id": "gurke",
+     "menge_g": 100,
+     "anzeige": "1/3 Gurke"
+    },
+    {
+     "lebensmittel_id": "karotte",
+     "menge_g": 50,
+     "anzeige": "1/2 Möhre"
+    },
+    {
+     "lebensmittel_id": "rucola",
+     "menge_g": 30,
+     "anzeige": "eine Handvoll Rucola"
+    },
+    {
+     "lebensmittel_id": "sojasauce",
+     "menge_g": 8,
+     "anzeige": "2 TL Sojasauce"
+    }
+   ],
+   "schritte": [
+    "Edamame nach Packungsangabe garen (meist 3 bis 5 Minuten in kochendem Wasser) und kalt abschrecken.",
+    "Gurke würfeln, Möhre raspeln.",
+    "Alles mit Rucola mischen und mit Sojasauce und Zitronensaft anmachen."
+   ],
+   "tipp": "Guter Eiweißlieferant ohne tierische Produkte.",
+   "naehrwerte_je_portion": {
+    "kcal": 163,
+    "protein_g": 14.4,
+    "fett_g": 5.7,
+    "kh_g": 10.0,
+    "ballaststoffe_g": 7.7
+   },
+   "protein_kcal_anteil_pct": 35,
+   "nur_geschmack_zusaetze": "Salz, Pfeffer, Kräuter, Gewürze, Zitronensaft und Süßstoff sind nicht eingerechnet (praktisch 0 kcal)."
+  },
+  {
+   "id": "eiersalat-quark",
+   "titel": "Eiersalat mit Quark",
+   "kategorie": "mittag",
+   "portionen": 1,
+   "zeit_min": 15,
+   "tags": [
+    "vegetarisch"
+   ],
+   "fasttag_geeignet": true,
+   "allergene": [
+    "ei",
+    "gluten",
+    "milch",
+    "senf"
+   ],
+   "allergene_moeglich": [],
+   "zutaten": [
+    {
+     "lebensmittel_id": "ei",
+     "menge_g": 100,
+     "anzeige": "2 Eier (Größe M)"
+    },
+    {
+     "lebensmittel_id": "mager_quark",
+     "menge_g": 60,
+     "anzeige": "60 g Magerquark"
+    },
+    {
+     "lebensmittel_id": "senf",
+     "menge_g": 5,
+     "anzeige": "1 TL Senf"
+    },
+    {
+     "lebensmittel_id": "gurke",
+     "menge_g": 100,
+     "anzeige": "1/3 Gurke"
+    },
+    {
+     "lebensmittel_id": "knaeckebrot",
+     "menge_g": 20,
+     "anzeige": "2 Scheiben Knäckebrot"
+    }
+   ],
+   "schritte": [
+    "Eier 9 Minuten hart kochen, abschrecken, pellen und würfeln.",
+    "Quark mit Senf, Salz und Pfeffer verrühren.",
+    "Eier und gewürfelte Gurke unterheben, auf Knäckebrot essen."
+   ],
+   "tipp": "Quark statt Mayonnaise spart viel Fett: 2 EL Salatmayonnaise haben etwa 150 kcal mehr.",
+   "naehrwerte_je_portion": {
+    "kcal": 259,
+    "protein_g": 22.6,
+    "fett_g": 10.2,
+    "kh_g": 17.1,
+    "ballaststoffe_g": 3.3
+   },
+   "protein_kcal_anteil_pct": 35,
+   "nur_geschmack_zusaetze": "Salz, Pfeffer, Kräuter, Gewürze, Zitronensaft und Süßstoff sind nicht eingerechnet (praktisch 0 kcal)."
+  },
+  {
+   "id": "blumenkohlsuppe",
+   "titel": "Cremige Blumenkohlsuppe",
+   "kategorie": "abend",
+   "portionen": 1,
+   "zeit_min": 25,
+   "tags": [
+    "vegetarisch",
+    "glutenfrei"
+   ],
+   "fasttag_geeignet": true,
+   "allergene": [
+    "milch"
+   ],
+   "allergene_moeglich": [
+    "gluten",
+    "sellerie"
+   ],
+   "zutaten": [
+    {
+     "lebensmittel_id": "blumenkohl",
+     "menge_g": 250,
+     "anzeige": "250 g Blumenkohl"
+    },
+    {
+     "lebensmittel_id": "kartoffel",
+     "menge_g": 80,
+     "anzeige": "1 kleine Kartoffel"
+    },
+    {
+     "lebensmittel_id": "zwiebel",
+     "menge_g": 30,
+     "anzeige": "1/2 kleine Zwiebel"
+    },
+    {
+     "lebensmittel_id": "gemuesebruehe",
+     "menge_g": 300,
+     "anzeige": "300 ml Gemüsebrühe"
+    },
+    {
+     "lebensmittel_id": "skyr",
+     "menge_g": 50,
+     "anzeige": "50 g Skyr"
+    }
+   ],
+   "schritte": [
+    "Zwiebel, Kartoffel und Blumenkohl klein schneiden.",
+    "In der Brühe 15 Minuten weich kochen.",
+    "Fein pürieren, Skyr einrühren (nicht mehr kochen).",
+    "Mit Muskat, Salz und Pfeffer abschmecken."
+   ],
+   "tipp": "Skyr gibt Cremigkeit und Eiweiß statt Sahne.",
+   "naehrwerte_je_portion": {
+    "kcal": 175,
+    "protein_g": 14.3,
+    "fett_g": 1.3,
+    "kh_g": 23.6,
+    "ballaststoffe_g": 9.4
+   },
+   "protein_kcal_anteil_pct": 33,
+   "nur_geschmack_zusaetze": "Salz, Pfeffer, Kräuter, Gewürze, Zitronensaft und Süßstoff sind nicht eingerechnet (praktisch 0 kcal)."
+  },
+  {
+   "id": "sauerkraut-pute",
+   "titel": "Sauerkraut-Pfanne mit Pute",
+   "kategorie": "abend",
+   "portionen": 1,
+   "zeit_min": 25,
+   "tags": [
+    "glutenfrei"
+   ],
+   "fasttag_geeignet": true,
+   "allergene": [],
+   "allergene_moeglich": [],
+   "zutaten": [
+    {
+     "lebensmittel_id": "putenbrust",
+     "menge_g": 100,
+     "anzeige": "100 g Putenbrust"
+    },
+    {
+     "lebensmittel_id": "sauerkraut",
+     "menge_g": 200,
+     "anzeige": "200 g Sauerkraut"
+    },
+    {
+     "lebensmittel_id": "kartoffel",
+     "menge_g": 100,
+     "anzeige": "1 kleine Kartoffel"
+    },
+    {
+     "lebensmittel_id": "zwiebel",
+     "menge_g": 30,
+     "anzeige": "1/2 kleine Zwiebel"
+    },
+    {
+     "lebensmittel_id": "olivenoel",
+     "menge_g": 3,
+     "anzeige": "3 g Öl (gut ½ TL)"
+    }
+   ],
+   "schritte": [
+    "Kartoffel in Würfel schneiden und 10 Minuten vorkochen.",
+    "Pute in Würfeln mit der Zwiebel im Öl rundum anbraten.",
+    "Sauerkraut und Kartoffeln zugeben, 8 Minuten schmoren.",
+    "Mit Kümmel und Pfeffer würzen."
+   ],
+   "tipp": "Kümmel ist der klassische Begleiter zu Sauerkraut.",
+   "naehrwerte_je_portion": {
+    "kcal": 246,
+    "protein_g": 28.6,
+    "fett_g": 4.8,
+    "kh_g": 19.1,
+    "ballaststoffe_g": 6.5
+   },
+   "protein_kcal_anteil_pct": 47,
+   "nur_geschmack_zusaetze": "Salz, Pfeffer, Kräuter, Gewürze, Zitronensaft und Süßstoff sind nicht eingerechnet (praktisch 0 kcal)."
+  },
+  {
+   "id": "kuerbis-kichererbsen-suppe",
+   "titel": "Kürbis-Kichererbsen-Suppe",
+   "kategorie": "abend",
+   "portionen": 1,
+   "zeit_min": 30,
+   "tags": [
+    "vegan",
+    "glutenfrei"
+   ],
+   "fasttag_geeignet": true,
+   "allergene": [],
+   "allergene_moeglich": [
+    "gluten",
+    "sellerie"
+   ],
+   "zutaten": [
+    {
+     "lebensmittel_id": "kuerbis",
+     "menge_g": 250,
+     "anzeige": "250 g Hokkaido"
+    },
+    {
+     "lebensmittel_id": "kichererbsen",
+     "menge_g": 60,
+     "anzeige": "60 g Kichererbsen"
+    },
+    {
+     "lebensmittel_id": "zwiebel",
+     "menge_g": 40,
+     "anzeige": "1/2 Zwiebel"
+    },
+    {
+     "lebensmittel_id": "gemuesebruehe",
+     "menge_g": 300,
+     "anzeige": "300 ml Gemüsebrühe"
+    },
+    {
+     "lebensmittel_id": "olivenoel",
+     "menge_g": 3,
+     "anzeige": "3 g Öl (gut ½ TL)"
+    }
+   ],
+   "schritte": [
+    "Kürbis (Schale bleibt dran) würfeln, Zwiebel hacken.",
+    "Im Öl anschwitzen, mit Brühe 15 Minuten garen.",
+    "Kichererbsen zugeben, Suppe grob pürieren.",
+    "Mit Ingwer, Curry und Salz abschmecken."
+   ],
+   "tipp": "Ein Teil der Kichererbsen ganz lassen, das gibt Biss. Eher eiweißarm (ca. 8 g): am Fasttag mit einer eiweißreichen Mahlzeit kombinieren, z. B. Kakao-Quark oder Tofu-Rührei.",
+   "naehrwerte_je_portion": {
+    "kcal": 238,
+    "protein_g": 7.8,
+    "fett_g": 5.2,
+    "kh_g": 37.6,
+    "ballaststoffe_g": 8.7
+   },
+   "protein_kcal_anteil_pct": 13,
+   "nur_geschmack_zusaetze": "Salz, Pfeffer, Kräuter, Gewürze, Zitronensaft und Süßstoff sind nicht eingerechnet (praktisch 0 kcal)."
+  },
+  {
+   "id": "quark-dip-gemuese",
+   "titel": "Kräuterquark-Dip mit Gemüsesticks",
+   "kategorie": "snack",
+   "portionen": 1,
+   "zeit_min": 10,
+   "tags": [
+    "vegetarisch",
+    "ohne-kochen",
+    "glutenfrei"
+   ],
+   "fasttag_geeignet": true,
+   "allergene": [
+    "milch"
+   ],
+   "allergene_moeglich": [],
+   "zutaten": [
+    {
+     "lebensmittel_id": "mager_quark",
+     "menge_g": 150,
+     "anzeige": "150 g Magerquark"
+    },
+    {
+     "lebensmittel_id": "gurke",
+     "menge_g": 50,
+     "anzeige": "1/6 Gurke, fein gerieben"
+    },
+    {
+     "lebensmittel_id": "kohlrabi",
+     "menge_g": 100,
+     "anzeige": "1/2 Kohlrabi"
+    },
+    {
+     "lebensmittel_id": "karotte",
+     "menge_g": 100,
+     "anzeige": "1 Möhre"
+    },
+    {
+     "lebensmittel_id": "knoblauch",
+     "menge_g": 2,
+     "anzeige": "1/2 Zehe Knoblauch"
+    }
+   ],
+   "schritte": [
+    "Quark mit geriebener Gurke, Knoblauch, Salz und Kräutern verrühren.",
+    "Kohlrabi und Möhre in Stifte schneiden.",
+    "Zum Dippen servieren."
+   ],
+   "tipp": "Gut als kleiner Abendsnack.",
+   "naehrwerte_je_portion": {
+    "kcal": 169,
+    "protein_g": 21.0,
+    "fett_g": 0.9,
+    "kh_g": 18.2,
+    "ballaststoffe_g": 4.7
+   },
+   "protein_kcal_anteil_pct": 50,
+   "nur_geschmack_zusaetze": "Salz, Pfeffer, Kräuter, Gewürze, Zitronensaft und Süßstoff sind nicht eingerechnet (praktisch 0 kcal)."
+  }
+ ],
+ "tageskombis": [
+  {
+   "name": "Zwei Mahlzeiten: Fisch",
+   "rezepte": [
+    "quark-beeren-bowl",
+    "kabeljau-gemuese"
+   ],
+   "kcal": 466,
+   "protein_g": 65.2
+  },
+  {
+   "name": "Zwei Mahlzeiten: Hähnchen",
+   "rezepte": [
+    "kakao-quark",
+    "haehnchen-gemuesepfanne"
+   ],
+   "kcal": 394,
+   "protein_g": 57.0
+  },
+  {
+   "name": "Pflanzlich",
+   "rezepte": [
+    "tofu-ruehrei",
+    "rote-linsen-suppe"
+   ],
+   "kcal": 492,
+   "protein_g": 33.5
+  },
+  {
+   "name": "Warm und leicht",
+   "rezepte": [
+    "skyr-apfel-zimt",
+    "blumenkohlsuppe"
+   ],
+   "kcal": 429,
+   "protein_g": 39.3
+  },
+  {
+   "name": "Drei kleine Mahlzeiten",
+   "rezepte": [
+    "kakao-quark",
+    "edamame-salat",
+    "quark-dip-gemuese"
+   ],
+   "kcal": 495,
+   "protein_g": 61.5
+  },
+  {
+   "name": "Eier",
+   "rezepte": [
+    "ruehrei-spinat",
+    "weisse-bohnen-tomatensuppe"
+   ],
+   "kcal": 399,
+   "protein_g": 26.9
+  }
+ ]
+}

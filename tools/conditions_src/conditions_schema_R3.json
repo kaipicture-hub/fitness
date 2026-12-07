@@ -1,0 +1,3752 @@
+{
+ "$comment": "Prüfer R3 – Vorschlag Datenmodell Beschwerden-System (v1.1, abgeglichen mit data/factors.json v2: Faktoren übernommen, Vorschlag knie-scherkraft-hinten, Bluthochdruck-Grenzen an MET-basierte intensitaet angepasst). 'schema_conditions' validiert data/conditions.json; 'schema_uebung_ergaenzung' beschreibt neue Übungsfelder; 'beispiel_conditions' ist ein gegen das Schema validiertes Beispiel mit 4 Beschwerden; 'beispiel_belastung' sind Muster-Profile (Beispiel, nicht für alle 415 Übungen).",
+ "schema_conditions": {
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "conditions.schema.json",
+  "title": "Beschwerden-Datenbank (data/conditions.json)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "schema_version",
+   "regionen",
+   "lexikon",
+   "conditions"
+  ],
+  "properties": {
+   "schema_version": {
+    "type": "string"
+   },
+   "faktoren": {
+    "type": "array",
+    "items": {
+     "$ref": "#/$defs/faktor"
+    },
+    "description": "Optional: Register liegt in data/factors.json (gleiches Format) – hier nur, falls conditions.json eigenständig ausgeliefert wird"
+   },
+   "regionen": {
+    "type": "array",
+    "items": {
+     "$ref": "#/$defs/region"
+    }
+   },
+   "lexikon": {
+    "$ref": "#/$defs/lexikon"
+   },
+   "conditions": {
+    "type": "array",
+    "items": {
+     "$ref": "#/$defs/condition"
+    }
+   }
+  },
+  "$defs": {
+   "id": {
+    "type": "string",
+    "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+   },
+   "grenze": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "vorsicht_ab": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "minimum": 1,
+      "maximum": 3
+     },
+     "ausblenden_ab": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "minimum": 1,
+      "maximum": 3
+     }
+    },
+    "required": [
+     "vorsicht_ab",
+     "ausblenden_ab"
+    ]
+   },
+   "grenzen": {
+    "type": "object",
+    "propertyNames": {
+     "type": "string",
+     "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "additionalProperties": {
+     "$ref": "#/$defs/grenze"
+    }
+   },
+   "faktor": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "name",
+     "region",
+     "beschreibung",
+     "stufen",
+     "standard_hinweis"
+    ],
+    "properties": {
+     "id": {
+      "$ref": "#/$defs/id"
+     },
+     "name": {
+      "type": "string",
+      "maxLength": 40
+     },
+     "region": {
+      "type": "array",
+      "items": {
+       "$ref": "#/$defs/id"
+      },
+      "minItems": 1
+     },
+     "beschreibung": {
+      "type": "string"
+     },
+     "stufen": {
+      "type": "object",
+      "required": [
+       "1",
+       "2",
+       "3"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "1": {
+        "type": "string"
+       },
+       "2": {
+        "type": "string"
+       },
+       "3": {
+        "type": "string"
+       }
+      }
+     },
+     "standard_hinweis": {
+      "type": "string",
+      "description": "Fallback-Text, wenn die Beschwerde keinen eigenen Text für diesen Faktor hat"
+     },
+     "status": {
+      "enum": [
+       "spec",
+       "neu",
+       "umbenannt",
+       "praezisiert",
+       "vorschlag"
+      ]
+     },
+     "ersetzt": {
+      "type": "string",
+      "description": "alte Faktor-ID (Migration)"
+     }
+    }
+   },
+   "region": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "name",
+     "begriffe"
+    ],
+    "properties": {
+     "id": {
+      "$ref": "#/$defs/id"
+     },
+     "name": {
+      "type": "string"
+     },
+     "begriffe": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "normalisierte Schlagwörter (ae/oe/ue/ss, klein)"
+     },
+     "koerperkarte": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Muskel-/Zonen-IDs für Antippen auf der Körperfigur"
+     },
+     "generisch_condition": {
+      "type": "string",
+      "description": "Auffang-Beschwerde, wenn nur die Region erkannt wird"
+     }
+    }
+   },
+   "lexikon": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "arten",
+     "negationen",
+     "seiten",
+     "trenner",
+     "fuzzy"
+    ],
+    "properties": {
+     "arten": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "object",
+       "required": [
+        "begriffe"
+       ],
+       "properties": {
+        "begriffe": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        "ohne_region_fragen": {
+         "type": "string"
+        },
+        "ohne_region_optionen": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         },
+         "description": "Condition-IDs"
+        }
+       }
+      }
+     },
+     "negationen": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "negation_fenster": {
+      "type": "integer",
+      "minimum": 1
+     },
+     "seiten": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     },
+     "trenner": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Satz-/Aufzählungstrenner: Region+Art müssen im selben Abschnitt stehen"
+     },
+     "fuzzy": {
+      "type": "object",
+      "required": [
+       "min_laenge_1_fehler",
+       "min_laenge_2_fehler",
+       "kompositum_min_laenge"
+      ],
+      "properties": {
+       "min_laenge_1_fehler": {
+        "type": "integer"
+       },
+       "min_laenge_2_fehler": {
+        "type": "integer"
+       },
+       "kompositum_min_laenge": {
+        "type": "integer"
+       }
+      }
+     }
+    }
+   },
+   "option": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "text"
+    ],
+    "properties": {
+     "id": {
+      "$ref": "#/$defs/id"
+     },
+     "text": {
+      "type": "string",
+      "maxLength": 70
+     },
+     "unklar": {
+      "type": "boolean",
+      "description": "'Weiß nicht' – Engine wertet konservativ"
+     }
+    }
+   },
+   "bedingung": {
+    "type": "object",
+    "description": "Alle Schlüssel = Frage-IDs, Werte = erlaubte Options-IDs. Alle Einträge müssen zutreffen (UND). Leeres Objekt = immer.",
+    "propertyNames": {
+     "type": "string",
+     "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "additionalProperties": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "minItems": 1
+    }
+   },
+   "rueckfrage": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "frage",
+     "typ",
+     "optionen"
+    ],
+    "properties": {
+     "id": {
+      "$ref": "#/$defs/id"
+     },
+     "frage": {
+      "type": "string",
+      "maxLength": 90
+     },
+     "hilfe": {
+      "type": "string",
+      "description": "Aufklappbarer Selbsttest / Erklärung"
+     },
+     "typ": {
+      "enum": [
+       "einfach",
+       "mehrfach"
+      ]
+     },
+     "optionen": {
+      "type": "array",
+      "items": {
+       "$ref": "#/$defs/option"
+      },
+      "minItems": 2
+     },
+     "standard": {
+      "type": "string",
+      "description": "Option, die gilt, solange nicht beantwortet (konservativ)"
+     },
+     "zeige_wenn": {
+      "$ref": "#/$defs/bedingung"
+     },
+     "antwort_aus_text": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "muster",
+        "option"
+       ],
+       "properties": {
+        "muster": {
+         "type": "string",
+         "description": "Regex auf normalisierten Freitext"
+        },
+        "option": {
+         "type": "string"
+        }
+       }
+      },
+      "description": "Vorbelegung aus Freitext – wird nur vorgeschlagen, Nutzer bestätigt"
+     }
+    }
+   },
+   "regel": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "wenn"
+    ],
+    "properties": {
+     "id": {
+      "$ref": "#/$defs/id"
+     },
+     "wenn": {
+      "$ref": "#/$defs/bedingung"
+     },
+     "modus": {
+      "enum": [
+       "verschaerfen",
+       "ersetzen"
+      ],
+      "default": "verschaerfen",
+      "description": "ersetzen: setzt Grenzen (auch lockern), wird VOR allen verschaerfen-Regeln angewandt; verschaerfen: nimmt je Wert das Minimum"
+     },
+     "grenzen": {
+      "$ref": "#/$defs/grenzen"
+     },
+     "hinweis_global": {
+      "$ref": "#/$defs/banner"
+     }
+    }
+   },
+   "banner": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "stufe",
+     "text"
+    ],
+    "properties": {
+     "stufe": {
+      "enum": [
+       "info",
+       "warnung",
+       "stopp"
+      ]
+     },
+     "text": {
+      "type": "string"
+     }
+    }
+   },
+   "hinweistexte": {
+    "type": "object",
+    "propertyNames": {
+     "type": "string",
+     "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "additionalProperties": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "vorsicht": {
+       "type": "string"
+      },
+      "ausblenden": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   "empfehlung": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "uebung",
+     "text"
+    ],
+    "properties": {
+     "uebung": {
+      "$ref": "#/$defs/id"
+     },
+     "text": {
+      "type": "string"
+     },
+     "max_status": {
+      "enum": [
+       "ok",
+       "vorsicht"
+      ],
+      "default": "vorsicht",
+      "description": "Deckelt den Status trotz Grenzwerten (therapeutische Übung)"
+     },
+     "nicht_wenn": {
+      "$ref": "#/$defs/bedingung"
+     }
+    }
+   },
+   "condition": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "name",
+     "kategorie",
+     "region",
+     "erkennung",
+     "rueckfragen",
+     "basis_grenzen",
+     "regeln",
+     "hinweistexte",
+     "info"
+    ],
+    "properties": {
+     "id": {
+      "$ref": "#/$defs/id"
+     },
+     "name": {
+      "type": "string",
+      "maxLength": 40
+     },
+     "name_kurz": {
+      "type": "string",
+      "maxLength": 24
+     },
+     "kategorie": {
+      "enum": [
+       "verletzung",
+       "verschleiss",
+       "nach-op",
+       "erkrankung",
+       "zustand"
+      ]
+     },
+     "region": {
+      "type": "array",
+      "items": {
+       "$ref": "#/$defs/id"
+      },
+      "minItems": 1
+     },
+     "seitenbezogen": {
+      "type": "boolean",
+      "description": "true → App fragt automatisch 'Welche Seite?' (links/rechts/beide), sofern nicht aus Text erkannt"
+     },
+     "erkennung": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "phrasen"
+      ],
+      "properties": {
+       "phrasen": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "description": "Fachbegriffe/Synonyme, normalisiert; Treffer = sicher"
+       },
+       "kombinationen": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "required": [
+          "region",
+          "art"
+         ],
+         "properties": {
+          "region": {
+           "type": "string"
+          },
+          "art": {
+           "type": "string"
+          }
+         }
+        },
+        "description": "Region + Art im selben Abschnitt (Lexikon) = Treffer"
+       },
+       "umgangssprache": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "nicht_verwechseln_mit": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "description": "Condition-IDs, bei Gleichstand Rückfrage 'Meinst du …?'"
+       }
+      }
+     },
+     "rueckfragen": {
+      "type": "array",
+      "items": {
+       "$ref": "#/$defs/rueckfrage"
+      }
+     },
+     "basis_grenzen": {
+      "$ref": "#/$defs/grenzen"
+     },
+     "regeln": {
+      "type": "array",
+      "items": {
+       "$ref": "#/$defs/regel"
+      }
+     },
+     "hinweistexte": {
+      "$ref": "#/$defs/hinweistexte"
+     },
+     "empfohlen": {
+      "type": "array",
+      "items": {
+       "$ref": "#/$defs/empfehlung"
+      }
+     },
+     "warnzeichen": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Wann sofort ärztlich abklären – einmalig beim Anlegen + in Detailansicht"
+     },
+     "info": {
+      "type": "string",
+      "description": "Kurzer Einordnungstext inkl. 'keine Diagnose'-Hinweis"
+     },
+     "testfaelle": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "eingabe",
+        "erwartet"
+       ],
+       "properties": {
+        "eingabe": {
+         "type": "string"
+        },
+        "erwartet": {
+         "type": "boolean"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "schema_uebung_ergaenzung": {
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "exercise-additions.schema.json",
+  "title": "Neue/geänderte Felder je Übung (exercises.json) – Ergänzung zu merge.py",
+  "type": "object",
+  "properties": {
+   "belastung": {
+    "type": "object",
+    "description": "Faktor-ID → 1..3; nur Faktoren > 0; IDs aus conditions.json/faktoren",
+    "propertyNames": {
+     "type": "string",
+     "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "additionalProperties": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 3
+    }
+   },
+   "anpassungen": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "id",
+      "text",
+      "aendert"
+     ],
+     "properties": {
+      "id": {
+       "type": "string",
+       "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "text": {
+       "type": "string",
+       "maxLength": 120
+      },
+      "aendert": {
+       "type": "object",
+       "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+       },
+       "additionalProperties": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 3
+       }
+      },
+      "equipment": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "description": "zusätzlich nötig, z. B. step-box als Tiefenbegrenzer"
+      }
+     }
+    }
+   },
+   "koerperposition": {
+    "enum": [
+     "stehend",
+     "sitzend",
+     "rueckenlage",
+     "bauchlage",
+     "seitlage",
+     "kniend",
+     "vierfuessler",
+     "stuetz",
+     "haengend",
+     "gemischt"
+    ]
+   },
+   "umgebung": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "platz",
+     "leise",
+     "draussen"
+    ],
+    "properties": {
+     "platz": {
+      "enum": [
+       "klein",
+       "mittel",
+       "gross"
+      ],
+      "description": "klein ≈ 2×1 m (Matte), mittel ≈ 3×2 m, gross = Laufstrecke/Gerät"
+     },
+     "leise": {
+      "type": "boolean",
+      "description": "kein Springen/Stampfen/Fallenlassen – nachbarntauglich"
+     },
+     "draussen": {
+      "type": "boolean"
+     },
+     "anker": {
+      "enum": [
+       "tuer",
+       "stange",
+       "decke"
+      ],
+      "description": "Band/TRX braucht Befestigung"
+     }
+    }
+   },
+   "familie": {
+    "type": "string",
+    "description": "Bewegungsfamilie, geräteübergreifend, z. B. 'bankdruecken', 'curl', 'kniebeuge'"
+   },
+   "equipment": {
+    "type": "array",
+    "description": "UND-Liste von ODER-Gruppen (KNF). [[\"hantelbank\",\"stuhl\",\"step-box\"],[\"kurzhanteln\"]]",
+    "items": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "minItems": 1
+    }
+   },
+   "equipment_optional": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    },
+    "description": "Komfort, kein Filterkriterium (matte, polster)"
+   },
+   "name_kurz": {
+    "type": "string",
+    "maxLength": 28
+   },
+   "suchbegriffe": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    },
+    "description": "zusätzliche Treffer inkl. Plural/Umgangssprache; name/name_en/aliases werden automatisch indiziert"
+   },
+   "beliebtheit": {
+    "type": "integer",
+    "minimum": 0,
+    "maximum": 100,
+    "description": "Ranking in Suche/Ersatz"
+   },
+   "progression": {
+    "type": "object",
+    "properties": {
+     "leichter": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      }
+     },
+     "schwerer": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      }
+     }
+    }
+   },
+   "ersatz": {
+    "type": "array",
+    "description": "kuratierte Ersatzübungen mit Grund (ersetzt 'alternativen')",
+    "items": {
+     "type": "object",
+     "required": [
+      "id",
+      "grund"
+     ],
+     "properties": {
+      "id": {
+       "type": "string",
+       "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "grund": {
+       "enum": [
+        "gleiche-bewegung",
+        "gelenkschonender",
+        "anderes-equipment",
+        "leichter",
+        "schwerer"
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ "beispiel_conditions": {
+  "schema_version": "1.1",
+  "faktoren": [
+   {
+    "id": "knie-beugung-tief",
+    "name": "Tiefe Kniebeugung",
+    "region": [
+     "knie"
+    ],
+    "beschreibung": "Knie stärker als 90° gebeugt (tiefer als parallel), aktiv unter Körpergewicht/Last oder passiv in Endstellung (z. B. Fersensitz). Der Wert berücksichtigt die Last.",
+    "stufen": {
+     "1": "kurz über 90° ohne nennenswerte Last (Ergometer oben, Aufstehen vom niedrigen Stuhl)",
+     "2": "etwa parallel mit Körpergewicht/mittlerer Last oder tiefer ohne Last (Goblet Squat bis parallel, Ausfallschritt, Rudergerät-Auslage)",
+     "3": "maximal oder tief mit hoher Last bzw. einbeinig tief (ATG-Kniebeuge, Pistol, Sissy Squat, Bulgarian Split Squat tief, Fersensitz)"
+    },
+    "standard_hinweis": "Tiefe Kniebeugung – nur so tief, wie es schmerzfrei geht (z. B. bis auf eine Box).",
+    "status": "praezisiert"
+   },
+   {
+    "id": "knie-last",
+    "name": "Kniebelastung (Druck)",
+    "region": [
+     "knie"
+    ],
+    "beschreibung": "Kompressionslast im Knie (Kniescheiben- und Kniegelenk) bei gebeugtem, belastetem Knie, unabhängig von der Tiefe.",
+    "stufen": {
+     "1": "Körpergewicht beidbeinig, flache Beugung (Sitz-Steh, Treppe hoch, Ergometer)",
+     "2": "moderate Zusatzlast oder einbeinig (Split Squat, Beinpresse moderat, langer Wandsitz 90°)",
+     "3": "hohe Last (schwere Kniebeuge, Beinpresse/Hackenschmidt schwer)"
+    },
+    "standard_hinweis": "Hoher Druck aufs Knie – Gewicht konservativ wählen.",
+    "status": "neu"
+   },
+   {
+    "id": "stoss",
+    "name": "Stöße und Landungen",
+    "region": [
+     "knie",
+     "sprunggelenk",
+     "fuss",
+     "huefte",
+     "wirbelsaeule",
+     "beckenboden"
+    ],
+    "beschreibung": "Aufprall durch Springen, Laufen, Landen oder Fallenlassen des Körpers. Ersetzt knie-stoss, weil Stöße alle tragenden Gelenke und den Beckenboden betreffen.",
+    "stufen": {
+     "1": "leichte Stöße (Gehen bergab, zügiges Treppab, Wippen beim Schattenboxen)",
+     "2": "wiederholte kleine Sprünge oder Laufen (Joggen, Hampelmann, Seilspringen, Pogo)",
+     "3": "hohe Sprünge, Landungen aus Höhe, einbeinig oder Sprints (Box Jumps, Sprungkniebeuge, Burpee mit Sprung, Sprints)"
+    },
+    "standard_hinweis": "Enthält Sprünge oder Landungen.",
+    "status": "umbenannt"
+   },
+   {
+    "id": "knie-scherkraft",
+    "name": "Vordere Scherkraft im Knie",
+    "region": [
+     "knie"
+    ],
+    "beschreibung": "Offene Kette mit Knieextension gegen Widerstand: Der Unterschenkel schiebt gegenüber dem Oberschenkel nach vorn (Belastung des vorderen Kreuzbands), am größten zwischen ca. 45° und voller Streckung. Hintere Scherkraft (Beinbeuger, Nordic) zählt hier nur gering.",
+    "stufen": {
+     "1": "Kniestreckung ohne Last oder nur endgradig gegen leichtes Band (TKE, Quad Set, gestrecktes Beinheben)",
+     "2": "leichte Last oder begrenzter Bewegungsumfang 90°–45° (Band-Beinstrecker, Beinstrecker mit ROM-Stopp)",
+     "3": "Last über den vollen Bewegungsumfang bis zur Streckung (Beinstrecker, Sissy Squat, Reverse Nordic)"
+    },
+    "standard_hinweis": "Scherkraft im Knie – Bewegungsumfang und Gewicht begrenzen.",
+    "status": "praezisiert"
+   },
+   {
+    "id": "knie-rotation",
+    "name": "Drehung/Seitwärts im Knie",
+    "region": [
+     "knie"
+    ],
+    "beschreibung": "Drehen, Seitwärtsbewegung, Richtungswechsel oder X-Bein-Stellung bei belastetem Bein.",
+    "stufen": {
+     "1": "leichte seitliche Komponente (Seitgehen mit Miniband, einbeinige Stabilisation)",
+     "2": "seitliche Ausfallschritte, Kosaken-Hocke, Brust-Beinschlag",
+     "3": "Drehen auf belastetem Bein, Richtungswechsel (Curtsy Lunge mit Last, Taube, Shuffle mit Stopps)"
+    },
+    "standard_hinweis": "Drehung oder Seitwärtsbelastung im Knie.",
+    "status": "praezisiert"
+   },
+   {
+    "id": "knien",
+    "name": "Knien (Druck auf die Kniescheibe)",
+    "region": [
+     "knie"
+    ],
+    "beschreibung": "Körpergewicht liegt auf der Kniescheibe.",
+    "stufen": {
+     "1": "kurz kniend mit Polster (Übergang)",
+     "2": "Vierfüßlerstand, Halbkniestand (Bird Dog, Hüftbeuger-Dehnung kniend)",
+     "3": "längeres Knien mit Last (Kabel-Crunch kniend, Ab-Roller kniend, Nordic Curl)"
+    },
+    "standard_hinweis": "Kniend – dickes Polster unterlegen.",
+    "status": "spec"
+   },
+   {
+    "id": "sprunggelenk-beugung",
+    "name": "Sprunggelenk beugen (Knie über Zehen)",
+    "region": [
+     "sprunggelenk"
+    ],
+    "beschreibung": "Dorsalflexion: Knie wandert über die Zehen, Ferse bleibt am Boden.",
+    "stufen": {
+     "1": "wenig (Gehen, Aufstehen vom Stuhl)",
+     "2": "deutlich (Kniebeuge parallel, Ausfallschritt, Wadendehnung)",
+     "3": "maximal (tiefe Hocke, Frontkniebeuge, Knie-zur-Wand-Mobilisation, Pistol)"
+    },
+    "standard_hinweis": "Braucht Beweglichkeit im Sprunggelenk – Ferse ggf. erhöht unterlegen.",
+    "status": "spec"
+   },
+   {
+    "id": "sprunggelenk-streckung",
+    "name": "Sprunggelenk strecken (Zehenstand)",
+    "region": [
+     "sprunggelenk",
+     "fuss"
+    ],
+    "beschreibung": "Plantarflexion unter Last oder in Endstellung: Zehenstand, Fersensitz, Abdruck.",
+    "stufen": {
+     "1": "kurzer Zehenstand ohne Last",
+     "2": "Wadenheben beidbeinig, Sitzen auf den Fersen",
+     "3": "Wadenheben einbeinig oder mit Last, Abdruck beim Springen, voller Fersensitz"
+    },
+    "standard_hinweis": "Zehenstand bzw. gestreckter Fuß unter Last.",
+    "status": "neu"
+   },
+   {
+    "id": "fuss-belastung",
+    "name": "Gewicht auf dem Fuß (Teilbelastung)",
+    "region": [
+     "fuss",
+     "sprunggelenk",
+     "bein"
+    ],
+    "beschreibung": "Wie viel Kraft durch Fuß und Bein geht. 0 = sitzend/liegend ohne Fußdruck. Entscheidend bei ärztlich vorgegebener Teil- oder Entlastung (z. B. 20 kg nach Fraktur/OP).",
+    "stufen": {
+     "1": "Stehen oder Gehen beidbeinig, leichtes Treten (Ergometer), Fuß drückt im Liegen (Glute Bridge)",
+     "2": "Stand mit Zusatzlast, einbeinig ohne Last, Beinpresse, Gehen länger/bergauf",
+     "3": "Laufen, Springen, einbeinig mit Last"
+    },
+    "standard_hinweis": "Belastet Fuß und Bein – nur im erlaubten Umfang.",
+    "status": "neu"
+   },
+   {
+    "id": "fuss-stabilitaet",
+    "name": "Einbeinstand",
+    "region": [
+     "fuss",
+     "sprunggelenk",
+     "knie"
+    ],
+    "beschreibung": "Anforderung an Sprunggelenk/Fuß, das Gleichgewicht auf einem Bein bzw. auf unebenem Untergrund zu halten (nicht: Folgen eines Sturzes, siehe balance-sturz).",
+    "stufen": {
+     "1": "kurze Einbeinphasen mit Halt (Step-Up mit Geländer)",
+     "2": "Ausfallschritt, Step-Up, einbeiniges Wadenheben",
+     "3": "freier Einbeinstand mit Bewegung (einbeiniges Kreuzheben, Pistol)"
+    },
+    "standard_hinweis": "Einbeinstand – anfangs an Wand oder Stuhl festhalten.",
+    "status": "spec"
+   },
+   {
+    "id": "hueft-beugung-tief",
+    "name": "Tiefe Hüftbeugung",
+    "region": [
+     "huefte"
+    ],
+    "beschreibung": "Hüfte stärker als 90° gebeugt (Oberschenkel näher am Bauch als im Sitzen), aktiv oder passiv, ggf. unter Last.",
+    "stufen": {
+     "1": "bis 90° (Sitzen, Sitz-Steh)",
+     "2": "über 90° mit Last (Kniebeuge parallel, Kreuzheben-Start)",
+     "3": "maximal (tiefe Hocke, Kindhaltung, Knie zur Brust mit Zug)"
+    },
+    "standard_hinweis": "Tiefe Hüftbeugung – Bewegungsumfang begrenzen.",
+    "status": "spec"
+   },
+   {
+    "id": "hueft-rotation",
+    "name": "Hüfte eindrehen / Beine kreuzen",
+    "region": [
+     "huefte"
+    ],
+    "beschreibung": "Innenrotation oder Bein über die Körpermitte (relevant u. a. nach Hüft-TEP).",
+    "stufen": {
+     "1": "leicht (Beinpendel seitlich)",
+     "2": "Beine überkreuzen, 90/90-Wechsel",
+     "3": "Taube, Curtsy Lunge, tiefe Beugung mit Eindrehen"
+    },
+    "standard_hinweis": "Hüfte wird eingedreht oder über die Mitte geführt.",
+    "status": "neu"
+   },
+   {
+    "id": "wirbelsaeule-axial",
+    "name": "Last auf der Wirbelsäule",
+    "region": [
+     "wirbelsaeule"
+    ],
+    "beschreibung": "Gewicht drückt in Längsrichtung auf die Wirbelsäule.",
+    "stufen": {
+     "1": "leichte Gewichte im Stand",
+     "2": "moderate Last (Goblet Squat, KH-Schulterdrücken stehend, Farmer's Walk)",
+     "3": "schwere Langhantel auf dem Rücken oder über Kopf (Kniebeuge LH, Kreuzheben, Military Press)"
+    },
+    "standard_hinweis": "Druck auf die Wirbelsäule – Gewicht konservativ wählen.",
+    "status": "spec"
+   },
+   {
+    "id": "wirbelsaeule-beugung",
+    "name": "Rücken rund unter Last",
+    "region": [
+     "wirbelsaeule"
+    ],
+    "beschreibung": "Rumpfbeugung, besonders mit Last oder Wiederholungen.",
+    "stufen": {
+     "1": "Beugung ohne Last (Katze-Kuh, Knie zur Brust)",
+     "2": "wiederholt gegen Widerstand oder vorgebeugt mit Last (Crunch, Sit-up, vorgebeugtes Rudern)",
+     "3": "Heben vom Boden mit Last (Kreuzheben, Good Morning)"
+    },
+    "standard_hinweis": "Rumpfbeugung unter Last.",
+    "status": "spec"
+   },
+   {
+    "id": "wirbelsaeule-rotation",
+    "name": "Rumpfdrehung",
+    "region": [
+     "wirbelsaeule"
+    ],
+    "beschreibung": "Drehung der Wirbelsäule.",
+    "stufen": {
+     "1": "ohne Last (Open Book)",
+     "2": "gegen Widerstand (Holzhacker, Russian Twist)",
+     "3": "schnell oder schwer (Landmine-Rotation, Medizinball-Würfe)"
+    },
+    "standard_hinweis": "Rumpfdrehung.",
+    "status": "spec"
+   },
+   {
+    "id": "wirbelsaeule-streckung",
+    "name": "Hohlkreuz/Überstrecken",
+    "region": [
+     "wirbelsaeule"
+    ],
+    "beschreibung": "Streckung/Überstreckung der Lendenwirbelsäule.",
+    "stufen": {
+     "1": "leicht (Glute Bridge)",
+     "2": "deutlich (Superman, Kobra, Hyperextension oben)",
+     "3": "stark unter Last (Überkopf mit Hohlkreuz, Brücke)"
+    },
+    "standard_hinweis": "Überstreckung im unteren Rücken.",
+    "status": "spec"
+   },
+   {
+    "id": "schulter-ueberkopf",
+    "name": "Arme über Kopf",
+    "region": [
+     "schulter"
+    ],
+    "beschreibung": "Arme über Schulterhöhe, besonders mit Last oder Körpergewicht.",
+    "stufen": {
+     "1": "kurz/ohne Last (Armkreisen, Hampelmann)",
+     "2": "leichte Last oder Zug von oben (Latzug, Band-Schulterdrücken, Dead Hang)",
+     "3": "Last oder Körpergewicht über Kopf (Schulterdrücken, Klimmzug, Handstand)"
+    },
+    "standard_hinweis": "Arme über Kopf – nur im schmerzfreien Bereich.",
+    "status": "spec"
+   },
+   {
+    "id": "handgelenk-streckung",
+    "name": "Stütz auf den Händen",
+    "region": [
+     "handgelenk"
+    ],
+    "beschreibung": "Handgelenk überstreckt unter Körpergewicht.",
+    "stufen": {
+     "1": "erhöht/kurz (Wand-Liegestütz)",
+     "2": "Liegestütz, hoher Stütz, Bärengang",
+     "3": "Handstand, einarmiger Liegestütz"
+    },
+    "standard_hinweis": "Stütz auf den Händen – ggf. Fäuste oder Griffe nutzen.",
+    "status": "spec"
+   },
+   {
+    "id": "griff",
+    "name": "Griffkraft",
+    "region": [
+     "hand",
+     "ellbogen"
+    ],
+    "beschreibung": "Festhalten/Greifen.",
+    "stufen": {
+     "1": "leichte Gewichte halten",
+     "2": "schwere Kurzhanteln, Rudern, Klimmzug",
+     "3": "maximal (schweres Kreuzheben, Farmer's Walk, Hängen, Pinch)"
+    },
+    "standard_hinweis": "Fordert die Griffkraft – Zughilfen möglich.",
+    "status": "spec"
+   },
+   {
+    "id": "nacken",
+    "name": "Nacken",
+    "region": [
+     "nacken"
+    ],
+    "beschreibung": "Halsmuskulatur/HWS belastet.",
+    "stufen": {
+     "1": "Kopf abgelegt, leichte Haltearbeit",
+     "2": "Kopf frei halten (Crunch, Hollow) oder Last auf dem Trapez (Shrugs)",
+     "3": "direkte Last/Überstreckung (Handstand-Liegestütz)"
+    },
+    "standard_hinweis": "Belastet den Nacken – Kopf locker lassen oder abstützen.",
+    "status": "spec"
+   },
+   {
+    "id": "pressatmung",
+    "name": "Pressatmung",
+    "region": [
+     "herz-kreislauf",
+     "rumpf"
+    ],
+    "beschreibung": "Luft anhalten/Pressen bei schweren Lasten.",
+    "stufen": {
+     "1": "moderate Kraftübungen",
+     "2": "schwere Grundübungen (Bankdrücken/Beinpresse schwer)",
+     "3": "maximale Lasten (schweres Kreuzheben, Kniebeuge)"
+    },
+    "standard_hinweis": "Gleichmäßig weiteratmen, nicht pressen; Gewicht reduzieren.",
+    "status": "spec"
+   },
+   {
+    "id": "bauchdruck",
+    "name": "Druck im Bauchraum",
+    "region": [
+     "rumpf"
+    ],
+    "beschreibung": "Erhöhter Druck im Bauch (relevant bei Rektusdiastase, Bauchwand-/Leistenbruch, Beckenboden, Schwangerschaft).",
+    "stufen": {
+     "1": "kurzer Unterarmstütz, leichtes Heben",
+     "2": "Crunch, Sit-up, langer Stütz, Beinheben",
+     "3": "schwere Lasten, V-Up, Dragon Flag"
+    },
+    "standard_hinweis": "Erhöht den Druck im Bauchraum.",
+    "status": "neu"
+   },
+   {
+    "id": "intensitaet",
+    "name": "Herz-Kreislauf-Intensität",
+    "region": [
+     "herz-kreislauf"
+    ],
+    "beschreibung": "Typische Herz-Kreislauf-Spitzenbelastung bei normaler Ausführung; Orientierung am MET-Wert der Übung (1: < 3 MET, 2: 3–6 MET, 3: > 6 MET oder Intervalle).",
+    "stufen": {
+     "1": "locker (Gehen, Mobilität)",
+     "2": "moderat (Ergometer zügig, Zirkel)",
+     "3": "hoch/intervallartig (Burpees, Thruster, Battle Ropes)"
+    },
+    "standard_hinweis": "Hohe Intensität – Tempo drosseln, Pausen verlängern.",
+    "status": "spec"
+   },
+   {
+    "id": "kopf-tief",
+    "name": "Kopf unter Herzhöhe",
+    "region": [
+     "herz-kreislauf"
+    ],
+    "beschreibung": "Kopf tiefer als das Herz.",
+    "stufen": {
+     "1": "kurz vorgebeugt",
+     "2": "länger kopfüber (Kindhaltung, Pike-Liegestütz, Negativbank)",
+     "3": "deutlich kopfüber mit Last (Handstand, Handstand-Liegestütz)"
+    },
+    "standard_hinweis": "Kopf unter Herzhöhe – langsam aufrichten.",
+    "status": "spec"
+   },
+   {
+    "id": "balance-sturz",
+    "name": "Sturzrisiko",
+    "region": [
+     "allgemein"
+    ],
+    "beschreibung": "Gleichgewicht gefordert; Sturz möglich.",
+    "stufen": {
+     "1": "leicht, Halt jederzeit möglich",
+     "2": "freier Einbeinstand mit Bewegung, Gymnastikball",
+     "3": "Sturz mit Last oder aus Höhe (Box Jumps, Pistol, Ab-Roller im Stand)"
+    },
+    "standard_hinweis": "Erhöhtes Sturzrisiko – in der Nähe einer Wand üben.",
+    "status": "spec"
+   },
+   {
+    "id": "rueckenlage",
+    "name": "Rückenlage",
+    "region": [
+     "allgemein"
+    ],
+    "beschreibung": "Flach auf dem Rücken liegen.",
+    "stufen": {
+     "1": "kurz (Übergang)",
+     "2": "länger flach (Bankdrücken, Crunch, Glute Bridge)",
+     "3": "Rückenlage mit Kopf tiefer (Negativbank)"
+    },
+    "standard_hinweis": "In Rückenlage.",
+    "status": "spec"
+   },
+   {
+    "id": "bauchlage",
+    "name": "Bauchlage",
+    "region": [
+     "allgemein"
+    ],
+    "beschreibung": "Auf dem Bauch liegen.",
+    "stufen": {
+     "1": "kurz (Übergang)",
+     "2": "länger (Superman, Kobra, Beinbeuger liegend)",
+     "3": "mit Druck/Last auf dem Bauch"
+    },
+    "standard_hinweis": "In Bauchlage.",
+    "status": "spec"
+   },
+   {
+    "id": "schulter-endstellung",
+    "name": "Schulter in Dehn-Endstellung",
+    "region": [
+     "schulter"
+    ],
+    "beschreibung": "Schulter unter Last am Bewegungsende: Extension hinter den Körper oder endgradige horizontale Abduktion (Arm weit hinter die Körperebene). Betrifft v. a. die vordere Kapsel. Überkopf-Belastung zählt separat (schulter-ueberkopf).",
+    "stufen": {
+     "1": "leicht (KH-Bankdrücken mit voller Tiefe, Liegestütz)",
+     "2": "deutlich (Fliegende tief, Pullover, Bankdips bis 90°)",
+     "3": "maximal (tiefe Dips, Ring-Dips, Muscle-up, Bankdips tief, Back Lever)"
+    },
+    "standard_hinweis": "Schulter in tiefer Dehnung unter Last – Bewegungsumfang begrenzen.",
+    "status": "praezisiert"
+   },
+   {
+    "id": "ellbogen",
+    "name": "Ellbogenlast",
+    "region": [
+     "ellbogen"
+    ],
+    "beschreibung": "Last auf dem Ellbogengelenk und seinen Sehnenansätzen: Beugen/Strecken gegen hohe Last, Belastung in Endstellung oder Unterarmdrehung unter Last.",
+    "stufen": {
+     "1": "leichte Curls/Extensionen, Stütz mit gestreckten Armen",
+     "2": "Bizeps-/Trizepsisolation moderat, Klimmzug, Dips, French Press",
+     "3": "schwere Skull Crusher/JM Press, Tate Press, Muscle-up, schwere Curls in Endstellung"
+    },
+    "standard_hinweis": "Belastet den Ellbogen – Gewicht reduzieren, Endstellung meiden.",
+    "status": "praezisiert"
+   },
+   {
+    "id": "arm-stuetz",
+    "name": "Stütz auf Armen/Unterarmen",
+    "region": [
+     "schulter",
+     "ellbogen",
+     "handgelenk"
+    ],
+    "beschreibung": "Körpergewicht wird über Arme oder Unterarme abgestützt (unabhängig von der Handgelenkstellung).",
+    "stufen": {
+     "1": "kurz oder erhöht (Wand-Liegestütz, Übergang zum Boden)",
+     "2": "Unterarmstütz, Vierfüßlerstand, Liegestütz erhöht, Bankdips",
+     "3": "Liegestütz, Dips, Handstand, Burpee, Bärengang"
+    },
+    "standard_hinweis": "Stützt auf den Armen – erhöht oder auf Unterarmen erleichtern.",
+    "status": "neu"
+   },
+   {
+    "id": "boden-lagewechsel",
+    "name": "Hinlegen/Aufstehen vom Boden",
+    "region": [
+     "allgemein"
+    ],
+    "beschreibung": "Übung verlangt Hinlegen auf den bzw. Aufstehen vom Boden oder schnelle Lagewechsel (relevant bei Arthrose, Schwindel, Blutdruckmedikamenten, Schwangerschaft, im Alter).",
+    "stufen": {
+     "1": "einmal hinlegen und am Ende aufstehen (Bodenübung)",
+     "2": "mehrfache Lagewechsel (Inchworm, Turkish Get-up langsam, Sonnengruß)",
+     "3": "schnelle, wiederholte Wechsel (Burpee, Squat Thrust, Man Maker)"
+    },
+    "standard_hinweis": "Lagewechsel am Boden – langsam aufstehen, ggf. Bank/Stuhl als Hilfe.",
+    "status": "neu"
+   },
+   {
+    "id": "seitlage",
+    "name": "Seitenlage",
+    "region": [
+     "schulter",
+     "huefte"
+    ],
+    "beschreibung": "Liegen auf der Seite mit Druck auf Schulter oder großen Rollhügel (Trochanter).",
+    "stufen": {
+     "1": "kurz (Übergang)",
+     "2": "mehrere Wiederholungen/Minuten in Seitenlage (Clamshell, seitliches Beinheben, Open Book)",
+     "3": "Seitenlage mit Stütz/Last auf der unteren Seite (Seitstütz, Copenhagen Plank)"
+    },
+    "standard_hinweis": "In Seitenlage – Kissen unter Schulter bzw. Hüfte legen.",
+    "status": "neu"
+   },
+   {
+    "id": "knie-scherkraft-hinten",
+    "name": "Hintere Scherkraft im Knie",
+    "region": [
+     "knie"
+    ],
+    "beschreibung": "Offene Kette mit Kniebeugung gegen Widerstand: Unterschenkel wird nach hinten gezogen (Belastung des hinteren Kreuzbands). VORSCHLAG R3 v2 – in data/factors.json ergänzen.",
+    "stufen": {
+     "1": "Kniebeugung ohne Last (Fersenrutschen)",
+     "2": "Beinbeuger-Maschine/Band leicht bis mittel, Gymnastikball-Beinbeuger",
+     "3": "schwere Beinbeuger, Nordic Curl, Gleit-Beinbeuger einbeinig"
+    },
+    "standard_hinweis": "Zug am hinteren Knie – Gewicht und Bewegungsumfang begrenzen.",
+    "status": "vorschlag"
+   }
+  ],
+  "regionen": [
+   {
+    "id": "knie",
+    "name": "Knie",
+    "begriffe": [
+     "knie",
+     "kniegelenk",
+     "kniescheibe",
+     "patella",
+     "meniskus",
+     "kreuzband",
+     "vkb",
+     "hkb",
+     "acl",
+     "pcl"
+    ],
+    "koerperkarte": [
+     "quadrizeps"
+    ],
+    "generisch_condition": "knie-sonstiges"
+   },
+   {
+    "id": "sprunggelenk",
+    "name": "Sprunggelenk",
+    "begriffe": [
+     "sprunggelenk",
+     "osg",
+     "usg",
+     "knoechel",
+     "aussenknoechel",
+     "innenknoechel",
+     "fussgelenk",
+     "malleolus",
+     "malleolar",
+     "weber",
+     "pilon",
+     "syndesmose",
+     "talus",
+     "sprungbein"
+    ],
+    "koerperkarte": [
+     "schienbein",
+     "waden"
+    ],
+    "generisch_condition": "sprunggelenk-sonstiges"
+   },
+   {
+    "id": "fuss",
+    "name": "Fuß",
+    "begriffe": [
+     "fuss",
+     "fuesse",
+     "ferse",
+     "mittelfuss",
+     "zehe",
+     "zehen",
+     "achilles",
+     "achillessehne",
+     "plantar"
+    ],
+    "generisch_condition": "fuss-sonstiges"
+   },
+   {
+    "id": "huefte",
+    "name": "Hüfte",
+    "begriffe": [
+     "huefte",
+     "hueftgelenk",
+     "leiste",
+     "hueft"
+    ],
+    "koerperkarte": [
+     "hueftbeuger",
+     "gesaess-seite"
+    ],
+    "generisch_condition": "huefte-sonstiges"
+   },
+   {
+    "id": "wirbelsaeule",
+    "name": "Rücken/Wirbelsäule",
+    "begriffe": [
+     "ruecken",
+     "wirbelsaeule",
+     "lws",
+     "bws",
+     "bandscheibe",
+     "kreuz",
+     "lendenwirbel",
+     "ischias"
+    ],
+    "koerperkarte": [
+     "unterer-ruecken"
+    ],
+    "generisch_condition": "ruecken-sonstiges"
+   },
+   {
+    "id": "schulter",
+    "name": "Schulter",
+    "begriffe": [
+     "schulter",
+     "schultergelenk",
+     "rotatorenmanschette",
+     "supraspinatus",
+     "ac-gelenk"
+    ],
+    "koerperkarte": [
+     "schulter-vorne",
+     "schulter-seite",
+     "schulter-hinten"
+    ],
+    "generisch_condition": "schulter-sonstiges"
+   },
+   {
+    "id": "herz-kreislauf",
+    "name": "Herz/Kreislauf",
+    "begriffe": [
+     "blutdruck",
+     "herz",
+     "kreislauf",
+     "puls"
+    ],
+    "generisch_condition": "herz-kreislauf-sonstiges"
+   },
+   {
+    "id": "rumpf",
+    "name": "Bauch/Rumpf",
+    "begriffe": [
+     "bauch",
+     "bauchwand",
+     "beckenboden",
+     "nabel",
+     "rektus"
+    ]
+   },
+   {
+    "id": "handgelenk",
+    "name": "Handgelenk",
+    "begriffe": [
+     "handgelenk",
+     "kahnbein",
+     "speiche"
+    ]
+   },
+   {
+    "id": "ellbogen",
+    "name": "Ellbogen",
+    "begriffe": [
+     "ellbogen",
+     "ellenbogen",
+     "tennisarm",
+     "golferarm"
+    ]
+   },
+   {
+    "id": "hand",
+    "name": "Hand/Finger",
+    "begriffe": [
+     "hand",
+     "finger",
+     "daumen"
+    ]
+   },
+   {
+    "id": "nacken",
+    "name": "Nacken/HWS",
+    "begriffe": [
+     "nacken",
+     "hws",
+     "halswirbel"
+    ]
+   },
+   {
+    "id": "bein",
+    "name": "Bein (allgemein)",
+    "begriffe": [
+     "bein",
+     "beine",
+     "unterschenkel",
+     "oberschenkel"
+    ]
+   },
+   {
+    "id": "beckenboden",
+    "name": "Beckenboden",
+    "begriffe": [
+     "beckenboden",
+     "inkontinenz",
+     "senkung"
+    ]
+   },
+   {
+    "id": "allgemein",
+    "name": "Allgemein",
+    "begriffe": []
+   }
+  ],
+  "lexikon": {
+   "arten": {
+    "bruch": {
+     "begriffe": [
+      "bruch",
+      "fraktur",
+      "gebrochen",
+      "truemmerbruch",
+      "truemmerfraktur",
+      "angebrochen",
+      "splitterbruch"
+     ],
+     "ohne_region_fragen": "Was war gebrochen?",
+     "ohne_region_optionen": [
+      "sprunggelenk-fraktur"
+     ]
+    },
+    "riss": {
+     "begriffe": [
+      "riss",
+      "ruptur",
+      "gerissen",
+      "abriss",
+      "risse"
+     ],
+     "ohne_region_fragen": "Was ist gerissen?",
+     "ohne_region_optionen": [
+      "kreuzbandriss"
+     ]
+    },
+    "arthrose": {
+     "begriffe": [
+      "arthrose",
+      "arthrotisch",
+      "verschleiss",
+      "verschlissen",
+      "abnutzung",
+      "abgenutzt",
+      "knorpelschaden"
+     ],
+     "ohne_region_fragen": "Wo hast du Arthrose?",
+     "ohne_region_optionen": [
+      "knie-arthrose"
+     ]
+    },
+    "op": {
+     "begriffe": [
+      "op",
+      "operiert",
+      "operation",
+      "plastik",
+      "tep",
+      "prothese",
+      "endoprothese"
+     ]
+    },
+    "schmerz": {
+     "begriffe": [
+      "schmerz",
+      "schmerzen",
+      "weh",
+      "ziept",
+      "stechen",
+      "probleme",
+      "beschwerden"
+     ]
+    }
+   },
+   "negationen": [
+    "kein",
+    "keine",
+    "keinen",
+    "nicht",
+    "ohne",
+    "nie",
+    "ausgeschlossen"
+   ],
+   "negation_fenster": 2,
+   "seiten": {
+    "links": [
+     "links",
+     "linke",
+     "linken",
+     "linker",
+     "linkes",
+     "li"
+    ],
+    "rechts": [
+     "rechts",
+     "rechte",
+     "rechten",
+     "rechter",
+     "rechtes",
+     "re"
+    ],
+    "beide": [
+     "beidseitig",
+     "beide",
+     "beiden",
+     "beidseits"
+    ]
+   },
+   "trenner": [
+    ",",
+    ";",
+    ".",
+    "\n",
+    " und ",
+    " sowie ",
+    " plus "
+   ],
+   "fuzzy": {
+    "min_laenge_1_fehler": 5,
+    "min_laenge_2_fehler": 9,
+    "kompositum_min_laenge": 4
+   }
+  },
+  "conditions": [
+   {
+    "id": "sprunggelenk-fraktur",
+    "name": "Sprunggelenkbruch (auch Trümmerbruch)",
+    "name_kurz": "Sprunggelenk-Bruch",
+    "kategorie": "verletzung",
+    "region": [
+     "sprunggelenk",
+     "fuss"
+    ],
+    "seitenbezogen": true,
+    "erkennung": {
+     "phrasen": [
+      "sprunggelenkfraktur",
+      "sprunggelenksfraktur",
+      "sprunggelenkbruch",
+      "sprunggelenksbruch",
+      "knoechelbruch",
+      "truemmerbruch sprunggelenk",
+      "malleolarfraktur",
+      "weber a",
+      "weber b",
+      "weber c",
+      "weberfraktur",
+      "pilonfraktur",
+      "bimalleolaerfraktur",
+      "trimalleolaerfraktur",
+      "fussgelenk gebrochen"
+     ],
+     "kombinationen": [
+      {
+       "region": "sprunggelenk",
+       "art": "bruch"
+      }
+     ],
+     "umgangssprache": [
+      "knoechel gebrochen",
+      "knoechel kaputt nach bruch",
+      "haxn gebrochen",
+      "fuss gebrochen am knoechel",
+      "beim umknicken gebrochen"
+     ],
+     "nicht_verwechseln_mit": [
+      "sprunggelenk-bandverletzung",
+      "achillessehnenriss"
+     ]
+    },
+    "rueckfragen": [
+     {
+      "id": "zeit",
+      "frage": "Wie lange ist der Bruch bzw. die OP her?",
+      "typ": "einfach",
+      "standard": "6w-3m",
+      "optionen": [
+       {
+        "id": "unter-6w",
+        "text": "Weniger als 6 Wochen"
+       },
+       {
+        "id": "6w-3m",
+        "text": "6 Wochen bis 3 Monate"
+       },
+       {
+        "id": "3-12m",
+        "text": "3 bis 12 Monate"
+       },
+       {
+        "id": "ueber-1j",
+        "text": "Mehr als ein Jahr"
+       }
+      ],
+      "antwort_aus_text": [
+       {
+        "muster": "(vor|seit) (\\d+|zwei|drei|vier|fuenf|mehreren|vielen) jahren?|letztes jahr|\\b(19|20)\\d\\d\\b",
+        "option": "ueber-1j"
+       }
+      ]
+     },
+     {
+      "id": "belastung",
+      "frage": "Darfst du den Fuß voll belasten?",
+      "typ": "einfach",
+      "standard": "unklar",
+      "optionen": [
+       {
+        "id": "voll",
+        "text": "Ja, voll"
+       },
+       {
+        "id": "teil",
+        "text": "Nur teilweise (z. B. mit Krücken)"
+       },
+       {
+        "id": "keine",
+        "text": "Nein, gar nicht (Gips/Schiene/Entlastung)"
+       },
+       {
+        "id": "unklar",
+        "text": "Weiß ich nicht",
+        "unklar": true
+       }
+      ]
+     },
+     {
+      "id": "beugung",
+      "frage": "Kannst du den Fuß voll beugen?",
+      "typ": "einfach",
+      "standard": "deutlich",
+      "hilfe": "Selbsttest: Stell den Fuß etwa eine Handbreit vor eine Wand und schieb das Knie zur Wand, ohne dass die Ferse abhebt. Vergleich mit der anderen Seite.",
+      "zeige_wenn": {
+       "belastung": [
+        "voll",
+        "teil",
+        "unklar"
+       ]
+      },
+      "optionen": [
+       {
+        "id": "ja",
+        "text": "Ja, wie auf der anderen Seite"
+       },
+       {
+        "id": "etwas",
+        "text": "Etwas eingeschränkt"
+       },
+       {
+        "id": "deutlich",
+        "text": "Deutlich eingeschränkt"
+       },
+       {
+        "id": "unklar",
+        "text": "Weiß ich nicht",
+        "unklar": true
+       }
+      ],
+      "antwort_aus_text": [
+       {
+        "muster": "nicht (voll|ganz|richtig) (beug|anwinkel)|eingeschraenkt beug|steif",
+        "option": "etwas"
+       },
+       {
+        "muster": "(kaum|gar nicht) (beug|anwinkel)",
+        "option": "deutlich"
+       }
+      ]
+     },
+     {
+      "id": "zehenstand",
+      "frage": "Kannst du dich auf die Zehenspitzen stellen?",
+      "typ": "einfach",
+      "standard": "beidbeinig",
+      "zeige_wenn": {
+       "belastung": [
+        "voll",
+        "teil",
+        "unklar"
+       ]
+      },
+      "optionen": [
+       {
+        "id": "einbeinig",
+        "text": "Ja, auch nur auf dem betroffenen Bein"
+       },
+       {
+        "id": "beidbeinig",
+        "text": "Nur beidbeinig"
+       },
+       {
+        "id": "nein",
+        "text": "Nein"
+       }
+      ]
+     },
+     {
+      "id": "stabil",
+      "frage": "Fühlst du dich auf dem betroffenen Bein sicher?",
+      "typ": "einfach",
+      "standard": "wackelig",
+      "hilfe": "Test: 30 Sekunden auf einem Bein stehen, neben einer Wand.",
+      "zeige_wenn": {
+       "belastung": [
+        "voll",
+        "teil",
+        "unklar"
+       ]
+      },
+      "optionen": [
+       {
+        "id": "ja",
+        "text": "Ja, stabil"
+       },
+       {
+        "id": "wackelig",
+        "text": "Etwas wackelig"
+       },
+       {
+        "id": "nein",
+        "text": "Nein, kaum möglich"
+       }
+      ]
+     },
+     {
+      "id": "schmerz",
+      "frage": "Hast du beim Gehen noch Schmerzen?",
+      "typ": "einfach",
+      "standard": "leicht",
+      "zeige_wenn": {
+       "belastung": [
+        "voll",
+        "teil",
+        "unklar"
+       ]
+      },
+      "optionen": [
+       {
+        "id": "nein",
+        "text": "Nein"
+       },
+       {
+        "id": "leicht",
+        "text": "Leicht"
+       },
+       {
+        "id": "deutlich",
+        "text": "Deutlich"
+       }
+      ]
+     }
+    ],
+    "basis_grenzen": {
+     "stoss": {
+      "vorsicht_ab": 1,
+      "ausblenden_ab": 2
+     },
+     "sprunggelenk-beugung": {
+      "vorsicht_ab": 2,
+      "ausblenden_ab": 3
+     },
+     "sprunggelenk-streckung": {
+      "vorsicht_ab": 2,
+      "ausblenden_ab": 3
+     },
+     "fuss-stabilitaet": {
+      "vorsicht_ab": 2,
+      "ausblenden_ab": 3
+     },
+     "fuss-belastung": {
+      "vorsicht_ab": 3,
+      "ausblenden_ab": null
+     },
+     "balance-sturz": {
+      "vorsicht_ab": 2,
+      "ausblenden_ab": null
+     }
+    },
+    "regeln": [
+     {
+      "id": "ausgeheilt-frei",
+      "modus": "ersetzen",
+      "wenn": {
+       "zeit": [
+        "ueber-1j"
+       ],
+       "beugung": [
+        "ja"
+       ],
+       "stabil": [
+        "ja"
+       ],
+       "schmerz": [
+        "nein"
+       ],
+       "belastung": [
+        "voll"
+       ]
+      },
+      "grenzen": {
+       "stoss": {
+        "vorsicht_ab": 2,
+        "ausblenden_ab": null
+       },
+       "sprunggelenk-beugung": {
+        "vorsicht_ab": 3,
+        "ausblenden_ab": null
+       },
+       "sprunggelenk-streckung": {
+        "vorsicht_ab": 3,
+        "ausblenden_ab": null
+       },
+       "fuss-stabilitaet": {
+        "vorsicht_ab": 3,
+        "ausblenden_ab": null
+       },
+       "fuss-belastung": {
+        "vorsicht_ab": null,
+        "ausblenden_ab": null
+       },
+       "balance-sturz": {
+        "vorsicht_ab": null,
+        "ausblenden_ab": null
+       }
+      },
+      "hinweis_global": {
+       "stufe": "info",
+       "text": "Dein Sprunggelenk ist laut deinen Angaben gut belastbar. Steigere Sprünge und Läufe trotzdem behutsam."
+      }
+     },
+     {
+      "id": "keine-belastung",
+      "wenn": {
+       "belastung": [
+        "keine"
+       ]
+      },
+      "grenzen": {
+       "fuss-belastung": {
+        "vorsicht_ab": null,
+        "ausblenden_ab": 1
+       },
+       "stoss": {
+        "vorsicht_ab": null,
+        "ausblenden_ab": 1
+       },
+       "sprunggelenk-beugung": {
+        "vorsicht_ab": null,
+        "ausblenden_ab": 1
+       },
+       "sprunggelenk-streckung": {
+        "vorsicht_ab": null,
+        "ausblenden_ab": 1
+       },
+       "fuss-stabilitaet": {
+        "vorsicht_ab": null,
+        "ausblenden_ab": 1
+       }
+      },
+      "hinweis_global": {
+       "stufe": "warnung",
+       "text": "Der Fuß darf noch nicht belastet werden. Wir zeigen dir nur Übungen im Sitzen und Liegen ohne Druck auf den Fuß. Übungen für das verletzte Bein macht deine Physiotherapie mit dir."
+      }
+     },
+     {
+      "id": "teilbelastung",
+      "wenn": {
+       "belastung": [
+        "teil",
+        "unklar"
+       ]
+      },
+      "grenzen": {
+       "fuss-belastung": {
+        "vorsicht_ab": 1,
+        "ausblenden_ab": 2
+       },
+       "stoss": {
+        "vorsicht_ab": null,
+        "ausblenden_ab": 1
+       },
+       "fuss-stabilitaet": {
+        "vorsicht_ab": 1,
+        "ausblenden_ab": 2
+       },
+       "balance-sturz": {
+        "vorsicht_ab": 1,
+        "ausblenden_ab": 2
+       }
+      },
+      "hinweis_global": {
+       "stufe": "info",
+       "text": "Bei Teilbelastung gilt die Vorgabe deiner Ärztin (z. B. 20 kg). Wenn du sie nicht kennst, frag nach – bis dahin bleiben wir vorsichtig."
+      }
+     },
+     {
+      "id": "frisch",
+      "wenn": {
+       "zeit": [
+        "unter-6w",
+        "6w-3m"
+       ]
+      },
+      "grenzen": {
+       "stoss": {
+        "vorsicht_ab": null,
+        "ausblenden_ab": 1
+       },
+       "sprunggelenk-streckung": {
+        "vorsicht_ab": 1,
+        "ausblenden_ab": 3
+       }
+      }
+     },
+     {
+      "id": "mittelfristig",
+      "wenn": {
+       "zeit": [
+        "3-12m"
+       ]
+      },
+      "grenzen": {
+       "stoss": {
+        "vorsicht_ab": 1,
+        "ausblenden_ab": 2
+       }
+      }
+     },
+     {
+      "id": "beugung-etwas",
+      "wenn": {
+       "beugung": [
+        "etwas",
+        "unklar"
+       ]
+      },
+      "grenzen": {
+       "sprunggelenk-beugung": {
+        "vorsicht_ab": 2,
+        "ausblenden_ab": 3
+       }
+      }
+     },
+     {
+      "id": "beugung-deutlich",
+      "wenn": {
+       "beugung": [
+        "deutlich"
+       ]
+      },
+      "grenzen": {
+       "sprunggelenk-beugung": {
+        "vorsicht_ab": null,
+        "ausblenden_ab": 2
+       }
+      }
+     },
+     {
+      "id": "zehen-beidbeinig",
+      "wenn": {
+       "zehenstand": [
+        "beidbeinig"
+       ]
+      },
+      "grenzen": {
+       "sprunggelenk-streckung": {
+        "vorsicht_ab": 2,
+        "ausblenden_ab": 3
+       }
+      }
+     },
+     {
+      "id": "zehen-nein",
+      "wenn": {
+       "zehenstand": [
+        "nein"
+       ]
+      },
+      "grenzen": {
+       "sprunggelenk-streckung": {
+        "vorsicht_ab": 1,
+        "ausblenden_ab": 2
+       }
+      }
+     },
+     {
+      "id": "instabil-etwas",
+      "wenn": {
+       "stabil": [
+        "wackelig"
+       ]
+      },
+      "grenzen": {
+       "fuss-stabilitaet": {
+        "vorsicht_ab": 1,
+        "ausblenden_ab": 3
+       },
+       "balance-sturz": {
+        "vorsicht_ab": 1,
+        "ausblenden_ab": 3
+       }
+      }
+     },
+     {
+      "id": "instabil-stark",
+      "wenn": {
+       "stabil": [
+        "nein"
+       ]
+      },
+      "grenzen": {
+       "fuss-stabilitaet": {
+        "vorsicht_ab": 1,
+        "ausblenden_ab": 2
+       },
+       "balance-sturz": {
+        "vorsicht_ab": 1,
+        "ausblenden_ab": 2
+       }
+      }
+     },
+     {
+      "id": "schmerz-deutlich",
+      "wenn": {
+       "schmerz": [
+        "deutlich"
+       ]
+      },
+      "grenzen": {
+       "stoss": {
+        "vorsicht_ab": null,
+        "ausblenden_ab": 1
+       },
+       "fuss-belastung": {
+        "vorsicht_ab": 2,
+        "ausblenden_ab": 3
+       }
+      },
+      "hinweis_global": {
+       "stufe": "warnung",
+       "text": "Deutliche Schmerzen beim Gehen solltest du ärztlich oder physiotherapeutisch abklären lassen."
+      }
+     }
+    ],
+    "hinweistexte": {
+     "sprunggelenk-beugung": {
+      "vorsicht": "Braucht Beugung im Sprunggelenk: nur so tief, wie die Ferse am Boden bleibt – oder Ferse auf eine Scheibe/ein Brett stellen.",
+      "ausblenden": "Braucht mehr Sprunggelenk-Beugung, als dein Fuß gerade hergibt."
+     },
+     "sprunggelenk-streckung": {
+      "vorsicht": "Zehenstand: beidbeinig und mit Halt beginnen.",
+      "ausblenden": "Zehenstand unter Last ist für dein Sprunggelenk noch zu viel."
+     },
+     "stoss": {
+      "vorsicht": "Enthält Landungen – weich landen, wenige Wiederholungen.",
+      "ausblenden": "Sprünge und Landungen belasten dein Sprunggelenk noch zu stark."
+     },
+     "fuss-stabilitaet": {
+      "vorsicht": "Einbeinstand – stell dich neben eine Wand und halte dich bei Bedarf fest.",
+      "ausblenden": "Freier Einbeinstand ist mit deinem Sprunggelenk noch zu unsicher."
+     },
+     "fuss-belastung": {
+      "vorsicht": "Belastet den Fuß – bleib im Rahmen deiner erlaubten Belastung.",
+      "ausblenden": "Belastet den Fuß stärker, als es gerade erlaubt ist."
+     },
+     "balance-sturz": {
+      "vorsicht": "Gleichgewicht gefordert – neben einer Wand üben.",
+      "ausblenden": "Sturzrisiko mit deinem Sprunggelenk zu hoch."
+     }
+    },
+    "empfohlen": [
+     {
+      "uebung": "sprunggelenk-mobilisation",
+      "max_status": "vorsicht",
+      "nicht_wenn": {
+       "belastung": [
+        "keine"
+       ]
+      },
+      "text": "Gezielte Übung für mehr Beugung im Sprunggelenk: sanft, schmerzfrei, am besten mit deiner Physio abgestimmt."
+     },
+     {
+      "uebung": "band-dorsalflexion",
+      "max_status": "ok",
+      "text": "Kräftigt das Fußheben im Sitzen, ohne Gewicht auf dem Fuß."
+     },
+     {
+      "uebung": "ergometer",
+      "max_status": "vorsicht",
+      "nicht_wenn": {
+       "belastung": [
+        "keine"
+       ]
+      },
+      "text": "Radfahren ist meist früh möglich und bewegt das Sprunggelenk schonend."
+     }
+    ],
+    "warnzeichen": [
+     "Zunehmende Schwellung, Rötung oder Überwärmung",
+     "Taubheit, Kribbeln oder kalter Fuß",
+     "Schmerzen in der Wade mit Schwellung (Thrombose-Verdacht)",
+     "Plötzlich neue Schmerzen beim Belasten"
+    ],
+    "info": "Nach einem Bruch im Sprunggelenk bleibt oft die Beugung (Knie über die Zehen) eingeschränkt. Die App blendet Übungen aus, die mehr verlangen, als dein Fuß hergibt, und schlägt Alternativen vor. Trainingshinweis, keine Diagnose – bei Schmerzen Physio oder Ärztin fragen.",
+    "testfaelle": [
+     {
+      "eingabe": "Trümmerbruch im Sprunggelenk",
+      "erwartet": true
+     },
+     {
+      "eingabe": "trümerbruch sprungelenk rechts",
+      "erwartet": true
+     },
+     {
+      "eingabe": "Sprunggelenkstrümmerbruch 2019",
+      "erwartet": true
+     },
+     {
+      "eingabe": "hatte mal nen Bruch am Fußgelenk",
+      "erwartet": true
+     },
+     {
+      "eingabe": "Knöchel gebrochen letztes Jahr",
+      "erwartet": true
+     },
+     {
+      "eingabe": "Weber B links",
+      "erwartet": true
+     },
+     {
+      "eingabe": "Sprunggelenk nach Trümmerbruch nicht voll beugbar",
+      "erwartet": true
+     },
+     {
+      "eingabe": "Bänderriss im Sprunggelenk",
+      "erwartet": false
+     },
+     {
+      "eingabe": "kein Bruch, nur verstaucht am Knöchel",
+      "erwartet": false
+     },
+     {
+      "eingabe": "Handgelenk gebrochen",
+      "erwartet": false
+     }
+    ]
+   },
+   {
+    "id": "kreuzbandriss",
+    "name": "Kreuzbandriss (vorne/hinten)",
+    "name_kurz": "Kreuzbandriss",
+    "kategorie": "verletzung",
+    "region": [
+     "knie"
+    ],
+    "seitenbezogen": true,
+    "erkennung": {
+     "phrasen": [
+      "kreuzbandriss",
+      "kreuzbandruptur",
+      "kreuzbandplastik",
+      "kreuzbandersatz",
+      "kreuzband op",
+      "vkb",
+      "vkb ruptur",
+      "vkb plastik",
+      "hkb",
+      "acl",
+      "acl riss",
+      "acl ruptur",
+      "kreuzband gerissen",
+      "kreuzbandschaden",
+      "kreuzbandanriss"
+     ],
+     "kombinationen": [
+      {
+       "region": "knie",
+       "art": "riss"
+      }
+     ],
+     "umgangssprache": [
+      "kreuzband kaputt",
+      "kreuzband durch",
+      "knie beim fussball verdreht und kreuzband"
+     ],
+     "nicht_verwechseln_mit": [
+      "meniskusriss",
+      "innenbandverletzung"
+     ]
+    },
+    "rueckfragen": [
+     {
+      "id": "welches",
+      "frage": "Welches Kreuzband ist betroffen?",
+      "typ": "einfach",
+      "standard": "unklar",
+      "optionen": [
+       {
+        "id": "vorderes",
+        "text": "Vorderes (VKB/ACL) – am häufigsten"
+       },
+       {
+        "id": "hinteres",
+        "text": "Hinteres (HKB/PCL)"
+       },
+       {
+        "id": "unklar",
+        "text": "Weiß ich nicht",
+        "unklar": true
+       }
+      ],
+      "antwort_aus_text": [
+       {
+        "muster": "\\b(vkb|acl|vorder)",
+        "option": "vorderes"
+       },
+       {
+        "muster": "\\b(hkb|pcl|hinter)",
+        "option": "hinteres"
+       }
+      ]
+     },
+     {
+      "id": "operiert",
+      "frage": "Wurde das Kreuzband operiert?",
+      "typ": "einfach",
+      "standard": "nein",
+      "optionen": [
+       {
+        "id": "ja",
+        "text": "Ja (Kreuzbandplastik)"
+       },
+       {
+        "id": "nein",
+        "text": "Nein, konservativ behandelt"
+       },
+       {
+        "id": "geplant",
+        "text": "OP ist geplant"
+       }
+      ],
+      "antwort_aus_text": [
+       {
+        "muster": "plastik|operiert|\\bop\\b|ersatz",
+        "option": "ja"
+       }
+      ]
+     },
+     {
+      "id": "zeit",
+      "frage": "Wie lange ist der Riss bzw. die OP her?",
+      "typ": "einfach",
+      "standard": "3-9m",
+      "optionen": [
+       {
+        "id": "unter-3m",
+        "text": "Weniger als 3 Monate"
+       },
+       {
+        "id": "3-9m",
+        "text": "3 bis 9 Monate"
+       },
+       {
+        "id": "ueber-9m",
+        "text": "Mehr als 9 Monate"
+       }
+      ],
+      "antwort_aus_text": [
+       {
+        "muster": "(vor|seit) (\\d+|zwei|drei|vier|fuenf|mehreren|vielen) jahren?|\\b(19|20)\\d\\d\\b",
+        "option": "ueber-9m"
+       }
+      ]
+     },
+     {
+      "id": "wegknicken",
+      "frage": "Knickt das Knie im Alltag manchmal weg?",
+      "typ": "einfach",
+      "standard": "selten",
+      "optionen": [
+       {
+        "id": "nie",
+        "text": "Nie"
+       },
+       {
+        "id": "selten",
+        "text": "Selten"
+       },
+       {
+        "id": "oft",
+        "text": "Öfter"
+       }
+      ]
+     },
+     {
+      "id": "begleit",
+      "frage": "Waren Meniskus oder Knorpel mitbetroffen?",
+      "typ": "einfach",
+      "standard": "unklar",
+      "optionen": [
+       {
+        "id": "ja",
+        "text": "Ja"
+       },
+       {
+        "id": "nein",
+        "text": "Nein"
+       },
+       {
+        "id": "unklar",
+        "text": "Weiß ich nicht",
+        "unklar": true
+       }
+      ]
+     }
+    ],
+    "basis_grenzen": {
+     "stoss": {
+      "vorsicht_ab": 1,
+      "ausblenden_ab": 3
+     },
+     "knie-rotation": {
+      "vorsicht_ab": 1,
+      "ausblenden_ab": 3
+     },
+     "knie-scherkraft": {
+      "vorsicht_ab": 2,
+      "ausblenden_ab": 3
+     },
+     "fuss-stabilitaet": {
+      "vorsicht_ab": 2,
+      "ausblenden_ab": null
+     },
+     "knie-beugung-tief": {
+      "vorsicht_ab": 2,
+      "ausblenden_ab": null
+     }
+    },
+    "regeln": [
+     {
+      "id": "stabil-lange-her",
+      "modus": "ersetzen",
+      "wenn": {
+       "zeit": [
+        "ueber-9m"
+       ],
+       "wegknicken": [
+        "nie"
+       ]
+      },
+      "grenzen": {
+       "stoss": {
+        "vorsicht_ab": 2,
+        "ausblenden_ab": null
+       },
+       "knie-rotation": {
+        "vorsicht_ab": 2,
+        "ausblenden_ab": null
+       },
+       "knie-scherkraft": {
+        "vorsicht_ab": 3,
+        "ausblenden_ab": null
+       },
+       "fuss-stabilitaet": {
+        "vorsicht_ab": 3,
+        "ausblenden_ab": null
+       },
+       "knie-beugung-tief": {
+        "vorsicht_ab": 3,
+        "ausblenden_ab": null
+       }
+      }
+     },
+     {
+      "id": "frueh",
+      "wenn": {
+       "zeit": [
+        "unter-3m"
+       ]
+      },
+      "grenzen": {
+       "stoss": {
+        "vorsicht_ab": null,
+        "ausblenden_ab": 1
+       },
+       "knie-rotation": {
+        "vorsicht_ab": 1,
+        "ausblenden_ab": 2
+       },
+       "knie-scherkraft": {
+        "vorsicht_ab": 1,
+        "ausblenden_ab": 2
+       },
+       "knie-beugung-tief": {
+        "vorsicht_ab": 1,
+        "ausblenden_ab": 3
+       },
+       "fuss-stabilitaet": {
+        "vorsicht_ab": 1,
+        "ausblenden_ab": 3
+       }
+      },
+      "hinweis_global": {
+       "stufe": "warnung",
+       "text": "In den ersten Monaten gilt der Reha-Plan deiner Physiotherapie. Die App ergänzt ihn nur."
+      }
+     },
+     {
+      "id": "mitte",
+      "wenn": {
+       "zeit": [
+        "3-9m"
+       ]
+      },
+      "grenzen": {
+       "stoss": {
+        "vorsicht_ab": 1,
+        "ausblenden_ab": 2
+       },
+       "knie-rotation": {
+        "vorsicht_ab": 1,
+        "ausblenden_ab": 3
+       }
+      }
+     },
+     {
+      "id": "konservativ",
+      "wenn": {
+       "operiert": [
+        "nein",
+        "geplant"
+       ]
+      },
+      "grenzen": {
+       "knie-rotation": {
+        "vorsicht_ab": 1,
+        "ausblenden_ab": 2
+       },
+       "stoss": {
+        "vorsicht_ab": 1,
+        "ausblenden_ab": 3
+       }
+      }
+     },
+     {
+      "id": "wegknicken-oft",
+      "wenn": {
+       "wegknicken": [
+        "oft"
+       ]
+      },
+      "grenzen": {
+       "knie-rotation": {
+        "vorsicht_ab": 1,
+        "ausblenden_ab": 2
+       },
+       "stoss": {
+        "vorsicht_ab": null,
+        "ausblenden_ab": 2
+       },
+       "fuss-stabilitaet": {
+        "vorsicht_ab": 1,
+        "ausblenden_ab": 3
+       },
+       "balance-sturz": {
+        "vorsicht_ab": 1,
+        "ausblenden_ab": 3
+       }
+      },
+      "hinweis_global": {
+       "stufe": "warnung",
+       "text": "Häufiges Wegknicken bitte ärztlich abklären lassen – das Knie ist dann nicht stabil."
+      }
+     },
+     {
+      "id": "hinteres",
+      "wenn": {
+       "welches": [
+        "hinteres"
+       ]
+      },
+      "grenzen": {
+       "knie-scherkraft-hinten": {
+        "vorsicht_ab": 1,
+        "ausblenden_ab": 3
+       }
+      }
+     },
+     {
+      "id": "begleitschaden",
+      "wenn": {
+       "begleit": [
+        "ja",
+        "unklar"
+       ]
+      },
+      "grenzen": {
+       "knie-beugung-tief": {
+        "vorsicht_ab": 2,
+        "ausblenden_ab": 3
+       },
+       "knie-rotation": {
+        "vorsicht_ab": 1,
+        "ausblenden_ab": 2
+       }
+      }
+     }
+    ],
+    "hinweistexte": {
+     "knie-rotation": {
+      "vorsicht": "Drehung/Seitwärts im Knie: Knie über dem Fuß halten, nicht nach innen fallen lassen.",
+      "ausblenden": "Drehbewegungen unter Last sind für dein Kreuzband aktuell zu riskant."
+     },
+     "knie-scherkraft": {
+      "vorsicht": "Offene Kette: Bewegungsumfang begrenzen (Beinstrecker z. B. 90°–45°), leichtes Gewicht.",
+      "ausblenden": "Hohe Scherkraft am Kreuzband – lieber die Alternative."
+     },
+     "stoss": {
+      "vorsicht": "Landungen: weich, beidbeinig, Knie über dem Fuß.",
+      "ausblenden": "Sprünge und Landungen sind für dein Kreuzband noch zu viel."
+     },
+     "fuss-stabilitaet": {
+      "vorsicht": "Einbeinig: Knie stabil über dem Fuß, anfangs mit Halt."
+     },
+     "knie-beugung-tief": {
+      "vorsicht": "Tiefe Beugung nur schmerzfrei und kontrolliert."
+     }
+    },
+    "empfohlen": [
+     {
+      "uebung": "terminal-knee-extension",
+      "max_status": "ok",
+      "text": "Trainiert die volle Streckung – wichtig nach Kreuzbandverletzung."
+     },
+     {
+      "uebung": "quadrizeps-anspannen",
+      "max_status": "ok",
+      "text": "Aktiviert den Oberschenkel ohne Belastung des Kreuzbands."
+     },
+     {
+      "uebung": "beinpresse-fuesse-hoch",
+      "max_status": "vorsicht",
+      "text": "Geschlossene Kette mit begrenztem Bewegungsumfang – gut dosierbar."
+     }
+    ],
+    "warnzeichen": [
+     "Knie schwillt nach dem Training deutlich an",
+     "Knie blockiert oder lässt sich nicht mehr ganz strecken",
+     "Wiederholtes Wegknicken"
+    ],
+    "info": "Nach einem Kreuzbandriss sind Drehbewegungen, Landungen und Scherkräfte im Knie die kritischen Punkte. Die App passt die Übungsauswahl daran an. Trainingshinweis, keine Diagnose – bei Schmerzen Physio oder Ärztin fragen.",
+    "testfaelle": [
+     {
+      "eingabe": "Kreuzbandrisse",
+      "erwartet": true
+     },
+     {
+      "eingabe": "kreutzband gerissen links",
+      "erwartet": true
+     },
+     {
+      "eingabe": "VKB-Plastik 2021",
+      "erwartet": true
+     },
+     {
+      "eingabe": "ACL rechts",
+      "erwartet": true
+     },
+     {
+      "eingabe": "Riss im Knie",
+      "erwartet": true
+     },
+     {
+      "eingabe": "Meniskusriss",
+      "erwartet": false
+     },
+     {
+      "eingabe": "kein Kreuzbandriss, nur Zerrung",
+      "erwartet": false
+     }
+    ]
+   },
+   {
+    "id": "knie-arthrose",
+    "name": "Kniearthrose (Gonarthrose)",
+    "name_kurz": "Kniearthrose",
+    "kategorie": "verschleiss",
+    "region": [
+     "knie"
+    ],
+    "seitenbezogen": true,
+    "erkennung": {
+     "phrasen": [
+      "kniearthrose",
+      "gonarthrose",
+      "retropatellararthrose",
+      "femoropatellararthrose",
+      "arthrose im knie",
+      "knie arthrose",
+      "knorpelschaden knie",
+      "knieverschleiss"
+     ],
+     "kombinationen": [
+      {
+       "region": "knie",
+       "art": "arthrose"
+      }
+     ],
+     "umgangssprache": [
+      "knie verschlissen",
+      "abgenutztes knie",
+      "knie knirscht und tut weh"
+     ],
+     "nicht_verwechseln_mit": [
+      "hueft-arthrose"
+     ]
+    },
+    "rueckfragen": [
+     {
+      "id": "grad",
+      "frage": "Welchen Arthrose-Grad wurde festgestellt?",
+      "typ": "einfach",
+      "standard": "unklar",
+      "optionen": [
+       {
+        "id": "1-2",
+        "text": "Grad 1–2 (leicht)"
+       },
+       {
+        "id": "3",
+        "text": "Grad 3"
+       },
+       {
+        "id": "4",
+        "text": "Grad 4 (schwer)"
+       },
+       {
+        "id": "unklar",
+        "text": "Weiß ich nicht",
+        "unklar": true
+       }
+      ],
+      "antwort_aus_text": [
+       {
+        "muster": "grad (1|2|i|ii)\\b",
+        "option": "1-2"
+       },
+       {
+        "muster": "grad (3|iii)\\b",
+        "option": "3"
+       },
+       {
+        "muster": "grad (4|iv)\\b",
+        "option": "4"
+       }
+      ]
+     },
+     {
+      "id": "hocke",
+      "frage": "Kannst du schmerzfrei in die Hocke gehen?",
+      "typ": "einfach",
+      "standard": "halb",
+      "optionen": [
+       {
+        "id": "ja",
+        "text": "Ja, tief"
+       },
+       {
+        "id": "halb",
+        "text": "Nur halb (bis Stuhlhöhe)"
+       },
+       {
+        "id": "nein",
+        "text": "Kaum"
+       }
+      ]
+     },
+     {
+      "id": "knien",
+      "frage": "Kannst du schmerzfrei knien?",
+      "typ": "einfach",
+      "standard": "polster",
+      "optionen": [
+       {
+        "id": "ja",
+        "text": "Ja"
+       },
+       {
+        "id": "polster",
+        "text": "Nur mit dickem Polster"
+       },
+       {
+        "id": "nein",
+        "text": "Nein"
+       }
+      ]
+     },
+     {
+      "id": "treppe",
+      "frage": "Tut Treppe-runter-Gehen weh?",
+      "typ": "einfach",
+      "standard": "etwas",
+      "optionen": [
+       {
+        "id": "nein",
+        "text": "Nein"
+       },
+       {
+        "id": "etwas",
+        "text": "Etwas"
+       },
+       {
+        "id": "stark",
+        "text": "Ja, deutlich"
+       }
+      ]
+     },
+     {
+      "id": "akut",
+      "frage": "Ist das Knie gerade geschwollen oder warm?",
+      "typ": "einfach",
+      "standard": "nein",
+      "optionen": [
+       {
+        "id": "nein",
+        "text": "Nein"
+       },
+       {
+        "id": "ja",
+        "text": "Ja"
+       }
+      ]
+     }
+    ],
+    "basis_grenzen": {
+     "stoss": {
+      "vorsicht_ab": 1,
+      "ausblenden_ab": 2
+     },
+     "knie-beugung-tief": {
+      "vorsicht_ab": 2,
+      "ausblenden_ab": 3
+     },
+     "knie-last": {
+      "vorsicht_ab": 2,
+      "ausblenden_ab": 3
+     },
+     "knien": {
+      "vorsicht_ab": 1,
+      "ausblenden_ab": 3
+     },
+     "knie-rotation": {
+      "vorsicht_ab": 2,
+      "ausblenden_ab": 3
+     }
+    },
+    "regeln": [
+     {
+      "id": "leicht-beweglich",
+      "modus": "ersetzen",
+      "wenn": {
+       "grad": [
+        "1-2"
+       ],
+       "hocke": [
+        "ja"
+       ]
+      },
+      "grenzen": {
+       "stoss": {
+        "vorsicht_ab": 2,
+        "ausblenden_ab": 3
+       },
+       "knie-beugung-tief": {
+        "vorsicht_ab": 3,
+        "ausblenden_ab": null
+       },
+       "knie-last": {
+        "vorsicht_ab": 3,
+        "ausblenden_ab": null
+       }
+      }
+     },
+     {
+      "id": "grad-3",
+      "wenn": {
+       "grad": [
+        "3",
+        "unklar"
+       ]
+      },
+      "grenzen": {
+       "knie-beugung-tief": {
+        "vorsicht_ab": 2,
+        "ausblenden_ab": 3
+       },
+       "stoss": {
+        "vorsicht_ab": 1,
+        "ausblenden_ab": 2
+       }
+      }
+     },
+     {
+      "id": "grad-4",
+      "wenn": {
+       "grad": [
+        "4"
+       ]
+      },
+      "grenzen": {
+       "knie-beugung-tief": {
+        "vorsicht_ab": 1,
+        "ausblenden_ab": 2
+       },
+       "knie-last": {
+        "vorsicht_ab": 1,
+        "ausblenden_ab": 3
+       },
+       "stoss": {
+        "vorsicht_ab": null,
+        "ausblenden_ab": 1
+       }
+      }
+     },
+     {
+      "id": "hocke-halb",
+      "wenn": {
+       "hocke": [
+        "halb"
+       ]
+      },
+      "grenzen": {
+       "knie-beugung-tief": {
+        "vorsicht_ab": 2,
+        "ausblenden_ab": 3
+       }
+      }
+     },
+     {
+      "id": "hocke-nein",
+      "wenn": {
+       "hocke": [
+        "nein"
+       ]
+      },
+      "grenzen": {
+       "knie-beugung-tief": {
+        "vorsicht_ab": 1,
+        "ausblenden_ab": 2
+       },
+       "knie-last": {
+        "vorsicht_ab": 1,
+        "ausblenden_ab": 3
+       }
+      }
+     },
+     {
+      "id": "knien-polster",
+      "modus": "ersetzen",
+      "wenn": {
+       "knien": [
+        "polster"
+       ]
+      },
+      "grenzen": {
+       "knien": {
+        "vorsicht_ab": 1,
+        "ausblenden_ab": null
+       }
+      }
+     },
+     {
+      "id": "knien-nein",
+      "wenn": {
+       "knien": [
+        "nein"
+       ]
+      },
+      "grenzen": {
+       "knien": {
+        "vorsicht_ab": null,
+        "ausblenden_ab": 1
+       }
+      }
+     },
+     {
+      "id": "treppe-stark",
+      "wenn": {
+       "treppe": [
+        "stark"
+       ]
+      },
+      "grenzen": {
+       "knie-last": {
+        "vorsicht_ab": 1,
+        "ausblenden_ab": 3
+       }
+      }
+     },
+     {
+      "id": "aktiviert",
+      "wenn": {
+       "akut": [
+        "ja"
+       ]
+      },
+      "grenzen": {
+       "stoss": {
+        "vorsicht_ab": null,
+        "ausblenden_ab": 1
+       },
+       "knie-last": {
+        "vorsicht_ab": 1,
+        "ausblenden_ab": 2
+       },
+       "knie-beugung-tief": {
+        "vorsicht_ab": 1,
+        "ausblenden_ab": 2
+       }
+      },
+      "hinweis_global": {
+       "stufe": "warnung",
+       "text": "Ein geschwollenes oder warmes Knie spricht für eine gereizte Arthrose. Heute lieber locker bewegen (Rad, Mobilität) und bei Bedarf ärztlich abklären."
+      }
+     }
+    ],
+    "hinweistexte": {
+     "knie-beugung-tief": {
+      "vorsicht": "Nur bis zur schmerzfreien Tiefe – Box oder Stuhl als Tiefenbegrenzer.",
+      "ausblenden": "So tiefe Beugung unter Last ist bei deiner Arthrose ungünstig."
+     },
+     "knie-last": {
+      "vorsicht": "Viel Druck aufs Knie – mit wenig Gewicht beginnen, langsam steigern.",
+      "ausblenden": "Der Druck aufs Knie ist bei deiner Arthrose zu hoch."
+     },
+     "stoss": {
+      "vorsicht": "Stöße schonen den Knorpel nicht – weich landen, kurze Dauer.",
+      "ausblenden": "Wiederholte Stöße sind bei deiner Arthrose ungünstig."
+     },
+     "knien": {
+      "vorsicht": "Kniend – dickes Polster unterlegen.",
+      "ausblenden": "Knien ist für dich aktuell nicht schmerzfrei."
+     }
+    },
+    "empfohlen": [
+     {
+      "uebung": "ergometer",
+      "max_status": "ok",
+      "text": "Radfahren ist bei Kniearthrose eine der besten Ausdauerformen."
+     },
+     {
+      "uebung": "beinpresse-fuesse-hoch",
+      "max_status": "vorsicht",
+      "text": "Kräftigt den Oberschenkel bei begrenzter Beugung."
+     },
+     {
+      "uebung": "quadrizeps-anspannen",
+      "max_status": "ok",
+      "text": "Sanfter Einstieg für den Oberschenkel."
+     }
+    ],
+    "warnzeichen": [
+     "Knie ist heiß, rot und stark geschwollen",
+     "Knie blockiert",
+     "Schmerzen in Ruhe oder nachts nehmen deutlich zu"
+    ],
+    "info": "Bei Kniearthrose hilft gezieltes Krafttraining meist mehr als Schonen. Kritisch sind Stöße, sehr tiefe Beugung unter Last und langes Knien. Trainingshinweis, keine Diagnose – bei Schmerzen Physio oder Ärztin fragen.",
+    "testfaelle": [
+     {
+      "eingabe": "Knie-Arthrose Grad 3",
+      "erwartet": true
+     },
+     {
+      "eingabe": "Gonathrose",
+      "erwartet": true
+     },
+     {
+      "eingabe": "Knie verschlissen",
+      "erwartet": true
+     },
+     {
+      "eingabe": "arthorse im knie",
+      "erwartet": true
+     },
+     {
+      "eingabe": "Hüftarthrose",
+      "erwartet": false
+     }
+    ]
+   },
+   {
+    "id": "bluthochdruck",
+    "name": "Bluthochdruck (Hypertonie)",
+    "name_kurz": "Bluthochdruck",
+    "kategorie": "erkrankung",
+    "region": [
+     "herz-kreislauf"
+    ],
+    "seitenbezogen": false,
+    "erkennung": {
+     "phrasen": [
+      "bluthochdruck",
+      "hypertonie",
+      "hypertension",
+      "hoher blutdruck",
+      "blutdruck zu hoch",
+      "blutdruck ist hoch",
+      "erhoehter blutdruck",
+      "arterielle hypertonie"
+     ],
+     "umgangssprache": [
+      "hab hohen blutdruck",
+      "nehm blutdrucktabletten",
+      "blutdrucksenker"
+     ]
+    },
+    "rueckfragen": [
+     {
+      "id": "werte",
+      "frage": "Wie hoch ist dein Blutdruck in Ruhe meistens?",
+      "typ": "einfach",
+      "standard": "unklar",
+      "optionen": [
+       {
+        "id": "unter-140",
+        "text": "Unter 140/90"
+       },
+       {
+        "id": "140-159",
+        "text": "140–159 / 90–99"
+       },
+       {
+        "id": "160-179",
+        "text": "160–179 / 100–109"
+       },
+       {
+        "id": "ab-180",
+        "text": "180/110 oder höher"
+       },
+       {
+        "id": "unklar",
+        "text": "Weiß ich nicht",
+        "unklar": true
+       }
+      ]
+     },
+     {
+      "id": "eingestellt",
+      "frage": "Ist dein Blutdruck gut eingestellt (mit oder ohne Medikamente)?",
+      "typ": "einfach",
+      "standard": "unklar",
+      "optionen": [
+       {
+        "id": "ja",
+        "text": "Ja"
+       },
+       {
+        "id": "teilweise",
+        "text": "Teilweise"
+       },
+       {
+        "id": "unklar",
+        "text": "Weiß ich nicht",
+        "unklar": true
+       }
+      ]
+     },
+     {
+      "id": "betablocker",
+      "frage": "Nimmst du Betablocker?",
+      "typ": "einfach",
+      "standard": "unklar",
+      "optionen": [
+       {
+        "id": "ja",
+        "text": "Ja"
+       },
+       {
+        "id": "nein",
+        "text": "Nein"
+       },
+       {
+        "id": "unklar",
+        "text": "Weiß ich nicht",
+        "unklar": true
+       }
+      ],
+      "antwort_aus_text": [
+       {
+        "muster": "betablocker|metoprolol|bisoprolol|nebivolol",
+        "option": "ja"
+       }
+      ]
+     }
+    ],
+    "basis_grenzen": {
+     "pressatmung": {
+      "vorsicht_ab": 1,
+      "ausblenden_ab": 3
+     },
+     "intensitaet": {
+      "vorsicht_ab": 3,
+      "ausblenden_ab": null
+     },
+     "kopf-tief": {
+      "vorsicht_ab": 2,
+      "ausblenden_ab": 3
+     }
+    },
+    "regeln": [
+     {
+      "id": "gut-eingestellt",
+      "modus": "ersetzen",
+      "wenn": {
+       "werte": [
+        "unter-140"
+       ],
+       "eingestellt": [
+        "ja"
+       ]
+      },
+      "grenzen": {
+       "pressatmung": {
+        "vorsicht_ab": 2,
+        "ausblenden_ab": null
+       },
+       "intensitaet": {
+        "vorsicht_ab": 3,
+        "ausblenden_ab": null
+       },
+       "kopf-tief": {
+        "vorsicht_ab": 3,
+        "ausblenden_ab": null
+       }
+      }
+     },
+     {
+      "id": "erhoeht",
+      "wenn": {
+       "werte": [
+        "160-179",
+        "unklar"
+       ]
+      },
+      "grenzen": {
+       "pressatmung": {
+        "vorsicht_ab": 1,
+        "ausblenden_ab": 2
+       },
+       "intensitaet": {
+        "vorsicht_ab": 3,
+        "ausblenden_ab": null
+       },
+       "kopf-tief": {
+        "vorsicht_ab": 1,
+        "ausblenden_ab": 2
+       }
+      }
+     },
+     {
+      "id": "schlecht-eingestellt",
+      "wenn": {
+       "eingestellt": [
+        "teilweise",
+        "unklar"
+       ]
+      },
+      "grenzen": {
+       "pressatmung": {
+        "vorsicht_ab": 1,
+        "ausblenden_ab": 3
+       },
+       "intensitaet": {
+        "vorsicht_ab": 3,
+        "ausblenden_ab": null
+       }
+      }
+     },
+     {
+      "id": "sehr-hoch",
+      "wenn": {
+       "werte": [
+        "ab-180"
+       ]
+      },
+      "grenzen": {
+       "pressatmung": {
+        "vorsicht_ab": null,
+        "ausblenden_ab": 1
+       },
+       "intensitaet": {
+        "vorsicht_ab": 2,
+        "ausblenden_ab": 3
+       },
+       "kopf-tief": {
+        "vorsicht_ab": null,
+        "ausblenden_ab": 1
+       }
+      },
+      "hinweis_global": {
+       "stufe": "stopp",
+       "text": "Bei Ruhewerten ab 180/110 bitte erst ärztlich abklären, bevor du trainierst. Wir zeigen dir bis dahin nur sanfte Übungen."
+      }
+     },
+     {
+      "id": "betablocker",
+      "wenn": {
+       "betablocker": [
+        "ja"
+       ]
+      },
+      "hinweis_global": {
+       "stufe": "info",
+       "text": "Mit Betablockern steigt dein Puls weniger. Richte die Intensität nach deinem Anstrengungsgefühl (z. B. 'kann noch sprechen'), nicht nach Pulszonen."
+      }
+     }
+    ],
+    "hinweistexte": {
+     "pressatmung": {
+      "vorsicht": "Gleichmäßig weiteratmen (beim Drücken ausatmen), Sätze nicht bis zum Muskelversagen.",
+      "ausblenden": "Schwere Lasten mit Pressatmung treiben den Blutdruck stark hoch."
+     },
+     "intensitaet": {
+      "vorsicht": "Moderat bleiben – du solltest noch sprechen können.",
+      "ausblenden": "Sehr intensive Intervalle sind bei deinen Werten ungünstig."
+     },
+     "kopf-tief": {
+      "vorsicht": "Kopf unter Herzhöhe: kurz halten und langsam aufrichten.",
+      "ausblenden": "Längere Kopf-tief-Positionen sind bei deinem Blutdruck ungünstig."
+     }
+    },
+    "empfohlen": [
+     {
+      "uebung": "gehen",
+      "max_status": "ok",
+      "text": "Regelmäßiges zügiges Gehen senkt nachweislich den Blutdruck."
+     },
+     {
+      "uebung": "ergometer",
+      "max_status": "ok",
+      "text": "Moderates Radfahren ist ideal für Ausdauer bei Bluthochdruck."
+     }
+    ],
+    "warnzeichen": [
+     "Brustschmerz, Engegefühl oder Atemnot beim Training",
+     "Schwindel, Sehstörungen oder starke Kopfschmerzen",
+     "Ruhewerte ab 180/110"
+    ],
+    "info": "Ausdauer- und moderates Krafttraining helfen bei Bluthochdruck. Kritisch sind Pressatmung, sehr hohe Intensität und lange Kopf-tief-Positionen. Trainingshinweis, keine Diagnose – sprich dein Training mit deiner Ärztin ab.",
+    "testfaelle": [
+     {
+      "eingabe": "hoher Blutdruck",
+      "erwartet": true
+     },
+     {
+      "eingabe": "bluthochdruk",
+      "erwartet": true
+     },
+     {
+      "eingabe": "Hypertonie, nehme Bisoprolol",
+      "erwartet": true
+     },
+     {
+      "eingabe": "kein Bluthochdruck",
+      "erwartet": false
+     },
+     {
+      "eingabe": "Blutdruck normal",
+      "erwartet": false
+     }
+    ]
+   }
+  ]
+ },
+ "beispiel_belastung": {
+  "sitz-steh": {
+   "belastung": {
+    "knie-beugung-tief": 1,
+    "knie-last": 1,
+    "sprunggelenk-beugung": 1,
+    "hueft-beugung-tief": 1,
+    "fuss-belastung": 1
+   },
+   "koerperposition": "stehend"
+  },
+  "kniebeuge": {
+   "belastung": {
+    "knie-beugung-tief": 2,
+    "knie-last": 1,
+    "sprunggelenk-beugung": 2,
+    "hueft-beugung-tief": 2,
+    "fuss-belastung": 1
+   },
+   "koerperposition": "stehend",
+   "anpassungen": [
+    {
+     "id": "tiefe-box",
+     "text": "Nur bis auf Stuhl oder Box beugen (Oberschenkel über parallel).",
+     "aendert": {
+      "knie-beugung-tief": 1,
+      "sprunggelenk-beugung": 1,
+      "hueft-beugung-tief": 1
+     }
+    },
+    {
+     "id": "ferse-erhoeht",
+     "text": "Fersen auf eine Hantelscheibe oder ein Brett stellen.",
+     "aendert": {
+      "sprunggelenk-beugung": 1
+     }
+    }
+   ]
+  },
+  "lh-kniebeuge": {
+   "belastung": {
+    "knie-beugung-tief": 3,
+    "knie-last": 3,
+    "sprunggelenk-beugung": 3,
+    "hueft-beugung-tief": 3,
+    "wirbelsaeule-axial": 3,
+    "pressatmung": 3,
+    "fuss-belastung": 2,
+    "intensitaet": 2
+   },
+   "koerperposition": "stehend"
+  },
+  "beinpresse": {
+   "belastung": {
+    "knie-beugung-tief": 2,
+    "knie-last": 3,
+    "hueft-beugung-tief": 2,
+    "sprunggelenk-beugung": 1,
+    "fuss-belastung": 2,
+    "pressatmung": 2
+   },
+   "koerperposition": "sitzend",
+   "anpassungen": [
+    {
+     "id": "rom-90",
+     "text": "Bewegungsumfang auf ca. 90° begrenzen, leichteres Gewicht.",
+     "aendert": {
+      "knie-beugung-tief": 1,
+      "knie-last": 2,
+      "pressatmung": 1
+     }
+    }
+   ]
+  },
+  "beinpresse-fuesse-hoch": {
+   "belastung": {
+    "knie-beugung-tief": 1,
+    "knie-last": 2,
+    "hueft-beugung-tief": 2,
+    "fuss-belastung": 2,
+    "pressatmung": 1
+   },
+   "koerperposition": "sitzend"
+  },
+  "beinstrecker": {
+   "belastung": {
+    "knie-scherkraft": 3,
+    "knie-last": 1
+   },
+   "koerperposition": "sitzend",
+   "anpassungen": [
+    {
+     "id": "rom-90-45",
+     "text": "Nur zwischen 90° und 45° bewegen, nicht ganz strecken; leichtes Gewicht.",
+     "aendert": {
+      "knie-scherkraft": 2
+     }
+    }
+   ]
+  },
+  "wandsitz": {
+   "belastung": {
+    "knie-last": 2,
+    "knie-beugung-tief": 1,
+    "sprunggelenk-beugung": 1,
+    "fuss-belastung": 1
+   },
+   "koerperposition": "stehend",
+   "anpassungen": [
+    {
+     "id": "hoeher",
+     "text": "Höher an der Wand bleiben (Kniewinkel ca. 60°).",
+     "aendert": {
+      "knie-last": 1
+     }
+    }
+   ]
+  },
+  "ausfallschritt": {
+   "belastung": {
+    "knie-beugung-tief": 2,
+    "knie-last": 2,
+    "knie-rotation": 1,
+    "sprunggelenk-beugung": 2,
+    "fuss-stabilitaet": 2,
+    "fuss-belastung": 2,
+    "stoss": 1,
+    "balance-sturz": 1
+   },
+   "koerperposition": "stehend"
+  },
+  "glute-bridge": {
+   "belastung": {
+    "rueckenlage": 2,
+    "wirbelsaeule-streckung": 1,
+    "fuss-belastung": 1
+   },
+   "koerperposition": "rueckenlage"
+  },
+  "sprungkniebeuge": {
+   "belastung": {
+    "stoss": 3,
+    "knie-beugung-tief": 2,
+    "knie-last": 2,
+    "sprunggelenk-beugung": 2,
+    "sprunggelenk-streckung": 3,
+    "fuss-belastung": 3,
+    "intensitaet": 3,
+    "balance-sturz": 1
+   },
+   "koerperposition": "stehend"
+  },
+  "wadenheben": {
+   "belastung": {
+    "sprunggelenk-streckung": 2,
+    "fuss-belastung": 1,
+    "fuss-stabilitaet": 1
+   },
+   "koerperposition": "stehend",
+   "anpassungen": [
+    {
+     "id": "halt",
+     "text": "An der Wand festhalten.",
+     "aendert": {
+      "fuss-stabilitaet": 0
+     }
+    }
+   ]
+  },
+  "ergometer": {
+   "belastung": {
+    "knie-beugung-tief": 1,
+    "sprunggelenk-beugung": 1,
+    "fuss-belastung": 1,
+    "intensitaet": 2
+   },
+   "koerperposition": "sitzend"
+  },
+  "kh-bankdruecken": {
+   "belastung": {
+    "schulter-endstellung": 1,
+    "ellbogen": 1,
+    "griff": 1,
+    "pressatmung": 1,
+    "rueckenlage": 2
+   },
+   "koerperposition": "rueckenlage"
+  },
+  "plank": {
+   "belastung": {
+    "bauchdruck": 2,
+    "pressatmung": 1,
+    "wirbelsaeule-streckung": 1
+   },
+   "koerperposition": "stuetz"
+  },
+  "kreuzheben": {
+   "belastung": {
+    "wirbelsaeule-axial": 3,
+    "wirbelsaeule-beugung": 2,
+    "pressatmung": 3,
+    "griff": 3,
+    "hueft-beugung-tief": 2,
+    "knie-beugung-tief": 1,
+    "knie-last": 1,
+    "fuss-belastung": 2,
+    "intensitaet": 2,
+    "bauchdruck": 3
+   },
+   "koerperposition": "stehend"
+  },
+  "kindhaltung": {
+   "belastung": {
+    "knie-beugung-tief": 3,
+    "knien": 2,
+    "sprunggelenk-streckung": 3,
+    "hueft-beugung-tief": 3,
+    "kopf-tief": 2
+   },
+   "koerperposition": "kniend",
+   "anpassungen": [
+    {
+     "id": "kissen",
+     "text": "Kissen zwischen Gesäß und Fersen, Kopf auf einem Block.",
+     "aendert": {
+      "knie-beugung-tief": 2,
+      "sprunggelenk-streckung": 2,
+      "kopf-tief": 1
+     }
+    }
+   ]
+  },
+  "hampelmann": {
+   "belastung": {
+    "stoss": 2,
+    "fuss-belastung": 3,
+    "sprunggelenk-streckung": 2,
+    "intensitaet": 2,
+    "schulter-ueberkopf": 1
+   },
+   "koerperposition": "stehend"
+  },
+  "step-jack": {
+   "belastung": {
+    "fuss-belastung": 1,
+    "intensitaet": 1,
+    "schulter-ueberkopf": 1
+   },
+   "koerperposition": "stehend"
+  },
+  "sprunggelenk-mobilisation": {
+   "belastung": {
+    "sprunggelenk-beugung": 3,
+    "fuss-belastung": 1,
+    "knie-beugung-tief": 1
+   },
+   "koerperposition": "stehend"
+  },
+  "band-dorsalflexion": {
+   "belastung": {},
+   "koerperposition": "sitzend"
+  },
+  "rdl-einbeinig": {
+   "belastung": {
+    "fuss-stabilitaet": 3,
+    "balance-sturz": 2,
+    "hueft-beugung-tief": 1,
+    "wirbelsaeule-beugung": 1,
+    "fuss-belastung": 2
+   },
+   "koerperposition": "stehend",
+   "anpassungen": [
+    {
+     "id": "halt",
+     "text": "Mit einer Hand an Wand oder Stuhl festhalten.",
+     "aendert": {
+      "fuss-stabilitaet": 1,
+      "balance-sturz": 0
+     }
+    }
+   ]
+  },
+  "crunch": {
+   "belastung": {
+    "wirbelsaeule-beugung": 2,
+    "nacken": 2,
+    "rueckenlage": 2,
+    "bauchdruck": 2
+   },
+   "koerperposition": "rueckenlage"
+  },
+  "kh-schulterdruecken": {
+   "belastung": {
+    "schulter-ueberkopf": 3,
+    "wirbelsaeule-axial": 1,
+    "pressatmung": 1,
+    "griff": 1,
+    "ellbogen": 1
+   },
+   "koerperposition": "sitzend"
+  },
+  "terminal-knee-extension": {
+   "belastung": {
+    "knie-scherkraft": 1,
+    "fuss-belastung": 1
+   },
+   "koerperposition": "stehend"
+  },
+  "quadrizeps-anspannen": {
+   "belastung": {},
+   "koerperposition": "sitzend"
+  },
+  "gehen": {
+   "belastung": {
+    "fuss-belastung": 1,
+    "intensitaet": 1
+   },
+   "koerperposition": "stehend"
+  },
+  "burpee": {
+   "belastung": {
+    "stoss": 3,
+    "knie-beugung-tief": 2,
+    "sprunggelenk-beugung": 2,
+    "sprunggelenk-streckung": 2,
+    "fuss-belastung": 3,
+    "handgelenk-streckung": 2,
+    "intensitaet": 3,
+    "kopf-tief": 1,
+    "bauchlage": 1
+   },
+   "koerperposition": "gemischt"
+  },
+  "kh-rdl": {
+   "belastung": {
+    "wirbelsaeule-beugung": 2,
+    "wirbelsaeule-axial": 2,
+    "griff": 2,
+    "hueft-beugung-tief": 1,
+    "fuss-belastung": 2,
+    "pressatmung": 1
+   },
+   "koerperposition": "stehend"
+  },
+  "spanish-squat": {
+   "belastung": {
+    "knie-last": 2,
+    "knie-beugung-tief": 1,
+    "fuss-belastung": 1
+   },
+   "koerperposition": "stehend"
+  }
+ },
+ "engine_regeln": {
+  "status": "Je Faktor f mit Übungswert b>0 und effektiver Grenze G: b>=G.ausblenden_ab → ausblenden; sonst b>=G.vorsicht_ab → vorsicht; sonst ok. Übungsstatus = schlechtester Faktorstatus.",
+  "grenzen_berechnen": "Je Beschwerde: basis_grenzen → alle zutreffenden 'ersetzen'-Regeln (in Reihenfolge, überschreiben je Faktor) → alle zutreffenden 'verschaerfen'-Regeln (Minimum je Wert; null = unendlich). Unbeantwortete Fragen gelten mit 'standard'.",
+  "mehrere_beschwerden": "Je Faktor Minimum über alle Beschwerden. Gründe werden gesammelt (Beschwerde + Faktor + Hinweistext).",
+  "anpassungen": "Ist eine Übung 'ausblenden' oder 'vorsicht' und bringt eine Anpassung (aendert überschreibt Faktorwerte) sie auf einen besseren Status, zeige die Übung mit diesem Status und dem Anpassungstext ('So geht's für dich').",
+  "empfohlen": "Steht die Übung in empfohlen einer aktiven Beschwerde (und nicht_wenn trifft nicht zu), wird der Status auf max_status gedeckelt, Text der Empfehlung wird gezeigt. Empfehlungen ziehen in Vorschlägen nach oben.",
+  "hinweistext": "condition.hinweistexte[f][status] → sonst faktor.standard_hinweis.",
+  "alternative": "Kandidaten: gleiche familie > gleiches muster + Hauptmuskel-Überlappung; nur verfügbare (Equipment/Ort) mit Status ok (sonst vorsicht); Ranking: kuratierter ersatz +4, gleiche familie +3, muster +3, Hauptmuskel je +2, Nebenmuskel je +1, beliebtheit/20, Level-Abstand −1 je Stufe, Summe der kritischen Faktorwerte −1 je Punkt."
+ }
+}

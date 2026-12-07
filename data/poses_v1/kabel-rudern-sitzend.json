@@ -1,0 +1,296 @@
+{
+  "id": "kabel-rudern-sitzend",
+  "name": "Rudern am Kabel sitzend (V-Griff)",
+  "view": "side",
+  "props": [
+    {
+      "id": "boden",
+      "type": "floor"
+    },
+    {
+      "id": "schiene",
+      "type": "rect",
+      "at": [
+        55,
+        2
+      ],
+      "size": [
+        150,
+        4
+      ],
+      "color": "dark",
+      "r": 1
+    },
+    {
+      "id": "stuetze",
+      "type": "line",
+      "from": [
+        -6,
+        38
+      ],
+      "to": [
+        -6,
+        3
+      ],
+      "w": 5,
+      "color": "dark"
+    },
+    {
+      "id": "sitz",
+      "type": "rect",
+      "at": [
+        -6,
+        40.6
+      ],
+      "size": [
+        44,
+        6
+      ],
+      "r": 3,
+      "layer": "mid"
+    },
+    {
+      "id": "fussplatte",
+      "type": "poly",
+      "points": [
+        [
+          76,
+          3
+        ],
+        [
+          92.5,
+          27
+        ],
+        [
+          96,
+          25
+        ],
+        [
+          80.5,
+          3
+        ]
+      ],
+      "layer": "mid"
+    },
+    {
+      "id": "kabel",
+      "type": "cable",
+      "pulley": [
+        128,
+        62
+      ],
+      "to": "grip_l",
+      "handle": "v",
+      "tower": {
+        "x": 136,
+        "top": 104
+      }
+    }
+  ],
+  "keyframes": [
+    {
+      "name": "vorn",
+      "pose": {
+        "root": [
+          0,
+          52
+        ],
+        "trunk": 14,
+        "hip_l": 80,
+        "knee_l": 22,
+        "ankle_l": 5,
+        "neck": -8
+      },
+      "abs": {
+        "uarm_l": 74,
+        "farm_l": 76,
+        "hand_l": 80
+      },
+      "fix": [
+        {
+          "point": "seat",
+          "at": [
+            -8.3,
+            43.6
+          ]
+        },
+        {
+          "point": "heel_l",
+          "at": [
+            79.4,
+            4.2
+          ]
+        },
+        {
+          "point": "toe_l",
+          "on": [
+            [
+              79.4,
+              4.2
+            ],
+            [
+              93,
+              24
+            ]
+          ]
+        }
+      ],
+      "free": [
+        "root",
+        "hip",
+        "knee",
+        "ankle"
+      ],
+      "hold": 0.15,
+      "linear": []
+    },
+    {
+      "name": "aufrecht",
+      "pose": {
+        "trunk": -2,
+        "neck": -2
+      },
+      "abs": {
+        "uarm_l": 80,
+        "farm_l": 80,
+        "hand_l": 82
+      },
+      "fix": [
+        {
+          "point": "seat",
+          "at": "keep"
+        },
+        {
+          "point": "heel_l",
+          "at": "keep"
+        },
+        {
+          "point": "toe_l",
+          "on": [
+            [
+              79.4,
+              4.2
+            ],
+            [
+              93,
+              24
+            ]
+          ]
+        }
+      ],
+      "hold": 0.0,
+      "linear": [
+        {
+          "point": "grip_l",
+          "free": [
+            "shoulder",
+            "elbow",
+            "wrist"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "hinten",
+      "pose": {
+        "trunk": -4,
+        "neck": 0,
+        "abd_uarm_l": 12
+      },
+      "abs": {
+        "uarm_l": -28,
+        "farm_l": 82,
+        "hand_l": 86
+      },
+      "fix": [
+        {
+          "point": "seat",
+          "at": "keep"
+        },
+        {
+          "point": "heel_l",
+          "at": "keep"
+        },
+        {
+          "point": "toe_l",
+          "on": [
+            [
+              79.4,
+              4.2
+            ],
+            [
+              93,
+              24
+            ]
+          ]
+        }
+      ],
+      "hold": 0.35,
+      "linear": [
+        {
+          "point": "grip_l",
+          "free": [
+            "shoulder",
+            "elbow",
+            "wrist"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "aufrecht2",
+      "pose": {
+        "trunk": -2,
+        "abd_uarm_l": 0
+      },
+      "abs": {
+        "uarm_l": 80,
+        "farm_l": 80,
+        "hand_l": 82
+      },
+      "fix": [
+        {
+          "point": "seat",
+          "at": "keep"
+        },
+        {
+          "point": "heel_l",
+          "at": "keep"
+        },
+        {
+          "point": "toe_l",
+          "on": [
+            [
+              79.4,
+              4.2
+            ],
+            [
+              93,
+              24
+            ]
+          ]
+        }
+      ],
+      "hold": 0.0
+    }
+  ],
+  "tempo": [
+    0.45,
+    0.6,
+    0.75,
+    0.75
+  ],
+  "hints": [
+    {
+      "type": "arrow",
+      "point": "grip_l",
+      "from": 1,
+      "to": 2,
+      "offset": [
+        0,
+        13
+      ]
+    }
+  ],
+  "end_keyframe": 2
+}

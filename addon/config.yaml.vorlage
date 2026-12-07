@@ -1,0 +1,36 @@
+# Vorlage für kaipicture-hub/ha-addons/fitness/config.yaml (WP12/WP13: CI setzt `version` und kopiert diese Datei).
+# Hier nicht als config.yaml, damit das Repo nicht versehentlich als HA-Add-on-Repository erkannt wird.
+name: Fitness
+version: "0.0.0-dev"
+slug: fitness
+description: Privater Trainings- und Fasten-Tracker (Sync-Sammelstelle, nur für Admins)
+url: https://github.com/kaipicture-hub/fitness
+arch:
+  - amd64
+  - aarch64
+image: ghcr.io/kaipicture-hub/fitness-addon-{arch}
+init: false
+startup: application
+boot: auto
+ingress: true
+ingress_port: 8099
+panel_icon: mdi:dumbbell
+panel_title: Fitness
+# Nur Admins sehen/öffnen das Panel; zusätzlich prüft das Add-on X-Remote-User-* gegen `besitzer` (sync.md §1)
+panel_admin: true
+# Optionaler direkter Port (Sync-Variante B), standardmäßig aus (null = nicht veröffentlicht)
+ports:
+  8100/tcp: null
+ports_description:
+  8100/tcp: "Direktzugang Sync (Variante B, nur mit Reverse Proxy/VPN)"
+options:
+  besitzer: []
+  ha_sensoren: false
+  adf_startdatum: ""
+  adf_startet_mit: fasttag
+schema:
+  besitzer:
+    - str
+  ha_sensoren: bool
+  adf_startdatum: str?
+  adf_startet_mit: list(fasttag|esstag)

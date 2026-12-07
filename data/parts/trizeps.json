@@ -1,0 +1,2507 @@
+[
+ {
+  "id": "liegestuetz-diamant",
+  "name": "Diamant-Liegestütz",
+  "kurzname": "Diamant-Liegestütz",
+  "name_en": "Diamond Push-Up",
+  "aliases": [
+   "Diamond Push-up",
+   "Diamond Pushups",
+   "Trizeps-Liegestütz"
+  ],
+  "category": "trizeps",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "liegestuetz",
+  "variant_of": null,
+  "progression": {
+   "vorher": [
+    "liegestuetz"
+   ],
+   "nachher": []
+  },
+  "schwierigkeit": 5,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "druecken-horizontal",
+  "bewegung": [
+   "ellbogen-streckung",
+   "schulter-horiz-adduktion"
+  ],
+  "griff": null,
+  "griffbreite": "eng",
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "trizeps"
+   ],
+   "secondary": [
+    "brust",
+    "schulter-vorne"
+   ]
+  },
+  "koerpergewicht_anteil": 0.64,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.8,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "handgelenk-streckung": 2,
+   "schulter-endstellung": 1,
+   "ellbogen": 2,
+   "wirbelsaeule-streckung": 1,
+   "arm-stuetz": 3,
+   "boden-lagewechsel": 1,
+   "zehen-streckung": 1,
+   "schulter-horizontal-adduktion": 1
+  },
+  "anpassungen": [
+   {
+    "id": "breit",
+    "text": "Hände auf Schulterbreite statt eng zusammen.",
+    "aendert": {
+     "ellbogen": 1
+    }
+   }
+  ],
+  "wger_id": 386,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "trizeps-strecken-koerpergewicht",
+  "name": "Trizepsstrecken (Körpergewicht, erhöht)",
+  "kurzname": "Trizepsstrecken (KG)",
+  "name_en": "Bodyweight Triceps Extension",
+  "aliases": [
+   "Bodyweight Skull Crusher",
+   "Bodyweight Triceps Extension"
+  ],
+  "category": "trizeps",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "trizepsstrecken-liegend",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 4,
+  "equipment": [
+   [
+    "hantelbank",
+    "tisch",
+    "stuhl"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": true
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "ellbogen-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "trizeps"
+   ],
+   "secondary": [
+    "bauch-gerade"
+   ]
+  },
+  "koerpergewicht_anteil": 0.5,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "ellbogen": 3,
+   "schulter-ueberkopf": 2,
+   "arm-stuetz": 2,
+   "handgelenk-streckung": 1,
+   "schulter-endstellung": 1,
+   "wirbelsaeule-streckung": 1,
+   "zehen-streckung": 1,
+   "fuss-belastung": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "dips-boden",
+  "name": "Dips (Boden)",
+  "kurzname": "Dips (Boden)",
+  "name_en": "Floor Dips",
+  "aliases": [
+   "Floor Dips",
+   "Boden-Dips"
+  ],
+  "category": "trizeps",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "bankdips",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": [
+    "dips-bank"
+   ]
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "druecken-vertikal",
+  "bewegung": [
+   "schulter-extension",
+   "ellbogen-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "trizeps"
+   ],
+   "secondary": [
+    "schulter-vorne"
+   ]
+  },
+  "koerpergewicht_anteil": 0.4,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "schulter-endstellung": 3,
+   "ellbogen": 2,
+   "handgelenk-streckung": 2,
+   "arm-stuetz": 2,
+   "fuss-belastung": 2,
+   "boden-lagewechsel": 1
+  },
+  "anpassungen": [],
+  "wger_id": 1000,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "dips-bank",
+  "name": "Bankdips (Bank/Stuhl)",
+  "kurzname": "Bankdips",
+  "name_en": "Bench Dips",
+  "aliases": [
+   "Bench Dips",
+   "Dips am Stuhl",
+   "Chair Dips",
+   "Stuhl-Dips",
+   "Dips an der Bank"
+  ],
+  "category": "trizeps",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "bankdips",
+  "variant_of": null,
+  "progression": {
+   "vorher": [
+    "dips-boden"
+   ],
+   "nachher": [
+    "dips-stuetz-halten"
+   ]
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "hantelbank",
+    "stuhl",
+    "step-box"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": true
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "druecken-vertikal",
+  "bewegung": [
+   "schulter-extension",
+   "ellbogen-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "trizeps"
+   ],
+   "secondary": [
+    "schulter-vorne",
+    "brust"
+   ]
+  },
+  "koerpergewicht_anteil": 0.55,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "schulter-endstellung": 3,
+   "ellbogen": 2,
+   "griff": 1,
+   "handgelenk-streckung": 2,
+   "arm-stuetz": 2,
+   "fuss-belastung": 2
+  },
+  "anpassungen": [
+   {
+    "id": "rom-90",
+    "text": "Nur bis ca. 90° im Ellbogen absenken, Füße nah am Körper.",
+    "aendert": {
+     "schulter-endstellung": 2
+    }
+   }
+  ],
+  "wger_id": 1774,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "dips-trizeps",
+  "name": "Dips (Trizeps, aufrecht)",
+  "kurzname": "Dips (Trizeps)",
+  "name_en": "Triceps Dips",
+  "aliases": [
+   "Triceps Dips",
+   "Trizeps-Dips"
+  ],
+  "category": "trizeps",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "dips",
+  "variant_of": "dips-brust",
+  "progression": {
+   "vorher": [
+    "dips-negativ"
+   ],
+   "nachher": [
+    "dips-ringe"
+   ]
+  },
+  "schwierigkeit": 5,
+  "equipment": [
+   [
+    "dip-station"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "druecken-vertikal",
+  "bewegung": [
+   "schulter-extension",
+   "ellbogen-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "trizeps"
+   ],
+   "secondary": [
+    "brust",
+    "schulter-vorne"
+   ]
+  },
+  "koerpergewicht_anteil": 0.95,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 4.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "schulter-endstellung": 3,
+   "ellbogen": 2,
+   "griff": 1,
+   "handgelenk-streckung": 1,
+   "pressatmung": 1,
+   "arm-stuetz": 3
+  },
+  "anpassungen": [
+   {
+    "id": "rom-90",
+    "text": "Nur bis ca. 90° im Ellbogen absenken.",
+    "aendert": {
+     "schulter-endstellung": 2
+    }
+   }
+  ],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "dips-negativ",
+  "name": "Dips (negativ)",
+  "kurzname": "Dips (negativ)",
+  "name_en": "Negative Dips",
+  "aliases": [
+   "Negative Dips",
+   "Exzentrische Dips",
+   "Negativ-Dips"
+  ],
+  "category": "trizeps",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "dips",
+  "variant_of": "dips-trizeps",
+  "progression": {
+   "vorher": [
+    "dips-stuetz-halten"
+   ],
+   "nachher": [
+    "dips-trizeps"
+   ]
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "dip-station"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "druecken-vertikal",
+  "bewegung": [
+   "schulter-extension",
+   "ellbogen-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "trizeps",
+    "brust"
+   ],
+   "secondary": [
+    "schulter-vorne"
+   ]
+  },
+  "koerpergewicht_anteil": 0.95,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 4.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "schulter-endstellung": 3,
+   "ellbogen": 2,
+   "griff": 1,
+   "handgelenk-streckung": 1,
+   "pressatmung": 1,
+   "arm-stuetz": 3
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "dips-stuetz-halten",
+  "name": "Stütz halten (Barren)",
+  "kurzname": "Stütz halten (Barren)",
+  "name_en": "Parallel Bar Support Hold",
+  "aliases": [
+   "Support Hold",
+   "Barrenstütz halten",
+   "Dip Hold",
+   "Stütz halten am Barren"
+  ],
+  "category": "trizeps",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "stuetz",
+  "variant_of": null,
+  "progression": {
+   "vorher": [
+    "dips-bank"
+   ],
+   "nachher": [
+    "dips-negativ",
+    "ringe-stuetz"
+   ]
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "dip-station",
+    "paralletten"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "druecken-vertikal",
+  "bewegung": [
+   "scapula-depression",
+   "ellbogen-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "trizeps"
+   ],
+   "secondary": [
+    "schulter-vorne",
+    "brust",
+    "nacken-trapez"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 3.0,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "schulter-endstellung": 1,
+   "ellbogen": 1,
+   "griff": 1,
+   "handgelenk-streckung": 1,
+   "pressatmung": 1,
+   "arm-stuetz": 3
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "ringe-stuetz",
+  "name": "Stütz halten (Ringe)",
+  "kurzname": "Stütz halten (Ringe)",
+  "name_en": "Ring Support Hold",
+  "aliases": [
+   "Ring Support Hold",
+   "Ringstütz",
+   "Stütz an Ringen"
+  ],
+  "category": "trizeps",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "stuetz",
+  "variant_of": null,
+  "progression": {
+   "vorher": [
+    "dips-stuetz-halten"
+   ],
+   "nachher": [
+    "dips-ringe"
+   ]
+  },
+  "schwierigkeit": 5,
+  "equipment": [
+   [
+    "ringe"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": true,
+   "moebel_last": false
+  },
+  "tracking": "zeit",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "druecken-vertikal",
+  "bewegung": [
+   "scapula-depression",
+   "ellbogen-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "trizeps"
+   ],
+   "secondary": [
+    "schulter-vorne",
+    "brust",
+    "bauch-gerade"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 3.0,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "schulter-endstellung": 2,
+   "ellbogen": 1,
+   "griff": 2,
+   "handgelenk-streckung": 1,
+   "pressatmung": 1,
+   "arm-stuetz": 3,
+   "balance-sturz": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "dips-maschine",
+  "name": "Dips (Maschine, sitzend)",
+  "kurzname": "Dips (Maschine)",
+  "name_en": "Seated Dip Machine",
+  "aliases": [
+   "Seated Dip Machine",
+   "Dip-Maschine",
+   "Dip-Maschine sitzend"
+  ],
+  "category": "trizeps",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "dips",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "dip-maschine"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "druecken-vertikal",
+  "bewegung": [
+   "schulter-extension",
+   "ellbogen-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "trizeps"
+   ],
+   "secondary": [
+    "brust",
+    "schulter-vorne"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 5.0,
+  "met": 4.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "schulter-endstellung": 2,
+   "ellbogen": 2,
+   "griff": 1,
+   "handgelenk-streckung": 1,
+   "arm-stuetz": 2,
+   "fuss-belastung": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kh-kickback",
+  "name": "Kickback (Kurzhantel)",
+  "kurzname": "Kickback (Kurzhantel)",
+  "name_en": "Dumbbell Triceps Kickback",
+  "aliases": [
+   "Triceps Kickback",
+   "Kickbacks",
+   "Trizeps-Kickback",
+   "Kurzhantel-Kickback"
+  ],
+  "category": "trizeps",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "trizeps-kickback",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "kurzhanteln"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "ellbogen-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "trizeps"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "pro-hand",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.0,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "ellbogen": 1,
+   "schulter-endstellung": 1,
+   "wirbelsaeule-beugung": 1,
+   "fuss-belastung": 2,
+   "griff": 1
+  },
+  "anpassungen": [],
+  "wger_id": 655,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kabel-kickback",
+  "name": "Kickback (Kabel)",
+  "kurzname": "Kickback (Kabel)",
+  "name_en": "Cable Triceps Kickback",
+  "aliases": [
+   "Cable Triceps Kickback",
+   "Kabel-Kickback Trizeps",
+   "Trizeps-Kickback am Kabel",
+   "Kabel-Kickback"
+  ],
+  "category": "trizeps",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "trizeps-kickback",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "kabelzug"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "ellbogen-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": "einzelgriff",
+  "muscles_hint": {
+   "primary": [
+    "trizeps"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "ellbogen": 1,
+   "schulter-endstellung": 1,
+   "wirbelsaeule-beugung": 1,
+   "fuss-belastung": 2,
+   "griff": 1
+  },
+  "anpassungen": [],
+  "wger_id": 1509,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "band-trizeps-kickback",
+  "name": "Kickback (Band)",
+  "kurzname": "Kickback (Band)",
+  "name_en": "Band Triceps Kickback",
+  "aliases": [
+   "Band Kickback",
+   "Band-Kickback Trizeps",
+   "Trizeps-Kickback mit Band"
+  ],
+  "category": "trizeps",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "trizeps-kickback",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "band-tube",
+    "band-loop"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": true,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "ellbogen-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "trizeps"
+   ],
+   "secondary": [
+    "schulter-hinten"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "ellbogen": 1,
+   "schulter-endstellung": 1,
+   "wirbelsaeule-beugung": 1,
+   "fuss-belastung": 2,
+   "griff": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kh-trizeps-ueberkopf",
+  "name": "Trizepsstrecken über Kopf (Kurzhantel)",
+  "kurzname": "Trizeps über Kopf (KH)",
+  "name_en": "Overhead Dumbbell Triceps Extension",
+  "aliases": [
+   "French Press stehend",
+   "Overhead Triceps Extension",
+   "Trizepsdrücken über Kopf"
+  ],
+  "category": "trizeps",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "trizepsstrecken-ueberkopf",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "kurzhanteln"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "ellbogen-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "trizeps"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.0,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "ellbogen": 2,
+   "schulter-ueberkopf": 3,
+   "wirbelsaeule-axial": 1,
+   "wirbelsaeule-streckung": 1,
+   "griff": 1,
+   "fuss-belastung": 2
+  },
+  "anpassungen": [
+   {
+    "id": "leicht",
+    "text": "Leichteres Gewicht, Ellbogen nur bis 90° beugen.",
+    "aendert": {
+     "ellbogen": 1
+    }
+   }
+  ],
+  "wger_id": 1336,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kh-trizeps-ueberkopf-einarmig",
+  "name": "Trizepsstrecken über Kopf (Kurzhantel, einarmig)",
+  "kurzname": "Trizeps über Kopf (KH, 1-a.)",
+  "name_en": "Single-Arm Overhead Dumbbell Extension",
+  "aliases": [
+   "Single-Arm Overhead Extension",
+   "Einarmiges Trizepsstrecken",
+   "Einarmiges Kurzhantel-Trizepsdrücken über Kopf"
+  ],
+  "category": "trizeps",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "trizepsstrecken-ueberkopf",
+  "variant_of": "kh-trizeps-ueberkopf",
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "kurzhanteln"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "ellbogen-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "trizeps"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.0,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "ellbogen": 2,
+   "schulter-ueberkopf": 3,
+   "wirbelsaeule-axial": 1,
+   "wirbelsaeule-streckung": 1,
+   "griff": 1,
+   "fuss-belastung": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kb-trizeps-ueberkopf",
+  "name": "Trizepsstrecken über Kopf (Kettlebell)",
+  "kurzname": "Trizeps über Kopf (KB)",
+  "name_en": "Kettlebell Overhead Triceps Extension",
+  "aliases": [
+   "Kettlebell Overhead Extension",
+   "KB Trizeps",
+   "Kettlebell-Trizepsdrücken über Kopf"
+  ],
+  "category": "trizeps",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "trizepsstrecken-ueberkopf",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "kettlebell"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "ellbogen-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "trizeps"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 4.0,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "ellbogen": 2,
+   "schulter-ueberkopf": 3,
+   "wirbelsaeule-axial": 1,
+   "wirbelsaeule-streckung": 1,
+   "griff": 1,
+   "fuss-belastung": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "sz-trizeps-ueberkopf",
+  "name": "Trizepsstrecken über Kopf (SZ-Stange)",
+  "kurzname": "Trizeps über Kopf (SZ)",
+  "name_en": "EZ-Bar Overhead Triceps Extension",
+  "aliases": [
+   "EZ-Bar Overhead Extension",
+   "French Press SZ stehend",
+   "SZ-Trizepsdrücken über Kopf"
+  ],
+  "category": "trizeps",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "trizepsstrecken-ueberkopf",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "sz-stange"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "ellbogen-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "trizeps"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "stange+scheiben",
+  "stangengewicht_kg": 10,
+  "gewicht_schritt_kg": 2.5,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "ellbogen": 2,
+   "schulter-ueberkopf": 3,
+   "wirbelsaeule-axial": 1,
+   "wirbelsaeule-streckung": 1,
+   "griff": 1,
+   "fuss-belastung": 2
+  },
+  "anpassungen": [],
+  "wger_id": 1519,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kabel-trizeps-ueberkopf",
+  "name": "Trizepsstrecken über Kopf (Kabel, Seil)",
+  "kurzname": "Trizeps über Kopf (Kabel)",
+  "name_en": "Overhead Cable Triceps Extension",
+  "aliases": [
+   "Overhead Cable Extension",
+   "Overhead Rope Extension"
+  ],
+  "category": "trizeps",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "trizepsstrecken-ueberkopf",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "kabelzug"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "ellbogen-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": "seil",
+  "muscles_hint": {
+   "primary": [
+    "trizeps"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "ellbogen": 2,
+   "schulter-ueberkopf": 3,
+   "wirbelsaeule-streckung": 1,
+   "griff": 1,
+   "fuss-belastung": 2,
+   "wirbelsaeule-axial": 1
+  },
+  "anpassungen": [],
+  "wger_id": 1513,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "band-trizeps-ueberkopf",
+  "name": "Trizepsstrecken über Kopf (Band)",
+  "kurzname": "Trizeps über Kopf (Band)",
+  "name_en": "Band Overhead Triceps Extension",
+  "aliases": [
+   "Band Overhead Extension",
+   "Band French Press",
+   "Trizepsstrecken über Kopf mit Band"
+  ],
+  "category": "trizeps",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "trizepsstrecken-ueberkopf",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "band-tube",
+    "band-loop"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": true,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "ellbogen-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "trizeps"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "ellbogen": 1,
+   "schulter-ueberkopf": 2,
+   "wirbelsaeule-streckung": 1,
+   "griff": 1,
+   "fuss-belastung": 2,
+   "wirbelsaeule-axial": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kh-french-press",
+  "name": "French Press (Kurzhantel, liegend)",
+  "kurzname": "French Press (KH)",
+  "name_en": "Dumbbell Skull Crusher",
+  "aliases": [
+   "Skull Crusher Kurzhantel",
+   "Dumbbell Skull Crusher",
+   "Stirndrücken KH",
+   "Skull Crusher KH"
+  ],
+  "category": "trizeps",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "trizepsstrecken-liegend",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "kurzhanteln"
+   ],
+   [
+    "hantelbank"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "ellbogen-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "trizeps"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "pro-hand",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.0,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "rueckenlage": 2,
+   "ellbogen": 2,
+   "schulter-ueberkopf": 2,
+   "griff": 1,
+   "fuss-belastung": 1
+  },
+  "anpassungen": [],
+  "wger_id": 245,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "sz-french-press",
+  "name": "French Press (SZ-Stange, liegend)",
+  "kurzname": "French Press (SZ)",
+  "name_en": "EZ-Bar Skull Crusher",
+  "aliases": [
+   "Skull Crusher",
+   "Skullcrusher",
+   "Stirndrücken",
+   "Lying Triceps Extension"
+  ],
+  "category": "trizeps",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "trizepsstrecken-liegend",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "sz-stange"
+   ],
+   [
+    "hantelbank"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "ellbogen-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "trizeps"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "stange+scheiben",
+  "stangengewicht_kg": 10,
+  "gewicht_schritt_kg": 2.5,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "rueckenlage": 2,
+   "ellbogen": 3,
+   "schulter-ueberkopf": 2,
+   "griff": 1,
+   "fuss-belastung": 1
+  },
+  "anpassungen": [],
+  "wger_id": 246,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "lh-french-press",
+  "name": "French Press (Langhantel, liegend)",
+  "kurzname": "French Press (LH)",
+  "name_en": "Barbell Skull Crusher",
+  "aliases": [
+   "Barbell Skull Crusher",
+   "LH-Skullcrusher",
+   "Langhantel-Skullcrusher"
+  ],
+  "category": "trizeps",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "trizepsstrecken-liegend",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 4,
+  "equipment": [
+   [
+    "langhantel"
+   ],
+   [
+    "hantelbank"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "ellbogen-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "trizeps"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "stange+scheiben",
+  "stangengewicht_kg": 20,
+  "gewicht_schritt_kg": 2.5,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "rueckenlage": 2,
+   "ellbogen": 3,
+   "schulter-ueberkopf": 2,
+   "griff": 1,
+   "fuss-belastung": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "tate-press",
+  "name": "Tate Press (Kurzhantel)",
+  "kurzname": "Tate Press (Kurzhantel)",
+  "name_en": "Dumbbell Tate Press",
+  "aliases": [
+   "Tate Presses",
+   "Elbows-out Extension",
+   "Tate Press"
+  ],
+  "category": "trizeps",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "trizepsstrecken-liegend",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 5,
+  "equipment": [
+   [
+    "kurzhanteln"
+   ],
+   [
+    "hantelbank"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "ellbogen-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "trizeps"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "pro-hand",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.0,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "rueckenlage": 2,
+   "ellbogen": 3,
+   "schulter-ueberkopf": 1,
+   "griff": 1,
+   "fuss-belastung": 1
+  },
+  "anpassungen": [],
+  "wger_id": 1824,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "jm-press",
+  "name": "JM Press (Langhantel)",
+  "kurzname": "JM Press (Langhantel)",
+  "name_en": "Barbell JM Press",
+  "aliases": [
+   "JM Presses",
+   "JM-Drücken",
+   "JM Press"
+  ],
+  "category": "trizeps",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "jm-press",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 6,
+  "equipment": [
+   [
+    "langhantel"
+   ],
+   [
+    "hantelbank"
+   ],
+   [
+    "rack"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "ellbogen-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "trizeps"
+   ],
+   "secondary": [
+    "brust",
+    "schulter-vorne"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "stange+scheiben",
+  "stangengewicht_kg": 20,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "rueckenlage": 2,
+   "ellbogen": 3,
+   "schulter-ueberkopf": 1,
+   "pressatmung": 2,
+   "griff": 1,
+   "fuss-belastung": 1,
+   "bauchdruck": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "trx-trizepsstrecken",
+  "name": "Trizepsstrecken (TRX)",
+  "kurzname": "Trizepsstrecken (TRX)",
+  "name_en": "TRX Triceps Extension",
+  "aliases": [
+   "TRX Triceps Extension",
+   "TRX Skull Crusher",
+   "TRX-Trizepsstrecken"
+  ],
+  "category": "trizeps",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "trizepsstrecken-liegend",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 4,
+  "equipment": [
+   [
+    "trx"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": true,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "ellbogen-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "trizeps"
+   ],
+   "secondary": [
+    "bauch-gerade"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "ellbogen": 3,
+   "schulter-ueberkopf": 2,
+   "arm-stuetz": 2,
+   "griff": 1,
+   "schulter-endstellung": 1,
+   "wirbelsaeule-streckung": 1,
+   "zehen-streckung": 1,
+   "fuss-belastung": 2,
+   "balance-sturz": 1
+  },
+  "anpassungen": [],
+  "wger_id": 1266,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kh-bankdruecken-eng",
+  "name": "Bankdrücken eng (Kurzhantel)",
+  "kurzname": "Bankdrücken eng (KH)",
+  "name_en": "Close-Grip Dumbbell Press",
+  "aliases": [
+   "Close-Grip Dumbbell Press",
+   "Enges KH-Bankdrücken",
+   "Enges Kurzhantel-Bankdrücken"
+  ],
+  "category": "trizeps",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "bankdruecken-eng",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "kurzhanteln"
+   ],
+   [
+    "hantelbank"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "druecken-horizontal",
+  "bewegung": [
+   "ellbogen-streckung",
+   "schulter-flexion"
+  ],
+  "griff": null,
+  "griffbreite": "eng",
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "trizeps"
+   ],
+   "secondary": [
+    "brust",
+    "schulter-vorne"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "pro-hand",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.0,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "rueckenlage": 2,
+   "schulter-endstellung": 1,
+   "pressatmung": 1,
+   "ellbogen": 2,
+   "griff": 1,
+   "fuss-belastung": 1,
+   "schulter-horizontal-adduktion": 1
+  },
+  "anpassungen": [],
+  "wger_id": 1228,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "lh-bankdruecken-eng",
+  "name": "Bankdrücken eng (Langhantel)",
+  "kurzname": "Bankdrücken eng (LH)",
+  "name_en": "Close-Grip Bench Press",
+  "aliases": [
+   "Close-Grip Bench Press",
+   "Enges Bankdrücken",
+   "CGBP"
+  ],
+  "category": "trizeps",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "bankdruecken-eng",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 4,
+  "equipment": [
+   [
+    "langhantel"
+   ],
+   [
+    "hantelbank"
+   ],
+   [
+    "rack"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "druecken-horizontal",
+  "bewegung": [
+   "ellbogen-streckung",
+   "schulter-flexion"
+  ],
+  "griff": null,
+  "griffbreite": "eng",
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "trizeps"
+   ],
+   "secondary": [
+    "brust",
+    "schulter-vorne"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "stange+scheiben",
+  "stangengewicht_kg": 20,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "rueckenlage": 3,
+   "schulter-endstellung": 1,
+   "pressatmung": 2,
+   "ellbogen": 3,
+   "griff": 1,
+   "fuss-belastung": 1,
+   "bauchdruck": 1,
+   "schulter-horizontal-adduktion": 1
+  },
+  "anpassungen": [],
+  "wger_id": 76,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "mp-bankdruecken-eng",
+  "name": "Bankdrücken eng (Multipresse)",
+  "kurzname": "Bankdrücken eng (MP)",
+  "name_en": "Smith Machine Close-Grip Bench Press",
+  "aliases": [
+   "Smith Close-Grip Bench",
+   "Enges Bankdrücken Multipresse",
+   "Enges Bankdrücken an der Multipresse"
+  ],
+  "category": "trizeps",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "bankdruecken-eng",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "multipresse"
+   ],
+   [
+    "hantelbank"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "druecken-horizontal",
+  "bewegung": [
+   "ellbogen-streckung",
+   "schulter-flexion"
+  ],
+  "griff": null,
+  "griffbreite": "eng",
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "trizeps"
+   ],
+   "secondary": [
+    "brust",
+    "schulter-vorne"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "stange+scheiben",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "rueckenlage": 3,
+   "schulter-endstellung": 1,
+   "pressatmung": 2,
+   "ellbogen": 3,
+   "griff": 1,
+   "fuss-belastung": 1,
+   "bauchdruck": 1,
+   "schulter-horizontal-adduktion": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kabel-trizeps-stange",
+  "name": "Trizepsdrücken (Kabel, Stange)",
+  "kurzname": "Trizepsdrücken (Stange)",
+  "name_en": "Cable Triceps Pushdown (Bar)",
+  "aliases": [
+   "Pushdown",
+   "Triceps Pushdown",
+   "Trizepsdrücken am Kabel",
+   "Pushdowns"
+  ],
+  "category": "trizeps",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "trizepsdruecken",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "kabelzug"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "ellbogen-streckung"
+  ],
+  "griff": "ober",
+  "griffbreite": null,
+  "aufsatz": "stange",
+  "muscles_hint": {
+   "primary": [
+    "trizeps"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "ellbogen": 2,
+   "griff": 1,
+   "fuss-belastung": 2
+  },
+  "anpassungen": [],
+  "wger_id": 660,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kabel-trizeps-seil",
+  "name": "Trizepsdrücken (Kabel, Seil)",
+  "kurzname": "Trizepsdrücken (Seil)",
+  "name_en": "Rope Triceps Pushdown",
+  "aliases": [
+   "Rope Pushdown",
+   "Seil-Pushdown",
+   "Trizeps Seil",
+   "Trizepsdrücken am Seil"
+  ],
+  "category": "trizeps",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "trizepsdruecken",
+  "variant_of": "kabel-trizeps-stange",
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "kabelzug"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "ellbogen-streckung"
+  ],
+  "griff": "neutral",
+  "griffbreite": null,
+  "aufsatz": "seil",
+  "muscles_hint": {
+   "primary": [
+    "trizeps"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "ellbogen": 2,
+   "griff": 1,
+   "fuss-belastung": 2
+  },
+  "anpassungen": [],
+  "wger_id": 1900,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kabel-trizeps-einarmig",
+  "name": "Trizepsdrücken (Kabel, einarmig)",
+  "kurzname": "Trizepsdrücken (einarmig)",
+  "name_en": "Single-Arm Cable Pushdown",
+  "aliases": [
+   "Single-Arm Pushdown",
+   "Einarmiger Pushdown",
+   "Einarmiges Trizepsdrücken am Kabel"
+  ],
+  "category": "trizeps",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "trizepsdruecken",
+  "variant_of": "kabel-trizeps-stange",
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "kabelzug"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "ellbogen-streckung"
+  ],
+  "griff": "ober",
+  "griffbreite": null,
+  "aufsatz": "einzelgriff",
+  "muscles_hint": {
+   "primary": [
+    "trizeps"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "ellbogen": 2,
+   "griff": 1,
+   "fuss-belastung": 2
+  },
+  "anpassungen": [],
+  "wger_id": 1969,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kabel-trizeps-untergriff",
+  "name": "Trizepsdrücken (Kabel, Untergriff)",
+  "kurzname": "Trizepsdrücken (Untergriff)",
+  "name_en": "Reverse-Grip Cable Pushdown",
+  "aliases": [
+   "Reverse-Grip Pushdown",
+   "Untergriff Pushdown",
+   "Trizepsdrücken im Untergriff"
+  ],
+  "category": "trizeps",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "trizepsdruecken",
+  "variant_of": "kabel-trizeps-stange",
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "kabelzug"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "ellbogen-streckung"
+  ],
+  "griff": "unter",
+  "griffbreite": null,
+  "aufsatz": "stange",
+  "muscles_hint": {
+   "primary": [
+    "trizeps"
+   ],
+   "secondary": [
+    "unterarme"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "ellbogen": 2,
+   "griff": 1,
+   "fuss-belastung": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kabel-trizeps-kreuz",
+  "name": "Trizepsstrecken über Kreuz (Kabel)",
+  "kurzname": "Trizeps über Kreuz (Kabel)",
+  "name_en": "Cross-Body Cable Triceps Extension",
+  "aliases": [
+   "Cross-Body Cable Extension",
+   "Cable Cross Triceps",
+   "Trizepsstrecken über Kreuz am Kabel"
+  ],
+  "category": "trizeps",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "trizepsdruecken",
+  "variant_of": "kabel-trizeps-seil",
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "kabelzug"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "ellbogen-streckung"
+  ],
+  "griff": "ober",
+  "griffbreite": null,
+  "aufsatz": "einzelgriff",
+  "muscles_hint": {
+   "primary": [
+    "trizeps"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "ellbogen": 2,
+   "griff": 1,
+   "fuss-belastung": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "band-trizepsdruecken",
+  "name": "Trizepsdrücken (Band)",
+  "kurzname": "Trizepsdrücken (Band)",
+  "name_en": "Band Triceps Pushdown",
+  "aliases": [
+   "Band Pushdown",
+   "Pushdown mit Band",
+   "Trizepsdrücken mit Widerstandsband"
+  ],
+  "category": "trizeps",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "trizepsdruecken",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "band-tube",
+    "band-loop"
+   ],
+   [
+    "tueranker",
+    "rack",
+    "klimmzugstange"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": true,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": true,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "ellbogen-streckung"
+  ],
+  "griff": "ober",
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "trizeps"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "ellbogen": 1,
+   "griff": 1,
+   "fuss-belastung": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "trizeps-maschine",
+  "name": "Trizepsstrecken (Maschine)",
+  "kurzname": "Trizeps-Maschine",
+  "name_en": "Triceps Machine",
+  "aliases": [
+   "Triceps Machine",
+   "Trizepsmaschine",
+   "Triceps Extension Machine"
+  ],
+  "category": "trizeps",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "trizepsdruecken",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "trizeps-maschine"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "ellbogen-streckung"
+  ],
+  "griff": "ober",
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "trizeps"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 5.0,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "ellbogen": 2,
+   "griff": 1,
+   "fuss-belastung": 1
+  },
+  "anpassungen": [],
+  "wger_id": 661,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ }
+]

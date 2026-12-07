@@ -1,0 +1,5566 @@
+[
+ {
+  "id": "plank",
+  "name": "Unterarmstütz (Plank)",
+  "kurzname": "Plank",
+  "name_en": "Forearm Plank",
+  "aliases": [
+   "Planke",
+   "Brett",
+   "Planks"
+  ],
+  "category": "bauch",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "plank",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": [
+    "plank-schultertippen"
+   ]
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "rumpf-stabil",
+  "bewegung": [
+   "rumpf-anti-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bauch-gerade"
+   ],
+   "secondary": [
+    "bauch-seitlich",
+    "schulter-vorne",
+    "gesaess"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 3.0,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "wirbelsaeule-streckung": 1,
+   "pressatmung": 1,
+   "nacken": 1,
+   "arm-stuetz": 2,
+   "bauchdruck": 2,
+   "boden-lagewechsel": 1,
+   "zehen-streckung": 1
+  },
+  "anpassungen": [
+   {
+    "id": "knie",
+    "text": "Knie ablegen (kurzer Hebel).",
+    "aendert": {
+     "bauchdruck": 1,
+     "arm-stuetz": 1,
+     "zehen-streckung": 0
+    }
+   },
+   {
+    "id": "erhoeht",
+    "text": "Unterarme erhöht auf Bank oder Tisch.",
+    "aendert": {
+     "bauchdruck": 1,
+     "arm-stuetz": 1
+    }
+   },
+   {
+    "id": "kurz",
+    "text": "Kürzer halten (20–30 s), ruhig weiteratmen.",
+    "aendert": {
+     "pressatmung": 0
+    }
+   }
+  ],
+  "wger_id": 1307,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "plank-hoch",
+  "name": "Hoher Stütz (High Plank)",
+  "kurzname": "High Plank",
+  "name_en": "High Plank",
+  "aliases": [
+   "Liegestützposition halten",
+   "Hoher Stütz"
+  ],
+  "category": "bauch",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "plank",
+  "variant_of": "plank",
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "rumpf-stabil",
+  "bewegung": [
+   "rumpf-anti-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bauch-gerade"
+   ],
+   "secondary": [
+    "bauch-seitlich",
+    "schulter-vorne",
+    "trizeps",
+    "brust"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 3.0,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "handgelenk-streckung": 2,
+   "arm-stuetz": 3,
+   "ellbogen": 1,
+   "bauchdruck": 2,
+   "pressatmung": 1,
+   "nacken": 1,
+   "wirbelsaeule-streckung": 1,
+   "zehen-streckung": 1,
+   "boden-lagewechsel": 1
+  },
+  "anpassungen": [
+   {
+    "id": "unterarme",
+    "text": "Auf die Unterarme gehen.",
+    "aendert": {
+     "handgelenk-streckung": 0
+    }
+   }
+  ],
+  "wger_id": 1001,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "plank-schultertippen",
+  "name": "Plank mit Schultertippen",
+  "kurzname": "Plank Schultertippen",
+  "name_en": "Plank Shoulder Taps",
+  "aliases": [
+   "Shoulder Taps",
+   "Plank Shoulder Taps"
+  ],
+  "category": "bauch",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "plank",
+  "variant_of": "plank",
+  "progression": {
+   "vorher": [
+    "plank"
+   ],
+   "nachher": []
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "rumpf-stabil",
+  "bewegung": [
+   "rumpf-anti-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bauch-gerade",
+    "bauch-seitlich"
+   ],
+   "secondary": [
+    "schulter-vorne",
+    "trizeps"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 3.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "handgelenk-streckung": 2,
+   "arm-stuetz": 3,
+   "ellbogen": 1,
+   "bauchdruck": 2,
+   "pressatmung": 1,
+   "nacken": 1,
+   "wirbelsaeule-streckung": 1,
+   "zehen-streckung": 1,
+   "boden-lagewechsel": 1,
+   "balance-sturz": 1
+  },
+  "anpassungen": [
+   {
+    "id": "erhoeht",
+    "text": "Hände auf eine Bank oder Stufe stellen.",
+    "aendert": {
+     "handgelenk-streckung": 1,
+     "arm-stuetz": 2
+    }
+   }
+  ],
+  "wger_id": 1091,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "plank-zu-hund",
+  "name": "Plank zum Herabschauenden Hund",
+  "kurzname": "Plank zu Hund",
+  "name_en": "Plank to Downward Dog",
+  "aliases": [
+   "Plank Pike",
+   "Plank-Hund-Wechsel",
+   "Downdog Plank"
+  ],
+  "category": "bauch",
+  "typ": "hiit",
+  "prioritaet": 2,
+  "familie": "plank",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit_cardio",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "rumpf-stabil",
+  "bewegung": [
+   "rumpf-anti-streckung",
+   "hueft-beugung",
+   "schulter-flexion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bauch-gerade",
+    "schulter-vorne"
+   ],
+   "secondary": [
+    "beinbeuger",
+    "trizeps"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 5.0,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "handgelenk-streckung": 2,
+   "arm-stuetz": 3,
+   "ellbogen": 1,
+   "bauchdruck": 2,
+   "pressatmung": 1,
+   "nacken": 1,
+   "wirbelsaeule-streckung": 1,
+   "zehen-streckung": 1,
+   "boden-lagewechsel": 1,
+   "schulter-ueberkopf": 2,
+   "hueft-beugung-tief": 2,
+   "kopf-tief": 1,
+   "sprunggelenk-beugung": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "plank-gewicht",
+  "name": "Unterarmstütz (Zusatzgewicht)",
+  "kurzname": "Plank (Gewicht)",
+  "name_en": "Weighted Plank",
+  "aliases": [
+   "Weighted Plank",
+   "Plank mit Gewicht",
+   "Plank mit Zusatzgewicht"
+  ],
+  "category": "bauch",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "plank",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 4,
+  "equipment": [
+   [
+    "hantelscheibe",
+    "gewichtsweste"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit_gewicht",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "rumpf-stabil",
+  "bewegung": [
+   "rumpf-anti-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bauch-gerade"
+   ],
+   "secondary": [
+    "bauch-seitlich",
+    "schulter-vorne"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.0,
+  "met": 3.0,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "wirbelsaeule-streckung": 2,
+   "pressatmung": 2,
+   "nacken": 1,
+   "arm-stuetz": 3,
+   "bauchdruck": 2,
+   "boden-lagewechsel": 1,
+   "zehen-streckung": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "body-saw",
+  "name": "Body Saw (Sliders)",
+  "kurzname": "Body Saw (Sliders)",
+  "name_en": "Body Saw",
+  "aliases": [
+   "Plank Saw",
+   "Body Saws"
+  ],
+  "category": "bauch",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "plank",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 5,
+  "equipment": [
+   [
+    "sliders"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "rumpf-stabil",
+  "bewegung": [
+   "rumpf-anti-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bauch-gerade"
+   ],
+   "secondary": [
+    "schulter-vorne",
+    "latissimus"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 3.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "wirbelsaeule-streckung": 2,
+   "pressatmung": 1,
+   "nacken": 1,
+   "arm-stuetz": 3,
+   "bauchdruck": 3,
+   "boden-lagewechsel": 1,
+   "zehen-streckung": 1,
+   "schulter-ueberkopf": 1,
+   "balance-sturz": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "seitstuetz",
+  "name": "Seitstütz",
+  "kurzname": "Seitstütz",
+  "name_en": "Side Plank",
+  "aliases": [
+   "Side Plank",
+   "Seitliche Planke",
+   "Seitstütz Unterarm"
+  ],
+  "category": "bauch",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "seitstuetz",
+  "variant_of": null,
+  "progression": {
+   "vorher": [
+    "seitstuetz-knie"
+   ],
+   "nachher": [
+    "seitstuetz-hueftheben"
+   ]
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "verbund",
+  "muster": "rumpf-stabil",
+  "bewegung": [
+   "rumpf-anti-seitneigung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bauch-seitlich"
+   ],
+   "secondary": [
+    "bauch-gerade",
+    "gesaess-seite"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 3.0,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "seitlage": 3,
+   "arm-stuetz": 2,
+   "bauchdruck": 2,
+   "pressatmung": 1,
+   "boden-lagewechsel": 1
+  },
+  "anpassungen": [
+   {
+    "id": "erhoeht",
+    "text": "Unterarm erhöht auf Bank oder Stuhl (schräger Seitstütz).",
+    "aendert": {
+     "seitlage": 2,
+     "arm-stuetz": 1
+    }
+   }
+  ],
+  "wger_id": 580,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "seitstuetz-knie",
+  "name": "Seitstütz (Knie)",
+  "kurzname": "Seitstütz (Knie)",
+  "name_en": "Kneeling Side Plank",
+  "aliases": [
+   "Kneeling Side Plank",
+   "Seitstütz kniend",
+   "Seitstütz auf den Knien"
+  ],
+  "category": "bauch",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "seitstuetz",
+  "variant_of": "seitstuetz",
+  "progression": {
+   "vorher": [],
+   "nachher": [
+    "seitstuetz"
+   ]
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "matte",
+   "kniepolster"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "verbund",
+  "muster": "rumpf-stabil",
+  "bewegung": [
+   "rumpf-anti-seitneigung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bauch-seitlich"
+   ],
+   "secondary": [
+    "bauch-gerade",
+    "gesaess-seite"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 3.0,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "seitlage": 3,
+   "arm-stuetz": 2,
+   "bauchdruck": 1,
+   "pressatmung": 1,
+   "boden-lagewechsel": 1,
+   "knien": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "seitstuetz-hueftheben",
+  "name": "Seitstütz mit Hüftheben",
+  "kurzname": "Seitstütz mit Hüftheben",
+  "name_en": "Side Plank Hip Dips",
+  "aliases": [
+   "Side Plank Hip Dips",
+   "Hip Dips"
+  ],
+  "category": "bauch",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "seitstuetz",
+  "variant_of": "seitstuetz",
+  "progression": {
+   "vorher": [
+    "seitstuetz"
+   ],
+   "nachher": [
+    "seitstuetz-rotation"
+   ]
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "verbund",
+  "muster": "rumpf-stabil",
+  "bewegung": [
+   "rumpf-anti-seitneigung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bauch-seitlich"
+   ],
+   "secondary": [
+    "bauch-gerade",
+    "gesaess-seite"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 3.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "seitlage": 3,
+   "arm-stuetz": 2,
+   "bauchdruck": 2,
+   "pressatmung": 1,
+   "boden-lagewechsel": 1
+  },
+  "anpassungen": [],
+  "wger_id": 1288,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "seitstuetz-rotation",
+  "name": "Seitstütz mit Rotation",
+  "kurzname": "Seitstütz mit Rotation",
+  "name_en": "Side Plank Thread the Needle",
+  "aliases": [
+   "Side Plank Rotation",
+   "Seitstütz Durchfädeln"
+  ],
+  "category": "bauch",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "seitstuetz",
+  "variant_of": "seitstuetz",
+  "progression": {
+   "vorher": [
+    "seitstuetz-hueftheben"
+   ],
+   "nachher": []
+  },
+  "schwierigkeit": 4,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "verbund",
+  "muster": "rumpf-rotation",
+  "bewegung": [
+   "rumpf-anti-seitneigung",
+   "rumpf-rotation"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bauch-seitlich"
+   ],
+   "secondary": [
+    "schulter-vorne",
+    "oberer-ruecken"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 3.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "seitlage": 3,
+   "arm-stuetz": 2,
+   "bauchdruck": 2,
+   "pressatmung": 1,
+   "boden-lagewechsel": 1,
+   "wirbelsaeule-rotation": 1,
+   "schulter-ueberkopf": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "crunch",
+  "name": "Crunch",
+  "kurzname": "Crunch",
+  "name_en": "Crunch",
+  "aliases": [
+   "Crunches",
+   "Bauchpresse",
+   "Bauchcrunch"
+  ],
+  "category": "bauch",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "crunch",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": [
+    "sit-up"
+   ]
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "rumpf-beuge",
+  "bewegung": [
+   "rumpf-beugung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bauch-gerade"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "rueckenlage": 2,
+   "wirbelsaeule-beugung": 2,
+   "nacken": 2,
+   "bauchdruck": 2,
+   "boden-lagewechsel": 1
+  },
+  "anpassungen": [
+   {
+    "id": "kopf-stuetzen",
+    "text": "Hände stützen den Kopf, Blick zur Decke.",
+    "aendert": {
+     "nacken": 1
+    }
+   },
+   {
+    "id": "klein",
+    "text": "Nur die Schulterblätter anheben, beim Hochkommen ausatmen.",
+    "aendert": {
+     "bauchdruck": 1,
+     "wirbelsaeule-beugung": 1
+    }
+   },
+   {
+    "id": "keil",
+    "text": "Oberkörper auf einem Keilkissen leicht erhöht.",
+    "aendert": {
+     "rueckenlage": 1
+    }
+   }
+  ],
+  "wger_id": 167,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "crunch-gewicht",
+  "name": "Crunch (Zusatzgewicht)",
+  "kurzname": "Crunch (Zusatzgewicht)",
+  "name_en": "Weighted Crunch",
+  "aliases": [
+   "Weighted Crunch",
+   "Crunch mit Gewicht",
+   "Crunch mit Zusatzgewicht"
+  ],
+  "category": "bauch",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "crunch",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "kurzhanteln",
+    "kettlebell",
+    "hantelscheibe",
+    "medizinball"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "rumpf-beuge",
+  "bewegung": [
+   "rumpf-beugung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bauch-gerade"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.0,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "rueckenlage": 3,
+   "wirbelsaeule-beugung": 2,
+   "nacken": 2,
+   "bauchdruck": 2,
+   "boden-lagewechsel": 1,
+   "pressatmung": 1,
+   "griff": 1
+  },
+  "anpassungen": [],
+  "wger_id": 1648,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "crunch-reverse",
+  "name": "Reverse Crunch",
+  "kurzname": "Reverse Crunch",
+  "name_en": "Reverse Crunch",
+  "aliases": [
+   "Reverse Crunches",
+   "Umgekehrter Crunch"
+  ],
+  "category": "bauch",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "crunch-reverse",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "rumpf-beuge",
+  "bewegung": [
+   "rumpf-beugung",
+   "hueft-beugung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bauch-gerade"
+   ],
+   "secondary": [
+    "hueftbeuger"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "rueckenlage": 2,
+   "wirbelsaeule-beugung": 2,
+   "nacken": 1,
+   "bauchdruck": 2,
+   "boden-lagewechsel": 1,
+   "hueft-beugung-tief": 1
+  },
+  "anpassungen": [],
+  "wger_id": 1772,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "crunch-schraeg",
+  "name": "Crunch (seitlich)",
+  "kurzname": "Crunch (seitlich)",
+  "name_en": "Oblique Crunch",
+  "aliases": [
+   "Oblique Crunch",
+   "Seitlicher Crunch",
+   "Schräger Crunch"
+  ],
+  "category": "bauch",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "crunch",
+  "variant_of": "crunch",
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "rumpf-beuge",
+  "bewegung": [
+   "rumpf-beugung",
+   "rumpf-seitneigung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bauch-seitlich"
+   ],
+   "secondary": [
+    "bauch-gerade"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "rueckenlage": 2,
+   "wirbelsaeule-beugung": 2,
+   "nacken": 2,
+   "bauchdruck": 2,
+   "boden-lagewechsel": 1,
+   "wirbelsaeule-rotation": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "fahrrad-crunch",
+  "name": "Fahrrad-Crunch",
+  "kurzname": "Fahrrad-Crunch",
+  "name_en": "Bicycle Crunch",
+  "aliases": [
+   "Bicycle Crunch",
+   "Bicycle Crunches",
+   "Radfahrer-Crunch"
+  ],
+  "category": "bauch",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "crunch",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "rumpf-rotation",
+  "bewegung": [
+   "rumpf-beugung",
+   "rumpf-rotation"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bauch-seitlich",
+    "bauch-gerade"
+   ],
+   "secondary": [
+    "hueftbeuger"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.8,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "rueckenlage": 2,
+   "wirbelsaeule-beugung": 2,
+   "nacken": 2,
+   "bauchdruck": 2,
+   "boden-lagewechsel": 1,
+   "wirbelsaeule-rotation": 2,
+   "hueft-beugung-tief": 1
+  },
+  "anpassungen": [
+   {
+    "id": "langsam",
+    "text": "Langsam, Nacken locker, Hände nur leicht am Kopf.",
+    "aendert": {
+     "nacken": 1
+    }
+   }
+  ],
+  "wger_id": 1412,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "knie-ellbogen-stehend",
+  "name": "Knie zum Ellbogen (stehend, über Kreuz)",
+  "kurzname": "Knie zum Ellbogen (stehend)",
+  "name_en": "Standing Cross-Body Knee to Elbow",
+  "aliases": [
+   "Standing Cross Crunch",
+   "Stehender Crunch über Kreuz",
+   "Knee to Elbow"
+  ],
+  "category": "bauch",
+  "typ": "hiit",
+  "prioritaet": 2,
+  "familie": "knie-ellbogen",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit_cardio",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "cardio",
+  "bewegung": [
+   "hueft-beugung",
+   "rumpf-rotation"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bauch-seitlich",
+    "hueftbeuger"
+   ],
+   "secondary": [
+    "bauch-gerade"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 5.0,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "stoss": 1,
+   "fuss-belastung": 3,
+   "fuss-stabilitaet": 2,
+   "balance-sturz": 2,
+   "hueft-beugung-tief": 1,
+   "wirbelsaeule-rotation": 2,
+   "wirbelsaeule-beugung": 1,
+   "knie-rotation": 1,
+   "hueft-innenrotation": 1,
+   "bauchdruck": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "fersentippen",
+  "name": "Fersentippen",
+  "kurzname": "Fersentippen",
+  "name_en": "Heel Touches",
+  "aliases": [
+   "Heel Touches",
+   "Heel Taps"
+  ],
+  "category": "bauch",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "crunch",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "rumpf-beuge",
+  "bewegung": [
+   "rumpf-seitneigung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bauch-seitlich"
+   ],
+   "secondary": [
+    "bauch-gerade"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "rueckenlage": 2,
+   "wirbelsaeule-beugung": 2,
+   "nacken": 2,
+   "bauchdruck": 2,
+   "boden-lagewechsel": 1
+  },
+  "anpassungen": [],
+  "wger_id": 1411,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "crunch-negativbank",
+  "name": "Crunch (Negativbank)",
+  "kurzname": "Crunch (Negativbank)",
+  "name_en": "Decline Crunch",
+  "aliases": [
+   "Decline Crunch",
+   "Negativ-Crunch",
+   "Crunch auf der Negativbank"
+  ],
+  "category": "bauch",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "crunch",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "negativbank"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "rumpf-beuge",
+  "bewegung": [
+   "rumpf-beugung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bauch-gerade"
+   ],
+   "secondary": [
+    "hueftbeuger"
+   ]
+  },
+  "koerpergewicht_anteil": 0.3,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "rueckenlage": 2,
+   "wirbelsaeule-beugung": 2,
+   "nacken": 2,
+   "bauchdruck": 2,
+   "kopf-tief": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "ball-crunch",
+  "name": "Crunch (Gymnastikball)",
+  "kurzname": "Crunch (Gymnastikball)",
+  "name_en": "Swiss Ball Crunch",
+  "aliases": [
+   "Swiss Ball Crunch",
+   "Ball Crunch",
+   "Crunch auf dem Gymnastikball"
+  ],
+  "category": "bauch",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "crunch",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "gymnastikball"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "rumpf-beuge",
+  "bewegung": [
+   "rumpf-beugung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bauch-gerade"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "rueckenlage": 2,
+   "wirbelsaeule-beugung": 2,
+   "nacken": 2,
+   "bauchdruck": 2,
+   "balance-sturz": 2,
+   "wirbelsaeule-streckung": 1,
+   "fuss-belastung": 1
+  },
+  "anpassungen": [],
+  "wger_id": 165,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kabel-crunch",
+  "name": "Crunch (Kabel, kniend)",
+  "kurzname": "Kabel-Crunch",
+  "name_en": "Cable Crunch",
+  "aliases": [
+   "Cable Crunch",
+   "Seilzug-Crunch",
+   "Kabelcrunch"
+  ],
+  "category": "bauch",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "crunch",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "kabelzug"
+   ]
+  ],
+  "equipment_optional": [
+   "kniepolster"
+  ],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "rumpf-beuge",
+  "bewegung": [
+   "rumpf-beugung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": "seil",
+  "muscles_hint": {
+   "primary": [
+    "bauch-gerade"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "knien": 3,
+   "wirbelsaeule-beugung": 2,
+   "nacken": 2,
+   "bauchdruck": 2,
+   "pressatmung": 1,
+   "griff": 1,
+   "boden-lagewechsel": 1,
+   "sprunggelenk-streckung": 2
+  },
+  "anpassungen": [
+   {
+    "id": "polster",
+    "text": "Matte oder Polster unter die Knie.",
+    "aendert": {
+     "knien": 1
+    }
+   }
+  ],
+  "wger_id": 173,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "band-crunch-kniend",
+  "name": "Crunch (Band, kniend)",
+  "kurzname": "Crunch (Band, kniend)",
+  "name_en": "Kneeling Band Crunch",
+  "aliases": [
+   "Band Crunch",
+   "Kniender Band-Crunch"
+  ],
+  "category": "bauch",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "crunch",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "band-tube",
+    "band-loop"
+   ],
+   [
+    "tueranker",
+    "rack",
+    "klimmzugstange"
+   ]
+  ],
+  "equipment_optional": [
+   "matte",
+   "kniepolster"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": true,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": true,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "rumpf-beuge",
+  "bewegung": [
+   "rumpf-beugung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bauch-gerade"
+   ],
+   "secondary": [
+    "bauch-seitlich"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "knien": 2,
+   "wirbelsaeule-beugung": 2,
+   "nacken": 2,
+   "bauchdruck": 2,
+   "griff": 1,
+   "boden-lagewechsel": 1,
+   "sprunggelenk-streckung": 2
+  },
+  "anpassungen": [
+   {
+    "id": "polster",
+    "text": "Dickes Polster oder Matte unter die Knie legen.",
+    "aendert": {
+     "knien": 1
+    }
+   }
+  ],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "bauchmaschine",
+  "name": "Crunch (Maschine)",
+  "kurzname": "Crunch (Maschine)",
+  "name_en": "Machine Crunch",
+  "aliases": [
+   "Ab Crunch Machine",
+   "Bauchmaschine",
+   "Bauchtrainer"
+  ],
+  "category": "bauch",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "crunch",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "bauchmaschine"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "rumpf-beuge",
+  "bewegung": [
+   "rumpf-beugung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bauch-gerade"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 5.0,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "wirbelsaeule-beugung": 2,
+   "nacken": 1,
+   "bauchdruck": 2,
+   "pressatmung": 1,
+   "griff": 1,
+   "fuss-belastung": 1
+  },
+  "anpassungen": [],
+  "wger_id": 172,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "mcgill-curl-up",
+  "name": "McGill Curl-up",
+  "kurzname": "McGill Curl-up",
+  "name_en": "McGill Curl-Up",
+  "aliases": [
+   "McGill Curl Up",
+   "Curl-up"
+  ],
+  "category": "bauch",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "crunch",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "rumpf-stabil",
+  "bewegung": [
+   "rumpf-beugung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bauch-gerade"
+   ],
+   "secondary": [
+    "bauch-seitlich"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.8,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "rueckenlage": 2,
+   "wirbelsaeule-beugung": 1,
+   "nacken": 2,
+   "bauchdruck": 1,
+   "boden-lagewechsel": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "sit-up",
+  "name": "Sit-up",
+  "kurzname": "Sit-up",
+  "name_en": "Sit-Up",
+  "aliases": [
+   "Situps",
+   "Sit-ups",
+   "Aufrichten",
+   "Sit Up"
+  ],
+  "category": "bauch",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "sit-up",
+  "variant_of": null,
+  "progression": {
+   "vorher": [
+    "crunch"
+   ],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "rumpf-beuge",
+  "bewegung": [
+   "rumpf-beugung",
+   "hueft-beugung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bauch-gerade"
+   ],
+   "secondary": [
+    "hueftbeuger"
+   ]
+  },
+  "koerpergewicht_anteil": 0.35,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 3.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "rueckenlage": 2,
+   "wirbelsaeule-beugung": 2,
+   "nacken": 2,
+   "bauchdruck": 2,
+   "hueft-beugung-tief": 1,
+   "boden-lagewechsel": 1
+  },
+  "anpassungen": [
+   {
+    "id": "crunch-amplitude",
+    "text": "Nur so weit aufrichten, bis die Schulterblätter abheben.",
+    "aendert": {
+     "bauchdruck": 1,
+     "wirbelsaeule-beugung": 1
+    }
+   }
+  ],
+  "wger_id": 591,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "sit-up-negativbank",
+  "name": "Sit-up (Negativbank)",
+  "kurzname": "Sit-up (Negativbank)",
+  "name_en": "Decline Sit-Up",
+  "aliases": [
+   "Decline Sit-up",
+   "Negativ-Sit-up",
+   "Sit-up auf der Negativbank"
+  ],
+  "category": "bauch",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "sit-up",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 4,
+  "equipment": [
+   [
+    "negativbank"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "rumpf-beuge",
+  "bewegung": [
+   "rumpf-beugung",
+   "hueft-beugung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bauch-gerade",
+    "hueftbeuger"
+   ],
+   "secondary": [
+    "bauch-seitlich"
+   ]
+  },
+  "koerpergewicht_anteil": 0.4,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "rueckenlage": 2,
+   "wirbelsaeule-beugung": 2,
+   "nacken": 2,
+   "bauchdruck": 2,
+   "hueft-beugung-tief": 1,
+   "kopf-tief": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "v-up",
+  "name": "V-Up",
+  "kurzname": "V-Up",
+  "name_en": "V-Up",
+  "aliases": [
+   "V-Ups",
+   "Klappmesser",
+   "Jackknife"
+  ],
+  "category": "bauch",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "v-up",
+  "variant_of": null,
+  "progression": {
+   "vorher": [
+    "tuck-up"
+   ],
+   "nachher": []
+  },
+  "schwierigkeit": 5,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "rumpf-beuge",
+  "bewegung": [
+   "rumpf-beugung",
+   "hueft-beugung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bauch-gerade"
+   ],
+   "secondary": [
+    "hueftbeuger"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 3.8,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "rueckenlage": 2,
+   "wirbelsaeule-beugung": 2,
+   "nacken": 2,
+   "bauchdruck": 3,
+   "hueft-beugung-tief": 2,
+   "pressatmung": 1,
+   "boden-lagewechsel": 1
+  },
+  "anpassungen": [
+   {
+    "id": "tuck",
+    "text": "Knie gebeugt als Tuck-up ausführen.",
+    "aendert": {
+     "bauchdruck": 2
+    }
+   }
+  ],
+  "wger_id": 2689,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "tuck-up",
+  "name": "Tuck-up",
+  "kurzname": "Tuck-up",
+  "name_en": "Tuck-Up",
+  "aliases": [
+   "Tuck Ups",
+   "Gehockter V-Up"
+  ],
+  "category": "bauch",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "v-up",
+  "variant_of": "v-up",
+  "progression": {
+   "vorher": [],
+   "nachher": [
+    "v-up"
+   ]
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "rumpf-beuge",
+  "bewegung": [
+   "rumpf-beugung",
+   "hueft-beugung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bauch-gerade",
+    "hueftbeuger"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 3.8,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "rueckenlage": 2,
+   "wirbelsaeule-beugung": 2,
+   "nacken": 2,
+   "bauchdruck": 2,
+   "hueft-beugung-tief": 2,
+   "boden-lagewechsel": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "hollow-hold",
+  "name": "Hollow Hold",
+  "kurzname": "Hollow Hold",
+  "name_en": "Hollow Body Hold",
+  "aliases": [
+   "Hollow Body Hold",
+   "Hollow Body",
+   "Schiffchen"
+  ],
+  "category": "bauch",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "hollow",
+  "variant_of": null,
+  "progression": {
+   "vorher": [
+    "hollow-hold-gehockt"
+   ],
+   "nachher": [
+    "hollow-rock"
+   ]
+  },
+  "schwierigkeit": 4,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "rumpf-stabil",
+  "bewegung": [
+   "rumpf-anti-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bauch-gerade"
+   ],
+   "secondary": [
+    "hueftbeuger"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 3.0,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "rueckenlage": 2,
+   "wirbelsaeule-beugung": 1,
+   "nacken": 2,
+   "bauchdruck": 3,
+   "pressatmung": 1,
+   "boden-lagewechsel": 1
+  },
+  "anpassungen": [
+   {
+    "id": "tuck",
+    "text": "Knie angezogen halten (Tuck).",
+    "aendert": {
+     "bauchdruck": 2
+    }
+   }
+  ],
+  "wger_id": 297,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "hollow-hold-gehockt",
+  "name": "Hollow Hold (gehockt)",
+  "kurzname": "Hollow Hold (gehockt)",
+  "name_en": "Tuck Hollow Hold",
+  "aliases": [
+   "Tuck Hollow Hold",
+   "Hollow gehockt",
+   "Hollow Hold gehockt"
+  ],
+  "category": "bauch",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "hollow",
+  "variant_of": "hollow-hold",
+  "progression": {
+   "vorher": [],
+   "nachher": [
+    "hollow-hold"
+   ]
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "rumpf-stabil",
+  "bewegung": [
+   "rumpf-anti-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bauch-gerade"
+   ],
+   "secondary": [
+    "hueftbeuger"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 3.0,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "rueckenlage": 2,
+   "wirbelsaeule-beugung": 1,
+   "nacken": 2,
+   "bauchdruck": 2,
+   "pressatmung": 1,
+   "boden-lagewechsel": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "hollow-rock",
+  "name": "Hollow Rock",
+  "kurzname": "Hollow Rock",
+  "name_en": "Hollow Body Rock",
+  "aliases": [
+   "Hollow Rocks",
+   "Schaukelschiff"
+  ],
+  "category": "bauch",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "hollow",
+  "variant_of": "hollow-hold",
+  "progression": {
+   "vorher": [
+    "hollow-hold"
+   ],
+   "nachher": []
+  },
+  "schwierigkeit": 5,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "rumpf-stabil",
+  "bewegung": [
+   "rumpf-anti-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bauch-gerade"
+   ],
+   "secondary": [
+    "hueftbeuger"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 3.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "rueckenlage": 2,
+   "wirbelsaeule-beugung": 2,
+   "nacken": 2,
+   "bauchdruck": 3,
+   "pressatmung": 1,
+   "boden-lagewechsel": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "dead-bug",
+  "name": "Dead Bug",
+  "kurzname": "Dead Bug",
+  "name_en": "Dead Bug",
+  "aliases": [
+   "Deadbug",
+   "Toter Käfer",
+   "Dead Bugs"
+  ],
+  "category": "bauch",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "dead-bug",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "rumpf-stabil",
+  "bewegung": [
+   "rumpf-anti-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bauch-gerade"
+   ],
+   "secondary": [
+    "hueftbeuger",
+    "bauch-seitlich"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "rueckenlage": 2,
+   "bauchdruck": 2,
+   "boden-lagewechsel": 1,
+   "schulter-ueberkopf": 1
+  },
+  "anpassungen": [
+   {
+    "id": "bett",
+    "text": "Auf dem Bett liegend ausführen.",
+    "aendert": {
+     "boden-lagewechsel": 0
+    }
+   },
+   {
+    "id": "ein-bein",
+    "text": "Nur ein Bein bewegen, Arme bleiben oben.",
+    "aendert": {
+     "bauchdruck": 1
+    }
+   }
+  ],
+  "wger_id": 178,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "bird-dog",
+  "name": "Bird Dog",
+  "kurzname": "Bird Dog",
+  "name_en": "Bird Dog",
+  "aliases": [
+   "Vierfüßlerstand Arm Bein",
+   "Quadruped Arm Leg Raise",
+   "Bird Dogs"
+  ],
+  "category": "bauch",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "bird-dog",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "matte",
+   "kniepolster"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "rumpf-stabil",
+  "bewegung": [
+   "rumpf-anti-rotation",
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bauch-gerade",
+    "unterer-ruecken"
+   ],
+   "secondary": [
+    "gesaess",
+    "schulter-hinten"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "knien": 2,
+   "arm-stuetz": 2,
+   "handgelenk-streckung": 2,
+   "bauchdruck": 1,
+   "boden-lagewechsel": 1
+  },
+  "anpassungen": [
+   {
+    "id": "polster",
+    "text": "Polster unter die Knie legen.",
+    "aendert": {
+     "knien": 1
+    }
+   },
+   {
+    "id": "faeuste",
+    "text": "Auf Fäusten oder Unterarmen stützen.",
+    "aendert": {
+     "handgelenk-streckung": 1
+    }
+   }
+  ],
+  "wger_id": 1572,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "beinheben-liegend",
+  "name": "Beinheben (liegend)",
+  "kurzname": "Beinheben (liegend)",
+  "name_en": "Lying Leg Raise",
+  "aliases": [
+   "Leg Raises",
+   "Lying Leg Raise",
+   "Beinheben liegend",
+   "Beinheben im Liegen"
+  ],
+  "category": "bauch",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "beinheben",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": [
+    "dragon-flag-negativ"
+   ]
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "rumpf-beuge",
+  "bewegung": [
+   "hueft-beugung",
+   "rumpf-beugung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bauch-gerade",
+    "hueftbeuger"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 3.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "rueckenlage": 2,
+   "wirbelsaeule-beugung": 1,
+   "wirbelsaeule-streckung": 1,
+   "bauchdruck": 2,
+   "boden-lagewechsel": 1
+  },
+  "anpassungen": [
+   {
+    "id": "gebeugt",
+    "text": "Knie gebeugt, abwechselnd nur ein Bein absenken.",
+    "aendert": {
+     "bauchdruck": 1
+    }
+   }
+  ],
+  "wger_id": 377,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "flutter-kicks",
+  "name": "Flutter Kicks",
+  "kurzname": "Flutter Kicks",
+  "name_en": "Flutter Kicks",
+  "aliases": [
+   "Beinflattern",
+   "Flutterkicks",
+   "Scherenschlag"
+  ],
+  "category": "bauch",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "beinheben",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "rumpf-stabil",
+  "bewegung": [
+   "hueft-beugung",
+   "rumpf-beugung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bauch-gerade",
+    "hueftbeuger"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 3.0,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "rueckenlage": 2,
+   "wirbelsaeule-beugung": 1,
+   "wirbelsaeule-streckung": 1,
+   "bauchdruck": 2,
+   "pressatmung": 1,
+   "boden-lagewechsel": 1
+  },
+  "anpassungen": [],
+  "wger_id": 235,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "knieheben-haengend",
+  "name": "Knieheben (hängend)",
+  "kurzname": "Knieheben (hängend)",
+  "name_en": "Hanging Knee Raise",
+  "aliases": [
+   "Hanging Knee Raise",
+   "Knieheben an der Stange",
+   "Hängendes Knieheben"
+  ],
+  "category": "bauch",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "beinheben",
+  "variant_of": null,
+  "progression": {
+   "vorher": [
+    "knieheben-dip-station"
+   ],
+   "nachher": [
+    "beinheben-haengend"
+   ]
+  },
+  "schwierigkeit": 4,
+  "equipment": [
+   [
+    "klimmzugstange"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "rumpf-beuge",
+  "bewegung": [
+   "hueft-beugung",
+   "rumpf-beugung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bauch-gerade",
+    "hueftbeuger"
+   ],
+   "secondary": [
+    "unterarme"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 3.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "schulter-ueberkopf": 3,
+   "griff": 3,
+   "bauchdruck": 2,
+   "wirbelsaeule-beugung": 1,
+   "hueft-beugung-tief": 2
+  },
+  "anpassungen": [],
+  "wger_id": 978,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "beinheben-haengend",
+  "name": "Beinheben (hängend)",
+  "kurzname": "Beinheben (hängend)",
+  "name_en": "Hanging Leg Raise",
+  "aliases": [
+   "Hanging Leg Raise",
+   "Hängendes Beinheben"
+  ],
+  "category": "bauch",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "beinheben",
+  "variant_of": "knieheben-haengend",
+  "progression": {
+   "vorher": [
+    "knieheben-haengend"
+   ],
+   "nachher": [
+    "toes-to-bar"
+   ]
+  },
+  "schwierigkeit": 6,
+  "equipment": [
+   [
+    "klimmzugstange"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "rumpf-beuge",
+  "bewegung": [
+   "hueft-beugung",
+   "rumpf-beugung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bauch-gerade",
+    "hueftbeuger"
+   ],
+   "secondary": [
+    "unterarme",
+    "bauch-seitlich"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 3.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "schulter-ueberkopf": 3,
+   "griff": 3,
+   "bauchdruck": 2,
+   "wirbelsaeule-beugung": 1,
+   "hueft-beugung-tief": 1
+  },
+  "anpassungen": [
+   {
+    "id": "knie",
+    "text": "Knie gebeugt anziehen statt gestreckte Beine heben.",
+    "aendert": {
+     "bauchdruck": 1
+    }
+   }
+  ],
+  "wger_id": 283,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "toes-to-bar",
+  "name": "Toes to Bar",
+  "kurzname": "Toes to Bar",
+  "name_en": "Toes to Bar",
+  "aliases": [
+   "T2B",
+   "Zehen zur Stange"
+  ],
+  "category": "bauch",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "beinheben",
+  "variant_of": "beinheben-haengend",
+  "progression": {
+   "vorher": [
+    "beinheben-haengend"
+   ],
+   "nachher": []
+  },
+  "schwierigkeit": 7,
+  "equipment": [
+   [
+    "klimmzugstange"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "rumpf-beuge",
+  "bewegung": [
+   "hueft-beugung",
+   "rumpf-beugung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bauch-gerade",
+    "hueftbeuger"
+   ],
+   "secondary": [
+    "latissimus",
+    "unterarme"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 3.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "schulter-ueberkopf": 3,
+   "griff": 3,
+   "bauchdruck": 2,
+   "wirbelsaeule-beugung": 2,
+   "hueft-beugung-tief": 2
+  },
+  "anpassungen": [],
+  "wger_id": 1529,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "knieheben-dip-station",
+  "name": "Knieheben (Dip-Station)",
+  "kurzname": "Knieheben (Dip-Station)",
+  "name_en": "Captain's Chair Knee Raise",
+  "aliases": [
+   "Captain's Chair",
+   "Knee Raise",
+   "Beinheben am Barren",
+   "Roman Chair"
+  ],
+  "category": "bauch",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "beinheben",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": [
+    "knieheben-haengend"
+   ]
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "dip-station"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "rumpf-beuge",
+  "bewegung": [
+   "hueft-beugung",
+   "rumpf-beugung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bauch-gerade",
+    "hueftbeuger"
+   ],
+   "secondary": [
+    "trizeps"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 3.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "arm-stuetz": 3,
+   "ellbogen": 1,
+   "griff": 1,
+   "schulter-endstellung": 1,
+   "bauchdruck": 2,
+   "wirbelsaeule-beugung": 1,
+   "hueft-beugung-tief": 2
+  },
+  "anpassungen": [],
+  "wger_id": 2674,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "scheibenwischer-liegend",
+  "name": "Scheibenwischer (liegend)",
+  "kurzname": "Scheibenwischer (liegend)",
+  "name_en": "Lying Windshield Wipers",
+  "aliases": [
+   "Lying Windshield Wipers",
+   "Scheibenwischer",
+   "Liegende Scheibenwischer"
+  ],
+  "category": "bauch",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "scheibenwischer",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 4,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "rumpf-rotation",
+  "bewegung": [
+   "rumpf-rotation"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bauch-seitlich"
+   ],
+   "secondary": [
+    "bauch-gerade",
+    "hueftbeuger"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "rueckenlage": 2,
+   "wirbelsaeule-rotation": 2,
+   "wirbelsaeule-beugung": 1,
+   "bauchdruck": 2,
+   "boden-lagewechsel": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "scheibenwischer-haengend",
+  "name": "Scheibenwischer (hängend)",
+  "kurzname": "Scheibenwischer (hängend)",
+  "name_en": "Hanging Windshield Wipers",
+  "aliases": [
+   "Hanging Windshield Wipers",
+   "Windshield Wipers",
+   "Hängende Scheibenwischer"
+  ],
+  "category": "bauch",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "scheibenwischer",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 8,
+  "equipment": [
+   [
+    "klimmzugstange"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "rumpf-rotation",
+  "bewegung": [
+   "rumpf-rotation"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bauch-seitlich",
+    "bauch-gerade"
+   ],
+   "secondary": [
+    "hueftbeuger",
+    "latissimus",
+    "unterarme"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "schulter-ueberkopf": 3,
+   "griff": 3,
+   "wirbelsaeule-rotation": 2,
+   "wirbelsaeule-beugung": 1,
+   "bauchdruck": 2,
+   "hueft-beugung-tief": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "russian-twist",
+  "name": "Russian Twist",
+  "kurzname": "Russian Twist",
+  "name_en": "Russian Twist",
+  "aliases": [
+   "Russischer Twist",
+   "Russian Twists"
+  ],
+  "category": "bauch",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "russian-twist",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "rumpf-rotation",
+  "bewegung": [
+   "rumpf-rotation"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bauch-seitlich"
+   ],
+   "secondary": [
+    "bauch-gerade",
+    "hueftbeuger"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 3.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "wirbelsaeule-rotation": 2,
+   "wirbelsaeule-beugung": 1,
+   "bauchdruck": 2,
+   "boden-lagewechsel": 1
+  },
+  "anpassungen": [
+   {
+    "id": "klein",
+    "text": "Füße am Boden, nur kleiner Drehwinkel.",
+    "aendert": {
+     "wirbelsaeule-rotation": 1
+    }
+   }
+  ],
+  "wger_id": 1193,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "russian-twist-gewicht",
+  "name": "Russian Twist (Gewicht)",
+  "kurzname": "Russian Twist (Gewicht)",
+  "name_en": "Weighted Russian Twist",
+  "aliases": [
+   "Weighted Russian Twist",
+   "Russian Twist mit Gewicht"
+  ],
+  "category": "bauch",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "russian-twist",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "kurzhanteln",
+    "kettlebell",
+    "hantelscheibe",
+    "medizinball"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "rumpf-rotation",
+  "bewegung": [
+   "rumpf-rotation"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bauch-seitlich"
+   ],
+   "secondary": [
+    "bauch-gerade",
+    "hueftbeuger"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.0,
+  "met": 3.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "wirbelsaeule-rotation": 3,
+   "wirbelsaeule-beugung": 2,
+   "bauchdruck": 2,
+   "pressatmung": 1,
+   "griff": 1,
+   "boden-lagewechsel": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "l-sitz",
+  "name": "L-Sitz (Dip-Station)",
+  "kurzname": "L-Sitz",
+  "name_en": "L-Sit",
+  "aliases": [
+   "L-Sit",
+   "L Sit"
+  ],
+  "category": "bauch",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "l-sitz",
+  "variant_of": null,
+  "progression": {
+   "vorher": [
+    "l-sitz-gehockt"
+   ],
+   "nachher": []
+  },
+  "schwierigkeit": 7,
+  "equipment": [
+   [
+    "dip-station"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "rumpf-stabil",
+  "bewegung": [
+   "hueft-beugung",
+   "rumpf-anti-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bauch-gerade",
+    "hueftbeuger"
+   ],
+   "secondary": [
+    "trizeps",
+    "quadrizeps"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 3.5,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "arm-stuetz": 3,
+   "ellbogen": 1,
+   "griff": 1,
+   "schulter-endstellung": 1,
+   "bauchdruck": 3,
+   "pressatmung": 1,
+   "wirbelsaeule-beugung": 1
+  },
+  "anpassungen": [],
+  "wger_id": 1852,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "l-sitz-gehockt",
+  "name": "L-Sitz (gehockt)",
+  "kurzname": "L-Sitz (gehockt)",
+  "name_en": "Tuck L-Sit",
+  "aliases": [
+   "Tuck L-Sit",
+   "Tuck Sit",
+   "L-Sitz gehockt"
+  ],
+  "category": "bauch",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "l-sitz",
+  "variant_of": "l-sitz",
+  "progression": {
+   "vorher": [],
+   "nachher": [
+    "l-sitz",
+    "l-sitz-paralletten"
+   ]
+  },
+  "schwierigkeit": 5,
+  "equipment": [
+   [
+    "dip-station"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "rumpf-stabil",
+  "bewegung": [
+   "hueft-beugung",
+   "rumpf-anti-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bauch-gerade",
+    "hueftbeuger"
+   ],
+   "secondary": [
+    "trizeps",
+    "schulter-vorne"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 3.5,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "arm-stuetz": 3,
+   "ellbogen": 1,
+   "griff": 1,
+   "schulter-endstellung": 1,
+   "bauchdruck": 2,
+   "pressatmung": 1,
+   "wirbelsaeule-beugung": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "l-sitz-paralletten",
+  "name": "L-Sitz (Paralletten)",
+  "kurzname": "L-Sitz (Paralletten)",
+  "name_en": "Parallette L-Sit",
+  "aliases": [
+   "Parallette L-Sit",
+   "L-Sit Paralletten",
+   "L-Sitz an Paralletten"
+  ],
+  "category": "bauch",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "l-sitz",
+  "variant_of": null,
+  "progression": {
+   "vorher": [
+    "l-sitz-gehockt"
+   ],
+   "nachher": []
+  },
+  "schwierigkeit": 7,
+  "equipment": [
+   [
+    "paralletten"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "rumpf-stabil",
+  "bewegung": [
+   "hueft-beugung",
+   "rumpf-anti-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bauch-gerade",
+    "hueftbeuger"
+   ],
+   "secondary": [
+    "trizeps",
+    "schulter-vorne",
+    "quadrizeps"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 3.5,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "arm-stuetz": 3,
+   "ellbogen": 1,
+   "handgelenk-streckung": 1,
+   "schulter-endstellung": 1,
+   "bauchdruck": 3,
+   "pressatmung": 1,
+   "wirbelsaeule-beugung": 1,
+   "boden-lagewechsel": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "dragon-flag",
+  "name": "Dragon Flag",
+  "kurzname": "Dragon Flag",
+  "name_en": "Dragon Flag",
+  "aliases": [
+   "Dragonflag",
+   "Drachenflagge"
+  ],
+  "category": "bauch",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "dragon-flag",
+  "variant_of": null,
+  "progression": {
+   "vorher": [
+    "dragon-flag-negativ"
+   ],
+   "nachher": []
+  },
+  "schwierigkeit": 9,
+  "equipment": [
+   [
+    "hantelbank"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "rumpf-stabil",
+  "bewegung": [
+   "rumpf-anti-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bauch-gerade"
+   ],
+   "secondary": [
+    "hueftbeuger",
+    "latissimus"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 4.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "rueckenlage": 2,
+   "bauchdruck": 3,
+   "pressatmung": 2,
+   "wirbelsaeule-beugung": 1,
+   "nacken": 2,
+   "schulter-ueberkopf": 2,
+   "griff": 2,
+   "kopf-tief": 1
+  },
+  "anpassungen": [],
+  "wger_id": 1409,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "dragon-flag-negativ",
+  "name": "Dragon Flag (negativ)",
+  "kurzname": "Dragon Flag (negativ)",
+  "name_en": "Eccentric Dragon Flag",
+  "aliases": [
+   "Negative Dragon Flag",
+   "Dragon Flag exzentrisch",
+   "Negativer Dragon Flag"
+  ],
+  "category": "bauch",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "dragon-flag",
+  "variant_of": "dragon-flag",
+  "progression": {
+   "vorher": [
+    "beinheben-liegend"
+   ],
+   "nachher": [
+    "dragon-flag"
+   ]
+  },
+  "schwierigkeit": 6,
+  "equipment": [
+   [
+    "hantelbank"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "rumpf-stabil",
+  "bewegung": [
+   "rumpf-anti-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bauch-gerade"
+   ],
+   "secondary": [
+    "hueftbeuger",
+    "latissimus"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 4.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "rueckenlage": 2,
+   "bauchdruck": 3,
+   "pressatmung": 2,
+   "wirbelsaeule-beugung": 1,
+   "nacken": 2,
+   "schulter-ueberkopf": 2,
+   "griff": 2,
+   "kopf-tief": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "ab-roller-kniend",
+  "name": "Ab-Roller (kniend)",
+  "kurzname": "Ab-Roller (kniend)",
+  "name_en": "Kneeling Ab Wheel Rollout",
+  "aliases": [
+   "Ab Wheel",
+   "Bauchroller",
+   "Ab Rollout",
+   "Bauchrad"
+  ],
+  "category": "bauch",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "ab-rollout",
+  "variant_of": null,
+  "progression": {
+   "vorher": [
+    "ball-rollout"
+   ],
+   "nachher": [
+    "ab-roller-stehend"
+   ]
+  },
+  "schwierigkeit": 4,
+  "equipment": [
+   [
+    "ab-roller"
+   ]
+  ],
+  "equipment_optional": [
+   "kniepolster"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "rumpf-stabil",
+  "bewegung": [
+   "rumpf-anti-streckung",
+   "schulter-flexion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bauch-gerade"
+   ],
+   "secondary": [
+    "latissimus",
+    "hueftbeuger",
+    "schulter-vorne"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "knien": 3,
+   "bauchdruck": 3,
+   "schulter-ueberkopf": 3,
+   "wirbelsaeule-streckung": 2,
+   "arm-stuetz": 2,
+   "ellbogen": 1,
+   "griff": 1,
+   "pressatmung": 1,
+   "boden-lagewechsel": 1,
+   "sprunggelenk-streckung": 2,
+   "balance-sturz": 1
+  },
+  "anpassungen": [
+   {
+    "id": "polster",
+    "text": "Dickes Polster unter die Knie.",
+    "aendert": {
+     "knien": 1
+    }
+   }
+  ],
+  "wger_id": 1573,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "ab-roller-stehend",
+  "name": "Ab-Roller (stehend)",
+  "kurzname": "Ab-Roller (stehend)",
+  "name_en": "Standing Ab Wheel Rollout",
+  "aliases": [
+   "Standing Ab Wheel Rollout",
+   "Ab-Rollout stehend",
+   "Ab-Roller im Stand"
+  ],
+  "category": "bauch",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "ab-rollout",
+  "variant_of": "ab-roller-kniend",
+  "progression": {
+   "vorher": [
+    "ab-roller-kniend"
+   ],
+   "nachher": []
+  },
+  "schwierigkeit": 9,
+  "equipment": [
+   [
+    "ab-roller"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "rumpf-stabil",
+  "bewegung": [
+   "rumpf-anti-streckung",
+   "schulter-flexion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bauch-gerade"
+   ],
+   "secondary": [
+    "latissimus",
+    "hueftbeuger",
+    "schulter-vorne"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "bauchdruck": 3,
+   "schulter-ueberkopf": 3,
+   "wirbelsaeule-streckung": 3,
+   "arm-stuetz": 3,
+   "ellbogen": 1,
+   "griff": 1,
+   "pressatmung": 2,
+   "wirbelsaeule-beugung": 1,
+   "fuss-belastung": 2,
+   "balance-sturz": 3
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "ball-rollout",
+  "name": "Rollout (Gymnastikball)",
+  "kurzname": "Rollout (Gymnastikball)",
+  "name_en": "Swiss Ball Rollout",
+  "aliases": [
+   "Swiss Ball Rollout",
+   "Ball Rollout",
+   "Rollout auf dem Gymnastikball"
+  ],
+  "category": "bauch",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "ab-rollout",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": [
+    "ab-roller-kniend"
+   ]
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "gymnastikball"
+   ]
+  ],
+  "equipment_optional": [
+   "kniepolster"
+  ],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "rumpf-stabil",
+  "bewegung": [
+   "rumpf-anti-streckung",
+   "schulter-flexion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bauch-gerade"
+   ],
+   "secondary": [
+    "latissimus",
+    "schulter-vorne"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "knien": 3,
+   "bauchdruck": 3,
+   "schulter-ueberkopf": 2,
+   "wirbelsaeule-streckung": 2,
+   "arm-stuetz": 2,
+   "pressatmung": 1,
+   "boden-lagewechsel": 1,
+   "sprunggelenk-streckung": 2,
+   "balance-sturz": 2
+  },
+  "anpassungen": [
+   {
+    "id": "polster",
+    "text": "Dickes Polster oder Matte unter die Knie legen.",
+    "aendert": {
+     "knien": 2
+    }
+   }
+  ],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "stir-the-pot",
+  "name": "Stir the Pot (Gymnastikball)",
+  "kurzname": "Stir the Pot",
+  "name_en": "Stir the Pot",
+  "aliases": [
+   "Topf umrühren",
+   "Ball Stir the Pot"
+  ],
+  "category": "bauch",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "ab-rollout",
+  "variant_of": "ball-rollout",
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 4,
+  "equipment": [
+   [
+    "gymnastikball"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "rumpf-stabil",
+  "bewegung": [
+   "rumpf-anti-streckung",
+   "schulter-flexion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bauch-gerade",
+    "bauch-seitlich"
+   ],
+   "secondary": [
+    "schulter-vorne"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "arm-stuetz": 2,
+   "bauchdruck": 2,
+   "pressatmung": 1,
+   "nacken": 1,
+   "wirbelsaeule-streckung": 1,
+   "zehen-streckung": 1,
+   "boden-lagewechsel": 1,
+   "balance-sturz": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "ball-klappmesser",
+  "name": "Klappmesser (Gymnastikball)",
+  "kurzname": "Klappmesser (Gymnastikball)",
+  "name_en": "Swiss Ball Jackknife",
+  "aliases": [
+   "Swiss Ball Jackknife",
+   "Ball Pike"
+  ],
+  "category": "bauch",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "knieanzug",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 4,
+  "equipment": [
+   [
+    "gymnastikball"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "rumpf-beuge",
+  "bewegung": [
+   "hueft-beugung",
+   "rumpf-beugung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bauch-gerade",
+    "hueftbeuger"
+   ],
+   "secondary": [
+    "schulter-vorne"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "arm-stuetz": 3,
+   "handgelenk-streckung": 2,
+   "ellbogen": 1,
+   "bauchdruck": 3,
+   "pressatmung": 1,
+   "nacken": 1,
+   "wirbelsaeule-beugung": 1,
+   "hueft-beugung-tief": 2,
+   "schulter-ueberkopf": 2,
+   "kopf-tief": 1,
+   "sprunggelenk-streckung": 2,
+   "balance-sturz": 2,
+   "boden-lagewechsel": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "slider-knieanzug",
+  "name": "Knieanzug (Sliders)",
+  "kurzname": "Knieanzug (Sliders)",
+  "name_en": "Slider Knee Tuck",
+  "aliases": [
+   "Slider Knee Tuck",
+   "Slider Mountain Climber",
+   "Knieanzug mit Sliders im Stütz"
+  ],
+  "category": "bauch",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "knieanzug",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 4,
+  "equipment": [
+   [
+    "sliders"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "rumpf-beuge",
+  "bewegung": [
+   "hueft-beugung",
+   "rumpf-beugung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bauch-gerade",
+    "hueftbeuger"
+   ],
+   "secondary": [
+    "schulter-vorne"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "arm-stuetz": 3,
+   "handgelenk-streckung": 2,
+   "ellbogen": 1,
+   "bauchdruck": 2,
+   "pressatmung": 1,
+   "nacken": 1,
+   "wirbelsaeule-beugung": 1,
+   "hueft-beugung-tief": 2,
+   "knie-scherkraft-hinten": 1,
+   "boden-lagewechsel": 1,
+   "zehen-streckung": 1,
+   "balance-sturz": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "trx-knieanzug",
+  "name": "Knieanzug (TRX)",
+  "kurzname": "Knieanzug (TRX)",
+  "name_en": "TRX Knee Tuck",
+  "aliases": [
+   "TRX Knee Tuck",
+   "TRX Crunch",
+   "Knieanzug im Schlingentrainer"
+  ],
+  "category": "bauch",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "knieanzug",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 4,
+  "equipment": [
+   [
+    "trx"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": true,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "rumpf-beuge",
+  "bewegung": [
+   "hueft-beugung",
+   "rumpf-beugung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bauch-gerade",
+    "hueftbeuger"
+   ],
+   "secondary": [
+    "schulter-vorne",
+    "trizeps"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "arm-stuetz": 3,
+   "handgelenk-streckung": 2,
+   "ellbogen": 1,
+   "bauchdruck": 2,
+   "pressatmung": 1,
+   "nacken": 1,
+   "wirbelsaeule-beugung": 1,
+   "hueft-beugung-tief": 2,
+   "knie-scherkraft-hinten": 1,
+   "boden-lagewechsel": 1,
+   "sprunggelenk-streckung": 1,
+   "balance-sturz": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "trx-pike",
+  "name": "Pike (TRX)",
+  "kurzname": "Pike (TRX)",
+  "name_en": "TRX Pike",
+  "aliases": [
+   "TRX Pike",
+   "TRX Pikes",
+   "Pike im Schlingentrainer"
+  ],
+  "category": "bauch",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "knieanzug",
+  "variant_of": "trx-knieanzug",
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 7,
+  "equipment": [
+   [
+    "trx"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": true,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "rumpf-beuge",
+  "bewegung": [
+   "hueft-beugung",
+   "rumpf-beugung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bauch-gerade",
+    "hueftbeuger"
+   ],
+   "secondary": [
+    "schulter-vorne",
+    "trizeps"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "arm-stuetz": 3,
+   "handgelenk-streckung": 2,
+   "ellbogen": 1,
+   "bauchdruck": 3,
+   "pressatmung": 1,
+   "nacken": 1,
+   "wirbelsaeule-beugung": 1,
+   "hueft-beugung-tief": 2,
+   "schulter-ueberkopf": 2,
+   "kopf-tief": 1,
+   "sprunggelenk-streckung": 1,
+   "balance-sturz": 2,
+   "boden-lagewechsel": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "pallof-press",
+  "name": "Pallof Press (Kabel)",
+  "kurzname": "Pallof Press (Kabel)",
+  "name_en": "Cable Pallof Press",
+  "aliases": [
+   "Pallof Press",
+   "Anti-Rotation Press",
+   "Pallof Presse",
+   "Anti-Rotation"
+  ],
+  "category": "bauch",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "pallof-press",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "kabelzug"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "verbund",
+  "muster": "rumpf-stabil",
+  "bewegung": [
+   "rumpf-anti-rotation"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": "einzelgriff",
+  "muscles_hint": {
+   "primary": [
+    "bauch-seitlich"
+   ],
+   "secondary": [
+    "bauch-gerade"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 2.8,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "fuss-belastung": 2,
+   "bauchdruck": 1,
+   "pressatmung": 1,
+   "griff": 1
+  },
+  "anpassungen": [],
+  "wger_id": 1194,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "pallof-press-band",
+  "name": "Pallof Press (Band)",
+  "kurzname": "Pallof Press (Band)",
+  "name_en": "Band Pallof Press",
+  "aliases": [
+   "Band Pallof Press",
+   "Pallof mit Band",
+   "Pallof Press mit Widerstandsband"
+  ],
+  "category": "bauch",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "pallof-press",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "band-tube",
+    "band-loop"
+   ],
+   [
+    "tueranker",
+    "rack"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": true,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": true,
+  "unilateral": true,
+  "mechanik": "verbund",
+  "muster": "rumpf-stabil",
+  "bewegung": [
+   "rumpf-anti-rotation"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bauch-seitlich"
+   ],
+   "secondary": [
+    "bauch-gerade"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.8,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "fuss-belastung": 2,
+   "bauchdruck": 1,
+   "pressatmung": 1,
+   "griff": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "pallof-press-isometrisch-band",
+  "name": "Pallof-Halten (Band)",
+  "kurzname": "Pallof-Halten (Band)",
+  "name_en": "Band Pallof Hold",
+  "aliases": [
+   "Pallof Hold",
+   "Pallof isometrisch",
+   "Pallof-Halten mit Band"
+  ],
+  "category": "bauch",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "pallof-press",
+  "variant_of": "pallof-press-band",
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "band-tube",
+    "band-loop"
+   ],
+   [
+    "tueranker",
+    "rack"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": true,
+   "moebel_last": false
+  },
+  "tracking": "zeit",
+  "widerstand_stufe": true,
+  "unilateral": true,
+  "mechanik": "verbund",
+  "muster": "rumpf-stabil",
+  "bewegung": [
+   "rumpf-anti-rotation"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bauch-seitlich"
+   ],
+   "secondary": [
+    "bauch-gerade"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.8,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "fuss-belastung": 2,
+   "bauchdruck": 1,
+   "pressatmung": 1,
+   "griff": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "holzhacker-kabel",
+  "name": "Holzhacker (Kabel, hoch nach tief)",
+  "kurzname": "Holzhacker (Kabel)",
+  "name_en": "Cable Woodchopper",
+  "aliases": [
+   "Woodchopper",
+   "Wood Chop",
+   "Holzhacker Kabelzug",
+   "Holzhacker am Kabel"
+  ],
+  "category": "bauch",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "holzhacker",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "kabelzug"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "verbund",
+  "muster": "rumpf-rotation",
+  "bewegung": [
+   "rumpf-rotation"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": "einzelgriff",
+  "muscles_hint": {
+   "primary": [
+    "bauch-seitlich"
+   ],
+   "secondary": [
+    "bauch-gerade",
+    "schulter-vorne"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "wirbelsaeule-rotation": 2,
+   "knie-rotation": 1,
+   "schulter-ueberkopf": 1,
+   "griff": 1,
+   "fuss-belastung": 2
+  },
+  "anpassungen": [],
+  "wger_id": 145,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "holzhacker-kabel-tief-hoch",
+  "name": "Holzhacker (Kabel, tief nach hoch)",
+  "kurzname": "Holzhacker (Kabel, aufwärts)",
+  "name_en": "Low-to-High Cable Chop",
+  "aliases": [
+   "Low-to-High Woodchop",
+   "Reverse Wood Chop"
+  ],
+  "category": "bauch",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "holzhacker",
+  "variant_of": "holzhacker-kabel",
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "kabelzug"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "verbund",
+  "muster": "rumpf-rotation",
+  "bewegung": [
+   "rumpf-rotation"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": "einzelgriff",
+  "muscles_hint": {
+   "primary": [
+    "bauch-seitlich"
+   ],
+   "secondary": [
+    "schulter-vorne",
+    "gesaess"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "wirbelsaeule-rotation": 2,
+   "knie-rotation": 1,
+   "schulter-ueberkopf": 1,
+   "griff": 1,
+   "fuss-belastung": 2,
+   "wirbelsaeule-axial": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "holzhacker-band",
+  "name": "Holzhacker (Band)",
+  "kurzname": "Holzhacker (Band)",
+  "name_en": "Band Woodchopper",
+  "aliases": [
+   "Band Woodchopper",
+   "Band-Holzhacker",
+   "Holzhacker mit Widerstandsband"
+  ],
+  "category": "bauch",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "holzhacker",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "band-tube",
+    "band-loop"
+   ],
+   [
+    "tueranker",
+    "rack"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": true,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": true,
+  "unilateral": true,
+  "mechanik": "verbund",
+  "muster": "rumpf-rotation",
+  "bewegung": [
+   "rumpf-rotation"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bauch-seitlich"
+   ],
+   "secondary": [
+    "bauch-gerade",
+    "schulter-vorne"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 3.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "wirbelsaeule-rotation": 2,
+   "knie-rotation": 1,
+   "schulter-ueberkopf": 1,
+   "griff": 1,
+   "fuss-belastung": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kh-holzhacker",
+  "name": "Holzhacker (Kurzhantel)",
+  "kurzname": "Holzhacker (Kurzhantel)",
+  "name_en": "Dumbbell Woodchopper",
+  "aliases": [
+   "Dumbbell Woodchop",
+   "KH-Holzhacker",
+   "Holzhacker mit Kurzhantel"
+  ],
+  "category": "bauch",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "holzhacker",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "kurzhanteln"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "verbund",
+  "muster": "rumpf-rotation",
+  "bewegung": [
+   "rumpf-rotation"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bauch-seitlich"
+   ],
+   "secondary": [
+    "schulter-vorne",
+    "gesaess",
+    "quadrizeps"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.0,
+  "met": 3.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "wirbelsaeule-rotation": 2,
+   "knie-rotation": 1,
+   "schulter-ueberkopf": 1,
+   "griff": 1,
+   "fuss-belastung": 2,
+   "wirbelsaeule-axial": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kh-seitbeugen",
+  "name": "Seitbeugen (Kurzhantel)",
+  "kurzname": "Seitbeugen (Kurzhantel)",
+  "name_en": "Dumbbell Side Bend",
+  "aliases": [
+   "Side Bend",
+   "Seitneigung",
+   "Dumbbell Side Bend",
+   "Seitbeugen mit Kurzhantel"
+  ],
+  "category": "bauch",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "seitbeugen",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "kurzhanteln"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "rumpf-beuge",
+  "bewegung": [
+   "rumpf-seitneigung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bauch-seitlich"
+   ],
+   "secondary": [
+    "unterer-ruecken"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.0,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "wirbelsaeule-beugung": 1,
+   "wirbelsaeule-axial": 1,
+   "griff": 1,
+   "fuss-belastung": 2
+  },
+  "anpassungen": [],
+  "wger_id": 1650,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kb-windmill",
+  "name": "Windmill (Kettlebell)",
+  "kurzname": "Windmill (Kettlebell)",
+  "name_en": "Kettlebell Windmill",
+  "aliases": [
+   "Kettlebell Windmill",
+   "Windmühle",
+   "Kettlebell-Windmill"
+  ],
+  "category": "bauch",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "windmill",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 5,
+  "equipment": [
+   [
+    "kettlebell"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "verbund",
+  "muster": "rumpf-rotation",
+  "bewegung": [
+   "rumpf-seitneigung",
+   "hueft-beugung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bauch-seitlich"
+   ],
+   "secondary": [
+    "schulter-vorne",
+    "gesaess-seite",
+    "beinbeuger"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 4.0,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "schulter-ueberkopf": 3,
+   "wirbelsaeule-axial": 2,
+   "wirbelsaeule-rotation": 2,
+   "wirbelsaeule-beugung": 2,
+   "hueft-beugung-tief": 2,
+   "hueft-innenrotation": 1,
+   "knie-rotation": 1,
+   "fuss-belastung": 2,
+   "balance-sturz": 2,
+   "griff": 2,
+   "handgelenk-streckung": 1,
+   "pressatmung": 1,
+   "bauchdruck": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "rotationsmaschine",
+  "name": "Rumpfdrehung (Maschine)",
+  "kurzname": "Rumpfdrehung (Maschine)",
+  "name_en": "Rotary Torso Machine",
+  "aliases": [
+   "Rotary Torso",
+   "Torso Rotation Machine",
+   "Bauch-Twist-Gerät"
+  ],
+  "category": "bauch",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "rumpfdrehung",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "rotationsmaschine"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "rumpf-rotation",
+  "bewegung": [
+   "rumpf-rotation"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bauch-seitlich"
+   ],
+   "secondary": [
+    "bauch-gerade"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 5.0,
+  "met": 3.0,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "wirbelsaeule-rotation": 2,
+   "griff": 1,
+   "bauchdruck": 1,
+   "fuss-belastung": 1
+  },
+  "anpassungen": [],
+  "wger_id": 1374,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "landmine-rotation",
+  "name": "Landmine-Rotation",
+  "kurzname": "Landmine-Rotation",
+  "name_en": "Landmine Rotation",
+  "aliases": [
+   "Landmine Twist",
+   "Landmine Rotations"
+  ],
+  "category": "bauch",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "rumpfdrehung",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 4,
+  "equipment": [
+   [
+    "landmine"
+   ],
+   [
+    "langhantel"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "rumpf-rotation",
+  "bewegung": [
+   "rumpf-rotation"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bauch-seitlich"
+   ],
+   "secondary": [
+    "schulter-vorne",
+    "bauch-gerade"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "scheiben-einseitig",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "wirbelsaeule-rotation": 3,
+   "wirbelsaeule-axial": 1,
+   "knie-rotation": 2,
+   "griff": 1,
+   "bauchdruck": 1,
+   "pressatmung": 1,
+   "fuss-belastung": 2
+  },
+  "anpassungen": [],
+  "wger_id": 1779,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "medizinball-rotationswurf",
+  "name": "Rotationswurf (Medizinball)",
+  "kurzname": "Rotationswurf (Medizinball)",
+  "name_en": "Medicine Ball Rotational Throw",
+  "aliases": [
+   "Rotational Med Ball Throw",
+   "Medizinball seitlich werfen"
+  ],
+  "category": "bauch",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "rumpfdrehung",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "medizinball"
+   ],
+   [
+    "wand"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": false,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "verbund",
+  "muster": "rumpf-rotation",
+  "bewegung": [
+   "rumpf-rotation"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bauch-seitlich"
+   ],
+   "secondary": [
+    "gesaess",
+    "schulter-vorne"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 1.0,
+  "met": 3.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "wirbelsaeule-rotation": 3,
+   "knie-rotation": 2,
+   "schulter-endstellung": 2,
+   "griff": 1,
+   "bauchdruck": 1,
+   "balance-sturz": 1,
+   "fuss-belastung": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kb-around-the-world",
+  "name": "Around the World (Kettlebell)",
+  "kurzname": "Around the World (KB)",
+  "name_en": "Kettlebell Around the World",
+  "aliases": [
+   "Kettlebell Around the World",
+   "KB um den Körper"
+  ],
+  "category": "bauch",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "kb-around-the-world",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "kettlebell"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "rumpf-stabil",
+  "bewegung": [
+   "rumpf-anti-rotation"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bauch-seitlich",
+    "unterarme"
+   ],
+   "secondary": [
+    "bauch-gerade",
+    "schulter-vorne"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 4.0,
+  "met": 3.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "wirbelsaeule-axial": 1,
+   "wirbelsaeule-rotation": 1,
+   "griff": 1,
+   "fuss-belastung": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "stomach-vacuum",
+  "name": "Bauchnabel einziehen (Vakuum)",
+  "kurzname": "Stomach Vacuum",
+  "name_en": "Stomach Vacuum",
+  "aliases": [
+   "Vacuum",
+   "Bauch einziehen"
+  ],
+  "category": "bauch",
+  "typ": "reha",
+  "prioritaet": 3,
+  "familie": "atmung",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "rumpf-stabil",
+  "bewegung": [
+   "atmung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bauch-seitlich"
+   ],
+   "secondary": [
+    "bauch-gerade",
+    "beckenboden"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 1.5,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "bauchdruck": 1,
+   "rueckenlage": 2,
+   "boden-lagewechsel": 1
+  },
+  "anpassungen": [
+   {
+    "id": "sitzend",
+    "text": "Im Sitzen oder Stehen statt in Rückenlage ausführen.",
+    "aendert": {
+     "rueckenlage": 0,
+     "boden-lagewechsel": 0
+    }
+   }
+  ],
+  "wger_id": 2673,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "zwerchfellatmung",
+  "name": "Zwerchfellatmung (90/90)",
+  "kurzname": "Zwerchfellatmung (90/90)",
+  "name_en": "90/90 Diaphragmatic Breathing",
+  "aliases": [
+   "Bauchatmung",
+   "Diaphragmatic Breathing",
+   "90/90 Breathing"
+  ],
+  "category": "bauch",
+  "typ": "reha",
+  "prioritaet": 2,
+  "familie": "atmung",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "stuhl",
+    "hantelbank"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "rumpf-stabil",
+  "bewegung": [
+   "atmung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bauch-seitlich"
+   ],
+   "secondary": [
+    "bauch-gerade",
+    "beckenboden"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 1.5,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "rueckenlage": 2,
+   "boden-lagewechsel": 1,
+   "fuss-belastung": 1
+  },
+  "anpassungen": [],
+  "wger_id": 2564,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "beckenboden-training",
+  "name": "Beckenboden anspannen (Kegel)",
+  "kurzname": "Beckenbodentraining",
+  "name_en": "Pelvic Floor Contractions (Kegel)",
+  "aliases": [
+   "Kegel",
+   "Kegel-Übung",
+   "Beckenboden",
+   "Pelvic Floor"
+  ],
+  "category": "bauch",
+  "typ": "reha",
+  "prioritaet": 2,
+  "familie": "beckenboden",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "rumpf-stabil",
+  "bewegung": [
+   "beckenboden-anspannung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "beckenboden"
+   ],
+   "secondary": [
+    "bauch-seitlich"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 1.5,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "rueckenlage": 2,
+   "boden-lagewechsel": 1
+  },
+  "anpassungen": [
+   {
+    "id": "sitzend",
+    "text": "Im Sitzen oder Stehen statt in Rückenlage ausführen.",
+    "aendert": {
+     "rueckenlage": 0,
+     "boden-lagewechsel": 0
+    }
+   }
+  ],
+  "wger_id": 2555,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ }
+]

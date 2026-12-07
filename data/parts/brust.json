@@ -1,0 +1,4494 @@
+[
+ {
+  "id": "liegestuetz",
+  "name": "Liegestütz",
+  "kurzname": "Liegestütz",
+  "name_en": "Push-Up",
+  "aliases": [
+   "Liegestütze",
+   "Push-up",
+   "Push-ups",
+   "Pushup"
+  ],
+  "category": "brust",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "liegestuetz",
+  "variant_of": null,
+  "progression": {
+   "vorher": [
+    "liegestuetz-negativ"
+   ],
+   "nachher": [
+    "liegestuetz-fuesse-erhoeht",
+    "liegestuetz-diamant",
+    "liegestuetz-klatsch"
+   ]
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "druecken-horizontal",
+  "bewegung": [
+   "schulter-horiz-adduktion",
+   "ellbogen-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "brust"
+   ],
+   "secondary": [
+    "schulter-vorne",
+    "trizeps",
+    "bauch-gerade"
+   ]
+  },
+  "koerpergewicht_anteil": 0.64,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.8,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "handgelenk-streckung": 2,
+   "schulter-endstellung": 1,
+   "ellbogen": 1,
+   "wirbelsaeule-streckung": 1,
+   "arm-stuetz": 3,
+   "boden-lagewechsel": 1,
+   "zehen-streckung": 1,
+   "schulter-horizontal-adduktion": 1
+  },
+  "anpassungen": [
+   {
+    "id": "griffe",
+    "text": "Auf Liegestützgriffen oder Fäusten stützen (Handgelenk gerade).",
+    "aendert": {
+     "handgelenk-streckung": 0
+    }
+   },
+   {
+    "id": "erhoeht",
+    "text": "Hände erhöht auf Bank oder Tisch.",
+    "aendert": {
+     "handgelenk-streckung": 1,
+     "arm-stuetz": 2
+    }
+   },
+   {
+    "id": "knie",
+    "text": "Knie ablegen.",
+    "aendert": {
+     "arm-stuetz": 2,
+     "zehen-streckung": 0
+    }
+   }
+  ],
+  "wger_id": 1551,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "liegestuetz-wand",
+  "name": "Liegestütz (Wand)",
+  "kurzname": "Liegestütz (Wand)",
+  "name_en": "Wall Push-Up",
+  "aliases": [
+   "Wand-Liegestütz",
+   "Wall Push-up"
+  ],
+  "category": "brust",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "liegestuetz",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": [
+    "liegestuetz-erhoeht"
+   ]
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "wand"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "druecken-horizontal",
+  "bewegung": [
+   "schulter-horiz-adduktion",
+   "ellbogen-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "brust"
+   ],
+   "secondary": [
+    "schulter-vorne",
+    "trizeps"
+   ]
+  },
+  "koerpergewicht_anteil": 0.25,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.8,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "handgelenk-streckung": 1,
+   "schulter-endstellung": 1,
+   "ellbogen": 1,
+   "arm-stuetz": 1,
+   "fuss-belastung": 2,
+   "schulter-horizontal-adduktion": 1
+  },
+  "anpassungen": [],
+  "wger_id": 713,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "liegestuetz-erhoeht",
+  "name": "Liegestütz (erhöht)",
+  "kurzname": "Liegestütz (erhöht)",
+  "name_en": "Incline Push-Up",
+  "aliases": [
+   "Erhöhter Liegestütz",
+   "Incline Push-up",
+   "Schräger Liegestütz"
+  ],
+  "category": "brust",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "liegestuetz",
+  "variant_of": null,
+  "progression": {
+   "vorher": [
+    "liegestuetz-wand"
+   ],
+   "nachher": [
+    "liegestuetz-knie"
+   ]
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "hantelbank",
+    "stuhl",
+    "tisch",
+    "step-box",
+    "treppe"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": true
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "druecken-horizontal",
+  "bewegung": [
+   "schulter-horiz-adduktion",
+   "ellbogen-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "brust"
+   ],
+   "secondary": [
+    "schulter-vorne",
+    "trizeps",
+    "bauch-gerade"
+   ]
+  },
+  "koerpergewicht_anteil": 0.45,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.8,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "handgelenk-streckung": 1,
+   "schulter-endstellung": 1,
+   "ellbogen": 1,
+   "wirbelsaeule-streckung": 1,
+   "arm-stuetz": 2,
+   "boden-lagewechsel": 1,
+   "zehen-streckung": 1,
+   "schulter-horizontal-adduktion": 1
+  },
+  "anpassungen": [],
+  "wger_id": 1111,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "liegestuetz-knie",
+  "name": "Liegestütz (Knie)",
+  "kurzname": "Liegestütz (Knie)",
+  "name_en": "Knee Push-Up",
+  "aliases": [
+   "Knie-Liegestütz",
+   "Knee Push-up"
+  ],
+  "category": "brust",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "liegestuetz",
+  "variant_of": "liegestuetz",
+  "progression": {
+   "vorher": [
+    "liegestuetz-erhoeht"
+   ],
+   "nachher": [
+    "liegestuetz-negativ"
+   ]
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "kniepolster",
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "druecken-horizontal",
+  "bewegung": [
+   "schulter-horiz-adduktion",
+   "ellbogen-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "brust"
+   ],
+   "secondary": [
+    "schulter-vorne",
+    "trizeps"
+   ]
+  },
+  "koerpergewicht_anteil": 0.5,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.8,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "handgelenk-streckung": 2,
+   "schulter-endstellung": 1,
+   "ellbogen": 1,
+   "wirbelsaeule-streckung": 1,
+   "arm-stuetz": 2,
+   "boden-lagewechsel": 1,
+   "knien": 2,
+   "schulter-horizontal-adduktion": 1
+  },
+  "anpassungen": [
+   {
+    "id": "polster",
+    "text": "Dickes Polster unter die Knie legen.",
+    "aendert": {
+     "knien": 1
+    }
+   }
+  ],
+  "wger_id": 1218,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "liegestuetz-negativ",
+  "name": "Liegestütz (negativ)",
+  "kurzname": "Liegestütz (negativ)",
+  "name_en": "Eccentric Push-Up",
+  "aliases": [
+   "Negativ-Liegestütz",
+   "Exzentrischer Liegestütz"
+  ],
+  "category": "brust",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "liegestuetz",
+  "variant_of": "liegestuetz",
+  "progression": {
+   "vorher": [
+    "liegestuetz-knie"
+   ],
+   "nachher": [
+    "liegestuetz"
+   ]
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "druecken-horizontal",
+  "bewegung": [
+   "schulter-horiz-adduktion",
+   "ellbogen-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "brust"
+   ],
+   "secondary": [
+    "trizeps",
+    "schulter-vorne"
+   ]
+  },
+  "koerpergewicht_anteil": 0.64,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.8,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "handgelenk-streckung": 2,
+   "schulter-endstellung": 1,
+   "ellbogen": 1,
+   "wirbelsaeule-streckung": 1,
+   "arm-stuetz": 3,
+   "boden-lagewechsel": 1,
+   "zehen-streckung": 1,
+   "schulter-horizontal-adduktion": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "liegestuetz-fuesse-erhoeht",
+  "name": "Liegestütz (Füße erhöht)",
+  "kurzname": "Liegestütz (Füße erhöht)",
+  "name_en": "Decline Push-Up",
+  "aliases": [
+   "Decline Push-up",
+   "Liegestütz mit erhöhten Füßen"
+  ],
+  "category": "brust",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "liegestuetz",
+  "variant_of": null,
+  "progression": {
+   "vorher": [
+    "liegestuetz"
+   ],
+   "nachher": [
+    "liegestuetz-archer"
+   ]
+  },
+  "schwierigkeit": 4,
+  "equipment": [
+   [
+    "hantelbank",
+    "stuhl",
+    "step-box",
+    "treppe"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": true
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "druecken-horizontal",
+  "bewegung": [
+   "schulter-horiz-adduktion",
+   "ellbogen-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "brust"
+   ],
+   "secondary": [
+    "schulter-vorne",
+    "trizeps",
+    "bauch-gerade"
+   ]
+  },
+  "koerpergewicht_anteil": 0.72,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.8,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "handgelenk-streckung": 2,
+   "schulter-endstellung": 1,
+   "ellbogen": 1,
+   "wirbelsaeule-streckung": 1,
+   "arm-stuetz": 3,
+   "boden-lagewechsel": 1,
+   "zehen-streckung": 1,
+   "schulter-horizontal-adduktion": 1
+  },
+  "anpassungen": [],
+  "wger_id": 1112,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "liegestuetz-breit",
+  "name": "Liegestütz (breit)",
+  "kurzname": "Liegestütz (breit)",
+  "name_en": "Wide Push-Up",
+  "aliases": [
+   "Breiter Liegestütz",
+   "Wide Push-up"
+  ],
+  "category": "brust",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "liegestuetz",
+  "variant_of": "liegestuetz",
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "druecken-horizontal",
+  "bewegung": [
+   "schulter-horiz-adduktion",
+   "ellbogen-streckung"
+  ],
+  "griff": null,
+  "griffbreite": "breit",
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "brust"
+   ],
+   "secondary": [
+    "schulter-vorne",
+    "trizeps"
+   ]
+  },
+  "koerpergewicht_anteil": 0.64,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.8,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "handgelenk-streckung": 2,
+   "schulter-endstellung": 2,
+   "ellbogen": 1,
+   "wirbelsaeule-streckung": 1,
+   "arm-stuetz": 3,
+   "boden-lagewechsel": 1,
+   "zehen-streckung": 1,
+   "schulter-horizontal-adduktion": 1
+  },
+  "anpassungen": [],
+  "wger_id": 1964,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "liegestuetz-eng",
+  "name": "Liegestütz (eng)",
+  "kurzname": "Liegestütz (eng)",
+  "name_en": "Close-Grip Push-Up",
+  "aliases": [
+   "Enger Liegestütz",
+   "Close-Grip Push-up"
+  ],
+  "category": "brust",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "liegestuetz",
+  "variant_of": "liegestuetz",
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 4,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "druecken-horizontal",
+  "bewegung": [
+   "schulter-horiz-adduktion",
+   "ellbogen-streckung"
+  ],
+  "griff": null,
+  "griffbreite": "eng",
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "brust",
+    "trizeps"
+   ],
+   "secondary": [
+    "schulter-vorne"
+   ]
+  },
+  "koerpergewicht_anteil": 0.64,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.8,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "handgelenk-streckung": 2,
+   "schulter-endstellung": 1,
+   "ellbogen": 2,
+   "wirbelsaeule-streckung": 1,
+   "arm-stuetz": 3,
+   "boden-lagewechsel": 1,
+   "zehen-streckung": 1,
+   "schulter-horizontal-adduktion": 1
+  },
+  "anpassungen": [],
+  "wger_id": 1086,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "liegestuetz-griffe",
+  "name": "Liegestütz (Griffe)",
+  "kurzname": "Liegestütz (Griffe)",
+  "name_en": "Push-Up on Handles",
+  "aliases": [
+   "Liegestütz an Griffen",
+   "Push-up Bars",
+   "Liegestützgriffe"
+  ],
+  "category": "brust",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "liegestuetz",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "liegestuetzgriffe"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "druecken-horizontal",
+  "bewegung": [
+   "schulter-horiz-adduktion",
+   "ellbogen-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "brust"
+   ],
+   "secondary": [
+    "schulter-vorne",
+    "trizeps",
+    "bauch-gerade"
+   ]
+  },
+  "koerpergewicht_anteil": 0.64,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.8,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "handgelenk-streckung": 1,
+   "schulter-endstellung": 1,
+   "ellbogen": 1,
+   "wirbelsaeule-streckung": 1,
+   "arm-stuetz": 3,
+   "boden-lagewechsel": 1,
+   "zehen-streckung": 1,
+   "schulter-horizontal-adduktion": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "liegestuetz-defizit",
+  "name": "Liegestütz (Defizit)",
+  "kurzname": "Liegestütz (Defizit)",
+  "name_en": "Deficit Push-Up",
+  "aliases": [
+   "Deficit Push-up",
+   "Defizit-Liegestütz"
+  ],
+  "category": "brust",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "liegestuetz",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 5,
+  "equipment": [
+   [
+    "liegestuetzgriffe"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "druecken-horizontal",
+  "bewegung": [
+   "schulter-horiz-adduktion",
+   "ellbogen-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "brust"
+   ],
+   "secondary": [
+    "schulter-vorne",
+    "trizeps"
+   ]
+  },
+  "koerpergewicht_anteil": 0.64,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.8,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "handgelenk-streckung": 1,
+   "schulter-endstellung": 2,
+   "ellbogen": 1,
+   "wirbelsaeule-streckung": 1,
+   "arm-stuetz": 3,
+   "boden-lagewechsel": 1,
+   "zehen-streckung": 1,
+   "schulter-horizontal-adduktion": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "liegestuetz-band",
+  "name": "Liegestütz (Band)",
+  "kurzname": "Liegestütz (Band)",
+  "name_en": "Banded Push-Up",
+  "aliases": [
+   "Banded Push-up",
+   "Liegestütz mit Widerstandsband"
+  ],
+  "category": "brust",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "liegestuetz",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 5,
+  "equipment": [
+   [
+    "band-tube",
+    "band-loop"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": true,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "druecken-horizontal",
+  "bewegung": [
+   "schulter-horiz-adduktion",
+   "ellbogen-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "brust"
+   ],
+   "secondary": [
+    "schulter-vorne",
+    "trizeps"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 3.8,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "handgelenk-streckung": 2,
+   "schulter-endstellung": 1,
+   "ellbogen": 2,
+   "wirbelsaeule-streckung": 1,
+   "arm-stuetz": 3,
+   "boden-lagewechsel": 1,
+   "zehen-streckung": 1,
+   "schulter-horizontal-adduktion": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "liegestuetz-hindu",
+  "name": "Hindu-Liegestütz",
+  "kurzname": "Hindu-Liegestütz",
+  "name_en": "Hindu Push-Up",
+  "aliases": [
+   "Hindu Push-up",
+   "Hindu Pushups"
+  ],
+  "category": "brust",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "liegestuetz",
+  "variant_of": "liegestuetz",
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 5,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "druecken-horizontal",
+  "bewegung": [
+   "schulter-horiz-adduktion",
+   "ellbogen-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "brust",
+    "schulter-vorne"
+   ],
+   "secondary": [
+    "trizeps",
+    "unterer-ruecken"
+   ]
+  },
+  "koerpergewicht_anteil": 0.64,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.8,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "handgelenk-streckung": 2,
+   "schulter-endstellung": 1,
+   "ellbogen": 1,
+   "wirbelsaeule-streckung": 2,
+   "arm-stuetz": 3,
+   "boden-lagewechsel": 2,
+   "zehen-streckung": 1,
+   "kopf-tief": 1,
+   "schulter-ueberkopf": 1,
+   "schulter-horizontal-adduktion": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "liegestuetz-spiderman",
+  "name": "Spiderman-Liegestütz",
+  "kurzname": "Spiderman-Liegestütz",
+  "name_en": "Spiderman Push-Up",
+  "aliases": [
+   "Spiderman Push-up",
+   "Spiderman-Liegestütze"
+  ],
+  "category": "brust",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "liegestuetz",
+  "variant_of": "liegestuetz",
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 5,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "druecken-horizontal",
+  "bewegung": [
+   "schulter-horiz-adduktion",
+   "ellbogen-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "brust"
+   ],
+   "secondary": [
+    "trizeps",
+    "bauch-seitlich",
+    "hueftbeuger"
+   ]
+  },
+  "koerpergewicht_anteil": 0.64,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.8,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "handgelenk-streckung": 2,
+   "schulter-endstellung": 1,
+   "ellbogen": 1,
+   "wirbelsaeule-streckung": 1,
+   "arm-stuetz": 3,
+   "boden-lagewechsel": 1,
+   "zehen-streckung": 1,
+   "hueft-beugung-tief": 1,
+   "hueft-aussenrotation": 1,
+   "wirbelsaeule-rotation": 1,
+   "schulter-horizontal-adduktion": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "liegestuetz-klatsch",
+  "name": "Liegestütz (Klatschen)",
+  "kurzname": "Liegestütz (Klatschen)",
+  "name_en": "Clap Push-Up",
+  "aliases": [
+   "Klatsch-Liegestütz",
+   "Clap Push-up",
+   "Plyo-Liegestütz",
+   "Explosiver Liegestütz mit Klatschen"
+  ],
+  "category": "brust",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "liegestuetz",
+  "variant_of": "liegestuetz",
+  "progression": {
+   "vorher": [
+    "liegestuetz"
+   ],
+   "nachher": []
+  },
+  "schwierigkeit": 5,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": false,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "druecken-horizontal",
+  "bewegung": [
+   "schulter-horiz-adduktion",
+   "ellbogen-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "brust"
+   ],
+   "secondary": [
+    "schulter-vorne",
+    "trizeps"
+   ]
+  },
+  "koerpergewicht_anteil": 0.64,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.8,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "handgelenk-streckung": 3,
+   "schulter-endstellung": 2,
+   "ellbogen": 2,
+   "wirbelsaeule-streckung": 1,
+   "arm-stuetz": 3,
+   "boden-lagewechsel": 1,
+   "zehen-streckung": 1,
+   "balance-sturz": 1,
+   "schulter-horizontal-adduktion": 1
+  },
+  "anpassungen": [],
+  "wger_id": 1554,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "liegestuetz-archer",
+  "name": "Archer-Liegestütz",
+  "kurzname": "Archer-Liegestütz",
+  "name_en": "Archer Push-Up",
+  "aliases": [
+   "Archer Push-up",
+   "Bogenschützen-Liegestütz"
+  ],
+  "category": "brust",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "liegestuetz",
+  "variant_of": "liegestuetz",
+  "progression": {
+   "vorher": [
+    "liegestuetz-fuesse-erhoeht"
+   ],
+   "nachher": [
+    "liegestuetz-einarmig"
+   ]
+  },
+  "schwierigkeit": 7,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "verbund",
+  "muster": "druecken-horizontal",
+  "bewegung": [
+   "schulter-horiz-adduktion",
+   "ellbogen-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "brust"
+   ],
+   "secondary": [
+    "schulter-vorne",
+    "trizeps",
+    "bauch-seitlich"
+   ]
+  },
+  "koerpergewicht_anteil": 0.75,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.8,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "handgelenk-streckung": 2,
+   "schulter-endstellung": 2,
+   "ellbogen": 2,
+   "wirbelsaeule-streckung": 1,
+   "arm-stuetz": 3,
+   "boden-lagewechsel": 1,
+   "zehen-streckung": 1,
+   "wirbelsaeule-rotation": 1,
+   "schulter-horizontal-adduktion": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "liegestuetz-pseudo-planche",
+  "name": "Pseudo-Planche-Liegestütz",
+  "kurzname": "Pseudo-Planche-Liegestütz",
+  "name_en": "Pseudo Planche Push-Up",
+  "aliases": [
+   "Pseudo Planche Push-up",
+   "PPPU"
+  ],
+  "category": "brust",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "liegestuetz",
+  "variant_of": "liegestuetz",
+  "progression": {
+   "vorher": [
+    "planche-lean"
+   ],
+   "nachher": [
+    "planche-gehockt"
+   ]
+  },
+  "schwierigkeit": 8,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "druecken-horizontal",
+  "bewegung": [
+   "schulter-horiz-adduktion",
+   "ellbogen-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "brust",
+    "schulter-vorne"
+   ],
+   "secondary": [
+    "trizeps",
+    "bauch-gerade",
+    "unterarme"
+   ]
+  },
+  "koerpergewicht_anteil": 0.7,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.8,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "handgelenk-streckung": 3,
+   "schulter-endstellung": 2,
+   "ellbogen": 2,
+   "wirbelsaeule-streckung": 1,
+   "arm-stuetz": 3,
+   "boden-lagewechsel": 1,
+   "zehen-streckung": 1,
+   "schulter-horizontal-adduktion": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "liegestuetz-einarmig",
+  "name": "Liegestütz (einarmig)",
+  "kurzname": "Liegestütz (einarmig)",
+  "name_en": "One-Arm Push-Up",
+  "aliases": [
+   "Einarmiger Liegestütz",
+   "One-Arm Push-up"
+  ],
+  "category": "brust",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "liegestuetz",
+  "variant_of": "liegestuetz",
+  "progression": {
+   "vorher": [
+    "liegestuetz-archer"
+   ],
+   "nachher": []
+  },
+  "schwierigkeit": 9,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "verbund",
+  "muster": "druecken-horizontal",
+  "bewegung": [
+   "schulter-horiz-adduktion",
+   "ellbogen-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "brust"
+   ],
+   "secondary": [
+    "schulter-vorne",
+    "trizeps",
+    "bauch-seitlich",
+    "bauch-gerade"
+   ]
+  },
+  "koerpergewicht_anteil": 0.65,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.8,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "handgelenk-streckung": 3,
+   "schulter-endstellung": 2,
+   "ellbogen": 2,
+   "wirbelsaeule-streckung": 1,
+   "arm-stuetz": 3,
+   "boden-lagewechsel": 1,
+   "zehen-streckung": 1,
+   "wirbelsaeule-rotation": 1,
+   "pressatmung": 1,
+   "balance-sturz": 1,
+   "schulter-horizontal-adduktion": 1
+  },
+  "anpassungen": [],
+  "wger_id": 1293,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "liegestuetz-ringe",
+  "name": "Liegestütz (Ringe)",
+  "kurzname": "Liegestütz (Ringe)",
+  "name_en": "Ring Push-Up",
+  "aliases": [
+   "Ring Push-up",
+   "Ringliegestütz",
+   "Liegestütz an Ringen"
+  ],
+  "category": "brust",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "liegestuetz",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 5,
+  "equipment": [
+   [
+    "ringe"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": true,
+   "moebel_last": false
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "druecken-horizontal",
+  "bewegung": [
+   "schulter-horiz-adduktion",
+   "ellbogen-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "brust"
+   ],
+   "secondary": [
+    "trizeps",
+    "schulter-vorne",
+    "bauch-gerade"
+   ]
+  },
+  "koerpergewicht_anteil": 0.64,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.8,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "handgelenk-streckung": 1,
+   "schulter-endstellung": 2,
+   "ellbogen": 1,
+   "wirbelsaeule-streckung": 1,
+   "arm-stuetz": 3,
+   "boden-lagewechsel": 1,
+   "zehen-streckung": 1,
+   "griff": 1,
+   "balance-sturz": 1,
+   "schulter-horizontal-adduktion": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "trx-liegestuetz",
+  "name": "Liegestütz (TRX)",
+  "kurzname": "Liegestütz (TRX)",
+  "name_en": "TRX Push-Up",
+  "aliases": [
+   "TRX Push-up",
+   "Schlingentrainer-Liegestütz",
+   "TRX-Liegestütz"
+  ],
+  "category": "brust",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "liegestuetz",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 4,
+  "equipment": [
+   [
+    "trx"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": true,
+   "moebel_last": false
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "druecken-horizontal",
+  "bewegung": [
+   "schulter-horiz-adduktion",
+   "ellbogen-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "brust"
+   ],
+   "secondary": [
+    "schulter-vorne",
+    "trizeps",
+    "bauch-gerade"
+   ]
+  },
+  "koerpergewicht_anteil": 0.5,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.8,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "handgelenk-streckung": 1,
+   "schulter-endstellung": 2,
+   "ellbogen": 1,
+   "wirbelsaeule-streckung": 1,
+   "arm-stuetz": 3,
+   "boden-lagewechsel": 1,
+   "zehen-streckung": 1,
+   "griff": 1,
+   "balance-sturz": 1,
+   "schulter-horizontal-adduktion": 1
+  },
+  "anpassungen": [],
+  "wger_id": 2764,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "trx-fliegende",
+  "name": "Fliegende (TRX)",
+  "kurzname": "Fliegende (TRX)",
+  "name_en": "TRX Chest Fly",
+  "aliases": [
+   "TRX Chest Fly",
+   "TRX Flys",
+   "TRX-Fliegende"
+  ],
+  "category": "brust",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "fliegende",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 5,
+  "equipment": [
+   [
+    "trx"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": true,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "schulter-horiz-adduktion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "brust"
+   ],
+   "secondary": [
+    "schulter-vorne",
+    "bauch-gerade"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 3.0,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "schulter-endstellung": 2,
+   "ellbogen": 2,
+   "griff": 1,
+   "arm-stuetz": 2,
+   "wirbelsaeule-streckung": 1,
+   "bauchdruck": 1,
+   "fuss-belastung": 2,
+   "balance-sturz": 1,
+   "schulter-horizontal-adduktion": 2
+  },
+  "anpassungen": [],
+  "wger_id": 2763,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "ringe-fliegende",
+  "name": "Fliegende (Ringe)",
+  "kurzname": "Fliegende (Ringe)",
+  "name_en": "Ring Fly",
+  "aliases": [
+   "Ring Fly",
+   "Ringfliegende",
+   "Fliegende an Ringen"
+  ],
+  "category": "brust",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "fliegende",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 7,
+  "equipment": [
+   [
+    "ringe"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": true,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "schulter-horiz-adduktion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "brust"
+   ],
+   "secondary": [
+    "schulter-vorne",
+    "bauch-gerade"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 3.0,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "schulter-endstellung": 2,
+   "ellbogen": 2,
+   "griff": 1,
+   "arm-stuetz": 2,
+   "wirbelsaeule-streckung": 1,
+   "bauchdruck": 1,
+   "fuss-belastung": 2,
+   "balance-sturz": 1,
+   "schulter-horizontal-adduktion": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kh-bankdruecken",
+  "name": "Bankdrücken (Kurzhantel)",
+  "kurzname": "Bankdrücken (Kurzhantel)",
+  "name_en": "Dumbbell Bench Press",
+  "aliases": [
+   "KH-Bankdrücken",
+   "Dumbbell Press",
+   "KH Bank",
+   "Dumbbell Bench",
+   "Kurzhantel-Bankdrücken"
+  ],
+  "category": "brust",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "bankdruecken",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "kurzhanteln"
+   ],
+   [
+    "hantelbank"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "druecken-horizontal",
+  "bewegung": [
+   "schulter-horiz-adduktion",
+   "ellbogen-streckung"
+  ],
+  "griff": "ober",
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "brust"
+   ],
+   "secondary": [
+    "schulter-vorne",
+    "trizeps"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "pro-hand",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.0,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "rueckenlage": 2,
+   "schulter-endstellung": 1,
+   "pressatmung": 1,
+   "ellbogen": 1,
+   "griff": 1,
+   "fuss-belastung": 1,
+   "schulter-horizontal-adduktion": 1
+  },
+  "anpassungen": [
+   {
+    "id": "neutral",
+    "text": "Neutraler Griff, Ellbogen ca. 45° am Körper.",
+    "aendert": {
+     "schulter-endstellung": 0
+    }
+   },
+   {
+    "id": "schraeg-30",
+    "text": "Auf einer Schrägbank mit ca. 30° statt flach liegen.",
+    "aendert": {
+     "rueckenlage": 1
+    }
+   }
+  ],
+  "wger_id": 75,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kh-bankdruecken-neutral",
+  "name": "Bankdrücken (Kurzhantel, neutraler Griff)",
+  "kurzname": "Bankdrücken (KH, neutral)",
+  "name_en": "Neutral-Grip Dumbbell Bench Press",
+  "aliases": [
+   "Neutralgriff-Bankdrücken",
+   "Hammergriff-Bankdrücken",
+   "Kurzhantel-Bankdrücken mit neutralem Griff"
+  ],
+  "category": "brust",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "bankdruecken",
+  "variant_of": "kh-bankdruecken",
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "kurzhanteln"
+   ],
+   [
+    "hantelbank"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "druecken-horizontal",
+  "bewegung": [
+   "schulter-horiz-adduktion",
+   "ellbogen-streckung"
+  ],
+  "griff": "neutral",
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "brust",
+    "trizeps"
+   ],
+   "secondary": [
+    "schulter-vorne"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "pro-hand",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.0,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "rueckenlage": 2,
+   "schulter-endstellung": 1,
+   "pressatmung": 1,
+   "ellbogen": 1,
+   "griff": 1,
+   "fuss-belastung": 1,
+   "schulter-horizontal-adduktion": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kh-schraegbankdruecken",
+  "name": "Schrägbankdrücken (Kurzhantel)",
+  "kurzname": "Schrägbankdrücken (KH)",
+  "name_en": "Incline Dumbbell Press",
+  "aliases": [
+   "KH-Schrägbank",
+   "Incline Dumbbell Press",
+   "Schrägbank KH",
+   "Kurzhantel-Schrägbankdrücken",
+   "Incline Press"
+  ],
+  "category": "brust",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "schraegbankdruecken",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "kurzhanteln"
+   ],
+   [
+    "schraegbank"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "druecken-horizontal",
+  "bewegung": [
+   "schulter-flexion",
+   "schulter-horiz-adduktion",
+   "ellbogen-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "brust"
+   ],
+   "secondary": [
+    "schulter-vorne",
+    "trizeps"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "pro-hand",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.0,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "rueckenlage": 1,
+   "schulter-endstellung": 1,
+   "pressatmung": 1,
+   "ellbogen": 1,
+   "griff": 1,
+   "fuss-belastung": 1,
+   "schulter-horizontal-adduktion": 1
+  },
+  "anpassungen": [],
+  "wger_id": 537,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kh-negativ-bankdruecken",
+  "name": "Negativbankdrücken (Kurzhantel)",
+  "kurzname": "Negativbankdrücken (KH)",
+  "name_en": "Decline Dumbbell Bench Press",
+  "aliases": [
+   "Decline Dumbbell Press",
+   "KH-Negativbankdrücken",
+   "Kurzhantel-Negativbankdrücken"
+  ],
+  "category": "brust",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "negativbankdruecken",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 4,
+  "equipment": [
+   [
+    "kurzhanteln"
+   ],
+   [
+    "negativbank"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "druecken-horizontal",
+  "bewegung": [
+   "schulter-horiz-adduktion",
+   "schulter-extension",
+   "ellbogen-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "brust"
+   ],
+   "secondary": [
+    "trizeps",
+    "schulter-vorne"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "pro-hand",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.0,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "rueckenlage": 2,
+   "kopf-tief": 2,
+   "schulter-endstellung": 1,
+   "pressatmung": 1,
+   "ellbogen": 1,
+   "griff": 1,
+   "fuss-belastung": 1,
+   "schulter-horizontal-adduktion": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kh-bodendruecken",
+  "name": "Bodendrücken (Kurzhantel)",
+  "kurzname": "Bodendrücken (Kurzhantel)",
+  "name_en": "Dumbbell Floor Press",
+  "aliases": [
+   "Floor Press",
+   "KH-Bodendrücken",
+   "Kurzhantel-Bodendrücken"
+  ],
+  "category": "brust",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "bankdruecken",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "kurzhanteln"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "druecken-horizontal",
+  "bewegung": [
+   "schulter-horiz-adduktion",
+   "ellbogen-streckung"
+  ],
+  "griff": "ober",
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "brust"
+   ],
+   "secondary": [
+    "trizeps",
+    "schulter-vorne"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "pro-hand",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.0,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "rueckenlage": 2,
+   "pressatmung": 1,
+   "ellbogen": 1,
+   "griff": 1,
+   "fuss-belastung": 1,
+   "boden-lagewechsel": 1,
+   "schulter-horizontal-adduktion": 1
+  },
+  "anpassungen": [],
+  "wger_id": 1084,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kh-hex-press",
+  "name": "Hex Press (Kurzhantel)",
+  "kurzname": "Hex Press (Kurzhantel)",
+  "name_en": "Dumbbell Hex Press",
+  "aliases": [
+   "Squeeze Press",
+   "Crush Press"
+  ],
+  "category": "brust",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "bankdruecken",
+  "variant_of": "kh-bankdruecken",
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 4,
+  "equipment": [
+   [
+    "kurzhanteln"
+   ],
+   [
+    "hantelbank"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "druecken-horizontal",
+  "bewegung": [
+   "schulter-horiz-adduktion",
+   "ellbogen-streckung"
+  ],
+  "griff": "ober",
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "brust"
+   ],
+   "secondary": [
+    "trizeps",
+    "schulter-vorne"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "pro-hand",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.0,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "rueckenlage": 2,
+   "schulter-endstellung": 1,
+   "pressatmung": 1,
+   "ellbogen": 1,
+   "griff": 1,
+   "fuss-belastung": 1,
+   "schulter-horizontal-adduktion": 1
+  },
+  "anpassungen": [],
+  "wger_id": 1353,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kh-fliegende",
+  "name": "Fliegende (Kurzhantel)",
+  "kurzname": "Fliegende (Kurzhantel)",
+  "name_en": "Dumbbell Fly",
+  "aliases": [
+   "Flys",
+   "Dumbbell Fly",
+   "Flies",
+   "KH-Fliegende"
+  ],
+  "category": "brust",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "fliegende",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "kurzhanteln"
+   ],
+   [
+    "hantelbank"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "schulter-horiz-adduktion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "brust"
+   ],
+   "secondary": [
+    "schulter-vorne"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "pro-hand",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.0,
+  "met": 3.0,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "rueckenlage": 2,
+   "schulter-endstellung": 2,
+   "ellbogen": 1,
+   "griff": 1,
+   "fuss-belastung": 1,
+   "schulter-horizontal-adduktion": 2
+  },
+  "anpassungen": [
+   {
+    "id": "tiefe",
+    "text": "Nur bis auf Körperhöhe absenken, Ellbogen leicht gebeugt.",
+    "aendert": {
+     "schulter-endstellung": 1
+    }
+   }
+  ],
+  "wger_id": 238,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kh-fliegende-schraeg",
+  "name": "Fliegende (Kurzhantel, Schrägbank)",
+  "kurzname": "Fliegende (KH, schräg)",
+  "name_en": "Incline Dumbbell Fly",
+  "aliases": [
+   "Schrägbank-Fliegende",
+   "Incline Fly",
+   "Kurzhantel-Fliegende auf der Schrägbank"
+  ],
+  "category": "brust",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "fliegende",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "kurzhanteln"
+   ],
+   [
+    "schraegbank"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "schulter-horiz-adduktion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "brust"
+   ],
+   "secondary": [
+    "schulter-vorne"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "pro-hand",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.0,
+  "met": 3.0,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "rueckenlage": 1,
+   "schulter-endstellung": 2,
+   "ellbogen": 1,
+   "griff": 1,
+   "fuss-belastung": 1,
+   "schulter-horizontal-adduktion": 2
+  },
+  "anpassungen": [],
+  "wger_id": 308,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kh-fliegende-boden",
+  "name": "Fliegende (Kurzhantel, Boden)",
+  "kurzname": "Fliegende (KH, Boden)",
+  "name_en": "Floor Dumbbell Fly",
+  "aliases": [
+   "Floor Fly",
+   "Boden-Fliegende",
+   "Kurzhantel-Fliegende am Boden"
+  ],
+  "category": "brust",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "fliegende",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "kurzhanteln"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "schulter-horiz-adduktion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "brust"
+   ],
+   "secondary": [
+    "schulter-vorne"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "pro-hand",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.0,
+  "met": 3.0,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "rueckenlage": 2,
+   "schulter-endstellung": 1,
+   "ellbogen": 1,
+   "griff": 1,
+   "fuss-belastung": 1,
+   "boden-lagewechsel": 1,
+   "schulter-horizontal-adduktion": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kh-pullover",
+  "name": "Pullover (Kurzhantel)",
+  "kurzname": "Pullover (Kurzhantel)",
+  "name_en": "Dumbbell Pullover",
+  "aliases": [
+   "Überzüge",
+   "Dumbbell Pullover",
+   "Überzug KH",
+   "Kurzhantel-Pullover"
+  ],
+  "category": "brust",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "pullover",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 4,
+  "equipment": [
+   [
+    "kurzhanteln"
+   ],
+   [
+    "hantelbank"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "schulter-extension"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "brust",
+    "latissimus"
+   ],
+   "secondary": [
+    "trizeps",
+    "saegemuskel"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.0,
+  "met": 3.0,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "rueckenlage": 2,
+   "schulter-ueberkopf": 3,
+   "ellbogen": 1,
+   "griff": 1,
+   "wirbelsaeule-streckung": 1,
+   "pressatmung": 1,
+   "fuss-belastung": 1
+  },
+  "anpassungen": [
+   {
+    "id": "tiefe",
+    "text": "Nur bis Kopfhöhe absenken.",
+    "aendert": {
+     "schulter-ueberkopf": 2
+    }
+   }
+  ],
+  "wger_id": 161,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kb-bodendruecken",
+  "name": "Bodendrücken (Kettlebell, einarmig)",
+  "kurzname": "Bodendrücken (KB, einarmig)",
+  "name_en": "Single-Arm Kettlebell Floor Press",
+  "aliases": [
+   "Kettlebell Floor Press",
+   "KB-Bodendrücken",
+   "Einarmiges Kettlebell-Bodendrücken"
+  ],
+  "category": "brust",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "bankdruecken",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "kettlebell"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "verbund",
+  "muster": "druecken-horizontal",
+  "bewegung": [
+   "schulter-horiz-adduktion",
+   "ellbogen-streckung"
+  ],
+  "griff": "ober",
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "brust"
+   ],
+   "secondary": [
+    "trizeps",
+    "schulter-vorne",
+    "bauch-seitlich"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 4.0,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "rueckenlage": 2,
+   "pressatmung": 1,
+   "ellbogen": 1,
+   "griff": 1,
+   "fuss-belastung": 1,
+   "boden-lagewechsel": 1,
+   "handgelenk-streckung": 1,
+   "schulter-horizontal-adduktion": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "band-brustdruecken",
+  "name": "Brustdrücken (Band)",
+  "kurzname": "Brustdrücken (Band)",
+  "name_en": "Resistance Band Chest Press",
+  "aliases": [
+   "Band Chest Press",
+   "Brustpresse Band",
+   "Brustdrücken mit Widerstandsband"
+  ],
+  "category": "brust",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "brustdruecken-stehend",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "band-tube",
+    "band-loop"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": true,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "druecken-horizontal",
+  "bewegung": [
+   "schulter-horiz-adduktion",
+   "ellbogen-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "brust"
+   ],
+   "secondary": [
+    "schulter-vorne",
+    "trizeps"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "schulter-endstellung": 1,
+   "ellbogen": 1,
+   "griff": 1,
+   "fuss-belastung": 2,
+   "schulter-horizontal-adduktion": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "band-fliegende",
+  "name": "Fliegende (Band)",
+  "kurzname": "Fliegende (Band)",
+  "name_en": "Resistance Band Chest Fly",
+  "aliases": [
+   "Band Fly",
+   "Band-Fliegende",
+   "Fliegende mit Widerstandsband"
+  ],
+  "category": "brust",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "fliegende",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "band-tube",
+    "band-loop"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": true,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "schulter-horiz-adduktion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "brust"
+   ],
+   "secondary": [
+    "schulter-vorne"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 3.0,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "schulter-endstellung": 1,
+   "ellbogen": 1,
+   "griff": 1,
+   "fuss-belastung": 2,
+   "schulter-horizontal-adduktion": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "lh-bankdruecken",
+  "name": "Bankdrücken (Langhantel)",
+  "kurzname": "Bankdrücken (Langhantel)",
+  "name_en": "Barbell Bench Press",
+  "aliases": [
+   "Bankdrücken",
+   "Flachbankdrücken",
+   "Bench Press",
+   "Bankdruck",
+   "LH-Bankdrücken"
+  ],
+  "category": "brust",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "bankdruecken",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "langhantel"
+   ],
+   [
+    "hantelbank"
+   ],
+   [
+    "rack"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "druecken-horizontal",
+  "bewegung": [
+   "schulter-horiz-adduktion",
+   "ellbogen-streckung"
+  ],
+  "griff": "ober",
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "brust"
+   ],
+   "secondary": [
+    "schulter-vorne",
+    "trizeps"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "stange+scheiben",
+  "stangengewicht_kg": 20,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "rueckenlage": 3,
+   "schulter-endstellung": 1,
+   "pressatmung": 2,
+   "ellbogen": 2,
+   "griff": 1,
+   "fuss-belastung": 1,
+   "bauchdruck": 1,
+   "schulter-horizontal-adduktion": 1
+  },
+  "anpassungen": [
+   {
+    "id": "rom-kurz",
+    "text": "Nur bis kurz über die Brust absenken (z. B. Board oder Handtuch auf der Brust).",
+    "aendert": {
+     "schulter-endstellung": 0
+    }
+   },
+   {
+    "id": "schraeg-30",
+    "text": "Auf einer Schrägbank mit ca. 30° statt flach liegen.",
+    "aendert": {
+     "rueckenlage": 1
+    }
+   },
+   {
+    "id": "leichter",
+    "text": "Leichteres Gewicht (ab 12 Wdh), beim Drücken ausatmen.",
+    "aendert": {
+     "pressatmung": 1
+    }
+   }
+  ],
+  "wger_id": 73,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "lh-bankdruecken-pause",
+  "name": "Bankdrücken (Langhantel, Pause)",
+  "kurzname": "Bankdrücken (LH, Pause)",
+  "name_en": "Paused Bench Press",
+  "aliases": [
+   "Paused Bench",
+   "Pause Bench Press",
+   "Bankdrücken mit Pause"
+  ],
+  "category": "brust",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "bankdruecken",
+  "variant_of": "lh-bankdruecken",
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 5,
+  "equipment": [
+   [
+    "langhantel"
+   ],
+   [
+    "hantelbank"
+   ],
+   [
+    "rack"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "druecken-horizontal",
+  "bewegung": [
+   "schulter-horiz-adduktion",
+   "ellbogen-streckung"
+  ],
+  "griff": "ober",
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "brust"
+   ],
+   "secondary": [
+    "schulter-vorne",
+    "trizeps"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "stange+scheiben",
+  "stangengewicht_kg": 20,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "rueckenlage": 3,
+   "schulter-endstellung": 1,
+   "pressatmung": 2,
+   "ellbogen": 2,
+   "griff": 1,
+   "fuss-belastung": 1,
+   "bauchdruck": 1,
+   "schulter-horizontal-adduktion": 1
+  },
+  "anpassungen": [],
+  "wger_id": 445,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "lh-schraegbankdruecken",
+  "name": "Schrägbankdrücken (Langhantel)",
+  "kurzname": "Schrägbankdrücken (LH)",
+  "name_en": "Incline Barbell Bench Press",
+  "aliases": [
+   "Schrägbankdrücken",
+   "Incline Bench Press",
+   "LH-Schrägbank",
+   "Incline Press"
+  ],
+  "category": "brust",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "schraegbankdruecken",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 4,
+  "equipment": [
+   [
+    "langhantel"
+   ],
+   [
+    "schraegbank"
+   ],
+   [
+    "rack"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "druecken-horizontal",
+  "bewegung": [
+   "schulter-flexion",
+   "schulter-horiz-adduktion",
+   "ellbogen-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "brust"
+   ],
+   "secondary": [
+    "schulter-vorne",
+    "trizeps"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "stange+scheiben",
+  "stangengewicht_kg": 20,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "rueckenlage": 2,
+   "schulter-endstellung": 1,
+   "pressatmung": 2,
+   "ellbogen": 2,
+   "griff": 1,
+   "fuss-belastung": 1,
+   "bauchdruck": 1,
+   "schulter-horizontal-adduktion": 1
+  },
+  "anpassungen": [],
+  "wger_id": 538,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "lh-negativ-bankdruecken",
+  "name": "Negativbankdrücken (Langhantel)",
+  "kurzname": "Negativbankdrücken (LH)",
+  "name_en": "Decline Barbell Bench Press",
+  "aliases": [
+   "Decline Bench Press",
+   "Negativ-Bankdrücken"
+  ],
+  "category": "brust",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "negativbankdruecken",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 4,
+  "equipment": [
+   [
+    "langhantel"
+   ],
+   [
+    "negativbank"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "druecken-horizontal",
+  "bewegung": [
+   "schulter-horiz-adduktion",
+   "schulter-extension",
+   "ellbogen-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "brust"
+   ],
+   "secondary": [
+    "trizeps",
+    "schulter-vorne"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "stange+scheiben",
+  "stangengewicht_kg": 20,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "rueckenlage": 3,
+   "kopf-tief": 2,
+   "schulter-endstellung": 1,
+   "pressatmung": 2,
+   "ellbogen": 2,
+   "griff": 1,
+   "fuss-belastung": 1,
+   "bauchdruck": 1,
+   "schulter-horizontal-adduktion": 1
+  },
+  "anpassungen": [],
+  "wger_id": 185,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "lh-bodendruecken",
+  "name": "Bodendrücken (Langhantel)",
+  "kurzname": "Bodendrücken (LH)",
+  "name_en": "Barbell Floor Press",
+  "aliases": [
+   "Barbell Floor Press",
+   "LH-Bodendrücken",
+   "Langhantel-Bodendrücken"
+  ],
+  "category": "brust",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "bankdruecken",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 4,
+  "equipment": [
+   [
+    "langhantel"
+   ],
+   [
+    "rack"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "druecken-horizontal",
+  "bewegung": [
+   "schulter-horiz-adduktion",
+   "ellbogen-streckung"
+  ],
+  "griff": "ober",
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "brust",
+    "trizeps"
+   ],
+   "secondary": [
+    "schulter-vorne"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "stange+scheiben",
+  "stangengewicht_kg": 20,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "rueckenlage": 3,
+   "pressatmung": 2,
+   "ellbogen": 2,
+   "griff": 1,
+   "fuss-belastung": 1,
+   "bauchdruck": 1,
+   "boden-lagewechsel": 1,
+   "schulter-horizontal-adduktion": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "mp-bankdruecken",
+  "name": "Bankdrücken (Multipresse)",
+  "kurzname": "Bankdrücken (Multipresse)",
+  "name_en": "Smith Machine Bench Press",
+  "aliases": [
+   "Smith Bench Press",
+   "Bankdrücken Smith Machine",
+   "Bankdrücken an der Multipresse"
+  ],
+  "category": "brust",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "bankdruecken",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "multipresse"
+   ],
+   [
+    "hantelbank"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "druecken-horizontal",
+  "bewegung": [
+   "schulter-horiz-adduktion",
+   "ellbogen-streckung"
+  ],
+  "griff": "ober",
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "brust"
+   ],
+   "secondary": [
+    "schulter-vorne",
+    "trizeps"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "stange+scheiben",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "rueckenlage": 3,
+   "schulter-endstellung": 1,
+   "pressatmung": 2,
+   "ellbogen": 2,
+   "griff": 1,
+   "fuss-belastung": 1,
+   "bauchdruck": 1,
+   "schulter-horizontal-adduktion": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "mp-schraegbankdruecken",
+  "name": "Schrägbankdrücken (Multipresse)",
+  "kurzname": "Schrägbankdrücken (MP)",
+  "name_en": "Smith Machine Incline Press",
+  "aliases": [
+   "Smith Incline Press",
+   "Schrägbank Multipresse",
+   "Schrägbankdrücken an der Multipresse",
+   "Incline Press"
+  ],
+  "category": "brust",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "schraegbankdruecken",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "multipresse"
+   ],
+   [
+    "schraegbank"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "druecken-horizontal",
+  "bewegung": [
+   "schulter-flexion",
+   "schulter-horiz-adduktion",
+   "ellbogen-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "brust"
+   ],
+   "secondary": [
+    "schulter-vorne",
+    "trizeps"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "stange+scheiben",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "rueckenlage": 2,
+   "schulter-endstellung": 1,
+   "pressatmung": 2,
+   "ellbogen": 2,
+   "griff": 1,
+   "fuss-belastung": 1,
+   "bauchdruck": 1,
+   "schulter-horizontal-adduktion": 1
+  },
+  "anpassungen": [],
+  "wger_id": 539,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "brustpresse-maschine",
+  "name": "Brustpresse (Maschine)",
+  "kurzname": "Brustpresse (Maschine)",
+  "name_en": "Machine Chest Press",
+  "aliases": [
+   "Chest Press",
+   "Brustpresse",
+   "Brustdrücken Maschine"
+  ],
+  "category": "brust",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "brustpresse",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "brustpresse-maschine"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "druecken-horizontal",
+  "bewegung": [
+   "schulter-horiz-adduktion",
+   "ellbogen-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "brust"
+   ],
+   "secondary": [
+    "schulter-vorne",
+    "trizeps"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 5.0,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "schulter-endstellung": 1,
+   "ellbogen": 1,
+   "griff": 1,
+   "pressatmung": 1,
+   "fuss-belastung": 1,
+   "schulter-horizontal-adduktion": 1
+  },
+  "anpassungen": [],
+  "wger_id": 129,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "brustpresse-schraeg-maschine",
+  "name": "Brustpresse (Maschine, schräg)",
+  "kurzname": "Brustpresse (schräg)",
+  "name_en": "Incline Machine Chest Press",
+  "aliases": [
+   "Incline Chest Press Machine",
+   "Schräg-Brustpresse",
+   "Incline Chest Press"
+  ],
+  "category": "brust",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "brustpresse",
+  "variant_of": "brustpresse-maschine",
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "brustpresse-maschine"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "druecken-horizontal",
+  "bewegung": [
+   "schulter-horiz-adduktion",
+   "ellbogen-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "brust",
+    "schulter-vorne"
+   ],
+   "secondary": [
+    "trizeps"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 5.0,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "schulter-endstellung": 1,
+   "ellbogen": 1,
+   "griff": 1,
+   "pressatmung": 1,
+   "fuss-belastung": 1,
+   "schulter-horizontal-adduktion": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "brustpresse-iso-lateral",
+  "name": "Brustpresse (Maschine, iso-lateral)",
+  "kurzname": "Brustpresse (iso-lateral)",
+  "name_en": "Iso-Lateral Chest Press (Plate-Loaded)",
+  "aliases": [
+   "Hammer Strength Chest Press",
+   "Iso-laterale Brustpresse",
+   "Hammer Strength Brustpresse"
+  ],
+  "category": "brust",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "brustpresse",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "brustpresse-iso-maschine"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "druecken-horizontal",
+  "bewegung": [
+   "schulter-horiz-adduktion",
+   "ellbogen-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "brust"
+   ],
+   "secondary": [
+    "schulter-vorne",
+    "trizeps"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "pro-seite",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "schulter-endstellung": 1,
+   "ellbogen": 1,
+   "griff": 1,
+   "pressatmung": 1,
+   "fuss-belastung": 1,
+   "schulter-horizontal-adduktion": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "butterfly-maschine",
+  "name": "Butterfly (Maschine)",
+  "kurzname": "Butterfly (Maschine)",
+  "name_en": "Pec Deck Fly",
+  "aliases": [
+   "Pec Deck",
+   "Butterfly",
+   "Flys Maschine"
+  ],
+  "category": "brust",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "fliegende",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "butterfly-maschine"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "schulter-horiz-adduktion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "brust"
+   ],
+   "secondary": [
+    "schulter-vorne"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 5.0,
+  "met": 3.0,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "schulter-endstellung": 2,
+   "ellbogen": 1,
+   "griff": 1,
+   "fuss-belastung": 1,
+   "schulter-horizontal-adduktion": 2
+  },
+  "anpassungen": [],
+  "wger_id": 135,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kabel-crossover",
+  "name": "Kabel-Crossover (oben nach unten)",
+  "kurzname": "Kabel-Crossover",
+  "name_en": "Cable Crossover",
+  "aliases": [
+   "Cable Crossover",
+   "Kabelziehen",
+   "Kabel-Fliegende",
+   "Cable Fly"
+  ],
+  "category": "brust",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "fliegende",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "kabelzug"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "schulter-horiz-adduktion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": "einzelgriff",
+  "muscles_hint": {
+   "primary": [
+    "brust"
+   ],
+   "secondary": [
+    "schulter-vorne"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.0,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "schulter-endstellung": 2,
+   "ellbogen": 1,
+   "griff": 1,
+   "fuss-belastung": 2,
+   "schulter-horizontal-adduktion": 2
+  },
+  "anpassungen": [],
+  "wger_id": 323,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kabel-fliegende-tief",
+  "name": "Kabel-Fliegende (unten nach oben)",
+  "kurzname": "Kabel-Fliegende (tief-hoch)",
+  "name_en": "Low-to-High Cable Fly",
+  "aliases": [
+   "Low-to-High Cable Fly",
+   "Kabel-Fliegende von unten",
+   "Kabel-Fliegende von unten nach oben"
+  ],
+  "category": "brust",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "fliegende",
+  "variant_of": "kabel-crossover",
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "kabelzug"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "schulter-horiz-adduktion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": "einzelgriff",
+  "muscles_hint": {
+   "primary": [
+    "brust"
+   ],
+   "secondary": [
+    "schulter-vorne"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.0,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "schulter-endstellung": 2,
+   "ellbogen": 1,
+   "griff": 1,
+   "fuss-belastung": 2,
+   "wirbelsaeule-axial": 1,
+   "schulter-horizontal-adduktion": 2
+  },
+  "anpassungen": [],
+  "wger_id": 1270,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kabel-crossover-einarmig",
+  "name": "Kabel-Crossover (einarmig)",
+  "kurzname": "Kabel-Crossover (einarmig)",
+  "name_en": "Single-Arm Cable Crossover",
+  "aliases": [
+   "Single-Arm Cable Crossover",
+   "Einarmige Kabel-Fliegende",
+   "Einarmiger Kabel-Crossover"
+  ],
+  "category": "brust",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "fliegende",
+  "variant_of": "kabel-crossover",
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "kabelzug"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "schulter-horiz-adduktion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": "einzelgriff",
+  "muscles_hint": {
+   "primary": [
+    "brust"
+   ],
+   "secondary": [
+    "schulter-vorne"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.0,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "schulter-endstellung": 2,
+   "ellbogen": 1,
+   "griff": 1,
+   "fuss-belastung": 2,
+   "schulter-horizontal-adduktion": 3
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kabel-fliegende-bank",
+  "name": "Fliegende (Kabel, Flachbank)",
+  "kurzname": "Fliegende (Kabel, Bank)",
+  "name_en": "Flat Bench Cable Fly",
+  "aliases": [
+   "Cable Fly on Bench",
+   "Kabel-Fliegende liegend",
+   "Kabel-Fliegende auf der Flachbank"
+  ],
+  "category": "brust",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "fliegende",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "kabelzug"
+   ],
+   [
+    "hantelbank"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "schulter-horiz-adduktion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": "einzelgriff",
+  "muscles_hint": {
+   "primary": [
+    "brust"
+   ],
+   "secondary": [
+    "schulter-vorne"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.0,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "rueckenlage": 2,
+   "schulter-endstellung": 2,
+   "ellbogen": 1,
+   "griff": 1,
+   "fuss-belastung": 1,
+   "schulter-horizontal-adduktion": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kabel-brustdruecken",
+  "name": "Brustdrücken (Kabel, stehend)",
+  "kurzname": "Brustdrücken (Kabel)",
+  "name_en": "Standing Cable Chest Press",
+  "aliases": [
+   "Standing Cable Press",
+   "Kabel-Brustdrücken",
+   "Kabel-Brustdrücken im Stehen"
+  ],
+  "category": "brust",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "brustdruecken-stehend",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "kabelzug"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "druecken-horizontal",
+  "bewegung": [
+   "schulter-horiz-adduktion",
+   "ellbogen-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": "einzelgriff",
+  "muscles_hint": {
+   "primary": [
+    "brust"
+   ],
+   "secondary": [
+    "schulter-vorne",
+    "trizeps",
+    "bauch-gerade"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "schulter-endstellung": 1,
+   "ellbogen": 1,
+   "griff": 1,
+   "pressatmung": 1,
+   "fuss-belastung": 2,
+   "schulter-horizontal-adduktion": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kabel-schraegbankdruecken",
+  "name": "Schrägbankdrücken (Kabel)",
+  "kurzname": "Schrägbankdrücken (Kabel)",
+  "name_en": "Incline Cable Press",
+  "aliases": [
+   "Incline Cable Press",
+   "Kabel-Schrägbank",
+   "Kabel-Schrägbankdrücken"
+  ],
+  "category": "brust",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "schraegbankdruecken",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "kabelzug"
+   ],
+   [
+    "schraegbank"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "druecken-horizontal",
+  "bewegung": [
+   "schulter-flexion",
+   "schulter-horiz-adduktion",
+   "ellbogen-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": "einzelgriff",
+  "muscles_hint": {
+   "primary": [
+    "brust",
+    "schulter-vorne"
+   ],
+   "secondary": [
+    "trizeps"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "rueckenlage": 1,
+   "schulter-endstellung": 1,
+   "pressatmung": 1,
+   "ellbogen": 1,
+   "griff": 1,
+   "fuss-belastung": 1,
+   "schulter-horizontal-adduktion": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "svend-press",
+  "name": "Svend Press (Hantelscheibe)",
+  "kurzname": "Svend Press (Hantelscheibe)",
+  "name_en": "Svend Press",
+  "aliases": [
+   "Plate Squeeze Press",
+   "Scheibe zusammendrücken"
+  ],
+  "category": "brust",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "svend-press",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "hantelscheibe",
+    "kurzhanteln"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "schulter-horiz-adduktion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "brust"
+   ],
+   "secondary": [
+    "schulter-vorne",
+    "trizeps"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.0,
+  "met": 3.0,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "ellbogen": 1,
+   "griff": 1,
+   "fuss-belastung": 2,
+   "wirbelsaeule-axial": 1,
+   "schulter-horizontal-adduktion": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "landmine-brustpresse",
+  "name": "Brustpresse (Landmine)",
+  "kurzname": "Brustpresse (Landmine)",
+  "name_en": "Two-Hand Landmine Chest Press",
+  "aliases": [
+   "Landmine Chest Press",
+   "Landmine Press beidarmig",
+   "Landmine-Brustpresse beidarmig"
+  ],
+  "category": "brust",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "brustdruecken-stehend",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "landmine"
+   ],
+   [
+    "langhantel"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "druecken-horizontal",
+  "bewegung": [
+   "schulter-horiz-adduktion",
+   "ellbogen-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "brust",
+    "schulter-vorne"
+   ],
+   "secondary": [
+    "trizeps",
+    "bauch-gerade"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "scheiben-einseitig",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "schulter-endstellung": 1,
+   "ellbogen": 1,
+   "griff": 1,
+   "pressatmung": 1,
+   "fuss-belastung": 2,
+   "wirbelsaeule-axial": 1,
+   "schulter-horizontal-adduktion": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "dips-brust",
+  "name": "Dips (Brust)",
+  "kurzname": "Dips (Brust)",
+  "name_en": "Chest Dips",
+  "aliases": [
+   "Dips",
+   "Barrendips",
+   "Chest Dips",
+   "Barrenstütz"
+  ],
+  "category": "brust",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "dips",
+  "variant_of": null,
+  "progression": {
+   "vorher": [
+    "dips-assistiert"
+   ],
+   "nachher": []
+  },
+  "schwierigkeit": 5,
+  "equipment": [
+   [
+    "dip-station"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "druecken-vertikal",
+  "bewegung": [
+   "schulter-extension",
+   "ellbogen-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "brust"
+   ],
+   "secondary": [
+    "trizeps",
+    "schulter-vorne"
+   ]
+  },
+  "koerpergewicht_anteil": 0.95,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 4.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "schulter-endstellung": 3,
+   "ellbogen": 2,
+   "griff": 1,
+   "handgelenk-streckung": 1,
+   "pressatmung": 1,
+   "arm-stuetz": 3
+  },
+  "anpassungen": [
+   {
+    "id": "rom-90",
+    "text": "Nur bis ca. 90° im Ellbogen absenken.",
+    "aendert": {
+     "schulter-endstellung": 2
+    }
+   }
+  ],
+  "wger_id": 194,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "dips-assistiert",
+  "name": "Dips (assistiert, Maschine)",
+  "kurzname": "Dips (assistiert)",
+  "name_en": "Assisted Dips",
+  "aliases": [
+   "Assisted Dips",
+   "Dip-Assist"
+  ],
+  "category": "brust",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "dips",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": [
+    "dips-brust"
+   ]
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "klimmzug-assist-maschine"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "assistiert",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "druecken-vertikal",
+  "bewegung": [
+   "schulter-extension",
+   "ellbogen-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "brust",
+    "trizeps"
+   ],
+   "secondary": [
+    "schulter-vorne"
+   ]
+  },
+  "koerpergewicht_anteil": 0.95,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 5.0,
+  "met": 4.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "schulter-endstellung": 3,
+   "ellbogen": 2,
+   "griff": 1,
+   "handgelenk-streckung": 1,
+   "pressatmung": 1,
+   "arm-stuetz": 2,
+   "knien": 2
+  },
+  "anpassungen": [],
+  "wger_id": 1372,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "dips-ringe",
+  "name": "Dips (Ringe)",
+  "kurzname": "Dips (Ringe)",
+  "name_en": "Ring Dips",
+  "aliases": [
+   "Ring Dips",
+   "Ringdips",
+   "Ring-Dips"
+  ],
+  "category": "brust",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "dips",
+  "variant_of": null,
+  "progression": {
+   "vorher": [
+    "dips-trizeps",
+    "ringe-stuetz"
+   ],
+   "nachher": []
+  },
+  "schwierigkeit": 8,
+  "equipment": [
+   [
+    "ringe"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": true,
+   "moebel_last": false
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "druecken-vertikal",
+  "bewegung": [
+   "schulter-extension",
+   "ellbogen-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "brust",
+    "trizeps"
+   ],
+   "secondary": [
+    "schulter-vorne"
+   ]
+  },
+  "koerpergewicht_anteil": 0.95,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 4.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "schulter-endstellung": 3,
+   "ellbogen": 2,
+   "griff": 2,
+   "handgelenk-streckung": 1,
+   "pressatmung": 1,
+   "arm-stuetz": 3,
+   "balance-sturz": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "medizinball-brustpass",
+  "name": "Brustpass (Medizinball)",
+  "kurzname": "Brustpass (Medizinball)",
+  "name_en": "Medicine Ball Chest Pass",
+  "aliases": [
+   "Medicine Ball Chest Pass",
+   "Medizinball-Pass"
+  ],
+  "category": "brust",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "brustpass",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "medizinball"
+   ],
+   [
+    "wand"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": false,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "druecken-horizontal",
+  "bewegung": [
+   "schulter-horiz-adduktion",
+   "ellbogen-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "brust",
+    "trizeps"
+   ],
+   "secondary": [
+    "schulter-vorne"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 1.0,
+  "met": 4.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "schulter-endstellung": 2,
+   "ellbogen": 1,
+   "handgelenk-streckung": 1,
+   "pressatmung": 1,
+   "fuss-belastung": 2,
+   "schulter-horizontal-adduktion": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ }
+]

@@ -1,0 +1,198 @@
+{
+  "id": "glute-bridge",
+  "name": "Glute Bridge (Beckenheben am Boden)",
+  "view": "side",
+  "props": [
+    {
+      "id": "boden",
+      "type": "floor"
+    },
+    {
+      "id": "matte",
+      "type": "mat",
+      "x": [
+        -95,
+        75
+      ]
+    }
+  ],
+  "keyframes": [
+    {
+      "name": "unten",
+      "pose": {
+        "root": [
+          0,
+          12
+        ],
+        "trunk": -90,
+        "hip_l": 50,
+        "knee_l": 100,
+        "ankle_l": 0,
+        "neck": 0
+      },
+      "abs": {
+        "uarm_l": 84,
+        "farm_l": 90,
+        "hand_l": 90
+      },
+      "fix": [
+        {
+          "point": "pelvis_back",
+          "at": [
+            null,
+            1.6
+          ]
+        },
+        {
+          "point": "shoulder_blade",
+          "at": [
+            -40,
+            1.6
+          ]
+        },
+        {
+          "point": "heel_l",
+          "at": [
+            50,
+            1.6
+          ]
+        },
+        {
+          "point": "ball_l",
+          "on": [
+            [
+              0,
+              1.6
+            ],
+            [
+              100,
+              1.6
+            ]
+          ]
+        },
+        {
+          "point": "palm_l",
+          "on": [
+            [
+              -100,
+              1.6
+            ],
+            [
+              100,
+              1.6
+            ]
+          ]
+        },
+        {
+          "point": "head_back",
+          "on": [
+            [
+              -150,
+              1.6
+            ],
+            [
+              0,
+              1.6
+            ]
+          ]
+        }
+      ],
+      "free": [
+        "root",
+        "trunk",
+        "spine",
+        "hip",
+        "knee",
+        "ankle",
+        "shoulder",
+        "wrist",
+        "neck"
+      ],
+      "hold": 0.3
+    },
+    {
+      "name": "oben",
+      "pose": {
+        "hip_l": -2,
+        "spine": 0
+      },
+      "fix": [
+        {
+          "point": "shoulder_blade",
+          "at": "keep"
+        },
+        {
+          "point": "heel_l",
+          "at": "keep"
+        },
+        {
+          "point": "ball_l",
+          "on": [
+            [
+              0,
+              1.6
+            ],
+            [
+              100,
+              1.6
+            ]
+          ]
+        },
+        {
+          "point": "palm_l",
+          "on": [
+            [
+              -100,
+              1.6
+            ],
+            [
+              100,
+              1.6
+            ]
+          ]
+        },
+        {
+          "point": "head_back",
+          "on": [
+            [
+              -150,
+              1.6
+            ],
+            [
+              0,
+              1.6
+            ]
+          ]
+        }
+      ],
+      "free": [
+        "root",
+        "trunk",
+        "spine",
+        "knee",
+        "ankle",
+        "shoulder",
+        "wrist",
+        "neck"
+      ],
+      "hold": 0.6
+    }
+  ],
+  "tempo": [
+    0.9,
+    1.2
+  ],
+  "hints": [
+    {
+      "type": "arrow",
+      "point": "root",
+      "from": 0,
+      "to": 1,
+      "offset": [
+        0,
+        -4
+      ],
+      "trim": 0.05
+    }
+  ]
+}

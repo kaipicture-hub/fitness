@@ -1,0 +1,5720 @@
+[
+ {
+  "id": "kh-schulterdruecken",
+  "name": "Schulterdrücken (Kurzhantel, sitzend)",
+  "kurzname": "Schulterdrücken (KH, sitz.)",
+  "name_en": "Seated Dumbbell Shoulder Press",
+  "aliases": [
+   "KH-Schulterdrücken",
+   "Dumbbell Shoulder Press",
+   "Shoulder Press"
+  ],
+  "category": "schultern",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "schulterdruecken",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "kurzhanteln"
+   ],
+   [
+    "schraegbank"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "druecken-vertikal",
+  "bewegung": [
+   "schulter-flexion",
+   "schulter-abduktion",
+   "ellbogen-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "schulter-vorne"
+   ],
+   "secondary": [
+    "schulter-seite",
+    "trizeps"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "pro-hand",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.0,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "schulter-ueberkopf": 3,
+   "pressatmung": 1,
+   "ellbogen": 1,
+   "handgelenk-streckung": 1,
+   "griff": 1,
+   "bauchdruck": 1,
+   "wirbelsaeule-axial": 1,
+   "wirbelsaeule-streckung": 1,
+   "fuss-belastung": 1
+  },
+  "anpassungen": [
+   {
+    "id": "neutral-ebene",
+    "text": "Neutraler Griff, Arme in der Schulterblattebene, oben nicht ganz durchstrecken.",
+    "aendert": {
+     "schulter-ueberkopf": 2
+    }
+   }
+  ],
+  "wger_id": 567,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kh-schulterdruecken-stehend",
+  "name": "Schulterdrücken (Kurzhantel, stehend)",
+  "kurzname": "Schulterdrücken (KH, steh.)",
+  "name_en": "Standing Dumbbell Shoulder Press",
+  "aliases": [
+   "Standing Dumbbell Press",
+   "KH-Schulterdrücken stehend"
+  ],
+  "category": "schultern",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "schulterdruecken",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "kurzhanteln"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "druecken-vertikal",
+  "bewegung": [
+   "schulter-flexion",
+   "schulter-abduktion",
+   "ellbogen-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "schulter-vorne"
+   ],
+   "secondary": [
+    "schulter-seite",
+    "trizeps",
+    "bauch-gerade"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "pro-hand",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.0,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "schulter-ueberkopf": 3,
+   "pressatmung": 1,
+   "ellbogen": 1,
+   "handgelenk-streckung": 1,
+   "griff": 1,
+   "bauchdruck": 1,
+   "wirbelsaeule-axial": 2,
+   "wirbelsaeule-streckung": 2,
+   "balance-sturz": 1,
+   "fuss-belastung": 2
+  },
+  "anpassungen": [
+   {
+    "id": "sitzend",
+    "text": "Sitzend mit Rückenlehne drücken.",
+    "aendert": {
+     "wirbelsaeule-axial": 1,
+     "wirbelsaeule-streckung": 1,
+     "fuss-belastung": 1
+    }
+   },
+   {
+    "id": "neutral-ebene",
+    "text": "Neutraler Griff, Arme in der Schulterblattebene.",
+    "aendert": {
+     "schulter-ueberkopf": 2
+    }
+   }
+  ],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kh-schulterdruecken-einarmig",
+  "name": "Schulterdrücken (Kurzhantel, einarmig)",
+  "kurzname": "Schulterdrücken (KH, 1-arm.)",
+  "name_en": "Single-Arm Dumbbell Shoulder Press",
+  "aliases": [
+   "Single-Arm Dumbbell Press",
+   "Einarmiges Schulterdrücken",
+   "Einarmiges Kurzhantel-Schulterdrücken"
+  ],
+  "category": "schultern",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "schulterdruecken",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "kurzhanteln"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "verbund",
+  "muster": "druecken-vertikal",
+  "bewegung": [
+   "schulter-flexion",
+   "schulter-abduktion",
+   "ellbogen-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "schulter-vorne"
+   ],
+   "secondary": [
+    "schulter-seite",
+    "trizeps",
+    "bauch-seitlich"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.0,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "schulter-ueberkopf": 3,
+   "pressatmung": 1,
+   "ellbogen": 1,
+   "handgelenk-streckung": 1,
+   "griff": 1,
+   "bauchdruck": 1,
+   "wirbelsaeule-axial": 2,
+   "wirbelsaeule-streckung": 2,
+   "balance-sturz": 1,
+   "fuss-belastung": 2
+  },
+  "anpassungen": [
+   {
+    "id": "sitzend",
+    "text": "Im Sitzen mit Rückenlehne ausführen.",
+    "aendert": {
+     "wirbelsaeule-axial": 1,
+     "balance-sturz": 0,
+     "fuss-belastung": 1,
+     "wirbelsaeule-streckung": 1
+    }
+   }
+  ],
+  "wger_id": 1968,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "arnold-press",
+  "name": "Arnold Press (Kurzhantel)",
+  "kurzname": "Arnold Press (Kurzhantel)",
+  "name_en": "Arnold Press",
+  "aliases": [
+   "Arnold-Drücken",
+   "Arnold Presses",
+   "Arnold Press"
+  ],
+  "category": "schultern",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "schulterdruecken",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 4,
+  "equipment": [
+   [
+    "kurzhanteln"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "druecken-vertikal",
+  "bewegung": [
+   "schulter-flexion",
+   "schulter-abduktion",
+   "ellbogen-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "schulter-vorne",
+    "schulter-seite"
+   ],
+   "secondary": [
+    "trizeps"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "pro-hand",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.0,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "schulter-ueberkopf": 3,
+   "pressatmung": 1,
+   "ellbogen": 2,
+   "handgelenk-streckung": 1,
+   "griff": 1,
+   "bauchdruck": 1,
+   "wirbelsaeule-axial": 2,
+   "wirbelsaeule-streckung": 2,
+   "balance-sturz": 1,
+   "fuss-belastung": 2
+  },
+  "anpassungen": [
+   {
+    "id": "sitzend",
+    "text": "Im Sitzen mit Rückenlehne ausführen.",
+    "aendert": {
+     "wirbelsaeule-axial": 1,
+     "balance-sturz": 0,
+     "fuss-belastung": 1,
+     "wirbelsaeule-streckung": 1
+    }
+   }
+  ],
+  "wger_id": 20,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kb-schulterdruecken",
+  "name": "Schulterdrücken (Kettlebell, einarmig)",
+  "kurzname": "Schulterdrücken (KB)",
+  "name_en": "Single-Arm Kettlebell Press",
+  "aliases": [
+   "Kettlebell Press",
+   "KB-Drücken",
+   "Einarmiges Kettlebell-Schulterdrücken"
+  ],
+  "category": "schultern",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "schulterdruecken",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "kettlebell"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "verbund",
+  "muster": "druecken-vertikal",
+  "bewegung": [
+   "schulter-flexion",
+   "schulter-abduktion",
+   "ellbogen-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "schulter-vorne"
+   ],
+   "secondary": [
+    "schulter-seite",
+    "trizeps",
+    "bauch-seitlich"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 4.0,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "schulter-ueberkopf": 3,
+   "pressatmung": 1,
+   "ellbogen": 1,
+   "handgelenk-streckung": 2,
+   "griff": 2,
+   "bauchdruck": 1,
+   "wirbelsaeule-axial": 2,
+   "wirbelsaeule-streckung": 2,
+   "balance-sturz": 1,
+   "fuss-belastung": 2
+  },
+  "anpassungen": [
+   {
+    "id": "sitzend",
+    "text": "Im Sitzen mit Rückenlehne ausführen.",
+    "aendert": {
+     "wirbelsaeule-axial": 1,
+     "balance-sturz": 0,
+     "fuss-belastung": 1,
+     "wirbelsaeule-streckung": 1
+    }
+   }
+  ],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kb-bottoms-up-press",
+  "name": "Bottoms-up-Press (Kettlebell)",
+  "kurzname": "Bottoms-up-Press (KB)",
+  "name_en": "Bottoms-Up Kettlebell Press",
+  "aliases": [
+   "Bottoms-Up Press",
+   "KB Bottoms Up",
+   "Bottoms-up-Kettlebell-Drücken"
+  ],
+  "category": "schultern",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "schulterdruecken",
+  "variant_of": "kb-schulterdruecken",
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 5,
+  "equipment": [
+   [
+    "kettlebell"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "verbund",
+  "muster": "druecken-vertikal",
+  "bewegung": [
+   "schulter-flexion",
+   "schulter-abduktion",
+   "ellbogen-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "schulter-vorne"
+   ],
+   "secondary": [
+    "schulter-seite",
+    "trizeps",
+    "unterarme"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 4.0,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "schulter-ueberkopf": 3,
+   "ellbogen": 1,
+   "handgelenk-streckung": 2,
+   "griff": 3,
+   "bauchdruck": 1,
+   "wirbelsaeule-axial": 1,
+   "wirbelsaeule-streckung": 1,
+   "balance-sturz": 2,
+   "fuss-belastung": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "lh-schulterdruecken",
+  "name": "Schulterdrücken (Langhantel, stehend)",
+  "kurzname": "Schulterdrücken (LH)",
+  "name_en": "Barbell Overhead Press",
+  "aliases": [
+   "Military Press",
+   "OHP",
+   "Overhead Press",
+   "Frontdrücken"
+  ],
+  "category": "schultern",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "schulterdruecken",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 4,
+  "equipment": [
+   [
+    "langhantel"
+   ],
+   [
+    "rack"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "druecken-vertikal",
+  "bewegung": [
+   "schulter-flexion",
+   "schulter-abduktion",
+   "ellbogen-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "schulter-vorne"
+   ],
+   "secondary": [
+    "schulter-seite",
+    "trizeps",
+    "bauch-gerade"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "stange+scheiben",
+  "stangengewicht_kg": 20,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "schulter-ueberkopf": 3,
+   "wirbelsaeule-axial": 3,
+   "wirbelsaeule-streckung": 2,
+   "pressatmung": 2,
+   "handgelenk-streckung": 2,
+   "ellbogen": 1,
+   "nacken": 1,
+   "balance-sturz": 1,
+   "bauchdruck": 2,
+   "fuss-belastung": 3
+  },
+  "anpassungen": [
+   {
+    "id": "sitzend",
+    "text": "Sitzend mit Rückenlehne drücken.",
+    "aendert": {
+     "wirbelsaeule-axial": 2,
+     "wirbelsaeule-streckung": 1,
+     "fuss-belastung": 1
+    }
+   },
+   {
+    "id": "schulterblattebene",
+    "text": "Ellbogen leicht vor dem Körper (Schulterblattebene), nicht hinter den Kopf.",
+    "aendert": {
+     "schulter-ueberkopf": 2
+    }
+   }
+  ],
+  "wger_id": 1893,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "lh-schulterdruecken-sitzend",
+  "name": "Schulterdrücken (Langhantel, sitzend)",
+  "kurzname": "Schulterdrücken (LH, sitz.)",
+  "name_en": "Seated Barbell Overhead Press",
+  "aliases": [
+   "Seated Barbell Press",
+   "LH-Schulterdrücken sitzend",
+   "Sitzendes Langhantel-Schulterdrücken"
+  ],
+  "category": "schultern",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "schulterdruecken",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 4,
+  "equipment": [
+   [
+    "langhantel"
+   ],
+   [
+    "schraegbank"
+   ],
+   [
+    "rack"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "druecken-vertikal",
+  "bewegung": [
+   "schulter-flexion",
+   "schulter-abduktion",
+   "ellbogen-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "schulter-vorne"
+   ],
+   "secondary": [
+    "schulter-seite",
+    "trizeps"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "stange+scheiben",
+  "stangengewicht_kg": 20,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "schulter-ueberkopf": 3,
+   "wirbelsaeule-axial": 2,
+   "wirbelsaeule-streckung": 1,
+   "pressatmung": 2,
+   "handgelenk-streckung": 2,
+   "ellbogen": 1,
+   "nacken": 1,
+   "bauchdruck": 2,
+   "fuss-belastung": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "z-press",
+  "name": "Z-Press (Langhantel)",
+  "kurzname": "Z-Press (Langhantel)",
+  "name_en": "Barbell Z Press",
+  "aliases": [
+   "Z Press",
+   "Schulterdrücken am Boden sitzend"
+  ],
+  "category": "schultern",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "schulterdruecken",
+  "variant_of": "lh-schulterdruecken",
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 7,
+  "equipment": [
+   [
+    "langhantel"
+   ],
+   [
+    "rack"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "druecken-vertikal",
+  "bewegung": [
+   "schulter-flexion",
+   "schulter-abduktion",
+   "ellbogen-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "schulter-vorne"
+   ],
+   "secondary": [
+    "schulter-seite",
+    "trizeps",
+    "bauch-gerade"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "stange+scheiben",
+  "stangengewicht_kg": 20,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "schulter-ueberkopf": 3,
+   "wirbelsaeule-axial": 2,
+   "wirbelsaeule-streckung": 2,
+   "pressatmung": 2,
+   "handgelenk-streckung": 2,
+   "ellbogen": 1,
+   "nacken": 1,
+   "bauchdruck": 2,
+   "balance-sturz": 1,
+   "boden-lagewechsel": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "mp-schulterdruecken",
+  "name": "Schulterdrücken (Multipresse)",
+  "kurzname": "Schulterdrücken (MP)",
+  "name_en": "Smith Machine Shoulder Press",
+  "aliases": [
+   "Smith Machine Shoulder Press",
+   "Frontdrücken Multipresse",
+   "Schulterdrücken an der Multipresse"
+  ],
+  "category": "schultern",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "schulterdruecken",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "multipresse"
+   ],
+   [
+    "schraegbank"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "druecken-vertikal",
+  "bewegung": [
+   "schulter-flexion",
+   "schulter-abduktion",
+   "ellbogen-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "schulter-vorne"
+   ],
+   "secondary": [
+    "schulter-seite",
+    "trizeps"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "stange+scheiben",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "schulter-ueberkopf": 3,
+   "wirbelsaeule-axial": 2,
+   "wirbelsaeule-streckung": 1,
+   "pressatmung": 2,
+   "handgelenk-streckung": 2,
+   "ellbogen": 1,
+   "nacken": 1,
+   "bauchdruck": 1,
+   "fuss-belastung": 1
+  },
+  "anpassungen": [],
+  "wger_id": 569,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "schulterpresse-maschine",
+  "name": "Schulterpresse (Maschine)",
+  "kurzname": "Schulterpresse (Maschine)",
+  "name_en": "Machine Shoulder Press",
+  "aliases": [
+   "Shoulder Press Machine",
+   "Schultermaschine"
+  ],
+  "category": "schultern",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "schulterdruecken",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "schulterpresse-maschine"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "druecken-vertikal",
+  "bewegung": [
+   "schulter-flexion",
+   "schulter-abduktion",
+   "ellbogen-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "schulter-vorne"
+   ],
+   "secondary": [
+    "schulter-seite",
+    "trizeps"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 5.0,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "schulter-ueberkopf": 3,
+   "wirbelsaeule-axial": 1,
+   "wirbelsaeule-streckung": 1,
+   "pressatmung": 1,
+   "handgelenk-streckung": 1,
+   "ellbogen": 1,
+   "griff": 1,
+   "bauchdruck": 1,
+   "fuss-belastung": 1
+  },
+  "anpassungen": [],
+  "wger_id": 543,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "band-schulterdruecken",
+  "name": "Schulterdrücken (Band)",
+  "kurzname": "Schulterdrücken (Band)",
+  "name_en": "Band Overhead Press",
+  "aliases": [
+   "Band Overhead Press",
+   "Band-Schulterdrücken",
+   "Schulterdrücken mit Widerstandsband"
+  ],
+  "category": "schultern",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "schulterdruecken",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "band-tube",
+    "band-loop"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": true,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "druecken-vertikal",
+  "bewegung": [
+   "schulter-flexion",
+   "schulter-abduktion",
+   "ellbogen-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "schulter-vorne"
+   ],
+   "secondary": [
+    "schulter-seite",
+    "trizeps"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "schulter-ueberkopf": 2,
+   "wirbelsaeule-axial": 1,
+   "wirbelsaeule-streckung": 1,
+   "handgelenk-streckung": 1,
+   "ellbogen": 1,
+   "griff": 1,
+   "fuss-belastung": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "landmine-press",
+  "name": "Landmine Press (einarmig)",
+  "kurzname": "Landmine Press (einarmig)",
+  "name_en": "Single-Arm Landmine Press",
+  "aliases": [
+   "Einarmiger Landmine-Press",
+   "Landmine Presses"
+  ],
+  "category": "schultern",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "landmine-press",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "landmine"
+   ],
+   [
+    "langhantel"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "verbund",
+  "muster": "druecken-vertikal",
+  "bewegung": [
+   "schulter-flexion",
+   "ellbogen-streckung",
+   "scapula-protraktion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "schulter-vorne"
+   ],
+   "secondary": [
+    "brust",
+    "trizeps",
+    "bauch-seitlich"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "scheiben-einseitig",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "schulter-ueberkopf": 2,
+   "wirbelsaeule-axial": 1,
+   "wirbelsaeule-streckung": 1,
+   "handgelenk-streckung": 1,
+   "ellbogen": 1,
+   "griff": 1,
+   "pressatmung": 1,
+   "bauchdruck": 1,
+   "fuss-belastung": 2,
+   "balance-sturz": 1
+  },
+  "anpassungen": [],
+  "wger_id": 346,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "landmine-press-kniend",
+  "name": "Landmine Press (halbkniend)",
+  "kurzname": "Landmine Press (halbkniend)",
+  "name_en": "Half-Kneeling Landmine Press",
+  "aliases": [
+   "Half-Kneeling Landmine Press",
+   "Halbkniende Landmine-Press"
+  ],
+  "category": "schultern",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "landmine-press",
+  "variant_of": "landmine-press",
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "landmine"
+   ],
+   [
+    "langhantel"
+   ]
+  ],
+  "equipment_optional": [
+   "kniepolster"
+  ],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "verbund",
+  "muster": "druecken-vertikal",
+  "bewegung": [
+   "schulter-flexion",
+   "ellbogen-streckung",
+   "scapula-protraktion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "schulter-vorne"
+   ],
+   "secondary": [
+    "brust",
+    "trizeps",
+    "saegemuskel",
+    "bauch-seitlich"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "scheiben-einseitig",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "schulter-ueberkopf": 2,
+   "wirbelsaeule-axial": 1,
+   "wirbelsaeule-streckung": 1,
+   "handgelenk-streckung": 1,
+   "ellbogen": 1,
+   "griff": 1,
+   "pressatmung": 1,
+   "bauchdruck": 1,
+   "knien": 2,
+   "zehen-streckung": 2,
+   "sprunggelenk-beugung": 1,
+   "fuss-belastung": 2,
+   "balance-sturz": 1,
+   "boden-lagewechsel": 1
+  },
+  "anpassungen": [
+   {
+    "id": "polster",
+    "text": "Dickes Polster oder Matte unter die Knie legen.",
+    "aendert": {
+     "knien": 1
+    }
+   }
+  ],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "push-press",
+  "name": "Push Press (Langhantel)",
+  "kurzname": "Push Press (Langhantel)",
+  "name_en": "Push Press",
+  "aliases": [
+   "Push Presses",
+   "Schwungdrücken",
+   "Push Press"
+  ],
+  "category": "schultern",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "push-press",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 5,
+  "equipment": [
+   [
+    "langhantel"
+   ],
+   [
+    "rack"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "druecken-vertikal",
+  "bewegung": [
+   "schulter-flexion",
+   "ellbogen-streckung",
+   "knie-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "schulter-vorne"
+   ],
+   "secondary": [
+    "schulter-seite",
+    "trizeps",
+    "quadrizeps",
+    "gesaess"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "stange+scheiben",
+  "stangengewicht_kg": 20,
+  "gewicht_schritt_kg": 2.5,
+  "met": 5.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "schulter-ueberkopf": 3,
+   "wirbelsaeule-axial": 3,
+   "wirbelsaeule-streckung": 2,
+   "pressatmung": 2,
+   "handgelenk-streckung": 2,
+   "ellbogen": 1,
+   "nacken": 1,
+   "balance-sturz": 1,
+   "bauchdruck": 2,
+   "fuss-belastung": 3,
+   "knie-last": 2,
+   "stoss": 1,
+   "sprunggelenk-streckung": 1
+  },
+  "anpassungen": [
+   {
+    "id": "strikt",
+    "text": "Ohne Beinschwung strikt drücken.",
+    "aendert": {
+     "knie-last": 0,
+     "stoss": 0
+    }
+   }
+  ],
+  "wger_id": 478,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kh-push-press",
+  "name": "Push Press (Kurzhantel)",
+  "kurzname": "Push Press (Kurzhantel)",
+  "name_en": "Dumbbell Push Press",
+  "aliases": [
+   "Dumbbell Push Press",
+   "KH-Push-Press",
+   "Kurzhantel-Push-Press"
+  ],
+  "category": "schultern",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "push-press",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 4,
+  "equipment": [
+   [
+    "kurzhanteln"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "druecken-vertikal",
+  "bewegung": [
+   "schulter-flexion",
+   "ellbogen-streckung",
+   "knie-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "schulter-vorne"
+   ],
+   "secondary": [
+    "trizeps",
+    "quadrizeps",
+    "gesaess"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "pro-hand",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.0,
+  "met": 5.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "schulter-ueberkopf": 3,
+   "wirbelsaeule-axial": 2,
+   "wirbelsaeule-streckung": 2,
+   "pressatmung": 1,
+   "handgelenk-streckung": 1,
+   "ellbogen": 1,
+   "griff": 1,
+   "balance-sturz": 1,
+   "bauchdruck": 1,
+   "fuss-belastung": 3,
+   "knie-last": 1,
+   "stoss": 1,
+   "sprunggelenk-streckung": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kb-push-press",
+  "name": "Push Press (Kettlebell)",
+  "kurzname": "Push Press (Kettlebell)",
+  "name_en": "Kettlebell Push Press",
+  "aliases": [
+   "Kettlebell Push Press",
+   "KB-Push-Press",
+   "Kettlebell-Push-Press"
+  ],
+  "category": "schultern",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "push-press",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 4,
+  "equipment": [
+   [
+    "kettlebell"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "verbund",
+  "muster": "druecken-vertikal",
+  "bewegung": [
+   "schulter-flexion",
+   "ellbogen-streckung",
+   "knie-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "schulter-vorne"
+   ],
+   "secondary": [
+    "trizeps",
+    "quadrizeps",
+    "gesaess"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 4.0,
+  "met": 5.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "schulter-ueberkopf": 3,
+   "wirbelsaeule-axial": 2,
+   "wirbelsaeule-streckung": 2,
+   "pressatmung": 1,
+   "handgelenk-streckung": 2,
+   "ellbogen": 1,
+   "griff": 2,
+   "balance-sturz": 1,
+   "bauchdruck": 1,
+   "fuss-belastung": 3,
+   "knie-last": 1,
+   "stoss": 1,
+   "sprunggelenk-streckung": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "pike-liegestuetz",
+  "name": "Pike-Liegestütz",
+  "kurzname": "Pike-Liegestütz",
+  "name_en": "Pike Push-Up",
+  "aliases": [
+   "Pike Push-up",
+   "Hecht-Liegestütz",
+   "Pike Pushups"
+  ],
+  "category": "schultern",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "pike-liegestuetz",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": [
+    "pike-liegestuetz-erhoeht"
+   ]
+  },
+  "schwierigkeit": 4,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "druecken-vertikal",
+  "bewegung": [
+   "schulter-flexion",
+   "ellbogen-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "schulter-vorne"
+   ],
+   "secondary": [
+    "trizeps",
+    "schulter-seite"
+   ]
+  },
+  "koerpergewicht_anteil": 0.75,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 4.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "schulter-ueberkopf": 3,
+   "arm-stuetz": 3,
+   "handgelenk-streckung": 2,
+   "ellbogen": 1,
+   "nacken": 1,
+   "wirbelsaeule-streckung": 1,
+   "hueft-beugung-tief": 2,
+   "sprunggelenk-beugung": 1,
+   "pressatmung": 1,
+   "bauchdruck": 1,
+   "zehen-streckung": 1,
+   "boden-lagewechsel": 1,
+   "kopf-tief": 2
+  },
+  "anpassungen": [
+   {
+    "id": "kopf",
+    "text": "Hüfte nur leicht anheben, Kopf bleibt auf Rumpfhöhe.",
+    "aendert": {
+     "kopf-tief": 1
+    }
+   }
+  ],
+  "wger_id": 454,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "pike-liegestuetz-erhoeht",
+  "name": "Pike-Liegestütz (Füße erhöht)",
+  "kurzname": "Pike-Liegestütz (erhöht)",
+  "name_en": "Elevated Pike Push-Up",
+  "aliases": [
+   "Elevated Pike Push-up",
+   "Box Pike Push-up",
+   "Pike-Liegestütz mit erhöhten Füßen"
+  ],
+  "category": "schultern",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "pike-liegestuetz",
+  "variant_of": null,
+  "progression": {
+   "vorher": [
+    "pike-liegestuetz"
+   ],
+   "nachher": [
+    "handstand-liegestuetz"
+   ]
+  },
+  "schwierigkeit": 5,
+  "equipment": [
+   [
+    "hantelbank",
+    "stuhl",
+    "step-box",
+    "treppe"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": true
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "druecken-vertikal",
+  "bewegung": [
+   "schulter-flexion",
+   "ellbogen-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "schulter-vorne"
+   ],
+   "secondary": [
+    "trizeps",
+    "schulter-seite"
+   ]
+  },
+  "koerpergewicht_anteil": 0.85,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 4.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "schulter-ueberkopf": 3,
+   "arm-stuetz": 3,
+   "handgelenk-streckung": 2,
+   "ellbogen": 1,
+   "nacken": 2,
+   "wirbelsaeule-streckung": 1,
+   "hueft-beugung-tief": 2,
+   "sprunggelenk-beugung": 1,
+   "pressatmung": 2,
+   "bauchdruck": 1,
+   "zehen-streckung": 1,
+   "boden-lagewechsel": 1,
+   "kopf-tief": 3,
+   "wirbelsaeule-axial": 1,
+   "balance-sturz": 1
+  },
+  "anpassungen": [],
+  "wger_id": 2621,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "handstand-liegestuetz",
+  "name": "Handstand-Liegestütz (Wand)",
+  "kurzname": "Handstand-Liegestütz (Wand)",
+  "name_en": "Wall Handstand Push-Up",
+  "aliases": [
+   "HSPU",
+   "Wall Handstand Push-up",
+   "Handstand Push-up",
+   "Handstand-Liegestütz an der Wand"
+  ],
+  "category": "schultern",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "pike-liegestuetz",
+  "variant_of": null,
+  "progression": {
+   "vorher": [
+    "pike-liegestuetz-erhoeht"
+   ],
+   "nachher": [
+    "handstand-liegestuetz-frei"
+   ]
+  },
+  "schwierigkeit": 8,
+  "equipment": [
+   [
+    "wand"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "druecken-vertikal",
+  "bewegung": [
+   "schulter-flexion",
+   "ellbogen-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "schulter-vorne"
+   ],
+   "secondary": [
+    "trizeps",
+    "schulter-seite",
+    "nacken-trapez"
+   ]
+  },
+  "koerpergewicht_anteil": 0.95,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 4.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "kopf-tief": 3,
+   "schulter-ueberkopf": 3,
+   "handgelenk-streckung": 3,
+   "nacken": 3,
+   "balance-sturz": 3,
+   "wirbelsaeule-axial": 2,
+   "wirbelsaeule-streckung": 2,
+   "pressatmung": 2,
+   "ellbogen": 1,
+   "arm-stuetz": 3
+  },
+  "anpassungen": [],
+  "wger_id": 282,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "handstand-liegestuetz-frei",
+  "name": "Handstand-Liegestütz (frei)",
+  "kurzname": "Handstand-Liegestütz (frei)",
+  "name_en": "Freestanding Handstand Push-Up",
+  "aliases": [
+   "Freestanding HSPU",
+   "Freier Handstand-Liegestütz",
+   "Freistehender Handstand-Liegestütz"
+  ],
+  "category": "schultern",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "pike-liegestuetz",
+  "variant_of": null,
+  "progression": {
+   "vorher": [
+    "handstand-liegestuetz"
+   ],
+   "nachher": []
+  },
+  "schwierigkeit": 10,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "druecken-vertikal",
+  "bewegung": [
+   "schulter-flexion",
+   "ellbogen-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "schulter-vorne",
+    "trizeps"
+   ],
+   "secondary": [
+    "schulter-seite",
+    "bauch-gerade"
+   ]
+  },
+  "koerpergewicht_anteil": 0.95,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 4.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "kopf-tief": 3,
+   "schulter-ueberkopf": 3,
+   "handgelenk-streckung": 3,
+   "nacken": 3,
+   "balance-sturz": 3,
+   "wirbelsaeule-axial": 2,
+   "wirbelsaeule-streckung": 2,
+   "pressatmung": 2,
+   "ellbogen": 1,
+   "arm-stuetz": 3
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "handstand-wand",
+  "name": "Handstand (Wand, Rücken zur Wand)",
+  "kurzname": "Handstand (Wand)",
+  "name_en": "Wall Handstand Hold",
+  "aliases": [
+   "Wall Handstand",
+   "Handstand an der Wand"
+  ],
+  "category": "schultern",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "handstand",
+  "variant_of": null,
+  "progression": {
+   "vorher": [
+    "kraehe"
+   ],
+   "nachher": [
+    "handstand-wand-brust"
+   ]
+  },
+  "schwierigkeit": 5,
+  "equipment": [
+   [
+    "wand"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "druecken-vertikal",
+  "bewegung": [
+   "schulter-flexion",
+   "scapula-elevation"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "schulter-vorne"
+   ],
+   "secondary": [
+    "trizeps",
+    "bauch-gerade",
+    "nacken-trapez"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 3.5,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "schulter-ueberkopf": 3,
+   "handgelenk-streckung": 3,
+   "kopf-tief": 3,
+   "arm-stuetz": 3,
+   "ellbogen": 1,
+   "nacken": 1,
+   "wirbelsaeule-axial": 2,
+   "pressatmung": 2,
+   "bauchdruck": 1,
+   "boden-lagewechsel": 1,
+   "wirbelsaeule-streckung": 2,
+   "balance-sturz": 1
+  },
+  "anpassungen": [
+   {
+    "id": "pike",
+    "text": "Als Pike-Stand mit Füßen am Boden oder auf einer Erhöhung.",
+    "aendert": {
+     "kopf-tief": 2,
+     "handgelenk-streckung": 2
+    }
+   }
+  ],
+  "wger_id": 711,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "handstand-wand-brust",
+  "name": "Handstand (Wand, Bauch zur Wand)",
+  "kurzname": "Handstand (Bauch zur Wand)",
+  "name_en": "Chest-to-Wall Handstand",
+  "aliases": [
+   "Chest-to-Wall Handstand",
+   "Wall Walk Handstand",
+   "Handstand mit Bauch zur Wand"
+  ],
+  "category": "schultern",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "handstand",
+  "variant_of": "handstand-wand",
+  "progression": {
+   "vorher": [
+    "handstand-wand"
+   ],
+   "nachher": [
+    "handstand-frei"
+   ]
+  },
+  "schwierigkeit": 5,
+  "equipment": [
+   [
+    "wand"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "druecken-vertikal",
+  "bewegung": [
+   "schulter-flexion",
+   "scapula-elevation"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "schulter-vorne"
+   ],
+   "secondary": [
+    "trizeps",
+    "bauch-gerade",
+    "unterarme"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 3.5,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "schulter-ueberkopf": 3,
+   "handgelenk-streckung": 3,
+   "kopf-tief": 3,
+   "arm-stuetz": 3,
+   "ellbogen": 1,
+   "nacken": 1,
+   "wirbelsaeule-axial": 2,
+   "pressatmung": 2,
+   "bauchdruck": 1,
+   "boden-lagewechsel": 2,
+   "wirbelsaeule-streckung": 1,
+   "balance-sturz": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "handstand-frei",
+  "name": "Handstand (frei)",
+  "kurzname": "Handstand (frei)",
+  "name_en": "Freestanding Handstand",
+  "aliases": [
+   "Freestanding Handstand",
+   "Freier Handstand"
+  ],
+  "category": "schultern",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "handstand",
+  "variant_of": null,
+  "progression": {
+   "vorher": [
+    "handstand-wand-brust"
+   ],
+   "nachher": []
+  },
+  "schwierigkeit": 8,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "druecken-vertikal",
+  "bewegung": [
+   "schulter-flexion",
+   "scapula-elevation"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "schulter-vorne"
+   ],
+   "secondary": [
+    "trizeps",
+    "bauch-gerade",
+    "unterarme"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 3.5,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "schulter-ueberkopf": 3,
+   "handgelenk-streckung": 3,
+   "kopf-tief": 3,
+   "arm-stuetz": 3,
+   "ellbogen": 1,
+   "nacken": 1,
+   "wirbelsaeule-axial": 2,
+   "pressatmung": 2,
+   "bauchdruck": 1,
+   "boden-lagewechsel": 1,
+   "wirbelsaeule-streckung": 2,
+   "balance-sturz": 3
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "planche-lean",
+  "name": "Planche Lean",
+  "kurzname": "Planche Lean",
+  "name_en": "Planche Lean",
+  "aliases": [
+   "Planche-Vorlehne",
+   "Planche Leans"
+  ],
+  "category": "schultern",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "planche",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": [
+    "liegestuetz-pseudo-planche"
+   ]
+  },
+  "schwierigkeit": 5,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "druecken-horizontal",
+  "bewegung": [
+   "schulter-flexion",
+   "scapula-protraktion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "schulter-vorne"
+   ],
+   "secondary": [
+    "brust",
+    "trizeps",
+    "bauch-gerade",
+    "unterarme"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 4.0,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "arm-stuetz": 3,
+   "handgelenk-streckung": 3,
+   "ellbogen": 2,
+   "bauchdruck": 2,
+   "pressatmung": 2,
+   "nacken": 1,
+   "wirbelsaeule-streckung": 1,
+   "zehen-streckung": 1,
+   "balance-sturz": 1,
+   "boden-lagewechsel": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "planche-gehockt",
+  "name": "Planche (gehockt)",
+  "kurzname": "Planche (gehockt)",
+  "name_en": "Tuck Planche",
+  "aliases": [
+   "Tuck Planche",
+   "Planche Tuck"
+  ],
+  "category": "schultern",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "planche",
+  "variant_of": null,
+  "progression": {
+   "vorher": [
+    "liegestuetz-pseudo-planche"
+   ],
+   "nachher": []
+  },
+  "schwierigkeit": 9,
+  "equipment": [
+   [
+    "paralletten"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "druecken-horizontal",
+  "bewegung": [
+   "schulter-flexion",
+   "scapula-protraktion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "schulter-vorne"
+   ],
+   "secondary": [
+    "brust",
+    "trizeps",
+    "bauch-gerade"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 4.0,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "arm-stuetz": 3,
+   "handgelenk-streckung": 2,
+   "ellbogen": 2,
+   "bauchdruck": 2,
+   "pressatmung": 2,
+   "nacken": 1,
+   "wirbelsaeule-beugung": 1,
+   "balance-sturz": 2,
+   "boden-lagewechsel": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kraehe",
+  "name": "Krähe",
+  "kurzname": "Krähe",
+  "name_en": "Crow Pose",
+  "aliases": [
+   "Crow Pose",
+   "Bakasana",
+   "Frog Stand"
+  ],
+  "category": "schultern",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "kraehe",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": [
+    "handstand-wand"
+   ]
+  },
+  "schwierigkeit": 4,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "rumpf-stabil",
+  "bewegung": [
+   "schulter-flexion",
+   "hueft-beugung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "schulter-vorne",
+    "bauch-gerade"
+   ],
+   "secondary": [
+    "trizeps",
+    "unterarme"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 3.0,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "arm-stuetz": 3,
+   "handgelenk-streckung": 3,
+   "ellbogen": 1,
+   "balance-sturz": 3,
+   "hueft-beugung-tief": 3,
+   "knie-beugung-tief": 3,
+   "sprunggelenk-streckung": 2,
+   "nacken": 1,
+   "wirbelsaeule-beugung": 1,
+   "kopf-tief": 1,
+   "pressatmung": 1,
+   "bauchdruck": 1,
+   "boden-lagewechsel": 1,
+   "sprunggelenk-beugung": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kh-seitheben",
+  "name": "Seitheben (Kurzhantel)",
+  "kurzname": "Seitheben (Kurzhantel)",
+  "name_en": "Dumbbell Lateral Raise",
+  "aliases": [
+   "Seitheben",
+   "Lateral Raise",
+   "Lateral Raises",
+   "Side Raises",
+   "Seitheben mit Kurzhanteln"
+  ],
+  "category": "schultern",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "seitheben",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "kurzhanteln"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "schulter-abduktion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "schulter-seite"
+   ],
+   "secondary": [
+    "schulter-vorne",
+    "nacken-trapez"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "pro-hand",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.0,
+  "met": 3.0,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "schulter-ueberkopf": 1,
+   "wirbelsaeule-axial": 1,
+   "griff": 1,
+   "fuss-belastung": 2,
+   "schulter-innenrotation-last": 1
+  },
+  "anpassungen": [
+   {
+    "id": "schulterhoehe",
+    "text": "Nur bis knapp unter Schulterhöhe heben.",
+    "aendert": {
+     "schulter-ueberkopf": 0
+    }
+   }
+  ],
+  "wger_id": 348,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kh-seitheben-sitzend",
+  "name": "Seitheben (Kurzhantel, sitzend)",
+  "kurzname": "Seitheben (KH, sitzend)",
+  "name_en": "Seated Dumbbell Lateral Raise",
+  "aliases": [
+   "Seated Lateral Raise",
+   "Sitzendes Seitheben"
+  ],
+  "category": "schultern",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "seitheben",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "kurzhanteln"
+   ],
+   [
+    "hantelbank",
+    "stuhl",
+    "step-box"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "schulter-abduktion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "schulter-seite"
+   ],
+   "secondary": [
+    "schulter-vorne"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "pro-hand",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.0,
+  "met": 3.0,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "schulter-ueberkopf": 1,
+   "wirbelsaeule-axial": 1,
+   "griff": 1,
+   "fuss-belastung": 1,
+   "schulter-innenrotation-last": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kh-seitheben-weggelehnt",
+  "name": "Seitheben (Kurzhantel, weggelehnt)",
+  "kurzname": "Seitheben (KH, weggelehnt)",
+  "name_en": "Lean-Away Dumbbell Lateral Raise",
+  "aliases": [
+   "Lean-Away Lateral Raise",
+   "Seitheben einarmig weggelehnt",
+   "Seitheben einarmig, seitlich weggelehnt"
+  ],
+  "category": "schultern",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "seitheben",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "kurzhanteln"
+   ],
+   [
+    "tuer",
+    "rack",
+    "wand"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "schulter-abduktion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "schulter-seite"
+   ],
+   "secondary": [
+    "schulter-vorne"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.0,
+  "met": 3.0,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "schulter-ueberkopf": 1,
+   "wirbelsaeule-axial": 1,
+   "griff": 1,
+   "fuss-belastung": 2,
+   "schulter-innenrotation-last": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kabel-seitheben",
+  "name": "Seitheben (Kabel, einarmig)",
+  "kurzname": "Seitheben (Kabel, einarmig)",
+  "name_en": "Single-Arm Cable Lateral Raise",
+  "aliases": [
+   "Cable Lateral Raise",
+   "Kabel-Seitheben",
+   "Einarmiges Seitheben am Kabel"
+  ],
+  "category": "schultern",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "seitheben",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "kabelzug"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "schulter-abduktion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": "einzelgriff",
+  "muscles_hint": {
+   "primary": [
+    "schulter-seite"
+   ],
+   "secondary": [
+    "schulter-vorne"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.0,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "schulter-ueberkopf": 1,
+   "wirbelsaeule-axial": 1,
+   "griff": 1,
+   "fuss-belastung": 2,
+   "schulter-innenrotation-last": 1
+  },
+  "anpassungen": [],
+  "wger_id": 1378,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "seitheben-maschine",
+  "name": "Seitheben (Maschine)",
+  "kurzname": "Seitheben (Maschine)",
+  "name_en": "Machine Lateral Raise",
+  "aliases": [
+   "Lateral Raise Machine",
+   "Seitheben-Maschine",
+   "Seitheben an der Maschine"
+  ],
+  "category": "schultern",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "seitheben",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "seitheben-maschine"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "schulter-abduktion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "schulter-seite"
+   ],
+   "secondary": [
+    "schulter-vorne"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 5.0,
+  "met": 3.0,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "schulter-ueberkopf": 1,
+   "griff": 1,
+   "fuss-belastung": 1,
+   "schulter-innenrotation-last": 1
+  },
+  "anpassungen": [],
+  "wger_id": 1744,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "band-seitheben",
+  "name": "Seitheben (Band)",
+  "kurzname": "Seitheben (Band)",
+  "name_en": "Band Lateral Raise",
+  "aliases": [
+   "Band Lateral Raise",
+   "Band-Seitheben",
+   "Seitheben mit Widerstandsband"
+  ],
+  "category": "schultern",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "seitheben",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "band-tube",
+    "band-loop"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": true,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "schulter-abduktion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "schulter-seite"
+   ],
+   "secondary": [
+    "schulter-vorne"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 3.0,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "schulter-ueberkopf": 1,
+   "wirbelsaeule-axial": 1,
+   "griff": 1,
+   "fuss-belastung": 2,
+   "schulter-innenrotation-last": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "seitheben-isometrisch-wand",
+  "name": "Seitheben (isometrisch, Wand)",
+  "kurzname": "Seitheben (isometr., Wand)",
+  "name_en": "Isometric Wall Lateral Raise",
+  "aliases": [
+   "Isometric Lateral Raise",
+   "Wand-Seitheben",
+   "Isometrisches Seitheben gegen die Wand"
+  ],
+  "category": "schultern",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "seitheben",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "wand"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "schulter-abduktion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "schulter-seite"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 3.0,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "schulter-ueberkopf": 1,
+   "fuss-belastung": 2,
+   "schulter-innenrotation-last": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kh-lu-heben",
+  "name": "Lu Raise (Kurzhantel)",
+  "kurzname": "Lu Raise (Kurzhantel)",
+  "name_en": "Lu Raise",
+  "aliases": [
+   "Lu Raises",
+   "Lu-Heben",
+   "Lu Raise"
+  ],
+  "category": "schultern",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "seitheben",
+  "variant_of": "kh-seitheben",
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "kurzhanteln"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "schulter-abduktion",
+   "schulter-flexion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "schulter-seite",
+    "schulter-vorne"
+   ],
+   "secondary": [
+    "nacken-trapez"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "pro-hand",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.0,
+  "met": 3.0,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "schulter-ueberkopf": 3,
+   "wirbelsaeule-axial": 1,
+   "griff": 1,
+   "fuss-belastung": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kh-scaption",
+  "name": "Scaption (Kurzhantel)",
+  "kurzname": "Scaption (Kurzhantel)",
+  "name_en": "Dumbbell Scaption",
+  "aliases": [
+   "Heben in der Schulterblattebene",
+   "Y-Heben stehend",
+   "Scaption Raise",
+   "Full Can",
+   "Scaption"
+  ],
+  "category": "schultern",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "seitheben",
+  "variant_of": "kh-seitheben",
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "kurzhanteln"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "schulter-abduktion",
+   "schulter-flexion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "schulter-vorne",
+    "schulter-seite"
+   ],
+   "secondary": [
+    "oberer-ruecken",
+    "saegemuskel"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "pro-hand",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.0,
+  "met": 3.0,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "schulter-ueberkopf": 2,
+   "wirbelsaeule-axial": 1,
+   "griff": 1,
+   "fuss-belastung": 2
+  },
+  "anpassungen": [],
+  "wger_id": 1602,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kh-frontheben",
+  "name": "Frontheben (Kurzhantel)",
+  "kurzname": "Frontheben (Kurzhantel)",
+  "name_en": "Dumbbell Front Raise",
+  "aliases": [
+   "Front Raise",
+   "Front Raises",
+   "Frontheben KH",
+   "Frontheben mit Kurzhanteln"
+  ],
+  "category": "schultern",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "frontheben",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "kurzhanteln"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "schulter-flexion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "schulter-vorne"
+   ],
+   "secondary": [
+    "schulter-seite",
+    "brust"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "pro-hand",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.0,
+  "met": 3.0,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "schulter-ueberkopf": 1,
+   "wirbelsaeule-axial": 1,
+   "griff": 1,
+   "fuss-belastung": 2,
+   "schulter-innenrotation-last": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kabel-frontheben",
+  "name": "Frontheben (Kabel)",
+  "kurzname": "Frontheben (Kabel)",
+  "name_en": "Cable Front Raise",
+  "aliases": [
+   "Cable Front Raise",
+   "Kabel-Frontheben",
+   "Frontheben am Kabel"
+  ],
+  "category": "schultern",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "frontheben",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "kabelzug"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "schulter-flexion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": "stange",
+  "muscles_hint": {
+   "primary": [
+    "schulter-vorne"
+   ],
+   "secondary": [
+    "schulter-seite"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.0,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "schulter-ueberkopf": 1,
+   "wirbelsaeule-axial": 1,
+   "griff": 1,
+   "fuss-belastung": 2,
+   "schulter-innenrotation-last": 1
+  },
+  "anpassungen": [],
+  "wger_id": 1731,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "band-frontheben",
+  "name": "Frontheben (Band)",
+  "kurzname": "Frontheben (Band)",
+  "name_en": "Band Front Raise",
+  "aliases": [
+   "Band Front Raise",
+   "Band-Frontheben",
+   "Frontheben mit Widerstandsband"
+  ],
+  "category": "schultern",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "frontheben",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "band-tube",
+    "band-loop"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": true,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "schulter-flexion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "schulter-vorne"
+   ],
+   "secondary": [
+    "schulter-seite"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 3.0,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "schulter-ueberkopf": 1,
+   "wirbelsaeule-axial": 1,
+   "griff": 1,
+   "fuss-belastung": 2,
+   "schulter-innenrotation-last": 1
+  },
+  "anpassungen": [],
+  "wger_id": 2622,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "scheiben-frontheben",
+  "name": "Frontheben (Hantelscheibe)",
+  "kurzname": "Frontheben (Scheibe)",
+  "name_en": "Plate Front Raise",
+  "aliases": [
+   "Plate Front Raise",
+   "Scheiben-Frontheben",
+   "Frontheben mit Hantelscheibe"
+  ],
+  "category": "schultern",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "frontheben",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "hantelscheibe"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "schulter-flexion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "schulter-vorne"
+   ],
+   "secondary": [
+    "schulter-seite"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.0,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "schulter-ueberkopf": 1,
+   "wirbelsaeule-axial": 1,
+   "griff": 2,
+   "fuss-belastung": 2,
+   "schulter-innenrotation-last": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kh-reverse-fly",
+  "name": "Reverse Fly (Kurzhantel, vorgebeugt)",
+  "kurzname": "Reverse Fly (KH)",
+  "name_en": "Bent-Over Dumbbell Reverse Fly",
+  "aliases": [
+   "Reverse Flys",
+   "Vorgebeugtes Seitheben",
+   "Rear Delt Fly",
+   "Hintere Schulter"
+  ],
+  "category": "schultern",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "reverse-fly",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "kurzhanteln"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "schulter-horiz-abduktion",
+   "scapula-retraktion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "schulter-hinten"
+   ],
+   "secondary": [
+    "oberer-ruecken",
+    "nacken-trapez"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "pro-hand",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.0,
+  "met": 3.0,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "wirbelsaeule-beugung": 2,
+   "schulter-endstellung": 1,
+   "nacken": 1,
+   "griff": 1,
+   "fuss-belastung": 2
+  },
+  "anpassungen": [
+   {
+    "id": "abstuetzen",
+    "text": "Stirn oder freie Hand an einer Bank abstützen.",
+    "aendert": {
+     "wirbelsaeule-beugung": 1
+    }
+   }
+  ],
+  "wger_id": 487,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kh-reverse-fly-schraegbank",
+  "name": "Reverse Fly (Kurzhantel, Brustauflage)",
+  "kurzname": "Reverse Fly (KH, Auflage)",
+  "name_en": "Chest-Supported Reverse Fly",
+  "aliases": [
+   "Chest-Supported Reverse Fly",
+   "Reverse Fly Schrägbank"
+  ],
+  "category": "schultern",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "reverse-fly",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "kurzhanteln"
+   ],
+   [
+    "schraegbank"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "schulter-horiz-abduktion",
+   "scapula-retraktion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "schulter-hinten"
+   ],
+   "secondary": [
+    "oberer-ruecken"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "pro-hand",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.0,
+  "met": 3.0,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "bauchlage": 3,
+   "schulter-endstellung": 1,
+   "nacken": 1,
+   "griff": 1,
+   "fuss-belastung": 1
+  },
+  "anpassungen": [],
+  "wger_id": 1825,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "reverse-butterfly",
+  "name": "Reverse Butterfly (Maschine)",
+  "kurzname": "Reverse Butterfly (Maschine)",
+  "name_en": "Reverse Pec Deck",
+  "aliases": [
+   "Reverse Pec Deck",
+   "Butterfly Reverse",
+   "Rear Delt Machine"
+  ],
+  "category": "schultern",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "reverse-fly",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "butterfly-maschine"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "schulter-horiz-abduktion",
+   "scapula-retraktion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "schulter-hinten"
+   ],
+   "secondary": [
+    "oberer-ruecken"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 5.0,
+  "met": 3.0,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "schulter-endstellung": 1,
+   "griff": 1,
+   "fuss-belastung": 1
+  },
+  "anpassungen": [],
+  "wger_id": 139,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kabel-reverse-fly",
+  "name": "Reverse Fly (Kabel)",
+  "kurzname": "Reverse Fly (Kabel)",
+  "name_en": "Cable Rear Delt Fly",
+  "aliases": [
+   "Cable Rear Delt Fly",
+   "Kabel Reverse Fly",
+   "Reverse Fly am Kabel"
+  ],
+  "category": "schultern",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "reverse-fly",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "kabelzug"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "schulter-horiz-abduktion",
+   "scapula-retraktion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": "einzelgriff",
+  "muscles_hint": {
+   "primary": [
+    "schulter-hinten"
+   ],
+   "secondary": [
+    "oberer-ruecken"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.0,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "schulter-endstellung": 1,
+   "griff": 1,
+   "fuss-belastung": 2
+  },
+  "anpassungen": [],
+  "wger_id": 822,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "band-reverse-fly",
+  "name": "Reverse Fly (Band)",
+  "kurzname": "Reverse Fly (Band)",
+  "name_en": "Band Reverse Fly",
+  "aliases": [
+   "Band Reverse Fly",
+   "Band Rear Delt Fly"
+  ],
+  "category": "schultern",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "reverse-fly",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "band-tube",
+    "band-loop"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": true,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "schulter-horiz-abduktion",
+   "scapula-retraktion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "schulter-hinten"
+   ],
+   "secondary": [
+    "oberer-ruecken"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 3.0,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "schulter-endstellung": 1,
+   "griff": 1,
+   "fuss-belastung": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "band-pull-apart",
+  "name": "Band Pull-apart",
+  "kurzname": "Band Pull-apart",
+  "name_en": "Band Pull-Apart",
+  "aliases": [
+   "Pull Aparts",
+   "Band auseinanderziehen",
+   "Pull-Aparts"
+  ],
+  "category": "schultern",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "band-pull-apart",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "band-tube",
+    "band-loop"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": true,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "schulter-horiz-abduktion",
+   "scapula-retraktion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "schulter-hinten",
+    "oberer-ruecken"
+   ],
+   "secondary": [
+    "nacken-trapez"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "schulter-endstellung": 1,
+   "griff": 1,
+   "fuss-belastung": 2
+  },
+  "anpassungen": [],
+  "wger_id": 1380,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "face-pull",
+  "name": "Face Pull (Kabel)",
+  "kurzname": "Face Pull (Kabel)",
+  "name_en": "Cable Face Pull",
+  "aliases": [
+   "Face Pulls",
+   "Facepull",
+   "Gesichtszug",
+   "Face Pull am Kabel"
+  ],
+  "category": "schultern",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "face-pull",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "kabelzug"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "ziehen-horizontal",
+  "bewegung": [
+   "schulter-horiz-abduktion",
+   "schulter-aussenrotation",
+   "scapula-retraktion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": "seil",
+  "muscles_hint": {
+   "primary": [
+    "schulter-hinten",
+    "oberer-ruecken"
+   ],
+   "secondary": [
+    "nacken-trapez",
+    "bizeps"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "schulter-endstellung": 2,
+   "schulter-ueberkopf": 1,
+   "griff": 1,
+   "fuss-belastung": 2
+  },
+  "anpassungen": [],
+  "wger_id": 222,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "band-face-pull",
+  "name": "Face Pull (Band)",
+  "kurzname": "Face Pull (Band)",
+  "name_en": "Band Face Pull",
+  "aliases": [
+   "Band Face Pull",
+   "Band-Face-Pull",
+   "Face Pull mit Widerstandsband"
+  ],
+  "category": "schultern",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "face-pull",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "band-tube",
+    "band-loop"
+   ],
+   [
+    "tueranker",
+    "rack"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": true,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": true,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "ziehen-horizontal",
+  "bewegung": [
+   "schulter-horiz-abduktion",
+   "schulter-aussenrotation",
+   "scapula-retraktion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "schulter-hinten",
+    "oberer-ruecken"
+   ],
+   "secondary": [
+    "nacken-trapez",
+    "bizeps"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 3.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "schulter-endstellung": 2,
+   "schulter-ueberkopf": 1,
+   "griff": 1,
+   "fuss-belastung": 2
+  },
+  "anpassungen": [],
+  "wger_id": 1732,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "trx-face-pull",
+  "name": "Face Pull (TRX)",
+  "kurzname": "Face Pull (TRX)",
+  "name_en": "TRX Face Pull",
+  "aliases": [
+   "TRX Face Pull",
+   "Schlingentrainer Face Pull"
+  ],
+  "category": "schultern",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "face-pull",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "trx"
+   ]
+  ],
+  "equipment_optional": [
+   "gewichtsweste"
+  ],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": true,
+   "moebel_last": false
+  },
+  "tracking": "koerpergewicht_plus",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "ziehen-horizontal",
+  "bewegung": [
+   "schulter-horiz-abduktion",
+   "schulter-aussenrotation",
+   "scapula-retraktion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "schulter-hinten",
+    "oberer-ruecken"
+   ],
+   "secondary": [
+    "nacken-trapez",
+    "bizeps"
+   ]
+  },
+  "koerpergewicht_anteil": 0.5,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "schulter-endstellung": 2,
+   "schulter-ueberkopf": 1,
+   "griff": 1,
+   "fuss-belastung": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kh-y-heben-schraegbank",
+  "name": "Y-Heben (Kurzhantel, Schrägbank)",
+  "kurzname": "Y-Heben (KH, Schrägbank)",
+  "name_en": "Incline Dumbbell Y-Raise",
+  "aliases": [
+   "Incline Y-Raise",
+   "Y Raise",
+   "Y-Heben auf der Schrägbank"
+  ],
+  "category": "schultern",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "y-heben",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "kurzhanteln"
+   ],
+   [
+    "schraegbank"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "schulter-abduktion",
+   "scapula-retraktion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "schulter-seite",
+    "nacken-trapez"
+   ],
+   "secondary": [
+    "schulter-hinten",
+    "oberer-ruecken"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "pro-hand",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.0,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "schulter-ueberkopf": 2,
+   "bauchlage": 3,
+   "griff": 1,
+   "nacken": 1,
+   "fuss-belastung": 1
+  },
+  "anpassungen": [],
+  "wger_id": 1879,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kabel-y-heben",
+  "name": "Y-Heben (Kabel)",
+  "kurzname": "Y-Heben (Kabel)",
+  "name_en": "Cable Y-Raise",
+  "aliases": [
+   "Cable Y-Raise",
+   "Kabel-Y-Raise",
+   "Kabel-Y-Heben"
+  ],
+  "category": "schultern",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "y-heben",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "kabelzug"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "schulter-abduktion",
+   "scapula-retraktion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": "einzelgriff",
+  "muscles_hint": {
+   "primary": [
+    "schulter-seite"
+   ],
+   "secondary": [
+    "schulter-hinten",
+    "oberer-ruecken"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "schulter-ueberkopf": 2,
+   "griff": 1,
+   "fuss-belastung": 2,
+   "wirbelsaeule-axial": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "trx-y-heben",
+  "name": "Y-Heben (TRX)",
+  "kurzname": "Y-Heben (TRX)",
+  "name_en": "TRX Y-Raise",
+  "aliases": [
+   "TRX Y-Raise",
+   "TRX Y Fly",
+   "TRX Y-Heben"
+  ],
+  "category": "schultern",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "y-heben",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 4,
+  "equipment": [
+   [
+    "trx"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": true,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "schulter-abduktion",
+   "scapula-retraktion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "schulter-seite",
+    "nacken-trapez"
+   ],
+   "secondary": [
+    "schulter-hinten",
+    "oberer-ruecken"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "schulter-ueberkopf": 2,
+   "griff": 1,
+   "fuss-belastung": 2
+  },
+  "anpassungen": [],
+  "wger_id": 2765,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "ytw-heben",
+  "name": "Y-T-W-Heben (Bauchlage)",
+  "kurzname": "Y-T-W-Heben (Bauchlage)",
+  "name_en": "Prone Y-T-W Raise",
+  "aliases": [
+   "YTW",
+   "YTWs",
+   "Prone Y-T-W",
+   "Y-T-W-Heben in Bauchlage"
+  ],
+  "category": "schultern",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "y-heben",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "schulter-abduktion",
+   "scapula-retraktion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "schulter-hinten",
+    "oberer-ruecken"
+   ],
+   "secondary": [
+    "nacken-trapez",
+    "unterer-ruecken"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.8,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "schulter-ueberkopf": 1,
+   "bauchlage": 2,
+   "wirbelsaeule-streckung": 2,
+   "nacken": 2,
+   "boden-lagewechsel": 1
+  },
+  "anpassungen": [],
+  "wger_id": 2454,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kh-aufrechtes-rudern",
+  "name": "Aufrechtes Rudern (Kurzhantel)",
+  "kurzname": "Aufrechtes Rudern (KH)",
+  "name_en": "Dumbbell Upright Row",
+  "aliases": [
+   "Upright Row",
+   "Aufrechtes Rudern KH",
+   "Aufrechtes Rudern mit Kurzhanteln"
+  ],
+  "category": "schultern",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "aufrechtes-rudern",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "kurzhanteln"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "ziehen-vertikal",
+  "bewegung": [
+   "schulter-abduktion",
+   "scapula-elevation",
+   "ellbogen-beugung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "schulter-seite",
+    "nacken-trapez"
+   ],
+   "secondary": [
+    "bizeps",
+    "schulter-vorne"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "pro-hand",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.0,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "schulter-ueberkopf": 2,
+   "wirbelsaeule-axial": 1,
+   "nacken": 1,
+   "fuss-belastung": 2,
+   "griff": 2,
+   "schulter-innenrotation-last": 2
+  },
+  "anpassungen": [],
+  "wger_id": 694,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "lh-aufrechtes-rudern",
+  "name": "Aufrechtes Rudern (Langhantel)",
+  "kurzname": "Aufrechtes Rudern (LH)",
+  "name_en": "Barbell Upright Row",
+  "aliases": [
+   "Barbell Upright Row",
+   "Kinnziehen",
+   "Aufrechtes Rudern mit Langhantel"
+  ],
+  "category": "schultern",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "aufrechtes-rudern",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "langhantel"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "ziehen-vertikal",
+  "bewegung": [
+   "schulter-abduktion",
+   "scapula-elevation",
+   "ellbogen-beugung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "schulter-seite",
+    "nacken-trapez"
+   ],
+   "secondary": [
+    "bizeps"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "stange+scheiben",
+  "stangengewicht_kg": 20,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "schulter-ueberkopf": 2,
+   "wirbelsaeule-axial": 1,
+   "nacken": 1,
+   "fuss-belastung": 2,
+   "griff": 2,
+   "schulter-innenrotation-last": 3
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kabel-aufrechtes-rudern",
+  "name": "Aufrechtes Rudern (Kabel)",
+  "kurzname": "Aufrechtes Rudern (Kabel)",
+  "name_en": "Cable Upright Row",
+  "aliases": [
+   "Cable Upright Row",
+   "Kabel aufrechtes Rudern",
+   "Aufrechtes Rudern am Kabel"
+  ],
+  "category": "schultern",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "aufrechtes-rudern",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "kabelzug"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "ziehen-vertikal",
+  "bewegung": [
+   "schulter-abduktion",
+   "scapula-elevation",
+   "ellbogen-beugung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": "stange",
+  "muscles_hint": {
+   "primary": [
+    "schulter-seite",
+    "nacken-trapez"
+   ],
+   "secondary": [
+    "bizeps"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "schulter-ueberkopf": 2,
+   "wirbelsaeule-axial": 1,
+   "nacken": 1,
+   "fuss-belastung": 2,
+   "griff": 1,
+   "schulter-innenrotation-last": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "band-aufrechtes-rudern",
+  "name": "Aufrechtes Rudern (Band)",
+  "kurzname": "Aufrechtes Rudern (Band)",
+  "name_en": "Band Upright Row",
+  "aliases": [
+   "Band Upright Row",
+   "Band aufrechtes Rudern",
+   "Aufrechtes Rudern mit Band"
+  ],
+  "category": "schultern",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "aufrechtes-rudern",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "band-tube",
+    "band-loop"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": true,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "ziehen-vertikal",
+  "bewegung": [
+   "schulter-abduktion",
+   "scapula-elevation",
+   "ellbogen-beugung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "schulter-seite",
+    "nacken-trapez"
+   ],
+   "secondary": [
+    "bizeps"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "schulter-ueberkopf": 2,
+   "wirbelsaeule-axial": 1,
+   "nacken": 1,
+   "fuss-belastung": 2,
+   "griff": 1,
+   "schulter-innenrotation-last": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kh-aussenrotation-seitlage",
+  "name": "Außenrotation (Kurzhantel, Seitlage)",
+  "kurzname": "Außenrotation (KH, Seitlage)",
+  "name_en": "Side-Lying Dumbbell External Rotation",
+  "aliases": [
+   "External Rotation",
+   "Rotatorenmanschette",
+   "Außenrotation liegend",
+   "Außenrotation mit Kurzhantel in Seitenlage"
+  ],
+  "category": "schultern",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "aussenrotation",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "kurzhanteln"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "schulter-aussenrotation"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "schulter-hinten"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.0,
+  "met": 2.5,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "seitlage": 2,
+   "boden-lagewechsel": 1,
+   "griff": 1
+  },
+  "anpassungen": [
+   {
+    "id": "handtuch",
+    "text": "Handtuchrolle zwischen Ellbogen und Rumpf, Kissen unter den Kopf.",
+    "aendert": {
+     "seitlage": 1
+    }
+   }
+  ],
+  "wger_id": 578,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kabel-aussenrotation",
+  "name": "Außenrotation (Kabel)",
+  "kurzname": "Außenrotation (Kabel)",
+  "name_en": "Cable External Rotation",
+  "aliases": [
+   "Cable External Rotation",
+   "Kabel-Außenrotation",
+   "Außenrotation am Kabel"
+  ],
+  "category": "schultern",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "aussenrotation",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "kabelzug"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "schulter-aussenrotation"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": "einzelgriff",
+  "muscles_hint": {
+   "primary": [
+    "schulter-hinten"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 2.5,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "griff": 1,
+   "fuss-belastung": 2
+  },
+  "anpassungen": [],
+  "wger_id": 142,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "band-aussenrotation",
+  "name": "Außenrotation (Band)",
+  "kurzname": "Außenrotation (Band)",
+  "name_en": "Band External Rotation",
+  "aliases": [
+   "Band External Rotation",
+   "Rotatorenmanschette Band",
+   "Außenrotation mit Widerstandsband"
+  ],
+  "category": "schultern",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "aussenrotation",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "band-tube",
+    "band-loop"
+   ],
+   [
+    "tueranker",
+    "rack"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": true,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": true,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "schulter-aussenrotation"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "schulter-hinten"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.5,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "griff": 1,
+   "fuss-belastung": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kh-cuban-press",
+  "name": "Cuban Press (Kurzhantel)",
+  "kurzname": "Cuban Press (Kurzhantel)",
+  "name_en": "Dumbbell Cuban Press",
+  "aliases": [
+   "Kubanisches Drücken",
+   "Cuban Rotation",
+   "Cuban Press"
+  ],
+  "category": "schultern",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "aussenrotation",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 4,
+  "equipment": [
+   [
+    "kurzhanteln"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "schulter-aussenrotation",
+   "schulter-abduktion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "schulter-hinten"
+   ],
+   "secondary": [
+    "schulter-seite",
+    "oberer-ruecken"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "pro-hand",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.0,
+  "met": 2.5,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "schulter-ueberkopf": 2,
+   "schulter-endstellung": 2,
+   "griff": 1,
+   "wirbelsaeule-axial": 1,
+   "fuss-belastung": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kabel-innenrotation",
+  "name": "Innenrotation (Kabel)",
+  "kurzname": "Innenrotation (Kabel)",
+  "name_en": "Cable Internal Rotation",
+  "aliases": [
+   "Cable Internal Rotation",
+   "Kabel-Innenrotation",
+   "Innenrotation am Kabel",
+   "Innenrotation Kabel"
+  ],
+  "category": "schultern",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "innenrotation",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "kabelzug"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "schulter-innenrotation"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": "einzelgriff",
+  "muscles_hint": {
+   "primary": [
+    "schulter-vorne"
+   ],
+   "secondary": [
+    "brust"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 2.5,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "griff": 1,
+   "fuss-belastung": 2,
+   "schulter-innenrotation-last": 1
+  },
+  "anpassungen": [],
+  "wger_id": 1728,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "band-innenrotation",
+  "name": "Innenrotation (Band)",
+  "kurzname": "Innenrotation (Band)",
+  "name_en": "Band Internal Rotation",
+  "aliases": [
+   "Band Internal Rotation",
+   "Band-Innenrotation",
+   "Innenrotation mit Widerstandsband",
+   "Innenrotation",
+   "Rotatorenmanschette"
+  ],
+  "category": "schultern",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "innenrotation",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "band-tube",
+    "band-loop"
+   ],
+   [
+    "tueranker",
+    "rack"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": true,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": true,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "schulter-innenrotation"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "schulter-vorne"
+   ],
+   "secondary": [
+    "brust"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.5,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "griff": 1,
+   "fuss-belastung": 2,
+   "schulter-innenrotation-last": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kb-halo",
+  "name": "Halo (Kettlebell)",
+  "kurzname": "Halo (Kettlebell)",
+  "name_en": "Kettlebell Halo",
+  "aliases": [
+   "Kettlebell Halo",
+   "KB-Halo",
+   "Kettlebell-Halo"
+  ],
+  "category": "schultern",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "halo",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "kettlebell"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "schulter-flexion",
+   "schulter-abduktion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "schulter-vorne",
+    "schulter-seite"
+   ],
+   "secondary": [
+    "schulter-hinten",
+    "nacken-trapez",
+    "bauch-gerade"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 4.0,
+  "met": 3.0,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "schulter-ueberkopf": 2,
+   "schulter-endstellung": 2,
+   "nacken": 1,
+   "griff": 1,
+   "wirbelsaeule-axial": 1,
+   "fuss-belastung": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kh-shrugs",
+  "name": "Shrugs (Kurzhantel)",
+  "kurzname": "Shrugs (Kurzhantel)",
+  "name_en": "Dumbbell Shrug",
+  "aliases": [
+   "Schulterheben",
+   "Dumbbell Shrug",
+   "Trapez",
+   "Schulterzucken",
+   "Kurzhantel-Shrugs"
+  ],
+  "category": "schultern",
+  "typ": "kraft",
+  "prioritaet": 1,
+  "familie": "shrugs",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "kurzhanteln"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "scapula-elevation"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "nacken-trapez"
+   ],
+   "secondary": [
+    "unterarme"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "pro-hand",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.0,
+  "met": 3.0,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "nacken": 1,
+   "wirbelsaeule-axial": 2,
+   "griff": 2,
+   "pressatmung": 1,
+   "fuss-belastung": 2
+  },
+  "anpassungen": [],
+  "wger_id": 572,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "lh-shrugs",
+  "name": "Shrugs (Langhantel)",
+  "kurzname": "Shrugs (Langhantel)",
+  "name_en": "Barbell Shrug",
+  "aliases": [
+   "Barbell Shrug",
+   "Schulterheben LH",
+   "Langhantel-Shrugs"
+  ],
+  "category": "schultern",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "shrugs",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "langhantel"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "scapula-elevation"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "nacken-trapez"
+   ],
+   "secondary": [
+    "unterarme"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "stange+scheiben",
+  "stangengewicht_kg": 20,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.0,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "nacken": 1,
+   "wirbelsaeule-axial": 2,
+   "griff": 3,
+   "pressatmung": 1,
+   "fuss-belastung": 3
+  },
+  "anpassungen": [
+   {
+    "id": "gurte",
+    "text": "Mit Zughilfen (Gurten) greifen.",
+    "aendert": {
+     "griff": 2
+    }
+   }
+  ],
+  "wger_id": 571,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "trap-bar-shrugs",
+  "name": "Shrugs (Trap-Bar)",
+  "kurzname": "Shrugs (Trap-Bar)",
+  "name_en": "Trap Bar Shrug",
+  "aliases": [
+   "Trap Bar Shrug",
+   "Hex Bar Shrug",
+   "Trap-Bar-Shrugs"
+  ],
+  "category": "schultern",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "shrugs",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "trap-bar"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "scapula-elevation"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "nacken-trapez"
+   ],
+   "secondary": [
+    "unterarme"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "stange+scheiben",
+  "stangengewicht_kg": 25,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.0,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "nacken": 1,
+   "wirbelsaeule-axial": 2,
+   "griff": 2,
+   "pressatmung": 1,
+   "fuss-belastung": 3
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kabel-shrugs",
+  "name": "Shrugs (Kabel)",
+  "kurzname": "Shrugs (Kabel)",
+  "name_en": "Cable Shrug",
+  "aliases": [
+   "Cable Shrug",
+   "Kabel-Shrugs"
+  ],
+  "category": "schultern",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "shrugs",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "kabelzug"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "scapula-elevation"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": "stange",
+  "muscles_hint": {
+   "primary": [
+    "nacken-trapez"
+   ],
+   "secondary": [
+    "unterarme"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.5,
+  "met": 3.0,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "nacken": 1,
+   "wirbelsaeule-axial": 1,
+   "griff": 1,
+   "fuss-belastung": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "band-shrugs",
+  "name": "Shrugs (Band)",
+  "kurzname": "Shrugs (Band)",
+  "name_en": "Band Shrug",
+  "aliases": [
+   "Band Shrug",
+   "Band-Shrugs",
+   "Shrugs mit Band"
+  ],
+  "category": "schultern",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "shrugs",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "band-tube",
+    "band-loop"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": true,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "scapula-elevation"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "nacken-trapez"
+   ],
+   "secondary": [
+    "unterarme"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 3.0,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "nacken": 1,
+   "wirbelsaeule-axial": 1,
+   "griff": 1,
+   "fuss-belastung": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "scapula-liegestuetz",
+  "name": "Scapula-Liegestütz",
+  "kurzname": "Scapula-Liegestütz",
+  "name_en": "Scapular Push-Up",
+  "aliases": [
+   "Push-up Plus",
+   "Scapular Push-up",
+   "Liegestütz-Plus"
+  ],
+  "category": "schultern",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "serratus",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "scapula-protraktion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "saegemuskel"
+   ],
+   "secondary": [
+    "schulter-vorne",
+    "brust"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.5,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "arm-stuetz": 3,
+   "handgelenk-streckung": 2,
+   "ellbogen": 1,
+   "bauchdruck": 2,
+   "pressatmung": 1,
+   "nacken": 1,
+   "wirbelsaeule-streckung": 1,
+   "zehen-streckung": 1,
+   "boden-lagewechsel": 1
+  },
+  "anpassungen": [],
+  "wger_id": 2681,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "band-serratus-punch",
+  "name": "Serratus-Punch (Band)",
+  "kurzname": "Serratus-Punch (Band)",
+  "name_en": "Band Serratus Punch",
+  "aliases": [
+   "Serratus Punch",
+   "Band Punch",
+   "Serratus-Punch mit Widerstandsband"
+  ],
+  "category": "schultern",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "serratus",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "band-tube",
+    "band-loop"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": true,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "scapula-protraktion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "saegemuskel"
+   ],
+   "secondary": [
+    "schulter-vorne"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.5,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "griff": 1,
+   "fuss-belastung": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "kh-serratus-punch",
+  "name": "Serratus-Punch (Kurzhantel, Rückenlage)",
+  "kurzname": "Serratus-Punch (KH)",
+  "name_en": "Supine Dumbbell Serratus Punch",
+  "aliases": [
+   "Supine Serratus Punch",
+   "Dumbbell Punch"
+  ],
+  "category": "schultern",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "serratus",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "kurzhanteln"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "scapula-protraktion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "saegemuskel"
+   ],
+   "secondary": [
+    "schulter-vorne",
+    "brust"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.0,
+  "met": 2.5,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "rueckenlage": 2,
+   "griff": 1,
+   "fuss-belastung": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "wand-gleiten",
+  "name": "Wand-Gleiten (Unterarme)",
+  "kurzname": "Wand-Gleiten (Unterarme)",
+  "name_en": "Serratus Wall Slide",
+  "aliases": [
+   "Serratus Wall Slide",
+   "Wall Slide",
+   "Wall Slides",
+   "Wandgleiten"
+  ],
+  "category": "schultern",
+  "typ": "kraft",
+  "prioritaet": 3,
+  "familie": "serratus",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "wand"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "scapula-protraktion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "saegemuskel"
+   ],
+   "secondary": [
+    "schulter-vorne",
+    "oberer-ruecken"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.5,
+  "sek_pro_wdh": 3,
+  "belastung": {
+   "schulter-ueberkopf": 1,
+   "arm-stuetz": 1,
+   "fuss-belastung": 2
+  },
+  "anpassungen": [],
+  "wger_id": 716,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "nacken-isometrie",
+  "name": "Nacken isometrisch (Hand gegen Kopf)",
+  "kurzname": "Nacken isometrisch",
+  "name_en": "Isometric Neck Strengthening",
+  "aliases": [
+   "Neck Isometrics",
+   "Nackenkräftigung",
+   "Isometrisches Nackentraining"
+  ],
+  "category": "schultern",
+  "typ": "kraft",
+  "prioritaet": 2,
+  "familie": "nacken",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "isolation",
+  "bewegung": [
+   "nacken-stabilisation"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "nacken-trapez"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.0,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "nacken": 2,
+   "fuss-belastung": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ }
+]

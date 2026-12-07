@@ -1,0 +1,326 @@
+{
+ "_beschreibung": "Globale Suchsynonyme: normalisierter Suchbegriff (klein, ä→ae, ö→oe, ü→ue, ß→ss) -> zusätzliche Indexbegriffe. Gilt zusätzlich zu name, kurzname, name_en, aliases, category, familie, typ und Hauptmuskeln.",
+ "squat": [
+  "kniebeuge"
+ ],
+ "squats": [
+  "kniebeuge"
+ ],
+ "kniebeugen": [
+  "kniebeuge"
+ ],
+ "lunge": [
+  "ausfallschritt"
+ ],
+ "lunges": [
+  "ausfallschritt"
+ ],
+ "deadlift": [
+  "kreuzheben"
+ ],
+ "kreuzheben": [
+  "kreuzheben"
+ ],
+ "bench": [
+  "bankdruecken"
+ ],
+ "bank": [
+  "bankdruecken"
+ ],
+ "bankdruck": [
+  "bankdruecken"
+ ],
+ "pullup": [
+  "klimmzug"
+ ],
+ "pullups": [
+  "klimmzug"
+ ],
+ "klimmzuege": [
+  "klimmzug"
+ ],
+ "klimmzuegen": [
+  "klimmzug"
+ ],
+ "chinup": [
+  "chinup",
+  "klimmzug"
+ ],
+ "chinups": [
+  "chinup",
+  "klimmzug"
+ ],
+ "pushup": [
+  "liegestuetz"
+ ],
+ "pushups": [
+  "liegestuetz"
+ ],
+ "liegestuetze": [
+  "liegestuetz"
+ ],
+ "situp": [
+  "situp"
+ ],
+ "situps": [
+  "situp"
+ ],
+ "crunches": [
+  "crunch"
+ ],
+ "curls": [
+  "curl",
+  "bizepscurl"
+ ],
+ "bizepscurls": [
+  "bizepscurl"
+ ],
+ "lat": [
+  "latzug",
+  "latissimus"
+ ],
+ "latziehen": [
+  "latzug"
+ ],
+ "lats": [
+  "latissimus",
+  "latzug"
+ ],
+ "po": [
+  "gesaess"
+ ],
+ "hintern": [
+  "gesaess"
+ ],
+ "popo": [
+  "gesaess"
+ ],
+ "glutes": [
+  "gesaess"
+ ],
+ "booty": [
+  "gesaess"
+ ],
+ "bauch": [
+  "bauch"
+ ],
+ "abs": [
+  "bauch"
+ ],
+ "sixpack": [
+  "bauch"
+ ],
+ "core": [
+  "bauch",
+  "rumpf"
+ ],
+ "ruecken": [
+  "ruecken"
+ ],
+ "back": [
+  "ruecken"
+ ],
+ "schulter": [
+  "schultern"
+ ],
+ "schultern": [
+  "schultern"
+ ],
+ "shoulder": [
+  "schultern"
+ ],
+ "brust": [
+  "brust"
+ ],
+ "chest": [
+  "brust"
+ ],
+ "arme": [
+  "bizeps",
+  "trizeps",
+  "unterarme"
+ ],
+ "arms": [
+  "bizeps",
+  "trizeps"
+ ],
+ "beine": [
+  "beine"
+ ],
+ "legs": [
+  "beine"
+ ],
+ "oberschenkel": [
+  "quadrizeps",
+  "beinbeuger",
+  "adduktoren"
+ ],
+ "waden": [
+  "waden"
+ ],
+ "calves": [
+  "waden"
+ ],
+ "trizeps": [
+  "trizeps"
+ ],
+ "triceps": [
+  "trizeps"
+ ],
+ "bizeps": [
+  "bizeps"
+ ],
+ "biceps": [
+  "bizeps"
+ ],
+ "kh": [
+  "kurzhantel"
+ ],
+ "dumbbell": [
+  "kurzhantel"
+ ],
+ "lh": [
+  "langhantel"
+ ],
+ "barbell": [
+  "langhantel"
+ ],
+ "kb": [
+  "kettlebell"
+ ],
+ "mp": [
+  "multipresse"
+ ],
+ "smith": [
+  "multipresse"
+ ],
+ "kabelzug": [
+  "kabel"
+ ],
+ "cable": [
+  "kabel"
+ ],
+ "seilzug": [
+  "kabel"
+ ],
+ "band": [
+  "band"
+ ],
+ "gummiband": [
+  "band"
+ ],
+ "theraband": [
+  "band"
+ ],
+ "maschine": [
+  "maschine"
+ ],
+ "dehnen": [
+  "dehnen",
+  "dehnung"
+ ],
+ "stretch": [
+  "dehnen",
+  "dehnung"
+ ],
+ "stretching": [
+  "dehnen",
+  "dehnung"
+ ],
+ "aufwaermen": [
+  "aufwaermen"
+ ],
+ "warmup": [
+  "aufwaermen"
+ ],
+ "mobility": [
+  "mobilitaet"
+ ],
+ "blackroll": [
+  "faszienrolle"
+ ],
+ "cardio": [
+  "cardio"
+ ],
+ "ausdauer": [
+  "cardio"
+ ],
+ "hiit": [
+  "hiit"
+ ],
+ "reha": [
+  "reha"
+ ],
+ "physio": [
+  "reha"
+ ],
+ "joggen": [
+  "laufen"
+ ],
+ "rennen": [
+  "laufen"
+ ],
+ "laufen": [
+  "laufen"
+ ],
+ "fahrrad": [
+  "radfahren",
+  "ergometer"
+ ],
+ "skullcrusher": [
+  "frenchpress",
+  "skullcrusher"
+ ],
+ "flys": [
+  "fliegende"
+ ],
+ "flies": [
+  "fliegende"
+ ],
+ "fly": [
+  "fliegende"
+ ],
+ "ohp": [
+  "schulterdruecken"
+ ],
+ "rdl": [
+  "rdl"
+ ],
+ "hipthrust": [
+  "hipthrust"
+ ],
+ "glutebridge": [
+  "glutebridge"
+ ],
+ "dip": [
+  "dips"
+ ],
+ "innen": [
+  "adduktoren",
+  "innenschenkel"
+ ],
+ "innenschenkel": [
+  "adduktoren"
+ ],
+ "aussen": [
+  "abduktion",
+  "gesaess-seite"
+ ],
+ "rdls": [
+  "rdl"
+ ],
+ "bss": [
+  "bss",
+  "bulgarian"
+ ],
+ "row": [
+  "rudern"
+ ],
+ "incline": [
+  "schraegbankdruecken",
+  "schraeg"
+ ],
+ "pulldown": [
+  "latzug"
+ ]
+}

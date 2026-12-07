@@ -1,0 +1,263 @@
+{
+  "id": "klimmzug-assist-maschine",
+  "version": 2,
+  "views": [
+    {
+      "id": "ruecken",
+      "cam": "back",
+      "pitch": 4,
+      "titel": "Rücken"
+    },
+    {
+      "id": "seite",
+      "cam": "side",
+      "yaw": 0,
+      "pitch": 8,
+      "titel": "Seite"
+    }
+  ],
+  "props": [
+    {
+      "type": "floor",
+      "cx": 0,
+      "w": 230,
+      "d": 140
+    },
+    {
+      "type": "assist_maschine",
+      "griff_y": 165.0,
+      "griff_x": 8.0,
+      "breite": 60.0,
+      "stack_x": -75
+    }
+  ],
+  "keyframes": [
+    {
+      "name": "haengen",
+      "pose": {
+        "hip_l": 4,
+        "knee_l": 90,
+        "ankle_l": 0,
+        "hip_abd_l": 0,
+        "root": [
+          0,
+          112
+        ],
+        "trunk": -4,
+        "neck": -4,
+        "shoulder_l": 170,
+        "shoulder_plane_l": 95,
+        "elbow_l": 10,
+        "scap_elev_l": 0
+      },
+      "fix": [
+        {
+          "point": "grip_l",
+          "at": [
+            8.0,
+            205.0,
+            30.0
+          ]
+        }
+      ],
+      "free": [
+        "root",
+        "trunk",
+        "neck",
+        "leg",
+        "arm"
+      ],
+      "hold": 0.3
+    },
+    {
+      "name": "oben",
+      "pose": {
+        "hip_l": 4,
+        "knee_l": 90,
+        "ankle_l": 0,
+        "hip_abd_l": 0,
+        "trunk": -10,
+        "neck": -8,
+        "shoulder_l": 150,
+        "shoulder_plane_l": 92,
+        "elbow_l": 128,
+        "scap_elev_l": -3,
+        "scap_pro_l": -2
+      },
+      "fix": [
+        {
+          "point": "grip_l",
+          "at": "keep"
+        },
+        {
+          "segment": "farm_l",
+          "dir": [
+            null,
+            null,
+            0
+          ],
+          "weight": 0.8
+        }
+      ],
+      "free": [
+        "root",
+        "trunk",
+        "neck",
+        "leg",
+        "arm"
+      ],
+      "hold": 0.4
+    }
+  ],
+  "tempo": [
+    {
+      "dauer": 1.0,
+      "typ": "konzentrisch"
+    },
+    {
+      "dauer": 2.4,
+      "typ": "exzentrisch"
+    }
+  ],
+  "end_keyframe": "oben",
+  "phasen": {
+    "haengen": {
+      "titel": "Hang",
+      "sr": "Knie auf dem Polster, Arme fast gestreckt, Schultern aktiv nach unten, Rumpf aufrecht."
+    },
+    "oben": {
+      "titel": "Oben",
+      "sr": "Kinn auf Griffhöhe oder darüber, Ellbogen zu den Rippen, Rumpf ruhig."
+    }
+  },
+  "cues": [
+    {
+      "phase": "haengen",
+      "offset": 0,
+      "text": "Schultern nach unten.",
+      "wdh": "erste"
+    },
+    {
+      "phase": "oben",
+      "offset": -0.4,
+      "text": "Ellbogen zu den Rippen.",
+      "wdh": "erste"
+    }
+  ],
+  "pfeile": [
+    {
+      "point": "elbow_l",
+      "von": "haengen",
+      "nach": "oben",
+      "offset": [
+        0,
+        0,
+        8
+      ],
+      "views": [
+        "ruecken"
+      ]
+    },
+    {
+      "point": "chin",
+      "von": "haengen",
+      "nach": "oben",
+      "offset": [
+        12,
+        0,
+        0
+      ],
+      "views": [
+        "seite"
+      ]
+    }
+  ],
+  "fehler": [
+    {
+      "id": "schwung",
+      "titel": "Schwung aus dem Rumpf",
+      "text": "Rumpf bleibt aufrecht: nicht zurückschwingen.",
+      "marker": {
+        "point": "waist",
+        "r": 13,
+        "views": [
+          "seite"
+        ],
+        "kf": [
+          "oben"
+        ]
+      },
+      "keyframes": {
+        "oben": {
+          "pose": {
+            "trunk": -42,
+            "neck": -12,
+            "hip_l": 12,
+            "shoulder_l": 150,
+            "elbow_l": 128
+          },
+          "fix": [
+            {
+              "point": "grip_l",
+              "at": "keep"
+            },
+            {
+              "segment": "farm_l",
+              "dir": [
+                null,
+                null,
+                0
+              ],
+              "weight": 1.0
+            }
+          ],
+          "free": [
+            "root",
+            "trunk",
+            "neck",
+            "leg",
+            "arm"
+          ]
+        }
+      }
+    },
+    {
+      "id": "halber-weg",
+      "titel": "Nur halber Weg",
+      "text": "Zieh, bis das Kinn auf Griffhöhe ist.",
+      "marker": {
+        "point": "chin",
+        "r": 11,
+        "views": [
+          "ruecken"
+        ],
+        "kf": [
+          "oben"
+        ]
+      },
+      "keyframes": {
+        "oben": {
+          "pose": {
+            "shoulder_l": 160,
+            "elbow_l": 90,
+            "neck": 0
+          },
+          "fix": [
+            {
+              "point": "grip_l",
+              "at": "keep"
+            },
+            {
+              "point": "chin",
+              "at": [
+                null,
+                187.0,
+                null
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

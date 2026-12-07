@@ -1,0 +1,4 @@
+<resources>
+    <!-- Platzhalter-Theme; Tokens/Hell-Dunkel kommen mit WP8/WP11. -->
+    <style name="Theme.Fitness" parent="android:Theme.Material.Light.NoActionBar" />
+</resources>

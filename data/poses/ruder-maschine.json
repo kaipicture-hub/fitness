@@ -1,0 +1,317 @@
+{
+  "id": "ruder-maschine",
+  "version": 2,
+  "views": [
+    {
+      "id": "seite",
+      "cam": "side",
+      "yaw": 12,
+      "titel": "Seite"
+    },
+    {
+      "id": "ruecken",
+      "cam": "back",
+      "pitch": 14,
+      "titel": "Rücken"
+    }
+  ],
+  "props": [
+    {
+      "type": "floor",
+      "cx": 0,
+      "w": 230,
+      "d": 140
+    },
+    {
+      "type": "maschinensitz",
+      "ohne_lehne": true,
+      "pivot": [
+        -8,
+        46.0
+      ],
+      "sitz_laenge": 36,
+      "w": 38,
+      "brustpolster": [
+        21.0,
+        106,
+        30,
+        36
+      ]
+    },
+    {
+      "type": "hebelarm",
+      "pivot": [
+        78,
+        100
+      ],
+      "pivot_z": 34,
+      "to": "grip_l",
+      "griff": "d"
+    }
+  ],
+  "keyframes": [
+    {
+      "name": "vorn",
+      "pose": {
+        "root": [
+          0,
+          57
+        ],
+        "trunk": 4,
+        "hip_l": 88,
+        "hip_abd_l": 4,
+        "knee_l": 95,
+        "neck": 4,
+        "shoulder_l": 82,
+        "shoulder_plane_l": 12,
+        "elbow_l": 12,
+        "scap_pro_l": 2,
+        "scap_elev_l": 0
+      },
+      "fix": [
+        {
+          "point": "seat",
+          "on": {
+            "y": 46.0
+          }
+        },
+        {
+          "point": "chest",
+          "at": [
+            21.0,
+            null,
+            null
+          ]
+        },
+        {
+          "point": "heel_l",
+          "at": [
+            34,
+            0,
+            null
+          ]
+        },
+        {
+          "point": "ball_l",
+          "on": "floor"
+        },
+        {
+          "point": "grip_l",
+          "to": "shoulder_l",
+          "offset": [
+            52,
+            -10,
+            null
+          ]
+        }
+      ],
+      "free": [
+        "root",
+        "trunk",
+        "neck",
+        "leg",
+        "shoulder",
+        "shoulder_plane",
+        "elbow",
+        "scap"
+      ],
+      "hold": 0.2
+    },
+    {
+      "name": "hinten",
+      "pose": {
+        "shoulder_l": -25,
+        "shoulder_plane_l": -35,
+        "elbow_l": 108,
+        "scap_pro_l": -4,
+        "scap_elev_l": 0
+      },
+      "fix": [
+        {
+          "point": "seat",
+          "on": {
+            "y": 46.0
+          }
+        },
+        {
+          "point": "chest",
+          "at": [
+            21.0,
+            null,
+            null
+          ]
+        },
+        {
+          "point": "heel_l",
+          "at": "keep"
+        },
+        {
+          "point": "ball_l",
+          "on": "floor"
+        },
+        {
+          "point": "grip_l",
+          "to": "shoulder_l",
+          "offset": [
+            20,
+            -24,
+            null
+          ]
+        }
+      ],
+      "hold": 0.35
+    }
+  ],
+  "tempo": [
+    {
+      "dauer": 1.0,
+      "typ": "konzentrisch"
+    },
+    {
+      "dauer": 2.0,
+      "typ": "exzentrisch"
+    }
+  ],
+  "end_keyframe": "hinten",
+  "phasen": {
+    "vorn": {
+      "titel": "Vorn",
+      "sr": "Brust am Polster, Arme nach vorn gestreckt, Schultern unten, Rücken gerade."
+    },
+    "hinten": {
+      "titel": "Hinten",
+      "sr": "Griffe zu den Rippen, Ellbogen hinter dem Rumpf, Schulterblätter zusammen, Brust bleibt am Polster."
+    }
+  },
+  "cues": [
+    {
+      "phase": "vorn",
+      "offset": 0,
+      "text": "Brust bleibt am Polster.",
+      "wdh": "erste"
+    },
+    {
+      "phase": "hinten",
+      "offset": -0.4,
+      "text": "Ellbogen nach hinten.",
+      "wdh": "erste"
+    },
+    {
+      "phase": "hinten",
+      "offset": 0.1,
+      "text": "Schulterblätter zusammen.",
+      "wdh": "jede"
+    }
+  ],
+  "pfeile": [
+    {
+      "point": "grip_l",
+      "von": "vorn",
+      "nach": "hinten",
+      "offset": [
+        0,
+        12,
+        0
+      ],
+      "beide_enden": true,
+      "views": [
+        "seite"
+      ]
+    },
+    {
+      "point": "elbow_l",
+      "von": "vorn",
+      "nach": "hinten",
+      "offset": [
+        0,
+        0,
+        8
+      ],
+      "views": [
+        "ruecken"
+      ]
+    }
+  ],
+  "fehler": [
+    {
+      "id": "brust-loest-sich",
+      "titel": "Brust löst sich",
+      "text": "Brust bleibt am Polster, der Zug kommt aus dem Rücken.",
+      "marker": {
+        "point": "upper_back",
+        "r": 13,
+        "views": [
+          "seite"
+        ],
+        "kf": [
+          "hinten"
+        ]
+      },
+      "keyframes": {
+        "hinten": {
+          "pose": {
+            "trunk": -20,
+            "hip_l": 61
+          },
+          "fix": [
+            {
+              "point": "seat",
+              "on": {
+                "y": 46.0
+              }
+            },
+            {
+              "point": "heel_l",
+              "at": "keep"
+            },
+            {
+              "point": "ball_l",
+              "on": "floor"
+            },
+            {
+              "point": "grip_l",
+              "to": "shoulder_l",
+              "offset": [
+                36,
+                -14,
+                null
+              ]
+            }
+          ],
+          "free": [
+            "root",
+            "neck",
+            "leg",
+            "shoulder",
+            "shoulder_plane",
+            "elbow",
+            "scap"
+          ]
+        }
+      }
+    },
+    {
+      "id": "schultern-hoch",
+      "titel": "Schultern hochgezogen",
+      "text": "Schultern nach unten ziehen, Nacken lang.",
+      "marker": {
+        "point": "shoulder_top_l",
+        "r": 9,
+        "views": [
+          "ruecken"
+        ],
+        "kf": [
+          "hinten"
+        ]
+      },
+      "keyframes": {
+        "hinten": {
+          "pose": {
+            "scap_elev_l": 6,
+            "neck": 38
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,285 @@
+{
+  "id": "kh-rdl",
+  "version": 2,
+  "views": [
+    {
+      "id": "seite",
+      "cam": "side",
+      "yaw": 12,
+      "titel": "Seite"
+    },
+    {
+      "id": "front",
+      "cam": "front",
+      "titel": "Front"
+    }
+  ],
+  "props": [
+    {
+      "type": "floor",
+      "cx": 0,
+      "w": 140,
+      "d": 100
+    },
+    {
+      "type": "dumbbell",
+      "attach": "grip_l",
+      "axis": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "type": "dumbbell",
+      "attach": "grip_r",
+      "axis": [
+        0,
+        0,
+        1
+      ]
+    }
+  ],
+  "hands": {
+    "both": "fist"
+  },
+  "keyframes": [
+    {
+      "name": "stand",
+      "pose": {
+        "root": [
+          0,
+          93
+        ],
+        "trunk": 0,
+        "hip_l": 2,
+        "hip_abd_l": -1,
+        "knee_l": 5,
+        "neck": 0,
+        "shoulder_l": 10,
+        "shoulder_plane_l": 0,
+        "elbow_l": 4
+      },
+      "fix": [
+        {
+          "point": "heel_l",
+          "at": [
+            -4,
+            0,
+            null
+          ]
+        },
+        {
+          "point": "ball_l",
+          "on": "floor"
+        }
+      ],
+      "free": [
+        "root",
+        "ankle"
+      ],
+      "hold": 0.3,
+      "linear": [
+        {
+          "point": "grip_l",
+          "free": [
+            "arm"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "unten",
+      "pose": {
+        "trunk": 58,
+        "hip_l": 78,
+        "knee_l": 18,
+        "neck": 6,
+        "shoulder_l": 42,
+        "elbow_l": 4
+      },
+      "fix": [
+        {
+          "point": "heel_l",
+          "at": "keep"
+        },
+        {
+          "point": "ball_l",
+          "on": "floor"
+        },
+        {
+          "point": "grip_l",
+          "at": [
+            5,
+            57,
+            13
+          ]
+        },
+        {
+          "segment": "shin_l",
+          "dir": [
+            0,
+            -1,
+            0
+          ],
+          "weight": 0.5
+        }
+      ],
+      "free": [
+        "root",
+        "hip",
+        "knee",
+        "ankle",
+        "shoulder",
+        "shoulder_plane",
+        "shoulder_rot"
+      ],
+      "hold": 0.2
+    }
+  ],
+  "tempo": [
+    {
+      "dauer": 1.6,
+      "typ": "exzentrisch"
+    },
+    {
+      "dauer": 1.1,
+      "typ": "konzentrisch"
+    }
+  ],
+  "end_keyframe": "unten",
+  "phasen": {
+    "stand": {
+      "titel": "Stand",
+      "sr": "Aufrecht, Füße hüftbreit, Knie leicht gebeugt, Hanteln vor den Oberschenkeln."
+    },
+    "unten": {
+      "titel": "Unten",
+      "sr": "Hüfte weit nach hinten geschoben, Rücken gerade, Hanteln eng am Bein knapp über den Knien, über dem Mittelfuß."
+    }
+  },
+  "cues": [
+    {
+      "phase": "stand",
+      "offset": 0,
+      "text": "Hüfte nach hinten schieben.",
+      "wdh": "erste"
+    },
+    {
+      "phase": "unten",
+      "offset": -0.4,
+      "text": "Hanteln eng am Bein.",
+      "wdh": "erste"
+    },
+    {
+      "phase": "unten",
+      "offset": 0.1,
+      "text": "Hüfte nach vorn, aufrichten.",
+      "wdh": "jede"
+    }
+  ],
+  "pfeile": [
+    {
+      "point": "root",
+      "von": "stand",
+      "nach": "unten",
+      "offset": [
+        -6,
+        8,
+        0
+      ],
+      "views": [
+        "seite"
+      ]
+    },
+    {
+      "point": "grip_l",
+      "von": "stand",
+      "nach": "unten",
+      "offset": [
+        0,
+        0,
+        14
+      ],
+      "views": [
+        "front"
+      ]
+    }
+  ],
+  "fehler": [
+    {
+      "id": "runder-ruecken",
+      "titel": "Runder Rücken",
+      "text": "Rücken bleibt gerade. Nur so tief, wie es mit geradem Rücken geht.",
+      "marker": {
+        "point": "shoulder_blade",
+        "r": 13,
+        "views": [
+          "seite"
+        ],
+        "kf": [
+          "unten"
+        ]
+      },
+      "keyframes": {
+        "unten": {
+          "pose": {
+            "trunk": 40,
+            "spine": 34,
+            "neck": 16,
+            "hip_l": 56,
+            "shoulder_rot_l": 90,
+            "elbow_l": 150
+          }
+        }
+      }
+    }
+  ],
+  "anpassungen": [
+    {
+      "id": "rom-knie",
+      "titel": "Nur bis zu den Knien",
+      "text": "Hanteln nur bis knapp über die Knie absenken, Rücken bleibt gerade.",
+      "marke": {
+        "point": "grip_l",
+        "kf": "unten"
+      },
+      "keyframes": {
+        "unten": {
+          "pose": {
+            "trunk": 42,
+            "hip_l": 62,
+            "knee_l": 14
+          },
+          "fix": [
+            {
+              "point": "heel_l",
+              "at": "keep"
+            },
+            {
+              "point": "ball_l",
+              "on": "floor"
+            },
+            {
+              "point": "grip_l",
+              "at": [
+                5,
+                66,
+                13
+              ]
+            },
+            {
+              "segment": "shin_l",
+              "dir": [
+                0,
+                -1,
+                0
+              ],
+              "weight": 0.5
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

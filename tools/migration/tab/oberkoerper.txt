@@ -1,0 +1,294 @@
+# id|name|kurzname|familie|schwierigkeit|prio|typ|aliases
+## brust
+liegestuetz|Liegestütz||liegestuetz|3|1||Liegestütze;Push-up;Push-ups;Pushup
+liegestuetz-wand|Liegestütz (Wand)||liegestuetz|1|2||Wand-Liegestütz;Wall Push-up
+liegestuetz-erhoeht|Liegestütz (erhöht)||liegestuetz|2|1||Erhöhter Liegestütz;Incline Push-up;Schräger Liegestütz
+liegestuetz-knie|Liegestütz (Knie)||liegestuetz|2|2||Knie-Liegestütz;Knee Push-up
+liegestuetz-negativ|Liegestütz (negativ)||liegestuetz|2|2||Negativ-Liegestütz;Exzentrischer Liegestütz
+liegestuetz-fuesse-erhoeht|Liegestütz (Füße erhöht)||liegestuetz|4|2||Decline Push-up;Liegestütz mit erhöhten Füßen
+liegestuetz-breit|Liegestütz (breit)||liegestuetz|3|2||Breiter Liegestütz;Wide Push-up
+liegestuetz-eng|Liegestütz (eng)||liegestuetz|4|2||Enger Liegestütz;Close-Grip Push-up
+liegestuetz-griffe|Liegestütz (Griffe)||liegestuetz|3|2||Liegestütz an Griffen;Push-up Bars
+liegestuetz-defizit|Liegestütz (Defizit)||liegestuetz|5|3||Deficit Push-up;Defizit-Liegestütz
+liegestuetz-band|Liegestütz (Band)||liegestuetz|5|3||Banded Push-up;Liegestütz mit Widerstandsband
+liegestuetz-hindu|Hindu-Liegestütz||liegestuetz|5|3||Hindu Push-up;Dive Bomber
+liegestuetz-spiderman|Spiderman-Liegestütz||liegestuetz|5|3||Spiderman Push-up
+liegestuetz-klatsch|Liegestütz (Klatschen)||liegestuetz|5|3||Klatsch-Liegestütz;Clap Push-up;Plyo-Liegestütz
+liegestuetz-archer|Archer-Liegestütz||liegestuetz|7|3||Archer Push-up;Bogenschützen-Liegestütz
+liegestuetz-pseudo-planche|Pseudo-Planche-Liegestütz||liegestuetz|8|3||Pseudo Planche Push-up;PPPU
+liegestuetz-einarmig|Liegestütz (einarmig)||liegestuetz|9|3||Einarmiger Liegestütz;One-Arm Push-up
+liegestuetz-ringe|Liegestütz (Ringe)||liegestuetz|5|3||Ring Push-up;Ringliegestütz
+trx-liegestuetz|Liegestütz (TRX)||liegestuetz|4|3||TRX Push-up;Schlingentrainer-Liegestütz
+trx-fliegende|Fliegende (TRX)||fliegende|5|3||TRX Chest Fly;TRX Flys
+ringe-fliegende|Fliegende (Ringe)||fliegende|7|3||Ring Fly;Ringfliegende
+kh-bankdruecken|Bankdrücken (Kurzhantel)||bankdruecken|2|1||KH-Bankdrücken;Dumbbell Press;KH Bank;Dumbbell Bench
+kh-bankdruecken-neutral|Bankdrücken (Kurzhantel, neutraler Griff)|Bankdrücken (KH, neutral)|bankdruecken|2|2||Neutralgriff-Bankdrücken;Hammergriff-Bankdrücken
+kh-schraegbankdruecken|Schrägbankdrücken (Kurzhantel)|Schrägbankdrücken (KH)|schraegbankdruecken|2|1||KH-Schrägbank;Incline Dumbbell Press;Schrägbank KH
+kh-negativ-bankdruecken|Negativbankdrücken (Kurzhantel)|Negativbankdrücken (KH)|negativbankdruecken|4|3||Decline Dumbbell Press;KH-Negativbankdrücken
+kh-bodendruecken|Bodendrücken (Kurzhantel)||bankdruecken|2|2||Floor Press;KH-Bodendrücken
+kh-hex-press|Hex Press (Kurzhantel)||bankdruecken|4|3||Squeeze Press;Crush Press
+kh-fliegende|Fliegende (Kurzhantel)||fliegende|2|1||Flys;Dumbbell Fly;Flies;KH-Fliegende
+kh-fliegende-schraeg|Fliegende (Kurzhantel, Schrägbank)|Fliegende (KH, schräg)|fliegende|3|2||Schrägbank-Fliegende;Incline Fly
+kh-fliegende-boden|Fliegende (Kurzhantel, Boden)|Fliegende (KH, Boden)|fliegende|2|3||Floor Fly;Boden-Fliegende
+kh-pullover|Pullover (Kurzhantel)||pullover|4|2||Überzüge;Dumbbell Pullover;Überzug KH
+kb-bodendruecken|Bodendrücken (Kettlebell, einarmig)|Bodendrücken (KB, einarmig)|bankdruecken|2|3||Kettlebell Floor Press;KB-Bodendrücken
+band-brustdruecken|Brustdrücken (Band)||brustdruecken-stehend|2|2||Band Chest Press;Brustpresse Band
+band-fliegende|Fliegende (Band)||fliegende|2|2||Band Fly;Band-Fliegende
+lh-bankdruecken|Bankdrücken (Langhantel)||bankdruecken|3|1||Bankdrücken;Flachbankdrücken;Bench Press;Bankdruck;LH-Bankdrücken
+lh-bankdruecken-pause|Bankdrücken (Langhantel, Pause)|Bankdrücken (LH, Pause)|bankdruecken|5|3||Paused Bench;Pause Bench Press
+lh-schraegbankdruecken|Schrägbankdrücken (Langhantel)|Schrägbankdrücken (LH)|schraegbankdruecken|4|1||Schrägbankdrücken;Incline Bench Press;LH-Schrägbank
+lh-negativ-bankdruecken|Negativbankdrücken (Langhantel)|Negativbankdrücken (LH)|negativbankdruecken|4|2||Decline Bench Press;Negativ-Bankdrücken
+lh-bodendruecken|Bodendrücken (Langhantel)|Bodendrücken (LH)|bankdruecken|4|3||Barbell Floor Press;LH-Bodendrücken
+mp-bankdruecken|Bankdrücken (Multipresse)||bankdruecken|2|2||Smith Bench Press;Bankdrücken Smith Machine
+mp-schraegbankdruecken|Schrägbankdrücken (Multipresse)|Schrägbankdrücken (MP)|schraegbankdruecken|2|2||Smith Incline Press;Schrägbank Multipresse
+brustpresse-maschine|Brustpresse (Maschine)||brustpresse|1|1||Chest Press;Brustpresse;Brustdrücken Maschine
+brustpresse-schraeg-maschine|Brustpresse (Maschine, schräg)|Brustpresse (schräg)|brustpresse|1|2||Incline Chest Press Machine;Schräg-Brustpresse
+brustpresse-iso-lateral|Brustpresse (Maschine, iso-lateral)|Brustpresse (iso-lateral)|brustpresse|2|2||Hammer Strength Chest Press;Iso-laterale Brustpresse
+butterfly-maschine|Butterfly (Maschine)||fliegende|1|1||Pec Deck;Butterfly;Flys Maschine
+kabel-crossover|Kabel-Crossover (oben nach unten)|Kabel-Crossover|fliegende|2|1||Cable Crossover;Kabelziehen;Kabel-Fliegende;Cable Fly
+kabel-fliegende-tief|Kabel-Fliegende (unten nach oben)|Kabel-Fliegende (tief-hoch)|fliegende|2|2||Low-to-High Cable Fly;Kabel-Fliegende von unten
+kabel-crossover-einarmig|Kabel-Crossover (einarmig)||fliegende|2|3||Single-Arm Cable Crossover;Einarmige Kabel-Fliegende
+kabel-fliegende-bank|Fliegende (Kabel, Flachbank)|Fliegende (Kabel, Bank)|fliegende|3|3||Cable Fly on Bench;Kabel-Fliegende liegend
+kabel-brustdruecken|Brustdrücken (Kabel, stehend)|Brustdrücken (Kabel)|brustdruecken-stehend|2|2||Standing Cable Press;Kabel-Brustdrücken
+kabel-schraegbankdruecken|Schrägbankdrücken (Kabel)||schraegbankdruecken|3|3||Incline Cable Press;Kabel-Schrägbank
+svend-press|Svend Press (Hantelscheibe)||svend-press|2|3||Plate Squeeze Press;Scheibe zusammendrücken
+landmine-brustpresse|Brustpresse (Landmine)||brustdruecken-stehend|2|3||Landmine Chest Press;Landmine Press beidarmig
+dips-brust|Dips (Brust)||dips|5|1||Dips;Barrendips;Chest Dips;Barrenstütz
+dips-assistiert|Dips (assistiert, Maschine)|Dips (assistiert)|dips|2|2||Assisted Dips;Dip-Assist
+dips-ringe|Dips (Ringe)||dips|8|3||Ring Dips;Ringdips
+medizinball-brustpass|Brustpass (Medizinball)||brustpass|2|3||Medicine Ball Chest Pass;Medizinball-Pass
+## ruecken
+klimmzug|Klimmzug||klimmzug|5|1||Klimmzüge;Pull-up;Pull-ups;Pullups;Obergriff-Klimmzug
+klimmzug-weit|Klimmzug (breit)||klimmzug|6|2||Breiter Klimmzug;Wide-Grip Pull-up
+klimmzug-neutral|Klimmzug (neutraler Griff)|Klimmzug (neutral)|klimmzug|5|2||Neutral-Grip Pull-up;Hammergriff-Klimmzug
+chin-up|Chin-up (Klimmzug im Untergriff)|Chin-up|klimmzug|4|1||Untergriff-Klimmzug;Chin-ups;Chinups;Klimmzug Untergriff
+chin-up-negativ|Chin-up (negativ)||klimmzug|3|3||Negativer Chin-up;Negative Chin-up
+chin-up-band|Chin-up (Band)||klimmzug|3|3||Band-Assisted Chin-up;Chin-up mit Band
+klimmzug-band|Klimmzug (Band)||klimmzug|3|2||Band-Assisted Pull-up;Unterstützter Klimmzug
+klimmzug-negativ|Klimmzug (negativ)||klimmzug|3|2||Negative Pull-up;Exzentrischer Klimmzug
+klimmzug-springend|Klimmzug (mit Absprung)|Klimmzug (Absprung)|klimmzug|2|3||Jumping Pull-up;Sprungklimmzug
+klimmzug-aktiv-haengen|Aktives Hängen||haengen|2|2||Active Hang;Aktiver Hang;Schulterblätter aktiv hängen
+scapula-pull|Scapula Pull-up||haengen|2|2||Schulterblatt-Klimmzug;Scapular Pull-up;Scap Pulls
+klimmzug-assist-maschine|Klimmzug (assistiert, Maschine)|Klimmzug (assistiert)|klimmzug|2|1||Assisted Pull-up;Klimmzugmaschine;Gravitron
+klimmzug-l-sitz|Klimmzug (L-Sitz)||klimmzug|8|3||L-Sit Pull-up;L-Sitz-Klimmzug
+klimmzug-archer|Archer-Klimmzug||klimmzug|8|3||Archer Pull-up;Bogenschützen-Klimmzug
+klimmzug-typewriter|Typewriter-Klimmzug||klimmzug|8|3||Typewriter Pull-up;Schreibmaschinen-Klimmzug
+klimmzug-einarmig-assistiert|Klimmzug (einarmig, assistiert)|Klimmzug (einarmig, ass.)|klimmzug|9|3||One-Arm Pull-up Progression;Einarmiger Klimmzug
+muscle-up|Muscle-up (Stange)||muscle-up|9|3||Muscle Up;Bar Muscle-up
+muscle-up-ringe|Muscle-up (Ringe)||muscle-up|9|3||Ring Muscle-up;Ring-Muscle-up
+front-lever-gehockt|Front Lever (gehockt)||front-lever|7|3||Tuck Front Lever;Front Lever Tuck
+front-lever|Front Lever||front-lever|10|3||Frontlever;Front Lever Hold
+back-lever-gehockt|Back Lever (gehockt)||back-lever|7|3||Tuck Back Lever;Backlever
+latzug-breit|Latzug (breit)||latzug|2|1||Latziehen;Lat Pulldown;Lat-Zug;Latzug zur Brust;Lat Zug
+latzug-eng|Latzug (eng, V-Griff)|Latzug (eng)|latzug|2|2||Close-Grip Pulldown;V-Griff-Latzug;Latziehen eng
+latzug-untergriff|Latzug (Untergriff)||latzug|2|2||Underhand Pulldown;Reverse-Grip Lat Pulldown
+latzug-iso-lateral|Latzug (Maschine, iso-lateral)|Latzug (iso-lateral)|latzug|2|2||Iso-Lateral Pulldown;Hammer Strength Pulldown
+latzug-einarmig|Latzug (Kabel, einarmig)||latzug|3|2||Single-Arm Lat Pulldown;Einarmiger Latzug
+band-latzug|Latzug (Band)||latzug|1|2||Band Lat Pulldown;Latziehen mit Band
+band-latzug-auseinanderziehen|Latzug (Band, ohne Anker)|Latzug (Band, frei)|latzug|1|2||Band Pull-down ohne Türanker;Band-Zug über Kopf
+boden-latzug-bauchlage|Latzug (Bauchlage, Boden)|Boden-Latzug (Bauchlage)|latzug|1|1||Prone Lat Pulldown;Floor Pulldown;Boden-Latzug
+handtuch-latzug-isometrisch|Latzug (Handtuch, isometrisch)|Latzug (Handtuch)|latzug|1|2||Towel Lat Pulldown;Isometrischer Latzug
+boden-gleitzug|Gleitzug (Boden)||gleitzug|4|2||Floor Slide Pull;Body Drag Pull;Gleitzug am Boden
+kabel-ueberzug|Überzug (Kabel, gestreckte Arme)|Überzug (Kabel)|ueberzug|2|1||Straight-Arm Pulldown;Lat Pullover Kabel;Überzüge am Kabel
+band-ueberzug|Überzug (Band, gestreckte Arme)|Überzug (Band)|ueberzug|1|3||Band Straight-Arm Pulldown;Band-Überzug
+kh-rudern-einarmig|Rudern (Kurzhantel, einarmig)|Rudern (KH, einarmig)|rudern|2|1||Kurzhantelrudern;KH-Rudern;One-Arm Row;Einarmiges Rudern;Dumbbell Row
+kh-rudern-vorgebeugt|Rudern vorgebeugt (Kurzhantel)|Rudern vorgebeugt (KH)|rudern|3|2||Bent-Over Dumbbell Row;Vorgebeugtes KH-Rudern
+kh-rudern-schraegbank|Rudern (Kurzhantel, Brustauflage)|Rudern (KH, Brustauflage)|rudern|2|2||Chest-Supported Row;Incline Row;Brustgestütztes Rudern
+renegade-row|Renegade Row (Kurzhantel)||renegade-row|5|3||Plank Row;Liegestütz-Rudern
+kb-rudern|Rudern (Kettlebell, einarmig)|Rudern (KB, einarmig)|rudern|2|2||Kettlebell Row;KB-Rudern
+kb-gorilla-rudern|Gorilla-Rudern (Kettlebell)||rudern|4|3||Gorilla Row;Kettlebell Gorilla Row
+lh-rudern|Rudern vorgebeugt (Langhantel)|Rudern vorgebeugt (LH)|rudern|4|1||Langhantelrudern;LH-Rudern;Barbell Row;Bent-Over Row
+lh-rudern-untergriff|Rudern vorgebeugt (Langhantel, Untergriff)|Rudern (LH, Untergriff)|rudern|4|2||Yates Row;Underhand Barbell Row;Untergriff-Rudern
+pendlay-row|Pendlay Row (Langhantel)||rudern|5|3||Pendlay-Rudern;Dead-Stop Row
+seal-row|Seal Row (Langhantel)||rudern|4|3||Seal Rows;Bankrudern bäuchlings
+mp-rudern|Rudern vorgebeugt (Multipresse)|Rudern vorgebeugt (MP)|rudern|3|3||Smith Machine Row;Multipresse Rudern
+t-bar-rudern|T-Bar-Rudern||rudern|4|2||T-Bar Row;T-Hantel-Rudern
+t-bar-rudern-brustgestuetzt|T-Bar-Rudern (Brustauflage)||rudern|2|2||Chest-Supported T-Bar Row;Brustgestütztes T-Bar-Rudern
+landmine-t-bar-rudern|T-Bar-Rudern (Landmine)||rudern|4|3||Landmine T-Bar Row;T-Bar Landmine
+landmine-rudern|Meadows Row (Landmine, einarmig)|Meadows Row|rudern|5|3||Meadows Rows;Landmine-Rudern einarmig
+kabel-rudern-sitzend|Rudern sitzend (Kabel, V-Griff)|Kabelrudern sitzend|rudern|2|1||Seated Cable Row;Kabelrudern;Low Row;Rudern am Kabel
+kabel-rudern-breit|Rudern sitzend (Kabel, breit)|Kabelrudern (breit)|rudern|2|2||Wide-Grip Cable Row;Breites Kabelrudern
+kabel-rudern-einarmig|Rudern (Kabel, einarmig)||rudern|2|2||Single-Arm Cable Row;Einarmiges Kabelrudern
+ruder-maschine|Rudern (Maschine)||rudern|1|1||Seated Row Machine;Rudermaschine;Maschinenrudern
+ruder-maschine-iso-lateral|Rudern (Maschine, iso-lateral)|Rudern (iso-lateral)|rudern|2|2||Iso-Lateral Row;Hammer Strength Row
+umgekehrtes-rudern|Umgekehrtes Rudern (Stange)||umgekehrtes-rudern|3|1||Australian Pull-up;Inverted Row;Australian Pullups
+tisch-rudern|Umgekehrtes Rudern (Tisch)||umgekehrtes-rudern|2|1||Tischrudern;Table Row;Rudern unter dem Tisch
+tisch-rudern-untergriff|Umgekehrtes Rudern (Tisch, Untergriff)|Tischrudern (Untergriff)|umgekehrtes-rudern|3|2||Underhand Table Row;Tischrudern Untergriff
+ringe-rudern|Umgekehrtes Rudern (Ringe)||umgekehrtes-rudern|3|2||Ring Row;Ringrudern
+trx-rudern|Umgekehrtes Rudern (TRX)||umgekehrtes-rudern|2|1||TRX Row;TRX-Rudern;Schlingentrainer-Rudern
+trx-power-pull|Power Pull (TRX, einarmig)||trx-power-pull|5|3||TRX Power Pull;Rudern mit Rotation
+tuerrahmen-rudern|Rudern (Türrahmen)||tuerrahmen-rudern|1|1||Doorframe Row;Türrahmen-Rudern;Rudern an der Tür
+handtuch-rudern-tuer|Rudern (Handtuch, Tür)||tuerrahmen-rudern|2|2||Towel Door Row;Handtuch-Rudern
+band-rudern-sitzend|Rudern sitzend (Band)||rudern|1|1||Seated Band Row;Band-Rudern sitzend
+band-rudern-vorgebeugt|Rudern vorgebeugt (Band)||rudern|1|2||Bent-Over Band Row;Band-Rudern ohne Anker
+band-rudern-einarmig|Rudern (Band, einarmig)||rudern|1|3||Single-Arm Band Row;Einarmiges Band-Rudern
+reverse-snow-angel|Reverse Snow Angel||reverse-snow-angel|2|3||Schneeengel Bauchlage;Prone Snow Angel
+superman|Superman||superman|1|2||Superman-Übung;Rückenheben in Bauchlage;Supermans
+hyperextension|Hyperextension (Rücken)||hyperextension|2|1||Hyperextensions;Rückenstrecker;Back Extension
+hyperextension-ball|Hyperextension (Gymnastikball)|Hyperextension (Ball)|hyperextension|2|3||Swiss Ball Back Extension;Rückenstrecken auf dem Ball
+rueckenstrecker-maschine|Rückenstrecker (Maschine)||rueckenstrecker|1|2||Back Extension Machine;Lower Back Machine
+kreuzheben|Kreuzheben (Langhantel)||kreuzheben|5|1||Kreuzheben;Deadlift;Deadlifts;Conventional Deadlift
+kreuzheben-defizit|Kreuzheben (Langhantel, Defizit)|Kreuzheben (Defizit)|kreuzheben|7|3||Deficit Deadlift;Defizit-Kreuzheben
+rack-pull|Rack Pull (Langhantel)||kreuzheben|4|2||Rack Deadlift;Kreuzheben ab Knie;Block Pull
+## schultern
+kh-schulterdruecken|Schulterdrücken (Kurzhantel, sitzend)|Schulterdrücken (KH, sitzend)|schulterdruecken|2|1||KH-Schulterdrücken;Dumbbell Shoulder Press;Shoulder Press
+kh-schulterdruecken-stehend|Schulterdrücken (Kurzhantel, stehend)|Schulterdrücken (KH, steh.)|schulterdruecken|3|2||Standing Dumbbell Press;KH-Schulterdrücken stehend
+kh-schulterdruecken-einarmig|Schulterdrücken (Kurzhantel, einarmig)|Schulterdrücken (KH, 1-arm.)|schulterdruecken|3|2||Single-Arm Dumbbell Press;Einarmiges Schulterdrücken
+arnold-press|Arnold Press (Kurzhantel)||schulterdruecken|4|2||Arnold-Drücken;Arnold Presses
+kb-schulterdruecken|Schulterdrücken (Kettlebell, einarmig)|Schulterdrücken (KB)|schulterdruecken|3|2||Kettlebell Press;KB-Drücken
+kb-bottoms-up-press|Bottoms-up-Press (Kettlebell)|Bottoms-up-Press (KB)|schulterdruecken|5|3||Bottoms-Up Press;KB Bottoms Up
+lh-schulterdruecken|Schulterdrücken (Langhantel, stehend)|Schulterdrücken (LH)|schulterdruecken|4|1||Military Press;OHP;Overhead Press;Frontdrücken
+lh-schulterdruecken-sitzend|Schulterdrücken (Langhantel, sitzend)|Schulterdrücken (LH, sitzend)|schulterdruecken|4|3||Seated Barbell Press;LH-Schulterdrücken sitzend
+z-press|Z-Press (Langhantel)||schulterdruecken|7|3||Z Press;Schulterdrücken am Boden sitzend
+mp-schulterdruecken|Schulterdrücken (Multipresse)|Schulterdrücken (MP)|schulterdruecken|2|2||Smith Machine Shoulder Press;Frontdrücken Multipresse
+schulterpresse-maschine|Schulterpresse (Maschine)||schulterdruecken|1|1||Shoulder Press Machine;Schultermaschine
+band-schulterdruecken|Schulterdrücken (Band)||schulterdruecken|1|2||Band Overhead Press;Band-Schulterdrücken
+landmine-press|Landmine Press (einarmig)||landmine-press|3|2||Einarmiger Landmine-Press;Landmine Presses
+landmine-press-kniend|Landmine Press (halbkniend)||landmine-press|3|3||Half-Kneeling Landmine Press;Halbkniende Landmine-Press
+push-press|Push Press (Langhantel)||push-press|5|2||Push Presses;Schwungdrücken
+kh-push-press|Push Press (Kurzhantel)||push-press|4|3||Dumbbell Push Press;KH-Push-Press
+kb-push-press|Push Press (Kettlebell)||push-press|4|3||Kettlebell Push Press;KB-Push-Press
+pike-liegestuetz|Pike-Liegestütz||pike-liegestuetz|4|1||Pike Push-up;Hecht-Liegestütz;Pike Pushups
+pike-liegestuetz-erhoeht|Pike-Liegestütz (Füße erhöht)|Pike-Liegestütz (erhöht)|pike-liegestuetz|5|2||Elevated Pike Push-up;Box Pike Push-up
+handstand-liegestuetz|Handstand-Liegestütz (Wand)||pike-liegestuetz|8|3||HSPU;Wall Handstand Push-up;Handstand Push-up
+handstand-liegestuetz-frei|Handstand-Liegestütz (frei)||pike-liegestuetz|10|3||Freestanding HSPU;Freier Handstand-Liegestütz
+handstand-wand|Handstand (Wand, Rücken zur Wand)|Handstand (Wand)|handstand|5|2||Wall Handstand;Handstand an der Wand
+handstand-wand-brust|Handstand (Wand, Bauch zur Wand)|Handstand (Bauch zur Wand)|handstand|5|3||Chest-to-Wall Handstand;Wall Walk Handstand
+handstand-frei|Handstand (frei)||handstand|8|3||Freestanding Handstand;Freier Handstand
+planche-lean|Planche Lean||planche|5|3||Planche-Vorlehne;Planche Leans
+planche-gehockt|Planche (gehockt)||planche|9|3||Tuck Planche;Planche Tuck
+kraehe|Krähe||kraehe|4|3||Crow Pose;Bakasana;Frog Stand
+kh-seitheben|Seitheben (Kurzhantel)||seitheben|1|1||Seitheben;Lateral Raise;Lateral Raises;Side Raises
+kh-seitheben-sitzend|Seitheben (Kurzhantel, sitzend)|Seitheben (KH, sitzend)|seitheben|1|3||Seated Lateral Raise;Sitzendes Seitheben
+kh-seitheben-weggelehnt|Seitheben (Kurzhantel, weggelehnt)|Seitheben (KH, weggelehnt)|seitheben|3|3||Lean-Away Lateral Raise;Seitheben einarmig weggelehnt
+kabel-seitheben|Seitheben (Kabel, einarmig)||seitheben|2|2||Cable Lateral Raise;Kabel-Seitheben
+seitheben-maschine|Seitheben (Maschine)||seitheben|1|2||Lateral Raise Machine;Seitheben-Maschine
+band-seitheben|Seitheben (Band)||seitheben|1|2||Band Lateral Raise;Band-Seitheben
+seitheben-isometrisch-wand|Seitheben (isometrisch, Wand)|Seitheben (isometr., Wand)|seitheben|1|3||Isometric Lateral Raise;Wand-Seitheben
+kh-lu-heben|Lu Raise (Kurzhantel)||seitheben|3|3||Lu Raises;Lu-Heben
+kh-scaption|Scaption (Kurzhantel)||seitheben|2|2||Heben in der Schulterblattebene;Y-Heben stehend;Scaption Raise
+kh-frontheben|Frontheben (Kurzhantel)||frontheben|1|2||Front Raise;Front Raises;Frontheben KH
+kabel-frontheben|Frontheben (Kabel)||frontheben|1|3||Cable Front Raise;Kabel-Frontheben
+band-frontheben|Frontheben (Band)||frontheben|1|3||Band Front Raise;Band-Frontheben
+scheiben-frontheben|Frontheben (Hantelscheibe)|Frontheben (Scheibe)|frontheben|1|3||Plate Front Raise;Scheiben-Frontheben
+kh-reverse-fly|Reverse Fly (Kurzhantel, vorgebeugt)|Reverse Fly (KH)|reverse-fly|2|1||Reverse Flys;Vorgebeugtes Seitheben;Rear Delt Fly;Hintere Schulter
+kh-reverse-fly-schraegbank|Reverse Fly (Kurzhantel, Brustauflage)|Reverse Fly (KH, Auflage)|reverse-fly|2|2||Chest-Supported Reverse Fly;Reverse Fly Schrägbank
+reverse-butterfly|Reverse Butterfly (Maschine)||reverse-fly|1|1||Reverse Pec Deck;Butterfly Reverse;Rear Delt Machine
+kabel-reverse-fly|Reverse Fly (Kabel)||reverse-fly|2|2||Cable Rear Delt Fly;Kabel Reverse Fly
+band-reverse-fly|Reverse Fly (Band)||reverse-fly|1|3||Band Reverse Fly;Band Rear Delt Fly
+band-pull-apart|Band Pull-apart||band-pull-apart|1|1||Pull Aparts;Band auseinanderziehen;Pull-Aparts
+face-pull|Face Pull (Kabel)||face-pull|2|1||Face Pulls;Facepull;Gesichtszug
+band-face-pull|Face Pull (Band)||face-pull|1|2||Band Face Pull;Band-Face-Pull
+trx-face-pull|Face Pull (TRX)||face-pull|3|3||TRX Face Pull;Schlingentrainer Face Pull
+kh-y-heben-schraegbank|Y-Heben (Kurzhantel, Schrägbank)|Y-Heben (KH, Schrägbank)|y-heben|2|2||Incline Y-Raise;Y Raise
+kabel-y-heben|Y-Heben (Kabel)||y-heben|3|3||Cable Y-Raise;Kabel-Y-Raise
+trx-y-heben|Y-Heben (TRX)||y-heben|4|3||TRX Y-Raise;TRX Y Fly
+ytw-heben|Y-T-W-Heben (Bauchlage)||y-heben|1|2||YTW;YTWs;Prone Y-T-W
+kh-aufrechtes-rudern|Aufrechtes Rudern (Kurzhantel)|Aufrechtes Rudern (KH)|aufrechtes-rudern|3|2||Upright Row;Aufrechtes Rudern KH
+lh-aufrechtes-rudern|Aufrechtes Rudern (Langhantel)|Aufrechtes Rudern (LH)|aufrechtes-rudern|3|3||Barbell Upright Row;Kinnziehen
+kabel-aufrechtes-rudern|Aufrechtes Rudern (Kabel)||aufrechtes-rudern|2|3||Cable Upright Row;Kabel aufrechtes Rudern
+band-aufrechtes-rudern|Aufrechtes Rudern (Band)||aufrechtes-rudern|1|3||Band Upright Row;Band aufrechtes Rudern
+kh-aussenrotation-seitlage|Außenrotation (Kurzhantel, Seitlage)|Außenrotation (KH, Seitlage)|aussenrotation|1|2||External Rotation;Rotatorenmanschette;Außenrotation liegend
+kabel-aussenrotation|Außenrotation (Kabel)||aussenrotation|1|2||Cable External Rotation;Kabel-Außenrotation
+band-aussenrotation|Außenrotation (Band)||aussenrotation|1|1||Band External Rotation;Rotatorenmanschette Band
+kh-cuban-press|Cuban Press (Kurzhantel)||aussenrotation|4|3||Kubanisches Drücken;Cuban Rotation
+kabel-innenrotation|Innenrotation (Kabel)||innenrotation|1|3||Cable Internal Rotation;Kabel-Innenrotation
+band-innenrotation|Innenrotation (Band)||innenrotation|1|2||Band Internal Rotation;Band-Innenrotation
+kb-halo|Halo (Kettlebell)||halo|2|3||Kettlebell Halo;KB-Halo
+kh-shrugs|Shrugs (Kurzhantel)||shrugs|1|1||Schulterheben;Dumbbell Shrug;Trapez;Schulterzucken
+lh-shrugs|Shrugs (Langhantel)||shrugs|2|2||Barbell Shrug;Schulterheben LH
+trap-bar-shrugs|Shrugs (Trap-Bar)||shrugs|2|3||Trap Bar Shrug;Hex Bar Shrug
+kabel-shrugs|Shrugs (Kabel)||shrugs|1|3||Cable Shrug;Kabel-Shrugs
+band-shrugs|Shrugs (Band)||shrugs|1|3||Band Shrug;Band-Shrugs
+scapula-liegestuetz|Scapula-Liegestütz||serratus|1|2||Push-up Plus;Scapular Push-up;Liegestütz-Plus
+band-serratus-punch|Serratus-Punch (Band)||serratus|1|3||Serratus Punch;Band Punch
+kh-serratus-punch|Serratus-Punch (Kurzhantel, Rückenlage)|Serratus-Punch (KH)|serratus|1|3||Supine Serratus Punch;Dumbbell Punch
+wand-gleiten|Wand-Gleiten (Unterarme)||serratus|1|3||Serratus Wall Slide;Wall Slide;Wall Slides
+nacken-isometrie|Nacken isometrisch (Hand gegen Kopf)|Nacken isometrisch|nacken|1|2||Neck Isometrics;Nackenkräftigung;Isometrisches Nackentraining
+## bizeps
+kh-curl|Bizepscurl (Kurzhantel)||curl|1|1||Kurzhantel-Curl;KH-Curl;Dumbbell Curl;Curls;Bizeps Curls
+kh-curl-abwechselnd|Bizepscurl (Kurzhantel, abwechselnd)|Bizepscurl (KH, abwechs.)|curl|1|2||Alternating Dumbbell Curl;Abwechselnde Curls
+hammercurl|Hammercurl (Kurzhantel)||hammercurl|1|1||Hammer Curls;Hammercurls;Hammer Curl
+kh-hammercurl-kreuz|Hammercurl (Kurzhantel, über Kreuz)|Hammercurl (über Kreuz)|hammercurl|2|3||Cross-Body Hammer Curl;Crossbody Curl
+kh-curl-schraegbank|Bizepscurl (Kurzhantel, Schrägbank)|Schrägbank-Curl (KH)|curl|3|2||Incline Dumbbell Curl;Schrägbankcurls
+konzentrationscurl|Konzentrationscurl (Kurzhantel)|Konzentrationscurl|curl|1|2||Concentration Curl;Konzentrations-Curls
+spider-curl|Spider Curl (Kurzhantel)||curl|3|3||Spider Curls;Spidercurl
+zottman-curl|Zottman-Curl (Kurzhantel)||curl|3|3||Zottman Curl;Zottman Curls
+kh-scottcurl|Scottcurl (Kurzhantel, einarmig)|Scottcurl (KH, einarmig)|scottcurl|2|2||Preacher Curl Dumbbell;Einarmiger Scottcurl
+kh-scottcurl-schraegbank|Scottcurl (Kurzhantel, Schrägbanklehne)|Scottcurl (KH, Lehne)|scottcurl|2|3||Preacher Curl on Incline Bench;Scottcurl ohne Scottbank
+sz-curl|Bizepscurl (SZ-Stange)||curl|1|1||SZ-Curl;EZ-Bar Curl;SZ-Stangen-Curl
+lh-curl|Bizepscurl (Langhantel)||curl|2|1||Langhantel-Curl;LH-Curl;Barbell Curl;Stangencurl
+lh-drag-curl|Drag Curl (Langhantel)||curl|3|3||Drag Curls;Barbell Drag Curl
+sz-scottcurl|Scottcurl (SZ-Stange)||scottcurl|2|1||Preacher Curl;Scott-Curls;Scottcurls
+kabel-scottcurl|Scottcurl (Kabel)||scottcurl|2|3||Cable Preacher Curl;Kabel-Scottcurl
+kabel-curl|Bizepscurl (Kabel, Stange)|Bizepscurl (Kabel)|curl|1|1||Cable Curl;Kabelcurl;Bizeps am Kabel
+kabel-curl-einarmig|Bizepscurl (Kabel, einarmig)|Bizepscurl (Kabel, 1-arm.)|curl|1|3||Single-Arm Cable Curl;Einarmiger Kabelcurl
+kabel-curl-ueberkopf|Bizepscurl (Kabel, über Kopf)|Bizepscurl (Kabel, Überkopf)|curl|3|3||Overhead Cable Curl;Double Biceps Cable Curl
+bayesian-curl|Bayesian Curl (Kabel)||curl|3|2||Bayesian Cable Curl;Kabelcurl hinter dem Körper
+kabel-hammercurl-seil|Hammercurl (Kabel, Seil)|Hammercurl (Seil)|hammercurl|1|2||Rope Hammer Curl;Seil-Hammercurl
+bizeps-maschine|Bizepscurl (Maschine)||curl|1|2||Biceps Curl Machine;Bizepsmaschine
+kb-curl|Bizepscurl (Kettlebell, beidhändig)|Bizepscurl (KB)|curl|1|3||Kettlebell Curl;KB-Curl
+kb-curl-einarmig|Bizepscurl (Kettlebell, einarmig)|Bizepscurl (KB, einarmig)|curl|1|3||Single-Arm Kettlebell Curl;KB-Curl einarmig
+band-curl|Bizepscurl (Band)||curl|1|1||Band Curl;Bizepscurl mit Widerstandsband;Gummiband Curl
+band-hammercurl|Hammercurl (Band)||hammercurl|1|3||Band Hammer Curl;Band-Hammercurl
+trx-bizepscurl|Bizepscurl (TRX)||curl|3|2||TRX Curl;TRX Bizeps
+ringe-bizepscurl|Bizepscurl (Ringe)||curl|4|3||Ring Curl;Ringcurl
+bizepscurl-tisch|Bizepscurl (Körpergewicht, Tisch)|Bizepscurl (Tisch)|curl|3|2||Bodyweight Curl;Tisch-Curl
+bizepscurl-handtuch|Bizepscurl (Handtuch, Beinwiderstand)|Bizepscurl (Handtuch)|curl|1|3|reha|Towel Curl;Handtuch-Curl
+bizepscurl-selbstwiderstand|Bizepscurl (Selbstwiderstand)|Bizepscurl (Selbstwiderst.)|curl|1|3|reha|Self-Resisted Curl;Isometrischer Curl
+## trizeps
+liegestuetz-diamant|Diamant-Liegestütz||liegestuetz|5|1||Diamond Push-up;Diamond Pushups;Trizeps-Liegestütz
+trizeps-strecken-koerpergewicht|Trizepsstrecken (Körpergewicht, erhöht)|Trizepsstrecken (KG)|trizepsstrecken-liegend|4|3||Bodyweight Skull Crusher;Bodyweight Triceps Extension
+dips-boden|Bankdips (Boden)||bankdips|1|3||Floor Dips;Boden-Dips
+dips-bank|Bankdips (Bank/Stuhl)|Bankdips|bankdips|2|1||Bench Dips;Dips am Stuhl;Chair Dips;Stuhl-Dips
+dips-trizeps|Dips (Trizeps, aufrecht)|Dips (Trizeps)|dips|5|2||Triceps Dips;Trizeps-Dips
+dips-negativ|Dips (negativ)||dips|3|3||Negative Dips;Exzentrische Dips
+dips-stuetz-halten|Stütz halten (Barren)||stuetz|2|3||Support Hold;Barrenstütz halten;Dip Hold
+ringe-stuetz|Stütz halten (Ringe)||stuetz|5|3||Ring Support Hold;Ringstütz
+dips-maschine|Dips (Maschine, sitzend)|Dips (Maschine)|dips|1|2||Seated Dip Machine;Dip-Maschine
+kh-kickback|Kickback (Kurzhantel)||trizeps-kickback|1|2||Triceps Kickback;Kickbacks;Trizeps-Kickback
+kabel-kickback|Kickback (Kabel)||trizeps-kickback|2|3||Cable Triceps Kickback;Kabel-Kickback Trizeps
+band-trizeps-kickback|Kickback (Band)||trizeps-kickback|1|3||Band Kickback;Band-Kickback Trizeps
+kh-trizeps-ueberkopf|Trizepsstrecken über Kopf (Kurzhantel)|Trizeps über Kopf (KH)|trizepsstrecken-ueberkopf|2|1||French Press stehend;Overhead Triceps Extension;Trizepsdrücken über Kopf
+kh-trizeps-ueberkopf-einarmig|Trizepsstrecken über Kopf (Kurzhantel, einarmig)|Trizeps über Kopf (KH, 1-a.)|trizepsstrecken-ueberkopf|2|3||Single-Arm Overhead Extension;Einarmiges Trizepsstrecken
+kb-trizeps-ueberkopf|Trizepsstrecken über Kopf (Kettlebell)|Trizeps über Kopf (KB)|trizepsstrecken-ueberkopf|2|3||Kettlebell Overhead Extension;KB Trizeps
+sz-trizeps-ueberkopf|Trizepsstrecken über Kopf (SZ-Stange)|Trizeps über Kopf (SZ)|trizepsstrecken-ueberkopf|3|2||EZ-Bar Overhead Extension;French Press SZ stehend
+kabel-trizeps-ueberkopf|Trizepsstrecken über Kopf (Kabel, Seil)|Trizeps über Kopf (Kabel)|trizepsstrecken-ueberkopf|2|2||Overhead Cable Extension;Overhead Rope Extension
+band-trizeps-ueberkopf|Trizepsstrecken über Kopf (Band)|Trizeps über Kopf (Band)|trizepsstrecken-ueberkopf|1|2||Band Overhead Extension;Band French Press
+kh-french-press|French Press (Kurzhantel, liegend)|French Press (KH)|trizepsstrecken-liegend|2|2||Skull Crusher Kurzhantel;Dumbbell Skull Crusher;Stirndrücken KH
+sz-french-press|French Press (SZ-Stange, liegend)|French Press (SZ)|trizepsstrecken-liegend|3|1||Skull Crusher;Skullcrusher;Stirndrücken;Lying Triceps Extension
+lh-french-press|French Press (Langhantel, liegend)|French Press (LH)|trizepsstrecken-liegend|4|3||Barbell Skull Crusher;LH-Skullcrusher
+tate-press|Tate Press (Kurzhantel)||trizepsstrecken-liegend|5|3||Tate Presses;Elbows-out Extension
+jm-press|JM Press (Langhantel)||jm-press|6|3||JM Presses;JM-Drücken
+trx-trizepsstrecken|Trizepsstrecken (TRX)||trizepsstrecken-liegend|4|3||TRX Triceps Extension;TRX Skull Crusher
+kh-bankdruecken-eng|Bankdrücken eng (Kurzhantel)|Bankdrücken eng (KH)|bankdruecken-eng|2|2||Close-Grip Dumbbell Press;Enges KH-Bankdrücken
+lh-bankdruecken-eng|Bankdrücken eng (Langhantel)|Bankdrücken eng (LH)|bankdruecken-eng|4|1||Close-Grip Bench Press;Enges Bankdrücken;CGBP
+mp-bankdruecken-eng|Bankdrücken eng (Multipresse)|Bankdrücken eng (MP)|bankdruecken-eng|2|3||Smith Close-Grip Bench;Enges Bankdrücken Multipresse
+kabel-trizeps-stange|Trizepsdrücken (Kabel, Stange)|Trizepsdrücken (Stange)|trizepsdruecken|1|1||Pushdown;Triceps Pushdown;Trizepsdrücken am Kabel;Pushdowns
+kabel-trizeps-seil|Trizepsdrücken (Kabel, Seil)|Trizepsdrücken (Seil)|trizepsdruecken|1|1||Rope Pushdown;Seil-Pushdown;Trizeps Seil
+kabel-trizeps-einarmig|Trizepsdrücken (Kabel, einarmig)|Trizepsdrücken (einarmig)|trizepsdruecken|2|3||Single-Arm Pushdown;Einarmiger Pushdown
+kabel-trizeps-untergriff|Trizepsdrücken (Kabel, Untergriff)|Trizepsdrücken (Untergriff)|trizepsdruecken|2|3||Reverse-Grip Pushdown;Untergriff Pushdown
+kabel-trizeps-kreuz|Trizepsstrecken über Kreuz (Kabel)|Trizeps über Kreuz (Kabel)|trizepsdruecken|3|3||Cross-Body Cable Extension;Cable Cross Triceps
+band-trizepsdruecken|Trizepsdrücken (Band)||trizepsdruecken|1|2||Band Pushdown;Pushdown mit Band
+trizeps-maschine|Trizepsstrecken (Maschine)|Trizeps-Maschine|trizepsdruecken|1|2||Triceps Machine;Trizepsmaschine;Triceps Extension Machine
+## unterarme
+kh-handgelenk-curl|Handgelenkcurl (Kurzhantel)||handgelenkcurl|1|2||Wrist Curl;Handgelenk-Curl;Unterarmcurl
+lh-handgelenk-curl|Handgelenkcurl (Langhantel)||handgelenkcurl|1|3||Barbell Wrist Curl;LH-Handgelenkcurl
+band-handgelenk-curl|Handgelenkcurl (Band)||handgelenkcurl|1|3||Band Wrist Curl;Band-Handgelenkcurl
+kh-handgelenk-strecken|Handgelenkstrecken (Kurzhantel)|Handgelenkstrecken (KH)|handgelenkstrecken|1|2||Reverse Wrist Curl;Wrist Extension;Reverse Handgelenkcurl
+lh-handgelenk-strecken|Handgelenkstrecken (Langhantel)|Handgelenkstrecken (LH)|handgelenkstrecken|1|3||Barbell Wrist Extension;Reverse Wrist Curl LH
+kh-reverse-curl|Reverse Curl (Kurzhantel)||reverse-curl|1|2||Reverse Curls;Obergriff-Curl
+sz-reverse-curl|Reverse Curl (SZ-Stange)||reverse-curl|1|2||EZ-Bar Reverse Curl;Reverse Curl SZ
+lh-reverse-curl|Reverse Curl (Langhantel)||reverse-curl|2|3||Barbell Reverse Curl;Reverse Curl LH
+kh-unterarm-rotation|Unterarmdrehung (Kurzhantel)||unterarm-rotation|1|3||Pronation Supination;Wrist Rotation;Tennisarm-Übung
+dead-hang|Hängen (passiv, Dead Hang)|Hängen (Dead Hang)|haengen|1|1||Dead Hang;Deadhang;Hängen an der Stange
+handtuch-haengen|Hängen (Handtuch)||haengen|4|3||Towel Hang;Towel Dead Hang
+unterarmroller|Unterarmroller||unterarmroller|2|3||Wrist Roller;Rollstange
+kb-bottoms-up-halten|Bottoms-up halten (Kettlebell)|Bottoms-up halten (KB)|griffkraft|4|3||Bottoms-Up Hold;KB Bottoms Up Hold
+hantelscheibe-pinch|Pinch Grip (Hantelscheiben)|Pinch Grip (Scheiben)|griffkraft|2|3||Plate Pinch;Scheiben-Pinch;Pinch Hold
+handtrainer|Handtrainer (Gripper)||griffkraft|1|2||Hand Gripper;Griffkraft;Gripper
+isometrischer-handgriff|Handgriff isometrisch (Handtrainer)|Handgriff isometrisch|griffkraft|1|3|reha|Isometric Handgrip;Handgriff halten
+handtuch-auswringen|Handtuch auswringen||griffkraft|1|3|reha|Towel Wring;Towel Twist
+faustschluss|Faustschluss (schnell öffnen/schließen)|Faustschluss|griffkraft|1|3|reha|Fist Clenches;Hand öffnen schließen
+band-fingerstrecken|Fingerstrecken (Band)||fingerstrecken|1|3|reha|Finger Extensions;Band Finger Extension
+fingerliegestuetz|Liegestütz (Fingerspitzen)||liegestuetz|7|3||Fingertip Push-up;Fingerliegestütz

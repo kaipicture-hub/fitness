@@ -1,0 +1,485 @@
+{
+ "_beschreibung": "Gemeinsame Suchtests für merge.py und die App-Suche (JS/Kotlin). pruefung.top = Anzahl der ersten Treffer, die die Bedingung erfüllen müssen (bei top=1 nur der erste). feld: familie | id | category | muskel (Hauptmuskel) | muskel_oder_familie | muskel_oder_category | category_und_ort.",
+ "regeln": {
+  "normalisierung": "klein, ä→ae, ö→oe, ü→ue, ß→ss, Satzzeichen → Leerzeichen",
+  "stoppwoerter": "vokabular.stoppwoerter_suche",
+  "ortswoerter": "vokabular.ortswoerter_suche (als Filter auf orte)",
+  "stamm": "Endungen en/er/e/n/s ab 5 Zeichen entfernen; Plural-s auch ab 4 Zeichen (rdls → rdl)",
+  "tippfehler": "Damerau-Levenshtein ≤ 1 ab 5 Zeichen, ≤ 2 ab 9 Zeichen, nur wenn kein exakter/Präfix-Treffer",
+  "rangfolge": "Phrase exakt +5, Token in Name/Alias 3, Kategorie/Typ/Hauptmuskel 3 (+1), sonstige 2, Präfix 1, Tippfehler 1; dann prioritaet, Namenslänge"
+ },
+ "tests": [
+  {
+   "q": "squats",
+   "pruefung": {
+    "top": 1,
+    "feld": "familie",
+    "werte": [
+     "kniebeuge"
+    ]
+   },
+   "beschreibung": "Top 1 aus Familie kniebeuge"
+  },
+  {
+   "q": "sqaut",
+   "pruefung": {
+    "top": 1,
+    "feld": "familie",
+    "werte": [
+     "kniebeuge"
+    ]
+   },
+   "beschreibung": "Tippfehler: Top 1 Kniebeuge"
+  },
+  {
+   "q": "kniebeugn",
+   "pruefung": {
+    "top": 1,
+    "feld": "familie",
+    "werte": [
+     "kniebeuge"
+    ]
+   },
+   "beschreibung": "Tippfehler: Top 1 Kniebeuge"
+  },
+  {
+   "q": "crunches",
+   "pruefung": {
+    "top": 1,
+    "feld": "familie",
+    "werte": [
+     "crunch"
+    ]
+   },
+   "beschreibung": "Top 1 Crunch"
+  },
+  {
+   "q": "curls",
+   "pruefung": {
+    "top": 3,
+    "feld": "familie",
+    "werte": [
+     "curl",
+     "hammercurl",
+     "scottcurl"
+    ]
+   },
+   "beschreibung": "Top 3 Curls"
+  },
+  {
+   "q": "bizeps curl",
+   "pruefung": {
+    "top": 3,
+    "feld": "familie",
+    "werte": [
+     "curl",
+     "hammercurl",
+     "scottcurl"
+    ]
+   },
+   "beschreibung": "Top 3 Curls"
+  },
+  {
+   "q": "hammercurls",
+   "pruefung": {
+    "top": 1,
+    "feld": "familie",
+    "werte": [
+     "hammercurl"
+    ]
+   },
+   "beschreibung": "Top 1 Hammercurl"
+  },
+  {
+   "q": "pullups",
+   "pruefung": {
+    "top": 1,
+    "feld": "familie",
+    "werte": [
+     "klimmzug"
+    ]
+   },
+   "beschreibung": "Top 1 Klimmzug"
+  },
+  {
+   "q": "klimmzüge",
+   "pruefung": {
+    "top": 1,
+    "feld": "familie",
+    "werte": [
+     "klimmzug"
+    ]
+   },
+   "beschreibung": "Top 1 Klimmzug"
+  },
+  {
+   "q": "situps",
+   "pruefung": {
+    "top": 1,
+    "feld": "familie",
+    "werte": [
+     "sit-up"
+    ]
+   },
+   "beschreibung": "Top 1 Sit-up"
+  },
+  {
+   "q": "pushup",
+   "pruefung": {
+    "top": 1,
+    "feld": "familie",
+    "werte": [
+     "liegestuetz"
+    ]
+   },
+   "beschreibung": "Top 1 Liegestütz"
+  },
+  {
+   "q": "liegestütze",
+   "pruefung": {
+    "top": 1,
+    "feld": "familie",
+    "werte": [
+     "liegestuetz"
+    ]
+   },
+   "beschreibung": "Top 1 Liegestütz"
+  },
+  {
+   "q": "ausfallschritte",
+   "pruefung": {
+    "top": 1,
+    "feld": "familie",
+    "werte": [
+     "ausfallschritt"
+    ]
+   },
+   "beschreibung": "Top 1 Ausfallschritt"
+  },
+  {
+   "q": "latziehen",
+   "pruefung": {
+    "top": 1,
+    "feld": "familie",
+    "werte": [
+     "latzug"
+    ]
+   },
+   "beschreibung": "Top 1 Latzug"
+  },
+  {
+   "q": "lat pulldown",
+   "pruefung": {
+    "top": 1,
+    "feld": "familie",
+    "werte": [
+     "latzug"
+    ]
+   },
+   "beschreibung": "Top 1 Latzug"
+  },
+  {
+   "q": "lat",
+   "pruefung": {
+    "top": 5,
+    "feld": "muskel_oder_familie",
+    "werte": [
+     "latissimus",
+     "latzug",
+     "ueberzug"
+    ]
+   },
+   "beschreibung": "Top 5 Latzug/Latissimus, kein „Klatschen“"
+  },
+  {
+   "q": "bauch",
+   "pruefung": {
+    "top": 5,
+    "feld": "category",
+    "werte": [
+     "bauch"
+    ]
+   },
+   "beschreibung": "Top 5 Kategorie Bauch"
+  },
+  {
+   "q": "po",
+   "pruefung": {
+    "top": 5,
+    "feld": "muskel_oder_category",
+    "werte": [
+     "gesaess"
+    ]
+   },
+   "beschreibung": "Top 5 Gesäß"
+  },
+  {
+   "q": "po übungen",
+   "pruefung": {
+    "top": 5,
+    "feld": "muskel_oder_category",
+    "werte": [
+     "gesaess"
+    ]
+   },
+   "beschreibung": "Füllwort: Top 5 Gesäß"
+  },
+  {
+   "q": "übungen für den rücken",
+   "pruefung": {
+    "top": 5,
+    "feld": "category",
+    "werte": [
+     "ruecken"
+    ]
+   },
+   "beschreibung": "Füllwörter: Top 5 Rücken"
+  },
+  {
+   "q": "rücken",
+   "pruefung": {
+    "top": 5,
+    "feld": "category",
+    "werte": [
+     "ruecken"
+    ]
+   },
+   "beschreibung": "Top 5 Rücken, nicht „Rückenlage“"
+  },
+  {
+   "q": "beine zuhause",
+   "pruefung": {
+    "top": 5,
+    "feld": "category_und_ort",
+    "werte": [
+     "beine",
+     "zuhause"
+    ]
+   },
+   "beschreibung": "Ortswort als Filter: Top 5 Beine, zuhause machbar"
+  },
+  {
+   "q": "oberschenkel innen",
+   "pruefung": {
+    "top": 3,
+    "feld": "muskel",
+    "werte": [
+     "adduktoren"
+    ]
+   },
+   "beschreibung": "Top 3 Adduktoren"
+  },
+  {
+   "q": "kh bank",
+   "pruefung": {
+    "top": 1,
+    "feld": "id",
+    "werte": [
+     "kh-bankdruecken"
+    ]
+   },
+   "beschreibung": "Top 1 Bankdrücken (Kurzhantel)"
+  },
+  {
+   "q": "bankdrücken",
+   "pruefung": {
+    "top": 1,
+    "feld": "id",
+    "werte": [
+     "lh-bankdruecken"
+    ]
+   },
+   "beschreibung": "Top 1 Bankdrücken (Langhantel)"
+  },
+  {
+   "q": "incline press",
+   "pruefung": {
+    "top": 3,
+    "feld": "familie",
+    "werte": [
+     "schraegbankdruecken"
+    ]
+   },
+   "beschreibung": "Top 3 Schrägbankdrücken"
+  },
+  {
+   "q": "dumbbell row",
+   "pruefung": {
+    "top": 1,
+    "feld": "id",
+    "werte": [
+     "kh-rudern-einarmig"
+    ]
+   },
+   "beschreibung": "Top 1 Rudern (KH)"
+  },
+  {
+   "q": "rdl",
+   "pruefung": {
+    "top": 1,
+    "feld": "familie",
+    "werte": [
+     "rdl"
+    ]
+   },
+   "beschreibung": "Top 1 RDL"
+  },
+  {
+   "q": "rdls",
+   "pruefung": {
+    "top": 3,
+    "feld": "familie",
+    "werte": [
+     "rdl",
+     "rdl-einbeinig"
+    ]
+   },
+   "beschreibung": "Plural-Kurzform: Top 3 RDL"
+  },
+  {
+   "q": "bss",
+   "pruefung": {
+    "top": 1,
+    "feld": "familie",
+    "werte": [
+     "bulgarian-split-squat"
+    ]
+   },
+   "beschreibung": "Top 1 Bulgarian Split Squat"
+  },
+  {
+   "q": "hip thrust",
+   "pruefung": {
+    "top": 1,
+    "feld": "familie",
+    "werte": [
+     "hip-thrust"
+    ]
+   },
+   "beschreibung": "Top 1 Hip Thrust"
+  },
+  {
+   "q": "dip",
+   "pruefung": {
+    "top": 1,
+    "feld": "familie",
+    "werte": [
+     "dips",
+     "bankdips"
+    ]
+   },
+   "beschreibung": "Top 1 Dips (nicht Dip-Station)"
+  },
+  {
+   "q": "dips",
+   "pruefung": {
+    "top": 1,
+    "feld": "familie",
+    "werte": [
+     "dips",
+     "bankdips"
+    ]
+   },
+   "beschreibung": "Top 1 Dips"
+  },
+  {
+   "q": "beinpresse",
+   "pruefung": {
+    "top": 1,
+    "feld": "familie",
+    "werte": [
+     "beinpresse"
+    ]
+   },
+   "beschreibung": "Top 1 Beinpresse"
+  },
+  {
+   "q": "schulterdrücken",
+   "pruefung": {
+    "top": 1,
+    "feld": "familie",
+    "werte": [
+     "schulterdruecken"
+    ]
+   },
+   "beschreibung": "Top 1 Schulterdrücken"
+  },
+  {
+   "q": "skullcrusher",
+   "pruefung": {
+    "top": 1,
+    "feld": "familie",
+    "werte": [
+     "trizepsstrecken-liegend"
+    ]
+   },
+   "beschreibung": "Top 1 French Press"
+  },
+  {
+   "q": "jumping jacks",
+   "pruefung": {
+    "top": 1,
+    "feld": "familie",
+    "werte": [
+     "hampelmann"
+    ]
+   },
+   "beschreibung": "Top 1 Hampelmann"
+  },
+  {
+   "q": "joggen",
+   "pruefung": {
+    "top": 1,
+    "feld": "familie",
+    "werte": [
+     "laufen"
+    ]
+   },
+   "beschreibung": "Top 1 Laufen"
+  },
+  {
+   "q": "dehnen beinbeuger",
+   "pruefung": {
+    "top": 1,
+    "feld": "familie",
+    "werte": [
+     "beinbeuger-dehnung"
+    ]
+   },
+   "beschreibung": "Top 1 Beinbeuger-Dehnung"
+  },
+  {
+   "q": "blackroll",
+   "pruefung": {
+    "top": 1,
+    "feld": "familie",
+    "werte": [
+     "faszienrolle"
+    ]
+   },
+   "beschreibung": "Top 1 Faszienrolle"
+  },
+  {
+   "q": "wadenheben",
+   "pruefung": {
+    "top": 1,
+    "feld": "familie",
+    "werte": [
+     "wadenheben"
+    ]
+   },
+   "beschreibung": "Top 1 Wadenheben"
+  },
+  {
+   "q": "seitheben",
+   "pruefung": {
+    "top": 1,
+    "feld": "familie",
+    "werte": [
+     "seitheben"
+    ]
+   },
+   "beschreibung": "Top 1 Seitheben"
+  }
+ ]
+}

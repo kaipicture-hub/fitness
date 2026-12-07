@@ -1,0 +1,228 @@
+{
+  "id": "kh-seitheben",
+  "version": 2,
+  "views": [
+    {
+      "id": "front",
+      "cam": "front",
+      "titel": "Front"
+    },
+    {
+      "id": "seite",
+      "cam": "side",
+      "yaw": 12,
+      "titel": "Seite"
+    }
+  ],
+  "props": [
+    {
+      "type": "floor",
+      "cx": 0,
+      "w": 140,
+      "d": 100
+    },
+    {
+      "type": "dumbbell",
+      "attach": "grip_l",
+      "axis": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "dumbbell",
+      "attach": "grip_r",
+      "axis": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "hands": {
+    "both": "fist"
+  },
+  "keyframes": [
+    {
+      "name": "unten",
+      "pose": {
+        "root": [
+          0,
+          93
+        ],
+        "trunk": 4,
+        "hip_l": 4,
+        "hip_abd_l": -1,
+        "knee_l": 7,
+        "neck": 0,
+        "shoulder_l": 7,
+        "shoulder_plane_l": 55,
+        "elbow_l": 12
+      },
+      "fix": [
+        {
+          "point": "heel_l",
+          "at": [
+            -4,
+            0,
+            null
+          ]
+        },
+        {
+          "point": "ball_l",
+          "on": "floor"
+        },
+        {
+          "segment": "farm_l",
+          "dir": [
+            0.05,
+            -1,
+            0
+          ],
+          "weight": 0.25
+        }
+      ],
+      "free": [
+        "root",
+        "hip",
+        "ankle",
+        "shoulder_rot",
+        "elbow"
+      ],
+      "hold": 0.3
+    },
+    {
+      "name": "oben",
+      "pose": {
+        "shoulder_l": 88,
+        "shoulder_plane_l": 55,
+        "elbow_l": 14,
+        "shoulder_rot_l": 22
+      },
+      "fix": [
+        {
+          "point": "heel_l",
+          "at": "keep"
+        },
+        {
+          "point": "ball_l",
+          "on": "floor"
+        }
+      ],
+      "free": [
+        "root",
+        "hip",
+        "ankle"
+      ],
+      "hold": 0.25
+    }
+  ],
+  "tempo": [
+    {
+      "dauer": 1.1,
+      "typ": "konzentrisch"
+    },
+    {
+      "dauer": 1.6,
+      "typ": "exzentrisch"
+    }
+  ],
+  "end_keyframe": "oben",
+  "phasen": {
+    "unten": {
+      "titel": "Unten",
+      "sr": "Aufrecht, Hanteln hängen seitlich neben den Oberschenkeln, Ellbogen leicht gebeugt."
+    },
+    "oben": {
+      "titel": "Oben",
+      "sr": "Arme seitlich und leicht nach vorn bis auf Schulterhöhe, Ellbogen führt, Hand auf Ellbogenhöhe."
+    }
+  },
+  "cues": [
+    {
+      "phase": "unten",
+      "offset": 0,
+      "text": "Ellbogen führen.",
+      "wdh": "erste"
+    },
+    {
+      "phase": "oben",
+      "offset": 0.05,
+      "text": "Nur bis Schulterhöhe.",
+      "wdh": "erste"
+    }
+  ],
+  "pfeile": [
+    {
+      "point": "grip_l",
+      "von": "unten",
+      "nach": "oben",
+      "offset": [
+        0,
+        0,
+        12
+      ],
+      "views": [
+        "front"
+      ]
+    },
+    {
+      "point": "grip_r",
+      "von": "unten",
+      "nach": "oben",
+      "offset": [
+        0,
+        0,
+        -12
+      ],
+      "views": [
+        "front"
+      ]
+    }
+  ],
+  "fehler": [
+    {
+      "id": "zu-hoch",
+      "titel": "Arme über Schulterhöhe",
+      "text": "Nur bis Schulterhöhe heben, Schultern bleiben unten.",
+      "marker": {
+        "point": "shoulder_top_l",
+        "r": 9,
+        "views": [
+          "front",
+          "seite"
+        ],
+        "kf": [
+          "oben"
+        ]
+      },
+      "keyframes": {
+        "oben": {
+          "pose": {
+            "shoulder_l": 118,
+            "elbow_l": 10,
+            "scap_elev_l": 4,
+            "shoulder_rot_l": 22
+          },
+          "fix": [
+            {
+              "point": "heel_l",
+              "at": "keep"
+            },
+            {
+              "point": "ball_l",
+              "on": "floor"
+            }
+          ],
+          "free": [
+            "root",
+            "hip",
+            "ankle"
+          ]
+        }
+      }
+    }
+  ],
+  "mirror": false
+}

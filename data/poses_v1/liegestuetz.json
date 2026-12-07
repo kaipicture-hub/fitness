@@ -1,0 +1,115 @@
+{
+  "id": "liegestuetz",
+  "name": "Liegestütz",
+  "view": "side",
+  "props": [
+    {
+      "id": "boden",
+      "type": "floor"
+    },
+    {
+      "id": "matte",
+      "type": "mat",
+      "x": [
+        -105,
+        75
+      ]
+    }
+  ],
+  "keyframes": [
+    {
+      "name": "oben",
+      "pose": {
+        "root": [
+          -10,
+          62
+        ],
+        "trunk": 72,
+        "hip_l": 0,
+        "knee_l": 0,
+        "ankle_l": 12,
+        "neck": -8
+      },
+      "abs": {
+        "uarm_l": 0,
+        "farm_l": 0,
+        "hand_l": 90
+      },
+      "fix": [
+        {
+          "point": "toe_tip_l",
+          "at": [
+            -98,
+            0
+          ]
+        },
+        {
+          "point": "palm_l",
+          "at": [
+            36,
+            0
+          ]
+        },
+        {
+          "point": "fingertip_l",
+          "on": "floor"
+        }
+      ],
+      "free": [
+        "root",
+        "trunk",
+        "shoulder",
+        "wrist",
+        "ankle"
+      ],
+      "hold": 0.25
+    },
+    {
+      "name": "unten",
+      "pose": {
+        "trunk": 84,
+        "elbow_l": 100,
+        "shoulder_l": 25
+      },
+      "fix": [
+        {
+          "point": "toe_tip_l",
+          "at": "keep"
+        },
+        {
+          "point": "palm_l",
+          "at": "keep"
+        },
+        {
+          "point": "fingertip_l",
+          "on": "floor"
+        }
+      ],
+      "free": [
+        "root",
+        "trunk",
+        "shoulder",
+        "wrist",
+        "ankle"
+      ],
+      "hold": 0.15
+    }
+  ],
+  "tempo": [
+    1.3,
+    1.0
+  ],
+  "hints": [
+    {
+      "type": "arrow",
+      "point": "shoulder_blade",
+      "from": 0,
+      "to": 1,
+      "offset": [
+        0,
+        24
+      ],
+      "both": true
+    }
+  ]
+}

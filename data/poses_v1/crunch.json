@@ -1,0 +1,169 @@
+{
+  "id": "crunch",
+  "name": "Crunch",
+  "view": "side",
+  "props": [
+    {
+      "id": "boden",
+      "type": "floor"
+    },
+    {
+      "id": "matte",
+      "type": "mat",
+      "x": [
+        -95,
+        75
+      ]
+    }
+  ],
+  "keyframes": [
+    {
+      "name": "unten",
+      "pose": {
+        "root": [
+          0,
+          12
+        ],
+        "trunk": -90,
+        "hip_l": 55,
+        "knee_l": 95,
+        "ankle_l": 0,
+        "neck": 5,
+        "shoulder_l": 140,
+        "elbow_l": 130,
+        "wrist_l": 20,
+        "abd_uarm_l": 62,
+        "abd_farm_l": 40
+      },
+      "fix": [
+        {
+          "point": "pelvis_back",
+          "at": [
+            null,
+            1.6
+          ]
+        },
+        {
+          "point": "shoulder_blade",
+          "at": [
+            -38,
+            1.6
+          ]
+        },
+        {
+          "point": "heel_l",
+          "at": [
+            50,
+            1.6
+          ]
+        },
+        {
+          "point": "ball_l",
+          "on": [
+            [
+              0,
+              1.6
+            ],
+            [
+              100,
+              1.6
+            ]
+          ]
+        },
+        {
+          "point": "palm_l",
+          "to": "temple"
+        }
+      ],
+      "free": [
+        "root",
+        "trunk",
+        "spine",
+        "hip",
+        "knee",
+        "ankle",
+        "shoulder",
+        "elbow",
+        "wrist"
+      ],
+      "hold": 0.25
+    },
+    {
+      "name": "oben",
+      "pose": {
+        "spine": 40,
+        "neck": 20
+      },
+      "fix": [
+        {
+          "point": "pelvis_back",
+          "at": "keep"
+        },
+        {
+          "point": "low_back",
+          "on": [
+            [
+              -100,
+              1.6
+            ],
+            [
+              100,
+              1.6
+            ]
+          ]
+        },
+        {
+          "point": "heel_l",
+          "at": "keep"
+        },
+        {
+          "point": "ball_l",
+          "on": [
+            [
+              0,
+              1.6
+            ],
+            [
+              100,
+              1.6
+            ]
+          ]
+        },
+        {
+          "point": "palm_l",
+          "to": "temple"
+        }
+      ],
+      "free": [
+        "root",
+        "trunk",
+        "hip",
+        "knee",
+        "ankle",
+        "shoulder",
+        "elbow",
+        "wrist"
+      ],
+      "hold": 0.45
+    }
+  ],
+  "tempo": [
+    0.9,
+    1.3
+  ],
+  "hints": [
+    {
+      "type": "arrow",
+      "point": "neck_base",
+      "from": 0,
+      "to": 1,
+      "offset": [
+        -6,
+        14
+      ]
+    }
+  ],
+  "hands": {
+    "both": "flat"
+  }
+}

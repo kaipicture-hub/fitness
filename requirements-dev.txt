@@ -1,0 +1,1 @@
+jsonschema>=4  # TODO(in CI prüfen): Version pinnen (lokal getestet mit 4.26.0)

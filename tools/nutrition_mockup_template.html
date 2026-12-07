@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ernährung – Mockup (Entwurf)</title>
+<style>
+:root{--bg:#f4f6f3;--card:#fff;--ink:#1c2420;--mut:#566159;--line:#dfe5e0;--acc:#1b6b4f;--acc-bg:#e3f2ea;
+--fast:#8a4b00;--fast-bg:#fff1d9;--eat:#1b4f8a;--eat-bg:#e4eefb;--p:#0f766e;--f:#a8530a;--k:#3b57a0;--warn:#7a3b00;--warn-bg:#fff4e5;--r:14px}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.4 system-ui,-apple-system,"Segoe UI",Inter,Roboto,sans-serif;color:var(--ink);background:#e9ece8}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #1b4f8a;outline-offset:2px}
+.wrap{display:flex;gap:24px;justify-content:center;align-items:flex-start;padding:20px;flex-wrap:wrap}
+.index{width:230px;background:var(--card);border-radius:var(--r);padding:14px;position:sticky;top:20px}
+.index h1{font-size:16px;margin:0 0 4px}.index p{color:var(--mut);font-size:13px;margin:0 0 10px}
+.index button{display:block;width:100%;text-align:left;border:0;background:none;padding:9px 8px;border-radius:8px;min-height:40px}
+.index button.on{background:var(--acc-bg);font-weight:600}
+.phone{width:390px;background:var(--bg);min-height:844px;position:relative;box-shadow:0 6px 30px #0003;display:flex;flex-direction:column;overflow:hidden}
+body.bare{background:var(--bg)}body.bare .wrap{padding:0;display:block}body.bare .index{display:none}body.bare .phone{box-shadow:none;min-height:100vh}
+.screen{display:none;flex:1;flex-direction:column}.screen.on{display:flex}
+.body{padding:16px 16px 24px;flex:1}
+.top{display:flex;align-items:center;gap:8px;padding:14px 16px 4px}
+.top h2{font-size:20px;margin:0;flex:1}
+.back{border:0;background:var(--card);width:44px;height:44px;border-radius:50%;font-size:20px}
+.card{background:var(--card);border-radius:var(--r);padding:14px;margin-bottom:12px;border:1px solid var(--line)}
+.card h3{font-size:14px;margin:0 0 8px;color:var(--mut);font-weight:600;letter-spacing:.2px}
+.seg{display:flex;background:#e2e7e3;border-radius:12px;padding:3px;gap:3px}
+.seg button{flex:1;border:0;background:none;border-radius:10px;min-height:40px;font-weight:600;color:var(--mut)}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px #0002}
+.tabbar{display:flex;background:var(--card);border-top:1px solid var(--line);position:sticky;bottom:0}
+.tabbar button{flex:1;border:0;background:none;padding:8px 2px 10px;min-height:56px;font-size:12px;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:2px}
+.tabbar button.on{color:var(--acc);font-weight:700}
+.tabbar svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.badge{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:700}
+.badge.fast{background:var(--fast-bg);color:var(--fast)}.badge.eat{background:var(--eat-bg);color:var(--eat)}
+.hero{display:flex;align-items:center;gap:14px}
+.ring{width:132px;height:132px;flex:none}
+.kcal-big{font-size:28px;font-weight:700;line-height:1}
+.mut{color:var(--mut)}.small{font-size:13px}
+.bar{height:8px;border-radius:99px;background:#e6ebe7;overflow:hidden;margin:4px 0 10px}.bar i{display:block;height:100%;border-radius:99px}
+.mrow{display:flex;justify-content:space-between;font-size:13px}
+.mrow b{font-weight:700}
+.slot{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.slot:first-of-type{border-top:0}
+.slot .nm{font-weight:600}.slot .it{font-size:13px;color:var(--mut)}
+.add{border:1px solid var(--acc);color:var(--acc);background:none;border-radius:10px;min-width:44px;min-height:44px;font-size:20px}
+.btn{display:block;width:100%;border:0;background:var(--acc);color:#fff;border-radius:12px;min-height:48px;font-weight:700;padding:0 16px}
+.btn.sec{background:var(--card);color:var(--acc);border:1px solid var(--acc)}
+.row{display:flex;gap:8px;align-items:center}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:0 14px;min-height:40px;font-weight:600;color:var(--mut)}
+.chip.on{background:var(--acc-bg);border-color:var(--acc);color:var(--acc)}
+.item{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line);width:100%;text-align:left;background:none;border-left:0;border-right:0;border-bottom:0;min-height:56px}
+.item:first-child{border-top:0}
+.item .t{flex:1}.item .t b{display:block}.item .t span{font-size:13px;color:var(--mut)}
+.src{font-size:11px;border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:var(--mut)}
+.search{display:flex;gap:8px}
+.search input{flex:1;min-height:48px;border:1px solid var(--line);border-radius:12px;padding:0 14px;background:var(--card)}
+.search button{min-width:48px;min-height:48px;border-radius:12px;border:0;background:var(--acc);color:#fff}
+.note{background:var(--warn-bg);color:var(--warn);border-radius:12px;padding:10px 12px;font-size:13px;margin-bottom:12px}
+.note.ok{background:var(--acc-bg);color:#0f4a35}
+.note b{display:block}
+.stepper{display:flex;align-items:center;gap:10px}
+.stepper button{width:48px;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:22px}
+.stepper input{width:90px;text-align:center;min-height:48px;border:1px solid var(--line);border-radius:12px;font-weight:700;font-size:18px}
+.macros{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
+.macros div{background:var(--bg);border-radius:10px;padding:8px 2px}.macros b{display:block;font-size:17px}.macros span{font-size:12px;color:var(--mut)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal .h{font-size:12px;color:var(--mut);padding:4px 0}
+.cal button{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:600;position:relative;padding:0}
+.cal button.fast{background:var(--fast-bg);border-color:#e6b86a;color:var(--fast)}
+.cal button.fast::after{content:"F";position:absolute;right:4px;top:1px;font-size:10px;font-weight:800}
+.cal button.today{outline:2px solid var(--ink)}
+.cal button.void{visibility:hidden}
+.lg{display:flex;gap:14px;font-size:13px;color:var(--mut);margin-top:8px}
+.lg i{display:inline-block;width:12px;height:12px;border-radius:4px;vertical-align:-1px;margin-right:4px}
+input[type=range]{width:100%;accent-color:var(--acc);min-height:32px}
+.kv{display:flex;justify-content:space-between;padding:6px 0;border-top:1px solid var(--line)}.kv:first-of-type{border-top:0}
+.ph{height:120px;border-radius:var(--r);background:linear-gradient(135deg,#d7eadf,#eef5ea);display:flex;align-items:center;justify-content:center;color:var(--acc);margin-bottom:12px}
+ol.steps{padding-left:20px;margin:0}ol.steps li{margin-bottom:8px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
+.tags span{background:var(--acc-bg);color:#0f4a35;font-size:12px;font-weight:600;border-radius:99px;padding:3px 10px}
+.overlay{position:absolute;inset:0;background:#000c;display:none;flex-direction:column;z-index:5;color:#fff}
+.overlay.on{display:flex}
+.vf{margin:90px auto 16px;width:300px;height:170px;border:3px solid #fff;border-radius:16px;position:relative;background:repeating-linear-gradient(90deg,#fff2 0 3px,transparent 3px 9px)}
+.vf::after{content:"";position:absolute;left:8px;right:8px;top:50%;height:2px;background:#ff5a4d}
+.overlay .ctl{padding:16px;display:flex;flex-direction:column;gap:10px}
+.overlay input{min-height:48px;border-radius:12px;border:0;padding:0 14px;color:#000}
+.toast{position:absolute;left:16px;right:16px;bottom:76px;background:#1c2420;color:#fff;border-radius:12px;padding:12px 14px;display:none;z-index:6}
+.toast.on{display:block}
+.sheet{position:absolute;inset:0;background:#0008;display:none;z-index:7;align-items:flex-end}.sheet.on{display:flex}
+.sheet>div{background:var(--card);border-radius:20px 20px 0 0;padding:18px 16px 24px;width:100%;max-height:92%;overflow:auto}
+.sheet li{margin-bottom:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="index" aria-label="Bildschirme">
+ <h1>Ernährung (Entwurf)</h1><p>Klickbares Mockup, Beispieldaten. Beispielprofil: 70 kg, Bedarf ca. 1 960 kcal.</p>
+ <button data-go="heute">1 Tagesübersicht</button>
+ <button data-go="suchen">2 Suchen / Scannen</button>
+ <button data-go="erfassen">3 Mahlzeit erfassen</button>
+ <button data-go="ziele">4 Makro-Ziele</button>
+ <button data-go="kalender">5 Fastenkalender</button>
+ <button data-go="rezept">6 Rezept-Detail</button>
+</nav>
+<main class="phone" id="phone">
+
+<!-- 1 HEUTE -->
+<section class="screen on" id="s-heute" aria-label="Tagesübersicht">
+ <div class="top"><h2>Heute</h2><span class="badge fast" id="h-badge">Fasttag</span></div>
+ <div class="body">
+  <div class="seg" role="group" aria-label="Tagestyp (Demo)"><button data-mode="fast" class="on">Fasttag</button><button data-mode="eat">Esstag</button></div>
+  <p class="small mut" style="margin:6px 2px 10px">Mo, 7. Dezember · Plan: Alternierend (ADF) <span class="src">Demo-Schalter</span></p>
+  <div class="card hero">
+   <svg class="ring" viewBox="0 0 120 120" role="img" aria-label="Kalorienring"><circle cx="60" cy="60" r="50" fill="none" stroke="#e6ebe7" stroke-width="12"/><circle id="ring" cx="60" cy="60" r="50" fill="none" stroke="#1b6b4f" stroke-width="12" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="314" transform="rotate(-90 60 60)"/></svg>
+   <div><div class="kcal-big" id="h-rest">0</div><div class="small mut">kcal übrig</div><div class="small" style="margin-top:8px"><b id="h-eaten">0</b> von <b id="h-goal">500</b> kcal</div></div>
+  </div>
+  <div class="card"><h3>Makros</h3>
+   <div class="mrow"><span>Protein</span><span><b id="m-p">0</b> / <span id="m-pg">50</span> g</span></div><div class="bar"><i id="b-p" style="background:var(--p);width:0"></i></div>
+   <div class="mrow"><span>Fett</span><span><b id="m-f">0</b> / <span id="m-fg">17</span> g</span></div><div class="bar"><i id="b-f" style="background:var(--f);width:0"></i></div>
+   <div class="mrow"><span>Kohlenhydrate</span><span><b id="m-k">0</b> / <span id="m-kg">37</span> g</span></div><div class="bar" style="margin-bottom:0"><i id="b-k" style="background:var(--k);width:0"></i></div>
+  </div>
+  <div class="card"><h3>Mahlzeiten</h3><div id="slots"></div></div>
+  <div class="card"><h3 id="sug-h">Passt noch rein</h3><div id="sugs"></div></div>
+  <p class="small mut" style="margin:0 4px">Orientierung, kein Ersatz für ärztliche oder ernährungsberaterische Beratung. Bei Schwindel, Zittern, Schwitzen, Herzklopfen oder Unwohlsein: Fasttag beenden und etwas essen – wer Diabetes-Medikamente nimmt, zuerst schnell wirksamen Zucker.</p>
+ </div>
+</section>
+
+<!-- 2 SUCHEN -->
+<section class="screen" id="s-suchen" aria-label="Lebensmittel suchen">
+ <div class="top"><button class="back" data-go="heute" aria-label="Zurück">‹</button><h2>Lebensmittel</h2></div>
+ <div class="body">
+  <div class="search"><input id="q" placeholder="Suchen, z. B. Quark" aria-label="Suchbegriff" value=""><button id="scan" aria-label="Barcode scannen"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M3 7V4h3M21 7V4h-3M3 17v3h3M21 17v3h-3M7 8v8M11 8v8M15 8v8M18 8v8"/></svg></button></div>
+  <div class="chips" id="schips"><button class="chip on" data-f="zuletzt">Zuletzt</button><button class="chip" data-f="fav">Favoriten</button><button class="chip" data-f="eigen">Eigene</button><button class="chip" data-f="rezepte">Rezepte</button></div>
+  <div class="note ok small"><b>Offline-Modus</b>Es werden lokale Treffer gezeigt. Online ergänzt Open Food Facts weitere Produkte (Suche max. 10 pro Minute).</div>
+  <div class="card" id="results"></div>
+  <button class="btn sec" id="own">Eigenes Lebensmittel anlegen</button>
+  <p class="small mut" style="margin:10px 4px">Produktdaten: Open Food Facts (ODbL), Bilder CC BY-SA. Daten können fehlerhaft sein: Etikett prüfen.</p>
+ </div>
+ <div class="overlay" id="scanov" role="dialog" aria-label="Barcode-Scanner">
+  <div class="vf"></div><p style="text-align:center;margin:0">Barcode im Rahmen halten</p>
+  <div class="ctl"><button class="btn" id="fakehit">Demo: Treffer 4 000000 000014</button><input id="ean" inputmode="numeric" placeholder="EAN manuell eingeben" aria-label="EAN manuell"><button class="btn sec" id="scanclose">Abbrechen</button><span class="small" style="text-align:center;opacity:.8">Kein BarcodeDetector? Fallback: ZXing, sonst manuelle Eingabe.</span></div>
+ </div>
+</section>
+
+<!-- 3 ERFASSEN -->
+<section class="screen" id="s-erfassen" aria-label="Mahlzeit erfassen">
+ <div class="top"><button class="back" data-go="suchen" aria-label="Zurück">‹</button><h2>Erfassen</h2></div>
+ <div class="body">
+  <div class="card"><b id="e-name" style="font-size:17px">Magerquark</b><div class="small mut" id="e-src">Beispielmarke · Open Food Facts · 100 g enthalten 67 kcal</div></div>
+  <div class="card"><h3>Menge</h3>
+   <div class="stepper"><button id="e-minus" aria-label="Weniger">−</button><input id="e-g" type="number" inputmode="decimal" value="150" aria-label="Menge in Gramm"><span>g</span><button id="e-plus" aria-label="Mehr">+</button></div>
+   <div class="chips" id="e-port"></div>
+  </div>
+  <div class="card"><h3>Mahlzeit</h3><div class="chips" id="e-slot"></div></div>
+  <div class="card"><h3>Nährwerte für diese Menge</h3><div class="macros" id="e-mac"></div></div>
+  <div class="note" id="e-fit"></div>
+  <button class="btn" id="e-add">Zu „Frühstück“ hinzufügen</button>
+  <div class="row" style="margin-top:10px"><button class="btn sec" id="e-fav">☆ Favorit</button><button class="btn sec" id="e-fix">Werte korrigieren</button></div>
+ </div>
+</section>
+
+<!-- 4 ZIELE -->
+<section class="screen" id="s-ziele" aria-label="Makro-Ziele">
+ <div class="top"><h2>Ziele</h2></div>
+ <div class="body">
+  <div class="card"><h3>Dein Bedarf (Schätzung ± 10 %)</h3>
+   <div class="kv"><span>Grundumsatz (Mifflin-St Jeor)</span><b>1 402 kcal</b></div>
+   <div class="kv"><span>Aktivität (PAL)</span><b>1,4 (sitzend)</b></div>
+   <div class="kv"><span>Gesamtbedarf</span><b>1 962 kcal</b></div>
+   <div class="kv"><span>Ziel</span><b>Gewicht halten</b></div>
+   <p class="small mut" style="margin:6px 0 0">Beispiel: 70 kg, 170 cm, 40 J. Werte änderst du im Profil.</p></div>
+  <div class="card"><h3>Fasttag-Ziel</h3>
+   <div class="seg" role="group" aria-label="Fasttag-Modus"><button id="fm-fix" class="on">Fest in kcal</button><button id="fm-pct">% vom Bedarf</button></div>
+   <div style="margin-top:12px"><div class="row" style="justify-content:space-between"><span id="fk-l">Fasttag-kcal</span><b id="fk-v">500 kcal</b></div>
+   <input type="range" id="fk" min="400" max="800" step="50" value="500" aria-label="Fasttag-Kalorien"><div class="small mut" id="fk-h"></div></div>
+   <div class="note" id="fk-w" style="display:none;margin-top:8px"><b>Auf 400 kcal angehoben</b>Weniger als 400 kcal bieten wir als Fasttag-Ziel nicht an.</div>
+  </div>
+  <div class="card"><h3>Protein</h3>
+   <div class="row" style="justify-content:space-between"><span>Pro kg Körpergewicht</span><b id="pk-v">1,6 g/kg</b></div>
+   <input type="range" id="pk" min="1.2" max="2.2" step="0.1" value="1.6" aria-label="Protein pro Kilogramm">
+   <div class="kv"><span>Esstag</span><b id="p-eat">112 g</b></div>
+   <div class="kv"><span>Fasttag (40 % der kcal)</span><b id="p-fast">50 g</b></div>
+   <p class="small mut" style="margin:6px 0 0">Spanne für Muskelerhalt/-aufbau mit Krafttraining: 1,4 bis 2,0 g/kg (ISSN 2017), Standard 1,6. Bei starkem Übergewicht rechnen wir mit dem Gewicht bei BMI 25 oder deinem Zielgewicht. Bei Nierenerkrankung legt deine Ärztin/dein Arzt den Wert fest.</p></div>
+  <div class="card"><h3>Verteilung Esstag</h3>
+   <div class="macros" id="mk"></div>
+   <div class="chips"><button class="chip on" data-disp="beides">Gramm + %</button><button class="chip" data-disp="gramm">Nur Gramm</button><button class="chip" data-disp="prozent">Nur %</button></div></div>
+  <div class="note"><b>Hinweis</b>Richtwerte, keine ärztliche Beratung. Bei Erkrankungen oder Medikamenten bitte vorher mit Ärztin oder Arzt sprechen.</div>
+ </div>
+</section>
+
+<!-- 5 KALENDER -->
+<section class="screen" id="s-kalender" aria-label="Fastenkalender">
+ <div class="top"><h2>Fastenplan</h2></div>
+ <div class="body">
+  <div class="chips" id="plan"><button class="chip on" data-plan="adf">Alternierend</button><button class="chip" data-plan="52">5:2</button><button class="chip" data-plan="tre">16:8</button><button class="chip" data-plan="off">Kein Fasten</button></div>
+  <div class="card"><div class="row" style="justify-content:space-between"><b>Dezember 2026</b><span class="small mut" id="k-sum"></span></div>
+   <div class="cal" id="cal" style="margin-top:8px"></div>
+   <div class="lg"><span><i style="background:var(--fast-bg);border:1px solid #e6b86a"></i>Fasttag</span><span><i style="background:#fff;border:1px solid var(--line)"></i>Esstag</span><span>Tippen = Tag ändern</span></div></div>
+  <div class="card" id="k-info"></div>
+  <div class="note ok"><b>Fasten-Check erledigt</b>Laut deinen Angaben spricht nichts aus unserer Liste dagegen bzw. du hast es ärztlich besprochen. Bitte neu prüfen, wenn sich etwas ändert (wir fragen spätestens in 12 Monaten wieder). <a href="#" id="gate-open">Check ansehen</a></div>
+  <p class="small mut" style="margin:0 4px">Fasten ist eine von mehreren Methoden und nicht besser als eine gleichmäßige Kalorienreduktion. Du kannst jederzeit pausieren.</p>
+ </div>
+ <div class="sheet" id="gate"><div role="dialog" aria-label="Fasten-Check"><h2 style="margin:0 0 6px;font-size:18px">Fasten-Check</h2>
+  <p class="small mut">Ein paar Fragen zu deiner Sicherheit. Gespeichert wird nur das Ergebnis, nicht deine Antworten. Das ist keine Diagnose.</p>
+  <p><b>Fasten bieten wir in der App nicht an bei:</b></p><ul class="small"><li>Alter unter 18 Jahren</li><li>Schwangerschaft oder Stillzeit</li><li>Essstörung, jetzt oder früher (auch bei „möchte ich nicht sagen“)</li><li>Untergewicht (BMI unter 18,5; ab 70 Jahren unter 22) – wird auch später geprüft, der Plan pausiert dann automatisch</li><li>Typ-1-Diabetes (Fasten nur mit diabetologischer Begleitung – dafür ist die App nicht gebaut)</li></ul>
+  <p class="small mut">In diesen Situationen braucht der Körper verlässlich Energie. Das ist keine Bewertung von dir. Wenn Essen, Kalorien oder Gewicht dich stark beschäftigen: Hilfe und Beratungsstellen findest du beim BIÖG (essstoerungen.bioeg.de) oder bei deiner Hausarztpraxis.</p>
+  <p><b>Nur nach Rücksprache mit Ärztin/Arzt:</b></p><ul class="small"><li>Typ-2-Diabetes oder Medikamente, die Unterzucker auslösen können (Insulin, Sulfonylharnstoffe, Glinide) – vorher Dosis für Fasttage festlegen</li><li>andere Medikamente, bei denen Essen eine Rolle spielt (z. B. SGLT2-Hemmer/„Gliflozine“, GLP-1-Spritzen, Blutdruck- oder Entwässerungsmittel, Blutverdünner, Lithium, Mittel gegen Epilepsie)</li><li>Nieren-, Leber-, Herz-Kreislauf-Erkrankung, niedriger Blutdruck/Ohnmachten, Gicht, Gallensteine, Krebserkrankung in Behandlung</li><li>Operation oder schwere Krankheit in den letzten 3 Monaten, ungewollter Gewichtsverlust</li><li>ab 65 Jahren (Muskelerhalt hat Vorrang)</li></ul>
+  <button class="btn" id="gate-close">Schließen</button></div></div>
+</section>
+
+<!-- 6 REZEPT -->
+<section class="screen" id="s-rezept" aria-label="Rezept">
+ <div class="top"><button class="back" data-go="heute" aria-label="Zurück">‹</button><h2 id="r-t">Rezept</h2></div>
+ <div class="body">
+  <div class="ph" aria-hidden="true"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 11h16a8 8 0 0 1-16 0zM8 7c0-2 2-2 2-4M13 7c0-2 2-2 2-4"/></svg></div>
+  <div class="tags" id="r-tags"></div>
+  <div class="macros" id="r-mac"></div>
+  <p class="small mut" id="r-meta" style="margin:8px 2px"></p>
+  <div class="card"><h3>Portionen</h3><div class="stepper"><button id="r-m" aria-label="Weniger">−</button><b id="r-n" style="min-width:36px;text-align:center;font-size:18px">1</b><button id="r-p" aria-label="Mehr">+</button><span class="small mut" id="r-fit"></span></div></div>
+  <div class="card"><h3>Zutaten</h3><div id="r-z"></div><p class="small mut" style="margin:6px 0 0">Gewürze, Kräuter, Salz, Pfeffer, Zitronensaft zählen nicht mit.</p></div>
+  <div class="card"><h3>Zubereitung</h3><ol class="steps" id="r-s"></ol></div>
+  <div class="note ok" id="r-tipp"></div>
+  <button class="btn" id="r-add">Zum Fasttag hinzufügen (Abendessen)</button>
+  <p class="small mut" style="margin:8px 4px">Nährwerte berechnet aus Zutaten (Näherungswerte, BLS/Packung).</p>
+ </div>
+</section>
+
+<div class="toast" id="toast" role="status"></div>
+<nav class="tabbar" aria-label="Hauptnavigation" id="tabs">
+ <button data-go="heute" data-tab="heute"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Heute</button>
+ <button data-go="suchen" data-tab="suchen"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Suchen</button>
+ <button data-go="kalender" data-tab="kalender"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Plan</button>
+ <button data-go="ziele" data-tab="ziele"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>Ziele</button>
+</nav>
+</main>
+</div>
+<script>
+const RECIPES=/*RECIPES*/[];
+const FOODS=[
+ {id:"mq",n:"Magerquark",b:"Beispielmarke",src:"OFF",k:67,p:12,f:0.3,c:4,port:[["1 Packung",250],["1 EL",25]]},
+ {id:"sk",n:"Skyr natur",b:"Beispielmarke",src:"OFF",k:63,p:11,f:0.2,c:4,port:[["1 Becher",150]]},
+ {id:"ei",n:"Ei (Größe M)",b:"",src:"BLS",k:137,p:12.5,f:9.3,c:0.7,port:[["1 Ei",55]]},
+ {id:"hk",n:"Hüttenkäse",b:"Beispielmarke",src:"OFF",k:98,p:12.5,f:4.3,c:2.7,port:[["1 Becher",200]]},
+ {id:"ap",n:"Apfel",b:"",src:"BLS",k:54,p:0.3,f:0.4,c:11.5,port:[["1 Apfel",150]]},
+ {id:"gu",n:"Salatgurke",b:"",src:"BLS",k:12,p:0.6,f:0.2,c:1.8,port:[["1/2 Gurke",200]]},
+ {id:"eg",n:"Eigener Proteinshake",b:"selbst angelegt",src:"eigen",k:80,p:15,f:1,c:3,port:[["1 Shaker",300]]}
+];
+const SLOTS=[["fruehstueck","Frühstück"],["mittag","Mittagessen"],["abend","Abendessen"],["snack","Snacks"]];
+const GOALS={fast:{k:500,p:50,f:17,c:37},eat:{k:1960,p:112,f:65,c:215}};
+const S={mode:"fast",slot:"fruehstueck",food:FOODS[0],g:150,log:{fast:[],eat:[]},fav:{},filter:"zuletzt",plan:"adf",ex:{},recN:1,
+ fastKcal:500,pk:1.6,disp:"beides"};
+S.log.fast.push({slot:"fruehstueck",name:"Kakao-Quark",k:160,p:26,f:2.4,c:14.2});
+S.log.eat.push({slot:"fruehstueck",name:"Haferflocken mit Skyr",k:420,p:30,f:10,c:55},{slot:"mittag",name:"Hähnchen-Gemüse-Pfanne",k:231,p:31.4,f:6,c:12});
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const fmt=(n,d=0)=>Number(n).toLocaleString("de-DE",{maximumFractionDigits:d,minimumFractionDigits:d});
+const params=new URLSearchParams(location.search);
+if(params.get("bare"))document.body.classList.add("bare");
+function go(id){
+ $$(".screen").forEach(s=>s.classList.toggle("on",s.id==="s-"+id));
+ $$("[data-tab]").forEach(b=>b.classList.toggle("on",b.dataset.tab===id||(id==="erfassen"||id==="rezept")&&b.dataset.tab==="suchen"));
+ $$(".index button").forEach(b=>b.classList.toggle("on",b.dataset.go===id));
+ if(id==="heute")renderHeute();if(id==="suchen")renderResults();if(id==="erfassen")renderErfassen();if(id==="ziele")renderZiele();if(id==="kalender")renderCal();if(id==="rezept")renderRezept();
+ window.scrollTo(0,0);
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b){e.preventDefault();go(b.dataset.go)}});
+function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("on");setTimeout(()=>el.classList.remove("on"),2200)}
+function tot(){const l=S.log[S.mode];return l.reduce((a,x)=>({k:a.k+x.k,p:a.p+x.p,f:a.f+x.f,c:a.c+x.c}),{k:0,p:0,f:0,c:0})}
+function goal(){const g=Object.assign({},GOALS[S.mode]);if(S.mode==="fast"){g.k=S.fastKcal;g.p=Math.round(Math.min(S.pk*70,S.fastKcal*0.4/4));g.f=Math.round(S.fastKcal*0.3/9);g.c=Math.round((S.fastKcal-g.p*4-g.f*9)/4)}else{g.p=Math.round(S.pk*70);g.f=Math.round(1960*0.30/9);g.c=Math.round((1960-g.p*4-g.f*9)/4)}return g}
+function renderHeute(){
+ const g=goal(),t=tot(),rest=g.k-t.k;
+ $("#h-badge").className="badge "+(S.mode==="fast"?"fast":"eat");$("#h-badge").textContent=S.mode==="fast"?"Fasttag":"Esstag";
+ $$("[data-mode]").forEach(b=>b.classList.toggle("on",b.dataset.mode===S.mode));
+ $("#h-rest").textContent=fmt(Math.max(rest,0));$("#h-eaten").textContent=fmt(t.k);$("#h-goal").textContent=fmt(g.k);
+ $("#ring").style.strokeDashoffset=314*(1-Math.min(t.k/g.k,1));
+ [["p","p"],["f","f"],["k","c"]].forEach(([id,key])=>{$("#m-"+id).textContent=fmt(t[key]);$("#m-"+id+"g").textContent=g[key];$("#b-"+id).style.width=Math.min(t[key]/g[key]*100,100)+"%"});
+ $("#slots").innerHTML=SLOTS.map(([id,nm])=>{const it=S.log[S.mode].filter(x=>x.slot===id);return `<div class="slot"><div><div class="nm">${nm}</div><div class="it">${it.map(x=>x.name+" · "+fmt(x.k)+" kcal").join("<br>")||"–"}</div></div><button class="add" aria-label="${nm}: hinzufügen" onclick="S.slot='${id}';go('suchen')">+</button></div>`}).join("");
+ const cand=RECIPES.filter(r=>r.naehrwerte_je_portion.kcal<=Math.max(rest,0)).sort((a,b)=>b.naehrwerte_je_portion.protein_g-a.naehrwerte_je_portion.protein_g).slice(0,3);
+ $("#sug-h").textContent=S.mode==="fast"?"Passt in deinen Rest ("+fmt(Math.max(rest,0))+" kcal)":"Rezeptideen";
+ $("#sugs").innerHTML=(S.mode==="fast"?cand:RECIPES.slice(0,3)).map(r=>`<button class="item" data-rid="${r.id}"><span class="t"><b>${r.titel}</b><span>${r.zeit_min} min · ${r.naehrwerte_je_portion.protein_g} g Protein</span></span><b>${r.naehrwerte_je_portion.kcal} kcal</b></button>`).join("")||'<span class="small mut">Kein Rezept passt in den Rest.</span>';
+ $$("#sugs [data-rid]").forEach(b=>b.onclick=()=>{S.rid=b.dataset.rid;S.recN=1;go("rezept")});
+}
+$$("[data-mode]").forEach(b=>b.onclick=()=>{S.mode=b.dataset.mode;renderHeute()});
+function renderResults(){
+ const f=S.filter;let list=FOODS;if(f==="eigen")list=FOODS.filter(x=>x.src==="eigen");if(f==="fav")list=FOODS.filter(x=>S.fav[x.id]);
+ $$("#schips .chip").forEach(c=>c.classList.toggle("on",c.dataset.f===f));
+ const q=$("#q").value.trim().toLowerCase();if(q)list=FOODS.filter(x=>x.n.toLowerCase().includes(q));
+ if(f==="rezepte"&&!q){$("#results").innerHTML=RECIPES.map(r=>`<button class="item" data-rid="${r.id}"><span class="t"><b>${r.titel}</b><span>${r.kategorie} · ${r.zeit_min} min</span></span><b>${r.naehrwerte_je_portion.kcal} kcal</b></button>`).join("");$$("#results [data-rid]").forEach(b=>b.onclick=()=>{S.rid=b.dataset.rid;S.recN=1;go("rezept")});return}
+ $("#results").innerHTML=list.map(x=>`<button class="item" data-fid="${x.id}"><span class="t"><b>${x.n}</b><span>${x.b?x.b+" · ":""}${x.k} kcal / 100 g · P ${x.p} g</span></span><span class="src">${x.src}</span></button>`).join("")||'<span class="small mut">Keine Treffer. Lege ein eigenes Lebensmittel an.</span>';
+ $$("#results [data-fid]").forEach(b=>b.onclick=()=>{S.food=FOODS.find(x=>x.id===b.dataset.fid);S.g=(S.food.port[0]||["",100])[1];go("erfassen")});
+}
+$$("#schips .chip").forEach(c=>c.onclick=()=>{S.filter=c.dataset.f;renderResults()});
+$("#q").oninput=renderResults;
+$("#scan").onclick=()=>$("#scanov").classList.add("on");$("#scanclose").onclick=()=>$("#scanov").classList.remove("on");
+$("#fakehit").onclick=()=>{$("#scanov").classList.remove("on");S.food=FOODS[0];S.g=250;go("erfassen")};
+$("#ean").onkeydown=e=>{if(e.key==="Enter")$("#fakehit").click()};
+$("#own").onclick=()=>toast("Demo: Formular für eigenes Lebensmittel");
+function renderErfassen(){
+ const x=S.food,m=S.g/100,v={k:x.k*m,p:x.p*m,f:x.f*m,c:x.c*m};
+ $("#e-name").textContent=x.n;$("#e-src").textContent=(x.b?x.b+" · ":"")+(x.src==="OFF"?"Open Food Facts":x.src==="BLS"?"BLS":"eigen")+" · 100 g: "+x.k+" kcal";
+ $("#e-g").value=S.g;
+ $("#e-port").innerHTML=[["100 g",100]].concat(x.port).map(([n,gg])=>`<button class="chip ${S.g===gg?"on":""}" data-g="${gg}">${n} (${gg} g)</button>`).join("");
+ $$("#e-port .chip").forEach(c=>c.onclick=()=>{S.g=+c.dataset.g;renderErfassen()});
+ $("#e-slot").innerHTML=SLOTS.map(([id,n])=>`<button class="chip ${S.slot===id?"on":""}" data-s="${id}">${n}</button>`).join("");
+ $$("#e-slot .chip").forEach(c=>c.onclick=()=>{S.slot=c.dataset.s;renderErfassen()});
+ $("#e-mac").innerHTML=[["kcal",fmt(v.k)],["Protein",fmt(v.p,1)+" g"],["Fett",fmt(v.f,1)+" g"],["KH",fmt(v.c,1)+" g"]].map(([l,n])=>`<div><b>${n}</b><span>${l}</span></div>`).join("");
+ const g=goal(),t=tot(),after=g.k-t.k-v.k;
+ const fit=$("#e-fit");fit.className="note"+(after>=0?" ok":"");
+ fit.innerHTML=after>=0?`<b>${S.mode==="fast"?"Fasttag":"Esstag"}: danach noch ${fmt(after)} kcal frei</b>Von ${fmt(g.k)} kcal Tagesziel.`:`<b>${fmt(-after)} kcal über dem Ziel</b>Kein Problem – das Ziel ist ein Richtwert. Du kannst die Menge anpassen.`;
+ $("#e-add").textContent="Zu „"+SLOTS.find(s=>s[0]===S.slot)[1]+"“ hinzufügen";
+ $("#e-fav").textContent=(S.fav[x.id]?"★":"☆")+" Favorit";
+}
+$("#e-g").oninput=e=>{S.g=Math.max(0,+e.target.value||0);const k=$("#e-g");renderErfassen();$("#e-g").focus()};
+$("#e-minus").onclick=()=>{S.g=Math.max(0,S.g-10);renderErfassen()};$("#e-plus").onclick=()=>{S.g+=10;renderErfassen()};
+$("#e-fav").onclick=()=>{S.fav[S.food.id]=!S.fav[S.food.id];renderErfassen()};$("#e-fix").onclick=()=>toast("Demo: Werte korrigieren (eigene Kopie)");
+$("#e-add").onclick=()=>{const x=S.food,m=S.g/100;S.log[S.mode].push({slot:S.slot,name:x.n+" "+S.g+" g",k:x.k*m,p:x.p*m,f:x.f*m,c:x.c*m});go("heute");toast("Hinzugefügt: "+x.n+" ("+S.g+" g)")};
+function renderZiele(){
+ const fix=!$("#fm-pct").classList.contains("on"),bed=1962;
+ const sl=$("#fk");
+ if(fix){sl.min=400;sl.max=800;sl.step=50;}else{sl.min=15;sl.max=35;sl.step=1;}
+ if(fix){S.fastKcal=+sl.value;$("#fk-v").textContent=S.fastKcal+" kcal";$("#fk-h").textContent="= "+Math.round(S.fastKcal/bed*100)+" % deines Bedarfs";}
+ else{const raw=Math.round(bed*sl.value/100/10)*10;S.fastKcal=Math.max(400,raw);$("#fk-v").textContent=sl.value+" % = "+S.fastKcal+" kcal";$("#fk-h").textContent="Bedarf wird bei Profiländerung neu berechnet";$("#fk-w").style.display=raw<400?"block":"none";}
+ if(fix)$("#fk-w").style.display="none";
+ S.pk=+$("#pk").value;$("#pk-v").textContent=fmt(S.pk,1)+" g/kg";
+ $("#p-eat").textContent=Math.round(S.pk*70)+" g";$("#p-fast").textContent=Math.round(Math.min(S.pk*70,S.fastKcal*0.4/4))+" g";
+ const g=Object.assign({},GOALS.eat);g.p=Math.round(S.pk*70);g.f=Math.round(1960*.3/9);g.c=Math.round((1960-g.p*4-g.f*9)/4);
+ const pc=x=>Math.round(x/1960*100);const d=S.disp;
+ $("#mk").innerHTML=[["Eiweiß",g.p,pc(g.p*4)],["Fett",g.f,pc(g.f*9)],["KH",g.c,pc(g.c*4)],["Ballast.",30,null]].map(([l,gr,p])=>`<div><b>${d==="prozent"&&p!=null?p+" %":gr+" g"}</b><span>${l}${d==="beides"&&p!=null?" · "+p+" %":""}</span></div>`).join("");
+ $$("[data-disp]").forEach(c=>c.classList.toggle("on",c.dataset.disp===d));
+}
+$("#fm-fix").onclick=()=>{$("#fm-fix").classList.add("on");$("#fm-pct").classList.remove("on");$("#fk").value=500;renderZiele()};
+$("#fm-pct").onclick=()=>{$("#fm-pct").classList.add("on");$("#fm-fix").classList.remove("on");$("#fk").value=25;renderZiele()};
+$("#fk").oninput=renderZiele;$("#pk").oninput=renderZiele;
+$$("[data-disp]").forEach(c=>c.onclick=()=>{S.disp=c.dataset.disp;renderZiele()});
+const DAYS=[...Array(31).keys()].map(i=>i+1);
+function isFast(d){const k="d"+d;if(S.ex[k])return S.ex[k]==="f";
+ if(S.plan==="adf")return (d%2)===1; // 7. Dez = Fasttag (Demo)
+ if(S.plan==="52")return false||[(1),(4)].includes(new Date(2026,11,d).getDay()===0?7:new Date(2026,11,d).getDay());
+ return false}
+function renderCal(){
+ $$("#plan .chip").forEach(c=>c.classList.toggle("on",c.dataset.plan===S.plan));
+ let h=["Mo","Di","Mi","Do","Fr","Sa","So"].map(x=>`<div class="h">${x}</div>`).join("");
+ const first=(new Date(2026,11,1).getDay()+6)%7;h+='<button class="void" tabindex="-1"></button>'.repeat(first);
+ DAYS.forEach(d=>{h+=`<button class="${isFast(d)?"fast":""} ${d===7?"today":""}" data-d="${d}" aria-label="${d}. Dezember ${isFast(d)?"Fasttag":"Esstag"}">${d}</button>`});
+ $("#cal").innerHTML=h;
+ $$("#cal [data-d]").forEach(b=>b.onclick=()=>{const d=+b.dataset.d;S.ex["d"+d]=isFast(d)?"e":"f";renderCal()});
+ const n=DAYS.filter(isFast).length;
+ $("#k-sum").textContent=S.plan==="tre"?"Essfenster täglich":n+" Fasttage";
+ const goal=S.fastKcal,avg=Math.round((1962*(S.plan==="adf"?1:5)+goal*(S.plan==="adf"?1:2))/(S.plan==="adf"?2:7));
+ const info={adf:`<b>Alternierendes Fasten</b><p class="small mut" style="margin:4px 0 0">Jeder zweite Tag ist Fasttag (${fmt(goal)} kcal, Protein bevorzugt). An Esstagen isst du nach deinem Ziel. Wochen-Ø ca. ${fmt(avg)} kcal/Tag (Schätzung).</p>${avg<1402?`<p class="small" style="margin:6px 0 0">Dein Wochenschnitt liegt unter deinem Grundumsatz (ca. ${fmt(1402)} kcal) – das ist ein starkes Defizit. Esstage nicht zusätzlich kürzen; in Studien lag der Esstag bei 100–125 % des Bedarfs.</p>`:""}`,
+ "52":`<b>5:2</b><p class="small mut" style="margin:4px 0 0">Zwei Fasttage pro Woche, nicht hintereinander (hier Mo und Do). Wochen-Ø ca. ${fmt(avg)} kcal/Tag.</p>`,
+ tre:`<b>16:8 (Essfenster)</b><p class="small mut" style="margin:4px 0 0">Essfenster 12:00 bis 20:00 Uhr, außerhalb nur Wasser, Tee, ungesüßten Kaffee. Kalorien je Tag wie dein Tagesziel (1 962 kcal). Erinnerung 19:30 Uhr.</p>`,
+ off:`<b>Kein Fasten</b><p class="small mut" style="margin:4px 0 0">Jeden Tag gilt dein Tagesziel (1 962 kcal).</p>`};
+ $("#k-info").innerHTML=info[S.plan];
+}
+$$("#plan .chip").forEach(c=>c.onclick=()=>{S.plan=c.dataset.plan;S.ex={};renderCal()});
+$("#gate-open").onclick=e=>{e.preventDefault();$("#gate").classList.add("on")};$("#gate-close").onclick=()=>$("#gate").classList.remove("on");
+function renderRezept(){
+ const r=RECIPES.find(x=>x.id===(S.rid||"kabeljau-gemuese"))||RECIPES[0];const n=S.recN,w=r.naehrwerte_je_portion;
+ $("#r-t").textContent=r.titel;
+ $("#r-tags").innerHTML=r.tags.concat(["Fasttag"]).map(t=>`<span>${t}</span>`).join("");
+ $("#r-mac").innerHTML=[["kcal",fmt(w.kcal*n)],["Protein",fmt(w.protein_g*n,1)+" g"],["Fett",fmt(w.fett_g*n,1)+" g"],["KH",fmt(w.kh_g*n,1)+" g"]].map(([l,v])=>`<div><b>${v}</b><span>${l}</span></div>`).join("");
+ $("#r-meta").textContent=r.zeit_min+" min · Ballaststoffe "+fmt(w.ballaststoffe_g*n,1)+" g · "+r.protein_kcal_anteil_pct+" % der kcal aus Protein";
+ $("#r-n").textContent=n;
+ const rest=goal().k-tot().k;$("#r-fit").textContent=w.kcal*n<=rest?"passt in den Rest":"übersteigt Rest";
+ $("#r-z").innerHTML=r.zutaten.map(z=>`<div class="kv"><span>${z.anzeige}</span><b>${fmt(z.menge_g*n)} g</b></div>`).join("");
+ $("#r-s").innerHTML=r.schritte.map(s=>`<li>${s}</li>`).join("");
+ $("#r-tipp").innerHTML="<b>Tipp</b>"+r.tipp;
+}
+$("#r-m").onclick=()=>{S.recN=Math.max(1,S.recN-1);renderRezept()};$("#r-p").onclick=()=>{S.recN++;renderRezept()};
+$("#r-add").onclick=()=>{const r=RECIPES.find(x=>x.id===S.rid),w=r.naehrwerte_je_portion,n=S.recN;S.log[S.mode].push({slot:"abend",name:r.titel,k:w.kcal*n,p:w.protein_g*n,f:w.fett_g*n,c:w.kh_g*n});go("heute");toast("Hinzugefügt: "+r.titel)};
+S.rid="kabeljau-gemuese";
+go(params.get("s")||"heute");
+if(params.get("s")==="erfassen"){S.food=FOODS[0];S.g=150;renderErfassen()}
+if(params.get("mode")){S.mode=params.get("mode");go(params.get("s")||"heute")}
+if(params.get("scan"))$("#scanov").classList.add("on");
+if(params.get("gate"))$("#gate").classList.add("on");
+if(params.get("bare"))document.title="H"+Math.max(844,document.getElementById("phone").scrollHeight);
+</script>
+</body>
+</html>

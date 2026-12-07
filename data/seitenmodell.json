@@ -1,0 +1,699 @@
+{
+ "schema_version": 1,
+ "beschreibung": "Seitenmodell der einseitigen Übungen (unilateral: true). Quelle: tools/seitenmodell_build.py. glied = Gliedmaße, nach der die Seite der Beschwerde bewertet wird; gegenseite = Rolle der anderen Gliedmaße, wenn die gesunde Seite trainiert wird. Übungen in ohne_aufteilung (Rumpf, Rotation, Seitstütz) werden nicht seitenweise bewertet.",
+ "gegenseite": {
+  "frei": "Die andere Seite ruht oder hängt frei; nur die arbeitende Seite zählt.",
+  "traegt": "Die andere Seite trägt mit (Stütz-/Standfunktion): dort höchstens „Vorsicht“ – Stützfaktoren (stuetzfaktoren) zählen voll.",
+  "steht": "Die andere Seite ist Standbein bzw. Stütze und trägt voll: gleicher Status wie die betroffene Seite."
+ },
+ "stuetzfaktoren": {
+  "bein": [
+   "fuss-belastung",
+   "knien",
+   "seitlage"
+  ],
+  "arm": [
+   "arm-stuetz",
+   "handgelenk-streckung",
+   "seitlage"
+  ]
+ },
+ "uebungen": {
+  "adduktion-band-stehend": {
+   "glied": "bein",
+   "gegenseite": "steht"
+  },
+  "adduktion-seitlage": {
+   "glied": "bein",
+   "gegenseite": "frei"
+  },
+  "adduktoren-dehnung-seitlich": {
+   "glied": "bein",
+   "gegenseite": "steht"
+  },
+  "band-aussenrotation": {
+   "glied": "arm",
+   "gegenseite": "frei"
+  },
+  "band-beinpresse-liegend": {
+   "glied": "bein",
+   "gegenseite": "frei"
+  },
+  "band-beinstrecker-sitzend": {
+   "glied": "bein",
+   "gegenseite": "frei"
+  },
+  "band-dorsalflexion": {
+   "glied": "bein",
+   "gegenseite": "frei"
+  },
+  "band-eversion": {
+   "glied": "bein",
+   "gegenseite": "frei"
+  },
+  "band-hueftbeugung": {
+   "glied": "bein",
+   "gegenseite": "steht"
+  },
+  "band-innenrotation": {
+   "glied": "arm",
+   "gegenseite": "frei"
+  },
+  "band-inversion": {
+   "glied": "bein",
+   "gegenseite": "frei"
+  },
+  "band-kickback": {
+   "glied": "bein",
+   "gegenseite": "steht"
+  },
+  "band-rudern-einarmig": {
+   "glied": "arm",
+   "gegenseite": "frei"
+  },
+  "band-serratus-punch": {
+   "glied": "arm",
+   "gegenseite": "frei"
+  },
+  "band-split-squat": {
+   "glied": "bein",
+   "gegenseite": "traegt"
+  },
+  "band-trizeps-kickback": {
+   "glied": "arm",
+   "gegenseite": "traegt"
+  },
+  "band-wadendruecken": {
+   "glied": "bein",
+   "gegenseite": "frei"
+  },
+  "bayesian-curl": {
+   "glied": "arm",
+   "gegenseite": "frei"
+  },
+  "beinbeuger-dehnung-band": {
+   "glied": "bein",
+   "gegenseite": "frei"
+  },
+  "beinbeuger-dehnung-stehend": {
+   "glied": "bein",
+   "gegenseite": "steht"
+  },
+  "beinbeuger-kabel-stehend": {
+   "glied": "bein",
+   "gegenseite": "steht"
+  },
+  "beinbeuger-stehend": {
+   "glied": "bein",
+   "gegenseite": "steht"
+  },
+  "beinheben-bauchlage": {
+   "glied": "bein",
+   "gegenseite": "frei"
+  },
+  "beinheben-gestreckt": {
+   "glied": "bein",
+   "gegenseite": "frei"
+  },
+  "beinpendel": {
+   "glied": "bein",
+   "gegenseite": "steht"
+  },
+  "beinpendel-seitlich": {
+   "glied": "bein",
+   "gegenseite": "steht"
+  },
+  "beinpresse-einbeinig": {
+   "glied": "bein",
+   "gegenseite": "frei"
+  },
+  "beinstrecker-einbeinig": {
+   "glied": "bein",
+   "gegenseite": "frei"
+  },
+  "bizeps-dehnung-wand": {
+   "glied": "arm",
+   "gegenseite": "frei"
+  },
+  "bizepscurl-handtuch": {
+   "glied": "arm",
+   "gegenseite": "traegt"
+  },
+  "bizepscurl-selbstwiderstand": {
+   "glied": "arm",
+   "gegenseite": "steht"
+  },
+  "box-kniebeuge-einbeinig": {
+   "glied": "bein",
+   "gegenseite": "frei"
+  },
+  "brustdehnung-tuer": {
+   "glied": "arm",
+   "gegenseite": "frei"
+  },
+  "bulgarian-split-squat": {
+   "glied": "bein",
+   "gegenseite": "traegt"
+  },
+  "clamshell": {
+   "glied": "bein",
+   "gegenseite": "traegt"
+  },
+  "clamshell-miniband": {
+   "glied": "bein",
+   "gegenseite": "traegt"
+  },
+  "codman-pendel": {
+   "glied": "arm",
+   "gegenseite": "traegt"
+  },
+  "copenhagen-plank": {
+   "glied": "bein",
+   "gegenseite": "frei"
+  },
+  "copenhagen-plank-kurz": {
+   "glied": "bein",
+   "gegenseite": "frei"
+  },
+  "couch-stretch": {
+   "glied": "bein",
+   "gegenseite": "traegt"
+  },
+  "einbeinstand": {
+   "glied": "bein",
+   "gegenseite": "frei"
+  },
+  "einbeinstand-instabil": {
+   "glied": "bein",
+   "gegenseite": "frei"
+  },
+  "eselstritt": {
+   "glied": "bein",
+   "gegenseite": "traegt"
+  },
+  "fersen-rutschen": {
+   "glied": "bein",
+   "gegenseite": "frei"
+  },
+  "figur-vier-dehnung": {
+   "glied": "bein",
+   "gegenseite": "frei"
+  },
+  "fire-hydrant": {
+   "glied": "bein",
+   "gegenseite": "traegt"
+  },
+  "foam-roller-adduktoren": {
+   "glied": "bein",
+   "gegenseite": "frei"
+  },
+  "foam-roller-beinbeuger": {
+   "glied": "bein",
+   "gegenseite": "frei"
+  },
+  "foam-roller-gesaess": {
+   "glied": "bein",
+   "gegenseite": "frei"
+  },
+  "foam-roller-latissimus": {
+   "glied": "arm",
+   "gegenseite": "frei"
+  },
+  "foam-roller-oberschenkel": {
+   "glied": "bein",
+   "gegenseite": "frei"
+  },
+  "foam-roller-waden": {
+   "glied": "bein",
+   "gegenseite": "frei"
+  },
+  "fuss-alphabet": {
+   "glied": "bein",
+   "gegenseite": "frei"
+  },
+  "fusskreisen": {
+   "glied": "bein",
+   "gegenseite": "frei"
+  },
+  "gesaess-dehnung-sitzend": {
+   "glied": "bein",
+   "gegenseite": "frei"
+  },
+  "glute-bridge-einbeinig": {
+   "glied": "bein",
+   "gegenseite": "frei"
+  },
+  "glute-kickback-maschine": {
+   "glied": "bein",
+   "gegenseite": "steht"
+  },
+  "handtrainer": {
+   "glied": "arm",
+   "gegenseite": "frei"
+  },
+  "hip-airplane": {
+   "glied": "bein",
+   "gegenseite": "frei"
+  },
+  "hip-hitch": {
+   "glied": "bein",
+   "gegenseite": "frei"
+  },
+  "hip-thrust-einbeinig": {
+   "glied": "bein",
+   "gegenseite": "frei"
+  },
+  "hueft-cars": {
+   "glied": "bein",
+   "gegenseite": "steht"
+  },
+  "hueftbeuger-dehnung-kniend": {
+   "glied": "bein",
+   "gegenseite": "traegt"
+  },
+  "hueftbeuger-dehnung-stehend": {
+   "glied": "bein",
+   "gegenseite": "traegt"
+  },
+  "ischias-nervengleiten": {
+   "glied": "bein",
+   "gegenseite": "frei"
+  },
+  "isometrischer-handgriff": {
+   "glied": "arm",
+   "gegenseite": "frei"
+  },
+  "kabel-abduktion": {
+   "glied": "bein",
+   "gegenseite": "steht"
+  },
+  "kabel-adduktion": {
+   "glied": "bein",
+   "gegenseite": "steht"
+  },
+  "kabel-aussenrotation": {
+   "glied": "arm",
+   "gegenseite": "frei"
+  },
+  "kabel-crossover-einarmig": {
+   "glied": "arm",
+   "gegenseite": "frei"
+  },
+  "kabel-curl-einarmig": {
+   "glied": "arm",
+   "gegenseite": "frei"
+  },
+  "kabel-gesaess-kickback": {
+   "glied": "bein",
+   "gegenseite": "steht"
+  },
+  "kabel-innenrotation": {
+   "glied": "arm",
+   "gegenseite": "frei"
+  },
+  "kabel-kickback": {
+   "glied": "arm",
+   "gegenseite": "traegt"
+  },
+  "kabel-kickback-gebeugt": {
+   "glied": "bein",
+   "gegenseite": "steht"
+  },
+  "kabel-rudern-einarmig": {
+   "glied": "arm",
+   "gegenseite": "frei"
+  },
+  "kabel-seitheben": {
+   "glied": "arm",
+   "gegenseite": "frei"
+  },
+  "kabel-trizeps-einarmig": {
+   "glied": "arm",
+   "gegenseite": "frei"
+  },
+  "kb-bodendruecken": {
+   "glied": "arm",
+   "gegenseite": "frei"
+  },
+  "kb-bottoms-up-halten": {
+   "glied": "arm",
+   "gegenseite": "frei"
+  },
+  "kb-bottoms-up-press": {
+   "glied": "arm",
+   "gegenseite": "frei"
+  },
+  "kb-clean": {
+   "glied": "arm",
+   "gegenseite": "frei"
+  },
+  "kb-clean-press": {
+   "glied": "arm",
+   "gegenseite": "frei"
+  },
+  "kb-curl-einarmig": {
+   "glied": "arm",
+   "gegenseite": "frei"
+  },
+  "kb-push-press": {
+   "glied": "arm",
+   "gegenseite": "frei"
+  },
+  "kb-rdl-einbeinig": {
+   "glied": "bein",
+   "gegenseite": "frei"
+  },
+  "kb-rudern": {
+   "glied": "arm",
+   "gegenseite": "traegt"
+  },
+  "kb-schulterdruecken": {
+   "glied": "arm",
+   "gegenseite": "frei"
+  },
+  "kb-snatch": {
+   "glied": "arm",
+   "gegenseite": "frei"
+  },
+  "kb-swing-einarmig": {
+   "glied": "arm",
+   "gegenseite": "frei"
+  },
+  "kb-ueberkopf-tragen": {
+   "glied": "arm",
+   "gegenseite": "frei"
+  },
+  "kb-wadenheben-einbeinig": {
+   "glied": "bein",
+   "gegenseite": "frei"
+  },
+  "kh-ausfallschritt-seitlich": {
+   "glied": "bein",
+   "gegenseite": "traegt"
+  },
+  "kh-aussenrotation-seitlage": {
+   "glied": "arm",
+   "gegenseite": "traegt"
+  },
+  "kh-bulgarian-split-squat": {
+   "glied": "bein",
+   "gegenseite": "traegt"
+  },
+  "kh-rdl-b-stance": {
+   "glied": "bein",
+   "gegenseite": "traegt"
+  },
+  "kh-rdl-einbeinig": {
+   "glied": "bein",
+   "gegenseite": "frei"
+  },
+  "kh-rudern-einarmig": {
+   "glied": "arm",
+   "gegenseite": "traegt"
+  },
+  "kh-schulterdruecken-einarmig": {
+   "glied": "arm",
+   "gegenseite": "frei"
+  },
+  "kh-scottcurl": {
+   "glied": "arm",
+   "gegenseite": "frei"
+  },
+  "kh-scottcurl-schraegbank": {
+   "glied": "arm",
+   "gegenseite": "frei"
+  },
+  "kh-seitheben-weggelehnt": {
+   "glied": "arm",
+   "gegenseite": "frei"
+  },
+  "kh-snatch": {
+   "glied": "arm",
+   "gegenseite": "frei"
+  },
+  "kh-split-squat": {
+   "glied": "bein",
+   "gegenseite": "traegt"
+  },
+  "kh-step-up": {
+   "glied": "bein",
+   "gegenseite": "traegt"
+  },
+  "kh-trizeps-ueberkopf-einarmig": {
+   "glied": "arm",
+   "gegenseite": "frei"
+  },
+  "kh-unterarm-rotation": {
+   "glied": "arm",
+   "gegenseite": "frei"
+  },
+  "kh-wadenheben-einbeinig": {
+   "glied": "bein",
+   "gegenseite": "frei"
+  },
+  "kickback-stehend": {
+   "glied": "bein",
+   "gegenseite": "steht"
+  },
+  "klimmzug-archer": {
+   "glied": "arm",
+   "gegenseite": "steht"
+  },
+  "klimmzug-einarmig-assistiert": {
+   "glied": "arm",
+   "gegenseite": "steht"
+  },
+  "knie-streckung-passiv": {
+   "glied": "bein",
+   "gegenseite": "frei"
+  },
+  "knie-zur-brust": {
+   "glied": "bein",
+   "gegenseite": "frei"
+  },
+  "konzentrationscurl": {
+   "glied": "arm",
+   "gegenseite": "frei"
+  },
+  "kosaken-kniebeuge": {
+   "glied": "bein",
+   "gegenseite": "traegt"
+  },
+  "kurzer-fuss": {
+   "glied": "bein",
+   "gegenseite": "frei"
+  },
+  "landmine-press": {
+   "glied": "arm",
+   "gegenseite": "frei"
+  },
+  "landmine-press-kniend": {
+   "glied": "arm",
+   "gegenseite": "frei"
+  },
+  "landmine-rudern": {
+   "glied": "arm",
+   "gegenseite": "traegt"
+  },
+  "lat-dehnung-stehend": {
+   "glied": "arm",
+   "gegenseite": "frei"
+  },
+  "latzug-einarmig": {
+   "glied": "arm",
+   "gegenseite": "frei"
+  },
+  "lh-bulgarian-split-squat": {
+   "glied": "bein",
+   "gegenseite": "traegt"
+  },
+  "liegestuetz-archer": {
+   "glied": "arm",
+   "gegenseite": "traegt"
+  },
+  "liegestuetz-einarmig": {
+   "glied": "arm",
+   "gegenseite": "frei"
+  },
+  "massageball-brust": {
+   "glied": "arm",
+   "gegenseite": "frei"
+  },
+  "massageball-fuss": {
+   "glied": "bein",
+   "gegenseite": "steht"
+  },
+  "miniband-fire-hydrant": {
+   "glied": "bein",
+   "gegenseite": "traegt"
+  },
+  "mp-split-squat": {
+   "glied": "bein",
+   "gegenseite": "traegt"
+  },
+  "pistol-squat": {
+   "glied": "bein",
+   "gegenseite": "frei"
+  },
+  "quadrizeps-anspannen": {
+   "glied": "bein",
+   "gegenseite": "frei"
+  },
+  "quadrizeps-dehnung-stehend": {
+   "glied": "bein",
+   "gegenseite": "steht"
+  },
+  "rdl-einbeinig": {
+   "glied": "bein",
+   "gegenseite": "frei"
+  },
+  "schulter-cars": {
+   "glied": "arm",
+   "gegenseite": "frei"
+  },
+  "schulter-querzug": {
+   "glied": "arm",
+   "gegenseite": "traegt"
+  },
+  "seitheben-isometrisch-wand": {
+   "glied": "arm",
+   "gegenseite": "frei"
+  },
+  "seitliches-beinheben": {
+   "glied": "bein",
+   "gegenseite": "traegt"
+  },
+  "seitstuetz-clamshell": {
+   "glied": "bein",
+   "gegenseite": "traegt"
+  },
+  "shrimp-kniebeuge": {
+   "glied": "bein",
+   "gegenseite": "frei"
+  },
+  "skater-kniebeuge": {
+   "glied": "bein",
+   "gegenseite": "frei"
+  },
+  "skorpion": {
+   "glied": "bein",
+   "gegenseite": "frei"
+  },
+  "sleeper-stretch": {
+   "glied": "arm",
+   "gegenseite": "traegt"
+  },
+  "soleus-dehnung": {
+   "glied": "bein",
+   "gegenseite": "traegt"
+  },
+  "split-squat": {
+   "glied": "bein",
+   "gegenseite": "traegt"
+  },
+  "sprunggelenk-mobilisation": {
+   "glied": "bein",
+   "gegenseite": "traegt"
+  },
+  "stehende-abduktion": {
+   "glied": "bein",
+   "gegenseite": "steht"
+  },
+  "step-down": {
+   "glied": "bein",
+   "gegenseite": "frei"
+  },
+  "step-down-seitlich": {
+   "glied": "bein",
+   "gegenseite": "frei"
+  },
+  "step-up": {
+   "glied": "bein",
+   "gegenseite": "traegt"
+  },
+  "step-up-seitlich": {
+   "glied": "bein",
+   "gegenseite": "traegt"
+  },
+  "suitcase-carry": {
+   "glied": "arm",
+   "gegenseite": "frei"
+  },
+  "taube": {
+   "glied": "bein",
+   "gegenseite": "traegt"
+  },
+  "terminal-knee-extension": {
+   "glied": "bein",
+   "gegenseite": "traegt"
+  },
+  "trizeps-dehnung": {
+   "glied": "arm",
+   "gegenseite": "steht"
+  },
+  "trx-ausfallschritt-haengend": {
+   "glied": "bein",
+   "gegenseite": "traegt"
+  },
+  "trx-pistol-assistiert": {
+   "glied": "bein",
+   "gegenseite": "frei"
+  },
+  "trx-power-pull": {
+   "glied": "arm",
+   "gegenseite": "frei"
+  },
+  "tuerrahmen-rudern": {
+   "glied": "arm",
+   "gegenseite": "frei"
+  },
+  "turkish-get-up": {
+   "glied": "arm",
+   "gegenseite": "traegt"
+  },
+  "waden-dehnung-wand": {
+   "glied": "bein",
+   "gegenseite": "traegt"
+  },
+  "wadenheben-einbeinig": {
+   "glied": "bein",
+   "gegenseite": "frei"
+  },
+  "wadenheben-exzentrisch": {
+   "glied": "bein",
+   "gegenseite": "frei"
+  },
+  "weltbeste-dehnung": {
+   "glied": "bein",
+   "gegenseite": "traegt"
+  },
+  "y-balance": {
+   "glied": "bein",
+   "gegenseite": "frei"
+  }
+ },
+ "ohne_aufteilung": [
+  "crunch-schraeg",
+  "drehdehnung-liegend",
+  "holzhacker-band",
+  "holzhacker-kabel",
+  "holzhacker-kabel-tief-hoch",
+  "kb-windmill",
+  "kh-holzhacker",
+  "kh-seitbeugen",
+  "medizinball-rotationswurf",
+  "nacken-dehnung",
+  "open-book",
+  "pallof-press",
+  "pallof-press-band",
+  "pallof-press-isometrisch-band",
+  "rotationsmaschine",
+  "seitdehnung-stehend",
+  "seitstuetz",
+  "seitstuetz-hueftheben",
+  "seitstuetz-knie",
+  "seitstuetz-rotation",
+  "superman-diagonal",
+  "thread-the-needle"
+ ]
+}

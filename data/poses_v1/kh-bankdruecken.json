@@ -1,0 +1,176 @@
+{
+  "id": "kh-bankdruecken",
+  "name": "Kurzhantel-Bankdrücken",
+  "view": "side",
+  "props": [
+    {
+      "id": "boden",
+      "type": "floor"
+    },
+    {
+      "id": "bank",
+      "type": "bench",
+      "at": [
+        -10,
+        0
+      ],
+      "length": 125,
+      "height": 43
+    },
+    {
+      "id": "kh_r",
+      "type": "dumbbell",
+      "attach": "grip_r",
+      "orient": "end"
+    },
+    {
+      "id": "kh_l",
+      "type": "dumbbell",
+      "attach": "grip_l",
+      "orient": "end"
+    }
+  ],
+  "keyframes": [
+    {
+      "name": "oben",
+      "pose": {
+        "root": [
+          18,
+          56
+        ],
+        "trunk": -90,
+        "hip_l": 5,
+        "knee_l": 95,
+        "ankle_l": 0,
+        "neck": 0
+      },
+      "abs": {
+        "uarm_l": 178,
+        "farm_l": 180,
+        "hand_l": 180
+      },
+      "fix": [
+        {
+          "point": "upper_back",
+          "on": [
+            [
+              -80,
+              43
+            ],
+            [
+              60,
+              43
+            ]
+          ]
+        },
+        {
+          "point": "pelvis_back",
+          "on": [
+            [
+              -80,
+              43
+            ],
+            [
+              60,
+              43
+            ]
+          ]
+        },
+        {
+          "point": "heel_l",
+          "at": [
+            64,
+            0
+          ]
+        },
+        {
+          "point": "ball_l",
+          "on": "floor"
+        }
+      ],
+      "free": [
+        "root",
+        "trunk",
+        "hip",
+        "knee",
+        "ankle"
+      ],
+      "hold": 0.2,
+      "linear": [
+        {
+          "point": "grip_l",
+          "free": [
+            "shoulder",
+            "elbow",
+            "wrist"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "unten",
+      "abs": {
+        "uarm_l": 40,
+        "farm_l": 180,
+        "hand_l": 180
+      },
+      "fix": [
+        {
+          "point": "upper_back",
+          "on": [
+            [
+              -80,
+              43
+            ],
+            [
+              60,
+              43
+            ]
+          ]
+        },
+        {
+          "point": "pelvis_back",
+          "on": [
+            [
+              -80,
+              43
+            ],
+            [
+              60,
+              43
+            ]
+          ]
+        },
+        {
+          "point": "heel_l",
+          "at": "keep"
+        },
+        {
+          "point": "ball_l",
+          "on": "floor"
+        }
+      ],
+      "hold": 0.15,
+      "pose": {
+        "abd_uarm_l": 50
+      }
+    }
+  ],
+  "tempo": [
+    1.4,
+    1.0
+  ],
+  "hints": [
+    {
+      "type": "arrow",
+      "point": "grip_l",
+      "from": 0,
+      "to": 1,
+      "offset": [
+        15,
+        10
+      ],
+      "both": true
+    }
+  ]
+}

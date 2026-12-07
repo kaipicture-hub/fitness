@@ -1,0 +1,5208 @@
+[
+ {
+  "id": "katze-kuh",
+  "name": "Katze-Kuh",
+  "kurzname": "Katze-Kuh",
+  "name_en": "Cat-Cow",
+  "aliases": [
+   "Cat-Cow",
+   "Katzenbuckel",
+   "Cat Cow"
+  ],
+  "category": "mobilitaet",
+  "typ": "mobilitaet",
+  "prioritaet": 1,
+  "familie": "katze-kuh",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "matte",
+   "kniepolster"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "mobilitaet",
+  "bewegung": [
+   "rumpf-beugung",
+   "rumpf-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "unterer-ruecken"
+   ],
+   "secondary": [
+    "oberer-ruecken",
+    "bauch-gerade"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.3,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "knien": 2,
+   "wirbelsaeule-beugung": 1,
+   "wirbelsaeule-streckung": 1,
+   "handgelenk-streckung": 2,
+   "arm-stuetz": 2,
+   "boden-lagewechsel": 1
+  },
+  "anpassungen": [
+   {
+    "id": "faeuste",
+    "text": "Auf Fäusten stützen.",
+    "aendert": {
+     "handgelenk-streckung": 1
+    }
+   },
+   {
+    "id": "polster",
+    "text": "Dickes Polster oder Matte unter die Knie legen.",
+    "aendert": {
+     "knien": 1
+    }
+   }
+  ],
+  "wger_id": 1244,
+  "belastung_geprueft": true,
+  "muskel_rolle": "dehnung"
+ },
+ {
+  "id": "kindhaltung",
+  "name": "Kindhaltung (Child's Pose)",
+  "kurzname": "Kindhaltung",
+  "name_en": "Child's Pose",
+  "aliases": [
+   "Child's Pose",
+   "Kinderpose",
+   "Balasana"
+  ],
+  "category": "mobilitaet",
+  "typ": "dehnen",
+  "prioritaet": 2,
+  "familie": "kindhaltung",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "matte",
+   "kniepolster"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "mobilitaet",
+  "bewegung": [
+   "hueft-beugung",
+   "schulter-flexion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "unterer-ruecken",
+    "latissimus"
+   ],
+   "secondary": [
+    "gesaess"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.0,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "knie-beugung-tief": 3,
+   "knien": 2,
+   "hueft-beugung-tief": 3,
+   "kopf-tief": 2,
+   "wirbelsaeule-beugung": 1,
+   "sprunggelenk-streckung": 3,
+   "boden-lagewechsel": 2
+  },
+  "anpassungen": [
+   {
+    "id": "kissen",
+    "text": "Kissen zwischen Gesäß und Fersen legen.",
+    "aendert": {
+     "knie-beugung-tief": 2,
+     "sprunggelenk-streckung": 2
+    }
+   },
+   {
+    "id": "kopf-block",
+    "text": "Stirn auf einem Block oder Kissen ablegen.",
+    "aendert": {
+     "kopf-tief": 1
+    }
+   },
+   {
+    "id": "polster",
+    "text": "Dickes Polster oder Matte unter die Knie legen.",
+    "aendert": {
+     "knien": 1
+    }
+   }
+  ],
+  "wger_id": 1002,
+  "belastung_geprueft": true,
+  "muskel_rolle": "dehnung"
+ },
+ {
+  "id": "kobra",
+  "name": "Kobra (Bauchlage)",
+  "kurzname": "Kobra",
+  "name_en": "Cobra Stretch",
+  "aliases": [
+   "Cobra Stretch",
+   "Cobra",
+   "Bhujangasana"
+  ],
+  "category": "mobilitaet",
+  "typ": "dehnen",
+  "prioritaet": 2,
+  "familie": "kobra",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "mobilitaet",
+  "bewegung": [
+   "rumpf-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bauch-gerade"
+   ],
+   "secondary": [
+    "hueftbeuger"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.0,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "wirbelsaeule-streckung": 2,
+   "bauchlage": 2,
+   "arm-stuetz": 1,
+   "handgelenk-streckung": 1,
+   "nacken": 1,
+   "boden-lagewechsel": 1
+  },
+  "anpassungen": [],
+  "wger_id": 1450,
+  "belastung_geprueft": true,
+  "muskel_rolle": "dehnung"
+ },
+ {
+  "id": "sphinx",
+  "name": "Sphinx (Bauchlage, Unterarme)",
+  "kurzname": "Sphinx",
+  "name_en": "Sphinx Pose",
+  "aliases": [
+   "Sphinx Pose",
+   "Sphinx-Haltung"
+  ],
+  "category": "mobilitaet",
+  "typ": "dehnen",
+  "prioritaet": 3,
+  "familie": "kobra",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "mobilitaet",
+  "bewegung": [
+   "rumpf-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bauch-gerade"
+   ],
+   "secondary": [
+    "hueftbeuger"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.0,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "wirbelsaeule-streckung": 1,
+   "bauchlage": 2,
+   "arm-stuetz": 2,
+   "boden-lagewechsel": 1
+  },
+  "anpassungen": [],
+  "wger_id": 1810,
+  "belastung_geprueft": true,
+  "muskel_rolle": "dehnung"
+ },
+ {
+  "id": "heraufschauender-hund",
+  "name": "Heraufschauender Hund",
+  "kurzname": "Heraufschauender Hund",
+  "name_en": "Upward Dog",
+  "aliases": [
+   "Upward Dog",
+   "Upward Facing Dog"
+  ],
+  "category": "mobilitaet",
+  "typ": "dehnen",
+  "prioritaet": 3,
+  "familie": "kobra",
+  "variant_of": "kobra",
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "mobilitaet",
+  "bewegung": [
+   "rumpf-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bauch-gerade",
+    "hueftbeuger"
+   ],
+   "secondary": [
+    "brust",
+    "unterer-ruecken"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.0,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "wirbelsaeule-streckung": 3,
+   "bauchlage": 1,
+   "arm-stuetz": 3,
+   "handgelenk-streckung": 2,
+   "schulter-endstellung": 1,
+   "nacken": 1,
+   "sprunggelenk-streckung": 2,
+   "boden-lagewechsel": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "dehnung"
+ },
+ {
+  "id": "herabschauender-hund",
+  "name": "Herabschauender Hund",
+  "kurzname": "Herabschauender Hund",
+  "name_en": "Downward Dog",
+  "aliases": [
+   "Downward Dog",
+   "Downdog",
+   "Adho Mukha"
+  ],
+  "category": "mobilitaet",
+  "typ": "dehnen",
+  "prioritaet": 1,
+  "familie": "herabschauender-hund",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "mobilitaet",
+  "bewegung": [
+   "hueft-beugung",
+   "schulter-flexion",
+   "dorsalflexion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "beinbeuger",
+    "waden"
+   ],
+   "secondary": [
+    "latissimus",
+    "schulter-vorne"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.5,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "handgelenk-streckung": 2,
+   "arm-stuetz": 2,
+   "schulter-ueberkopf": 2,
+   "kopf-tief": 2,
+   "hueft-beugung-tief": 2,
+   "sprunggelenk-beugung": 2,
+   "zehen-streckung": 1,
+   "boden-lagewechsel": 1
+  },
+  "anpassungen": [
+   {
+    "id": "faeuste",
+    "text": "Auf Fäusten oder Unterarmen (Delfin) stützen.",
+    "aendert": {
+     "handgelenk-streckung": 1
+    }
+   }
+  ],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "dehnung"
+ },
+ {
+  "id": "sonnengruss",
+  "name": "Sonnengruß (Yoga-Flow)",
+  "kurzname": "Sonnengruß",
+  "name_en": "Sun Salutation",
+  "aliases": [
+   "Sun Salutation",
+   "Surya Namaskar"
+  ],
+  "category": "mobilitaet",
+  "typ": "aufwaermen",
+  "prioritaet": 2,
+  "familie": "sonnengruss",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "mobilitaet",
+  "bewegung": [
+   "ganzkoerper"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "beinbeuger",
+    "hueftbeuger"
+   ],
+   "secondary": [
+    "schulter-vorne",
+    "brust",
+    "bauch-gerade"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 3.3,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "handgelenk-streckung": 2,
+   "arm-stuetz": 2,
+   "schulter-ueberkopf": 2,
+   "kopf-tief": 2,
+   "hueft-beugung-tief": 2,
+   "wirbelsaeule-streckung": 2,
+   "wirbelsaeule-beugung": 1,
+   "sprunggelenk-beugung": 2,
+   "zehen-streckung": 1,
+   "bauchlage": 1,
+   "boden-lagewechsel": 2,
+   "knie-beugung-tief": 1,
+   "fuss-belastung": 2,
+   "nacken": 1,
+   "schulter-endstellung": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "dehnung"
+ },
+ {
+  "id": "open-book",
+  "name": "Open Book (Seitlage)",
+  "kurzname": "Open Book",
+  "name_en": "Open Book Thoracic Rotation",
+  "aliases": [
+   "BWS-Rotation",
+   "Thoracic Rotation",
+   "Buch aufschlagen"
+  ],
+  "category": "mobilitaet",
+  "typ": "mobilitaet",
+  "prioritaet": 1,
+  "familie": "bws-rotation",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "mobilitaet",
+  "bewegung": [
+   "rumpf-rotation"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "oberer-ruecken"
+   ],
+   "secondary": [
+    "brust",
+    "bauch-seitlich"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.3,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "wirbelsaeule-rotation": 1,
+   "seitlage": 2,
+   "boden-lagewechsel": 1
+  },
+  "anpassungen": [
+   {
+    "id": "kissen",
+    "text": "Kissen unter den Kopf und zwischen die Knie.",
+    "aendert": {
+     "seitlage": 1
+    }
+   }
+  ],
+  "wger_id": 1822,
+  "belastung_geprueft": true,
+  "muskel_rolle": "dehnung"
+ },
+ {
+  "id": "thread-the-needle",
+  "name": "Thread the Needle (Vierfüßler)",
+  "kurzname": "Thread the Needle",
+  "name_en": "Thread the Needle",
+  "aliases": [
+   "Faden einfädeln",
+   "Thoracic Thread"
+  ],
+  "category": "mobilitaet",
+  "typ": "mobilitaet",
+  "prioritaet": 2,
+  "familie": "bws-rotation",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "matte",
+   "kniepolster"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "mobilitaet",
+  "bewegung": [
+   "rumpf-rotation"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "oberer-ruecken"
+   ],
+   "secondary": [
+    "schulter-hinten",
+    "bauch-seitlich"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.3,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "wirbelsaeule-rotation": 1,
+   "knien": 2,
+   "arm-stuetz": 2,
+   "handgelenk-streckung": 2,
+   "boden-lagewechsel": 1
+  },
+  "anpassungen": [
+   {
+    "id": "polster",
+    "text": "Dickes Polster oder Matte unter die Knie legen.",
+    "aendert": {
+     "knien": 1
+    }
+   }
+  ],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "dehnung"
+ },
+ {
+  "id": "bws-streckung-rolle",
+  "name": "BWS-Streckung (Faszienrolle)",
+  "kurzname": "BWS-Streckung (Faszienrolle)",
+  "name_en": "Thoracic Extension on Foam Roller",
+  "aliases": [
+   "Thoracic Extension",
+   "Foam Roller Extension",
+   "BWS-Streckung auf der Faszienrolle"
+  ],
+  "category": "mobilitaet",
+  "typ": "mobilitaet",
+  "prioritaet": 2,
+  "familie": "bws-streckung",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "foam-roller"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "mobilitaet",
+  "bewegung": [
+   "rumpf-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "oberer-ruecken"
+   ],
+   "secondary": [
+    "brust",
+    "bauch-gerade"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.3,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "rueckenlage": 2,
+   "wirbelsaeule-streckung": 1,
+   "nacken": 1,
+   "boden-lagewechsel": 1,
+   "fuss-belastung": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "dehnung"
+ },
+ {
+  "id": "weltbeste-dehnung",
+  "name": "World's Greatest Stretch",
+  "kurzname": "World's Greatest Stretch",
+  "name_en": "World's Greatest Stretch",
+  "aliases": [
+   "WGS",
+   "Weltbeste Dehnung",
+   "Spiderman mit Rotation"
+  ],
+  "category": "mobilitaet",
+  "typ": "aufwaermen",
+  "prioritaet": 1,
+  "familie": "weltbeste-dehnung",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "kniepolster"
+  ],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "verbund",
+  "muster": "mobilitaet",
+  "bewegung": [
+   "hueft-streckung",
+   "rumpf-rotation"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "hueftbeuger",
+    "beinbeuger"
+   ],
+   "secondary": [
+    "adduktoren",
+    "oberer-ruecken",
+    "gesaess"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 3.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "knie-beugung-tief": 2,
+   "knie-last": 2,
+   "hueft-beugung-tief": 1,
+   "sprunggelenk-beugung": 2,
+   "zehen-streckung": 2,
+   "fuss-stabilitaet": 2,
+   "fuss-belastung": 3,
+   "wirbelsaeule-rotation": 1,
+   "knie-rotation": 1,
+   "balance-sturz": 1,
+   "arm-stuetz": 1,
+   "handgelenk-streckung": 1,
+   "hueft-aussenrotation": 1,
+   "kopf-tief": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "dehnung"
+ },
+ {
+  "id": "ausfallschritt-rotation",
+  "name": "Ausfallschritt mit Rumpfdrehung",
+  "kurzname": "Ausfallschritt mit Drehung",
+  "name_en": "Lunge with Twist",
+  "aliases": [
+   "Lunge with Twist",
+   "Rotational Lunge"
+  ],
+  "category": "mobilitaet",
+  "typ": "aufwaermen",
+  "prioritaet": 3,
+  "familie": "weltbeste-dehnung",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "mobilitaet",
+  "bewegung": [
+   "hueft-streckung",
+   "rumpf-rotation"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "hueftbeuger",
+    "bauch-seitlich"
+   ],
+   "secondary": [
+    "quadrizeps",
+    "gesaess"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 3.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "knie-beugung-tief": 2,
+   "knie-last": 2,
+   "hueft-beugung-tief": 1,
+   "sprunggelenk-beugung": 2,
+   "zehen-streckung": 2,
+   "fuss-stabilitaet": 2,
+   "fuss-belastung": 3,
+   "wirbelsaeule-rotation": 1,
+   "knie-rotation": 1,
+   "balance-sturz": 1,
+   "fuss-seitkippung": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "dehnung"
+ },
+ {
+  "id": "skorpion",
+  "name": "Skorpion",
+  "kurzname": "Skorpion",
+  "name_en": "Scorpion Stretch",
+  "aliases": [
+   "Scorpion Stretch",
+   "Scorpion",
+   "Skorpion-Dehnung"
+  ],
+  "category": "mobilitaet",
+  "typ": "aufwaermen",
+  "prioritaet": 3,
+  "familie": "skorpion",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "verbund",
+  "muster": "mobilitaet",
+  "bewegung": [
+   "hueft-streckung",
+   "rumpf-rotation"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "hueftbeuger",
+    "bauch-seitlich"
+   ],
+   "secondary": [
+    "brust",
+    "unterer-ruecken"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 3.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "bauchlage": 2,
+   "boden-lagewechsel": 1,
+   "wirbelsaeule-rotation": 1,
+   "hueft-innenrotation": 2,
+   "wirbelsaeule-streckung": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "dehnung"
+ },
+ {
+  "id": "hueftbeuger-dehnung-kniend",
+  "name": "Hüftbeuger-Dehnung (Halbkniestand)",
+  "kurzname": "Hüftbeuger-Dehnung kniend",
+  "name_en": "Half-Kneeling Hip Flexor Stretch",
+  "aliases": [
+   "Hip Flexor Stretch",
+   "Psoas-Dehnung",
+   "Kniender Ausfallschritt Dehnung",
+   "Hüftbeuger-Dehnung im Halbkniestand"
+  ],
+  "category": "mobilitaet",
+  "typ": "dehnen",
+  "prioritaet": 1,
+  "familie": "hueftbeuger-dehnung",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "matte",
+   "kniepolster"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "mobilitaet",
+  "bewegung": [
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "hueftbeuger"
+   ],
+   "secondary": [
+    "quadrizeps"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.3,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "knien": 2,
+   "zehen-streckung": 2,
+   "knie-beugung-tief": 1,
+   "boden-lagewechsel": 1,
+   "wirbelsaeule-streckung": 1,
+   "fuss-belastung": 2,
+   "knie-last": 1
+  },
+  "anpassungen": [
+   {
+    "id": "polster",
+    "text": "Dickes Polster unter das hintere Knie.",
+    "aendert": {
+     "knien": 1
+    }
+   }
+  ],
+  "wger_id": 1867,
+  "belastung_geprueft": true,
+  "muskel_rolle": "dehnung"
+ },
+ {
+  "id": "hueftbeuger-dehnung-stehend",
+  "name": "Hüftbeuger-Dehnung (stehend)",
+  "kurzname": "Hüftbeuger-Dehnung stehend",
+  "name_en": "Standing Hip Flexor Stretch",
+  "aliases": [
+   "Standing Hip Flexor Stretch",
+   "Hüftbeuger dehnen im Stand",
+   "Hüftbeuger-Dehnung im Stand"
+  ],
+  "category": "mobilitaet",
+  "typ": "dehnen",
+  "prioritaet": 2,
+  "familie": "hueftbeuger-dehnung",
+  "variant_of": "hueftbeuger-dehnung-kniend",
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "mobilitaet",
+  "bewegung": [
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "hueftbeuger"
+   ],
+   "secondary": [
+    "quadrizeps"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.3,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "fuss-belastung": 2,
+   "zehen-streckung": 2,
+   "wirbelsaeule-streckung": 1,
+   "sprunggelenk-beugung": 1,
+   "fuss-stabilitaet": 1,
+   "balance-sturz": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "dehnung"
+ },
+ {
+  "id": "couch-stretch",
+  "name": "Couch Stretch",
+  "kurzname": "Couch Stretch",
+  "name_en": "Couch Stretch",
+  "aliases": [
+   "Sofa-Dehnung",
+   "Couch-Dehnung"
+  ],
+  "category": "mobilitaet",
+  "typ": "dehnen",
+  "prioritaet": 2,
+  "familie": "hueftbeuger-dehnung",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 4,
+  "equipment": [
+   [
+    "wand"
+   ]
+  ],
+  "equipment_optional": [
+   "matte",
+   "kniepolster"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "mobilitaet",
+  "bewegung": [
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "hueftbeuger",
+    "quadrizeps"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.3,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "knien": 2,
+   "knie-beugung-tief": 3,
+   "boden-lagewechsel": 1,
+   "wirbelsaeule-streckung": 1,
+   "fuss-belastung": 2
+  },
+  "anpassungen": [
+   {
+    "id": "polster",
+    "text": "Dickes Polster oder Matte unter die Knie legen.",
+    "aendert": {
+     "knien": 1
+    }
+   }
+  ],
+  "wger_id": 2525,
+  "belastung_geprueft": true,
+  "muskel_rolle": "dehnung"
+ },
+ {
+  "id": "quadrizeps-dehnung-stehend",
+  "name": "Quadrizeps-Dehnung (stehend)",
+  "kurzname": "Quadrizeps-Dehnung",
+  "name_en": "Standing Quad Stretch",
+  "aliases": [
+   "Quad Stretch",
+   "Oberschenkel vorne dehnen",
+   "Quadrizeps-Dehnung im Stand"
+  ],
+  "category": "mobilitaet",
+  "typ": "dehnen",
+  "prioritaet": 1,
+  "familie": "quadrizeps-dehnung",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "mobilitaet",
+  "bewegung": [
+   "knie-beugung",
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps"
+   ],
+   "secondary": [
+    "hueftbeuger"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.3,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "knie-beugung-tief": 3,
+   "fuss-belastung": 3,
+   "fuss-stabilitaet": 2,
+   "balance-sturz": 2
+  },
+  "anpassungen": [
+   {
+    "id": "handtuch",
+    "text": "Handtuch um den Fuß legen und nur so weit ziehen, wie es angenehm ist.",
+    "aendert": {
+     "knie-beugung-tief": 1
+    }
+   }
+  ],
+  "wger_id": 2687,
+  "belastung_geprueft": true,
+  "muskel_rolle": "dehnung"
+ },
+ {
+  "id": "beinbeuger-dehnung-band",
+  "name": "Beinbeuger-Dehnung (Rückenlage, Band)",
+  "kurzname": "Beinbeuger-Dehnung (Band)",
+  "name_en": "Lying Hamstring Stretch with Band",
+  "aliases": [
+   "Lying Hamstring Stretch",
+   "Hamstring Stretch Band",
+   "Beinbeuger-Dehnung im Liegen mit Band"
+  ],
+  "category": "mobilitaet",
+  "typ": "dehnen",
+  "prioritaet": 2,
+  "familie": "beinbeuger-dehnung",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "band-tube",
+    "band-loop",
+    "handtuch"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit",
+  "widerstand_stufe": true,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "mobilitaet",
+  "bewegung": [
+   "hueft-beugung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "beinbeuger"
+   ],
+   "secondary": [
+    "waden"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.3,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "rueckenlage": 2,
+   "boden-lagewechsel": 1,
+   "hueft-beugung-tief": 1,
+   "griff": 1
+  },
+  "anpassungen": [],
+  "wger_id": 1870,
+  "belastung_geprueft": true,
+  "muskel_rolle": "dehnung"
+ },
+ {
+  "id": "beinbeuger-dehnung-stehend",
+  "name": "Beinbeuger-Dehnung (stehend)",
+  "kurzname": "Beinbeuger-Dehnung (stehend)",
+  "name_en": "Standing Hamstring Stretch",
+  "aliases": [
+   "Standing Hamstring Stretch",
+   "Oberschenkel hinten dehnen",
+   "Stehende Beinbeuger-Dehnung"
+  ],
+  "category": "mobilitaet",
+  "typ": "dehnen",
+  "prioritaet": 1,
+  "familie": "beinbeuger-dehnung",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "mobilitaet",
+  "bewegung": [
+   "hueft-beugung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "beinbeuger"
+   ],
+   "secondary": [
+    "waden"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.3,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "wirbelsaeule-beugung": 1,
+   "kopf-tief": 1,
+   "hueft-beugung-tief": 1,
+   "fuss-belastung": 3,
+   "fuss-stabilitaet": 1,
+   "balance-sturz": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "dehnung"
+ },
+ {
+  "id": "vorbeuge-sitzend",
+  "name": "Vorbeuge (sitzend)",
+  "kurzname": "Vorbeuge (sitzend)",
+  "name_en": "Seated Forward Fold",
+  "aliases": [
+   "Seated Forward Fold",
+   "Sit and Reach",
+   "Paschimottanasana",
+   "Sitzende Vorbeuge"
+  ],
+  "category": "mobilitaet",
+  "typ": "dehnen",
+  "prioritaet": 2,
+  "familie": "beinbeuger-dehnung",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "mobilitaet",
+  "bewegung": [
+   "hueft-beugung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "beinbeuger"
+   ],
+   "secondary": [
+    "unterer-ruecken",
+    "waden"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.3,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "wirbelsaeule-beugung": 1,
+   "hueft-beugung-tief": 2,
+   "kopf-tief": 1,
+   "boden-lagewechsel": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "dehnung"
+ },
+ {
+  "id": "waden-dehnung-wand",
+  "name": "Wadendehnung (Wand)",
+  "kurzname": "Wadendehnung (Wand)",
+  "name_en": "Standing Calf Stretch",
+  "aliases": [
+   "Calf Stretch",
+   "Wade dehnen",
+   "Wadendehnung an der Wand"
+  ],
+  "category": "mobilitaet",
+  "typ": "dehnen",
+  "prioritaet": 1,
+  "familie": "waden-dehnung",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "wand"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "mobilitaet",
+  "bewegung": [
+   "dorsalflexion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "waden"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.3,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "sprunggelenk-beugung": 2,
+   "zehen-streckung": 1,
+   "fuss-belastung": 2
+  },
+  "anpassungen": [],
+  "wger_id": 1239,
+  "belastung_geprueft": true,
+  "muskel_rolle": "dehnung"
+ },
+ {
+  "id": "soleus-dehnung",
+  "name": "Wadendehnung (Knie gebeugt, Soleus)",
+  "kurzname": "Wadendehnung (Soleus)",
+  "name_en": "Bent-Knee Calf Stretch",
+  "aliases": [
+   "Soleus Stretch",
+   "Soleus dehnen"
+  ],
+  "category": "mobilitaet",
+  "typ": "dehnen",
+  "prioritaet": 3,
+  "familie": "waden-dehnung",
+  "variant_of": "waden-dehnung-wand",
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "wand"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "mobilitaet",
+  "bewegung": [
+   "dorsalflexion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "waden"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.3,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "sprunggelenk-beugung": 2,
+   "zehen-streckung": 1,
+   "knie-last": 1,
+   "fuss-belastung": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "dehnung"
+ },
+ {
+  "id": "sprunggelenk-mobilisation",
+  "name": "Sprunggelenk-Mobilisation (Knie zur Wand)",
+  "kurzname": "Knie-zur-Wand",
+  "name_en": "Knee-to-Wall Ankle Mobilization",
+  "aliases": [
+   "Knee to Wall",
+   "Ankle Mobility",
+   "Dorsalflexion"
+  ],
+  "category": "mobilitaet",
+  "typ": "mobilitaet",
+  "prioritaet": 1,
+  "familie": "sprunggelenk-mobilisation",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "wand"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "mobilitaet",
+  "bewegung": [
+   "dorsalflexion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "waden"
+   ],
+   "secondary": [
+    "schienbein"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.3,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "sprunggelenk-beugung": 3,
+   "knie-last": 1,
+   "fuss-belastung": 3,
+   "fuss-stabilitaet": 1
+  },
+  "anpassungen": [
+   {
+    "id": "abstand",
+    "text": "Fuß näher an die Wand, kleiner Bewegungsumfang.",
+    "aendert": {
+     "sprunggelenk-beugung": 2
+    }
+   }
+  ],
+  "wger_id": 1804,
+  "belastung_geprueft": true,
+  "muskel_rolle": "dehnung"
+ },
+ {
+  "id": "fusskreisen",
+  "name": "Fußkreisen",
+  "kurzname": "Fußkreisen",
+  "name_en": "Ankle Circles",
+  "aliases": [
+   "Ankle Circles",
+   "Sprunggelenk kreisen"
+  ],
+  "category": "mobilitaet",
+  "typ": "aufwaermen",
+  "prioritaet": 3,
+  "familie": "sprunggelenk-mobilisation",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "mobilitaet",
+  "bewegung": [
+   "dorsalflexion",
+   "plantarflexion",
+   "fuss-inversion",
+   "fuss-eversion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "schienbein",
+    "waden"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.3,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "sprunggelenk-beugung": 1,
+   "sprunggelenk-streckung": 1,
+   "fuss-seitkippung": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "dehnung"
+ },
+ {
+  "id": "fuss-alphabet",
+  "name": "Fuß-ABC",
+  "kurzname": "Fuß-ABC",
+  "name_en": "Ankle Alphabet",
+  "aliases": [
+   "Ankle Alphabet",
+   "Buchstaben mit dem Fuß",
+   "Sprunggelenk-ABC"
+  ],
+  "category": "mobilitaet",
+  "typ": "reha",
+  "prioritaet": 3,
+  "familie": "sprunggelenk-mobilisation",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "mobilitaet",
+  "bewegung": [
+   "dorsalflexion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "schienbein"
+   ],
+   "secondary": [
+    "waden"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.3,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "sprunggelenk-beugung": 1,
+   "sprunggelenk-streckung": 1,
+   "fuss-seitkippung": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "figur-vier-dehnung",
+  "name": "Figur-4-Dehnung (Rückenlage)",
+  "kurzname": "Figur-4-Dehnung",
+  "name_en": "Lying Figure-Four Stretch",
+  "aliases": [
+   "Figure Four Stretch",
+   "Piriformis-Dehnung"
+  ],
+  "category": "mobilitaet",
+  "typ": "dehnen",
+  "prioritaet": 1,
+  "familie": "gesaess-dehnung",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "mobilitaet",
+  "bewegung": [
+   "hueft-aussenrotation",
+   "hueft-beugung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "gesaess"
+   ],
+   "secondary": [
+    "gesaess-seite"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.3,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "hueft-aussenrotation": 2,
+   "hueft-beugung-tief": 2,
+   "knie-rotation": 1,
+   "knie-beugung-tief": 1,
+   "rueckenlage": 2,
+   "boden-lagewechsel": 1
+  },
+  "anpassungen": [],
+  "wger_id": 1869,
+  "belastung_geprueft": true,
+  "muskel_rolle": "dehnung"
+ },
+ {
+  "id": "gesaess-dehnung-sitzend",
+  "name": "Gesäßdehnung (sitzend)",
+  "kurzname": "Gesäßdehnung (sitzend)",
+  "name_en": "Seated Glute Stretch",
+  "aliases": [
+   "Seated Glute Stretch",
+   "Piriformis sitzend",
+   "Sitzende Gesäßdehnung"
+  ],
+  "category": "mobilitaet",
+  "typ": "dehnen",
+  "prioritaet": 2,
+  "familie": "gesaess-dehnung",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "stuhl",
+    "hantelbank",
+    "step-box"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "mobilitaet",
+  "bewegung": [
+   "hueft-aussenrotation",
+   "hueft-beugung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "gesaess"
+   ],
+   "secondary": [
+    "gesaess-seite"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.3,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "hueft-aussenrotation": 2,
+   "hueft-beugung-tief": 1,
+   "wirbelsaeule-beugung": 1,
+   "knie-rotation": 1,
+   "boden-lagewechsel": 1,
+   "fuss-belastung": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "dehnung"
+ },
+ {
+  "id": "taube",
+  "name": "Taube (Pigeon Pose)",
+  "kurzname": "Taube",
+  "name_en": "Pigeon Stretch",
+  "aliases": [
+   "Pigeon Pose",
+   "Pigeon Stretch",
+   "Tauben-Haltung"
+  ],
+  "category": "mobilitaet",
+  "typ": "dehnen",
+  "prioritaet": 2,
+  "familie": "gesaess-dehnung",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "mobilitaet",
+  "bewegung": [
+   "hueft-aussenrotation",
+   "hueft-beugung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "gesaess"
+   ],
+   "secondary": [
+    "gesaess-seite",
+    "hueftbeuger"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.3,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "hueft-aussenrotation": 3,
+   "knie-rotation": 3,
+   "knie-beugung-tief": 2,
+   "hueft-beugung-tief": 1,
+   "arm-stuetz": 1,
+   "boden-lagewechsel": 1
+  },
+  "anpassungen": [
+   {
+    "id": "kissen-huefte",
+    "text": "Kissen unter die Hüfte des vorderen Beins legen, vorderes Knie weiter zur Körpermitte.",
+    "aendert": {
+     "knie-rotation": 2,
+     "hueft-aussenrotation": 2
+    }
+   }
+  ],
+  "wger_id": 1872,
+  "belastung_geprueft": true,
+  "muskel_rolle": "dehnung"
+ },
+ {
+  "id": "schmetterling",
+  "name": "Schmetterlingsdehnung",
+  "kurzname": "Schmetterlingsdehnung",
+  "name_en": "Butterfly Stretch",
+  "aliases": [
+   "Butterfly Stretch",
+   "Schneidersitz-Dehnung"
+  ],
+  "category": "mobilitaet",
+  "typ": "dehnen",
+  "prioritaet": 2,
+  "familie": "adduktoren-dehnung",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "mobilitaet",
+  "bewegung": [
+   "hueft-abduktion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "adduktoren"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.3,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "hueft-aussenrotation": 2,
+   "knie-beugung-tief": 2,
+   "hueft-beugung-tief": 1,
+   "wirbelsaeule-beugung": 1,
+   "boden-lagewechsel": 1
+  },
+  "anpassungen": [],
+  "wger_id": 1843,
+  "belastung_geprueft": true,
+  "muskel_rolle": "dehnung"
+ },
+ {
+  "id": "froschdehnung",
+  "name": "Froschdehnung",
+  "kurzname": "Froschdehnung",
+  "name_en": "Frog Stretch",
+  "aliases": [
+   "Frog Stretch",
+   "Frosch"
+  ],
+  "category": "mobilitaet",
+  "typ": "dehnen",
+  "prioritaet": 3,
+  "familie": "adduktoren-dehnung",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "matte",
+   "kniepolster"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "mobilitaet",
+  "bewegung": [
+   "hueft-abduktion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "adduktoren"
+   ],
+   "secondary": [
+    "gesaess"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.3,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "hueft-aussenrotation": 3,
+   "knien": 2,
+   "knie-beugung-tief": 2,
+   "knie-rotation": 2,
+   "hueft-beugung-tief": 1,
+   "arm-stuetz": 2,
+   "boden-lagewechsel": 1
+  },
+  "anpassungen": [
+   {
+    "id": "polster",
+    "text": "Dickes Polster oder Matte unter die Knie legen.",
+    "aendert": {
+     "knien": 1
+    }
+   }
+  ],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "dehnung"
+ },
+ {
+  "id": "adduktoren-dehnung-seitlich",
+  "name": "Adduktorendehnung (stehend, seitlich)",
+  "kurzname": "Adduktorendehnung stehend",
+  "name_en": "Standing Side Lunge Stretch",
+  "aliases": [
+   "Side Lunge Stretch",
+   "Innenschenkel dehnen",
+   "Seitliche Adduktorendehnung im Stand"
+  ],
+  "category": "mobilitaet",
+  "typ": "dehnen",
+  "prioritaet": 2,
+  "familie": "adduktoren-dehnung",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "mobilitaet",
+  "bewegung": [
+   "hueft-abduktion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "adduktoren"
+   ],
+   "secondary": [
+    "beinbeuger"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.3,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "knie-rotation": 2,
+   "knie-beugung-tief": 1,
+   "knie-last": 1,
+   "sprunggelenk-beugung": 1,
+   "fuss-belastung": 3,
+   "fuss-stabilitaet": 1,
+   "balance-sturz": 1,
+   "fuss-seitkippung": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "dehnung"
+ },
+ {
+  "id": "tiefe-hocke",
+  "name": "Tiefe Hocke halten",
+  "kurzname": "Tiefe Hocke halten",
+  "name_en": "Deep Squat Hold",
+  "aliases": [
+   "Deep Squat Hold",
+   "Asian Squat",
+   "Malasana"
+  ],
+  "category": "mobilitaet",
+  "typ": "mobilitaet",
+  "prioritaet": 3,
+  "familie": "tiefe-hocke",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 4,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "mobilitaet",
+  "bewegung": [
+   "hueft-beugung",
+   "knie-beugung",
+   "dorsalflexion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "adduktoren",
+    "gesaess"
+   ],
+   "secondary": [
+    "waden",
+    "unterer-ruecken"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.5,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "sprunggelenk-beugung": 3,
+   "hueft-beugung-tief": 3,
+   "knie-beugung-tief": 3,
+   "knie-last": 1,
+   "fuss-belastung": 2,
+   "balance-sturz": 1,
+   "wirbelsaeule-beugung": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "dehnung"
+ },
+ {
+  "id": "90-90-hueftwechsel",
+  "name": "90/90-Hüftwechsel",
+  "kurzname": "90/90-Hüftwechsel",
+  "name_en": "90/90 Hip Switches",
+  "aliases": [
+   "90/90 Hip Switch",
+   "Hip Switches"
+  ],
+  "category": "mobilitaet",
+  "typ": "mobilitaet",
+  "prioritaet": 2,
+  "familie": "hueft-mobilisation",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "mobilitaet",
+  "bewegung": [
+   "hueft-rotation"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "gesaess",
+    "gesaess-seite"
+   ],
+   "secondary": [
+    "adduktoren",
+    "hueftbeuger"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "hueft-innenrotation": 2,
+   "hueft-aussenrotation": 2,
+   "hueft-beugung-tief": 1,
+   "knie-rotation": 1,
+   "arm-stuetz": 1,
+   "boden-lagewechsel": 1
+  },
+  "anpassungen": [],
+  "wger_id": 2613,
+  "belastung_geprueft": true,
+  "muskel_rolle": "dehnung"
+ },
+ {
+  "id": "hueft-cars",
+  "name": "Hüft-CARs",
+  "kurzname": "Hüft-CARs",
+  "name_en": "Hip Controlled Articular Rotations",
+  "aliases": [
+   "Hip CARs",
+   "Hüftkreisen kontrolliert"
+  ],
+  "category": "mobilitaet",
+  "typ": "mobilitaet",
+  "prioritaet": 3,
+  "familie": "hueft-mobilisation",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 3,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "mobilitaet",
+  "bewegung": [
+   "hueft-rotation"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "gesaess",
+    "hueftbeuger"
+   ],
+   "secondary": [
+    "gesaess-seite",
+    "adduktoren"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "hueft-beugung-tief": 1,
+   "hueft-innenrotation": 2,
+   "hueft-aussenrotation": 2,
+   "knie-rotation": 1,
+   "fuss-belastung": 3,
+   "fuss-stabilitaet": 2,
+   "balance-sturz": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "dehnung"
+ },
+ {
+  "id": "hueftkreisen",
+  "name": "Hüftkreisen (stehend)",
+  "kurzname": "Hüftkreisen (stehend)",
+  "name_en": "Hip Circles",
+  "aliases": [
+   "Hip Circles",
+   "Becken kreisen",
+   "Hüftkreisen im Stand"
+  ],
+  "category": "mobilitaet",
+  "typ": "aufwaermen",
+  "prioritaet": 3,
+  "familie": "hueft-mobilisation",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "mobilitaet",
+  "bewegung": [
+   "hueft-rotation"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "hueftbeuger"
+   ],
+   "secondary": [
+    "gesaess-seite",
+    "unterer-ruecken"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "wirbelsaeule-rotation": 1,
+   "fuss-belastung": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "dehnung"
+ },
+ {
+  "id": "knie-zur-brust",
+  "name": "Knie zur Brust (Rückenlage)",
+  "kurzname": "Knie zur Brust",
+  "name_en": "Knee-to-Chest Stretch",
+  "aliases": [
+   "Knee to Chest",
+   "Knie-Umarmung liegend"
+  ],
+  "category": "mobilitaet",
+  "typ": "dehnen",
+  "prioritaet": 2,
+  "familie": "knie-zur-brust",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "mobilitaet",
+  "bewegung": [
+   "hueft-beugung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "unterer-ruecken",
+    "gesaess"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.3,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "hueft-beugung-tief": 3,
+   "wirbelsaeule-beugung": 1,
+   "knie-beugung-tief": 3,
+   "rueckenlage": 2,
+   "boden-lagewechsel": 1
+  },
+  "anpassungen": [],
+  "wger_id": 1452,
+  "belastung_geprueft": true,
+  "muskel_rolle": "dehnung"
+ },
+ {
+  "id": "knie-umarmen-gehend",
+  "name": "Knie-Umarmen (gehend)",
+  "kurzname": "Knie-Umarmen (gehend)",
+  "name_en": "Walking Knee Hugs",
+  "aliases": [
+   "Walking Knee Hug",
+   "Knee Hugs",
+   "Gehendes Knie-Umarmen"
+  ],
+  "category": "mobilitaet",
+  "typ": "aufwaermen",
+  "prioritaet": 3,
+  "familie": "knie-zur-brust",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "mobilitaet",
+  "bewegung": [
+   "hueft-beugung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "gesaess"
+   ],
+   "secondary": [
+    "hueftbeuger"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.3,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "hueft-beugung-tief": 3,
+   "wirbelsaeule-beugung": 1,
+   "knie-beugung-tief": 3,
+   "fuss-belastung": 3,
+   "fuss-stabilitaet": 2,
+   "balance-sturz": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "dehnung"
+ },
+ {
+  "id": "drehdehnung-liegend",
+  "name": "Drehdehnung (Rückenlage)",
+  "kurzname": "Drehdehnung (Rückenlage)",
+  "name_en": "Supine Spinal Twist",
+  "aliases": [
+   "Supine Twist",
+   "Liegende Drehung",
+   "Liegende Drehdehnung"
+  ],
+  "category": "mobilitaet",
+  "typ": "dehnen",
+  "prioritaet": 2,
+  "familie": "drehdehnung",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "mobilitaet",
+  "bewegung": [
+   "rumpf-rotation"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "unterer-ruecken",
+    "bauch-seitlich"
+   ],
+   "secondary": [
+    "gesaess"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.0,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "rueckenlage": 2,
+   "seitlage": 1,
+   "boden-lagewechsel": 1,
+   "wirbelsaeule-rotation": 1,
+   "hueft-beugung-tief": 1,
+   "hueft-innenrotation": 1,
+   "knie-beugung-tief": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "dehnung"
+ },
+ {
+  "id": "seitdehnung-stehend",
+  "name": "Seitdehnung (stehend)",
+  "kurzname": "Seitdehnung (stehend)",
+  "name_en": "Standing Side Bend Stretch",
+  "aliases": [
+   "Standing Side Stretch",
+   "Flankendehnung",
+   "Seitliche Rumpfdehnung im Stand"
+  ],
+  "category": "mobilitaet",
+  "typ": "dehnen",
+  "prioritaet": 3,
+  "familie": "seitdehnung",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "mobilitaet",
+  "bewegung": [
+   "rumpf-seitneigung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "latissimus",
+    "bauch-seitlich"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.3,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "schulter-ueberkopf": 1,
+   "fuss-belastung": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "dehnung"
+ },
+ {
+  "id": "rumpfdrehen-stehend",
+  "name": "Rumpfdrehen (stehend)",
+  "kurzname": "Rumpfdrehen (stehend)",
+  "name_en": "Standing Torso Twists",
+  "aliases": [
+   "Standing Torso Twist",
+   "Oberkörper drehen",
+   "Rumpfdrehen im Stand"
+  ],
+  "category": "mobilitaet",
+  "typ": "aufwaermen",
+  "prioritaet": 3,
+  "familie": "rumpfdrehen",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "mobilitaet",
+  "bewegung": [
+   "rumpf-rotation"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bauch-seitlich"
+   ],
+   "secondary": [
+    "oberer-ruecken"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "wirbelsaeule-rotation": 1,
+   "fuss-belastung": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "dehnung"
+ },
+ {
+  "id": "beinpendel",
+  "name": "Beinpendel (vor und zurück)",
+  "kurzname": "Beinpendel vor/zurück",
+  "name_en": "Leg Swings (Front-Back)",
+  "aliases": [
+   "Leg Swings",
+   "Beinschwingen",
+   "Beinpendel vor und zurück"
+  ],
+  "category": "mobilitaet",
+  "typ": "aufwaermen",
+  "prioritaet": 2,
+  "familie": "beinpendel",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "mobilitaet",
+  "bewegung": [
+   "hueft-beugung",
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "hueftbeuger",
+    "beinbeuger"
+   ],
+   "secondary": [
+    "gesaess"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 3.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "fuss-belastung": 3,
+   "fuss-stabilitaet": 2,
+   "balance-sturz": 2,
+   "wirbelsaeule-streckung": 1,
+   "fuss-seitkippung": 1
+  },
+  "anpassungen": [],
+  "wger_id": 1670,
+  "belastung_geprueft": true,
+  "muskel_rolle": "dehnung"
+ },
+ {
+  "id": "beinpendel-seitlich",
+  "name": "Beinpendel (seitlich)",
+  "kurzname": "Beinpendel (seitlich)",
+  "name_en": "Lateral Leg Swings",
+  "aliases": [
+   "Lateral Leg Swings",
+   "Beinschwingen seitlich",
+   "Beinpendel seitlich"
+  ],
+  "category": "mobilitaet",
+  "typ": "aufwaermen",
+  "prioritaet": 3,
+  "familie": "beinpendel",
+  "variant_of": "beinpendel",
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "mobilitaet",
+  "bewegung": [
+   "hueft-abduktion",
+   "hueft-adduktion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "adduktoren",
+    "gesaess-seite"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 3.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "hueft-innenrotation": 1,
+   "knie-rotation": 1,
+   "fuss-belastung": 3,
+   "fuss-stabilitaet": 2,
+   "balance-sturz": 2,
+   "fuss-seitkippung": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "dehnung"
+ },
+ {
+  "id": "frankenstein-walk",
+  "name": "Frankenstein-Walk",
+  "kurzname": "Frankenstein-Walk",
+  "name_en": "Frankenstein Walk",
+  "aliases": [
+   "Frankenstein Kicks",
+   "Toy Soldier"
+  ],
+  "category": "mobilitaet",
+  "typ": "aufwaermen",
+  "prioritaet": 3,
+  "familie": "beinpendel",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "mobilitaet",
+  "bewegung": [
+   "hueft-beugung",
+   "hueft-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "beinbeuger"
+   ],
+   "secondary": [
+    "hueftbeuger"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 3.0,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "fuss-belastung": 3,
+   "fuss-stabilitaet": 2,
+   "balance-sturz": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "dehnung"
+ },
+ {
+  "id": "inchworm",
+  "name": "Inchworm (Raupe)",
+  "kurzname": "Inchworm",
+  "name_en": "Inchworm",
+  "aliases": [
+   "Raupe",
+   "Walkout",
+   "Inchworms"
+  ],
+  "category": "mobilitaet",
+  "typ": "aufwaermen",
+  "prioritaet": 2,
+  "familie": "inchworm",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": [
+    "inchworm-liegestuetz"
+   ]
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "mobilitaet",
+  "bewegung": [
+   "hueft-beugung",
+   "schulter-flexion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "beinbeuger",
+    "schulter-vorne"
+   ],
+   "secondary": [
+    "bauch-gerade",
+    "trizeps"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 3.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "kopf-tief": 1,
+   "boden-lagewechsel": 2,
+   "hueft-beugung-tief": 2,
+   "arm-stuetz": 3,
+   "handgelenk-streckung": 2,
+   "zehen-streckung": 1,
+   "wirbelsaeule-beugung": 1,
+   "fuss-belastung": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "dehnung"
+ },
+ {
+  "id": "jefferson-curl",
+  "name": "Jefferson Curl (Kurzhantel)",
+  "kurzname": "Jefferson Curl",
+  "name_en": "Jefferson Curl",
+  "aliases": [
+   "Jefferson Curls",
+   "Wirbel-für-Wirbel-Abrollen"
+  ],
+  "category": "mobilitaet",
+  "typ": "mobilitaet",
+  "prioritaet": 3,
+  "familie": "jefferson-curl",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 6,
+  "equipment": [
+   [
+    "kurzhanteln",
+    "kettlebell"
+   ],
+   [
+    "step-box",
+    "hantelbank"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "mittel",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "gewicht_wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "verbund",
+  "muster": "mobilitaet",
+  "bewegung": [
+   "rumpf-beugung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "unterer-ruecken",
+    "beinbeuger"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": "gesamt",
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": 2.0,
+  "met": 2.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "wirbelsaeule-beugung": 3,
+   "hueft-beugung-tief": 2,
+   "kopf-tief": 2,
+   "wirbelsaeule-axial": 1,
+   "griff": 1,
+   "balance-sturz": 1,
+   "fuss-belastung": 3
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "dehnung"
+ },
+ {
+  "id": "fersen-rutschen",
+  "name": "Fersenrutschen (Rückenlage)",
+  "kurzname": "Fersenrutschen",
+  "name_en": "Heel Slides",
+  "aliases": [
+   "Heel Slides",
+   "Knie beugen liegend"
+  ],
+  "category": "mobilitaet",
+  "typ": "reha",
+  "prioritaet": 2,
+  "familie": "knie-mobilisation",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "mobilitaet",
+  "bewegung": [
+   "knie-beugung",
+   "knie-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "beinbeuger"
+   ],
+   "secondary": [
+    "quadrizeps"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 1.8,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "knie-scherkraft-hinten": 1,
+   "fuss-belastung": 1,
+   "rueckenlage": 2,
+   "boden-lagewechsel": 1,
+   "knie-beugung-tief": 1,
+   "hueft-beugung-tief": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "knie-streckung-passiv",
+  "name": "Kniestreckung passiv (Ferse erhöht)",
+  "kurzname": "Kniestreckung passiv",
+  "name_en": "Heel Prop Knee Extension",
+  "aliases": [
+   "Heel Prop",
+   "Passive Knee Extension",
+   "Knie durchhängen lassen"
+  ],
+  "category": "mobilitaet",
+  "typ": "reha",
+  "prioritaet": 3,
+  "familie": "knie-mobilisation",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "handtuch",
+    "step-box",
+    "stuhl"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "mobilitaet",
+  "bewegung": [
+   "knie-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "beinbeuger"
+   ],
+   "secondary": [
+    "waden"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 1.8,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "knie-scherkraft": 1,
+   "fuss-belastung": 1,
+   "boden-lagewechsel": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "ischias-nervengleiten",
+  "name": "Nervengleiten Ischiasnerv (sitzend)",
+  "kurzname": "Nervengleiten Ischias",
+  "name_en": "Seated Sciatic Nerve Glide",
+  "aliases": [
+   "Sciatic Nerve Glide",
+   "Neural Flossing",
+   "Neurodynamik",
+   "Slump-Gleiten"
+  ],
+  "category": "mobilitaet",
+  "typ": "reha",
+  "prioritaet": 3,
+  "familie": "nervengleiten",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "stuhl",
+    "hantelbank"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "mobilitaet",
+  "bewegung": [
+   "nervengleiten"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "beinbeuger"
+   ],
+   "secondary": [
+    "unterer-ruecken",
+    "waden"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 1.8,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "knie-scherkraft": 1,
+   "wirbelsaeule-beugung": 1,
+   "nacken": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "brustdehnung-tuer",
+  "name": "Brustdehnung (Türrahmen)",
+  "kurzname": "Brustdehnung (Türrahmen)",
+  "name_en": "Doorway Pec Stretch",
+  "aliases": [
+   "Doorway Stretch",
+   "Pec Stretch",
+   "Brust dehnen",
+   "Brustdehnung im Türrahmen"
+  ],
+  "category": "mobilitaet",
+  "typ": "dehnen",
+  "prioritaet": 1,
+  "familie": "brust-dehnung",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "tuer",
+    "wand"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "mobilitaet",
+  "bewegung": [
+   "schulter-horiz-abduktion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "brust"
+   ],
+   "secondary": [
+    "schulter-vorne"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.3,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "schulter-endstellung": 2,
+   "fuss-belastung": 2
+  },
+  "anpassungen": [],
+  "wger_id": 1713,
+  "belastung_geprueft": true,
+  "muskel_rolle": "dehnung"
+ },
+ {
+  "id": "massageball-brust",
+  "name": "Brust (Massageball, Wand)",
+  "kurzname": "Brust-Massageball",
+  "name_en": "Massage Ball Pec Release",
+  "aliases": [
+   "Pec Release",
+   "Lacrosse Ball Brust",
+   "Brustmuskel mit Massageball an der Wand"
+  ],
+  "category": "mobilitaet",
+  "typ": "faszien",
+  "prioritaet": 3,
+  "familie": "faszienrolle",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "massageball"
+   ],
+   [
+    "wand"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "mobilitaet",
+  "bewegung": [
+   "faszien"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "brust"
+   ],
+   "secondary": [
+    "schulter-vorne"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.0,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "schulter-endstellung": 1,
+   "fuss-belastung": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "dehnung"
+ },
+ {
+  "id": "lat-dehnung-stehend",
+  "name": "Latissimus-Dehnung (stehend)",
+  "kurzname": "Lat-Dehnung",
+  "name_en": "Standing Lat Stretch",
+  "aliases": [
+   "Lat Stretch",
+   "Seitlicher Rücken dehnen"
+  ],
+  "category": "mobilitaet",
+  "typ": "dehnen",
+  "prioritaet": 2,
+  "familie": "lat-dehnung",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "wand"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "mobilitaet",
+  "bewegung": [
+   "schulter-flexion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "latissimus"
+   ],
+   "secondary": [
+    "saegemuskel"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.3,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "schulter-ueberkopf": 2,
+   "kopf-tief": 1,
+   "arm-stuetz": 1,
+   "fuss-belastung": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "dehnung"
+ },
+ {
+  "id": "schulter-querzug",
+  "name": "Schulterdehnung (Querzug)",
+  "kurzname": "Schulterdehnung (Querzug)",
+  "name_en": "Cross-Body Shoulder Stretch",
+  "aliases": [
+   "Cross-Body Stretch",
+   "Schulter dehnen",
+   "Posterior Capsule Stretch",
+   "Schulter-Querzug-Dehnung"
+  ],
+  "category": "mobilitaet",
+  "typ": "dehnen",
+  "prioritaet": 1,
+  "familie": "schulter-dehnung",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "mobilitaet",
+  "bewegung": [
+   "schulter-horiz-adduktion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "schulter-hinten"
+   ],
+   "secondary": [
+    "oberer-ruecken"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.3,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "fuss-belastung": 2,
+   "schulter-horizontal-adduktion": 3
+  },
+  "anpassungen": [],
+  "wger_id": 2685,
+  "belastung_geprueft": true,
+  "muskel_rolle": "dehnung"
+ },
+ {
+  "id": "sleeper-stretch",
+  "name": "Sleeper Stretch",
+  "kurzname": "Sleeper Stretch",
+  "name_en": "Sleeper Stretch",
+  "aliases": [
+   "Schläferdehnung",
+   "Sleeper"
+  ],
+  "category": "mobilitaet",
+  "typ": "dehnen",
+  "prioritaet": 3,
+  "familie": "schulter-dehnung",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "mobilitaet",
+  "bewegung": [
+   "schulter-innenrotation"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "schulter-hinten"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.3,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "seitlage": 3,
+   "schulter-endstellung": 2,
+   "boden-lagewechsel": 1,
+   "schulter-innenrotation-last": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "dehnung"
+ },
+ {
+  "id": "trizeps-dehnung",
+  "name": "Trizepsdehnung (über Kopf)",
+  "kurzname": "Trizepsdehnung",
+  "name_en": "Overhead Triceps Stretch",
+  "aliases": [
+   "Triceps Stretch",
+   "Overhead Triceps Stretch",
+   "Trizeps-Dehnung über Kopf"
+  ],
+  "category": "mobilitaet",
+  "typ": "dehnen",
+  "prioritaet": 2,
+  "familie": "arm-dehnung",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "mobilitaet",
+  "bewegung": [
+   "ellbogen-beugung",
+   "schulter-flexion"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "trizeps"
+   ],
+   "secondary": [
+    "latissimus"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.0,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "schulter-ueberkopf": 1,
+   "ellbogen": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "dehnung"
+ },
+ {
+  "id": "bizeps-dehnung-wand",
+  "name": "Bizepsdehnung (Wand)",
+  "kurzname": "Bizepsdehnung (Wand)",
+  "name_en": "Wall Biceps Stretch",
+  "aliases": [
+   "Biceps Stretch",
+   "Wall Biceps Stretch",
+   "Bizeps-Dehnung an der Wand"
+  ],
+  "category": "mobilitaet",
+  "typ": "dehnen",
+  "prioritaet": 3,
+  "familie": "arm-dehnung",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "wand"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "mobilitaet",
+  "bewegung": [
+   "ellbogen-streckung",
+   "schulter-extension"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "bizeps"
+   ],
+   "secondary": [
+    "brust",
+    "schulter-vorne"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.0,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "schulter-endstellung": 2,
+   "ellbogen": 1,
+   "handgelenk-streckung": 1,
+   "fuss-belastung": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "dehnung"
+ },
+ {
+  "id": "handgelenk-dehnung",
+  "name": "Handgelenk-Dehnung",
+  "kurzname": "Handgelenk-Dehnung",
+  "name_en": "Wrist Stretch",
+  "aliases": [
+   "Wrist Stretch",
+   "Unterarm dehnen"
+  ],
+  "category": "mobilitaet",
+  "typ": "dehnen",
+  "prioritaet": 2,
+  "familie": "arm-dehnung",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "mobilitaet",
+  "bewegung": [
+   "handgelenk-streckung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "unterarme"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.0,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "handgelenk-streckung": 2
+  },
+  "anpassungen": [],
+  "wger_id": 2686,
+  "belastung_geprueft": true,
+  "muskel_rolle": "dehnung"
+ },
+ {
+  "id": "schulter-dislokation",
+  "name": "Schulter-Dislocates (Band)",
+  "kurzname": "Dislocates (Band)",
+  "name_en": "Band Shoulder Dislocates",
+  "aliases": [
+   "Shoulder Dislocates",
+   "Pass-throughs",
+   "Schulterdurchschwingen"
+  ],
+  "category": "mobilitaet",
+  "typ": "mobilitaet",
+  "prioritaet": 2,
+  "familie": "schulter-mobilisation",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "band-tube",
+    "band-loop",
+    "handtuch"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": true,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "mobilitaet",
+  "bewegung": [
+   "schulter-rotation"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "schulter-vorne",
+    "schulter-hinten"
+   ],
+   "secondary": [
+    "brust"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "schulter-ueberkopf": 2,
+   "schulter-endstellung": 2,
+   "griff": 1,
+   "fuss-belastung": 2,
+   "schulter-innenrotation-last": 1
+  },
+  "anpassungen": [],
+  "wger_id": 1081,
+  "belastung_geprueft": true,
+  "muskel_rolle": "dehnung"
+ },
+ {
+  "id": "schulter-cars",
+  "name": "Schulter-CARs",
+  "kurzname": "Schulter-CARs",
+  "name_en": "Shoulder Controlled Articular Rotations",
+  "aliases": [
+   "Shoulder CARs",
+   "Kontrolliertes Schulterkreisen"
+  ],
+  "category": "mobilitaet",
+  "typ": "mobilitaet",
+  "prioritaet": 3,
+  "familie": "schulter-mobilisation",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 2,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "mobilitaet",
+  "bewegung": [
+   "schulter-rotation"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "schulter-vorne",
+    "schulter-seite",
+    "schulter-hinten"
+   ],
+   "secondary": [
+    "oberer-ruecken"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "schulter-ueberkopf": 2,
+   "schulter-endstellung": 1,
+   "fuss-belastung": 2,
+   "schulter-innenrotation-last": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "dehnung"
+ },
+ {
+  "id": "armkreisen",
+  "name": "Armkreisen",
+  "kurzname": "Armkreisen",
+  "name_en": "Arm Circles",
+  "aliases": [
+   "Arm Circles",
+   "Arme kreisen"
+  ],
+  "category": "mobilitaet",
+  "typ": "aufwaermen",
+  "prioritaet": 1,
+  "familie": "schulter-mobilisation",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "mobilitaet",
+  "bewegung": [
+   "schulter-rotation"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "schulter-vorne",
+    "schulter-seite",
+    "schulter-hinten"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "schulter-ueberkopf": 1,
+   "fuss-belastung": 2
+  },
+  "anpassungen": [],
+  "wger_id": 994,
+  "belastung_geprueft": true,
+  "muskel_rolle": "dehnung"
+ },
+ {
+  "id": "wand-engel",
+  "name": "Wand-Engel",
+  "kurzname": "Wand-Engel",
+  "name_en": "Wall Angels",
+  "aliases": [
+   "Wall Angels",
+   "Wandengel"
+  ],
+  "category": "mobilitaet",
+  "typ": "mobilitaet",
+  "prioritaet": 2,
+  "familie": "schulter-mobilisation",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "wand"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "mobilitaet",
+  "bewegung": [
+   "schulter-rotation"
+  ],
+  "griff": null,
+  "griffbreite": "eng",
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "oberer-ruecken",
+    "schulter-hinten"
+   ],
+   "secondary": [
+    "nacken-trapez"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.5,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "schulter-ueberkopf": 2,
+   "schulter-endstellung": 1,
+   "fuss-belastung": 2
+  },
+  "anpassungen": [],
+  "wger_id": 1679,
+  "belastung_geprueft": true,
+  "muskel_rolle": "dehnung"
+ },
+ {
+  "id": "codman-pendel",
+  "name": "Codman-Pendel",
+  "kurzname": "Codman-Pendel",
+  "name_en": "Codman Pendulum",
+  "aliases": [
+   "Codman Pendulum",
+   "Pendelübung Schulter",
+   "Pendelübung nach Codman",
+   "Pendelübung",
+   "Schulterpendel"
+  ],
+  "category": "mobilitaet",
+  "typ": "reha",
+  "prioritaet": 3,
+  "familie": "schulter-mobilisation",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "tisch",
+    "stuhl",
+    "hantelbank"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "mobilitaet",
+  "bewegung": [
+   "schulter-rotation"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "schulter-vorne",
+    "schulter-hinten"
+   ],
+   "secondary": [
+    "schulter-seite"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.5,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "kopf-tief": 1,
+   "wirbelsaeule-beugung": 1,
+   "arm-stuetz": 1,
+   "fuss-belastung": 2
+  },
+  "anpassungen": [],
+  "wger_id": 1714,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "nacken-dehnung",
+  "name": "Nackendehnung (seitlich)",
+  "kurzname": "Nackendehnung",
+  "name_en": "Lateral Neck Stretch",
+  "aliases": [
+   "Neck Stretch",
+   "Nacken dehnen",
+   "Nackendehnung seitlich"
+  ],
+  "category": "mobilitaet",
+  "typ": "dehnen",
+  "prioritaet": 2,
+  "familie": "nacken-dehnung",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "mobilitaet",
+  "bewegung": [
+   "nacken-seitneigung"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "nacken-trapez"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 1.8,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "nacken": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "dehnung"
+ },
+ {
+  "id": "kinn-einziehen",
+  "name": "Kinn einziehen (Chin Tuck)",
+  "kurzname": "Chin Tuck",
+  "name_en": "Chin Tuck",
+  "aliases": [
+   "Chin Tucks",
+   "Doppelkinn-Übung",
+   "Kinn zurück"
+  ],
+  "category": "mobilitaet",
+  "typ": "reha",
+  "prioritaet": 2,
+  "familie": "nacken-dehnung",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "koerpergewicht"
+   ]
+  ],
+  "equipment_optional": [],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "wdh",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "mobilitaet",
+  "bewegung": [
+   "nacken-stabilisation"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "nacken-trapez"
+   ],
+   "secondary": [
+    "oberer-ruecken"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 1.8,
+  "sek_pro_wdh": 4,
+  "belastung": {
+   "nacken": 1
+  },
+  "anpassungen": [],
+  "wger_id": 1006,
+  "belastung_geprueft": true,
+  "muskel_rolle": "training"
+ },
+ {
+  "id": "foam-roller-ruecken",
+  "name": "Faszienrolle (oberer Rücken)",
+  "kurzname": "Faszienrolle (oberer Rücken)",
+  "name_en": "Foam Roll Upper Back",
+  "aliases": [
+   "Foam Rolling Rücken",
+   "Blackroll Rücken",
+   "Faszienrolle oberer Rücken"
+  ],
+  "category": "mobilitaet",
+  "typ": "faszien",
+  "prioritaet": 1,
+  "familie": "faszienrolle",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "foam-roller"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit",
+  "widerstand_stufe": false,
+  "unilateral": false,
+  "mechanik": "isolation",
+  "muster": "mobilitaet",
+  "bewegung": [
+   "faszien"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "oberer-ruecken"
+   ],
+   "secondary": [
+    "latissimus"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.0,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "rueckenlage": 2,
+   "wirbelsaeule-streckung": 1,
+   "nacken": 1,
+   "boden-lagewechsel": 1,
+   "fuss-belastung": 2
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "dehnung"
+ },
+ {
+  "id": "foam-roller-oberschenkel",
+  "name": "Faszienrolle (Oberschenkel vorne)",
+  "kurzname": "Faszienrolle (Quadrizeps)",
+  "name_en": "Foam Roll Quads",
+  "aliases": [
+   "Foam Roll Quads",
+   "Blackroll Oberschenkel",
+   "Faszienrolle Oberschenkel vorne"
+  ],
+  "category": "mobilitaet",
+  "typ": "faszien",
+  "prioritaet": 2,
+  "familie": "faszienrolle",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "foam-roller"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "mobilitaet",
+  "bewegung": [
+   "faszien"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "quadrizeps"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.0,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "bauchlage": 2,
+   "arm-stuetz": 2,
+   "wirbelsaeule-streckung": 1,
+   "nacken": 1,
+   "bauchdruck": 2,
+   "boden-lagewechsel": 1
+  },
+  "anpassungen": [],
+  "wger_id": 1858,
+  "belastung_geprueft": true,
+  "muskel_rolle": "dehnung"
+ },
+ {
+  "id": "foam-roller-beinbeuger",
+  "name": "Faszienrolle (Beinbeuger)",
+  "kurzname": "Faszienrolle (Beinbeuger)",
+  "name_en": "Foam Roll Hamstrings",
+  "aliases": [
+   "Foam Roll Hamstrings",
+   "Blackroll Beinbeuger",
+   "Faszienrolle Beinbeuger"
+  ],
+  "category": "mobilitaet",
+  "typ": "faszien",
+  "prioritaet": 3,
+  "familie": "faszienrolle",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "foam-roller"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "mobilitaet",
+  "bewegung": [
+   "faszien"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "beinbeuger"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.0,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "arm-stuetz": 2,
+   "handgelenk-streckung": 2,
+   "schulter-endstellung": 1,
+   "boden-lagewechsel": 1,
+   "fuss-belastung": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "dehnung"
+ },
+ {
+  "id": "foam-roller-gesaess",
+  "name": "Faszienrolle (Gesäß)",
+  "kurzname": "Faszienrolle (Gesäß)",
+  "name_en": "Foam Roll Glutes",
+  "aliases": [
+   "Foam Roll Glutes",
+   "Blackroll Po",
+   "Faszienrolle Gesäß"
+  ],
+  "category": "mobilitaet",
+  "typ": "faszien",
+  "prioritaet": 3,
+  "familie": "faszienrolle",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "foam-roller"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "mobilitaet",
+  "bewegung": [
+   "faszien"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "gesaess"
+   ],
+   "secondary": [
+    "gesaess-seite"
+   ]
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.0,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "arm-stuetz": 2,
+   "handgelenk-streckung": 2,
+   "schulter-endstellung": 1,
+   "hueft-aussenrotation": 2,
+   "knie-rotation": 1,
+   "boden-lagewechsel": 1,
+   "fuss-belastung": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "dehnung"
+ },
+ {
+  "id": "foam-roller-adduktoren",
+  "name": "Faszienrolle (Adduktoren)",
+  "kurzname": "Faszienrolle (Adduktoren)",
+  "name_en": "Foam Roll Adductors",
+  "aliases": [
+   "Foam Roll Adductors",
+   "Blackroll Innenschenkel",
+   "Faszienrolle Adduktoren"
+  ],
+  "category": "mobilitaet",
+  "typ": "faszien",
+  "prioritaet": 3,
+  "familie": "faszienrolle",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "foam-roller"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "mobilitaet",
+  "bewegung": [
+   "faszien"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "adduktoren"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.0,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "bauchlage": 2,
+   "arm-stuetz": 2,
+   "hueft-aussenrotation": 1,
+   "bauchdruck": 2,
+   "boden-lagewechsel": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "dehnung"
+ },
+ {
+  "id": "foam-roller-latissimus",
+  "name": "Faszienrolle (Latissimus)",
+  "kurzname": "Faszienrolle (Latissimus)",
+  "name_en": "Foam Roll Lats",
+  "aliases": [
+   "Foam Roll Lats",
+   "Blackroll Lat",
+   "Faszienrolle Latissimus"
+  ],
+  "category": "mobilitaet",
+  "typ": "faszien",
+  "prioritaet": 3,
+  "familie": "faszienrolle",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "foam-roller"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "mobilitaet",
+  "bewegung": [
+   "faszien"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "latissimus"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.0,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "seitlage": 3,
+   "schulter-ueberkopf": 2,
+   "boden-lagewechsel": 1,
+   "fuss-belastung": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "dehnung"
+ },
+ {
+  "id": "foam-roller-waden",
+  "name": "Faszienrolle (Waden)",
+  "kurzname": "Faszienrolle (Waden)",
+  "name_en": "Foam Roll Calves",
+  "aliases": [
+   "Foam Roll Calves",
+   "Blackroll Waden",
+   "Faszienrolle Waden",
+   "Waden rollen"
+  ],
+  "category": "mobilitaet",
+  "typ": "faszien",
+  "prioritaet": 2,
+  "familie": "faszienrolle",
+  "variant_of": "foam-roller-oberschenkel",
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "foam-roller"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "mobilitaet",
+  "bewegung": [
+   "faszien"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "waden"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.0,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "arm-stuetz": 2,
+   "handgelenk-streckung": 2,
+   "schulter-endstellung": 1,
+   "boden-lagewechsel": 1
+  },
+  "anpassungen": [],
+  "wger_id": 1854,
+  "belastung_geprueft": true,
+  "muskel_rolle": "dehnung"
+ },
+ {
+  "id": "massageball-fuss",
+  "name": "Fußsohle (Massageball)",
+  "kurzname": "Fußsohle (Massageball)",
+  "name_en": "Massage Ball Foot Roll",
+  "aliases": [
+   "Plantar Fascia Release",
+   "Igelball Fuß",
+   "Fußsohle mit Massageball rollen"
+  ],
+  "category": "mobilitaet",
+  "typ": "faszien",
+  "prioritaet": 3,
+  "familie": "faszienrolle",
+  "variant_of": null,
+  "progression": {
+   "vorher": [],
+   "nachher": []
+  },
+  "schwierigkeit": 1,
+  "equipment": [
+   [
+    "massageball"
+   ],
+   [
+    "stuhl",
+    "hantelbank",
+    "step-box"
+   ]
+  ],
+  "equipment_optional": [
+   "matte"
+  ],
+  "umgebung": {
+   "platz": "klein",
+   "leise": true,
+   "draussen": false,
+   "befestigung": false,
+   "moebel_last": false
+  },
+  "tracking": "zeit",
+  "widerstand_stufe": false,
+  "unilateral": true,
+  "mechanik": "isolation",
+  "muster": "mobilitaet",
+  "bewegung": [
+   "faszien"
+  ],
+  "griff": null,
+  "griffbreite": null,
+  "aufsatz": null,
+  "muscles_hint": {
+   "primary": [
+    "fussmuskeln"
+   ],
+   "secondary": []
+  },
+  "koerpergewicht_anteil": null,
+  "gewicht_eingabe": null,
+  "stangengewicht_kg": null,
+  "gewicht_schritt_kg": null,
+  "met": 2.0,
+  "sek_pro_wdh": null,
+  "belastung": {
+   "fuss-belastung": 2,
+   "fuss-stabilitaet": 1
+  },
+  "anpassungen": [],
+  "wger_id": null,
+  "belastung_geprueft": true,
+  "muskel_rolle": "dehnung"
+ }
+]

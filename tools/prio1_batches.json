@@ -1,0 +1,1099 @@
+{
+ "stand": "Entwurf",
+ "regeln": {
+  "max_posen_je_batch": 25,
+  "reihenfolge": "Requisiten-Piloten P1-P7, dann Vorlagen-nahe Muster, dann neue Muster (anim_batch_ablauf.md §1)",
+  "freigabe": "Alle Familien eines Batches brauchen freigegebene Normen in normen.json (Ablauf §2) - Vorschlag: data/poses/normen_prio1_vorschlag.json"
+ },
+ "vorlagen_fertig": [
+  "beinpresse",
+  "crunch",
+  "glute-bridge",
+  "kabel-rudern-sitzend",
+  "kh-bankdruecken",
+  "kh-rdl",
+  "kh-seitheben",
+  "latzug-breit",
+  "liegestuetz",
+  "plank"
+ ],
+ "neue_requisiten": [
+  {
+   "id": "schraegbank",
+   "beschreibung": "bench mit Winkel (Rückenlehne 30-85° um die Sitzkante), Sitzfläche waagerecht",
+   "primitive": "box x2 (Lehne gedreht + Sitz)",
+   "kontakte": "upper_back/pelvis_back/head_back an der Lehne (A1), seat auf Sitz",
+   "genutzt_von": [
+    "schraegbankdruecken",
+    "schulterdruecken-kh"
+   ]
+  },
+  {
+   "id": "rack",
+   "beschreibung": "Hantelständer/Squat-Rack mit Haken und Sicherheitsstreben",
+   "primitive": "cyl x2 (Pfosten) + box (Haken) + line (Safety)",
+   "kontakte": "Stange liegt auf Haken (Requisit trägt, hält) - kein Körperkontakt",
+   "genutzt_von": [
+    "bankdruecken-eng",
+    "bankdruecken-lh",
+    "kniebeuge-lh",
+    "schraegbankdruecken",
+    "schulterdruecken-lh",
+    "umgekehrtes-rudern"
+   ]
+  },
+  {
+   "id": "langhantel",
+   "beschreibung": "Stange + Scheiben (r 22,5) / SZ-Stange (gebogen, line-Kette)",
+   "primitive": "cyl (Stange) + cyl x4 (Scheiben) bzw. line-Kette (SZ)",
+   "kontakte": "grip_l/_r an Stange (Griffbreite), Stange auf Rücken/Becken/Boden",
+   "genutzt_von": [
+    "bankdruecken-eng",
+    "bankdruecken-lh",
+    "hip-thrust",
+    "kniebeuge-lh",
+    "kreuzheben",
+    "rudern-lh",
+    "schulterdruecken-lh",
+    "scottcurl",
+    "trizepsstrecken-liegend"
+   ]
+  },
+  {
+   "id": "trapbar",
+   "beschreibung": "Hex-Rahmen mit Griffen und Scheiben",
+   "primitive": "line-Rahmen + cyl x2 Griffe + cyl Scheiben",
+   "kontakte": "grip_l/_r seitlich (z ±26), Stand im Rahmen",
+   "genutzt_von": [
+    "trapbar-kreuzheben"
+   ]
+  },
+  {
+   "id": "pullbar",
+   "beschreibung": "Klimmzugstange (frei/Rack), Griffweite verstellbar",
+   "primitive": "cyl (Stange) + cyl x2 (Pfosten)",
+   "kontakte": "grip_l/_r an Stange, Hängen (Körper trägt nicht)",
+   "genutzt_von": [
+    "chin-up",
+    "haengen",
+    "klimmzug"
+   ]
+  },
+  {
+   "id": "dipstation",
+   "beschreibung": "Barrenholme (parallel, z ±24, y 105-115) / Hängegriffe mit Rückenpolster",
+   "primitive": "cyl x2 + cyl x2 (Pfosten) + box (Polster)",
+   "kontakte": "grip_l/_r auf Holmen (Stütz), Unterarme/Rücken am Polster",
+   "genutzt_von": [
+    "dips",
+    "knieheben-haengend"
+   ]
+  },
+  {
+   "id": "maschinensitz",
+   "beschreibung": "Gerätesitz mit Lehne (verstellbarer Winkel), Fußplatte/Rahmen",
+   "primitive": "box x2 (Sitz, Lehne) + box (Fußplatte)",
+   "kontakte": "seat/pelvis_back/upper_back/head_back an Sitz+Lehne, ball/sole auf Fußplatte",
+   "genutzt_von": [
+    "abduktion-maschine",
+    "adduktion",
+    "beinbeuger-liegend",
+    "beinbeuger-sitzend",
+    "beinstrecker",
+    "brustpresse",
+    "fliegende-butterfly",
+    "reverse-fly-maschine",
+    "rudern-maschine",
+    "schulterdruecken-maschine",
+    "wadenmaschine-sitzend",
+    "wadenmaschine-stehend"
+   ]
+  },
+  {
+   "id": "hebelarm",
+   "beschreibung": "Maschinen-Hebel mit Griff oder Polster (Brustpresse, Butterfly, Beinstrecker, Abduktion)",
+   "primitive": "line (Hebel) + cyl (Polster/Griff), Pivot-Winkel",
+   "kontakte": "grip_l/_r am Griff bzw. Polster an shin_low/knee_front/Oberarm (A1-Polsterkontakt)",
+   "genutzt_von": [
+    "abduktion-maschine",
+    "adduktion",
+    "brustpresse",
+    "fliegende-butterfly",
+    "reverse-fly-maschine",
+    "rudern-maschine",
+    "schulterdruecken-maschine",
+    "wadenmaschine-sitzend",
+    "wadenmaschine-stehend"
+   ]
+  },
+  {
+   "id": "hackmaschine",
+   "beschreibung": "Schlitten auf 45°-Schiene mit Schulterpolstern",
+   "primitive": "box (Schiene schräg) + box (Schlitten) + cyl (Schulterpolster)",
+   "kontakte": "Schultern an Polstern, Füße auf Plattform",
+   "genutzt_von": [
+    "hackenschmidt"
+   ]
+  },
+  {
+   "id": "assist_maschine",
+   "beschreibung": "Klimmzug-Assist: Kniepolster auf Plattform + Stange",
+   "primitive": "box (Plattform) + cyl (Stange)",
+   "kontakte": "knee_front auf Polster, grip an Stange",
+   "genutzt_von": [
+    "klimmzug-assist"
+   ]
+  },
+  {
+   "id": "scottbank",
+   "beschreibung": "Preacher-Bank: schräges Armpolster + Sitz",
+   "primitive": "box (Polster 45-60° gekippt) + box (Sitz)",
+   "kontakte": "Oberarme/Achseln auf Polster (A1: elbow_tip/uarm)",
+   "genutzt_von": [
+    "scottcurl"
+   ]
+  },
+  {
+   "id": "hyperextensionbank",
+   "beschreibung": "Hyperextension: Hüftpolster + Fersenplatte",
+   "primitive": "box (Polster schräg) + box (Fersenplatte)",
+   "kontakte": "Oberschenkel auf Polster, heel/ankle an Platte",
+   "genutzt_von": [
+    "hyperextension"
+   ]
+  },
+  {
+   "id": "ab_roller",
+   "beschreibung": "Bauchroller: Rad mit zwei Griffen",
+   "primitive": "cyl (Rad r 8) + cyl (Achse/Griffe)",
+   "kontakte": "grip_l/_r an Griffen, Rad rollt (Boden-Kontakt)",
+   "genutzt_von": [
+    "ab-rollout"
+   ]
+  },
+  {
+   "id": "band",
+   "beschreibung": "Widerstandsband / Miniband (gespanntes Band, Loop)",
+   "primitive": "line (Spannungsfarbe) mit Ankerpunkten",
+   "kontakte": "kein Körperkontakt außer grip/Knöchel/Oberschenkel (Band hält nicht)",
+   "genutzt_von": [
+    "abduktion-miniband-sitzend",
+    "aussenrotation",
+    "band-pull-apart",
+    "miniband-walk",
+    "rudern-band"
+   ]
+  },
+  {
+   "id": "trx",
+   "beschreibung": "Schlingentrainer: zwei Gurte vom Anker, Griffe",
+   "primitive": "line x2 + cyl x2 (Griffe)",
+   "kontakte": "grip_l/_r an Griffen (Hängen; zieht)",
+   "genutzt_von": [
+    "umgekehrtes-rudern"
+   ]
+  },
+  {
+   "id": "kabel-griffe",
+   "beschreibung": "Kabel-Aufsätze: Seil (zwei Enden), Stange, Knöchelmanschette",
+   "primitive": "cable.handle erweitert um rope/bar/ankle",
+   "kontakte": "grip an Seil/Stange bzw. ankle_l (Manschette)",
+   "genutzt_von": [
+    "face-pull",
+    "fliegende-kabel",
+    "glute-kickback",
+    "holzhacker",
+    "kabel-crunch",
+    "pallof-press",
+    "trizepsdruecken",
+    "ueberzug-kabel"
+   ]
+  },
+  {
+   "id": "laufband",
+   "beschreibung": "Laufband: Band (box), Seitenholme, Geländer, optionale Steigung",
+   "primitive": "box (Band) + box x2 (Seiten) + cyl (Geländer), Boden gekippt",
+   "kontakte": "ball/heel auf Band (trägt A7), hands am Geländer",
+   "genutzt_von": [
+    "gehen",
+    "laufen"
+   ]
+  },
+  {
+   "id": "ergometer",
+   "beschreibung": "Ergometer: Sattel, Kurbel, Pedale, Lenker",
+   "primitive": "box (Sattel) + cyl (Kurbel/Pedale) + line (Lenker)",
+   "kontakte": "seat auf Sattel, ball auf Pedal, grip am Lenker",
+   "genutzt_von": [
+    "ergometer"
+   ]
+  },
+  {
+   "id": "crosstrainer",
+   "beschreibung": "Crosstrainer: Pedalplatten (Bahn), bewegliche Griffe",
+   "primitive": "box x2 (Pedale) + cyl x2 (Griffe, Schwingarm)",
+   "kontakte": "sole auf Pedal, grip an Griffen",
+   "genutzt_von": [
+    "crosstrainer"
+   ]
+  },
+  {
+   "id": "rudergeraet",
+   "beschreibung": "Rudergerät: Schiene, Schlitten-Sitz, Fußplatten, Kette/Griff",
+   "primitive": "box (Schiene) + box (Sitz) + box (Fußplatten) + line (Kette)",
+   "kontakte": "seat auf Sitz (verschiebt), ball auf Platte, grip an Griff",
+   "genutzt_von": [
+    "rudergeraet"
+   ]
+  },
+  {
+   "id": "springseil",
+   "beschreibung": "Springseil: zwei Griffe + Seilbogen",
+   "primitive": "cyl x2 + line-Kette (Bogen)",
+   "kontakte": "grip_l/_r an Griffen",
+   "genutzt_von": [
+    "seilspringen"
+   ]
+  },
+  {
+   "id": "wasser",
+   "beschreibung": "Wasseroberfläche (Brustlage, A7-Auflage mit 'trägt')",
+   "primitive": "floor-Variante (Farbe, y 0)",
+   "kontakte": "Brust/Bauch auf Wasser (tragend)",
+   "genutzt_von": [
+    "schwimmen"
+   ]
+  },
+  {
+   "id": "wand_tuerrahmen",
+   "beschreibung": "Wand/Türrahmen als Kontaktfläche (vertikal, z-Breite 100/8)",
+   "primitive": "box (Wand 200 hoch) / box x2 (Rahmen)",
+   "kontakte": "palm/forearm an vertikaler Fläche (A1: Kontakt auf x-Fläche)",
+   "genutzt_von": [
+    "brustdehnung-tuer",
+    "sprunggelenk-mobilisation",
+    "tuerrahmen-rudern",
+    "waden-dehnung"
+   ]
+  },
+  {
+   "id": "handtuch_stoecke",
+   "beschreibung": "Handtuch-Schlinge / Walkingstöcke (optional)",
+   "primitive": "line / line x2",
+   "kontakte": "grip an Enden (Handtuch), Stöcke nur Optik",
+   "genutzt_von": [
+    "quadrizeps-dehnung"
+   ]
+  }
+ ],
+ "batches": [
+  {
+   "id": "P1",
+   "typ": "requisiten",
+   "titel": "Hantelbank-Set: Schrägbank, Rack, Langhantel",
+   "uebungen": [
+    "lh-bankdruecken",
+    "kh-schraegbankdruecken",
+    "kh-schulterdruecken"
+   ],
+   "familien": [
+    "bankdruecken-lh",
+    "schraegbankdruecken",
+    "schulterdruecken-kh"
+   ],
+   "neue_requisiten": [
+    "langhantel",
+    "rack",
+    "schraegbank"
+   ],
+   "requisiten_genutzt": [
+    "langhantel",
+    "rack",
+    "schraegbank"
+   ],
+   "posen": 3,
+   "uebungs_familien": [
+    "bankdruecken",
+    "schraegbankdruecken",
+    "schulterdruecken"
+   ],
+   "normen_freizugeben": [
+    "bankdruecken-lh",
+    "schraegbankdruecken",
+    "schulterdruecken-kh"
+   ],
+   "vorlage_nah": [
+    "(keine; nächste: kh-bankdruecken)",
+    "liegestuetz / kh-bankdruecken"
+   ],
+   "opus_urteil": "FREIGEGEBEN VORLÄUFIG",
+   "opus_auflagen": "bankdruecken-lh freigegeben; schraegbankdruecken, schulterdruecken-kh vorläufig (Eichpose je Familie). Requisiten langhantel/rack/schraegbank im Batch umsetzen, je Typ A1-Kaputtfall."
+  },
+  {
+   "id": "P2",
+   "typ": "requisiten",
+   "titel": "Klimmzugstange, Dip-Station",
+   "uebungen": [
+    "klimmzug",
+    "dips-brust",
+    "dead-hang"
+   ],
+   "familien": [
+    "klimmzug",
+    "dips",
+    "haengen"
+   ],
+   "neue_requisiten": [
+    "dipstation",
+    "pullbar"
+   ],
+   "requisiten_genutzt": [
+    "dipstation",
+    "pullbar"
+   ],
+   "posen": 3,
+   "uebungs_familien": [
+    "dips",
+    "haengen",
+    "klimmzug"
+   ],
+   "normen_freizugeben": [
+    "dips",
+    "haengen",
+    "klimmzug"
+   ],
+   "vorlage_nah": [
+    "(keine; nächste: kh-bankdruecken)",
+    "kh-seitheben",
+    "latzug-breit"
+   ],
+   "opus_urteil": "FREIGEGEBEN VORLÄUFIG",
+   "opus_auflagen": "alle vorläufig; haengen isometrisch (Pose isometric: true)."
+  },
+  {
+   "id": "P3",
+   "typ": "requisiten",
+   "titel": "Maschinensitz + Hebelarm",
+   "uebungen": [
+    "brustpresse-maschine",
+    "ruder-maschine",
+    "beinstrecker"
+   ],
+   "familien": [
+    "brustpresse",
+    "rudern-maschine",
+    "beinstrecker"
+   ],
+   "neue_requisiten": [
+    "hebelarm",
+    "maschinensitz"
+   ],
+   "requisiten_genutzt": [
+    "hebelarm",
+    "maschinensitz"
+   ],
+   "posen": 3,
+   "uebungs_familien": [
+    "beinstrecker",
+    "brustpresse",
+    "rudern"
+   ],
+   "normen_freizugeben": [
+    "beinstrecker",
+    "brustpresse",
+    "rudern-maschine"
+   ],
+   "vorlage_nah": [
+    "kabel-rudern-sitzend",
+    "kh-seitheben",
+    "liegestuetz / kh-bankdruecken"
+   ],
+   "opus_urteil": "FREIGEGEBEN VORLÄUFIG",
+   "opus_auflagen": "alle vorläufig; Ohr-Schulter-Sichtnormen an Armstellung angepasst."
+  },
+  {
+   "id": "P4",
+   "typ": "requisiten",
+   "titel": "Spezialgeräte: Hackmaschine, Assist, Scottbank, Hyperextension, Trapbar",
+   "uebungen": [
+    "hackenschmidt",
+    "klimmzug-assist-maschine",
+    "sz-scottcurl",
+    "hyperextension",
+    "trap-bar-kreuzheben"
+   ],
+   "familien": [
+    "hackenschmidt",
+    "klimmzug-assist",
+    "scottcurl",
+    "hyperextension",
+    "trapbar-kreuzheben"
+   ],
+   "neue_requisiten": [
+    "assist_maschine",
+    "hackmaschine",
+    "hyperextensionbank",
+    "scottbank",
+    "trapbar"
+   ],
+   "requisiten_genutzt": [
+    "assist_maschine",
+    "hackmaschine",
+    "hyperextensionbank",
+    "langhantel",
+    "scottbank",
+    "trapbar"
+   ],
+   "posen": 5,
+   "uebungs_familien": [
+    "hackenschmidt",
+    "hyperextension",
+    "klimmzug",
+    "kreuzheben",
+    "scottcurl"
+   ],
+   "normen_freizugeben": [
+    "hackenschmidt",
+    "hyperextension",
+    "klimmzug-assist",
+    "scottcurl",
+    "trapbar-kreuzheben"
+   ],
+   "vorlage_nah": [
+    "beinpresse",
+    "kh-rdl / glute-bridge",
+    "kh-seitheben",
+    "latzug-breit"
+   ],
+   "opus_urteil": "FREIGEGEBEN VORLÄUFIG",
+   "opus_auflagen": "hyperextension neu formuliert (45°-Bank, Kriterien über hip_l) – Eichpose zuerst, Opus-Sichtprüfung vor dem Rest."
+  },
+  {
+   "id": "P5",
+   "typ": "requisiten",
+   "titel": "Zubehör: Band/Miniband, TRX, Bauchroller, Kabel-Griffe",
+   "uebungen": [
+    "band-rudern-sitzend",
+    "miniband-seitgehen",
+    "umgekehrtes-rudern",
+    "ab-roller-kniend",
+    "face-pull"
+   ],
+   "familien": [
+    "rudern-band",
+    "miniband-walk",
+    "umgekehrtes-rudern",
+    "ab-rollout",
+    "face-pull"
+   ],
+   "neue_requisiten": [
+    "ab_roller",
+    "band",
+    "kabel-griffe",
+    "trx"
+   ],
+   "requisiten_genutzt": [
+    "ab_roller",
+    "band",
+    "kabel-griffe",
+    "rack",
+    "trx"
+   ],
+   "posen": 5,
+   "uebungs_familien": [
+    "ab-rollout",
+    "face-pull",
+    "miniband-walk",
+    "rudern",
+    "umgekehrtes-rudern"
+   ],
+   "normen_freizugeben": [
+    "ab-rollout",
+    "face-pull",
+    "miniband-walk",
+    "rudern-band",
+    "umgekehrtes-rudern"
+   ],
+   "vorlage_nah": [
+    "kabel-rudern-sitzend",
+    "kh-seitheben",
+    "plank"
+   ],
+   "opus_urteil": "FREIGEGEBEN VORLÄUFIG",
+   "opus_auflagen": "umgekehrtes-rudern: Vorzeichen Durchhängen negativ; ab-rollout Start-Rumpf 40–72; Eichpose je Gerät (Stange/Tisch/TRX)."
+  },
+  {
+   "id": "P6",
+   "typ": "requisiten",
+   "titel": "Cardio-Geräte: Laufband, Ergometer, Crosstrainer, Rudergerät",
+   "uebungen": [
+    "laufband-gehen",
+    "ergometer",
+    "crosstrainer",
+    "rudergeraet"
+   ],
+   "familien": [
+    "gehen",
+    "ergometer",
+    "crosstrainer",
+    "rudergeraet"
+   ],
+   "neue_requisiten": [
+    "crosstrainer",
+    "ergometer",
+    "laufband",
+    "rudergeraet"
+   ],
+   "requisiten_genutzt": [
+    "crosstrainer",
+    "ergometer",
+    "laufband",
+    "rudergeraet"
+   ],
+   "posen": 4,
+   "uebungs_familien": [
+    "crosstrainer",
+    "gehen",
+    "radfahren",
+    "rudern-cardio"
+   ],
+   "normen_freizugeben": [
+    "crosstrainer",
+    "ergometer",
+    "gehen",
+    "rudergeraet"
+   ],
+   "vorlage_nah": [
+    "NEU (Muster)"
+   ],
+   "opus_urteil": "FREIGEGEBEN VORLÄUFIG",
+   "opus_auflagen": "Startkonvention links vorn/links unten; Standfuß als Linienkontakt (Laufband-Prinzip); Rudergerät-Sitz gleitet (seat ausgenommen)."
+  },
+  {
+   "id": "P7",
+   "typ": "requisiten",
+   "titel": "Umgebung: Wasser, Springseil, Wand/Türrahmen, Handtuch",
+   "uebungen": [
+    "schwimmen-kraul",
+    "seilspringen",
+    "waden-dehnung-wand",
+    "brustdehnung-tuer",
+    "quadrizeps-dehnung-stehend"
+   ],
+   "familien": [
+    "schwimmen",
+    "seilspringen",
+    "waden-dehnung",
+    "brustdehnung-tuer",
+    "quadrizeps-dehnung"
+   ],
+   "neue_requisiten": [
+    "handtuch_stoecke",
+    "springseil",
+    "wand_tuerrahmen",
+    "wasser"
+   ],
+   "requisiten_genutzt": [
+    "handtuch_stoecke",
+    "springseil",
+    "wand_tuerrahmen",
+    "wasser"
+   ],
+   "posen": 5,
+   "uebungs_familien": [
+    "brust-dehnung",
+    "quadrizeps-dehnung",
+    "schwimmen",
+    "seilspringen",
+    "waden-dehnung"
+   ],
+   "normen_freizugeben": [
+    "brustdehnung-tuer",
+    "quadrizeps-dehnung",
+    "schwimmen",
+    "seilspringen",
+    "waden-dehnung"
+   ],
+   "vorlage_nah": [
+    "NEU (Muster)"
+   ],
+   "opus_urteil": "FREIGEGEBEN VORLÄUFIG – ohne schwimmen-kraul",
+   "opus_auflagen": "schwimmen gesperrt bis Requisit wasser (tragende Ebene) + Kaputtfall umgesetzt und von Opus abgenommen; seilspringen mit Flugphase ≤ 18 cm."
+  },
+  {
+   "id": "B1",
+   "typ": "familien",
+   "titel": "druecken-horizontal / druecken-vertikal / ziehen-vertikal / ziehen-horizontal / rumpf-stabil / rumpf-beuge / kniebeuge",
+   "uebungen": [
+    "liegestuetz-erhoeht",
+    "liegestuetz-diamant",
+    "lh-bankdruecken-eng",
+    "lh-schraegbankdruecken",
+    "dips-bank",
+    "pike-liegestuetz",
+    "lh-schulterdruecken",
+    "schulterpresse-maschine",
+    "chin-up",
+    "kh-rudern-einarmig",
+    "lh-rudern",
+    "tisch-rudern",
+    "trx-rudern",
+    "tuerrahmen-rudern",
+    "seitstuetz",
+    "dead-bug",
+    "bird-dog",
+    "pallof-press",
+    "crunch-reverse",
+    "kabel-crunch",
+    "sit-up",
+    "beinheben-liegend",
+    "knieheben-dip-station",
+    "kniebeuge",
+    "sitz-steh"
+   ],
+   "familien": [
+    "liegestuetz-erhoeht",
+    "liegestuetz-diamant",
+    "bankdruecken-eng",
+    "schraegbankdruecken",
+    "bankdips",
+    "pike-liegestuetz",
+    "schulterdruecken-lh",
+    "schulterdruecken-maschine",
+    "chin-up",
+    "rudern-kh-einarmig",
+    "rudern-lh",
+    "umgekehrtes-rudern",
+    "tuerrahmen-rudern",
+    "seitstuetz",
+    "dead-bug",
+    "bird-dog",
+    "pallof-press",
+    "crunch-reverse",
+    "kabel-crunch",
+    "sit-up",
+    "beinheben-liegend",
+    "knieheben-haengend",
+    "kniebeuge",
+    "sitz-steh"
+   ],
+   "neue_requisiten": [],
+   "requisiten_genutzt": [
+    "dipstation",
+    "hebelarm",
+    "kabel-griffe",
+    "langhantel",
+    "maschinensitz",
+    "pullbar",
+    "rack",
+    "schraegbank",
+    "trx",
+    "wand_tuerrahmen"
+   ],
+   "abhaengig_von": [
+    "P1",
+    "P2",
+    "P3",
+    "P5",
+    "P7"
+   ],
+   "posen": 25,
+   "uebungs_familien": [
+    "bankdips",
+    "bankdruecken-eng",
+    "beinheben",
+    "bird-dog",
+    "crunch",
+    "crunch-reverse",
+    "dead-bug",
+    "klimmzug",
+    "kniebeuge",
+    "liegestuetz",
+    "pallof-press",
+    "pike-liegestuetz",
+    "rudern",
+    "schraegbankdruecken",
+    "schulterdruecken",
+    "seitstuetz",
+    "sit-up",
+    "tuerrahmen-rudern",
+    "umgekehrtes-rudern"
+   ],
+   "normen_freizugeben": [
+    "bankdips",
+    "bankdruecken-eng",
+    "beinheben-liegend",
+    "bird-dog",
+    "chin-up",
+    "crunch-reverse",
+    "dead-bug",
+    "kabel-crunch",
+    "kniebeuge",
+    "knieheben-haengend",
+    "liegestuetz-diamant",
+    "liegestuetz-erhoeht",
+    "pallof-press",
+    "pike-liegestuetz",
+    "rudern-kh-einarmig",
+    "rudern-lh",
+    "schraegbankdruecken",
+    "schulterdruecken-lh",
+    "schulterdruecken-maschine",
+    "seitstuetz",
+    "sit-up",
+    "sitz-steh",
+    "tuerrahmen-rudern",
+    "umgekehrtes-rudern"
+   ],
+   "vorlage_nah": [
+    "(keine; nächste: kh-bankdruecken)",
+    "beinpresse",
+    "crunch",
+    "kabel-rudern-sitzend",
+    "latzug-breit",
+    "liegestuetz / kh-bankdruecken",
+    "plank"
+   ],
+   "opus_urteil": "FREIGEGEBEN VORLÄUFIG",
+   "opus_auflagen": "Start erst nach P1, P2, P3, P5, P7 (Requisiten); liegestuetz-erhoeht freigegeben, Rest vorläufig."
+  },
+  {
+   "id": "B2",
+   "typ": "familien",
+   "titel": "kniebeuge / hueftbeuge / isolation",
+   "uebungen": [
+    "goblet-squat",
+    "lh-kniebeuge",
+    "wandsitz",
+    "lh-rdl",
+    "kreuzheben",
+    "kb-swing",
+    "hip-thrust",
+    "lh-hip-thrust",
+    "kh-fliegende",
+    "butterfly-maschine",
+    "kabel-crossover",
+    "kabel-ueberzug",
+    "kh-reverse-fly",
+    "reverse-butterfly",
+    "band-pull-apart",
+    "band-aussenrotation",
+    "kh-shrugs",
+    "kh-curl",
+    "hammercurl",
+    "sz-curl",
+    "lh-curl",
+    "kabel-curl",
+    "band-curl",
+    "kabel-trizeps-stange",
+    "kabel-trizeps-seil"
+   ],
+   "familien": [
+    "goblet-squat",
+    "kniebeuge-lh",
+    "wandsitz",
+    "rdl",
+    "kreuzheben",
+    "kb-swing",
+    "hip-thrust",
+    "fliegende-kh",
+    "fliegende-butterfly",
+    "fliegende-kabel",
+    "ueberzug-kabel",
+    "reverse-fly-kh",
+    "reverse-fly-maschine",
+    "band-pull-apart",
+    "aussenrotation",
+    "shrugs",
+    "curl",
+    "trizepsdruecken"
+   ],
+   "neue_requisiten": [],
+   "requisiten_genutzt": [
+    "band",
+    "hebelarm",
+    "kabel-griffe",
+    "langhantel",
+    "maschinensitz",
+    "rack"
+   ],
+   "abhaengig_von": [
+    "P1",
+    "P3",
+    "P5"
+   ],
+   "posen": 25,
+   "uebungs_familien": [
+    "aussenrotation",
+    "band-pull-apart",
+    "curl",
+    "fliegende",
+    "hammercurl",
+    "hip-thrust",
+    "kb-swing",
+    "kniebeuge",
+    "kreuzheben",
+    "rdl",
+    "reverse-fly",
+    "shrugs",
+    "trizepsdruecken",
+    "ueberzug",
+    "wandsitz"
+   ],
+   "normen_freizugeben": [
+    "aussenrotation",
+    "band-pull-apart",
+    "curl",
+    "fliegende-butterfly",
+    "fliegende-kabel",
+    "fliegende-kh",
+    "goblet-squat",
+    "hip-thrust",
+    "kb-swing",
+    "kniebeuge-lh",
+    "kreuzheben",
+    "rdl",
+    "reverse-fly-kh",
+    "reverse-fly-maschine",
+    "shrugs",
+    "trizepsdruecken",
+    "ueberzug-kabel",
+    "wandsitz"
+   ],
+   "vorlage_nah": [
+    "beinpresse",
+    "kh-rdl",
+    "kh-rdl / glute-bridge",
+    "kh-seitheben"
+   ],
+   "opus_urteil": "FREIGEGEBEN VORLÄUFIG",
+   "opus_auflagen": "Start nach P1, P3, P5; rdl-Ergänzung freigegeben; butterfly = Griff-Maschine (Ellbogen 10–35)."
+  },
+  {
+   "id": "B3",
+   "typ": "familien",
+   "titel": "isolation / ausfallschritt / rumpf-rotation / mobilitaet",
+   "uebungen": [
+    "kh-trizeps-ueberkopf",
+    "sz-french-press",
+    "beinbeuger-liegend",
+    "beinbeuger-sitzend",
+    "adduktoren-maschine",
+    "seitliches-beinheben",
+    "abduktoren-maschine",
+    "miniband-abduktion-sitzend",
+    "kabel-gesaess-kickback",
+    "clamshell",
+    "wadenheben",
+    "wadenheben-stufe",
+    "wadenmaschine-stehend",
+    "wadenmaschine-sitzend",
+    "ausfallschritt",
+    "ausfallschritt-rueckwaerts",
+    "split-squat",
+    "bulgarian-split-squat",
+    "step-up",
+    "fahrrad-crunch",
+    "russian-twist",
+    "holzhacker-kabel",
+    "katze-kuh",
+    "herabschauender-hund",
+    "open-book"
+   ],
+   "familien": [
+    "trizepsstrecken-ueberkopf",
+    "trizepsstrecken-liegend",
+    "beinbeuger-liegend",
+    "beinbeuger-sitzend",
+    "adduktion",
+    "abduktion-liegend",
+    "abduktion-maschine",
+    "abduktion-miniband-sitzend",
+    "glute-kickback",
+    "clamshell",
+    "wadenheben",
+    "wadenheben-stufe",
+    "wadenmaschine-stehend",
+    "wadenmaschine-sitzend",
+    "ausfallschritt",
+    "split-squat",
+    "bulgarian-split-squat",
+    "step-up",
+    "fahrrad-crunch",
+    "russian-twist",
+    "holzhacker",
+    "katze-kuh",
+    "herabschauender-hund",
+    "open-book"
+   ],
+   "neue_requisiten": [],
+   "requisiten_genutzt": [
+    "band",
+    "hebelarm",
+    "kabel-griffe",
+    "langhantel",
+    "maschinensitz"
+   ],
+   "abhaengig_von": [
+    "P1",
+    "P3",
+    "P5"
+   ],
+   "posen": 25,
+   "uebungs_familien": [
+    "abduktion",
+    "adduktion",
+    "ausfallschritt",
+    "beinbeuger",
+    "bulgarian-split-squat",
+    "bws-rotation",
+    "clamshell",
+    "crunch",
+    "glute-kickback",
+    "herabschauender-hund",
+    "holzhacker",
+    "katze-kuh",
+    "russian-twist",
+    "split-squat",
+    "step-up",
+    "trizepsstrecken-liegend",
+    "trizepsstrecken-ueberkopf",
+    "wadenheben",
+    "wadenheben-sitzend"
+   ],
+   "normen_freizugeben": [
+    "abduktion-liegend",
+    "abduktion-maschine",
+    "abduktion-miniband-sitzend",
+    "adduktion",
+    "ausfallschritt",
+    "beinbeuger-liegend",
+    "beinbeuger-sitzend",
+    "bulgarian-split-squat",
+    "clamshell",
+    "fahrrad-crunch",
+    "glute-kickback",
+    "herabschauender-hund",
+    "holzhacker",
+    "katze-kuh",
+    "open-book",
+    "russian-twist",
+    "split-squat",
+    "step-up",
+    "trizepsstrecken-liegend",
+    "trizepsstrecken-ueberkopf",
+    "wadenheben",
+    "wadenheben-stufe",
+    "wadenmaschine-sitzend",
+    "wadenmaschine-stehend"
+   ],
+   "vorlage_nah": [
+    "NEU (Muster)",
+    "kh-seitheben"
+   ],
+   "opus_urteil": "FREIGEGEBEN VORLÄUFIG",
+   "opus_auflagen": "Seitlage-Konvention (FORMAT.md) verbindlich; wadenheben in wadenheben + wadenheben-stufe geteilt."
+  },
+  {
+   "id": "B4",
+   "typ": "familien",
+   "titel": "mobilitaet / cardio / tragen / balance",
+   "uebungen": [
+    "weltbeste-dehnung",
+    "hueftbeuger-dehnung-kniend",
+    "beinbeuger-dehnung-stehend",
+    "sprunggelenk-mobilisation",
+    "figur-vier-dehnung",
+    "schulter-querzug",
+    "armkreisen",
+    "foam-roller-ruecken",
+    "burpee",
+    "gehen",
+    "laufband-steigung",
+    "joggen",
+    "laufband-joggen",
+    "hampelmann",
+    "step-jack",
+    "bergsteiger",
+    "farmers-walk",
+    "einbeinstand"
+   ],
+   "familien": [
+    "weltbeste-dehnung",
+    "hueftbeuger-dehnung",
+    "beinbeuger-dehnung",
+    "sprunggelenk-mobilisation",
+    "figur-vier-dehnung",
+    "schulter-querzug",
+    "armkreisen",
+    "foam-roller",
+    "burpee",
+    "gehen",
+    "laufen",
+    "hampelmann",
+    "step-jack",
+    "bergsteiger",
+    "tragen",
+    "einbeinstand"
+   ],
+   "neue_requisiten": [],
+   "requisiten_genutzt": [
+    "laufband",
+    "wand_tuerrahmen"
+   ],
+   "abhaengig_von": [
+    "P6",
+    "P7"
+   ],
+   "posen": 18,
+   "uebungs_familien": [
+    "beinbeuger-dehnung",
+    "bergsteiger",
+    "burpee",
+    "einbeinstand",
+    "faszienrolle",
+    "gehen",
+    "gesaess-dehnung",
+    "hampelmann",
+    "hueftbeuger-dehnung",
+    "laufen",
+    "schulter-dehnung",
+    "schulter-mobilisation",
+    "sprunggelenk-mobilisation",
+    "tragen",
+    "weltbeste-dehnung"
+   ],
+   "normen_freizugeben": [
+    "armkreisen",
+    "beinbeuger-dehnung",
+    "bergsteiger",
+    "burpee",
+    "einbeinstand",
+    "figur-vier-dehnung",
+    "foam-roller",
+    "gehen",
+    "hampelmann",
+    "hueftbeuger-dehnung",
+    "laufen",
+    "schulter-querzug",
+    "sprunggelenk-mobilisation",
+    "step-jack",
+    "tragen",
+    "weltbeste-dehnung"
+   ],
+   "vorlage_nah": [
+    "NEU (Muster)"
+   ],
+   "opus_urteil": "FREIGEGEBEN VORLÄUFIG",
+   "opus_auflagen": "Flugphase (A7 flug) in posecheck umgesetzt; Fortbewegung mit Linienkontakt."
+  }
+ ],
+ "summe": {
+  "uebungen": 121,
+  "batches": 11,
+  "requisiten_batches": 7,
+  "neue_requisiten": 24,
+  "familien": 106
+ },
+ "opus_freigabe": "Opus 2026-12-07: Normen in data/poses/normen.json (Status je Familie in _status); Review out/review/normen_prio1_review.md"
+}

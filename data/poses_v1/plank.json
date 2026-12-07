@@ -1,0 +1,107 @@
+{
+  "id": "plank",
+  "name": "Unterarmstütz (Plank)",
+  "view": "side",
+  "isometric": true,
+  "hands": {
+    "both": "fist"
+  },
+  "props": [
+    {
+      "id": "boden",
+      "type": "floor"
+    },
+    {
+      "id": "matte",
+      "type": "mat",
+      "x": [
+        -105,
+        70
+      ]
+    }
+  ],
+  "keyframes": [
+    {
+      "name": "halten",
+      "pose": {
+        "root": [
+          -10,
+          40
+        ],
+        "trunk": 80,
+        "hip_l": 0,
+        "knee_l": 0,
+        "ankle_l": 12,
+        "neck": -6,
+        "wrist_l": 0
+      },
+      "abs": {
+        "uarm_l": 0,
+        "farm_l": 90,
+        "hand_l": 90
+      },
+      "fix": [
+        {
+          "point": "toe_tip_l",
+          "at": [
+            -98,
+            1.6
+          ]
+        },
+        {
+          "point": "forearm_under_l",
+          "on": [
+            [
+              -100,
+              1.6
+            ],
+            [
+              100,
+              1.6
+            ]
+          ]
+        },
+        {
+          "point": "forearm_under_end_l",
+          "on": [
+            [
+              -100,
+              1.6
+            ],
+            [
+              100,
+              1.6
+            ]
+          ]
+        }
+      ],
+      "free": [
+        "root",
+        "trunk",
+        "shoulder",
+        "elbow",
+        "ankle"
+      ],
+      "hold": 1.4
+    },
+    {
+      "name": "halten2",
+      "hold": 1.4
+    }
+  ],
+  "tempo": [
+    0.0,
+    0.0
+  ],
+  "hints": [
+    {
+      "type": "label",
+      "at": [
+        -20,
+        62
+      ],
+      "text": "Körper gerade halten",
+      "size": 8
+    }
+  ]
+}

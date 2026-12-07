@@ -1,0 +1,716 @@
+## brust
+liegestuetz|Liegestütz|koerpergewicht|druecken-horizontal|a|koerpergewicht_plus|brust
+liegestuetz-wand|Wand-Liegestütz|wand|druecken-horizontal|a|wdh|brust
+liegestuetz-erhoeht|Erhöhter Liegestütz (Hände auf Bank/Tisch)|koerpergewicht|druecken-horizontal|a|wdh|brust
+liegestuetz-knie|Knie-Liegestütz|koerpergewicht|druecken-horizontal|a|wdh|brust
+liegestuetz-fuesse-erhoeht|Liegestütz mit erhöhten Füßen|koerpergewicht|druecken-horizontal|f|koerpergewicht_plus|brust
+liegestuetz-breit|Breiter Liegestütz|koerpergewicht|druecken-horizontal|a|koerpergewicht_plus|brust
+liegestuetz-eng|Enger Liegestütz|koerpergewicht|druecken-horizontal|f|koerpergewicht_plus|brust,trizeps
+liegestuetz-archer|Archer-Liegestütz|koerpergewicht|druecken-horizontal|p|wdh|brust
+liegestuetz-einarmig|Einarmiger Liegestütz|koerpergewicht|druecken-horizontal|p|wdh|brust
+liegestuetz-klatsch|Explosiver Liegestütz mit Klatschen|koerpergewicht|druecken-horizontal|p|wdh|brust
+liegestuetz-band|Liegestütz mit Widerstandsband|widerstandsband|druecken-horizontal|f|wdh|brust
+trx-liegestuetz|TRX-Liegestütz|trx|druecken-horizontal|f|wdh|brust
+trx-fliegende|TRX-Fliegende|trx|isolation|p|wdh|brust
+kh-bankdruecken|Kurzhantel-Bankdrücken|kurzhanteln,hantelbank|druecken-horizontal|a|gewicht_wdh|brust
+kh-schraegbankdruecken|Kurzhantel-Schrägbankdrücken|kurzhanteln,schraegbank|druecken-horizontal|a|gewicht_wdh|brust
+kh-bodendruecken|Kurzhantel-Bodendrücken|kurzhanteln|druecken-horizontal|a|gewicht_wdh|brust
+kh-hex-press|Kurzhantel-Hex-Press (Squeeze Press)|kurzhanteln,hantelbank|druecken-horizontal|f|gewicht_wdh|brust
+kh-fliegende|Kurzhantel-Fliegende (Flachbank)|kurzhanteln,hantelbank|isolation|a|gewicht_wdh|brust
+kh-fliegende-schraeg|Kurzhantel-Fliegende auf der Schrägbank|kurzhanteln,schraegbank|isolation|a|gewicht_wdh|brust
+kh-fliegende-boden|Kurzhantel-Fliegende am Boden|kurzhanteln|isolation|a|gewicht_wdh|brust
+kh-pullover|Kurzhantel-Pullover|kurzhanteln,hantelbank|isolation|f|gewicht_wdh|brust,latissimus
+kb-bodendruecken|Einarmiges Kettlebell-Bodendrücken|kettlebell|druecken-horizontal|a|gewicht_wdh|brust
+band-brustdruecken|Brustdrücken mit Widerstandsband|widerstandsband|druecken-horizontal|a|wdh|brust
+band-fliegende|Fliegende mit Widerstandsband|widerstandsband|isolation|a|wdh|brust
+lh-bankdruecken|Bankdrücken (Langhantel)|langhantel,hantelbank,rack|druecken-horizontal|a|gewicht_wdh|brust
+lh-bankdruecken-pause|Bankdrücken mit Pause|langhantel,hantelbank,rack|druecken-horizontal|f|gewicht_wdh|brust
+lh-schraegbankdruecken|Schrägbankdrücken (Langhantel)|langhantel,schraegbank,rack|druecken-horizontal|f|gewicht_wdh|brust
+lh-negativ-bankdruecken|Negativ-Bankdrücken (Langhantel)|langhantel,negativbank|druecken-horizontal|f|gewicht_wdh|brust
+mp-bankdruecken|Bankdrücken an der Multipresse|multipresse,hantelbank|druecken-horizontal|a|gewicht_wdh|brust
+mp-schraegbankdruecken|Schrägbankdrücken an der Multipresse|multipresse,schraegbank|druecken-horizontal|a|gewicht_wdh|brust
+brustpresse-maschine|Brustpresse (Maschine)|brustpresse-maschine|druecken-horizontal|a|gewicht_wdh|brust
+butterfly-maschine|Butterfly (Maschine)|butterfly-maschine|isolation|a|gewicht_wdh|brust
+kabel-crossover|Kabel-Crossover (von oben)|kabelzug|isolation|a|gewicht_wdh|brust
+kabel-fliegende-tief|Kabel-Fliegende von unten nach oben|kabelzug|isolation|a|gewicht_wdh|brust
+kabel-brustdruecken|Kabel-Brustdrücken im Stehen|kabelzug|druecken-horizontal|a|gewicht_wdh|brust
+dips-brust|Dips (Brust-Fokus)|dip-station|druecken-horizontal|f|koerpergewicht_plus|brust
+dips-assistiert|Assistierte Dips (Maschine)|klimmzug-assist-maschine|druecken-horizontal|a|assistiert|brust,trizeps
+liegestuetz-griffe|Liegestütz an Griffen (Handgelenk gerade)|liegestuetzgriffe|druecken-horizontal|a|koerpergewicht_plus|brust
+kh-bankdruecken-neutral|Kurzhantel-Bankdrücken mit neutralem Griff|kurzhanteln,hantelbank|druecken-horizontal|a|gewicht_wdh|brust,trizeps
+kh-negativ-bankdruecken|Kurzhantel-Negativbankdrücken|kurzhanteln,negativbank|druecken-horizontal|f|gewicht_wdh|brust
+mp-negativ-bankdruecken|Negativbankdrücken an der Multipresse|multipresse,negativbank|druecken-horizontal|f|gewicht_wdh|brust
+lh-bodendruecken|Langhantel-Bodendrücken|langhantel,rack|druecken-horizontal|f|gewicht_wdh|brust,trizeps
+brustpresse-schraeg-maschine|Schräg-Brustpresse (Maschine)|brustpresse-maschine|druecken-horizontal|a|gewicht_wdh|brust,schulter-vorne
+brustpresse-iso-lateral|Iso-laterale Brustpresse (scheibenbelastet)|brustpresse-maschine|druecken-horizontal|a|gewicht_wdh|brust
+brustpresse-negativ-maschine|Negativ-Brustpresse (Maschine)|brustpresse-maschine|druecken-horizontal|a|gewicht_wdh|brust
+kabel-fliegende-bank|Kabel-Fliegende auf der Flachbank|kabelzug,hantelbank|isolation|f|gewicht_wdh|brust
+kabel-fliegende-hoch-tief|Kabelzug-Fliegende von oben nach unten|kabelzug|isolation|a|gewicht_wdh|brust
+kabel-crossover-einarmig|Einarmiger Kabel-Crossover|kabelzug|isolation|a|gewicht_wdh|brust
+kabel-schraegbankdruecken|Kabel-Schrägbankdrücken|kabelzug,schraegbank|druecken-horizontal|f|gewicht_wdh|brust,schulter-vorne
+kh-fliegende-negativ|Negativ-Fliegende mit Kurzhanteln|kurzhanteln,negativbank|isolation|f|gewicht_wdh|brust
+svend-press|Svend Press (Hantelscheibe zusammendrücken)|hantelscheibe|isolation|a|gewicht_wdh|brust
+landmine-brustpresse|Landmine-Brustpresse beidarmig|landmine,langhantel|druecken-horizontal|a|gewicht_wdh|brust,schulter-vorne
+liegestuetz-pseudo-planche|Pseudo-Planche-Liegestütz|koerpergewicht|druecken-horizontal|p|wdh|brust,schulter-vorne
+liegestuetz-defizit|Defizit-Liegestütz (Paralletten)|paralletten|druecken-horizontal|f|koerpergewicht_plus|brust
+liegestuetz-ringe|Liegestütz an Ringen|ringe|druecken-horizontal|f|wdh|brust
+liegestuetz-hindu|Hindu-Liegestütz|koerpergewicht|druecken-horizontal|f|wdh|brust,schulter-vorne
+liegestuetz-spiderman|Spiderman-Liegestütz|koerpergewicht|druecken-horizontal|f|wdh|brust
+liegestuetz-negativ|Negativ-Liegestütz (langsam absenken)|koerpergewicht|druecken-horizontal|a|wdh|brust
+dips-ringe|Ring-Dips|ringe|druecken-horizontal|p|koerpergewicht_plus|brust,trizeps
+ringe-fliegende|Fliegende an Ringen|ringe|isolation|p|wdh|brust
+medizinball-brustpass|Brustpass an die Wand (Medizinball)|medizinball,wand|druecken-horizontal|a|gewicht_wdh|brust,trizeps
+## ruecken
+klimmzug|Klimmzug (Obergriff)|klimmzugstange|ziehen-vertikal|f|koerpergewicht_plus|latissimus
+klimmzug-weit|Klimmzug mit weitem Griff|klimmzugstange|ziehen-vertikal|p|koerpergewicht_plus|latissimus
+klimmzug-neutral|Klimmzug mit neutralem Griff|klimmzugstange|ziehen-vertikal|f|koerpergewicht_plus|latissimus
+chin-up|Chin-Up (Klimmzug im Untergriff)|klimmzugstange|ziehen-vertikal|f|koerpergewicht_plus|latissimus,bizeps
+klimmzug-band|Klimmzug mit Bandunterstützung|klimmzugstange,widerstandsband|ziehen-vertikal|a|wdh|latissimus
+klimmzug-negativ|Negativer Klimmzug (langsam ablassen)|klimmzugstange|ziehen-vertikal|a|wdh|latissimus
+klimmzug-archer|Archer-Klimmzug|klimmzugstange|ziehen-vertikal|p|wdh|latissimus
+muscle-up|Muscle-Up|klimmzugstange|ziehen-vertikal|p|wdh|latissimus,trizeps
+scapula-pull|Schulterblatt-Klimmzug (Scapula Pull)|klimmzugstange|ziehen-vertikal|a|wdh|oberer-ruecken,latissimus
+klimmzug-assist-maschine|Klimmzug an der Assist-Maschine|klimmzug-assist-maschine|ziehen-vertikal|a|assistiert|latissimus
+latzug-breit|Latzug breit zur Brust|latzug-maschine|ziehen-vertikal|a|gewicht_wdh|latissimus
+latzug-eng|Latzug eng (V-Griff)|latzug-maschine|ziehen-vertikal|a|gewicht_wdh|latissimus
+latzug-untergriff|Latzug im Untergriff|latzug-maschine|ziehen-vertikal|a|gewicht_wdh|latissimus,bizeps
+latzug-einarmig|Einarmiger Latzug am Kabel|kabelzug|ziehen-vertikal|a|gewicht_wdh|latissimus
+kabel-ueberzug|Überzug mit gestreckten Armen am Kabel (Stange)|kabelzug|isolation|a|gewicht_wdh|latissimus
+band-latzug|Latzug mit Widerstandsband|widerstandsband|ziehen-vertikal|a|wdh|latissimus
+band-ueberzug|Überzug mit gestreckten Armen (Band)|widerstandsband|isolation|a|wdh|latissimus
+kh-rudern-einarmig|Einarmiges Kurzhantelrudern|kurzhanteln,hantelbank|ziehen-horizontal|a|gewicht_wdh|latissimus,oberer-ruecken
+kh-rudern-vorgebeugt|Vorgebeugtes Kurzhantelrudern (beidarmig)|kurzhanteln|ziehen-horizontal|a|gewicht_wdh|latissimus,oberer-ruecken
+kh-rudern-schraegbank|Kurzhantelrudern mit Brustauflage (Schrägbank)|kurzhanteln,schraegbank|ziehen-horizontal|a|gewicht_wdh|oberer-ruecken,latissimus
+renegade-row|Renegade Row|kurzhanteln|ziehen-horizontal|f|gewicht_wdh|latissimus,oberer-ruecken
+kb-rudern|Einarmiges Kettlebell-Rudern|kettlebell|ziehen-horizontal|a|gewicht_wdh|latissimus,oberer-ruecken
+kb-gorilla-rudern|Gorilla-Rudern mit Kettlebells|kettlebell|ziehen-horizontal|f|gewicht_wdh|latissimus,oberer-ruecken
+lh-rudern|Langhantelrudern vorgebeugt (Obergriff)|langhantel|ziehen-horizontal|f|gewicht_wdh|latissimus,oberer-ruecken
+lh-rudern-untergriff|Langhantelrudern im Untergriff|langhantel|ziehen-horizontal|f|gewicht_wdh|latissimus,oberer-ruecken
+pendlay-row|Pendlay Row|langhantel|ziehen-horizontal|p|gewicht_wdh|latissimus,oberer-ruecken
+t-bar-rudern|T-Bar-Rudern|t-bar|ziehen-horizontal|f|gewicht_wdh|latissimus,oberer-ruecken
+landmine-rudern|Landmine-Rudern einarmig (Meadows Row)|landmine,langhantel|ziehen-horizontal|p|gewicht_wdh|latissimus,oberer-ruecken
+kabel-rudern-sitzend|Rudern am Kabel sitzend (V-Griff)|kabelzug|ziehen-horizontal|a|gewicht_wdh|latissimus,oberer-ruecken
+kabel-rudern-einarmig|Einarmiges Kabelrudern|kabelzug|ziehen-horizontal|a|gewicht_wdh|latissimus,oberer-ruecken
+ruder-maschine|Rudern an der Maschine (Brustauflage)|ruder-maschine-sitzend|ziehen-horizontal|a|gewicht_wdh|oberer-ruecken,latissimus
+umgekehrtes-rudern|Umgekehrtes Rudern an der Stange (Australian Pull-Up)|multipresse|ziehen-horizontal|a|koerpergewicht_plus|oberer-ruecken,latissimus
+tisch-rudern|Rudern unter dem Tisch|tisch|ziehen-horizontal|a|wdh|oberer-ruecken,latissimus
+tisch-rudern-untergriff|Rudern unter dem Tisch im Untergriff|tisch|ziehen-horizontal|f|wdh|latissimus,bizeps
+handtuch-rudern-tuer|Handtuch-Rudern an der Tür|handtuch|ziehen-horizontal|a|wdh|oberer-ruecken,latissimus
+trx-rudern|TRX-Rudern|trx|ziehen-horizontal|a|wdh|oberer-ruecken,latissimus
+band-rudern-sitzend|Rudern mit Widerstandsband (sitzend)|widerstandsband|ziehen-horizontal|a|wdh|oberer-ruecken,latissimus
+reverse-snow-angel|Reverse Snow Angels (Bauchlage)|koerpergewicht|isolation|a|wdh|oberer-ruecken,schulter-hinten
+superman|Superman|koerpergewicht|rumpf-stabil|a|wdh|unterer-ruecken
+hyperextension|Hyperextensions (Rückenstrecker)|hyperextension-bank|hueftbeuge|a|koerpergewicht_plus|unterer-ruecken
+hyperextension-ball|Rückenstrecken auf dem Gymnastikball|gymnastikball|hueftbeuge|a|wdh|unterer-ruecken
+rueckenstrecker-maschine|Rückenstrecker-Maschine|rueckenstrecker-maschine|hueftbeuge|a|gewicht_wdh|unterer-ruecken
+kreuzheben|Kreuzheben (Langhantel)|langhantel|hueftbeuge|f|gewicht_wdh|unterer-ruecken,gesaess,beinbeuger
+rack-pull|Rack Pull (Kreuzheben ab Kniehöhe)|langhantel,rack|hueftbeuge|f|gewicht_wdh|unterer-ruecken,gesaess
+kreuzheben-defizit|Defizit-Kreuzheben|langhantel,step-box|hueftbeuge|p|gewicht_wdh|gesaess,beinbeuger,unterer-ruecken
+mp-rudern|Vorgebeugtes Rudern an der Multipresse|multipresse|ziehen-horizontal|f|gewicht_wdh|latissimus,oberer-ruecken
+kabel-rudern-breit|Kabelrudern mit breitem Griff|kabelzug|ziehen-horizontal|a|gewicht_wdh|oberer-ruecken,schulter-hinten
+ruder-maschine-iso-lateral|Iso-laterales Rudern (scheibenbelastet)|ruder-maschine-sitzend|ziehen-horizontal|a|gewicht_wdh|latissimus,oberer-ruecken
+latzug-iso-lateral|Iso-lateraler Latzug (scheibenbelastet)|latzug-maschine|ziehen-vertikal|a|gewicht_wdh|latissimus
+t-bar-rudern-brustgestuetzt|Brustgestütztes T-Bar-Rudern|t-bar|ziehen-horizontal|a|gewicht_wdh|oberer-ruecken,latissimus
+landmine-t-bar-rudern|T-Bar-Rudern an der Landmine (V-Griff)|landmine,langhantel|ziehen-horizontal|f|gewicht_wdh|latissimus,oberer-ruecken
+seal-row|Seal Row (bauchliegend auf hoher Bank)|langhantel,hantelbank|ziehen-horizontal|f|gewicht_wdh|oberer-ruecken,latissimus
+ringe-rudern|Rudern an Ringen|ringe|ziehen-horizontal|a|wdh|oberer-ruecken,latissimus
+tuerrahmen-rudern|Rudern am Türrahmen|wand|ziehen-horizontal|a|wdh|oberer-ruecken,latissimus
+boden-latzug-bauchlage|Latzug in Bauchlage (Boden)|koerpergewicht|ziehen-vertikal|a|wdh|latissimus,oberer-ruecken
+handtuch-latzug-isometrisch|Isometrischer Handtuch-Latzug|handtuch|ziehen-vertikal|a|zeit|latissimus
+boden-gleitzug|Gleitzug am Boden (Handtuch/Sliders)|handtuch|ziehen-vertikal|f|wdh|latissimus
+band-rudern-vorgebeugt|Vorgebeugtes Rudern mit Band (ohne Anker)|widerstandsband|ziehen-horizontal|a|wdh|latissimus,oberer-ruecken
+band-rudern-einarmig|Einarmiges Bandrudern (Türanker)|widerstandsband,tueranker|ziehen-horizontal|a|wdh|latissimus,oberer-ruecken
+band-latzug-auseinanderziehen|Band-Zug über Kopf zur Brust (ohne Anker)|widerstandsband|ziehen-vertikal|a|wdh|latissimus,oberer-ruecken
+klimmzug-springend|Klimmzug mit Absprung|klimmzugstange|ziehen-vertikal|a|wdh|latissimus
+klimmzug-aktiv-haengen|Aktives Hängen (Schulterblätter aktiv)|klimmzugstange|ziehen-vertikal|a|zeit|latissimus,oberer-ruecken
+klimmzug-l-sitz|L-Sitz-Klimmzug|klimmzugstange|ziehen-vertikal|p|koerpergewicht_plus|latissimus,bauch-gerade
+klimmzug-typewriter|Typewriter-Klimmzug|klimmzugstange|ziehen-vertikal|p|wdh|latissimus
+klimmzug-einarmig-assistiert|Einarmiger Klimmzug, assistiert (Handtuch)|klimmzugstange,handtuch|ziehen-vertikal|p|wdh|latissimus
+chin-up-negativ|Negativer Chin-up|klimmzugstange|ziehen-vertikal|a|wdh|latissimus,bizeps
+chin-up-band|Chin-up mit Bandunterstützung|klimmzugstange,widerstandsband|ziehen-vertikal|a|wdh|latissimus,bizeps
+front-lever-gehockt|Front Lever gehockt|klimmzugstange|ziehen-vertikal|p|zeit|latissimus,bauch-gerade
+front-lever|Front Lever|klimmzugstange|ziehen-vertikal|p|zeit|latissimus,bauch-gerade
+back-lever-gehockt|Back Lever gehockt (Ringe/Stange)|klimmzugstange|ziehen-vertikal|p|zeit|latissimus,schulter-vorne
+muscle-up-ringe|Muscle-Up an Ringen|ringe|ziehen-vertikal|p|wdh|latissimus,trizeps
+trx-power-pull|TRX Power Pull (einarmig mit Rotation)|trx|ziehen-horizontal|f|wdh|oberer-ruecken,bauch-seitlich
+## schultern
+kh-schulterdruecken|Kurzhantel-Schulterdrücken (sitzend)|kurzhanteln,hantelbank|druecken-vertikal|a|gewicht_wdh|schulter-vorne
+kh-schulterdruecken-stehend|Kurzhantel-Schulterdrücken (stehend)|kurzhanteln|druecken-vertikal|a|gewicht_wdh|schulter-vorne
+kh-schulterdruecken-einarmig|Einarmiges Kurzhantel-Schulterdrücken|kurzhanteln|druecken-vertikal|a|gewicht_wdh|schulter-vorne
+arnold-press|Arnold Press|kurzhanteln|druecken-vertikal|f|gewicht_wdh|schulter-vorne,schulter-seite
+kh-seitheben|Seitheben mit Kurzhanteln|kurzhanteln|isolation|a|gewicht_wdh|schulter-seite
+kh-frontheben|Frontheben mit Kurzhanteln|kurzhanteln|isolation|a|gewicht_wdh|schulter-vorne
+kh-reverse-fly|Vorgebeugtes Seitheben (Reverse Fly)|kurzhanteln|isolation|a|gewicht_wdh|schulter-hinten
+kh-reverse-fly-schraegbank|Reverse Fly auf der Schrägbank (Brustauflage)|kurzhanteln,schraegbank|isolation|a|gewicht_wdh|schulter-hinten
+kh-y-heben-schraegbank|Y-Heben auf der Schrägbank|kurzhanteln,schraegbank|isolation|a|gewicht_wdh|schulter-seite,nacken-trapez
+kh-aufrechtes-rudern|Aufrechtes Rudern mit Kurzhanteln|kurzhanteln|ziehen-vertikal|f|gewicht_wdh|schulter-seite,nacken-trapez
+kh-aussenrotation-seitlage|Außenrotation mit Kurzhantel in Seitenlage|kurzhanteln|isolation|a|gewicht_wdh|schulter-hinten
+kb-schulterdruecken|Einarmiges Kettlebell-Schulterdrücken|kettlebell|druecken-vertikal|a|gewicht_wdh|schulter-vorne
+kb-halo|Kettlebell-Halo|kettlebell|isolation|a|gewicht_wdh|schulter-vorne,schulter-seite
+lh-schulterdruecken|Schulterdrücken stehend (Langhantel)|langhantel,rack|druecken-vertikal|f|gewicht_wdh|schulter-vorne
+push-press|Push Press|langhantel,rack|druecken-vertikal|p|gewicht_wdh|schulter-vorne
+mp-schulterdruecken|Schulterdrücken an der Multipresse|multipresse,hantelbank|druecken-vertikal|a|gewicht_wdh|schulter-vorne
+schulterpresse-maschine|Schulterpresse (Maschine)|schulterpresse-maschine|druecken-vertikal|a|gewicht_wdh|schulter-vorne
+seitheben-maschine|Seitheben an der Maschine|seitheben-maschine|isolation|a|gewicht_wdh|schulter-seite
+reverse-butterfly|Reverse Butterfly (Maschine)|butterfly-maschine|isolation|a|gewicht_wdh|schulter-hinten
+landmine-press|Einarmiger Landmine-Press|landmine,langhantel|druecken-vertikal|f|gewicht_wdh|schulter-vorne
+kabel-seitheben|Einarmiges Seitheben am Kabel|kabelzug|isolation|a|gewicht_wdh|schulter-seite
+kabel-frontheben|Frontheben am Kabel|kabelzug|isolation|a|gewicht_wdh|schulter-vorne
+kabel-reverse-fly|Reverse Fly am Kabel|kabelzug|isolation|a|gewicht_wdh|schulter-hinten
+face-pull|Face Pull am Kabel|kabelzug|ziehen-horizontal|a|gewicht_wdh|schulter-hinten,oberer-ruecken
+kabel-aussenrotation|Außenrotation am Kabel|kabelzug|isolation|a|gewicht_wdh|schulter-hinten
+band-face-pull|Face Pull mit Widerstandsband|widerstandsband|ziehen-horizontal|a|wdh|schulter-hinten,oberer-ruecken
+band-pull-apart|Band Pull-Apart|widerstandsband|isolation|a|wdh|schulter-hinten,oberer-ruecken
+band-schulterdruecken|Schulterdrücken mit Widerstandsband|widerstandsband|druecken-vertikal|a|wdh|schulter-vorne
+band-seitheben|Seitheben mit Widerstandsband|widerstandsband|isolation|a|wdh|schulter-seite
+band-frontheben|Frontheben mit Widerstandsband|widerstandsband|isolation|a|wdh|schulter-vorne
+band-aussenrotation|Außenrotation mit Widerstandsband|widerstandsband|isolation|a|wdh|schulter-hinten
+trx-y-heben|TRX Y-Heben|trx|isolation|f|wdh|schulter-seite,nacken-trapez
+pike-liegestuetz|Pike-Liegestütz|koerpergewicht|druecken-vertikal|f|wdh|schulter-vorne
+pike-liegestuetz-erhoeht|Pike-Liegestütz mit erhöhten Füßen|koerpergewicht|druecken-vertikal|f|wdh|schulter-vorne
+handstand-liegestuetz|Handstand-Liegestütz an der Wand|wand|druecken-vertikal|p|wdh|schulter-vorne
+handstand-wand|Handstand an der Wand (halten)|wand|druecken-vertikal|f|zeit|schulter-vorne
+ytw-heben|Y-T-W-Heben in Bauchlage|koerpergewicht|isolation|a|wdh|schulter-hinten,oberer-ruecken
+seitheben-isometrisch-wand|Isometrisches Seitheben gegen die Wand|wand|isolation|a|zeit|schulter-seite
+scapula-liegestuetz|Scapula-Liegestütz (Liegestütz-Plus)|koerpergewicht|isolation|a|wdh|saegemuskel
+kh-shrugs|Kurzhantel-Shrugs|kurzhanteln|isolation|a|gewicht_wdh|nacken-trapez
+lh-shrugs|Langhantel-Shrugs|langhantel|isolation|a|gewicht_wdh|nacken-trapez
+band-serratus-punch|Serratus-Punch mit Widerstandsband|widerstandsband|isolation|a|wdh|saegemuskel
+kh-serratus-punch|Serratus-Punch mit Kurzhantel (Rückenlage)|kurzhanteln|isolation|a|gewicht_wdh|saegemuskel
+band-innenrotation|Innenrotation mit Widerstandsband|widerstandsband|isolation|a|wdh|schulter-vorne
+kabel-innenrotation|Innenrotation am Kabel|kabelzug|isolation|a|gewicht_wdh|schulter-vorne
+kh-scaption|Scaption (Heben in der Schulterblattebene)|kurzhanteln|isolation|a|gewicht_wdh|schulter-vorne,schulter-seite
+wand-gleiten|Wand-Gleiten mit Unterarmen (Serratus Wall Slide)|wand|isolation|a|wdh|saegemuskel
+nacken-isometrie|Isometrische Nackenkräftigung (Hand gegen Kopf)|koerpergewicht|isolation|a|zeit|nacken-trapez
+lh-schulterdruecken-sitzend|Sitzendes Langhantel-Schulterdrücken|langhantel,schraegbank,rack|druecken-vertikal|f|gewicht_wdh|schulter-vorne
+z-press|Z-Press (Langhantel, im Sitzen am Boden)|langhantel,rack|druecken-vertikal|p|gewicht_wdh|schulter-vorne
+kh-push-press|Kurzhantel-Push-Press|kurzhanteln|druecken-vertikal|f|gewicht_wdh|schulter-vorne
+kb-push-press|Kettlebell-Push-Press|kettlebell|druecken-vertikal|f|gewicht_wdh|schulter-vorne
+kb-bottoms-up-press|Bottoms-up-Kettlebell-Drücken|kettlebell|druecken-vertikal|f|gewicht_wdh|schulter-vorne
+landmine-press-kniend|Halbkniende Landmine-Press|landmine,langhantel|druecken-vertikal|a|gewicht_wdh|schulter-vorne
+landmine-seitheben|Landmine-Seitheben|landmine,langhantel|isolation|f|gewicht_wdh|schulter-seite
+kh-seitheben-sitzend|Sitzendes Seitheben|kurzhanteln,hantelbank|isolation|a|gewicht_wdh|schulter-seite
+kh-seitheben-schraeg-liegend|Seitheben seitlich auf der Schrägbank liegend|kurzhanteln,schraegbank|isolation|f|gewicht_wdh|schulter-seite
+kh-seitheben-weggelehnt|Seitheben einarmig, seitlich weggelehnt|kurzhanteln|isolation|f|gewicht_wdh|schulter-seite
+kabel-y-heben|Kabel-Y-Heben|kabelzug|isolation|f|gewicht_wdh|schulter-seite
+kh-lu-heben|Lu Raise|kurzhanteln|isolation|f|gewicht_wdh|schulter-seite,schulter-vorne
+scheiben-frontheben|Frontheben mit Hantelscheibe|hantelscheibe|isolation|a|gewicht_wdh|schulter-vorne
+kh-cuban-press|Cuban Press|kurzhanteln|isolation|f|gewicht_wdh|schulter-hinten
+band-reverse-fly|Reverse Fly mit Band (vorgebeugt)|widerstandsband|isolation|a|wdh|schulter-hinten
+band-shrugs|Shrugs mit Band|widerstandsband|isolation|a|wdh|nacken-trapez
+kabel-shrugs|Kabel-Shrugs|kabelzug|isolation|a|gewicht_wdh|nacken-trapez
+trap-bar-shrugs|Trap-Bar-Shrugs|trap-bar|isolation|a|gewicht_wdh|nacken-trapez
+mp-shrugs|Shrugs an der Multipresse|multipresse|isolation|a|gewicht_wdh|nacken-trapez
+lh-aufrechtes-rudern|Aufrechtes Rudern mit Langhantel|langhantel|ziehen-vertikal|f|gewicht_wdh|schulter-seite,nacken-trapez
+kabel-aufrechtes-rudern|Aufrechtes Rudern am Kabel|kabelzug|ziehen-vertikal|a|gewicht_wdh|schulter-seite,nacken-trapez
+band-aufrechtes-rudern|Aufrechtes Rudern mit Band|widerstandsband|ziehen-vertikal|a|wdh|schulter-seite,nacken-trapez
+trx-face-pull|TRX Face Pull|trx|ziehen-horizontal|a|wdh|schulter-hinten,oberer-ruecken
+handstand-wand-brust|Handstand mit Bauch zur Wand|wand|druecken-vertikal|f|zeit|schulter-vorne
+handstand-frei|Freier Handstand|koerpergewicht|druecken-vertikal|p|zeit|schulter-vorne
+handstand-liegestuetz-frei|Freistehender Handstand-Liegestütz|koerpergewicht|druecken-vertikal|p|wdh|schulter-vorne,trizeps
+planche-lean|Planche Lean|koerpergewicht|druecken-horizontal|f|zeit|schulter-vorne
+planche-gehockt|Planche gehockt (Paralletten)|paralletten|druecken-horizontal|p|zeit|schulter-vorne
+kraehe|Krähe (Crow Pose)|koerpergewicht|rumpf-stabil|f|zeit|schulter-vorne,bauch-gerade
+## bizeps
+kh-curl|Kurzhantel-Curl|kurzhanteln|isolation|a|gewicht_wdh|bizeps
+kh-curl-abwechselnd|Abwechselnder Kurzhantel-Curl|kurzhanteln|isolation|a|gewicht_wdh|bizeps
+hammercurl|Hammercurl|kurzhanteln|isolation|a|gewicht_wdh|bizeps,unterarme
+kh-curl-schraegbank|Kurzhantel-Curl auf der Schrägbank|kurzhanteln,schraegbank|isolation|f|gewicht_wdh|bizeps
+konzentrationscurl|Konzentrationscurl|kurzhanteln|isolation|a|gewicht_wdh|bizeps
+spider-curl|Spider Curl|kurzhanteln,schraegbank|isolation|f|gewicht_wdh|bizeps
+zottman-curl|Zottman-Curl|kurzhanteln|isolation|f|gewicht_wdh|bizeps,unterarme
+kh-scottcurl|Einarmiger Kurzhantel-Scottcurl|kurzhanteln,scott-bank|isolation|a|gewicht_wdh|bizeps
+sz-curl|SZ-Curl|sz-stange|isolation|a|gewicht_wdh|bizeps
+lh-curl|Langhantel-Curl|langhantel|isolation|a|gewicht_wdh|bizeps
+sz-scottcurl|Scottcurl mit SZ-Stange|sz-stange,scott-bank|isolation|a|gewicht_wdh|bizeps
+kabel-curl|Bizepscurl am Kabel (Stange)|kabelzug|isolation|a|gewicht_wdh|bizeps
+kabel-hammercurl-seil|Hammercurl am Seil|kabelzug|isolation|a|gewicht_wdh|bizeps,unterarme
+bayesian-curl|Bayesian Curl (Kabel hinter dem Körper)|kabelzug|isolation|f|gewicht_wdh|bizeps
+bizeps-maschine|Bizepscurl-Maschine|bizeps-maschine|isolation|a|gewicht_wdh|bizeps
+kb-curl|Kettlebell-Curl (beidhändig)|kettlebell|isolation|a|gewicht_wdh|bizeps
+kb-curl-einarmig|Einarmiger Kettlebell-Curl|kettlebell|isolation|a|gewicht_wdh|bizeps
+band-curl|Bizepscurl mit Widerstandsband|widerstandsband|isolation|a|wdh|bizeps
+band-hammercurl|Hammercurl mit Widerstandsband|widerstandsband|isolation|a|wdh|bizeps,unterarme
+trx-bizepscurl|TRX-Bizepscurl|trx|isolation|f|wdh|bizeps
+bizepscurl-tisch|Körpergewicht-Bizepscurl am Tisch|tisch|isolation|f|wdh|bizeps
+bizepscurl-handtuch|Handtuch-Curl gegen Beinwiderstand|handtuch|isolation|a|wdh|bizeps
+bizepscurl-selbstwiderstand|Bizepscurl mit Selbstwiderstand|koerpergewicht|isolation|a|wdh|bizeps
+lh-drag-curl|Drag Curl mit Langhantel|langhantel|isolation|f|gewicht_wdh|bizeps
+kabel-curl-einarmig|Einarmiger Kabelcurl|kabelzug|isolation|a|gewicht_wdh|bizeps
+kabel-curl-ueberkopf|Überkopf-Kabelcurl|kabelzug|isolation|f|gewicht_wdh|bizeps
+kabel-scottcurl|Kabel-Scottcurl|kabelzug,scott-bank|isolation|a|gewicht_wdh|bizeps
+kh-hammercurl-kreuz|Hammercurl über den Körper|kurzhanteln|isolation|a|gewicht_wdh|bizeps,unterarme
+kh-scottcurl-schraegbank|Scottcurl über die Schrägbanklehne|kurzhanteln,schraegbank|isolation|a|gewicht_wdh|bizeps
+ringe-bizepscurl|Bizepscurl an Ringen|ringe|isolation|f|wdh|bizeps
+## trizeps
+liegestuetz-diamant|Diamant-Liegestütz|koerpergewicht|druecken-horizontal|f|koerpergewicht_plus|trizeps
+trizeps-strecken-koerpergewicht|Trizepsstrecken mit Körpergewicht (Hände auf Bank/Tisch)|koerpergewicht|isolation|f|wdh|trizeps
+dips-boden|Boden-Dips|koerpergewicht|druecken-horizontal|a|wdh|trizeps
+dips-bank|Bankdips|hantelbank|druecken-horizontal|a|koerpergewicht_plus|trizeps
+dips-trizeps|Dips (Trizeps-Fokus, aufrecht)|dip-station|druecken-horizontal|f|koerpergewicht_plus|trizeps
+kh-kickback|Kurzhantel-Kickback|kurzhanteln|isolation|a|gewicht_wdh|trizeps
+kh-trizeps-ueberkopf|Kurzhantel-Trizepsdrücken über Kopf (beidhändig)|kurzhanteln|isolation|a|gewicht_wdh|trizeps
+kh-trizeps-ueberkopf-einarmig|Einarmiges Kurzhantel-Trizepsdrücken über Kopf|kurzhanteln|isolation|a|gewicht_wdh|trizeps
+kh-french-press|French Press mit Kurzhanteln (liegend)|kurzhanteln,hantelbank|isolation|a|gewicht_wdh|trizeps
+kh-bankdruecken-eng|Enges Kurzhantel-Bankdrücken|kurzhanteln,hantelbank|druecken-horizontal|a|gewicht_wdh|trizeps
+tate-press|Tate Press|kurzhanteln,hantelbank|isolation|p|gewicht_wdh|trizeps
+kb-trizeps-ueberkopf|Kettlebell-Trizepsdrücken über Kopf|kettlebell|isolation|a|gewicht_wdh|trizeps
+sz-french-press|French Press mit SZ-Stange (liegend)|sz-stange,hantelbank|isolation|f|gewicht_wdh|trizeps
+sz-trizeps-ueberkopf|SZ-Trizepsdrücken über Kopf|sz-stange|isolation|f|gewicht_wdh|trizeps
+lh-bankdruecken-eng|Enges Bankdrücken (Langhantel)|langhantel,hantelbank,rack|druecken-horizontal|f|gewicht_wdh|trizeps
+kabel-trizeps-stange|Trizepsdrücken am Kabel (Stange)|kabelzug|isolation|a|gewicht_wdh|trizeps
+kabel-trizeps-seil|Trizepsdrücken am Seil|kabelzug|isolation|a|gewicht_wdh|trizeps
+kabel-trizeps-einarmig|Einarmiges Trizepsdrücken am Kabel|kabelzug|isolation|a|gewicht_wdh|trizeps
+kabel-trizeps-ueberkopf|Trizepsdrücken über Kopf am Kabel (Seil)|kabelzug|isolation|a|gewicht_wdh|trizeps
+trizeps-maschine|Trizepsmaschine|trizeps-maschine|isolation|a|gewicht_wdh|trizeps
+band-trizepsdruecken|Trizepsdrücken mit Widerstandsband|widerstandsband|isolation|a|wdh|trizeps
+band-trizeps-ueberkopf|Trizepsstrecken über Kopf mit Band|widerstandsband|isolation|a|wdh|trizeps
+trx-trizepsstrecken|TRX-Trizepsstrecken|trx|isolation|f|wdh|trizeps
+kabel-kickback|Trizeps-Kickback am Kabel|kabelzug|isolation|a|gewicht_wdh|trizeps
+lh-french-press|Langhantel-Skullcrusher|langhantel,hantelbank|isolation|f|gewicht_wdh|trizeps
+jm-press|JM Press|langhantel,hantelbank,rack|druecken-horizontal|p|gewicht_wdh|trizeps
+kabel-trizeps-kreuz|Trizepsstrecken über Kreuz am Kabel|kabelzug|isolation|f|gewicht_wdh|trizeps
+kabel-trizeps-untergriff|Trizepsdrücken im Untergriff|kabelzug|isolation|a|gewicht_wdh|trizeps
+dips-maschine|Dip-Maschine sitzend|dip-maschine|druecken-horizontal|a|gewicht_wdh|trizeps
+mp-bankdruecken-eng|Enges Bankdrücken an der Multipresse|multipresse,hantelbank|druecken-horizontal|a|gewicht_wdh|trizeps
+band-trizeps-kickback|Trizeps-Kickback mit Band|widerstandsband|isolation|a|wdh|trizeps
+dips-stuetz-halten|Stütz halten am Barren|dip-station|druecken-horizontal|a|zeit|trizeps
+dips-negativ|Negativ-Dips|dip-station|druecken-horizontal|a|wdh|trizeps,brust
+ringe-stuetz|Stütz an Ringen|ringe|druecken-horizontal|f|zeit|trizeps
+## unterarme
+kh-handgelenk-curl|Handgelenk-Curl mit Kurzhanteln|kurzhanteln|isolation|a|gewicht_wdh|unterarme
+kh-handgelenk-strecken|Reverse Handgelenk-Curl mit Kurzhanteln|kurzhanteln|isolation|a|gewicht_wdh|unterarme
+lh-handgelenk-curl|Handgelenk-Curl mit Langhantel|langhantel,hantelbank|isolation|a|gewicht_wdh|unterarme
+kh-reverse-curl|Reverse Curl mit Kurzhanteln (Obergriff)|kurzhanteln|isolation|a|gewicht_wdh|unterarme,bizeps
+sz-reverse-curl|Reverse Curl mit SZ-Stange|sz-stange|isolation|a|gewicht_wdh|unterarme,bizeps
+band-handgelenk-curl|Handgelenk-Curl mit Widerstandsband|widerstandsband|isolation|a|wdh|unterarme
+band-fingerstrecken|Fingerstrecken gegen Gummiband|widerstandsband|isolation|a|wdh|unterarme
+dead-hang|Passives Hängen (Dead Hang)|klimmzugstange|isolation|a|zeit|unterarme
+handtuch-haengen|Hängen am Handtuch|klimmzugstange,handtuch|isolation|f|zeit|unterarme
+unterarmroller|Unterarmroller (Auf- und Abrollen)|unterarmroller|isolation|a|gewicht_wdh|unterarme
+kb-bottoms-up-halten|Kettlebell Bottoms-Up halten|kettlebell|isolation|f|zeit_gewicht|unterarme
+hantelscheibe-pinch|Hantelscheiben-Pinch halten|hantelscheibe|isolation|a|zeit_gewicht|unterarme
+handtrainer|Handtrainer drücken (Gripper)|handtrainer|isolation|a|wdh|unterarme
+handtuch-auswringen|Handtuch auswringen|handtuch|isolation|a|wdh|unterarme
+faustschluss|Faustschluss-Training (schnell öffnen und schließen)|koerpergewicht|isolation|a|wdh|unterarme
+fingerliegestuetz|Fingerspitzen-Liegestütz|koerpergewicht|druecken-horizontal|p|wdh|unterarme,brust
+isometrischer-handgriff|Isometrischer Handgriff (Blutdrucktraining)|handtrainer|isolation|a|zeit|unterarme
+kh-unterarm-rotation|Unterarmdrehung mit Kurzhantel (Pronation/Supination)|kurzhanteln|isolation|a|gewicht_wdh|unterarme
+lh-handgelenk-curl-ruecken|Handgelenkcurl hinter dem Rücken|langhantel,rack|isolation|a|gewicht_wdh|unterarme
+lh-handgelenk-strecken|Handgelenkstrecken mit Langhantel|langhantel,hantelbank|isolation|a|gewicht_wdh|unterarme
+lh-reverse-curl|Reverse Curl mit Langhantel|langhantel|isolation|a|gewicht_wdh|unterarme,bizeps
+## bauch
+plank|Unterarmstütz (Plank)|koerpergewicht|rumpf-stabil|a|zeit|bauch-gerade
+plank-hoch|Hoher Stütz (High Plank)|koerpergewicht|rumpf-stabil|a|zeit|bauch-gerade
+plank-schultertippen|Plank mit Schultertippen|koerpergewicht|rumpf-stabil|f|wdh|bauch-gerade,bauch-seitlich
+seitstuetz|Seitstütz|koerpergewicht|rumpf-stabil|a|zeit|bauch-seitlich
+seitstuetz-knie|Seitstütz auf den Knien|koerpergewicht|rumpf-stabil|a|zeit|bauch-seitlich
+seitstuetz-hueftheben|Seitstütz mit Hüftheben|koerpergewicht|rumpf-stabil|f|wdh|bauch-seitlich
+crunch|Crunch|koerpergewicht|rumpf-beuge|a|wdh|bauch-gerade
+crunch-gewicht|Crunch mit Zusatzgewicht|kurzhanteln|rumpf-beuge|a|gewicht_wdh|bauch-gerade
+crunch-reverse|Reverse Crunch|koerpergewicht|rumpf-beuge|a|wdh|bauch-gerade
+fahrrad-crunch|Fahrrad-Crunch|koerpergewicht|rumpf-rotation|a|wdh|bauch-seitlich,bauch-gerade
+fersentippen|Fersentippen (seitlicher Crunch)|koerpergewicht|rumpf-beuge|a|wdh|bauch-seitlich
+sit-up|Sit-up|koerpergewicht|rumpf-beuge|a|wdh|bauch-gerade
+v-up|V-Up (Klappmesser)|koerpergewicht|rumpf-beuge|p|wdh|bauch-gerade
+hollow-hold|Hollow Hold|koerpergewicht|rumpf-stabil|f|zeit|bauch-gerade
+dead-bug|Dead Bug|koerpergewicht|rumpf-stabil|a|wdh|bauch-gerade
+bird-dog|Bird Dog (Vierfüßlerstand)|koerpergewicht|rumpf-stabil|a|wdh|unterer-ruecken,bauch-gerade
+beinheben-liegend|Beinheben im Liegen|koerpergewicht|rumpf-beuge|a|wdh|bauch-gerade,hueftbeuger
+flutter-kicks|Flutter Kicks|koerpergewicht|rumpf-stabil|a|zeit|bauch-gerade,hueftbeuger
+russian-twist|Russian Twist|koerpergewicht|rumpf-rotation|a|wdh|bauch-seitlich
+russian-twist-gewicht|Russian Twist mit Gewicht|kurzhanteln|rumpf-rotation|f|gewicht_wdh|bauch-seitlich
+scheibenwischer-liegend|Liegende Scheibenwischer|koerpergewicht|rumpf-rotation|f|wdh|bauch-seitlich
+stomach-vacuum|Bauchnabel einziehen (Vakuum)|koerpergewicht|rumpf-stabil|a|zeit|bauch-gerade
+knieheben-haengend|Hängendes Knieheben|klimmzugstange|rumpf-beuge|f|wdh|bauch-gerade,hueftbeuger
+beinheben-haengend|Hängendes Beinheben|klimmzugstange|rumpf-beuge|p|wdh|bauch-gerade,hueftbeuger
+toes-to-bar|Toes to Bar|klimmzugstange|rumpf-beuge|p|wdh|bauch-gerade,hueftbeuger
+knieheben-dip-station|Knieheben an der Dip-Station (Captain's Chair)|dip-station|rumpf-beuge|a|wdh|bauch-gerade,hueftbeuger
+l-sitz|L-Sitz|dip-station|rumpf-stabil|p|zeit|bauch-gerade,hueftbeuger
+dragon-flag|Dragon Flag|hantelbank|rumpf-stabil|p|wdh|bauch-gerade
+ab-roller-kniend|Ab-Roller (kniend)|ab-roller|rumpf-stabil|f|wdh|bauch-gerade
+ab-roller-stehend|Ab-Roller im Stand|ab-roller|rumpf-stabil|p|wdh|bauch-gerade
+ball-rollout|Rollout auf dem Gymnastikball|gymnastikball|rumpf-stabil|a|wdh|bauch-gerade
+ball-crunch|Crunch auf dem Gymnastikball|gymnastikball|rumpf-beuge|a|wdh|bauch-gerade
+ball-klappmesser|Klappmesser auf dem Gymnastikball (Jackknife)|gymnastikball|rumpf-beuge|f|wdh|bauch-gerade,hueftbeuger
+slider-knieanzug|Knieanzug mit Sliders im Stütz|sliders|rumpf-beuge|f|wdh|bauch-gerade,hueftbeuger
+kabel-crunch|Kabel-Crunch (kniend)|kabelzug|rumpf-beuge|a|gewicht_wdh|bauch-gerade
+bauchmaschine|Bauchmaschine (Crunch)|bauchmaschine|rumpf-beuge|a|gewicht_wdh|bauch-gerade
+pallof-press|Pallof Press (Kabel)|kabelzug|rumpf-stabil|a|gewicht_wdh|bauch-seitlich
+pallof-press-band|Pallof Press mit Widerstandsband|widerstandsband|rumpf-stabil|a|wdh|bauch-seitlich
+holzhacker-kabel|Holzhacker am Kabel|kabelzug|rumpf-rotation|a|gewicht_wdh|bauch-seitlich
+holzhacker-band|Holzhacker mit Widerstandsband|widerstandsband|rumpf-rotation|a|wdh|bauch-seitlich
+kh-seitbeugen|Seitbeugen mit Kurzhantel|kurzhanteln|rumpf-beuge|a|gewicht_wdh|bauch-seitlich
+kb-windmill|Kettlebell-Windmill|kettlebell|rumpf-rotation|f|gewicht_wdh|bauch-seitlich
+rotationsmaschine|Rotationsmaschine (Rumpfdrehung)|rotationsmaschine|rumpf-rotation|a|gewicht_wdh|bauch-seitlich
+landmine-rotation|Landmine-Rotation|landmine,langhantel|rumpf-rotation|f|gewicht_wdh|bauch-seitlich
+mcgill-curl-up|McGill Curl-up|koerpergewicht|rumpf-stabil|a|zeit|bauch-gerade
+zwerchfellatmung|Zwerchfellatmung (90/90-Rückenlage)|koerpergewicht|rumpf-stabil|a|zeit|bauch-gerade
+beckenboden-training|Beckenboden anspannen (Kegel)|koerpergewicht|rumpf-stabil|a|zeit|beckenboden
+plank-rueckwaerts|Umgekehrter Stütz (Reverse Plank)|koerpergewicht|rumpf-stabil|f|zeit|gesaess,unterer-ruecken
+crunch-negativbank|Crunch auf der Negativbank|negativbank|rumpf-beuge|a|koerpergewicht_plus|bauch-gerade
+sit-up-negativbank|Sit-up auf der Negativbank|negativbank|rumpf-beuge|f|koerpergewicht_plus|bauch-gerade,hueftbeuger
+scheibenwischer-haengend|Hängende Scheibenwischer|klimmzugstange|rumpf-rotation|p|wdh|bauch-seitlich,bauch-gerade
+hollow-rock|Hollow Rock|koerpergewicht|rumpf-stabil|f|wdh|bauch-gerade
+hollow-hold-gehockt|Hollow Hold gehockt|koerpergewicht|rumpf-stabil|a|zeit|bauch-gerade
+l-sitz-gehockt|L-Sitz gehockt|dip-station|rumpf-stabil|f|zeit|bauch-gerade,hueftbeuger
+l-sitz-paralletten|L-Sitz an Paralletten|paralletten|rumpf-stabil|p|zeit|bauch-gerade,hueftbeuger
+dragon-flag-negativ|Negativer Dragon Flag|hantelbank|rumpf-stabil|f|wdh|bauch-gerade
+body-saw|Body Saw (Sliders)|sliders|rumpf-stabil|f|wdh|bauch-gerade
+stir-the-pot|Stir the Pot (Gymnastikball)|gymnastikball|rumpf-stabil|f|wdh|bauch-gerade,bauch-seitlich
+plank-rkc|RKC-Plank (maximale Spannung)|koerpergewicht|rumpf-stabil|f|zeit|bauch-gerade
+plank-gewicht|Plank mit Zusatzgewicht|hantelscheibe|rumpf-stabil|f|zeit_gewicht|bauch-gerade
+seitstuetz-rotation|Seitstütz mit Rotation|koerpergewicht|rumpf-rotation|f|wdh|bauch-seitlich
+scheren-kicks|Scherenkicks|koerpergewicht|rumpf-stabil|a|zeit|bauch-gerade,hueftbeuger
+crunch-schraeg|Seitlicher Crunch|koerpergewicht|rumpf-rotation|a|wdh|bauch-seitlich
+crunch-zehen-tippen|Crunch mit Zehen-Tippen|koerpergewicht|rumpf-beuge|a|wdh|bauch-gerade
+tuck-up|Tuck-up (gehockter V-Up)|koerpergewicht|rumpf-beuge|a|wdh|bauch-gerade,hueftbeuger
+holzhacker-kabel-tief-hoch|Holzhacker von unten nach oben (Kabel)|kabelzug|rumpf-rotation|a|gewicht_wdh|bauch-seitlich
+kh-holzhacker|Holzhacker mit Kurzhantel|kurzhanteln|rumpf-rotation|a|gewicht_wdh|bauch-seitlich
+band-crunch-kniend|Kniender Crunch mit Band (Türanker)|widerstandsband,tueranker|rumpf-beuge|a|wdh|bauch-gerade
+trx-knieanzug|Knieanzug im Schlingentrainer|trx|rumpf-beuge|f|wdh|bauch-gerade,hueftbeuger
+trx-pike|Pike im Schlingentrainer|trx|rumpf-beuge|p|wdh|bauch-gerade,hueftbeuger
+kb-around-the-world|Kettlebell um den Körper (Around the World)|kettlebell|rumpf-stabil|a|gewicht_wdh|bauch-seitlich,unterarme
+medizinball-rotationswurf|Rotationswurf an die Wand (Medizinball)|medizinball,wand|rumpf-rotation|f|gewicht_wdh|bauch-seitlich
+pallof-press-isometrisch-band|Pallof-Halten mit Band|widerstandsband,tueranker|rumpf-stabil|a|zeit|bauch-seitlich
+## beine
+sitz-steh|Aufstehen vom Stuhl (Sit-to-Stand)|stuhl|kniebeuge|a|wdh|quadrizeps,gesaess
+box-kniebeuge-kh|Box-Kniebeuge mit Kurzhantel (Goblet auf Bank)|kurzhanteln,hantelbank|kniebeuge|a|gewicht_wdh|quadrizeps,gesaess
+kniebeuge|Kniebeuge (Körpergewicht)|koerpergewicht|kniebeuge|a|wdh|quadrizeps,gesaess
+sumo-kniebeuge|Sumo-Kniebeuge (Körpergewicht)|koerpergewicht|kniebeuge|a|wdh|quadrizeps,adduktoren,gesaess
+goblet-squat|Goblet Squat (Kurzhantel)|kurzhanteln|kniebeuge|a|gewicht_wdh|quadrizeps,gesaess
+kb-goblet-squat|Goblet Squat mit Kettlebell|kettlebell|kniebeuge|a|gewicht_wdh|quadrizeps,gesaess
+lh-kniebeuge|Kniebeuge (Langhantel)|langhantel,rack|kniebeuge|f|gewicht_wdh|quadrizeps,gesaess
+lh-box-kniebeuge|Box-Kniebeuge mit Langhantel|langhantel,rack,hantelbank|kniebeuge|f|gewicht_wdh|quadrizeps,gesaess
+frontkniebeuge|Frontkniebeuge (Langhantel)|langhantel,rack|kniebeuge|p|gewicht_wdh|quadrizeps
+mp-kniebeuge|Kniebeuge an der Multipresse|multipresse|kniebeuge|a|gewicht_wdh|quadrizeps,gesaess
+hackenschmidt|Hackenschmidt-Kniebeuge (Maschine)|hackenschmidt-maschine|kniebeuge|a|gewicht_wdh|quadrizeps
+beinpresse|Beinpresse|beinpresse|kniebeuge|a|gewicht_wdh|quadrizeps,gesaess
+beinpresse-fuesse-hoch|Beinpresse mit hoher Fußposition (begrenzter Bewegungsumfang)|beinpresse|hueftbeuge|a|gewicht_wdh|gesaess,beinbeuger
+beinpresse-einbeinig|Einbeinige Beinpresse|beinpresse|kniebeuge|f|gewicht_wdh|quadrizeps,gesaess
+wandsitz|Wandsitzen (Wall Sit)|wand|kniebeuge|a|zeit|quadrizeps
+spanish-squat|Spanish Squat mit Band|widerstandsband|kniebeuge|f|zeit|quadrizeps
+box-kniebeuge-einbeinig|Einbeinige Box-Kniebeuge|koerpergewicht|kniebeuge|f|wdh|quadrizeps,gesaess
+pistol-squat|Pistol Squat (einbeinige Kniebeuge)|koerpergewicht|kniebeuge|p|wdh|quadrizeps,gesaess
+sissy-squat|Sissy Squat|koerpergewicht|kniebeuge|p|wdh|quadrizeps
+kosaken-kniebeuge|Kosaken-Kniebeuge|koerpergewicht|ausfallschritt|f|wdh|quadrizeps,adduktoren,gesaess
+sprungkniebeuge|Sprungkniebeuge|koerpergewicht|kniebeuge|f|wdh|quadrizeps,gesaess
+box-jumps|Box Jumps|step-box|kniebeuge|f|wdh|quadrizeps,gesaess
+ausfallschritt|Ausfallschritt vorwärts|koerpergewicht|ausfallschritt|a|wdh|quadrizeps,gesaess
+ausfallschritt-rueckwaerts|Ausfallschritt rückwärts|koerpergewicht|ausfallschritt|a|wdh|quadrizeps,gesaess
+kh-ausfallschritt-rueckwaerts|Ausfallschritt rückwärts mit Kurzhanteln|kurzhanteln|ausfallschritt|f|gewicht_wdh|quadrizeps,gesaess
+kh-ausfallschritt-gehend|Ausfallschritte im Gehen mit Kurzhanteln|kurzhanteln|ausfallschritt|f|gewicht_wdh|quadrizeps,gesaess
+split-squat|Split Squat (statischer Ausfallschritt)|koerpergewicht|ausfallschritt|a|wdh|quadrizeps,gesaess
+kh-split-squat|Split Squat mit Kurzhanteln|kurzhanteln|ausfallschritt|a|gewicht_wdh|quadrizeps,gesaess
+bulgarian-split-squat|Bulgarischer Split Squat|hantelbank|ausfallschritt|f|wdh|quadrizeps,gesaess
+kh-bulgarian-split-squat|Bulgarischer Split Squat mit Kurzhanteln|kurzhanteln,hantelbank|ausfallschritt|f|gewicht_wdh|quadrizeps,gesaess
+seitlicher-ausfallschritt|Seitlicher Ausfallschritt|koerpergewicht|ausfallschritt|f|wdh|quadrizeps,adduktoren,gesaess
+step-up|Step-up (Aufsteigen auf eine Box)|step-box|ausfallschritt|a|wdh|quadrizeps,gesaess
+kh-step-up|Step-up mit Kurzhanteln|kurzhanteln,step-box|ausfallschritt|f|gewicht_wdh|quadrizeps,gesaess
+beinstrecker|Beinstrecker (Maschine)|beinstrecker-maschine|isolation|a|gewicht_wdh|quadrizeps
+terminal-knee-extension|Terminale Knieextension mit Band (TKE)|widerstandsband|isolation|a|wdh|quadrizeps
+quadrizeps-anspannen|Quadrizeps anspannen im Sitzen (Quad Set)|koerpergewicht|isolation|a|zeit|quadrizeps
+beinheben-gestreckt|Gestrecktes Beinheben im Liegen|koerpergewicht|isolation|a|wdh|quadrizeps,hueftbeuger
+lh-rdl|Rumänisches Kreuzheben (Langhantel)|langhantel|hueftbeuge|f|gewicht_wdh|beinbeuger,gesaess
+kh-rdl|Rumänisches Kreuzheben mit Kurzhanteln|kurzhanteln|hueftbeuge|a|gewicht_wdh|beinbeuger,gesaess
+kb-rdl|Rumänisches Kreuzheben mit Kettlebell|kettlebell|hueftbeuge|a|gewicht_wdh|beinbeuger,gesaess
+band-rdl|Rumänisches Kreuzheben mit Widerstandsband|widerstandsband|hueftbeuge|a|wdh|beinbeuger,gesaess
+rdl-einbeinig|Einbeiniges Kreuzheben (Körpergewicht)|koerpergewicht|hueftbeuge|a|wdh|beinbeuger,gesaess
+kh-rdl-einbeinig|Einbeiniges Kreuzheben mit Kurzhantel|kurzhanteln|hueftbeuge|f|gewicht_wdh|beinbeuger,gesaess
+good-morning|Good Morning (Körpergewicht)|koerpergewicht|hueftbeuge|a|wdh|beinbeuger,unterer-ruecken
+lh-good-morning|Good Morning (Langhantel)|langhantel,rack|hueftbeuge|f|gewicht_wdh|beinbeuger,unterer-ruecken
+beinbeuger-liegend|Beinbeuger liegend (Maschine)|beinbeuger-maschine|isolation|a|gewicht_wdh|beinbeuger
+beinbeuger-sitzend|Beinbeuger sitzend (Maschine)|beinbeuger-maschine|isolation|a|gewicht_wdh|beinbeuger
+beinbeuger-stehend|Beinbeuger stehend einbeinig (Maschine)|beinbeuger-maschine|isolation|a|gewicht_wdh|beinbeuger
+kh-beinbeuger|Beinbeuger mit Kurzhantel (Bauchlage auf der Bank)|kurzhanteln,hantelbank|isolation|f|gewicht_wdh|beinbeuger
+band-beinbeuger|Beinbeuger mit Widerstandsband (Bauchlage)|widerstandsband|isolation|a|wdh|beinbeuger
+ball-beinbeuger|Beinbeuger auf dem Gymnastikball|gymnastikball|hueftbeuge|f|wdh|beinbeuger,gesaess
+slider-beinbeuger|Beinbeuger mit Sliders|sliders|hueftbeuge|f|wdh|beinbeuger,gesaess
+handtuch-beinbeuger|Beinbeuger mit Handtuch auf glattem Boden|handtuch|hueftbeuge|f|wdh|beinbeuger,gesaess
+nordic-curl|Nordic Curl (Nordic Hamstring Curl)|koerpergewicht|isolation|p|wdh|beinbeuger
+adduktoren-maschine|Adduktoren-Maschine|adduktoren-maschine|isolation|a|gewicht_wdh|adduktoren
+kabel-adduktion|Adduktion am Kabel (stehend)|kabelzug|isolation|a|gewicht_wdh|adduktoren
+copenhagen-plank|Copenhagen Plank (Adduktoren-Seitstütz)|hantelbank|rumpf-stabil|f|zeit|adduktoren
+adduktion-seitlage|Adduktion in Seitenlage (unteres Bein heben)|koerpergewicht|isolation|a|wdh|adduktoren
+ball-adduktion|Ball zwischen den Knien zusammendrücken|gymnastikball|isolation|a|zeit|adduktoren
+trap-bar-kreuzheben|Trap-Bar-Kreuzheben|trap-bar|hueftbeuge|a|gewicht_wdh|gesaess,quadrizeps,beinbeuger
+mini-kniebeuge|Mini-Kniebeuge (Viertelbeuge)|koerpergewicht|kniebeuge|a|koerpergewicht_plus|quadrizeps
+step-down-seitlich|Seitlicher Step-down (langsam absenken)|treppe|kniebeuge|a|wdh|quadrizeps,gesaess-seite
+reverse-nordic|Reverse Nordic|koerpergewicht|isolation|f|wdh|quadrizeps
+einbeinstand|Einbeinstand|koerpergewicht|balance|a|zeit|gesaess-seite
+einbeinstand-instabil|Einbeinstand auf instabiler Unterlage|balancekissen|balance|f|zeit|gesaess-seite,waden
+tandemgang|Tandemgang (Fuß vor Fuß)|koerpergewicht|balance|a|wdh|gesaess-seite
+y-balance|Y-Balance (Stern-Reichweite einbeinig)|koerpergewicht|balance|f|wdh|quadrizeps,gesaess-seite
+skater-sprung|Skater-Sprünge (seitlich)|koerpergewicht|sprung|f|wdh|gesaess-seite,gesaess,quadrizeps
+standweitsprung|Standweitsprung|koerpergewicht|sprung|f|wdh|gesaess,quadrizeps
+band-hueftbeugung|Hüftbeugung gegen Band im Stand|widerstandsband|isolation|a|wdh|hueftbeuger
+schlitten-ziehen-rueckwaerts|Schlitten rückwärts ziehen|schlitten|kniebeuge|a|zeit_gewicht|quadrizeps
+lh-kreuzheben-gestreckt|Kreuzheben mit gestreckten Beinen (Langhantel)|langhantel|hueftbeuge|f|gewicht_wdh|beinbeuger
+kh-kreuzheben-gestreckt|Kreuzheben mit gestreckten Beinen (Kurzhanteln)|kurzhanteln|hueftbeuge|f|gewicht_wdh|beinbeuger
+mp-rdl|Rumänisches Kreuzheben an der Multipresse|multipresse|hueftbeuge|a|gewicht_wdh|beinbeuger,gesaess
+landmine-rdl|Landmine-RDL|landmine,langhantel|hueftbeuge|a|gewicht_wdh|beinbeuger,gesaess
+kb-rdl-einbeinig|Einbeiniges Kettlebell-RDL|kettlebell|hueftbeuge|f|gewicht_wdh|beinbeuger,gesaess
+kh-rdl-b-stance|B-Stance-RDL mit Kurzhanteln|kurzhanteln|hueftbeuge|a|gewicht_wdh|beinbeuger,gesaess
+band-kreuzheben|Kreuzheben mit Band|widerstandsband|hueftbeuge|a|wdh|gesaess,beinbeuger
+band-good-morning|Good Morning mit Band|widerstandsband|hueftbeuge|a|wdh|beinbeuger
+kh-kniebeuge|Kurzhantel-Kniebeuge (Hanteln seitlich)|kurzhanteln|kniebeuge|a|gewicht_wdh|quadrizeps,gesaess
+kh-frontkniebeuge|Kurzhantel-Frontkniebeuge|kurzhanteln|kniebeuge|f|gewicht_wdh|quadrizeps,gesaess
+kb-frontkniebeuge|Doppel-Kettlebell-Frontkniebeuge|kettlebell|kniebeuge|f|gewicht_wdh|quadrizeps,gesaess
+goblet-squat-fersen-erhoeht|Goblet Squat mit erhöhten Fersen|kurzhanteln,hantelscheibe|kniebeuge|a|gewicht_wdh|quadrizeps
+lh-kniebeuge-pause|Pause-Kniebeuge (Langhantel)|langhantel,rack|kniebeuge|p|gewicht_wdh|quadrizeps,gesaess
+zercher-kniebeuge|Zercher-Kniebeuge|langhantel,rack|kniebeuge|p|gewicht_wdh|quadrizeps,gesaess
+landmine-kniebeuge|Landmine-Kniebeuge|landmine,langhantel|kniebeuge|a|gewicht_wdh|quadrizeps,gesaess
+trx-kniebeuge|Kniebeuge am Schlingentrainer (assistiert)|trx|kniebeuge|a|wdh|quadrizeps,gesaess
+trx-pistol-assistiert|Einbeinige Kniebeuge am Schlingentrainer|trx|kniebeuge|f|wdh|quadrizeps,gesaess
+trx-ausfallschritt-haengend|Ausfallschritt mit Fuß im Schlingentrainer|trx|ausfallschritt|f|wdh|quadrizeps,gesaess
+skater-kniebeuge|Skater Squat|koerpergewicht|kniebeuge|f|wdh|quadrizeps,gesaess
+shrimp-kniebeuge|Shrimp Squat|koerpergewicht|kniebeuge|p|wdh|quadrizeps,gesaess
+band-kniebeuge|Kniebeuge mit Band|widerstandsband|kniebeuge|a|wdh|quadrizeps,gesaess
+band-beinpresse-liegend|Beinpresse liegend mit Band|widerstandsband|kniebeuge|a|wdh|quadrizeps,gesaess
+band-beinstrecker-sitzend|Beinstrecker sitzend mit Band|widerstandsband,stuhl|isolation|a|wdh|quadrizeps
+band-split-squat|Split Squat mit Band|widerstandsband|ausfallschritt|a|wdh|quadrizeps,gesaess
+adduktion-band-stehend|Hüftadduktion stehend mit Band|widerstandsband,tueranker|isolation|a|wdh|adduktoren
+lh-ausfallschritt-rueckwaerts|Langhantel-Ausfallschritt rückwärts|langhantel,rack|ausfallschritt|f|gewicht_wdh|quadrizeps,gesaess
+lh-ausfallschritt-gehend|Langhantel-Ausfallschritt gehend|langhantel,rack|ausfallschritt|p|gewicht_wdh|quadrizeps,gesaess
+lh-bulgarian-split-squat|Langhantel-Bulgarian-Split-Squat|langhantel,rack,hantelbank|ausfallschritt|p|gewicht_wdh|quadrizeps,gesaess
+mp-split-squat|Split Squat an der Multipresse|multipresse|ausfallschritt|a|gewicht_wdh|quadrizeps,gesaess
+kh-ausfallschritt-vorwaerts|Kurzhantel-Ausfallschritt vorwärts|kurzhanteln|ausfallschritt|a|gewicht_wdh|quadrizeps,gesaess
+kh-ausfallschritt-seitlich|Seitlicher Ausfallschritt mit Kurzhantel|kurzhanteln|ausfallschritt|a|gewicht_wdh|adduktoren,quadrizeps,gesaess
+kb-ausfallschritt-rueckwaerts|Goblet-Ausfallschritt rückwärts (Kettlebell)|kettlebell|ausfallschritt|a|gewicht_wdh|quadrizeps,gesaess
+landmine-ausfallschritt-rueckwaerts|Landmine-Ausfallschritt rückwärts|landmine,langhantel|ausfallschritt|a|gewicht_wdh|quadrizeps,gesaess
+kh-sumo-kniebeuge|Sumo-Kniebeuge mit Kurzhantel|kurzhanteln|kniebeuge|a|gewicht_wdh|adduktoren,quadrizeps,gesaess
+step-up-seitlich|Seitlicher Step-Up|step-box|ausfallschritt|a|wdh|quadrizeps,gesaess-seite
+step-down|Step-Down (exzentrisch von der Stufe)|step-box|ausfallschritt|a|wdh|quadrizeps
+beinstrecker-einbeinig|Einbeiniger Beinstrecker|beinstrecker-maschine|isolation|a|gewicht_wdh|quadrizeps
+beinbeuger-kabel-stehend|Stehender Beinbeuger am Kabel|kabelzug|isolation|a|gewicht_wdh|beinbeuger
+glute-ham-raise|Glute-Ham-Raise|ghd|hueftbeuge|p|koerpergewicht_plus|beinbeuger,gesaess
+trx-beinbeuger|Beinbeuger im Schlingentrainer|trx|hueftbeuge|f|wdh|beinbeuger
+hackenschmidt-reverse|Umgekehrte Hackenschmidt-Kniebeuge|hackenschmidt-maschine|kniebeuge|a|gewicht_wdh|gesaess,quadrizeps
+pendel-kniebeuge|Pendel-Kniebeuge|pendel-kniebeuge-maschine|kniebeuge|a|gewicht_wdh|quadrizeps
+beinpresse-horizontal|Horizontale Beinpresse (sitzend)|beinpresse|kniebeuge|a|gewicht_wdh|quadrizeps,gesaess
+ausfallschritt-sprung|Ausfallschritt-Sprünge|koerpergewicht|ausfallschritt|f|wdh|quadrizeps,gesaess
+hocksprung|Hocksprung|koerpergewicht|kniebeuge|p|wdh|quadrizeps,gesaess
+copenhagen-plank-kurz|Copenhagen Plank mit kurzem Hebel (Knie auf Bank)|hantelbank|rumpf-stabil|a|zeit|adduktoren
+## gesaess
+glute-bridge|Glute Bridge (Beckenheben am Boden)|koerpergewicht|hueftbeuge|a|wdh|gesaess
+glute-bridge-einbeinig|Einbeinige Glute Bridge|koerpergewicht|hueftbeuge|a|wdh|gesaess
+glute-bridge-marsch|Glute Bridge mit Marschieren|koerpergewicht|hueftbeuge|f|wdh|gesaess
+glute-bridge-kh|Glute Bridge mit Kurzhantel|kurzhanteln|hueftbeuge|a|gewicht_wdh|gesaess
+glute-bridge-miniband|Glute Bridge mit Miniband|miniband|hueftbeuge|a|wdh|gesaess,gesaess-seite
+frog-pumps|Frog Pumps|koerpergewicht|hueftbeuge|a|wdh|gesaess
+lh-hip-thrust|Hip Thrust (Langhantel)|langhantel,hantelbank|hueftbeuge|f|gewicht_wdh|gesaess
+kh-hip-thrust|Hip Thrust mit Kurzhantel|kurzhanteln,hantelbank|hueftbeuge|a|gewicht_wdh|gesaess
+hip-thrust-einbeinig|Einbeiniger Hip Thrust (Schultern auf der Bank)|hantelbank|hueftbeuge|f|koerpergewicht_plus|gesaess
+mp-hip-thrust|Hip Thrust an der Multipresse|multipresse,hantelbank|hueftbeuge|a|gewicht_wdh|gesaess
+glute-maschine|Hip-Thrust-Maschine (Glute Drive)|glute-maschine|hueftbeuge|a|gewicht_wdh|gesaess
+glute-kickback-maschine|Gesäß-Kickback an der Maschine|glute-maschine|isolation|a|gewicht_wdh|gesaess
+kabel-gesaess-kickback|Gesäß-Kickback am Kabel|kabelzug|isolation|a|gewicht_wdh|gesaess
+band-kickback|Gesäß-Kickback mit Widerstandsband (stehend)|widerstandsband|isolation|a|wdh|gesaess
+kickback-stehend|Gesäß-Kickback im Stand (Körpergewicht)|koerpergewicht|isolation|a|wdh|gesaess
+eselstritt|Eselstritt (Vierfüßlerstand)|koerpergewicht|isolation|a|wdh|gesaess
+fire-hydrant|Fire Hydrant (Vierfüßlerstand)|koerpergewicht|isolation|a|wdh|gesaess-seite
+kabel-pull-through|Cable Pull-Through|kabelzug|hueftbeuge|a|gewicht_wdh|gesaess,beinbeuger
+band-pull-through|Pull-Through mit Widerstandsband|widerstandsband|hueftbeuge|a|wdh|gesaess,beinbeuger
+kb-swing|Kettlebell Swing (beidhändig)|kettlebell|hueftbeuge|f|gewicht_wdh|gesaess,beinbeuger
+kb-swing-einarmig|Einarmiger Kettlebell Swing|kettlebell|hueftbeuge|f|gewicht_wdh|gesaess,beinbeuger
+kb-sumo-kreuzheben|Sumo-Kreuzheben mit Kettlebell|kettlebell|hueftbeuge|a|gewicht_wdh|gesaess,adduktoren,quadrizeps
+kh-sumo-kreuzheben|Sumo-Kreuzheben mit Kurzhantel|kurzhanteln|hueftbeuge|a|gewicht_wdh|gesaess,adduktoren,quadrizeps
+lh-sumo-kreuzheben|Sumo-Kreuzheben (Langhantel)|langhantel|hueftbeuge|f|gewicht_wdh|gesaess,adduktoren,quadrizeps
+reverse-hyperextension|Reverse Hyperextension (auf der Bank)|hantelbank|hueftbeuge|f|wdh|gesaess
+clamshell|Clamshell (Muschel)|koerpergewicht|isolation|a|wdh|gesaess-seite
+clamshell-miniband|Clamshell mit Miniband|miniband|isolation|a|wdh|gesaess-seite
+seitliches-beinheben|Seitliches Beinheben in Seitenlage|koerpergewicht|isolation|a|wdh|gesaess-seite
+stehende-abduktion|Abduktion im Stand|koerpergewicht|isolation|a|wdh|gesaess-seite
+abduktoren-maschine|Abduktoren-Maschine|abduktoren-maschine|isolation|a|gewicht_wdh|gesaess-seite
+kabel-abduktion|Abduktion am Kabel (stehend)|kabelzug|isolation|a|gewicht_wdh|gesaess-seite
+miniband-seitgehen|Seitgehen mit Miniband|miniband|isolation|a|wdh|gesaess-seite
+monster-walk|Monster Walk mit Miniband|miniband|isolation|a|wdh|gesaess-seite
+beinheben-bauchlage|Beinheben in Bauchlage|koerpergewicht|isolation|a|wdh|gesaess
+curtsy-lunge|Knicks-Ausfallschritt (Curtsy Lunge)|koerpergewicht|ausfallschritt|f|wdh|gesaess,gesaess-seite,quadrizeps
+kb-kreuzheben|Kettlebell-Kreuzheben|kettlebell|hueftbeuge|a|gewicht_wdh|gesaess,beinbeuger
+kh-kreuzheben|Kurzhantel-Kreuzheben|kurzhanteln|hueftbeuge|a|gewicht_wdh|gesaess,beinbeuger
+hip-hitch|Becken anheben im Stand auf der Stufe (Hip Hitch)|treppe|isolation|a|wdh|gesaess-seite
+hip-airplane|Hip Airplane|koerpergewicht|hueftbeuge|f|wdh|gesaess,gesaess-seite
+hyperextension-45-gesaess|45°-Rückenstrecker mit Gesäßfokus|hyperextension-bank|hueftbeuge|a|koerpergewicht_plus|gesaess
+lh-glute-bridge|Langhantel-Glute-Bridge|langhantel|hueftbeuge|a|gewicht_wdh|gesaess
+hip-thrust|Hip Thrust ohne Zusatzgewicht (Schulter auf Bank)|hantelbank|hueftbeuge|a|koerpergewicht_plus|gesaess
+kh-hip-thrust-b-stance|B-Stance Hip Thrust mit Kurzhantel|kurzhanteln,hantelbank|hueftbeuge|a|gewicht_wdh|gesaess
+band-glute-bridge|Glute Bridge mit Band über der Hüfte|widerstandsband|hueftbeuge|a|wdh|gesaess
+miniband-abduktion-sitzend|Sitzende Abduktion mit Miniband|miniband|isolation|a|wdh|gesaess-seite
+miniband-fire-hydrant|Fire Hydrant mit Miniband|miniband|isolation|a|wdh|gesaess-seite
+kb-swing-amerikanisch|Amerikanischer Kettlebell-Swing|kettlebell|hueftbeuge|f|gewicht_wdh|gesaess,beinbeuger
+seitstuetz-clamshell|Seitstütz mit Clamshell|koerpergewicht|rumpf-stabil|f|wdh|gesaess-seite,bauch-seitlich
+kabel-kickback-gebeugt|Kabel-Kickback vorgebeugt (Gesäßfokus)|kabelzug|isolation|a|gewicht_wdh|gesaess
+step-up-hoch-kh|Hoher Step-Up mit Kurzhanteln (Gesäßfokus)|kurzhanteln,step-box|ausfallschritt|f|gewicht_wdh|gesaess,quadrizeps
+## waden
+wadenheben|Wadenheben stehend (Körpergewicht)|koerpergewicht|isolation|a|wdh|waden
+wadenheben-einbeinig|Einbeiniges Wadenheben|koerpergewicht|isolation|f|wdh|waden
+wadenheben-stufe|Wadenheben auf der Stufe|treppe|isolation|a|wdh|waden
+kh-wadenheben|Wadenheben mit Kurzhanteln|kurzhanteln|isolation|a|gewicht_wdh|waden
+kh-wadenheben-sitzend|Wadenheben sitzend mit Kurzhanteln|kurzhanteln,hantelbank|isolation|a|gewicht_wdh|waden
+kb-wadenheben-einbeinig|Einbeiniges Wadenheben mit Kettlebell|kettlebell|isolation|f|gewicht_wdh|waden
+band-wadendruecken|Wadendrücken mit Widerstandsband (sitzend)|widerstandsband|isolation|a|wdh|waden
+wadenmaschine-stehend|Wadenheben an der Maschine (stehend)|wadenmaschine|isolation|a|gewicht_wdh|waden
+wadenmaschine-sitzend|Wadenheben sitzend (Maschine)|wadenmaschine|isolation|a|gewicht_wdh|waden
+beinpresse-wadendruecken|Wadendrücken an der Beinpresse|beinpresse|isolation|a|gewicht_wdh|waden
+hackenschmidt-wadenheben|Wadenheben an der Hackenschmidt-Maschine|hackenschmidt-maschine|isolation|a|gewicht_wdh|waden
+tibialis-heben|Schienbeinheben an der Wand (Tibialis Raise)|wand|isolation|a|wdh|schienbein
+band-dorsalflexion|Fußheben gegen Widerstandsband (Dorsalflexion)|widerstandsband|isolation|a|wdh|schienbein
+wadenheben-exzentrisch|Exzentrisches Wadenheben an der Stufe|treppe|isolation|a|koerpergewicht_plus|waden
+band-eversion|Fuß nach außen drehen gegen Band (Eversion)|widerstandsband|isolation|a|wdh|schienbein
+band-inversion|Fuß nach innen drehen gegen Band (Inversion)|widerstandsband|isolation|a|wdh|schienbein,waden
+kurzer-fuss|Kurzer Fuß (Fußgewölbe aktivieren)|koerpergewicht|isolation|a|zeit|fussmuskeln
+pogo-spruenge|Pogo-Sprünge (aus dem Fußgelenk)|koerpergewicht|sprung|f|wdh|waden
+mp-wadenheben|Wadenheben an der Multipresse|multipresse|isolation|a|gewicht_wdh|waden
+esel-wadenheben|Donkey-Wadenheben (Maschine)|wadenmaschine|isolation|f|gewicht_wdh|waden
+kh-wadenheben-einbeinig|Einbeiniges Wadenheben mit Kurzhantel|kurzhanteln|isolation|a|gewicht_wdh|waden
+lh-wadenheben|Langhantel-Wadenheben stehend|langhantel,rack|isolation|f|gewicht_wdh|waden
+wadenheben-gebeugt|Wadenheben mit gebeugten Knien (Soleus)|wand|isolation|a|wdh|waden
+fersengang|Fersengang|koerpergewicht|isolation|a|zeit|schienbein
+zehenspitzengang|Zehenspitzengang|koerpergewicht|isolation|a|zeit|waden
+## ganzkoerper
+burpee|Burpee|koerpergewicht|cardio|f|wdh|quadrizeps,brust
+burpee-ohne-sprung|Burpee ohne Sprung (Step-Back)|koerpergewicht|cardio|a|wdh|brust,quadrizeps
+baerengang|Bärengang (Bear Crawl)|koerpergewicht|rumpf-stabil|f|zeit|bauch-gerade,schulter-vorne
+bear-plank|Schwebender Vierfüßlerstand (Bear Plank)|koerpergewicht|rumpf-stabil|a|zeit|bauch-gerade
+farmers-walk|Farmer's Walk (Kurzhanteln)|kurzhanteln|tragen|a|zeit_gewicht|unterarme,nacken-trapez
+kb-farmers-walk|Farmer's Walk mit Kettlebells|kettlebell|tragen|a|zeit_gewicht|unterarme,nacken-trapez
+suitcase-carry|Koffertragen (einseitig)|kurzhanteln|tragen|a|zeit_gewicht|bauch-seitlich,unterarme
+kb-ueberkopf-tragen|Überkopf-Tragen mit Kettlebell (Waiter Walk)|kettlebell|tragen|f|zeit_gewicht|schulter-vorne,bauch-seitlich
+turkish-get-up|Turkish Get-Up|kettlebell|rumpf-stabil|p|wdh|schulter-vorne,bauch-gerade
+kb-clean|Kettlebell Clean (einarmig)|kettlebell|hueftbeuge|f|gewicht_wdh|gesaess,beinbeuger
+kb-clean-press|Kettlebell Clean & Press (einarmig)|kettlebell|druecken-vertikal|f|gewicht_wdh|schulter-vorne,gesaess
+kb-snatch|Kettlebell Snatch (Reißen)|kettlebell|hueftbeuge|p|gewicht_wdh|gesaess,beinbeuger,schulter-vorne
+kh-snatch|Kurzhantel-Reißen (einarmig)|kurzhanteln|hueftbeuge|f|gewicht_wdh|gesaess,beinbeuger,schulter-vorne
+kh-thruster|Kurzhantel-Thruster|kurzhanteln|kniebeuge|f|gewicht_wdh|quadrizeps,schulter-vorne
+lh-thruster|Thruster (Langhantel)|langhantel,rack|kniebeuge|p|gewicht_wdh|quadrizeps,schulter-vorne
+lh-power-clean|Power Clean (Umsetzen, Langhantel)|langhantel|hueftbeuge|p|gewicht_wdh|gesaess,beinbeuger,nacken-trapez
+devils-press|Devil's Press|kurzhanteln|cardio|p|gewicht_wdh|schulter-vorne,gesaess
+landmine-kniebeuge-press|Landmine-Kniebeuge mit Drücken|landmine,langhantel|kniebeuge|f|gewicht_wdh|quadrizeps,schulter-vorne
+wall-balls|Wall Balls (Medizinball an die Wand)|medizinball,wand|kniebeuge|f|wdh|quadrizeps,schulter-vorne
+medizinball-slam|Medizinball-Slams|medizinball|cardio|a|wdh|latissimus,bauch-gerade
+schlitten-schieben|Schlitten schieben (Sled Push)|schlitten|cardio|f|zeit_gewicht|quadrizeps,gesaess
+boden-aufstehen|Aufstehen vom Boden (Bodentransfer)|koerpergewicht|ausfallschritt|a|wdh|quadrizeps,gesaess
+trap-bar-farmers-walk|Farmer's Walk mit Trap-Bar|trap-bar|tragen|a|zeit_gewicht|unterarme,nacken-trapez
+kh-clean|Kurzhantel-Umsetzen|kurzhanteln|hueftbeuge|f|gewicht_wdh|gesaess,beinbeuger
+kh-clean-press|Kurzhantel-Umsetzen und Drücken|kurzhanteln|druecken-vertikal|f|gewicht_wdh|schulter-vorne,gesaess
+man-maker|Man Maker|kurzhanteln|cardio|p|gewicht_wdh|brust,schulter-vorne,quadrizeps
+kb-thruster|Kettlebell-Thruster|kettlebell|kniebeuge|f|gewicht_wdh|quadrizeps,schulter-vorne
+kb-high-pull|Kettlebell High Pull|kettlebell|hueftbeuge|f|gewicht_wdh|gesaess,nacken-trapez
+kb-rack-carry|Kettlebell-Tragen in Frontposition|kettlebell|tragen|a|zeit_gewicht|bauch-gerade,oberer-ruecken
+lh-hang-power-clean|Hang Power Clean|langhantel|hueftbeuge|p|gewicht_wdh|gesaess,nacken-trapez
+lh-power-snatch|Power Snatch (Reißen)|langhantel|hueftbeuge|p|gewicht_wdh|gesaess,beinbeuger,schulter-vorne
+squat-thrust|Squat Thrust|koerpergewicht|cardio|a|wdh|quadrizeps,bauch-gerade
+krabbengang|Krabbengang|koerpergewicht|rumpf-stabil|a|zeit|trizeps,gesaess
+band-thruster|Thruster mit Band|widerstandsband|kniebeuge|a|wdh|quadrizeps,schulter-vorne
+## cardio
+ergometer|Fahrradergometer (Heimtrainer)|ergometer|cardio|a|zeit_cardio|quadrizeps
+liegeergometer|Liegeergometer|liegeergometer|cardio|a|zeit_cardio|quadrizeps
+crosstrainer|Crosstrainer|crosstrainer|cardio|a|zeit_cardio|quadrizeps,gesaess
+rudergeraet|Rudergerät|rudergeraet|cardio|a|distanz_zeit|latissimus,quadrizeps
+ski-ergometer|Ski-Ergometer|ski-ergometer|cardio|a|distanz_zeit|latissimus,trizeps
+armkurbel|Armkurbel-Ergometer|armergometer|cardio|a|zeit_cardio|schulter-vorne,latissimus
+laufband-gehen|Gehen auf dem Laufband|laufband|cardio|a|distanz_zeit|quadrizeps,gesaess
+laufband-steigung|Steigungsgehen auf dem Laufband|laufband|cardio|a|distanz_zeit|gesaess,waden
+laufband-joggen|Joggen auf dem Laufband|laufband|cardio|a|distanz_zeit|quadrizeps,waden
+stepper|Stepper / Treppensteiger|stepper|cardio|a|zeit_cardio|quadrizeps,gesaess
+gehen|Gehen / Spazierengehen|koerpergewicht|cardio|a|distanz_zeit|quadrizeps,gesaess
+nordic-walking|Nordic Walking|nordic-walking-stoecke|cardio|a|distanz_zeit|quadrizeps,gesaess,latissimus
+joggen|Joggen / Laufen (draußen)|koerpergewicht|cardio|f|distanz_zeit|quadrizeps,waden
+radfahren|Radfahren (draußen)|fahrrad|cardio|a|distanz_zeit|quadrizeps
+schwimmen|Schwimmen (Kraul/Rücken)|schwimmbad|cardio|a|distanz_zeit|latissimus,schulter-vorne
+aqua-jogging|Aqua-Jogging|schwimmbad|cardio|a|zeit_cardio|quadrizeps,gesaess
+treppensteigen|Treppensteigen|treppe|cardio|a|zeit_cardio|quadrizeps,gesaess
+marschieren-stelle|Marschieren auf der Stelle|koerpergewicht|cardio|a|zeit_cardio|hueftbeuger,quadrizeps
+step-jack|Hampelmann ohne Sprung (Step Jack)|koerpergewicht|cardio|a|zeit_cardio|schulter-seite,gesaess-seite
+hampelmann|Hampelmann (Jumping Jacks)|koerpergewicht|cardio|a|zeit_cardio|waden,schulter-seite
+high-knees|Kniehebelauf auf der Stelle (High Knees)|koerpergewicht|cardio|f|zeit_cardio|hueftbeuger,quadrizeps
+seilspringen|Seilspringen|springseil|cardio|f|zeit_cardio|waden
+bergsteiger|Bergsteiger (Mountain Climbers)|koerpergewicht|cardio|f|zeit_cardio|bauch-gerade,hueftbeuger
+schattenboxen|Schattenboxen|koerpergewicht|cardio|a|zeit_cardio|schulter-vorne,bauch-seitlich
+battle-ropes|Battle Ropes|battle-ropes|cardio|f|zeit_cardio|schulter-vorne,unterarme
+brustschwimmen|Brustschwimmen|schwimmbad|cardio|a|distanz_zeit|brust,adduktoren,quadrizeps
+wandern|Wandern (Gelände)|koerpergewicht|cardio|a|distanz_zeit|quadrizeps,gesaess
+airbike|Air Bike (Luftwiderstand-Ergometer)|airbike|cardio|a|zeit_cardio|quadrizeps,schulter-vorne
+sprints|Sprints (Intervallläufe)|koerpergewicht|cardio|f|distanz_zeit|quadrizeps,gesaess,beinbeuger
+boxsack|Boxsack-Training|boxsack|cardio|a|zeit_cardio|schulter-vorne,bauch-seitlich
+rucking|Gehen mit Rucksackgewicht (Rucking)|koerpergewicht|cardio|a|distanz_zeit|quadrizeps,gesaess
+laufband-rueckwaerts|Rückwärtsgehen auf dem Laufband (Steigung)|laufband|cardio|a|distanz_zeit|quadrizeps
+double-unders|Double Unders|springseil|cardio|p|wdh|waden
+anfersen|Anfersen|koerpergewicht|cardio|a|zeit_cardio|beinbeuger
+seitwaerts-shuffle|Seitwärts-Shuffle|koerpergewicht|cardio|a|zeit_cardio|gesaess-seite,quadrizeps
+plank-jacks|Plank Jacks|koerpergewicht|cardio|a|zeit_cardio|bauch-gerade,gesaess-seite
+bergsteiger-kreuz|Bergsteiger über Kreuz|koerpergewicht|cardio|f|zeit_cardio|bauch-seitlich,hueftbeuger
+a-skips|Skippings (A-Skips)|koerpergewicht|cardio|f|zeit_cardio|hueftbeuger,waden
+tanz-workout|Tanz-/Aerobic-Workout|koerpergewicht|cardio|a|zeit_cardio|quadrizeps,gesaess
+## mobilitaet
+katze-kuh|Katze-Kuh|koerpergewicht|mobilitaet|a|wdh|unterer-ruecken
+kindhaltung|Kindhaltung (Child's Pose)|koerpergewicht|mobilitaet|a|zeit|unterer-ruecken,latissimus
+kobra|Kobra-Dehnung (Bauchlage)|koerpergewicht|mobilitaet|a|zeit|bauch-gerade
+open-book|Open Book (BWS-Rotation in Seitenlage)|koerpergewicht|mobilitaet|a|wdh|oberer-ruecken
+weltbeste-dehnung|World's Greatest Stretch|koerpergewicht|mobilitaet|f|wdh|hueftbeuger,beinbeuger
+hueftbeuger-dehnung-kniend|Hüftbeuger-Dehnung im Halbkniestand|koerpergewicht|mobilitaet|a|zeit|hueftbeuger
+hueftbeuger-dehnung-stehend|Hüftbeuger-Dehnung im Stand|koerpergewicht|mobilitaet|a|zeit|hueftbeuger
+quadrizeps-dehnung-stehend|Quadrizeps-Dehnung im Stand|koerpergewicht|mobilitaet|a|zeit|quadrizeps
+beinbeuger-dehnung-band|Beinbeuger-Dehnung im Liegen mit Band|widerstandsband|mobilitaet|a|zeit|beinbeuger
+waden-dehnung-wand|Wadendehnung an der Wand|wand|mobilitaet|a|zeit|waden
+sprunggelenk-mobilisation|Sprunggelenk-Mobilisation an der Wand (Knie zur Wand)|wand|mobilitaet|a|wdh|waden
+figur-vier-dehnung|Figur-4-Dehnung im Liegen (Gesäß/Piriformis)|koerpergewicht|mobilitaet|a|zeit|gesaess
+taube|Taubenhaltung (Pigeon Pose)|koerpergewicht|mobilitaet|f|zeit|gesaess
+schmetterling|Schmetterlingsdehnung (Adduktoren)|koerpergewicht|mobilitaet|a|zeit|adduktoren
+90-90-hueftwechsel|90/90-Hüftwechsel|koerpergewicht|mobilitaet|f|wdh|gesaess,gesaess-seite
+knie-zur-brust|Knie zur Brust (Rückenlage)|koerpergewicht|mobilitaet|a|zeit|unterer-ruecken,gesaess
+fersen-rutschen|Fersenrutschen (Kniebeugung im Liegen)|koerpergewicht|mobilitaet|a|wdh|beinbeuger
+beinpendel|Beinpendel vor und zurück|koerpergewicht|mobilitaet|a|wdh|hueftbeuger,beinbeuger
+inchworm|Inchworm (Raupe)|koerpergewicht|mobilitaet|a|wdh|beinbeuger,schulter-vorne
+brustdehnung-tuer|Brustdehnung im Türrahmen|wand|mobilitaet|a|zeit|brust
+lat-dehnung-stehend|Latissimus-Dehnung im Stand (an Wand/Türrahmen)|wand|mobilitaet|a|zeit|latissimus
+schulter-querzug|Schulter-Querzug-Dehnung|koerpergewicht|mobilitaet|a|zeit|schulter-hinten
+schulter-dislokation|Schulterdurchschwingen mit Band (Dislocates)|widerstandsband|mobilitaet|a|wdh|schulter-vorne,schulter-hinten
+wand-engel|Wand-Engel|wand|mobilitaet|a|wdh|oberer-ruecken,schulter-hinten
+armkreisen|Armkreisen|koerpergewicht|mobilitaet|a|wdh|schulter-vorne,schulter-seite,schulter-hinten
+nacken-dehnung|Nackendehnung seitlich|koerpergewicht|mobilitaet|a|zeit|nacken-trapez
+handgelenk-dehnung|Handgelenk-Dehnung|koerpergewicht|mobilitaet|a|wdh|unterarme
+foam-roller-ruecken|Faszienrolle oberer Rücken|foam-roller|mobilitaet|a|zeit|oberer-ruecken
+foam-roller-oberschenkel|Faszienrolle Oberschenkel vorne|foam-roller|mobilitaet|a|zeit|quadrizeps
+fuss-alphabet|Fuß-ABC (Buchstaben mit dem Fuß schreiben)|koerpergewicht|mobilitaet|a|wdh|schienbein
+codman-pendel|Pendelübung nach Codman|tisch|mobilitaet|a|zeit|schulter-vorne,schulter-hinten
+schulter-cars|Kontrolliertes Schulterkreisen (Shoulder CARs)|koerpergewicht|mobilitaet|a|wdh|schulter-vorne,schulter-seite,schulter-hinten
+kinn-einziehen|Kinn einziehen (Chin Tuck)|koerpergewicht|mobilitaet|a|wdh|nacken-trapez
+knie-streckung-passiv|Passive Kniestreckung (Ferse erhöht)|handtuch|mobilitaet|a|zeit|beinbeuger
+ischias-nervengleiten|Nervengleiten Ischiasnerv (im Sitzen)|stuhl|mobilitaet|a|wdh|beinbeuger
+bws-streckung-rolle|BWS-Streckung auf der Faszienrolle|foam-roller|mobilitaet|a|wdh|oberer-ruecken
+hueft-cars|Kontrolliertes Hüftkreisen (Hip CARs)|koerpergewicht|mobilitaet|f|wdh|gesaess,hueftbeuger
+couch-stretch|Couch Stretch (Hüftbeuger/Quadrizeps)|wand|mobilitaet|f|zeit|hueftbeuger,quadrizeps
+faszienrolle-waden|Faszienrolle Waden|foam-roller|mobilitaet|a|zeit|waden
+beinbeuger-dehnung-stehend|Stehende Beinbeuger-Dehnung|koerpergewicht|mobilitaet|a|zeit|beinbeuger
+vorbeuge-sitzend|Sitzende Vorbeuge|koerpergewicht|mobilitaet|a|zeit|beinbeuger
+froschdehnung|Froschdehnung|koerpergewicht|mobilitaet|f|zeit|adduktoren
+adduktoren-dehnung-seitlich|Seitliche Adduktorendehnung im Stand|koerpergewicht|mobilitaet|a|zeit|adduktoren
+thread-the-needle|Thread the Needle (Vierfüßler-Rotation)|koerpergewicht|mobilitaet|a|wdh|oberer-ruecken
+skorpion|Skorpion-Dehnung|koerpergewicht|mobilitaet|f|wdh|hueftbeuger,bauch-seitlich
+herabschauender-hund|Herabschauender Hund|koerpergewicht|mobilitaet|a|zeit|beinbeuger,waden
+heraufschauender-hund|Heraufschauender Hund|koerpergewicht|mobilitaet|a|zeit|bauch-gerade,hueftbeuger
+drehdehnung-liegend|Liegende Drehdehnung|koerpergewicht|mobilitaet|a|zeit|unterer-ruecken,bauch-seitlich
+gesaess-dehnung-sitzend|Sitzende Gesäßdehnung|koerpergewicht|mobilitaet|a|zeit|gesaess
+trizeps-dehnung|Trizeps-Dehnung über Kopf|koerpergewicht|mobilitaet|a|zeit|trizeps
+bizeps-dehnung-wand|Bizeps-Dehnung an der Wand|wand|mobilitaet|a|zeit|bizeps
+sleeper-stretch|Sleeper Stretch|koerpergewicht|mobilitaet|a|zeit|schulter-hinten
+tiefe-hocke|Tiefe Hocke halten|koerpergewicht|mobilitaet|f|zeit|adduktoren,gesaess
+seitdehnung-stehend|Seitliche Rumpfdehnung im Stand|koerpergewicht|mobilitaet|a|zeit|latissimus,bauch-seitlich
+soleus-dehnung|Wadendehnung mit gebeugtem Knie (Soleus)|wand|mobilitaet|a|zeit|waden
+fusskreisen|Fußkreisen|koerpergewicht|mobilitaet|a|wdh|schienbein,waden
+hueftkreisen|Hüftkreisen im Stand|koerpergewicht|mobilitaet|a|wdh|hueftbeuger
+beinpendel-seitlich|Beinpendel seitlich|koerpergewicht|mobilitaet|a|wdh|adduktoren,gesaess-seite
+knie-umarmen-gehend|Gehendes Knie-Umarmen|koerpergewicht|mobilitaet|a|wdh|gesaess
+ausfallschritt-rotation|Ausfallschritt mit Rumpfdrehung|koerpergewicht|mobilitaet|a|wdh|hueftbeuger,bauch-seitlich
+rumpfdrehen-stehend|Rumpfdrehen im Stand|koerpergewicht|mobilitaet|a|wdh|bauch-seitlich
+frankenstein-walk|Frankenstein-Walk|koerpergewicht|mobilitaet|a|wdh|beinbeuger
+sonnengruss|Sonnengruß (Yoga-Flow)|koerpergewicht|mobilitaet|a|wdh|beinbeuger,hueftbeuger
+jefferson-curl|Jefferson Curl|kurzhanteln|mobilitaet|p|gewicht_wdh|unterer-ruecken,beinbeuger
+foam-roller-beinbeuger|Faszienrolle Beinbeuger|foam-roller|mobilitaet|a|zeit|beinbeuger
+foam-roller-gesaess|Faszienrolle Gesäß|foam-roller|mobilitaet|a|zeit|gesaess
+foam-roller-adduktoren|Faszienrolle Adduktoren|foam-roller|mobilitaet|a|zeit|adduktoren
+foam-roller-latissimus|Faszienrolle Latissimus|foam-roller|mobilitaet|a|zeit|latissimus
+massageball-fuss|Fußsohle mit Massageball rollen|massageball|mobilitaet|a|zeit|waden
+massageball-brust|Brustmuskel mit Massageball an der Wand|massageball,wand|mobilitaet|a|zeit|brust

@@ -1,0 +1,525 @@
+{
+  "id": "kh-schulterdruecken",
+  "version": 2,
+  "views": [
+    {
+      "id": "seite",
+      "cam": "side",
+      "yaw": 12,
+      "titel": "Seite"
+    },
+    {
+      "id": "front",
+      "cam": "front",
+      "pitch": 8,
+      "titel": "Front"
+    }
+  ],
+  "props": [
+    {
+      "type": "floor",
+      "cx": 0,
+      "w": 230,
+      "d": 140
+    },
+    {
+      "type": "schraegbank",
+      "winkel": 85,
+      "pivot": [
+        -6.0,
+        43.0
+      ],
+      "w": 30,
+      "lehne_laenge": 98,
+      "sitz_laenge": 40
+    },
+    {
+      "type": "dumbbell",
+      "attach": "grip_l",
+      "axis": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "type": "dumbbell",
+      "attach": "grip_r",
+      "axis": [
+        0,
+        0,
+        1
+      ]
+    }
+  ],
+  "keyframes": [
+    {
+      "name": "oben",
+      "pose": {
+        "root": [
+          2,
+          56
+        ],
+        "trunk": -9,
+        "hip_l": 88,
+        "hip_abd_l": 6,
+        "knee_l": 92,
+        "ankle_l": 0,
+        "neck": 0,
+        "shoulder_l": 160,
+        "shoulder_plane_l": 55,
+        "shoulder_rot_l": -55,
+        "elbow_l": 12,
+        "wrist_l": 0
+      },
+      "fix": [
+        {
+          "point": "upper_back",
+          "on": [
+            [
+              -6.0,
+              43.0
+            ],
+            [
+              -14.28,
+              137.64
+            ]
+          ]
+        },
+        {
+          "point": "head_back",
+          "on": [
+            [
+              -6.0,
+              43.0
+            ],
+            [
+              -14.28,
+              137.64
+            ]
+          ]
+        },
+        {
+          "point": "seat",
+          "on": {
+            "y": 43.0
+          }
+        },
+        {
+          "point": "heel_l",
+          "at": [
+            52,
+            0,
+            null
+          ]
+        },
+        {
+          "point": "ball_l",
+          "on": "floor"
+        },
+        {
+          "point": "grip_l",
+          "to": "shoulder_l",
+          "offset": [
+            1,
+            55,
+            null
+          ]
+        }
+      ],
+      "free": [
+        "root",
+        "trunk",
+        "neck",
+        "leg",
+        "arm"
+      ],
+      "hold": 0.25,
+      "linear": [
+        {
+          "point": "grip_l",
+          "free": [
+            "arm"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "unten",
+      "pose": {
+        "shoulder_l": 78,
+        "shoulder_plane_l": 55,
+        "shoulder_rot_l": -60,
+        "elbow_l": 92,
+        "wrist_l": 0
+      },
+      "fix": [
+        {
+          "point": "upper_back",
+          "on": [
+            [
+              -6.0,
+              43.0
+            ],
+            [
+              -14.28,
+              137.64
+            ]
+          ]
+        },
+        {
+          "point": "head_back",
+          "on": [
+            [
+              -6.0,
+              43.0
+            ],
+            [
+              -14.28,
+              137.64
+            ]
+          ]
+        },
+        {
+          "point": "seat",
+          "on": {
+            "y": 43.0
+          }
+        },
+        {
+          "point": "heel_l",
+          "at": "keep"
+        },
+        {
+          "point": "ball_l",
+          "on": "floor"
+        },
+        {
+          "segment": "farm_l",
+          "dir": [
+            0,
+            1,
+            0
+          ],
+          "weight": 1.0
+        }
+      ],
+      "hold": 0.15
+    }
+  ],
+  "tempo": [
+    {
+      "dauer": 1.6,
+      "typ": "exzentrisch"
+    },
+    {
+      "dauer": 1.0,
+      "typ": "konzentrisch"
+    }
+  ],
+  "end_keyframe": "unten",
+  "phasen": {
+    "oben": {
+      "titel": "Oben",
+      "sr": "Hanteln über den Schultern, Arme fast gestreckt, Rücken an der steilen Lehne, Bauch angespannt, Füße fest am Boden."
+    },
+    "unten": {
+      "titel": "Unten",
+      "sr": "Hanteln etwa auf Ohrhöhe, Unterarme senkrecht, Ellbogen leicht vor dem Körper in der Schulterblattebene."
+    }
+  },
+  "cues": [
+    {
+      "phase": "oben",
+      "offset": 0,
+      "text": "Bauch fest.",
+      "wdh": "erste"
+    },
+    {
+      "phase": "unten",
+      "offset": -0.6,
+      "text": "Gerade nach oben drücken.",
+      "wdh": "erste"
+    },
+    {
+      "phase": "unten",
+      "offset": 0.1,
+      "text": "Drück hoch.",
+      "wdh": "jede"
+    }
+  ],
+  "pfeile": [
+    {
+      "point": "grip_l",
+      "von": "unten",
+      "nach": "oben",
+      "offset": [
+        14,
+        0,
+        0
+      ],
+      "beide_enden": true,
+      "views": [
+        "seite"
+      ]
+    },
+    {
+      "point": "grip_l",
+      "von": "unten",
+      "nach": "oben",
+      "offset": [
+        0,
+        0,
+        10
+      ],
+      "views": [
+        "front"
+      ]
+    }
+  ],
+  "fehler": [
+    {
+      "id": "hohlkreuz",
+      "titel": "Hohlkreuz",
+      "text": "Bauch und Gesäß anspannen, Rippen zum Becken – der Rücken bleibt an der Lehne.",
+      "marker": {
+        "point": "waist",
+        "r": 13,
+        "views": [
+          "seite"
+        ],
+        "kf": [
+          "unten"
+        ]
+      },
+      "keyframes": {
+        "unten": {
+          "pose": {
+            "trunk": -24,
+            "spine": -12,
+            "hip_l": 62,
+            "shoulder_rot_l": -30
+          },
+          "fix": [
+            {
+              "point": "heel_l",
+              "at": "keep"
+            },
+            {
+              "segment": "farm_l",
+              "dir": [
+                0,
+                1,
+                0
+              ],
+              "weight": 1.0
+            },
+            {
+              "point": "seat",
+              "on": {
+                "y": 43.0
+              }
+            },
+            {
+              "point": "ball_l",
+              "at": "keep"
+            }
+          ],
+          "free": [
+            "root",
+            "neck",
+            "leg",
+            "arm"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ellbogen-weit",
+      "titel": "Ellbogen weit zur Seite",
+      "text": "Ellbogen leicht vor den Körper führen, Unterarme bleiben senkrecht.",
+      "marker": {
+        "point": "elbow_l",
+        "r": 9,
+        "views": [
+          "seite"
+        ],
+        "kf": [
+          "unten"
+        ]
+      },
+      "keyframes": {
+        "unten": {
+          "pose": {
+            "shoulder_plane_l": 106,
+            "shoulder_rot_l": -76
+          },
+          "fix": [
+            {
+              "point": "upper_back",
+              "on": [
+                [
+                  -6.0,
+                  43.0
+                ],
+                [
+                  -14.28,
+                  137.64
+                ]
+              ]
+            },
+            {
+              "point": "head_back",
+              "on": [
+                [
+                  -6.0,
+                  43.0
+                ],
+                [
+                  -14.28,
+                  137.64
+                ]
+              ]
+            },
+            {
+              "point": "seat",
+              "on": {
+                "y": 43.0
+              }
+            },
+            {
+              "point": "heel_l",
+              "at": "keep"
+            },
+            {
+              "point": "ball_l",
+              "on": "floor"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "anpassungen": [
+    {
+      "id": "neutral-ebene",
+      "titel": "Neutraler Griff, Schulterblattebene",
+      "text": "Hanteln parallel, Arme in der Schulterblattebene, oben nicht ganz durchstrecken.",
+      "marke": {
+        "point": "grip_l",
+        "kf": "unten",
+        "views": [
+          "front"
+        ]
+      },
+      "props": [
+        {
+          "type": "floor",
+          "cx": 0,
+          "w": 230,
+          "d": 140
+        },
+        {
+          "type": "schraegbank",
+          "winkel": 85,
+          "pivot": [
+            -6.0,
+            43.0
+          ],
+          "w": 30,
+          "lehne_laenge": 98,
+          "sitz_laenge": 40
+        },
+        {
+          "type": "dumbbell",
+          "attach": "grip_l",
+          "axis": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "type": "dumbbell",
+          "attach": "grip_r",
+          "axis": [
+            1,
+            0,
+            0
+          ]
+        }
+      ],
+      "keyframes": {
+        "oben": {
+          "pose": {
+            "shoulder_plane_l": 30,
+            "elbow_l": 22,
+            "shoulder_rot_l": -62
+          },
+          "fix": [
+            {
+              "point": "upper_back",
+              "on": [
+                [
+                  -6.0,
+                  43.0
+                ],
+                [
+                  -14.28,
+                  137.64
+                ]
+              ]
+            },
+            {
+              "point": "head_back",
+              "on": [
+                [
+                  -6.0,
+                  43.0
+                ],
+                [
+                  -14.28,
+                  137.64
+                ]
+              ]
+            },
+            {
+              "point": "seat",
+              "on": {
+                "y": 43.0
+              }
+            },
+            {
+              "point": "heel_l",
+              "at": [
+                52,
+                0,
+                null
+              ]
+            },
+            {
+              "point": "ball_l",
+              "on": "floor"
+            },
+            {
+              "point": "grip_l",
+              "to": "shoulder_l",
+              "offset": [
+                1,
+                57,
+                null
+              ]
+            }
+          ]
+        },
+        "unten": {
+          "pose": {
+            "shoulder_plane_l": 30,
+            "shoulder_l": 70,
+            "shoulder_rot_l": -45
+          }
+        }
+      }
+    }
+  ]
+}

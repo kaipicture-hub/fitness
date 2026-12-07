@@ -1,0 +1,174 @@
+{
+  "id": "latzug-breit",
+  "name": "Latzug breit zur Brust",
+  "view": "back",
+  "props": [
+    {
+      "id": "boden",
+      "type": "floor"
+    },
+    {
+      "id": "saeule",
+      "type": "rect",
+      "at": [
+        0,
+        100
+      ],
+      "size": [
+        10,
+        200
+      ],
+      "color": "dark",
+      "crop": false
+    },
+    {
+      "id": "fuss",
+      "type": "rect",
+      "at": [
+        0,
+        1.5
+      ],
+      "size": [
+        70,
+        3
+      ],
+      "color": "dark",
+      "r": 1
+    },
+    {
+      "id": "stuetze",
+      "type": "line",
+      "from": [
+        0,
+        42
+      ],
+      "to": [
+        0,
+        3
+      ],
+      "w": 5,
+      "color": "dark"
+    },
+    {
+      "id": "sitz",
+      "type": "rect",
+      "at": [
+        0,
+        44.6
+      ],
+      "size": [
+        46,
+        6
+      ],
+      "r": 3,
+      "layer": "mid"
+    },
+    {
+      "id": "kabel",
+      "type": "cable",
+      "pulley": [
+        0,
+        186
+      ],
+      "to": "grip_l+grip_r",
+      "handle": "none",
+      "tower": false
+    },
+    {
+      "id": "stange",
+      "type": "bar2",
+      "from": "grip_r",
+      "to": "grip_l",
+      "extend": 11,
+      "w": 3.2,
+      "layer": "back"
+    }
+  ],
+  "keyframes": [
+    {
+      "name": "oben",
+      "pose": {
+        "root": [
+          0,
+          57
+        ],
+        "shoulder_l": 152,
+        "elbow_l": 16,
+        "hip_l": 6,
+        "flex_thigh_l": 90,
+        "knee_l": 0
+      },
+      "fix": [
+        {
+          "point": "seat",
+          "at": [
+            0,
+            47.6
+          ]
+        },
+        {
+          "point": "sole_l",
+          "on": "floor"
+        }
+      ],
+      "free": [
+        "root",
+        "flex_thigh"
+      ],
+      "hold": 0.2,
+      "linear": [
+        {
+          "point": "grip_l",
+          "free": [
+            "shoulder",
+            "elbow"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "unten",
+      "pose": {
+        "shoulder_l": 32,
+        "elbow_l": 128
+      },
+      "fix": [
+        {
+          "point": "seat",
+          "at": "keep"
+        },
+        {
+          "point": "sole_l",
+          "on": "floor"
+        }
+      ],
+      "hold": 0.3
+    }
+  ],
+  "tempo": [
+    1.1,
+    1.5
+  ],
+  "hints": [
+    {
+      "type": "arrow",
+      "point": "elbow_l",
+      "from": 0,
+      "to": 1,
+      "offset": [
+        10,
+        0
+      ]
+    },
+    {
+      "type": "arrow",
+      "point": "elbow_r",
+      "from": 0,
+      "to": 1,
+      "offset": [
+        -10,
+        0
+      ]
+    }
+  ]
+}

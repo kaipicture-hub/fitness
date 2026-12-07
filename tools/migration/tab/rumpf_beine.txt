@@ -1,0 +1,262 @@
+# id|name|kurzname|familie|schwierigkeit|prio|typ|aliases
+## bauch
+plank|Unterarmstütz (Plank)|Plank|plank|1|1||Plank;Planke;Brett;Planks
+plank-hoch|Hoher Stütz (High Plank)|High Plank|plank|1|2||Liegestützposition halten;Hoher Stütz
+plank-schultertippen|Plank mit Schultertippen|Plank Schultertippen|plank|3|2||Shoulder Taps;Plank Shoulder Taps
+plank-gewicht|Unterarmstütz (Zusatzgewicht)|Plank (Gewicht)|plank|4|3||Weighted Plank;Plank mit Gewicht
+body-saw|Body Saw (Sliders)||plank|5|3||Plank Saw;Body Saws
+plank-rueckwaerts|Umgekehrter Stütz (Reverse Plank)|Reverse Plank|plank-rueckwaerts|3|3||Reverse Plank;Rückwärtsstütz
+seitstuetz|Seitstütz||seitstuetz|2|1||Side Plank;Seitliche Planke;Seitstütz Unterarm
+seitstuetz-knie|Seitstütz (Knie)||seitstuetz|1|2||Kneeling Side Plank;Seitstütz kniend
+seitstuetz-hueftheben|Seitstütz mit Hüftheben||seitstuetz|3|2||Side Plank Hip Dips;Hip Dips
+seitstuetz-rotation|Seitstütz mit Rotation||seitstuetz|4|3||Side Plank Rotation;Seitstütz Durchfädeln
+crunch|Crunch||crunch|1|1||Crunches;Bauchpresse;Bauchcrunch
+crunch-gewicht|Crunch (Zusatzgewicht)||crunch|2|3||Weighted Crunch;Crunch mit Gewicht
+crunch-reverse|Reverse Crunch||crunch-reverse|2|1||Reverse Crunches;Umgekehrter Crunch
+crunch-schraeg|Crunch (seitlich)||crunch|1|3||Oblique Crunch;Seitlicher Crunch;Schräger Crunch
+fahrrad-crunch|Fahrrad-Crunch||crunch|2|1||Bicycle Crunch;Bicycle Crunches;Radfahrer-Crunch
+fersentippen|Fersentippen||crunch|1|2||Heel Touches;Heel Taps
+crunch-negativbank|Crunch (Negativbank)||crunch|3|3||Decline Crunch;Negativ-Crunch
+ball-crunch|Crunch (Gymnastikball)||crunch|1|3||Swiss Ball Crunch;Ball Crunch
+kabel-crunch|Crunch (Kabel, kniend)|Kabel-Crunch|crunch|2|1||Cable Crunch;Seilzug-Crunch;Kabelcrunch
+band-crunch-kniend|Crunch (Band, kniend)||crunch|2|3||Band Crunch;Kniender Band-Crunch
+bauchmaschine|Crunch (Maschine)||crunch|1|2||Ab Crunch Machine;Bauchmaschine;Bauchtrainer
+mcgill-curl-up|McGill Curl-up||crunch|1|2||McGill Curl Up;Curl-up
+sit-up|Sit-up||sit-up|2|1||Situps;Sit-ups;Aufrichten;Sit Up
+sit-up-negativbank|Sit-up (Negativbank)||sit-up|4|3||Decline Sit-up;Negativ-Sit-up
+v-up|V-Up||v-up|5|2||V-Ups;Klappmesser;Jackknife
+tuck-up|Tuck-up||v-up|3|3||Tuck Ups;Gehockter V-Up
+hollow-hold|Hollow Hold||hollow|4|2||Hollow Body Hold;Hollow Body;Schiffchen
+hollow-hold-gehockt|Hollow Hold (gehockt)||hollow|2|3||Tuck Hollow Hold;Hollow gehockt
+hollow-rock|Hollow Rock||hollow|5|3||Hollow Rocks;Schaukelschiff
+dead-bug|Dead Bug||dead-bug|1|1||Deadbug;Toter Käfer;Dead Bugs
+bird-dog|Bird Dog||bird-dog|1|1||Vierfüßlerstand Arm Bein;Quadruped Arm Leg Raise;Bird Dogs
+beinheben-liegend|Beinheben (liegend)||beinheben|2|1||Leg Raises;Lying Leg Raise;Beinheben liegend
+flutter-kicks|Flutter Kicks||beinheben|2|2||Beinflattern;Flutterkicks;Scherenschlag
+knieheben-haengend|Knieheben (hängend)||beinheben|4|2||Hanging Knee Raise;Knieheben an der Stange
+beinheben-haengend|Beinheben (hängend)||beinheben|6|2||Hanging Leg Raise;Hängendes Beinheben
+toes-to-bar|Toes to Bar||beinheben|7|3||T2B;Zehen zur Stange
+knieheben-dip-station|Knieheben (Dip-Station)||beinheben|2|1||Captain's Chair;Knee Raise;Beinheben am Barren;Roman Chair
+scheibenwischer-liegend|Scheibenwischer (liegend)||scheibenwischer|4|3||Lying Windshield Wipers;Scheibenwischer
+scheibenwischer-haengend|Scheibenwischer (hängend)||scheibenwischer|8|3||Hanging Windshield Wipers;Windshield Wipers
+russian-twist|Russian Twist||russian-twist|2|1||Russischer Twist;Russian Twists
+russian-twist-gewicht|Russian Twist (Gewicht)||russian-twist|3|2||Weighted Russian Twist;Russian Twist mit Gewicht
+l-sitz|L-Sitz (Dip-Station)|L-Sitz|l-sitz|7|3||L-Sit;L Sit
+l-sitz-gehockt|L-Sitz (gehockt)||l-sitz|5|3||Tuck L-Sit;Tuck Sit
+l-sitz-paralletten|L-Sitz (Paralletten)||l-sitz|7|3||Parallette L-Sit;L-Sit Paralletten
+dragon-flag|Dragon Flag||dragon-flag|9|3||Dragonflag;Drachenflagge
+dragon-flag-negativ|Dragon Flag (negativ)||dragon-flag|6|3||Negative Dragon Flag;Dragon Flag exzentrisch
+ab-roller-kniend|Ab-Roller (kniend)||ab-rollout|4|1||Ab Wheel;Bauchroller;Ab Rollout;Bauchrad
+ab-roller-stehend|Ab-Roller (stehend)||ab-rollout|9|3||Standing Ab Wheel Rollout;Ab-Rollout stehend
+ball-rollout|Rollout (Gymnastikball)||ab-rollout|2|3||Swiss Ball Rollout;Ball Rollout
+stir-the-pot|Stir the Pot (Gymnastikball)|Stir the Pot|ab-rollout|4|3||Topf umrühren;Ball Stir the Pot
+ball-klappmesser|Klappmesser (Gymnastikball)||knieanzug|4|3||Swiss Ball Jackknife;Ball Pike
+slider-knieanzug|Knieanzug (Sliders)||knieanzug|4|3||Slider Knee Tuck;Slider Mountain Climber
+trx-knieanzug|Knieanzug (TRX)||knieanzug|4|3||TRX Knee Tuck;TRX Crunch
+trx-pike|Pike (TRX)||knieanzug|7|3||TRX Pike;TRX Pikes
+pallof-press|Pallof Press (Kabel)||pallof-press|2|1||Pallof Press;Anti-Rotation Press;Pallof Presse
+pallof-press-band|Pallof Press (Band)||pallof-press|1|2||Band Pallof Press;Pallof mit Band
+pallof-press-isometrisch-band|Pallof-Halten (Band)||pallof-press|1|3||Pallof Hold;Pallof isometrisch
+holzhacker-kabel|Holzhacker (Kabel, hoch nach tief)|Holzhacker (Kabel)|holzhacker|2|1||Woodchopper;Wood Chop;Holzhacker Kabelzug
+holzhacker-kabel-tief-hoch|Holzhacker (Kabel, tief nach hoch)|Holzhacker (Kabel, tief-hoch)|holzhacker|2|3||Low-to-High Woodchop;Reverse Wood Chop
+holzhacker-band|Holzhacker (Band)||holzhacker|1|2||Band Woodchopper;Band-Holzhacker
+kh-holzhacker|Holzhacker (Kurzhantel)||holzhacker|2|3||Dumbbell Woodchop;KH-Holzhacker
+kh-seitbeugen|Seitbeugen (Kurzhantel)||seitbeugen|1|2||Side Bend;Seitneigung;Dumbbell Side Bend
+kb-windmill|Windmill (Kettlebell)||windmill|5|3||Kettlebell Windmill;Windmühle
+rotationsmaschine|Rumpfdrehung (Maschine)||rumpfdrehung|1|3||Rotary Torso;Torso Rotation Machine;Bauch-Twist-Gerät
+landmine-rotation|Landmine-Rotation||rumpfdrehung|4|3||Landmine Twist;Landmine Rotations
+medizinball-rotationswurf|Rotationswurf (Medizinball)||rumpfdrehung|3|3||Rotational Med Ball Throw;Medizinball seitlich werfen
+kb-around-the-world|Around the World (Kettlebell)|Around the World (KB)|kb-around-the-world|2|3||Kettlebell Around the World;KB um den Körper
+stomach-vacuum|Bauchnabel einziehen (Vakuum)|Stomach Vacuum|atmung|1|3|reha|Vacuum;Bauch einziehen
+zwerchfellatmung|Zwerchfellatmung (90/90)||atmung|1|2|reha|Bauchatmung;Diaphragmatic Breathing;90/90 Breathing
+beckenboden-training|Beckenboden anspannen (Kegel)|Beckenbodentraining|beckenboden|1|2|reha|Kegel;Kegel-Übung;Beckenboden;Pelvic Floor
+## beine
+sitz-steh|Aufstehen vom Stuhl (Sit-to-Stand)|Aufstehen vom Stuhl|kniebeuge|1|1||Sit to Stand;Stuhl-Kniebeuge;Chair Squat
+mini-kniebeuge|Kniebeuge (Viertel, Mini)|Mini-Kniebeuge|kniebeuge|1|2||Mini Squat;Quarter Squat;Viertelkniebeuge
+kniebeuge|Kniebeuge (Körpergewicht)||kniebeuge|1|1||Kniebeugen;Squat;Squats;Air Squat;Bodyweight Squat
+sumo-kniebeuge|Sumo-Kniebeuge (Körpergewicht)|Sumo-Kniebeuge|kniebeuge|2|2||Sumo Squat;Breite Kniebeuge
+kh-sumo-kniebeuge|Sumo-Kniebeuge (Kurzhantel)||kniebeuge|2|3||Dumbbell Sumo Squat;Plié Squat
+goblet-squat|Goblet Squat (Kurzhantel)||kniebeuge|2|1||Goblet Squats;Goblet-Kniebeuge;Kelchkniebeuge
+kb-goblet-squat|Goblet Squat (Kettlebell)||kniebeuge|2|2||Kettlebell Goblet Squat;KB Goblet
+box-kniebeuge-kh|Box-Kniebeuge (Kurzhantel)||kniebeuge|2|2||Goblet Box Squat;Box Squat Kurzhantel
+kh-kniebeuge|Kniebeuge (Kurzhantel)||kniebeuge|2|2||Dumbbell Squat;KH-Kniebeuge
+kh-frontkniebeuge|Frontkniebeuge (Kurzhantel)||frontkniebeuge|3|3||Dumbbell Front Squat;KH-Frontkniebeuge
+kb-frontkniebeuge|Frontkniebeuge (Kettlebell, doppelt)|Frontkniebeuge (2 KB)|frontkniebeuge|4|3||Double Kettlebell Front Squat;KB Front Squat
+band-kniebeuge|Kniebeuge (Band)||kniebeuge|1|3||Band Squat;Banded Squat
+trx-kniebeuge|Kniebeuge (TRX, assistiert)|Kniebeuge (TRX)|kniebeuge|1|3||TRX Squat;Assistierte Kniebeuge
+lh-kniebeuge|Kniebeuge (Langhantel)||kniebeuge|4|1||Back Squat;Barbell Squat;LH-Kniebeuge;Kniebeugen LH
+lh-kniebeuge-pause|Kniebeuge (Langhantel, Pause)|Kniebeuge (LH, Pause)|kniebeuge|6|3||Pause Squat;Paused Squat
+lh-box-kniebeuge|Box-Kniebeuge (Langhantel)||kniebeuge|4|2||Barbell Box Squat;Box Squat
+zercher-kniebeuge|Zercher-Kniebeuge (Langhantel)|Zercher-Kniebeuge|kniebeuge|7|3||Zercher Squat;Zercher Squats
+frontkniebeuge|Frontkniebeuge (Langhantel)||frontkniebeuge|5|2||Front Squat;Frontsquat
+mp-kniebeuge|Kniebeuge (Multipresse)||kniebeuge|2|2||Smith Machine Squat;Multipresse Kniebeuge
+landmine-kniebeuge|Kniebeuge (Landmine)||kniebeuge|2|3||Landmine Squat;Landmine Squats
+hackenschmidt|Hackenschmidt-Kniebeuge (Maschine)|Hackenschmidt|hackenschmidt|2|1||Hack Squat;Hack-Squat;Hackenschmidt Maschine
+hackenschmidt-reverse|Hackenschmidt-Kniebeuge (umgekehrt)|Hackenschmidt (umgekehrt)|hackenschmidt|2|3||Reverse Hack Squat;Umgekehrter Hack Squat
+pendel-kniebeuge|Pendel-Kniebeuge (Maschine)||hackenschmidt|2|3||Pendulum Squat;Pendel Squat
+beinpresse|Beinpresse (45°)||beinpresse|1|1||Leg Press;Beindrücken;Beinpresse schräg
+beinpresse-horizontal|Beinpresse (horizontal, sitzend)|Beinpresse (horizontal)|beinpresse|1|2||Seated Leg Press;Horizontale Beinpresse
+beinpresse-fuesse-hoch|Beinpresse (Füße hoch)||beinpresse|1|2||High Foot Leg Press;Beinpresse Gesäßfokus
+beinpresse-einbeinig|Beinpresse (einbeinig)||beinpresse|3|2||Single-Leg Press;Einbeinige Beinpresse
+band-beinpresse-liegend|Beinpresse (Band, liegend)|Beinpresse (Band)|beinpresse|1|3||Band Leg Press;Liegende Beinpresse Band
+wandsitz|Wandsitz||wandsitz|2|1||Wall Sit;Wandsitzen;Stuhl an der Wand
+spanish-squat|Spanish Squat (Band)||wandsitz|3|3||Spanish Squats;Band-Kniebeuge isometrisch
+box-kniebeuge-einbeinig|Box-Kniebeuge (einbeinig)||einbeinige-kniebeuge|4|2||Single-Leg Box Squat;Einbeiniges Aufstehen
+trx-pistol-assistiert|Pistol Squat (TRX, assistiert)|Pistol Squat (TRX)|einbeinige-kniebeuge|4|3||TRX Pistol;Assisted Pistol Squat
+skater-kniebeuge|Skater Squat||einbeinige-kniebeuge|6|3||Skater Squats;Einbeinige Kniebeuge Skater
+shrimp-kniebeuge|Shrimp Squat||einbeinige-kniebeuge|8|3||Shrimp Squats;Krabben-Kniebeuge
+pistol-squat|Pistol Squat||einbeinige-kniebeuge|8|2||Pistol;Pistols;Einbeinige Kniebeuge
+sissy-squat|Sissy Squat||sissy-squat|7|3||Sissy Squats;Sissy-Kniebeuge
+kosaken-kniebeuge|Kosaken-Kniebeuge||kosaken-kniebeuge|5|3||Cossack Squat;Cossack Squats
+step-down-seitlich|Step-down (seitlich)||step-down|2|2|reha|Lateral Step-Down;Seitlicher Step-Down
+step-down|Step-down (vorwärts)||step-down|2|2||Forward Step-Down;Step Down
+step-up|Step-up||step-up|1|1||Step-ups;Aufsteiger;Box Step-up;Stufensteigen
+kh-step-up|Step-up (Kurzhantel)||step-up|2|2||Dumbbell Step-up;Weighted Step-up
+step-up-seitlich|Step-up (seitlich)||step-up|2|3||Lateral Step-up;Seitlicher Step-up
+ausfallschritt|Ausfallschritt (vorwärts)||ausfallschritt|2|1||Ausfallschritte;Lunges;Lunge;Forward Lunge
+kh-ausfallschritt-vorwaerts|Ausfallschritt (Kurzhantel, vorwärts)|Ausfallschritt (KH)|ausfallschritt|3|2||Dumbbell Lunge;KH-Ausfallschritte
+ausfallschritt-rueckwaerts|Ausfallschritt (rückwärts)||ausfallschritt|2|1||Reverse Lunge;Reverse Lunges;Rückwärts-Ausfallschritt
+kh-ausfallschritt-rueckwaerts|Ausfallschritt (Kurzhantel, rückwärts)|Ausfallschritt rückw. (KH)|ausfallschritt|3|2||Dumbbell Reverse Lunge;KH-Ausfallschritt rückwärts
+kb-ausfallschritt-rueckwaerts|Ausfallschritt (Kettlebell, rückwärts)|Ausfallschritt rückw. (KB)|ausfallschritt|3|3||Goblet Reverse Lunge;KB Reverse Lunge
+lh-ausfallschritt-rueckwaerts|Ausfallschritt (Langhantel, rückwärts)|Ausfallschritt rückw. (LH)|ausfallschritt|5|3||Barbell Reverse Lunge;LH Reverse Lunge
+landmine-ausfallschritt-rueckwaerts|Ausfallschritt (Landmine, rückwärts)|Ausfallschritt rückw. (LM)|ausfallschritt|3|3||Landmine Reverse Lunge;Landmine Lunge
+kh-ausfallschritt-gehend|Ausfallschritt gehend (Kurzhantel)|Ausfallschritt gehend (KH)|ausfallschritt|4|2||Walking Lunges;Dumbbell Walking Lunge
+lh-ausfallschritt-gehend|Ausfallschritt gehend (Langhantel)|Ausfallschritt gehend (LH)|ausfallschritt|7|3||Barbell Walking Lunge;LH Walking Lunges
+curtsy-lunge|Curtsy Lunge||ausfallschritt|4|3||Knicks-Ausfallschritt;Curtsy Lunges;Überkreuz-Ausfallschritt
+split-squat|Split Squat||split-squat|2|1||Split Squats;Statischer Ausfallschritt
+kh-split-squat|Split Squat (Kurzhantel)||split-squat|3|2||Dumbbell Split Squat;KH Split Squat
+band-split-squat|Split Squat (Band)||split-squat|2|3||Band Split Squat;Banded Split Squat
+mp-split-squat|Split Squat (Multipresse)||split-squat|3|3||Smith Machine Split Squat;Multipresse Split Squat
+bulgarian-split-squat|Bulgarian Split Squat||bulgarian-split-squat|5|1||BSS;Bulgarische Kniebeuge;Bulgarian Split Squats
+kh-bulgarian-split-squat|Bulgarian Split Squat (Kurzhantel)|Bulgarian Split Squat (KH)|bulgarian-split-squat|5|2||Dumbbell Bulgarian Split Squat;KH BSS
+lh-bulgarian-split-squat|Bulgarian Split Squat (Langhantel)|Bulgarian Split Squat (LH)|bulgarian-split-squat|7|3||Barbell Bulgarian Split Squat;LH BSS
+trx-ausfallschritt-haengend|Bulgarian Split Squat (TRX)||bulgarian-split-squat|5|3||TRX Suspended Lunge;TRX Ausfallschritt
+seitlicher-ausfallschritt|Ausfallschritt (seitlich)||seitlicher-ausfallschritt|3|2||Side Lunge;Lateral Lunge;Seitlicher Ausfallschritt
+kh-ausfallschritt-seitlich|Ausfallschritt (Kurzhantel, seitlich)|Ausfallschritt seitl. (KH)|seitlicher-ausfallschritt|3|3||Dumbbell Lateral Lunge;KH Side Lunge
+sprungkniebeuge|Sprungkniebeuge||sprung|4|2|hiit|Jump Squat;Jump Squats;Squat Jumps
+hocksprung|Hocksprung (Tuck Jump)|Hocksprung|sprung|7|3|hiit|Tuck Jump;Tuck Jumps;Knieanzug-Sprung
+box-jumps|Box Jump||sprung|5|2||Box Jumps;Kastensprung;Sprung auf Box
+standweitsprung|Standweitsprung||sprung|5|3||Broad Jump;Weitsprung aus dem Stand
+ausfallschritt-sprung|Ausfallschritt-Sprung||sprung|6|3|hiit|Jumping Lunges;Split Jumps;Wechselsprung
+skater-sprung|Skater-Sprung||sprung|4|3|hiit|Skater Jumps;Skaters;Eisschnellläufer
+beinstrecker|Beinstrecker (Maschine)||beinstrecker|1|1||Leg Extension;Leg Extensions;Beinstrecken
+beinstrecker-einbeinig|Beinstrecker (Maschine, einbeinig)|Beinstrecker (einbeinig)|beinstrecker|1|3||Single-Leg Extension;Einbeiniger Beinstrecker
+band-beinstrecker-sitzend|Beinstrecker (Band, sitzend)|Beinstrecker (Band)|beinstrecker|1|3||Band Leg Extension;Beinstrecker mit Band
+reverse-nordic|Reverse Nordic||reverse-nordic|6|3||Reverse Nordic Curl;Reverse Nordics
+terminal-knee-extension|Terminale Knieextension (Band)|TKE (Band)|knie-streckung-reha|1|2|reha|TKE;Terminal Knee Extension
+quadrizeps-anspannen|Quadrizeps anspannen (Quad Set)|Quad Set|knie-streckung-reha|1|3|reha|Quad Sets;Quadrizeps-Anspannung
+beinheben-gestreckt|Beinheben gestreckt (Rückenlage)|Beinheben gestreckt|knie-streckung-reha|1|2|reha|Straight Leg Raise;SLR
+schlitten-ziehen-rueckwaerts|Schlitten ziehen (rückwärts)|Schlitten rückwärts|schlitten|3|3||Backward Sled Drag;Sled Drag
+trap-bar-kreuzheben|Kreuzheben (Trap-Bar)||kreuzheben|3|1||Trap Bar Deadlift;Hex Bar Deadlift;Hexbar-Kreuzheben
+band-kreuzheben|Kreuzheben (Band)||kreuzheben|1|3||Band Deadlift;Banded Deadlift
+lh-rdl|Rumänisches Kreuzheben (Langhantel)|RDL (Langhantel)|rdl|4|1||RDL;Romanian Deadlift;LH-RDL;Rumänisches Kreuzheben
+kh-rdl|Rumänisches Kreuzheben (Kurzhantel)|RDL (Kurzhantel)|rdl|2|1||KH-RDL;Dumbbell RDL;Rumänisches Kreuzheben KH
+kb-rdl|Rumänisches Kreuzheben (Kettlebell)|RDL (Kettlebell)|rdl|2|2||Kettlebell RDL;KB-RDL
+mp-rdl|Rumänisches Kreuzheben (Multipresse)|RDL (Multipresse)|rdl|2|3||Smith Machine RDL;RDL Smith
+landmine-rdl|Rumänisches Kreuzheben (Landmine)|RDL (Landmine)|rdl|2|3||Landmine RDL;Landmine Romanian Deadlift
+band-rdl|Rumänisches Kreuzheben (Band)|RDL (Band)|rdl|1|3||Band RDL;Banded RDL
+kh-rdl-b-stance|Rumänisches Kreuzheben (Kurzhantel, B-Stance)|RDL (KH, B-Stance)|rdl|3|3||B-Stance RDL;Kickstand RDL
+lh-kreuzheben-gestreckt|Kreuzheben mit gestreckten Beinen (Langhantel)|Steifbein-Kreuzheben (LH)|rdl|5|2||Stiff-Legged Deadlift;SLDL;Steifes Kreuzheben
+kh-kreuzheben-gestreckt|Kreuzheben mit gestreckten Beinen (Kurzhantel)|Steifbein-Kreuzheben (KH)|rdl|4|3||Dumbbell Stiff-Leg Deadlift;KH SLDL
+rdl-einbeinig|Rumänisches Kreuzheben (einbeinig)|RDL (einbeinig)|rdl-einbeinig|3|2||Single-Leg RDL;Einbeiniges Kreuzheben;Standwaage
+kh-rdl-einbeinig|Rumänisches Kreuzheben (Kurzhantel, einbeinig)|RDL (KH, einbeinig)|rdl-einbeinig|4|2||Single-Leg Dumbbell RDL;KH einbeiniges Kreuzheben
+kb-rdl-einbeinig|Rumänisches Kreuzheben (Kettlebell, einbeinig)|RDL (KB, einbeinig)|rdl-einbeinig|4|3||Single-Leg Kettlebell RDL;KB einbeiniges Kreuzheben
+good-morning|Good Morning (Körpergewicht)|Good Morning|good-morning|1|2||Good Mornings;Guten Morgen
+band-good-morning|Good Morning (Band)||good-morning|1|3||Band Good Morning;Banded Good Morning
+lh-good-morning|Good Morning (Langhantel)||good-morning|5|2||Barbell Good Morning;LH Good Morning
+beinbeuger-liegend|Beinbeuger (Maschine, liegend)|Beinbeuger liegend|beinbeuger|1|1||Lying Leg Curl;Leg Curl;Beinbeuger
+beinbeuger-sitzend|Beinbeuger (Maschine, sitzend)|Beinbeuger sitzend|beinbeuger|1|1||Seated Leg Curl;Leg Curl sitzend
+beinbeuger-stehend|Beinbeuger (Maschine, stehend)|Beinbeuger stehend|beinbeuger|1|3||Standing Leg Curl;Leg Curl stehend
+beinbeuger-kabel-stehend|Beinbeuger (Kabel, stehend)||beinbeuger|2|3||Cable Leg Curl;Kabel-Beinbeuger
+kh-beinbeuger|Beinbeuger (Kurzhantel, Bank)|Beinbeuger (KH)|beinbeuger|3|3||Dumbbell Leg Curl;KH-Beinbeuger
+band-beinbeuger|Beinbeuger (Band)||beinbeuger|1|2||Band Leg Curl;Band-Beinbeuger
+ball-beinbeuger|Beinbeuger (Gymnastikball)|Beinbeuger (Ball)|beinbeuger-boden|3|2||Swiss Ball Leg Curl;Ball Hamstring Curl
+slider-beinbeuger|Beinbeuger (Sliders)||beinbeuger-boden|4|2||Slider Leg Curl;Slider Hamstring Curl
+handtuch-beinbeuger|Beinbeuger (Handtuch)||beinbeuger-boden|4|2||Towel Leg Curl;Towel Hamstring Curl
+trx-beinbeuger|Beinbeuger (TRX)||beinbeuger-boden|4|3||TRX Hamstring Curl;TRX Leg Curl
+nordic-curl|Nordic Curl||nordic-curl|8|2||Nordic Hamstring Curl;Nordics;Nordic Curls
+glute-ham-raise|Glute-Ham-Raise (GHD)|Glute-Ham-Raise|nordic-curl|7|3||GHR;Glute Ham Raise
+adduktoren-maschine|Adduktion (Maschine)||adduktion|1|1||Adduktoren-Maschine;Hip Adduction;Adduktoren;Innenschenkel
+kabel-adduktion|Adduktion (Kabel, stehend)|Adduktion (Kabel)|adduktion|1|3||Cable Hip Adduction;Kabel-Adduktion
+adduktion-band-stehend|Adduktion (Band, stehend)|Adduktion (Band)|adduktion|1|3||Band Hip Adduction;Band-Adduktion
+adduktion-seitlage|Adduktion (Seitlage)||adduktion|1|2||Side-Lying Adduction;Innenschenkel liegend
+ball-adduktion|Adduktion (Ball zwischen den Knien)|Adduktion (Ball)|adduktion|1|3||Ball Squeeze;Adductor Squeeze
+copenhagen-plank|Copenhagen Plank (lang)||copenhagen|6|2||Copenhagen Adduction;Copenhagen Planks
+copenhagen-plank-kurz|Copenhagen Plank (kurz, Knie auf Bank)|Copenhagen Plank (kurz)|copenhagen|3|2||Short Lever Copenhagen;Copenhagen kurzer Hebel
+band-hueftbeugung|Hüftbeugung (Band, stehend)|Hüftbeugung (Band)|hueftbeugung|1|3||Band Hip Flexion;Hip Flexor Raise
+einbeinstand|Einbeinstand||einbeinstand|1|1|balance|Single-Leg Balance;Storch;Auf einem Bein stehen
+einbeinstand-instabil|Einbeinstand (Balancekissen)||einbeinstand|3|2|balance|Balance Pad;Einbeinstand instabil;Wackelbrett
+tandemgang|Tandemgang||gangschule|1|3|balance|Tandem Walk;Seiltänzergang;Fuß vor Fuß
+y-balance|Y-Balance||einbeinstand|4|2|balance|Y Balance Reach;Sternreichweite;Star Excursion
+## gesaess
+glute-bridge|Glute Bridge||glute-bridge|1|1||Beckenheben;Hüftbrücke;Bridge;Glute Bridges
+glute-bridge-einbeinig|Glute Bridge (einbeinig)||glute-bridge|3|2||Single-Leg Glute Bridge;Einbeiniges Beckenheben
+glute-bridge-marsch|Glute Bridge mit Marschieren|Glute Bridge Marsch|glute-bridge|3|3||Glute Bridge March;Marching Bridge
+glute-bridge-kh|Glute Bridge (Kurzhantel)||glute-bridge|2|2||Dumbbell Glute Bridge;KH Glute Bridge
+lh-glute-bridge|Glute Bridge (Langhantel)||glute-bridge|3|3||Barbell Glute Bridge;LH Glute Bridge
+glute-bridge-miniband|Glute Bridge (Miniband)||glute-bridge|1|2||Banded Glute Bridge;Glute Bridge Band Knie
+band-glute-bridge|Glute Bridge (Band über der Hüfte)|Glute Bridge (Band)|glute-bridge|1|3||Band Glute Bridge;Resistance Band Bridge
+frog-pumps|Frog Pumps||glute-bridge|1|3||Froschbrücke;Frog Pump
+hip-thrust|Hip Thrust (Körpergewicht)|Hip Thrust (KG)|hip-thrust|2|1||Bodyweight Hip Thrust;Hip Thrusts ohne Gewicht
+lh-hip-thrust|Hip Thrust (Langhantel)||hip-thrust|4|1||Hip Thrust;Hip Thrusts;Barbell Hip Thrust;Beckenheben LH
+kh-hip-thrust|Hip Thrust (Kurzhantel)||hip-thrust|2|2||Dumbbell Hip Thrust;KH Hip Thrust
+mp-hip-thrust|Hip Thrust (Multipresse)||hip-thrust|3|3||Smith Machine Hip Thrust;Multipresse Hip Thrust
+hip-thrust-einbeinig|Hip Thrust (einbeinig)||hip-thrust|4|2||Single-Leg Hip Thrust;Einbeiniger Hip Thrust
+glute-maschine|Hip Thrust (Maschine)||hip-thrust|1|2||Glute Drive;Hip Thrust Machine;Glute Maschine
+glute-kickback-maschine|Glute Kickback (Maschine)||glute-kickback|1|2||Glute Kickback Machine;Gesäßkickback Maschine
+kabel-gesaess-kickback|Glute Kickback (Kabel)||glute-kickback|2|1||Cable Kickback;Kabel-Kickback Gesäß;Glute Kickbacks
+kabel-kickback-gebeugt|Glute Kickback (Kabel, vorgebeugt)|Kickback vorgebeugt (Kabel)|glute-kickback|2|3||Bent-Over Cable Kickback;Kabel-Kickback gebeugt
+band-kickback|Glute Kickback (Band)||glute-kickback|1|3||Band Glute Kickback;Band-Kickback Gesäß
+kickback-stehend|Glute Kickback (stehend, Körpergewicht)|Glute Kickback (stehend)|glute-kickback|1|3||Standing Glute Kickback;Kickback im Stand
+eselstritt|Eselstritt (Vierfüßlerstand)|Eselstritt|glute-kickback|1|2||Donkey Kicks;Donkey Kick;Kickback kniend
+beinheben-bauchlage|Beinheben (Bauchlage)||glute-kickback|1|3||Prone Leg Lift;Prone Hip Extension
+reverse-hyperextension|Reverse Hyperextension (Bank)|Reverse Hyperextension|reverse-hyperextension|3|3||Reverse Hyper;Umgekehrte Hyperextension
+hyperextension-45-gesaess|Hyperextension (45°, Gesäß)|Hyperextension (Gesäß)|hyperextension|2|2||45 Degree Hip Extension;Glute Hyperextension
+kabel-pull-through|Pull-through (Kabel)||pull-through|2|2||Cable Pull-Through;Pull Through
+band-pull-through|Pull-through (Band)||pull-through|1|3||Band Pull-Through;Band Pull Through
+kb-swing|Kettlebell Swing||kb-swing|4|1||KB Swing;Swings;Kettlebell Swings;Russian Swing
+kb-swing-einarmig|Kettlebell Swing (einarmig)|KB Swing (einarmig)|kb-swing|5|3||One-Arm Kettlebell Swing;Einarmiger Swing
+kb-swing-amerikanisch|Kettlebell Swing (amerikanisch)|KB Swing (amerikanisch)|kb-swing|5|3||American Kettlebell Swing;American Swing
+kb-kreuzheben|Kreuzheben (Kettlebell)||kreuzheben|1|2||Kettlebell Deadlift;KB-Kreuzheben
+kh-kreuzheben|Kreuzheben (Kurzhantel)||kreuzheben|2|2||Dumbbell Deadlift;KH-Kreuzheben
+kb-sumo-kreuzheben|Sumo-Kreuzheben (Kettlebell)||sumo-kreuzheben|2|2||Kettlebell Sumo Deadlift;KB Sumo
+kh-sumo-kreuzheben|Sumo-Kreuzheben (Kurzhantel)||sumo-kreuzheben|2|3||Dumbbell Sumo Deadlift;KH Sumo
+lh-sumo-kreuzheben|Sumo-Kreuzheben (Langhantel)||sumo-kreuzheben|5|2||Sumo Deadlift;Sumo Kreuzheben LH
+hip-airplane|Hip Airplane||hip-airplane|6|3|balance|Hüft-Flugzeug;Airplane
+clamshell|Clamshell||clamshell|1|1||Muschel;Clamshells;Clam Shell
+clamshell-miniband|Clamshell (Miniband)||clamshell|1|2||Banded Clamshell;Muschel mit Band
+seitstuetz-clamshell|Clamshell im Seitstütz||clamshell|4|3||Side Plank Clamshell;Seitstütz Muschel
+seitliches-beinheben|Abduktion (Seitlage)||abduktion|1|1||Seitliches Beinheben;Side-Lying Leg Raise;Side Leg Raise
+stehende-abduktion|Abduktion (stehend)||abduktion|1|2||Standing Hip Abduction;Bein seitlich heben
+abduktoren-maschine|Abduktion (Maschine)||abduktion|1|1||Abduktoren-Maschine;Hip Abduction Machine;Außenschenkel
+kabel-abduktion|Abduktion (Kabel, stehend)|Abduktion (Kabel)|abduktion|1|3||Cable Hip Abduction;Kabel-Abduktion
+miniband-abduktion-sitzend|Abduktion (Miniband, sitzend)|Abduktion (Miniband)|abduktion|1|1||Seated Banded Abduction;Miniband sitzend
+fire-hydrant|Fire Hydrant||abduktion|1|2||Fire Hydrants;Hydrant;Hund am Baum
+miniband-fire-hydrant|Fire Hydrant (Miniband)||abduktion|2|3||Banded Fire Hydrant;Fire Hydrant Band
+miniband-seitgehen|Seitgehen (Miniband)||miniband-walk|1|1||Lateral Band Walk;Band Walk;Seitwärtsgehen Band
+monster-walk|Monster Walk (Miniband)||miniband-walk|2|2||Monster Walks;Monstergang
+hip-hitch|Hip Hitch (Stufe)||hip-hitch|1|3|reha|Pelvic Drop;Becken heben im Stand
+## waden
+wadenheben|Wadenheben (stehend)||wadenheben|1|1||Calf Raises;Zehenstand;Calf Raise
+wadenheben-einbeinig|Wadenheben (einbeinig)||wadenheben|3|2||Single-Leg Calf Raise;Einbeiniges Wadenheben
+wadenheben-stufe|Wadenheben (Stufe)||wadenheben|2|1||Calf Raise on Step;Wadenheben an der Treppe
+wadenheben-exzentrisch|Wadenheben exzentrisch (Stufe)|Wadenheben exzentrisch|wadenheben|2|2|reha|Eccentric Calf Raise;Alfredson
+kh-wadenheben|Wadenheben (Kurzhantel)||wadenheben|1|2||Dumbbell Calf Raise;KH Wadenheben
+kh-wadenheben-einbeinig|Wadenheben (Kurzhantel, einbeinig)|Wadenheben (KH, einbeinig)|wadenheben|3|3||Single-Leg Dumbbell Calf Raise;KH Wadenheben einbeinig
+kb-wadenheben-einbeinig|Wadenheben (Kettlebell, einbeinig)|Wadenheben (KB, einbeinig)|wadenheben|3|3||Kettlebell Calf Raise;KB Wadenheben
+lh-wadenheben|Wadenheben (Langhantel)||wadenheben|3|3||Barbell Calf Raise;LH Wadenheben
+mp-wadenheben|Wadenheben (Multipresse)||wadenheben|2|3||Smith Machine Calf Raise;Multipresse Wadenheben
+wadenmaschine-stehend|Wadenheben (Maschine, stehend)|Wadenmaschine stehend|wadenheben|1|1||Standing Calf Raise Machine;Wadenmaschine
+beinpresse-wadendruecken|Wadendrücken (Beinpresse)||wadenheben|1|2||Leg Press Calf Raise;Calf Press
+wadenmaschine-sitzend|Wadenheben (Maschine, sitzend)|Wadenmaschine sitzend|wadenheben-sitzend|1|1||Seated Calf Raise;Soleus-Maschine
+kh-wadenheben-sitzend|Wadenheben (Kurzhantel, sitzend)|Wadenheben sitzend (KH)|wadenheben-sitzend|1|3||Seated Dumbbell Calf Raise;Sitzendes Wadenheben
+wadenheben-gebeugt|Wadenheben (Knie gebeugt, Soleus)|Wadenheben (Soleus)|wadenheben-sitzend|1|3||Bent-Knee Calf Raise;Soleus Raise
+band-wadendruecken|Wadendrücken (Band, sitzend)|Wadendrücken (Band)|wadenheben-sitzend|1|2||Band Plantar Flexion;Band Calf Press
+zehenspitzengang|Zehenspitzengang||gangschule|1|3|reha|Toe Walk;Zehengang
+fersengang|Fersengang||gangschule|1|3|reha|Heel Walk;Hackengang
+tibialis-heben|Tibialis Raise (Wand)|Tibialis Raise|tibialis|1|2||Schienbeinheben;Tibialis Raises;Tib Raise
+band-dorsalflexion|Dorsalflexion (Band)||tibialis|1|3|reha|Band Dorsiflexion;Fußheben Band
+band-eversion|Fuß-Eversion (Band)||fuss-stabilisation|1|3|reha|Ankle Eversion;Fuß nach außen
+band-inversion|Fuß-Inversion (Band)||fuss-stabilisation|1|3|reha|Ankle Inversion;Fuß nach innen
+kurzer-fuss|Kurzer Fuß||fuss-stabilisation|1|3|reha|Short Foot;Fußgewölbe aktivieren
+pogo-spruenge|Pogo-Sprünge||sprung|3|3||Pogo Jumps;Pogos;Sprunggelenk-Sprünge

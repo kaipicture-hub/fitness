@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Übungsclips v6 – Demo (zwei Ansichten, Antippen zum Abspielen)</title>
+<style>
+:root{--bg:#F3F4F6;--card:#FFFFFF;--stage:#F7F8FA;--text:#111827;--muted:#6B7280;--line:#E5E7EB;--accent:#111827;--ok:#16A34A;--err:#DC2626}
+.dark{--bg:#0B1220;--card:#111827;--stage:#1F2937;--text:#F3F4F6;--muted:#9CA3AF;--line:#374151;--accent:#F3F4F6}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);-webkit-tap-highlight-color:transparent}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);padding:10px 12px 8px}
+h1{font-size:17px;margin:0 0 8px}
+.tabs,.seg{display:flex;gap:4px;background:var(--bg);border-radius:12px;padding:3px}
+.tabs button,.seg button{flex:1;border:0;background:transparent;color:var(--muted);font:600 13px Inter,Arial;padding:8px 4px;border-radius:9px;min-height:36px}
+.tabs button.on,.seg button.on{background:var(--card);color:var(--text);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.settings{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:16px;padding:6px 10px;font:500 12px Inter,Arial;min-height:32px}
+.chip.on{background:var(--accent);color:var(--card);border-color:var(--accent)}
+main{padding:10px}
+section{display:none}section.on{display:block}
+.card{background:var(--card);border-radius:16px;padding:12px;margin-bottom:10px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.row h3{margin:0;font-size:16px}.sub{color:var(--muted);font-size:12px;margin:2px 0 8px}
+.rowbody{display:flex;gap:8px;align-items:flex-start}
+.vcol{flex:0 0 58%;display:flex;flex-direction:column;gap:6px;min-width:0}
+.stageB,.stageS{position:relative;background:var(--stage);border-radius:12px;overflow:hidden;cursor:pointer}
+.stageB{width:100%;aspect-ratio:4/3}
+.stageS{width:68%;aspect-ratio:4/3;border:1px solid var(--line)}
+.stageB svg.v,.stageS svg.v{position:absolute;display:block;inset:0;width:100%;height:100%}
+.stageS .vtag{font-size:9px;padding:2px 5px}
+.stageS .swap{position:absolute;right:4px;bottom:4px;font:700 11px Inter,Arial;color:var(--muted)}
+main{max-width:720px;margin:0 auto}
+.vtag{position:absolute;left:6px;top:6px;background:#111827;color:#fff;font:700 9px Inter,Arial;letter-spacing:.06em;padding:3px 6px;border-radius:5px;z-index:3}
+.play{position:absolute;left:8px;bottom:8px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(17,24,39,.78);z-index:3;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.play svg{width:18px;height:18px}.playing .play{opacity:0}
+.reps{position:absolute;right:8px;top:6px;font:600 10px Inter,Arial;color:var(--muted);z-index:3}
+.info{flex:1;min-width:0}
+.mmap svg{width:100%;height:auto;display:block}
+.legend{list-style:none;padding:0;margin:4px 0 0;font-size:11.5px;line-height:1.5}
+.legend li:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:-1px;background:var(--c)}
+.legend li.grp{font:700 10px Inter,Arial;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:4px}.legend li.grp:before{display:none}
+.legend li.key{color:var(--muted);font-size:10.5px;margin-top:2px}.legend li.key:before{display:none}
+.legend li.key i{display:inline-block;width:8px;height:8px;border-radius:50%;margin:0 3px 0 6px;vertical-align:-1px;background:var(--c)}
+.legend li.key i:first-child{margin-left:0}
+.dbl{display:flex;gap:6px;align-items:flex-start}.dbl.stacked{flex-direction:column;align-items:stretch}
+.dstage{position:relative;flex:1;background:var(--stage);border-radius:12px;overflow:hidden;cursor:pointer}
+.dstage svg{display:block;width:100%;height:auto}
+.dbl.stacked .dstage{flex:none!important;width:100%}
+.dbl.stacked .dstage.tall svg{margin:0 auto}
+.dstage .vtag{left:6px;top:6px}
+.hidden{display:none!important}
+.controls{display:flex;gap:6px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--text);font:600 13px Inter,Arial;border-radius:10px;padding:8px 10px;min-height:40px;min-width:44px}
+.btn.primary{background:var(--accent);color:var(--card);border-color:var(--accent);min-width:52px}
+.phase{font:600 13px Inter,Arial;margin-top:8px}.phase small{color:var(--muted);font-weight:500}
+.scrub{position:relative;margin:10px 2px 20px}
+.scrub input{width:100%}
+.tick{position:absolute;top:22px;font:500 10px Inter,Arial;color:var(--muted);transform:translateX(-50%)}
+.tick:before{content:"";position:absolute;left:50%;top:-8px;width:1px;height:6px;background:var(--muted)}
+.box{border-radius:12px;padding:10px 12px;margin-top:8px;font-size:13px;line-height:1.45}
+.box.err{border:2px solid var(--err);background:rgba(220,38,38,.06)}
+.box.ok{border:2px solid var(--ok);background:rgba(22,163,74,.07)}
+.box b{display:block;margin-bottom:2px}
+.framed-ok{outline:3px solid var(--ok);outline-offset:-3px}
+.framed-err{outline:3px solid var(--err);outline-offset:-3px}
+.toggles{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.strip{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:6px}
+.strip figure{margin:0;background:var(--stage);border-radius:10px;padding:4px}
+.strip svg{width:100%;height:auto;display:block}.strip figcaption{font-size:11px;padding:2px 4px}
+.strip figcaption b{display:block;font-size:12px}
+.caption{min-height:20px;font:600 13px Inter,Arial;color:var(--muted);margin-top:6px}
+.sets{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}.sets td{padding:6px 4px;border-top:1px solid var(--line)}
+.collapse{float:right;border:0;background:none;color:var(--muted);font:600 12px Inter,Arial;min-height:32px}
+.sr{position:absolute;left:-9999px}
+</style></head>
+<body>
+<header>
+  <h1>Übungsclips – zwei Ansichten</h1>
+  <div class="tabs" role="tablist">
+    <button data-tab="liste" class="on">Liste</button><button data-tab="heute">Heute dran</button><button data-tab="detail">Detail</button>
+  </div>
+  <div class="settings">
+    <button class="chip" id="tCoach" aria-pressed="false">🔊 Sprach-Coaching</button>
+    <button class="chip" id="tReduce" aria-pressed="false">Bewegung reduzieren</button>
+    <button class="chip" id="tDark" aria-pressed="false">Dunkel</button>
+  </div>
+</header>
+<main>
+  <section id="liste" class="on"></section>
+  <section id="heute"></section>
+  <section id="detail"></section>
+</main>
+<div class="sr" aria-live="polite" id="live"></div>
+<script src="fitfig.js"></script>
+<script src="daten.js"></script>
+<script>
+(function () {
+'use strict';
+FitFig.init(FF_ASSETS);
+var EX = FF_UEBUNGEN, byId = {}; EX.forEach(function (e) { byId[e.id] = e; });
+var state = {reduced: window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, coach: false, dark: false,
+             detailId: 'latzug-breit', detailView: 'beide', speed: 1, err: false, anp: false};
+var NS = 'http://www.w3.org/2000/svg', players = [];
+var PLAY = '<svg viewBox="0 0 18 18"><path d="M4 2 L16 9 L4 16 Z" fill="#fff"/></svg>';
+function el(h) { var d = document.createElement('div'); d.innerHTML = h.trim(); return d.firstChild; }
+function svgEl(cls) { var s = document.createElementNS(NS, 'svg'); if (cls) s.setAttribute('class', cls); return s; }
+function vk(v) { return v.kurz || v.titel.split(' ')[0]; }       // Kurztitel fuer Tabs/Marken
+var DEHN_CSS = 'repeating-linear-gradient(45deg,#43A047 0 2px,#A9D5AB 2px 3px)';
+function legend(e) {
+  var names = FF_MUSKELNAMEN, m = e.muscles, dehn = m.art === 'dehnung', h = '<ul class="legend">';
+  function nm(x) { var n = names[x]; return (n ? n.kurz : x) + (n && n.tief ? ' <small>(tief)</small>' : ''); }
+  if (dehn) {   // Dehnuebung: Gruppen "gedehnt" (gruen, immer mit Schraffur) / "beteiligt" (blau)
+    if (m.primary.length) h += '<li class="grp">gedehnt</li>';
+    m.primary.forEach(function (x) { h += '<li style="--c:' + DEHN_CSS + '">' + nm(x) + '</li>'; });
+    if (m.secondary.length) h += '<li class="grp">beteiligt</li>';
+    m.secondary.forEach(function (x) { h += '<li style="--c:#1E88E5">' + nm(x) + '</li>'; });
+  } else {
+    m.primary.forEach(function (x) { h += '<li style="--c:#E53935">' + nm(x) + '</li>'; });
+    m.secondary.forEach(function (x) { h += '<li style="--c:#1E88E5">' + nm(x) + '</li>'; });
+    h += '<li class="key"><i style="--c:#E53935"></i>Haupt <i style="--c:#1E88E5"></i>Neben</li>';
+  }
+  return h + '</ul>';
+}
+function mmap(e) { var d = el('<div class="mmap">' + FF_MUSKELKARTE + '</div>'); FitFig.colorMap(d.querySelector('svg'), e.muscles); return d; }
+function speak(t) {
+  var c = document.querySelectorAll('.caption'); Array.prototype.forEach.call(c, function (x) { x.textContent = '🔊 ' + t; });
+  if (!state.coach || !window.speechSynthesis) return;
+  var u = new SpeechSynthesisUtterance(t); u.lang = 'de-DE'; u.rate = 1.05; speechSynthesis.cancel(); speechSynthesis.speak(u);
+}
+function announce(t) { document.getElementById('live').textContent = t; }
+function newPlayer(e, svgs, opts) {
+  var p = new FitFig.Player(e.data, svgs, Object.assign({muscles: e.muscles, theme: state.dark ? 'dark' : 'light'}, opts || {}));
+  p.coaching = state.coach; p.on('cue', function (c) { speak(c.text); });
+  players.push(p); return p;
+}
+// ------------------------------------------------------------- Liste B
+function buildList() {
+  var sec = document.getElementById('liste'); sec.innerHTML = '';
+  EX.forEach(function (e) {
+    var row = el('<div class="card row"><h3>' + e.kurzname + '</h3><div class="sub">' + e.kategorie + ' · ' + e.geraet + '</div>' +
+      '<div class="rowbody"><div class="vcol"><div class="stageB" role="button" tabindex="0" aria-label="' + e.kurzname + ', ' + e.data.views.map(function (v) { return v.titel; }).join(' und ') +
+      '. Antippen zum Abspielen."><span class="vtag">' + vk(e.data.views[0]).toUpperCase() + '</span><span class="reps"></span><span class="play">' + PLAY + '</span></div>' +
+      '<div class="stageS" role="button" tabindex="0" aria-label="Zweite Ansicht ' + vk(e.data.views[1]) + ', antippen zum Tauschen"><span class="vtag">' + vk(e.data.views[1]).toUpperCase() + '</span><span class="swap">&#8645;</span></div></div>' +
+      '<div class="info"></div></div><div class="stripwrap"></div></div>');
+    var stage = row.querySelector('.stageB'), small = row.querySelector('.stageS'), a = svgEl('v'), b = svgEl('v');
+    stage.appendChild(a); small.appendChild(b);
+    row.querySelector('.info').appendChild(mmap(e));
+    row.querySelector('.info').insertAdjacentHTML('beforeend', legend(e));
+    sec.appendChild(row);
+    var p = newPlayer(e, [a, b], {maxReps: 3}), swapped = false;
+    p.on('tick', function (s) { stage.classList.toggle('playing', s.playing); row.querySelector('.reps').textContent = s.playing ? (p.reps + 1) + '/3' : ''; });
+    small.addEventListener('click', function () {      // Ansichten tauschen (keine Ueberlappung: eigenes Feld), Phase bleibt
+      swapped = !swapped;
+      stage.insertBefore(swapped ? b : a, stage.querySelector('.vtag')); small.insertBefore(swapped ? a : b, small.querySelector('.vtag'));
+      stage.querySelector('.vtag').textContent = vk(e.data.views[swapped ? 1 : 0]).toUpperCase();
+      small.querySelector('.vtag').textContent = vk(e.data.views[swapped ? 0 : 1]).toUpperCase();
+      p.render();
+    });
+    small.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); small.click(); } });
+    stage.addEventListener('click', function (ev) {
+      if (state.reduced) { toggleStrip(row.querySelector('.stripwrap'), p, e); return; }
+      p.toggle(); announce(p.playing ? e.kurzname + ' läuft' : e.kurzname + ' pausiert');
+    });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { en.forEach(function (x) { if (!x.isIntersecting && p.playing) p.stop(); }); }, {threshold: 0.2}).observe(stage);
+  });
+}
+function stripHtml(p, e) {
+  var h = '<div class="strip">';
+  p.track.kf.forEach(function (k, i) {
+    if (e.data.isometric && i > 0) return;
+    var ph = e.data.phasen[k.name] || {titel: k.name, sr: ''};
+    e.data.views.forEach(function (v, vi) {
+      h += '<figure>' + p.stillSvg(vi, i, true) + '<figcaption><b>' + (i + 1) + '. ' + ph.titel + ' · ' + vk(v) + '</b>' + (vi === 0 ? ph.sr : '') + '</figcaption></figure>';
+    });
+  });
+  return h + '</div>';
+}
+function toggleStrip(w, p, e) { w.innerHTML = w.innerHTML ? '' : stripHtml(p, e); }
+// ------------------------------------------------------------- Doppelbuehne
+// Regel (Opus R5 5b): Quotient der Seitenverhaeltnisse q <= 1,6 -> nebeneinander, proportional; q > 1,6 -> gestapelt
+// (breite Ansicht oben, hohe darunter, max. Hoehe 0,9 x Buehnenbreite). Die Ansicht mit dem Marker ist nie schmaler als 45 %.
+function ar(v) { return v.viewbox[2] / v.viewbox[3]; }
+function layoutStage(ds, e, markerViews) {
+  var ars = e.data.views.map(ar), q = Math.max.apply(null, ars) / Math.min.apply(null, ars), side = q <= 1.6;
+  if (side && markerViews && markerViews.length) {
+    var sum = ars[0] + ars[1];
+    e.data.views.forEach(function (v, i) { if (markerViews.indexOf(v.id) >= 0 && ars[i] / sum < 0.45) side = false; });
+  }
+  var d = ds.node, W = d.clientWidth || d.parentNode.clientWidth || 340;
+  d.classList.toggle('stacked', !side);
+  var order = ars[0] >= ars[1] ? [0, 1] : [1, 0];
+  Array.prototype.forEach.call(d.querySelectorAll('.dstage'), function (s) {
+    var i = Number(s.dataset.vi), tall = ars[i] < Math.max.apply(null, ars);
+    s.style.order = side ? i : order.indexOf(i);
+    s.style.flex = side ? ars[i].toFixed(3) + ' 1 0' : '';
+    s.classList.toggle('tall', !side && tall);
+    var sv = s.querySelector('svg');
+    if (!side && tall) {
+      var minW = (markerViews && markerViews.indexOf(e.data.views[i].id) >= 0) ? 0.45 : 0;
+      sv.style.maxHeight = Math.round(W * Math.max(0.9, minW / ars[i])) + 'px';
+    } else sv.style.maxHeight = '';
+  });
+  ds.stacked = !side;
+}
+function dblStage(e, opts) {
+  var d = el('<div class="dbl"></div>'), svgs = [], ds = {node: d, svgs: svgs};
+  e.data.views.forEach(function (v, i) {
+    var s = el('<div class="dstage" data-vi="' + i + '"><span class="vtag">' + (v.titel.length > 12 ? vk(v) : v.titel).toUpperCase() + '</span></div>');
+    var sv = svgEl(); s.appendChild(sv); d.appendChild(s); svgs.push(sv);
+  });
+  ds.layout = function (mv) { layoutStage(ds, e, mv); };
+  return ds;
+}
+// ------------------------------------------------------------- Karte A "Heute dran"
+function buildToday() {
+  var sec = document.getElementById('heute'); sec.innerHTML = '';
+  var e = byId['latzug-breit'];
+  var c = el('<div class="card"><button class="collapse">Bühne einklappen</button><h3 style="margin:0;font-size:17px">' + e.kurzname + '</h3><div class="sub">3 Sätze · 10 Wdh · 45 kg · Satz 2 von 3</div></div>');
+  var ds = dblStage(e); c.appendChild(ds.node);
+  c.insertAdjacentHTML('beforeend', '<div class="controls"><button class="btn primary" id="tdPlay">▶</button><span class="phase" id="tdPhase"></span></div><div class="caption"></div>' +
+    '<table class="sets"><tr><td>Satz 1</td><td>45 kg × 10</td><td>✓</td></tr><tr><td><b>Satz 2</b></td><td>45 kg × 10</td><td>○</td></tr><tr><td>Satz 3</td><td>45 kg × 10</td><td>○</td></tr></table>');
+  sec.appendChild(c); stages.push({ds: ds, mv: function () { return null; }}); ds.layout();
+  var p = newPlayer(e, ds.svgs, {}), btn = c.querySelector('#tdPlay');
+  p.on('tick', function (s) { btn.textContent = s.playing ? '❚❚' : '▶'; c.querySelector('#tdPhase').innerHTML = phaseLabel(e, s); });
+  var stopT = null;
+  function tog() { if (state.reduced) return; p.toggle(); clearTimeout(stopT); if (p.playing) stopT = setTimeout(function () { p.stop(); }, 60000); }
+  btn.onclick = tog; ds.node.onclick = tog;
+  c.querySelector('.collapse').onclick = function () { ds.node.classList.toggle('hidden'); this.textContent = ds.node.classList.contains('hidden') ? 'Bühne zeigen' : 'Bühne einklappen'; };
+  p.render();
+}
+function phaseLabel(e, s) {
+  var n = s.moving ? s.phase.split(' → ')[1] : s.phase, ph = e.data.phasen[n] || {titel: n};
+  return (s.moving ? '→ ' : '') + ph.titel + ' <small>' + (s.t).toFixed(1) + ' / ' + s.total.toFixed(1) + ' s</small>';
+}
+// ------------------------------------------------------------- Detail
+var detailP = null;
+function buildDetail() {
+  var sec = document.getElementById('detail'); sec.innerHTML = '';
+  var chips = el('<div class="seg" style="margin-bottom:8px;overflow-x:auto"></div>');
+  EX.forEach(function (x) { chips.appendChild(el('<button class="' + (x.id === state.detailId ? 'on' : '') + '" data-id="' + x.id + '" style="white-space:nowrap;flex:0 0 auto;padding:8px 10px">' + x.kurzname + '</button>')); });
+  chips.onclick = function (ev) { var b = ev.target.closest('button'); if (!b) return; state.detailId = b.dataset.id; state.err = state.anp = false; buildDetail(); };
+  sec.appendChild(chips);
+  var e = byId[state.detailId];
+  var c = el('<div class="card"><h3 style="margin:0;font-size:17px">' + e.name + '</h3><div class="sub">' + e.kategorie + ' · ' + e.geraet + '</div></div>');
+  var vseg = el('<div class="seg" style="margin-bottom:8px"><button data-v="beide" class="on">Beide</button>' + e.data.views.map(function (v, i) { return '<button data-v="' + i + '">' + vk(v) + '</button>'; }).join('') + '<button data-v="voll">⛶ Vollbild</button></div>');
+  c.appendChild(vseg);
+  var ds = dblStage(e), stageWrap = el('<div></div>'); stageWrap.appendChild(ds.node); c.appendChild(stageWrap);
+  var stripW = el('<div></div>'); c.appendChild(stripW);
+  c.insertAdjacentHTML('beforeend',
+    '<div class="phase" id="dPhase"></div><div class="caption"></div>' +
+    '<div class="scrub"><input type="range" id="dScrub" min="0" step="0.01" aria-label="Spulen"></div>' +
+    '<div class="controls"><button class="btn primary" id="dPlay" aria-label="Abspielen">▶</button><button class="btn" id="dPrev">◀ Phase</button><button class="btn" id="dNext">Phase ▶</button>' +
+    '<div class="seg" style="flex:1;min-width:120px" id="dSpeed"><button data-s="1" class="on">1×</button><button data-s="0.5">½×</button><button data-s="0.25">¼×</button></div></div>' +
+    '<div class="toggles" id="dTog"></div><div id="dInfo"></div>');
+  var mm = el('<div class="card"><h3 style="margin:0 0 6px;font-size:15px">Muskeln</h3></div>'); mm.appendChild(mmap(e)); mm.insertAdjacentHTML('beforeend', legend(e));
+  sec.appendChild(c); sec.appendChild(mm); ds.layout();
+  stages.push({ds: ds, mv: function () { var f0 = e.data.fehler[0]; return state.err && f0 ? f0.marker.views : null; }}); var p = detailP = newPlayer(e, ds.svgs, {}), scrub = c.querySelector('#dScrub');
+  scrub.max = p.tl.total;
+  p.phaseMarks().forEach(function (m) {
+    var ph = e.data.phasen[m.name] || {titel: m.name};
+    c.querySelector('.scrub').insertAdjacentHTML('beforeend', '<span class="tick" style="left:' + (100 * m.t / p.tl.total) + '%">' + ph.titel + '</span>');
+  });
+  p.on('tick', function (s) {
+    c.querySelector('#dPlay').textContent = s.playing ? '❚❚' : '▶';
+    c.querySelector('#dPhase').innerHTML = phaseLabel(e, s);
+    if (document.activeElement !== scrub) scrub.value = s.t;
+  });
+  p.setSpeed(state.speed);
+  var dStop = null;
+  function dTog() { if (state.reduced) return; p.toggle(); clearTimeout(dStop); if (p.playing) dStop = setTimeout(function () { p.stop(); }, 60000); }
+  c.querySelector('#dPlay').onclick = dTog;
+  ds.node.onclick = dTog;
+  ds.node.ondblclick = function (ev) { var st = ev.target.closest('.dstage'); if (st) setView(String(st.dataset.vi)); };
+  c.querySelector('#dPrev').onclick = function () { var n = p.step(-1); announce((e.data.phasen[n] || {}).sr || n); };
+  c.querySelector('#dNext').onclick = function () { var n = p.step(1); announce((e.data.phasen[n] || {}).sr || n); };
+  scrub.oninput = function () { p.pause(); p.seek(Number(scrub.value)); };
+  // Wischen ueber die Buehne = spulen
+  var sx = null, st0 = 0;
+  ds.node.addEventListener('pointerdown', function (ev) { sx = ev.clientX; st0 = p.t; });
+  ds.node.addEventListener('pointermove', function (ev) { if (sx === null || Math.abs(ev.clientX - sx) < 12) return; p.pause(); p.seek(st0 + (ev.clientX - sx) / ds.node.clientWidth * p.tl.total); });
+  ds.node.addEventListener('pointerup', function () { sx = null; });
+  c.querySelector('#dSpeed').onclick = function (ev) { var b = ev.target.closest('button'); if (!b) return; state.speed = Number(b.dataset.s); p.setSpeed(state.speed); this.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); }); };
+  function setView(v) {
+    state.detailView = v;
+    vseg.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x.dataset.v === v); });
+    if (v === 'voll') { var f = stageWrap.requestFullscreen ? stageWrap.requestFullscreen() : null; vseg.querySelector('[data-v=beide]').classList.add('on'); return; }
+    ds.node.querySelectorAll('.dstage').forEach(function (s) { s.classList.toggle('hidden', v !== 'beide' && s.dataset.vi !== v); });
+  }
+  vseg.onclick = function (ev) { var b = ev.target.closest('button'); if (b) setView(b.dataset.v); };
+  // Fehler / Anpassung
+  var tog = c.querySelector('#dTog'), info = c.querySelector('#dInfo');
+  var f = e.data.fehler[0], a = e.data.anpassungen[0];
+  if (f) tog.appendChild(el('<button class="chip' + (state.err ? ' on' : '') + '" id="dErr">⚠ Typischer Fehler</button>'));
+  if (a) tog.appendChild(el('<button class="chip' + (state.anp ? ' on' : '') + '" id="dAnp">✓ Angepasst: ' + a.titel + '</button>'));
+  function applyVariant() {
+    p.setTrack(state.err && f ? 'fehler:' + f.id : (state.anp && a ? 'anpassung:' + a.id : 'basis'));
+    scrub.max = p.tl.total;
+    ds.layout(state.err && f ? (f.marker.views || e.data.views.map(function (v) { return v.id; })) : null);
+    p.render();
+    ds.node.querySelectorAll('.dstage').forEach(function (s) { s.classList.toggle('framed-err', !!(state.err && f)); s.classList.toggle('framed-ok', !!(state.anp && a && !state.err)); });
+    info.innerHTML = (state.err && f ? '<div class="box err"><b>Typischer Fehler: ' + f.titel + '</b>' + f.text + '</div>' : '') +
+      (state.anp && a && !state.err ? '<div class="box ok"><b>Angepasst für dich: ' + a.titel + '</b>' + (a.text || '') + (a.marke ? ' <i>Grüne Marke = bis hier.</i>' : '') + (a.vorschlag ? '<br><small>(Vorschlag – Anpassung noch nicht in den Übungsdaten)</small>' : '') + '</div>' : '');
+    tog.querySelectorAll('.chip').forEach(function (x) { x.classList.toggle('on', (x.id === 'dErr' && state.err) || (x.id === 'dAnp' && state.anp)); });
+    if (state.reduced) stripW.innerHTML = stripHtml(p, e);
+  }
+  tog.onclick = function (ev) { var b = ev.target.closest('.chip'); if (!b) return; if (b.id === 'dErr') { state.err = !state.err; state.anp = false; } else { state.anp = !state.anp; state.err = false; } applyVariant(); };
+  applyVariant();
+  if (state.reduced) {
+    ds.node.classList.add('hidden'); stripW.innerHTML = stripHtml(p, e);
+    ['#dPlay', '#dSpeed', '.scrub', '#dPhase'].forEach(function (q) { c.querySelector(q).classList.add('hidden'); });
+  }
+  p.render();
+}
+// ------------------------------------------------------------- Einstellungen
+var stages = [];
+function relayout() { stages.forEach(function (x) { x.ds.layout(x.mv()); }); players.forEach(function (p) { p.render(); }); }
+window.addEventListener('resize', relayout);
+function rebuild() { players.forEach(function (p) { p.stop && (p.playing = false); }); players = []; stages = []; buildList(); buildToday(); buildDetail(); }
+document.querySelector('.tabs').onclick = function (ev) {
+  var b = ev.target.closest('button'); if (!b) return;
+  document.querySelectorAll('.tabs button').forEach(function (x) { x.classList.toggle('on', x === b); });
+  document.querySelectorAll('main section').forEach(function (s) { s.classList.toggle('on', s.id === b.dataset.tab); });
+  players.forEach(function (p) { if (p.playing) p.stop(); });
+  relayout();
+};
+function chip(id, key, after) {
+  var b = document.getElementById(id); b.classList.toggle('on', state[key]); b.setAttribute('aria-pressed', String(state[key]));
+  b.onclick = function () { state[key] = !state[key]; b.classList.toggle('on', state[key]); b.setAttribute('aria-pressed', String(state[key])); after(); };
+}
+chip('tCoach', 'coach', function () { players.forEach(function (p) { p.coaching = state.coach; }); if (!state.coach && window.speechSynthesis) speechSynthesis.cancel(); });
+chip('tReduce', 'reduced', rebuild);
+chip('tDark', 'dark', function () { document.body.classList.toggle('dark', state.dark); rebuild(); });
+rebuild();
+// Fuer automatisierte Screenshots
+window.demo = {state: state, players: function () { return players; }, detail: function () { return detailP; }, rebuild: rebuild,
+  tab: function (t) { document.querySelector('.tabs [data-tab=' + t + ']').click(); },
+  open: function (id) { state.detailId = id; state.err = state.anp = false; buildDetail(); }};
+})();
+</script>
+</body></html>

@@ -1,0 +1,686 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "fitness-app/pose.schema.json",
+  "title": "Posen-Datei v2 (3D, zwei Ansichten)",
+  "description": "Siehe data/poses/FORMAT.md. cm, Grad, Sekunden; x vorn, y oben, z links.",
+  "type": "object",
+  "required": [
+    "id",
+    "version",
+    "views",
+    "keyframes",
+    "tempo",
+    "phasen"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "version": {
+      "const": 2
+    },
+    "views": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "cam",
+          "titel"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "cam": {
+            "enum": [
+              "side",
+              "front",
+              "back"
+            ]
+          },
+          "yaw": {
+            "type": "number"
+          },
+          "pitch": {
+            "type": "number"
+          },
+          "titel": {
+            "type": "string"
+          },
+          "format": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "kurz": {
+            "type": "string",
+            "maxLength": 10,
+            "description": "Kurztitel fuer Tabs (<= 10 Zeichen), z. B. 'Schulter'"
+          }
+        }
+      }
+    },
+    "ansichten_begruendung": {
+      "type": "string"
+    },
+    "mirror": {
+      "type": "boolean"
+    },
+    "isometric": {
+      "type": "boolean"
+    },
+    "hands": {
+      "type": "object",
+      "properties": {
+        "l": {
+          "enum": [
+            "fist",
+            "flat"
+          ]
+        },
+        "r": {
+          "enum": [
+            "fist",
+            "flat"
+          ]
+        },
+        "both": {
+          "enum": [
+            "fist",
+            "flat"
+          ]
+        }
+      }
+    },
+    "base_pose": {
+      "$ref": "#/$defs/pose"
+    },
+    "props": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/prop"
+      }
+    },
+    "keyframes": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 4,
+      "items": {
+        "$ref": "#/$defs/keyframe"
+      }
+    },
+    "tempo": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "dauer"
+        ],
+        "properties": {
+          "dauer": {
+            "type": "number"
+          },
+          "typ": {
+            "enum": [
+              "exzentrisch",
+              "konzentrisch",
+              "neutral",
+              "halten"
+            ]
+          },
+          "ease": {
+            "enum": [
+              "kontrolliert",
+              "kraftvoll",
+              "weich",
+              "linear"
+            ]
+          }
+        }
+      }
+    },
+    "end_keyframe": {
+      "type": "string"
+    },
+    "phasen": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "titel",
+          "sr"
+        ],
+        "properties": {
+          "titel": {
+            "type": "string"
+          },
+          "sr": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "cues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "phase",
+          "text"
+        ],
+        "properties": {
+          "phase": {
+            "type": "string"
+          },
+          "offset": {
+            "type": "number"
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 60
+          },
+          "wdh": {
+            "enum": [
+              "erste",
+              "jede"
+            ]
+          }
+        }
+      }
+    },
+    "pfeile": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "point",
+          "von",
+          "nach"
+        ],
+        "properties": {
+          "point": {
+            "type": "string"
+          },
+          "von": {
+            "type": "string"
+          },
+          "nach": {
+            "type": "string"
+          },
+          "offset": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "views": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "beide_enden": {
+            "type": "boolean"
+          },
+          "trim": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "fehler": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "titel",
+          "text",
+          "marker",
+          "keyframes"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "titel": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "marker": {
+            "type": "object",
+            "required": [
+              "point",
+              "views",
+              "kf"
+            ],
+            "properties": {
+              "point": {
+                "type": "string"
+              },
+              "r": {
+                "type": "number"
+              },
+              "views": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1
+              },
+              "kf": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1
+              },
+              "r_by_view": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "number"
+                },
+                "description": "Radius je Ansicht (cm), z. B. {\"front\": 6}"
+              }
+            }
+          },
+          "keyframes": {
+            "$ref": "#/$defs/overrides"
+          },
+          "props": {
+            "type": "array"
+          }
+        }
+      }
+    },
+    "anpassungen": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "titel",
+          "keyframes"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "titel": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "marke": {
+            "type": "object",
+            "required": [
+              "point",
+              "kf"
+            ],
+            "properties": {
+              "point": {
+                "type": "string"
+              },
+              "kf": {
+                "type": "string"
+              }
+            }
+          },
+          "keyframes": {
+            "$ref": "#/$defs/overrides"
+          },
+          "props": {
+            "type": "array"
+          }
+        }
+      }
+    },
+    "pruefungen": {
+      "type": "array",
+      "minItems": 0,
+      "items": {
+        "type": "object",
+        "required": [
+          "kf",
+          "messung",
+          "text"
+        ],
+        "properties": {
+          "kf": {
+            "type": "string"
+          },
+          "spur": {
+            "type": "string"
+          },
+          "messung": {
+            "enum": [
+              "punkt_x",
+              "punkt_y",
+              "punkt_z",
+              "dx",
+              "dy",
+              "dz",
+              "abstand",
+              "gelenk",
+              "segment_horizontal",
+              "segment_vertikal",
+              "segment_vertikal_seite",
+              "arm_abspreizung",
+              "abstand_linie",
+              "bild_dx",
+              "bild_dy",
+              "bild_abstand",
+              "bild_winkel",
+              "bild_segment_vertikal",
+              "bild_sichtbar",
+              "kamera_pitch"
+            ]
+          },
+          "punkt": {
+            "type": "string"
+          },
+          "bezug": {
+            "type": "string"
+          },
+          "gelenk": {
+            "type": "string"
+          },
+          "segment": {
+            "type": "string"
+          },
+          "a": {
+            "type": "string"
+          },
+          "b": {
+            "type": "string"
+          },
+          "seite": {
+            "enum": [
+              "l",
+              "r"
+            ]
+          },
+          "min": {
+            "type": "number"
+          },
+          "max": {
+            "type": "number"
+          },
+          "text": {
+            "type": "string"
+          },
+          "ansicht": {
+            "enum": [
+              1,
+              2
+            ]
+          },
+          "c": {
+            "type": "string"
+          },
+          "schwere": {
+            "enum": [
+              "fehler",
+              "warnung"
+            ]
+          }
+        }
+      },
+      "description": "Nur Zusatzpruefungen; Pflichtnormen stehen in data/poses/normen.json"
+    },
+    "asymmetrisch": {
+      "type": "boolean",
+      "description": "Seiten absichtlich ungleich (mirror:false); sonst |l-r| > 8 Grad = Fehler (A4)"
+    }
+  },
+  "$defs": {
+    "pose": {
+      "type": "object",
+      "properties": {
+        "root": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 3
+        }
+      },
+      "propertyNames": {
+        "pattern": "^(root|trunk|roll|yaw|spine|spine_lat|spine_rot|neck|neck_rot|(scap_elev|scap_pro|shoulder|shoulder_plane|shoulder_rot|elbow|wrist|hip|hip_abd|hip_rot|knee|ankle)_[lr])$"
+      },
+      "additionalProperties": {
+        "type": "number"
+      }
+    },
+    "fix": {
+      "type": "object",
+      "oneOf": [
+        {
+          "required": [
+            "point",
+            "at"
+          ],
+          "properties": {
+            "at": {
+              "oneOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "minItems": 2,
+                  "maxItems": 3
+                },
+                {
+                  "const": "keep"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "required": [
+            "point",
+            "on"
+          ]
+        },
+        {
+          "required": [
+            "point",
+            "to"
+          ],
+          "properties": {
+            "offset": {
+              "type": "array",
+              "items": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "minItems": 2,
+              "maxItems": 3
+            }
+          }
+        },
+        {
+          "required": [
+            "point",
+            "line"
+          ],
+          "properties": {
+            "line": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          }
+        },
+        {
+          "required": [
+            "segment",
+            "dir"
+          ],
+          "properties": {
+            "dir": {
+              "type": "array",
+              "items": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "minItems": 3,
+              "maxItems": 3
+            }
+          }
+        },
+        {
+          "required": [
+            "segment",
+            "angle"
+          ]
+        }
+      ]
+    },
+    "keyframe": {
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "pose": {
+          "$ref": "#/$defs/pose"
+        },
+        "abs": {
+          "type": "object"
+        },
+        "fix": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/fix"
+          }
+        },
+        "free": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "hold": {
+          "type": "number"
+        },
+        "linear": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "point"
+            ]
+          }
+        }
+      }
+    },
+    "overrides": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "pose": {
+            "$ref": "#/$defs/pose"
+          },
+          "abs": {
+            "type": "object"
+          },
+          "fix": {
+            "type": "array"
+          },
+          "free": {
+            "type": "array"
+          },
+          "linear": {
+            "type": "array"
+          },
+          "hold": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "prop": {
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "floor",
+            "mat",
+            "bench",
+            "box",
+            "cyl",
+            "sphere",
+            "roller",
+            "dumbbell",
+            "kettlebell",
+            "cable",
+            "bar",
+            "line", "langhantel", "rack", "schraegbank", "pullbar", "dipstation", "maschinensitz", "hebelarm", "hackmaschine", "assist_maschine", "scottbank", "hyperextensionbank", "trapbar", "ab_roller", "band", "trx", "kabel_griffe", "laufband", "ergometer", "crosstrainer", "rudergeraet", "springseil", "wasser", "wand_tuerrahmen", "handtuch_stoecke"]
+        },
+        "attach": {
+          "type": "string"
+        },
+        "layer": {
+          "enum": [
+            "under"
+          ]
+        },
+        "bias": {
+          "type": "number"
+        },
+        "views": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "opacity_by_view": {
+          "type": "object"
+        },
+        "crop": {
+          "type": "boolean"
+        },
+        "quer": {
+          "type": "boolean",
+          "description": "bench: quer zur Blickrichtung (Laenge in z), z. B. Haende erhoeht"
+        }
+      }
+    }
+  }
+}

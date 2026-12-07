@@ -1,0 +1,527 @@
+[
+ {
+  "id": "koerpergewicht",
+  "name": "Körpergewicht (ohne Geräte)",
+  "ort": [
+   "zuhause",
+   "gym",
+   "unterwegs"
+  ]
+ },
+ {
+  "id": "matte",
+  "name": "Trainingsmatte",
+  "ort": [
+   "zuhause",
+   "gym",
+   "unterwegs"
+  ]
+ },
+ {
+  "id": "kurzhanteln",
+  "name": "Kurzhanteln",
+  "ort": [
+   "zuhause",
+   "gym"
+  ]
+ },
+ {
+  "id": "langhantel",
+  "name": "Langhantel",
+  "ort": [
+   "zuhause",
+   "gym"
+  ]
+ },
+ {
+  "id": "sz-stange",
+  "name": "SZ-Stange",
+  "ort": [
+   "zuhause",
+   "gym"
+  ]
+ },
+ {
+  "id": "kettlebell",
+  "name": "Kettlebell",
+  "ort": [
+   "zuhause",
+   "gym"
+  ]
+ },
+ {
+  "id": "widerstandsband",
+  "name": "Widerstandsband (Tube/Loop)",
+  "ort": [
+   "zuhause",
+   "gym",
+   "unterwegs"
+  ]
+ },
+ {
+  "id": "miniband",
+  "name": "Miniband",
+  "ort": [
+   "zuhause",
+   "gym",
+   "unterwegs"
+  ]
+ },
+ {
+  "id": "klimmzugstange",
+  "name": "Klimmzugstange",
+  "ort": [
+   "zuhause",
+   "gym"
+  ]
+ },
+ {
+  "id": "hantelbank",
+  "name": "Hantelbank (flach)",
+  "ort": [
+   "zuhause",
+   "gym"
+  ]
+ },
+ {
+  "id": "schraegbank",
+  "name": "Schrägbank (verstellbar)",
+  "ort": [
+   "zuhause",
+   "gym"
+  ]
+ },
+ {
+  "id": "gymnastikball",
+  "name": "Gymnastikball",
+  "ort": [
+   "zuhause",
+   "gym"
+  ]
+ },
+ {
+  "id": "dip-station",
+  "name": "Dip-Station / Barren",
+  "ort": [
+   "zuhause",
+   "gym"
+  ]
+ },
+ {
+  "id": "stuhl",
+  "name": "Stabiler Stuhl",
+  "ort": [
+   "zuhause",
+   "unterwegs"
+  ]
+ },
+ {
+  "id": "tisch",
+  "name": "Stabiler Tisch",
+  "ort": [
+   "zuhause",
+   "unterwegs"
+  ]
+ },
+ {
+  "id": "handtuch",
+  "name": "Handtuch",
+  "ort": [
+   "zuhause",
+   "gym",
+   "unterwegs"
+  ]
+ },
+ {
+  "id": "wand",
+  "name": "Wand / Türrahmen",
+  "ort": [
+   "zuhause",
+   "gym",
+   "unterwegs"
+  ]
+ },
+ {
+  "id": "treppe",
+  "name": "Treppe / Stufe",
+  "ort": [
+   "zuhause",
+   "unterwegs"
+  ]
+ },
+ {
+  "id": "springseil",
+  "name": "Springseil",
+  "ort": [
+   "zuhause",
+   "gym",
+   "unterwegs"
+  ]
+ },
+ {
+  "id": "ab-roller",
+  "name": "Ab-Roller (Bauchroller)",
+  "ort": [
+   "zuhause",
+   "gym"
+  ]
+ },
+ {
+  "id": "foam-roller",
+  "name": "Faszienrolle",
+  "ort": [
+   "zuhause",
+   "gym"
+  ]
+ },
+ {
+  "id": "sliders",
+  "name": "Sliders (Gleitscheiben)",
+  "ort": [
+   "zuhause",
+   "gym"
+  ]
+ },
+ {
+  "id": "step-box",
+  "name": "Step-Box / Plyo-Box",
+  "ort": [
+   "zuhause",
+   "gym"
+  ]
+ },
+ {
+  "id": "trx",
+  "name": "Schlingentrainer (TRX)",
+  "ort": [
+   "zuhause",
+   "gym",
+   "unterwegs"
+  ]
+ },
+ {
+  "id": "kabelzug",
+  "name": "Kabelzug",
+  "ort": [
+   "gym"
+  ]
+ },
+ {
+  "id": "multipresse",
+  "name": "Multipresse (Smith Machine)",
+  "ort": [
+   "gym"
+  ]
+ },
+ {
+  "id": "latzug-maschine",
+  "name": "Latzug-Maschine",
+  "ort": [
+   "gym"
+  ]
+ },
+ {
+  "id": "ruder-maschine-sitzend",
+  "name": "Rudermaschine sitzend (Brustauflage)",
+  "ort": [
+   "gym"
+  ]
+ },
+ {
+  "id": "brustpresse-maschine",
+  "name": "Brustpresse-Maschine",
+  "ort": [
+   "gym"
+  ]
+ },
+ {
+  "id": "butterfly-maschine",
+  "name": "Butterfly-Maschine (Pec Deck)",
+  "ort": [
+   "gym"
+  ]
+ },
+ {
+  "id": "schulterpresse-maschine",
+  "name": "Schulterpresse-Maschine",
+  "ort": [
+   "gym"
+  ]
+ },
+ {
+  "id": "beinpresse",
+  "name": "Beinpresse",
+  "ort": [
+   "gym"
+  ]
+ },
+ {
+  "id": "beinstrecker-maschine",
+  "name": "Beinstrecker-Maschine",
+  "ort": [
+   "gym"
+  ]
+ },
+ {
+  "id": "beinbeuger-maschine",
+  "name": "Beinbeuger-Maschine",
+  "ort": [
+   "gym"
+  ]
+ },
+ {
+  "id": "adduktoren-maschine",
+  "name": "Adduktoren-Maschine",
+  "ort": [
+   "gym"
+  ]
+ },
+ {
+  "id": "abduktoren-maschine",
+  "name": "Abduktoren-Maschine",
+  "ort": [
+   "gym"
+  ]
+ },
+ {
+  "id": "wadenmaschine",
+  "name": "Wadenmaschine",
+  "ort": [
+   "gym"
+  ]
+ },
+ {
+  "id": "hackenschmidt-maschine",
+  "name": "Hackenschmidt-Maschine",
+  "ort": [
+   "gym"
+  ]
+ },
+ {
+  "id": "hyperextension-bank",
+  "name": "Hyperextension-Bank",
+  "ort": [
+   "gym"
+  ]
+ },
+ {
+  "id": "scott-bank",
+  "name": "Scottbank (Preacher)",
+  "ort": [
+   "gym"
+  ]
+ },
+ {
+  "id": "klimmzug-assist-maschine",
+  "name": "Klimmzug-/Dip-Assist-Maschine",
+  "ort": [
+   "gym"
+  ]
+ },
+ {
+  "id": "bauchmaschine",
+  "name": "Bauchmaschine",
+  "ort": [
+   "gym"
+  ]
+ },
+ {
+  "id": "t-bar",
+  "name": "T-Bar-Rudergerät",
+  "ort": [
+   "gym"
+  ]
+ },
+ {
+  "id": "glute-maschine",
+  "name": "Glute-Maschine (Hip Thrust/Kickback)",
+  "ort": [
+   "gym"
+  ]
+ },
+ {
+  "id": "ergometer",
+  "name": "Fahrradergometer / Heimtrainer",
+  "ort": [
+   "zuhause",
+   "gym"
+  ]
+ },
+ {
+  "id": "crosstrainer",
+  "name": "Crosstrainer",
+  "ort": [
+   "gym"
+  ]
+ },
+ {
+  "id": "laufband",
+  "name": "Laufband",
+  "ort": [
+   "gym"
+  ]
+ },
+ {
+  "id": "rudergeraet",
+  "name": "Rudergerät (Cardio)",
+  "ort": [
+   "gym"
+  ]
+ },
+ {
+  "id": "stepper",
+  "name": "Stepper / Treppensteiger",
+  "ort": [
+   "gym"
+  ]
+ },
+ {
+  "id": "landmine",
+  "name": "Landmine-Halterung",
+  "ort": [
+   "gym"
+  ]
+ },
+ {
+  "id": "rack",
+  "name": "Power-Rack / Hantelablage",
+  "ort": [
+   "zuhause",
+   "gym"
+  ]
+ },
+ {
+  "id": "negativbank",
+  "name": "Negativbank",
+  "ort": [
+   "gym"
+  ]
+ },
+ {
+  "id": "trizeps-maschine",
+  "name": "Trizeps-Maschine",
+  "ort": [
+   "gym"
+  ]
+ },
+ {
+  "id": "bizeps-maschine",
+  "name": "Bizepscurl-Maschine",
+  "ort": [
+   "gym"
+  ]
+ },
+ {
+  "id": "seitheben-maschine",
+  "name": "Seitheben-Maschine",
+  "ort": [
+   "gym"
+  ]
+ },
+ {
+  "id": "rueckenstrecker-maschine",
+  "name": "Rückenstrecker-Maschine",
+  "ort": [
+   "gym"
+  ]
+ },
+ {
+  "id": "rotationsmaschine",
+  "name": "Rotationsmaschine (Rumpfdrehung)",
+  "ort": [
+   "gym"
+  ]
+ },
+ {
+  "id": "unterarmroller",
+  "name": "Unterarmroller (Wrist Roller)",
+  "ort": [
+   "zuhause",
+   "gym"
+  ]
+ },
+ {
+  "id": "hantelscheibe",
+  "name": "Hantelscheibe",
+  "ort": [
+   "zuhause",
+   "gym"
+  ]
+ },
+ {
+  "id": "handtrainer",
+  "name": "Handtrainer (Gripper)",
+  "ort": [
+   "zuhause",
+   "gym",
+   "unterwegs"
+  ]
+ },
+ {
+  "id": "medizinball",
+  "name": "Medizinball / Slam Ball",
+  "ort": [
+   "zuhause",
+   "gym"
+  ]
+ },
+ {
+  "id": "schlitten",
+  "name": "Trainingsschlitten (Sled)",
+  "ort": [
+   "gym"
+  ]
+ },
+ {
+  "id": "liegeergometer",
+  "name": "Liegeergometer",
+  "ort": [
+   "gym"
+  ]
+ },
+ {
+  "id": "ski-ergometer",
+  "name": "Ski-Ergometer",
+  "ort": [
+   "gym"
+  ]
+ },
+ {
+  "id": "armergometer",
+  "name": "Armkurbel-Ergometer",
+  "ort": [
+   "gym"
+  ]
+ },
+ {
+  "id": "battle-ropes",
+  "name": "Battle Ropes",
+  "ort": [
+   "gym"
+  ]
+ },
+ {
+  "id": "nordic-walking-stoecke",
+  "name": "Nordic-Walking-Stöcke",
+  "ort": [
+   "zuhause",
+   "unterwegs"
+  ]
+ },
+ {
+  "id": "fahrrad",
+  "name": "Fahrrad",
+  "ort": [
+   "zuhause",
+   "unterwegs"
+  ]
+ },
+ {
+  "id": "schwimmbad",
+  "name": "Schwimmbad",
+  "ort": [
+   "gym",
+   "unterwegs"
+  ]
+ }
+]

@@ -1,0 +1,38 @@
+{
+ "_beschreibung": "Übungs-IDs aus v1 (data/exercises.json vom 02.12.) bzw. Review-Vorschlägen, die in v2 umbenannt oder zusammengeführt wurden: alte ID -> neue ID.",
+ "umleitungen": {
+  "airbike": "air-bike",
+  "atmung-90-90": "zwerchfellatmung",
+  "brustschwimmen": "schwimmen-brust",
+  "dips-stuhl": "dips-bank",
+  "einbeinstand-balancekissen": "einbeinstand-instabil",
+  "faszienrolle-waden": "foam-roller-waden",
+  "hackenschmidt-wadenheben": "wadenmaschine-stehend",
+  "hampelmann-ohne-sprung": "step-jack",
+  "hueft-airplane": "hip-airplane",
+  "kabel-trizeps-kickback": "kabel-kickback",
+  "lh-kniebeuge-tief": "lh-kniebeuge",
+  "schwimmen": "schwimmen-kraul",
+  "skater-spruenge": "skater-sprung",
+  "treppen-step-up": "step-up",
+  "umgekehrtes-rudern-rack": "umgekehrtes-rudern"
+ },
+ "nicht_uebernommene_vorschlaege": [
+  "band-thruster",
+  "brustpresse-negativ-maschine",
+  "crunch-zehen-tippen",
+  "esel-wadenheben",
+  "goblet-squat-fersen-erhoeht",
+  "kabel-fliegende-hoch-tief",
+  "kh-fliegende-negativ",
+  "kh-hip-thrust-b-stance",
+  "kh-seitheben-schraeg-liegend",
+  "landmine-seitheben",
+  "lh-handgelenk-curl-ruecken",
+  "mp-negativ-bankdruecken",
+  "mp-shrugs",
+  "plank-rkc",
+  "scheren-kicks",
+  "step-up-hoch-kh"
+ ]
+}

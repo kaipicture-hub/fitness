@@ -1,0 +1,414 @@
+{
+ "ausfallschritt": {
+  "hueft-innenrotation": "Beine in Schrittbreite, keine Adduktion über die Mitte (Unterschied zu curtsy-lunge).",
+  "knie-rotation": "Sagittale Schrittbewegung, leichte seitliche Komponente (Referenz ausfallschritt-rueckwaerts 1).",
+  "wirbelsaeule-axial": "Körpergewicht ohne Zusatzlast."
+ },
+ "ausfallschritt-rueckwaerts": {
+  "hueft-innenrotation": "Beine in Schrittbreite, keine Adduktion über die Mitte (Unterschied zu curtsy-lunge).",
+  "knie-rotation": "Sagittale Schrittbewegung, leichte seitliche Komponente (Referenz ausfallschritt-rueckwaerts 1).",
+  "wirbelsaeule-axial": "Körpergewicht ohne Zusatzlast."
+ },
+ "ausfallschritt-wechsel-schnell": {
+  "hueft-innenrotation": "Beine in Schrittbreite, keine Adduktion über die Mitte (Unterschied zu curtsy-lunge).",
+  "knie-rotation": "Sagittale Schrittbewegung, leichte seitliche Komponente (Referenz ausfallschritt-rueckwaerts 1)."
+ },
+ "band-seitheben": {
+  "schulter-ueberkopf": "Seitheben bis Schulterhöhe (Anker kh-seitheben 1)."
+ },
+ "bayesian-curl": {
+  "schulter-endstellung": "Arm hinter dem Körper unter Dauerzug (Definition schulter-endstellung: Extension)."
+ },
+ "beinheben-gestreckt": {
+  "bauchdruck": "Gestrecktes Beinheben (Rückenlage) belastet die Bauchwand (Anker beinheben-liegend 2); quadrizeps-anspannen ist isometrisch ohne Beinheben."
+ },
+ "bizepscurl-handtuch": {
+  "ellbogen": "Leichter Handtuch-Curl mit Selbstwiderstand (Stufe 1)."
+ },
+ "brustpresse-iso-lateral": {
+  "kopf-tief": "Flache Position: Kopf nicht tiefer als Herz.",
+  "rueckenlage": "Sitzend/stehend an Maschine oder Kabel: keine Rückenlage."
+ },
+ "brustpresse-maschine": {
+  "kopf-tief": "Flache Position: Kopf nicht tiefer als Herz.",
+  "rueckenlage": "Sitzend/stehend an Maschine oder Kabel: keine Rückenlage."
+ },
+ "brustpresse-schraeg-maschine": {
+  "kopf-tief": "Flache Position: Kopf nicht tiefer als Herz.",
+  "rueckenlage": "Sitzend/stehend an Maschine oder Kabel: keine Rückenlage."
+ },
+ "bulgarian-split-squat": {
+  "bauchdruck": "Nur Körpergewicht: keine Zusatzlast, die Rumpfdruck erzeugt (Last-Unterschied zu LH-Variante).",
+  "pressatmung": "Körpergewicht: keine Pressatmung.",
+  "wirbelsaeule-axial": "Körpergewicht ohne Zusatzlast."
+ },
+ "burpee": {
+  "stoss": "Burpee mit Sprung (Anker burpee 3)."
+ },
+ "burpee-ohne-sprung": {
+  "stoss": "Ohne Sprung/Landung: nur Aufsetzen der Füße (1)."
+ },
+ "butterfly-maschine": {
+  "rueckenlage": "Sitzend/stehend an Maschine oder Kabel: keine Rückenlage."
+ },
+ "chin-up-band": {
+  "knien": "Kein Kniekontakt: freier Hang/Stütz bzw. Bandunterstützung."
+ },
+ "crunch": {
+  "hueft-beugung-tief": "Hüfte bleibt bei ~90°, Oberkörper kommt nach oben.",
+  "kopf-tief": "Flache Position: Kopf nicht tiefer als Herz."
+ },
+ "crunch-negativbank": {
+  "kopf-tief": "Negativbank: Kopf tiefer als Herz (Stufe 2, Anker crunch-negativbank)."
+ },
+ "crunch-schraeg": {
+  "hueft-beugung-tief": "Hüfte bleibt bei ~90°, Oberkörper kommt nach oben."
+ },
+ "curtsy-lunge": {
+  "hueft-innenrotation": "Anker curtsy-lunge 3 (Bein über die Mitte).",
+  "knie-rotation": "Anker curtsy-lunge 3 (Drehen auf belastetem Bein)."
+ },
+ "dips-assistiert": {
+  "knien": "Knie liegen auf dem Polster der Assistenzmaschine (Batch 2/4 vereinheitlicht: 2)."
+ },
+ "dips-brust": {
+  "knien": "Kein Kniekontakt: freier Hang/Stütz bzw. Bandunterstützung."
+ },
+ "dips-negativ": {
+  "knien": "Kein Kniekontakt: freier Hang/Stütz bzw. Bandunterstützung."
+ },
+ "dips-trizeps": {
+  "knien": "Kein Kniekontakt: freier Hang/Stütz bzw. Bandunterstützung."
+ },
+ "fahrrad-crunch": {
+  "wirbelsaeule-rotation": "Wechselseitige Rumpfrotation im Crunch (Rotation 2); crunch/fersentippen ohne Rotation bzw. nur seitlich."
+ },
+ "fersentippen": {
+  "kopf-tief": "Flache Position: Kopf nicht tiefer als Herz."
+ },
+ "fingerliegestuetz": {
+  "griff": "Fingerstütz: Fingerbeuger tragen Körpergewicht (Griff 2, hand 3).",
+  "handgelenk-streckung": "Stütz auf den Fingern: maximale Handgelenkstreckung (Stufe 3)."
+ },
+ "foam-roller-beinbeuger": {
+  "hueft-aussenrotation": "Bein gestreckt auf der Rolle: keine Außenrotation."
+ },
+ "foam-roller-gesaess": {
+  "hueft-aussenrotation": "Figur-4-Haltung auf der Rolle (Stufe 2, Anker figur-vier-dehnung)."
+ },
+ "frontkniebeuge": {
+  "ellbogen": "Stange auf Schultern/Rack, Ellbogen ohne direkte Last (Zercher-Variante 2).",
+  "handgelenk-streckung": "Front-Rack mit Langhantel = Stufe 3 (Anker frontkniebeuge)."
+ },
+ "gehen": {
+  "balance-sturz": "Vorwärtsgehen auf ebenem Grund (Stöcke stabilisieren): Sturzrisiko gering; Gegenstück laufband-rueckwaerts/-steigung 2 durch Richtung/Steigung.",
+  "knie-last": "Ebenes Gehen: Knie wenig gebeugt, keine Zusatzlast."
+ },
+ "goblet-squat": {
+  "handgelenk-streckung": "Gewicht vor der Brust gehalten, Handgelenk neutral (kein Rack)."
+ },
+ "hammercurl": {
+  "schulter-endstellung": "Oberarm neben dem Körper, keine Extension hinter dem Körper."
+ },
+ "handstand-frei": {
+  "balance-sturz": "Freier Handstand ohne Wand: Sturzrisiko (Anker handstand-frei 3); Wandvarianten 1.",
+  "nacken": "Statisches Halten: Kopf nicht belastet (Nacken 1)."
+ },
+ "handstand-liegestuetz": {
+  "nacken": "Kopf trägt beim Absenken Last (Anker handstand-liegestuetz 3)."
+ },
+ "handstand-liegestuetz-frei": {
+  "nacken": "Kopf trägt beim Absenken Last (Anker handstand-liegestuetz 3)."
+ },
+ "handstand-wand": {
+  "balance-sturz": "Wand stützt den Handstand (Wandvariante 1, Anker freier Handstand 3)."
+ },
+ "handstand-wand-brust": {
+  "balance-sturz": "Wand stützt den Handstand (Wandvariante 1, Anker freier Handstand 3)."
+ },
+ "hyperextension": {
+  "balance-sturz": "Feste Hyperextension-Bank: stabil (Ball-Variante 2 wegen Unterlage)."
+ },
+ "hyperextension-ball": {
+  "balance-sturz": "Gymnastikball als instabile Unterlage (Anker ball-crunch 2)."
+ },
+ "jm-press": {
+  "pressatmung": "Schwere LH-Presse in Rückenlage: Pressatmung 2 (Anker lh-bankdruecken)."
+ },
+ "kabel-brustdruecken": {
+  "rueckenlage": "Sitzend/stehend an Maschine oder Kabel: keine Rückenlage."
+ },
+ "kabel-curl": {
+  "schulter-endstellung": "Oberarm neben dem Körper, keine Extension hinter dem Körper."
+ },
+ "kabel-curl-einarmig": {
+  "schulter-endstellung": "Oberarm neben dem Körper, keine Extension hinter dem Körper."
+ },
+ "kabel-fliegende-bank": {
+  "rueckenlage": "Flache Bank: Rückenlage 2 (Anker kh-bankdruecken)."
+ },
+ "kabel-hammercurl-seil": {
+  "schulter-endstellung": "Oberarm neben dem Körper, keine Extension hinter dem Körper."
+ },
+ "kabel-rudern-breit": {
+  "wirbelsaeule-beugung": "Oberkörper pendelt/rundet am Kabel (Anker rudergeraet 2)."
+ },
+ "kabel-rudern-sitzend": {
+  "wirbelsaeule-beugung": "Oberkörper pendelt/rundet am Kabel (Anker rudergeraet 2)."
+ },
+ "kabel-seitheben": {
+  "schulter-ueberkopf": "Seitheben bis Schulterhöhe (Anker kh-seitheben 1)."
+ },
+ "kb-clean": {
+  "schulter-ueberkopf": "Umsetzen: Last endet in Front-Rack, nicht über Kopf."
+ },
+ "kb-curl": {
+  "schulter-endstellung": "Oberarm neben dem Körper, keine Extension hinter dem Körper."
+ },
+ "kb-curl-einarmig": {
+  "schulter-endstellung": "Oberarm neben dem Körper, keine Extension hinter dem Körper."
+ },
+ "kb-frontkniebeuge": {
+  "handgelenk-streckung": "Front-Rack mit Kurzhantel/Kettlebell = Stufe 2 (Anker kb-rack-carry)."
+ },
+ "kb-goblet-squat": {
+  "handgelenk-streckung": "Gewicht vor der Brust gehalten, Handgelenk neutral (kein Rack)."
+ },
+ "kb-rudern": {
+  "bauchlage": "Stehend vorgebeugt ohne Auflage der Brust; Position nicht liegend."
+ },
+ "kb-snatch": {
+  "schulter-ueberkopf": "Reißen: Last endet über dem Kopf (Stufe 3)."
+ },
+ "kh-bankdruecken": {
+  "kopf-tief": "Flache Position: Kopf nicht tiefer als Herz.",
+  "rueckenlage": "Flache Bank: Rückenlage 2 (Anker kh-bankdruecken)."
+ },
+ "kh-bankdruecken-neutral": {
+  "kopf-tief": "Flache Position: Kopf nicht tiefer als Herz.",
+  "rueckenlage": "Flache Bank: Rückenlage 2 (Anker kh-bankdruecken)."
+ },
+ "kh-curl": {
+  "schulter-endstellung": "Oberarm neben dem Körper, keine Extension hinter dem Körper."
+ },
+ "kh-curl-abwechselnd": {
+  "schulter-endstellung": "Oberarm neben dem Körper, keine Extension hinter dem Körper."
+ },
+ "kh-fliegende": {
+  "rueckenlage": "Flache Bank: Rückenlage 2 (Anker kh-bankdruecken)."
+ },
+ "kh-frontkniebeuge": {
+  "handgelenk-streckung": "Front-Rack mit Kurzhantel/Kettlebell = Stufe 2 (Anker kb-rack-carry)."
+ },
+ "kh-hammercurl-kreuz": {
+  "schulter-endstellung": "Oberarm neben dem Körper, keine Extension hinter dem Körper."
+ },
+ "kh-hex-press": {
+  "kopf-tief": "Flache Position: Kopf nicht tiefer als Herz.",
+  "rueckenlage": "Flache Bank: Rückenlage 2 (Anker kh-bankdruecken)."
+ },
+ "kh-lu-heben": {
+  "schulter-ueberkopf": "Arm bis in die Überkopf-Endposition unter Last (Batch 5: 3, kh-scaption 2)."
+ },
+ "kh-negativ-bankdruecken": {
+  "kopf-tief": "Negativbank: Kopf tiefer als Herz (Stufe 2, Anker crunch-negativbank).",
+  "rueckenlage": "Flache Bank: Rückenlage 2 (Anker kh-bankdruecken)."
+ },
+ "kh-seitheben": {
+  "schulter-ueberkopf": "Seitheben bis Schulterhöhe (Anker kh-seitheben 1)."
+ },
+ "kh-seitheben-weggelehnt": {
+  "schulter-ueberkopf": "Seitheben bis Schulterhöhe (Anker kh-seitheben 1)."
+ },
+ "klimmzug-assist-maschine": {
+  "knien": "Knie liegen auf dem Polster der Assistenzmaschine (Batch 2/4 vereinheitlicht: 2)."
+ },
+ "klimmzug-band": {
+  "knien": "Kein Kniekontakt: freier Hang/Stütz bzw. Bandunterstützung."
+ },
+ "kreuzheben": {
+  "knie-last": "Kreuzheben mit Hüftanteil: Knie wenig gebeugt (Referenzprofil kreuzheben ohne knie-last)."
+ },
+ "kreuzheben-defizit": {
+  "knie-beugung-tief": "Defizit (Erhöhung): Start tiefer, Knie stärker gebeugt (Batch 4, Defizit 2).",
+  "knie-last": "Start aus der Erhöhung mit Knie etwa parallel unter Maximallast: knie-last 2 wie trap-bar-kreuzheben; Referenz kreuzheben ohne knie-last.",
+  "sprunggelenk-beugung": "Erhöhung: Knie über die Zehen etwas weiter (Batch 4: 2)."
+ },
+ "landmine-kniebeuge": {
+  "handgelenk-streckung": "Gewicht vor der Brust gehalten, Handgelenk neutral (kein Rack)."
+ },
+ "laufband-gehen": {
+  "knie-last": "Ebenes Gehen: Knie wenig gebeugt, keine Zusatzlast.",
+  "wirbelsaeule-axial": "Ohne Zusatzlast."
+ },
+ "laufband-rueckwaerts": {
+  "balance-sturz": "Rückwärtsgehen bzw. Steigung am Laufband: erhöhte Sturzgefahr gegenüber Gehen/Nordic Walking (Familie Gehen: Gerät/Richtung).",
+  "knie-last": "Ebenes Gehen: Knie wenig gebeugt, keine Zusatzlast."
+ },
+ "laufband-steigung": {
+  "balance-sturz": "Rückwärtsgehen bzw. Steigung am Laufband: erhöhte Sturzgefahr gegenüber Gehen/Nordic Walking (Familie Gehen: Gerät/Richtung)."
+ },
+ "lh-bankdruecken": {
+  "kopf-tief": "Flache Position: Kopf nicht tiefer als Herz."
+ },
+ "lh-bankdruecken-pause": {
+  "kopf-tief": "Flache Position: Kopf nicht tiefer als Herz."
+ },
+ "lh-bulgarian-split-squat": {
+  "bauchdruck": "Schwere Langhantel auf dem Rücken: Rumpfspannung (Lastunterschied zu KH/Körpergewicht).",
+  "pressatmung": "Schwere Langhantel: Pressatmung 2 (Lastunterschied).",
+  "wirbelsaeule-axial": "Langhantel auf dem Rücken (Anker lh-kniebeuge 3)."
+ },
+ "lh-curl": {
+  "schulter-endstellung": "Oberarm neben dem Körper, keine Extension hinter dem Körper."
+ },
+ "lh-kniebeuge": {
+  "ellbogen": "Stange auf Schultern/Rack, Ellbogen ohne direkte Last (Zercher-Variante 2).",
+  "handgelenk-streckung": "Stange auf dem Rücken; Handgelenk nur leicht gestreckt (Referenzprofil lh-kniebeuge 1)."
+ },
+ "lh-kniebeuge-pause": {
+  "ellbogen": "Stange auf Schultern/Rack, Ellbogen ohne direkte Last (Zercher-Variante 2).",
+  "handgelenk-streckung": "Stange auf dem Rücken; Handgelenk nur leicht gestreckt (Referenzprofil lh-kniebeuge 1)."
+ },
+ "lh-kreuzheben-gestreckt": {
+  "griff": "Gestreckte Beine mit schwerer LH vom Boden: Griff 3 wie Kreuzheben."
+ },
+ "lh-negativ-bankdruecken": {
+  "kopf-tief": "Negativbank: Kopf tiefer als Herz (Stufe 2, Anker crunch-negativbank)."
+ },
+ "lh-schulterdruecken": {
+  "fuss-belastung": "Langhantel im Stand: Last im Stand = 3 (Referenzprofil lh-schulterdruecken).",
+  "knie-last": "Strikter Druck ohne Beineinsatz."
+ },
+ "lh-sumo-kreuzheben": {
+  "knie-last": "Weiter Stand, Knie etwa parallel unter schwerer Last: knie-last 2 wie trap-bar-kreuzheben; Referenz kreuzheben (Knie deutlich weniger gebeugt) ohne knie-last."
+ },
+ "liegestuetz": {
+  "griff": "Handfläche/Griffe tragen das Gewicht: kein Greifen im Sinne des Faktors (Anker liegestuetz)."
+ },
+ "liegestuetz-defizit": {
+  "handgelenk-streckung": "Griffe erhöht, neutrales Handgelenk (Stufe 1)."
+ },
+ "liegestuetz-fuesse-erhoeht": {
+  "griff": "Handfläche/Griffe tragen das Gewicht: kein Greifen im Sinne des Faktors (Anker liegestuetz)."
+ },
+ "liegestuetz-griffe": {
+  "griff": "Handfläche/Griffe tragen das Gewicht: kein Greifen im Sinne des Faktors (Anker liegestuetz).",
+  "handgelenk-streckung": "Neutrales Handgelenk durch Griffe (Stufe 1, Anker liegestuetz-wand)."
+ },
+ "liegestuetz-negativ": {
+  "griff": "Handfläche/Griffe tragen das Gewicht: kein Greifen im Sinne des Faktors (Anker liegestuetz)."
+ },
+ "liegestuetz-pseudo-planche": {
+  "handgelenk-streckung": "Hände weit zurück, Schultern vor den Händen: starke Handgelenkstreckung (Stufe 3)."
+ },
+ "mp-bankdruecken": {
+  "kopf-tief": "Flache Position: Kopf nicht tiefer als Herz."
+ },
+ "mp-rdl": {
+  "griff": "Multipresse führt die Stange (Haken/Sicherungen); Greifanforderung geringer als bei freier LH."
+ },
+ "mp-split-squat": {
+  "wirbelsaeule-axial": "Multipresse: Stange auf Schultern (Batch 1: 2, geführt)."
+ },
+ "nordic-walking": {
+  "balance-sturz": "Vorwärtsgehen auf ebenem Grund (Stöcke stabilisieren): Sturzrisiko gering; Gegenstück laufband-rueckwaerts/-steigung 2 durch Richtung/Steigung."
+ },
+ "plank": {
+  "balance-sturz": "Plank auf festem Boden: stabil (Ballvariante stir-the-pot 2)."
+ },
+ "push-press": {
+  "knie-last": "Beinantrieb (Dip-Drive) belastet Knie unter Last (Stufe 2)."
+ },
+ "quadrizeps-anspannen": {
+  "bauchdruck": "Isometrische Oberschenkelanspannung ohne Heben der Beine: kein Druck im Bauch."
+ },
+ "rack-pull": {
+  "knie-beugung-tief": "Start über Knie: keine tiefe Kniebeugung.",
+  "sprunggelenk-beugung": "Start über Knie: Sprunggelenk bleibt neutral."
+ },
+ "rucking": {
+  "knie-last": "Gehen mit Rucksack bzw. im Gelände/bergauf: erhöhte Kniebelastung (Stufe 2).",
+  "wirbelsaeule-axial": "Rucksack-Last auf der Wirbelsäule (Stufe 2)."
+ },
+ "ruder-maschine": {
+  "wirbelsaeule-beugung": "Brustpolster stützt den Rumpf; keine Beugung unter Last."
+ },
+ "ruder-maschine-iso-lateral": {
+  "wirbelsaeule-beugung": "Brustpolster stützt den Rumpf; keine Beugung unter Last."
+ },
+ "russian-twist": {
+  "rueckenlage": "Sitzend (V-Position), nicht liegend."
+ },
+ "scheibenwischer-liegend": {
+  "rueckenlage": "Rückenlage am Boden (Beine seitlich ablegen)."
+ },
+ "seitwaerts-shuffle": {
+  "knie-rotation": "Richtungswechsel mit Stopps (Anker seitwaerts-shuffle 3)."
+ },
+ "sit-up": {
+  "kopf-tief": "Flache Position: Kopf nicht tiefer als Herz."
+ },
+ "sit-up-negativbank": {
+  "kopf-tief": "Negativbank: Kopf tiefer als Herz (Stufe 2, Anker crunch-negativbank)."
+ },
+ "split-squat": {
+  "hueft-innenrotation": "Beine in Schrittbreite, keine Adduktion über die Mitte (Unterschied zu curtsy-lunge).",
+  "knie-rotation": "Sagittale Schrittbewegung, leichte seitliche Komponente (Referenz ausfallschritt-rueckwaerts 1).",
+  "wirbelsaeule-axial": "Körpergewicht ohne Zusatzlast."
+ },
+ "squat-thrust": {
+  "stoss": "Ohne Sprung/Landung: nur Aufsetzen der Füße (1)."
+ },
+ "stir-the-pot": {
+  "balance-sturz": "Plank auf Gymnastikball: instabile Unterlage (Anker ball-crunch 2)."
+ },
+ "sz-curl": {
+  "schulter-endstellung": "Oberarm neben dem Körper, keine Extension hinter dem Körper."
+ },
+ "sz-scottcurl": {
+  "ellbogen": "Schwere SZ-Curls in Endstellung auf der Scott-Bank (Anker ellbogen 3: schwere Curls in Endstellung)."
+ },
+ "t-bar-rudern-brustgestuetzt": {
+  "bauchlage": "Brustpolster im Stand, Füße auf der Plattform (Regel: Stützen im Stand 2, bäuchlings liegend auf Bank 3)."
+ },
+ "tate-press": {
+  "pressatmung": "Kurzhantel, leichtere Last (Pressatmung 0, Batch-2-Regel KH = eine Stufe niedriger)."
+ },
+ "trap-bar-kreuzheben": {
+  "knie-last": "Trap-Bar: aufrechterer Rumpf, mehr Kniebeugung unter Last (Batch 1: knie-last 2)."
+ },
+ "treppensteigen": {
+  "knie-last": "Treppe/Gehen gegen Steigung: Kniebelastung Stufe 2 (Anker knie-last: Treppe).",
+  "wirbelsaeule-axial": "Ohne Zusatzlast."
+ },
+ "tuck-up": {
+  "hueft-beugung-tief": "Knie zur Brust gezogen (Hüfte > 90° mit Last), V-Up-Familie."
+ },
+ "wadenheben-einbeinig": {
+  "sprunggelenk-beugung": "Wadenheben auf ebenem Boden ohne Fersenabsenkung."
+ },
+ "wadenheben-exzentrisch": {
+  "sprunggelenk-beugung": "Ferse unter Stufenkante, tiefe Dorsalflexion (Referenz wadenheben-stufe 3)."
+ },
+ "wandern": {
+  "knie-last": "Gehen mit Rucksack bzw. im Gelände/bergauf: erhöhte Kniebelastung (Stufe 2).",
+  "knie-rotation": "Geradeaus gehen, keine Richtungswechsel (Gelände über fuss-stabilitaet abgebildet)."
+ },
+ "z-press": {
+  "fuss-belastung": "Sitzend auf dem Boden: kein Fußdruck."
+ },
+ "zercher-kniebeuge": {
+  "ellbogen": "Stange liegt in der Ellbeuge (Last direkt am Ellbogen).",
+  "handgelenk-streckung": "Stange in der Ellbeuge, Handgelenk neutral."
+ },
+ "kabel-fliegende-tief": {
+  "schulter-endstellung": "Fliegende mit weit geöffneten Armen: endgradige horizontale Abduktion unter Kabelzug (Anker kh-fliegende 2); Svend Press drückt die Hände vor der Brust zusammen, keine Endstellung."
+ },
+ "kb-rack-carry": {
+  "handgelenk-streckung": "Front-Rack-Position: Handgelenk unter Last überstreckt (Definition, Anker kb-rack-carry 2); Suitcase Carry hält die Last hängend mit neutralem Handgelenk."
+ },
+ "svend-press": {
+  "schulter-endstellung": "Hantelscheiben werden vor der Brust gehalten und nach vorn gedrückt, keine tiefe Dehnung am Bewegungsende (anders als Kabel-Crossover)."
+ }
+}

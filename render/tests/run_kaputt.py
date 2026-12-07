@@ -1,0 +1,329 @@
+#!/usr/bin/env python3
+"""Nachweis: --check findet jede Fehlerklasse.  Absichtlich kaputte Varianten der freigegebenen Posen
+(werden nach render/tests/kaputt/*.json geschrieben) muessen mit der erwarteten Meldung scheitern, und alle
+10 Originale muessen fehlerfrei durchlaufen (Auflage A8, anim_review_opus_r4.md).
+
+    python3 render/tests/run_kaputt.py
+
+Klassen 1-6: Runde 4.  A1-A7: Auflagen Runde 5 (je Klasse mind. ein Fall; die Faelle aus render/tests/opus_r4/
+sind uebernommen).  B1/B2: Stand Runde 4 von Beinpresse/Liegestuetz (render/tests/r4_alt/) muss scheitern.
+"""
+import copy, json, os, sys
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.dirname(HERE))
+import pose3d as P  # noqa: E402
+from svgutil import PROJECT, load_json  # noqa: E402
+
+ALLE = ["liegestuetz", "plank", "kh-bankdruecken", "kh-seitheben", "latzug-breit", "kabel-rudern-sitzend",
+        "beinpresse", "kh-rdl", "glute-bridge", "crunch"]
+
+
+def pose(i):
+    return load_json(os.path.join(PROJECT, "data", "poses", i + ".json"))
+
+
+def alt(i):   # Stand Runde 4 (vor der Nachbesserung)
+    return lambda: load_json(os.path.join(HERE, "r4_alt", i + ".json"))
+
+
+# ---------------- Runde 4 ----------------
+def k1(d):   # Klasse 1: Fehlervariante ohne Wirkung - Arm-Fixpunkte der Basis ueberstimmen die Fehlerpose
+    f = d["fehler"][0]["keyframes"]["unten"]
+    f["fix"] = copy.deepcopy(d["keyframes"][1]["fix"])
+    return d
+
+def k2(d):   # Klasse 2: Ueberbestimmung, Loeser versteckt den Rest im Handgelenk
+    k = d["keyframes"][1]
+    k["fix"] += [{"point": "grip_l", "to": "chest", "offset": [12, None, None]},
+                 {"segment": "farm_l", "dir": [0, 1, 0], "weight": 0.8}]
+    k["free"] = ["root", "leg", "arm", "scap"]
+    k["pose"].pop("wrist_l", None)
+    return d
+
+def k3(d):   # Klasse 3: Ueberschwinger im Fehlerbild - Oberschenkel kreuzen sich
+    d["fehler"][0]["keyframes"]["oben"]["pose"]["hip_abd_l"] = -24
+    return d
+
+def k4(d):   # Klasse 4: zweite Ansicht zeigt das Kriterium nicht (flache Frontkamera)
+    d["views"][1]["pitch"] = 12
+    return d
+
+def k4b(d):  # Klasse 4b: Fehlermarker auf einem Punkt, der in der Ansicht verdeckt ist (Kopf hinter dem Arm)
+    d["fehler"][0]["marker"].update({"point": "temple", "views": ["seite"]})
+    return d
+
+def k4c(d):  # Klasse 4c: Knie-nach-innen nur in der Seitenansicht markiert (dort kaum sichtbar)
+    d["fehler"][0]["marker"]["views"] = ["seite"]
+    return d
+
+def k5(d):   # Klasse 5: Fehlervariante ohne zentrale Norm (Batch-Agent erfindet einen Fehler)
+    f = copy.deepcopy(d["fehler"][0])
+    f["id"] = "kopf-hoch"
+    f["keyframes"] = {"unten": {"pose": {"neck": -30}}}
+    d["fehler"].append(f)
+    return d
+
+def k6(d):   # Fixpunkt-Rest >= 1 cm: unerreichbarer Kontakt
+    d["keyframes"][1]["fix"].append({"point": "chest_mid", "on": {"y": 2}})
+    return d
+
+
+# ---------------- Runde 5: A1-A7 ----------------
+def a1_bank(d):        # A1: Requisit verschoben - Bank liegt nicht unter dem Rumpf (opus_r4 "bank verschoben")
+    for p in d["props"]:
+        if p["type"] == "bench":
+            p["x"] = [40, 150]
+    return d
+
+def a1_hantel(d):      # A1: Hantel nicht in der Hand (opus_r4 "hantel am ellbogen")
+    for p in d["props"]:
+        if p["type"] == "dumbbell":
+            p["attach"] = p["attach"].replace("grip", "elbow")
+    return d
+
+def a1_breite(d):      # A1: Kontakt ausserhalb der Requisitenbreite (Hand neben der Bank, wie B2)
+    a = d["anpassungen"][0]
+    for p in a["props"]:
+        if p["type"] == "bench":
+            p["w"] = 34
+    return d
+
+def a2_platte(d):      # A2: Platte wieder ueber die Fuesse gezeichnet (layer under entfernt)
+    for p in d["props"]:
+        if p.get("attach") == "heel_l" and p["type"] == "box" and p.get("layer") == "under":
+            p.pop("layer")
+    return d
+
+def a3_wrist(d):       # A3: Extremwinkel explizit vorgegeben (opus_r4 "wrist -90 explizit")
+    d["keyframes"][1]["pose"]["wrist_l"] = -90
+    return d
+
+def a3_seitheben(d):   # A3: Handgelenk -88 und Innenrotation 88 explizit (opus_r4 neu2)
+    d["keyframes"][1]["pose"]["wrist_l"] = -88
+    d["keyframes"][1]["pose"]["shoulder_rot_l"] = 88
+    return d
+
+def a3_fehler(d):      # A3: Fehlerspur mit Extremwerten, die keine Fehlernorm verlangt (opus_r4 "rot 90 + elbow 150")
+    d["fehler"][0]["keyframes"]["unten"]["pose"].update({"shoulder_rot_l": 90, "elbow_l": 150})
+    return d
+
+def a4_mirror(d):      # A4: mirror aus ohne _r-Werte (opus_r4 "mirror aus")
+    d["mirror"] = False
+    return d
+
+def a5_tempo(d):       # A5: exzentrisch/konzentrisch vertauscht (opus_r4 "tempo vertauscht")
+    d["tempo"] = [{"dauer": 0.6, "typ": "konzentrisch"}, {"dauer": 1.8, "typ": "exzentrisch"}]
+    return d
+
+def a5_cue(d):         # A5: Cue zu lang (opus_r4 "cue zu lang")
+    d["cues"][0]["text"] = "Jetzt bitte ganz langsam und kontrolliert die Hanteln absenken und atmen."
+    return d
+
+def a5_offset(d):      # A5: Cue-Offset ausserhalb von Hold + Uebergang
+    d["cues"][0]["offset"] = 4.0
+    return d
+
+def a6_anpassung(d):   # A6: Anpassung verletzt eine Basisnorm (Huefte haengt bei erhoehten Haenden)
+    d["anpassungen"][0]["keyframes"]["unten"]["pose"].update({"hip_l": -20, "spine": -12})
+    return d
+
+def a7_schwebt(d):     # A7: Fuesse schweben (opus_r4 "schwebt")
+    for k in d["keyframes"]:
+        k["fix"] = [f for f in k.get("fix", []) if f.get("point") not in ("heel_l", "ball_l")]
+    d["keyframes"][0]["pose"]["root"] = [0, 100]
+    d["keyframes"][0]["free"] = ["ankle"]
+    return d
+
+# ---------------- Opus Prio 1 (2026-12-07) ----------------
+def a7_flug_grenze(d):   # A7-Ausnahme flug: Familie seilspringen erlaubt 18 cm, die Pose schwebt ~30 cm -> Fehler
+    d = a7_schwebt(d)
+    d["keyframes"][0]["pose"]["root"] = [0, 125]
+    d["_meta"] = {"id": "seilspringen", "familie": None}
+    return d
+
+def a3_aussenrotation_unten(d):   # A3: Aussenrotation -75 bei haengendem Arm (erweiterte Grenze -80 gilt erst ab 60 Grad Hebung)
+    d["keyframes"][0]["pose"]["shoulder_rot_l"] = -75
+    return d
+
+def a5_isometrisch_dynamisch(d):  # A5: Familie isometrisch (haengen), Pose dynamisch ohne "isometric": true
+    d["_meta"] = {"id": "dead-hang", "familie": None}
+    return d
+
+# ---------------- Startbedingungen V1/V2 (Opus R5) ----------------
+def v1_rollen(d):      # V1: rdl rom-knie, spine 12 nur im Stand (Umkehr ausdruecklich gerade) - Basisnorm spine@alle muss im Stand greifen
+    a = [x for x in d["anpassungen"] if x["id"] == "rom-knie"][0]
+    a["keyframes"].setdefault("stand", {}).setdefault("pose", {})["spine"] = 12
+    a["keyframes"]["unten"]["pose"]["spine"] = 0
+    return d
+
+def v2_ohne_umkehr_typ(d):   # V2: dynamische Pose in Muster ohne umkehr_typ (rumpf-stabil) -> Fehler
+    d["_meta"] = {"muster": "rumpf-stabil", "familie": None}
+    return d
+
+def r5_bank_hoehe(d):  # neu_r5 Fall 2: Brust auf Bankhoehe
+    a = [x for x in d["anpassungen"] if x["id"] == "erhoeht"][0]
+    a["keyframes"]["unten"]["fix"] = [f if f.get("point") != "chest_mid" else {"point": "chest_mid", "on": {"y": 44}}
+                                      for f in a["keyframes"]["unten"]["fix"]]
+    return d
+
+def r5_haende_vorn(d): # neu_r5 Fall 3: Haende 14 cm weiter vorn
+    a = [x for x in d["anpassungen"] if x["id"] == "erhoeht"][0]
+    a["keyframes"]["oben"]["fix"] = [f if f.get("point") != "palm_l" else {"point": "palm_l", "at": [25, 43, 24]}
+                                     for f in a["keyframes"]["oben"]["fix"]]
+    return d
+
+def r5_rundruecken(d): # neu_r5 Fall 1: Rundruecken im Stand
+    a = [x for x in d["anpassungen"] if x["id"] == "rom-knie"][0]
+    a.setdefault("keyframes", {}).setdefault("stand", {}).setdefault("pose", {})["spine"] = 25
+    return d
+
+def kontakt_gleiten(d):   # Kontaktregel: lasttragende Ferse gleitet 3 cm (Stand x -4 -> -1)
+    k = d["keyframes"][1]
+    k["fix"] = [{"point": "heel_l", "at": [-1, 0, None]} if f.get("point") == "heel_l" else f for f in k["fix"]]
+    return d
+
+
+# ---------------- Prio-1-Piloten (Requisiten) ----------------
+def p1_langhantel_ellbogen(d):   # P1 langhantel: Stange haengt am Ellbogen statt an den Haenden (A1)
+    for p in d["props"]:
+        if p["type"] == "langhantel":
+            p["to"] = "elbow_l"
+    return d
+
+def p1_rack_verdeckt(d):         # P1 rack: Pfosten vorn vor der Hueft-Marke und nicht hinter der Figur -> Marker verdeckt (A2)
+    for p in d["props"]:
+        if p["type"] == "rack":
+            p["x"], p["layer"] = 36, "auto"
+    return d
+
+def p1_schraegbank_verschoben(d):   # P1 schraegbank: Lehne 70 cm weiter vorn -> Ruecken liegt nicht auf (A1)
+    for p in d["props"]:
+        if p["type"] == "schraegbank":
+            p["pivot"] = [p["pivot"][0] + 70, p["pivot"][1]]
+    return d
+
+def _prop(d, typ, **kw):
+    for p in d["props"]:
+        if p["type"] == typ:
+            p.update(kw)
+    return d
+
+def p2_pullbar_verschoben(d):    # P2 pullbar: Stange 25 cm zu hoch -> Haende greifen ins Leere (A1)
+    return _prop(d, "pullbar", y=240)
+
+def p2_dipstation_breite(d):     # P2 dipstation: Holme zu weit auseinander -> Haende neben dem Holm (A1)
+    return _prop(d, "dipstation", zb=42)
+
+def p4_hyperbank_verschoben(d):   # P4 hyperextensionbank: Fersenplatte 25 cm verschoben -> Ferse ohne Auflage (A1)
+    for p in d["props"]:
+        if p["type"] == "hyperextensionbank":
+            p["platte"] = [p["platte"][0] + 25, p["platte"][1]]
+    return d
+
+def p4_scottbank_verschoben(d):   # P4 scottbank: Polster 40 cm nach vorn -> Ellbogen ohne Auflage (A1)
+    for p in d["props"]:
+        if p["type"] == "scottbank":
+            p["pad_top"] = [p["pad_top"][0] + 40, p["pad_top"][1]]
+    return d
+
+def p4_trapbar_am_ellbogen(d):    # P4 trapbar: Rahmen haengt am Ellbogen statt an der Hand (A1)
+    for p in d["props"]:
+        if p["type"] == "trapbar":
+            p["attach"] = "elbow_l"
+    return d
+
+def p4_assist_griff_verschoben(d):   # P4 assist_maschine: Griffstange 40 cm tiefer -> Hand ohne Griff (A1)
+    for p in d["props"]:
+        if p["type"] == "assist_maschine":
+            p["griff_y"] = p["griff_y"] - 40
+    return d
+
+def p4_hackmaschine_verschoben(d):   # P4 hackmaschine: Schlitten 60 cm verschoben -> Ruecken ohne Auflage (A1)
+    for p in d["props"]:
+        if p["type"] == "hackmaschine":
+            p["pivot"] = [p["pivot"][0] + 60, p["pivot"][1]]
+    return d
+
+def p3_maschinensitz_verschoben(d):   # P3 maschinensitz: Sitz/Lehne 60 cm zu weit vorn -> Gesaess und Ruecken ohne Auflage (A1)
+    for p in d["props"]:
+        if p["type"] == "maschinensitz":
+            p["pivot"] = [p["pivot"][0] + 60, p["pivot"][1]]
+    return d
+
+def p3_hebelarm_am_ellbogen(d):  # P3 hebelarm: Hebel endet am Ellbogen statt am Griff (A1)
+    return _prop(d, "hebelarm", to="elbow_l")
+
+FAELLE = [
+    ("1_variante_ohne_wirkung", "kh-bankdruecken", k1, ["Normwert verfehlt: T-Form"]),
+    ("2_rest_im_gelenk", "latzug-breit", k2, ["am Anschlag", "Fixpunkt-Rest"]),
+    ("3_ueberschwinger_kollision", "glute-bridge", k3, ["Kollision thigh_l / thigh_r"]),
+    ("4_ansicht2_ohne_kriterium", "liegestuetz", k4, ["Ansicht 2: Kamera von oben", "Ansicht 2: Pfeilform"]),
+    ("4b_marker_verdeckt", "crunch", k4b, ["verdeckt"]),
+    ("4c_fehler_in_ansicht_unsichtbar", "glute-bridge", k4c, ["kaum sichtbar"]),
+    ("5_fehler_ohne_zentrale_norm", "kh-rdl", k5, ["keine zentrale Norm"]),
+    ("6_fixpunkt_rest", "liegestuetz", k6, ["Fixpunkt-Rest"]),
+    ("A1a_bank_verschoben", "kh-bankdruecken", a1_bank, ["liegt nicht auf Boden/Requisit", "im Requisit"]),
+    ("A1b_hantel_am_ellbogen", "kh-seitheben", a1_hantel, ["statt an grip_"]),
+    ("A1c_kontakt_neben_requisit", "liegestuetz", a1_breite, ["Kontakt palm_l liegt nicht auf Boden/Requisit"]),
+    ("A2_platte_ueber_fuessen", "beinpresse", a2_platte, ["Füße auf der Platte sichtbar", "von Requisit"]),
+    ("A3a_handgelenk_explizit", "latzug-breit", a3_wrist, ["wrist_l = -90 ausserhalb des physiologischen"]),
+    ("A3b_seitheben_extrem", "kh-seitheben", a3_seitheben, ["wrist_l = -88 ausserhalb", "shoulder_rot_l = 88 ausserhalb"]),
+    ("A3c_fehlerspur_extrem", "kh-rdl", a3_fehler, ["shoulder_rot_l = 90 ausserhalb"]),
+    ("A4_mirror_ohne_rechts", "kh-seitheben", a4_mirror, ["Seiten ungleich"]),
+    ("A5a_tempo_vertauscht", "kh-bankdruecken", a5_tempo, ["Tempo: exzentrisch", "Tempo: Weg zur Umkehr"]),
+    ("A5b_cue_zu_lang", "kh-bankdruecken", a5_cue, ["Cue zu lang"]),
+    ("A5c_cue_offset", "latzug-breit", a5_offset, ["offset 4.0 ausserhalb"]),
+    ("A6_anpassung_gegen_basisnorm", "liegestuetz", a6_anpassung, ["Basisnorm verfehlt (A6"]),
+    ("A7_schwebt", "kh-rdl", a7_schwebt, ["schwebt"]),
+    ("V1_rollen_spine_nur_im_stand", "kh-rdl", v1_rollen, ["Basisnorm verfehlt (A6"]),
+    ("V2_kein_umkehr_typ", "crunch", v2_ohne_umkehr_typ, ["kein umkehr_typ"]),
+    ("R5_1_rdl_rundruecken_stand", "kh-rdl", r5_rundruecken, ["Normwert verfehlt", "Basisnorm verfehlt"]),
+    ("R5_2_bank_brusthoehe", "liegestuetz", r5_bank_hoehe, ["Normwert verfehlt", "Basisnorm verfehlt"]),
+    ("R5_3_haende_vorn", "liegestuetz", r5_haende_vorn, ["Normwert verfehlt", "Basisnorm verfehlt"]),
+    ("K_kontakt_gleitet", "kh-rdl", kontakt_gleiten, ["Kontaktregel"]),
+    ("A7b_flug_ueber_grenze", "kh-rdl", a7_flug_grenze, ["Flug-Grenze 18 cm der Familie seilspringen ueberschritten"]),
+    ("A3d_aussenrotation_arm_unten", "kh-seitheben", a3_aussenrotation_unten, ["shoulder_rot_l = -75 ausserhalb"]),
+    ("A5d_isometrische_familie_dynamisch", "crunch", a5_isometrisch_dynamisch, ["ist isometrisch"]),
+    ("P1_langhantel_am_ellbogen", "lh-bankdruecken", p1_langhantel_ellbogen, ["Stange haengt an 'elbow_l'"]),
+    ("P1_rack_verdeckt", "lh-bankdruecken", p1_rack_verdeckt, ["von Requisit"]),
+    ("P1_schraegbank_verschoben", "kh-schraegbankdruecken", p1_schraegbank_verschoben, ["liegt nicht auf Boden/Requisit"]),
+    ("P4_hyperbank_verschoben", "hyperextension", p4_hyperbank_verschoben, ["liegt nicht auf Boden/Requisit"]),
+    ("P4_scottbank_verschoben", "sz-scottcurl", p4_scottbank_verschoben, ["liegt nicht auf Boden/Requisit"]),
+    ("P4_trapbar_am_ellbogen", "trap-bar-kreuzheben", p4_trapbar_am_ellbogen, ["liegt nicht auf Boden/Requisit"]),
+    ("P4_assist_griff_verschoben", "klimmzug-assist-maschine", p4_assist_griff_verschoben, ["liegt nicht auf Boden/Requisit"]),
+    ("P2_pullbar_verschoben", "klimmzug", p2_pullbar_verschoben, ["liegt nicht auf Boden/Requisit"]),
+    ("P2_dipstation_breite", "dips-brust", p2_dipstation_breite, ["liegt nicht auf Boden/Requisit"]),
+    ("P3_maschinensitz_verschoben", "brustpresse-maschine", p3_maschinensitz_verschoben, ["liegt nicht auf Boden/Requisit"]),
+    ("P3_hebelarm_am_ellbogen", "brustpresse-maschine", p3_hebelarm_am_ellbogen, ["Hebelarm endet an 'elbow_l'"]),
+    ("B1_beinpresse_stand_r4", alt("beinpresse"), None, ["Füße auf der Platte sichtbar", "von Requisit"]),
+    ("B2_liegestuetz_erhoeht_stand_r4", alt("liegestuetz"), None, ["Kontakt palm_l liegt nicht auf Boden/Requisit"]),
+]
+
+ok_all = True
+os.makedirs(os.path.join(HERE, "kaputt"), exist_ok=True)
+for name, base, fn, expect in FAELLE:
+    d = base() if callable(base) else pose(base)
+    if fn:
+        d = fn(d)
+    mo = d.pop("_meta", None)
+    with open(os.path.join(HERE, "kaputt", name + ".json"), "w", encoding="utf-8") as f:
+        json.dump(d, f, ensure_ascii=False, indent=2)
+    meta = P.ex_meta_for(d["id"])
+    if mo:
+        meta = dict(meta or {}, **mo)
+    errs, warns, _ = P.check(d, meta)
+    hits = [e for e in errs if any(x in e for x in expect)]
+    ok = bool(hits)
+    ok_all &= ok
+    print(f"{'GEFANGEN ' if ok else 'NICHT GEFUNDEN'} {name:34s} ({len(errs)} Fehler)")
+    for h in hits[:2]:
+        print("      ", h[:160])
+# Gegenprobe: alle 10 freigegebenen Posen sind fehlerfrei
+for i in ALLE:
+    errs, warns, _ = P.check(pose(i), P.ex_meta_for(i))
+    print(f"{'SAUBER   ' if not errs else 'FEHLER   '} {i} (Original){'' if not warns else ' - Warnungen: ' + '; '.join(warns)[:140]}")
+    for e in errs[:3]:
+        print("      ", e[:160])
+    ok_all &= not errs
+print("ERGEBNIS:", "alle Faelle gefangen, alle Originale sauber" if ok_all else "NICHT BESTANDEN")
+sys.exit(0 if ok_all else 1)

@@ -1,0 +1,82 @@
+{
+ "_beschreibung": "Batch-Einteilung für die Belastungs-Befüllung: jede data/parts-Datei in genau einem Batch (keine Schreibkonflikte), ca. 140 Übungen je Batch. Familien, die über Batches verteilt sind, stehen in familien_ueber_batches; der spätere Batch soll die bereits befüllten Profile der Familie als Vorgabe bekommen (tools/belastung_familiencheck.py prüft danach).",
+ "batches": [
+  {
+   "batch": 1,
+   "dateien": [
+    "data/parts/beine.json",
+    "data/parts/waden.json"
+   ],
+   "uebungen": 138
+  },
+  {
+   "batch": 2,
+   "dateien": [
+    "data/parts/brust.json",
+    "data/parts/bizeps.json",
+    "data/parts/trizeps.json",
+    "data/parts/unterarme.json"
+   ],
+   "uebungen": 141
+  },
+  {
+   "batch": 3,
+   "dateien": [
+    "data/parts/cardio.json",
+    "data/parts/ganzkoerper.json",
+    "data/parts/mobilitaet.json"
+   ],
+   "uebungen": 147
+  },
+  {
+   "batch": 4,
+   "dateien": [
+    "data/parts/gesaess.json",
+    "data/parts/ruecken.json"
+   ],
+   "uebungen": 131
+  },
+  {
+   "batch": 5,
+   "dateien": [
+    "data/parts/bauch.json",
+    "data/parts/schultern.json"
+   ],
+   "uebungen": 145
+  }
+ ],
+ "familien_ueber_batches": {
+  "ausfallschritt": [
+   1,
+   4
+  ],
+  "good-morning": [
+   1,
+   4
+  ],
+  "hackenschmidt": [
+   1,
+   4
+  ],
+  "haengen": [
+   2,
+   4
+  ],
+  "kreuzheben": [
+   1,
+   4
+  ],
+  "schlitten": [
+   1,
+   3
+  ],
+  "seitlicher-ausfallschritt": [
+   1,
+   4
+  ],
+  "sprung": [
+   1,
+   4
+  ]
+ }
+}
