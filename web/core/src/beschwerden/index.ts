@@ -4,6 +4,6 @@ export { dl, norm, normKeep } from "./norm.ts";
 export { ladeBeschwerdenDb } from "./db.ts";
 export type { BeschwerdenDb } from "./db.ts";
 export { abschnitte, erkenne } from "./erkennung.ts";
-export { antwortenKomplett, bewerteAlle, bewerteEine, grenzenBerechnen, seitenWirkung } from "./bewertung.ts";
+export { antwortenKomplett, bewerteAlle, bewerteEine, grenzenBerechnen, gueltigeAntwort, seitenWirkung } from "./bewertung.ts";
 export type { BewertungsOptionen } from "./bewertung.ts";
 export * from "./rueckfragen.ts";

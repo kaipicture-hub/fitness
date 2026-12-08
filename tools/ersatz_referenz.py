@@ -11,12 +11,15 @@ Regel (fachlich, deterministisch, ohne Zufall):
     5. verfügbar: jede Equipment-Gruppe von c wird vom (um „ersetzt“ abgeschlossenen) Equipment-Profil erfüllt;
        optional `ort` (zuhause|gym|unterwegs): c muss an diesem Ort machbar sein (c["orte"]; gilt nur, wenn ort angegeben ist)
     6. belastungskonform (Schnittstelle zur Beschwerden-Engine: Status je Übung, Rang ok 0 < vorsicht 1 < unbewertet 2 < ausblenden 3):
-       Status von c ist ok oder vorsicht UND Rang(c) <= Rang(x)  („nicht schlechter“; fehlt eine Bewertung -> alle ok).
+       Status von c ist ok oder vorsicht UND Rang(c) <= Rang(x)  („nicht schlechter“). Ohne Bewertung (status None, keine
+       Beschwerden) sind alle ok; fehlt bei vorhandener Bewertung eine Übung, gilt sie als „unbewertet“ (fail-safe, Opus-Abnahme).
        Bei einseitigen Übungen zählt `status_schlechteste` (schlechtere Seite), sonst `status`.
-  Die Familie ist kein Filter, sondern die erste Rangstufe („gleiche Familie zuerst“): so bleibt auch bei Familien mit einer
-  einzigen Übung (61 von 203) ein Ersatz möglich.
+    7. optional `hotel` (Hotelmodus, SPEC: unterwegs ∧ platz=klein ∧ leise ∧ ¬draussen): c muss hoteltauglich sein.
+  Die Familie ist kein Filter, sondern eine Rangstufe („gleiche Familie zuerst“): so bleibt auch bei Familien mit einer
+  einzigen Übung (61 von 203) ein Ersatz möglich. Der Statusrang steht VOR der Familie (Opus-Abnahme 08.12.2026): wer wegen
+  einer Beschwerde ersetzt, bekommt zuerst unbedenkliche Übungen, dann die mit Vorsicht.
   Rangfolge (aufsteigend, alles deterministisch):
-    (andere Familie 0/1, Statusrang, Bewegung nicht identisch 0/1, Hauptmuskeln nicht identisch 0/1, |schwierigkeit - schwierigkeit(x)|,
+    (Statusrang, andere Familie 0/1, Bewegung nicht identisch 0/1, Hauptmuskeln nicht identisch 0/1, |schwierigkeit - schwierigkeit(x)|,
      prioritaet, id)      -- id nach Codepoint
   Begründung je Treffer: genau 5 Codes, in dieser Reihenfolge:
     familie:      gleiche-familie | andere-familie
@@ -48,14 +51,20 @@ def lade():
     return katalog, eq
 
 
-def ersatz(katalog, eq, uebung_id, have, status=None, ort=None, n=STANDARD_N):
+def hotel_tauglich(x):
+    """Hotelmodus (SPEC Orte/Umgebung): unterwegs machbar, wenig Platz, leise, drinnen."""
+    u = x.get("umgebung", {})
+    return "unterwegs" in x["orte"] and u.get("platz") == "klein" and u.get("leise") is True and not u.get("draussen")
+
+
+def ersatz(katalog, eq, uebung_id, have, status=None, ort=None, n=STANDARD_N, hotel=False):
     """-> {"anzahl": Zahl aller geeigneten Kandidaten, "treffer": [{"id", "gruende": [5 Codes]}]} (höchstens n).
     have: Equipment-IDs, UNEXPANDIERT (der Abschluss über „ersetzt“ geschieht hier). status: {id: Status} oder None (alle ok)."""
     expand, available = merge.equipment_logik(eq)
     h = expand(have)
     by_id = {x["id"]: x for x in katalog}
     x = by_id[uebung_id]
-    st = (lambda i: "ok") if status is None else (lambda i: status.get(i, "ok"))
+    st = (lambda i: "ok") if status is None else (lambda i: status.get(i, "unbewertet"))
     rang_x = STATUS_RANG[st(uebung_id)]
     px, mx, bx = set(x["muscles_hint"]["primary"]), x["muskel_rolle"], set(x["bewegung"])
     kand = []
@@ -65,7 +74,7 @@ def ersatz(katalog, eq, uebung_id, have, status=None, ort=None, n=STANDARD_N):
         bc, pc = set(c["bewegung"]), set(c["muscles_hint"]["primary"])
         if not (bc & bx) or not (pc & px):
             continue
-        if not available(c, h) or (ort is not None and ort not in c["orte"]):
+        if not available(c, h) or (ort is not None and ort not in c["orte"]) or (hotel and not hotel_tauglich(c)):
             continue
         s = st(c["id"])
         if s not in ("ok", "vorsicht") or STATUS_RANG[s] > rang_x:
@@ -78,7 +87,7 @@ def ersatz(katalog, eq, uebung_id, have, status=None, ort=None, n=STANDARD_N):
               "hauptmuskel-gleich" if pgl else "hauptmuskel-teilweise",
               "schwierigkeit-gleich" if d == 0 else ("schwierigkeit-leichter" if d < 0 else "schwierigkeit-schwerer"),
               "belastung-ok" if s == "ok" else "belastung-vorsicht"]
-        kand.append(((0 if fam else 1, STATUS_RANG[s], 0 if bgl else 1, 0 if pgl else 1, abs(d), c["prioritaet"], c["id"]), c["id"], gr))
+        kand.append(((STATUS_RANG[s], 0 if fam else 1, 0 if bgl else 1, 0 if pgl else 1, abs(d), c["prioritaet"], c["id"]), c["id"], gr))
     kand.sort(key=lambda k: k[0])
     return {"anzahl": len(kand), "treffer": [{"id": i, "gruende": g} for _, i, g in kand[:n]]}
 

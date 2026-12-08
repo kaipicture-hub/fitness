@@ -159,6 +159,11 @@ export class Transaktion {
     }
     if (modus === "neu" && !a.neu) throw new Error(`${tbl}/${id} existiert bereits`);
     if (roh) a.roh = true;
+    // Anlegen-oder-ändern auf einen gelöschten Datensatz (deterministische IDs: fa-/ft-/tz-, settings, uebung_einstellungen)
+    // legt ihn wieder an – sonst bliebe z. B. eine erneut gesetzte Fasten-Ausnahme unsichtbar und wirkungslos.
+    if (modus === "upsert" && !a.neu && istGeloescht(a.row) && felder["geloescht"] === undefined) {
+      felder = { ...felder, geloescht: false };
+    }
     for (const [k, wert] of Object.entries(felder)) {
       if (wert === undefined) continue;
       if (!roh && k !== "geloescht" && !(k in def!.felder)) throw new ValidierungsFehler(tbl, id, [`Unbekanntes Feld: ${k}`]);

@@ -13,6 +13,7 @@ import type {
   Grenzen,
   GrenzenErgebnis,
   Grund,
+  Rueckfrage,
   SeiteWert,
   SeitenErgebnis,
   SeitenmodellEintrag,
@@ -23,6 +24,17 @@ import type {
 
 const RANG: Record<StatusName, number> = { ok: 0, vorsicht: 1, ausblenden: 2 };
 const NAME: StatusName[] = ["ok", "vorsicht", "ausblenden"];
+/** Rang eines Status aus dem Inhalt. Unbekannte Werte (Tippfehler, neueres Inhaltsformat) zählen als „ausblenden“ –
+ *  nie stillschweigend als „ok“ (sonst NaN in min/max und die Sperre/Grenze fiele weg). Python wirft hier (KeyError). */
+function rang(s: string | undefined, standard: StatusName): number {
+  const r = (RANG as Record<string, number | undefined>)[s ?? standard];
+  return r === undefined ? RANG.ausblenden : r;
+}
+/** Gegebene Antwort nur, wenn sie eine Option der Frage ist; sonst gilt die Frage als unbeantwortet (Standard greift).
+ *  Schutz bei geänderten Rückfragen nach Inhaltsupdates und bei fremden Daten aus dem Sync. */
+export function gueltigeAntwort(fr: Pick<Rueckfrage, "optionen">, wert: unknown): string | null {
+  return typeof wert === "string" && wert !== "" && fr.optionen.some((o) => o.id === wert) ? wert : null;
+}
 
 /** Antworten je Frage in Reihenfolge. Sichtbare Frage: gegebene Antwort, sonst `standard` (konservativ, sonst letzte Option).
  *  Versteckte Frage (zeige_wenn nicht erfüllt): `null` -> Regeln auf dieser Frage greifen nicht. */
@@ -34,7 +46,8 @@ export function antwortenKomplett(c: Beschwerde, ant?: Antworten | null): Record
       out[fr.id] = null;
       continue;
     }
-    out[fr.id] = ant?.[fr.id] || fr.standard || fr.optionen[fr.optionen.length - 1]!.id;
+    const gegeben = ant && Object.hasOwn(ant, fr.id) ? ant[fr.id] : undefined;
+    out[fr.id] = gueltigeAntwort(fr, gegeben) || fr.standard || fr.optionen[fr.optionen.length - 1]!.id;
   }
   return out;
 }
@@ -178,12 +191,12 @@ export function bewerteAlle(db: BeschwerdenDb, aktiv: readonly AktiveBeschwerde[
         let r = st.worst;
         const gg: [string, number, number][] = st.gruende;
         const e = p.empf.get(x.id);
-        if (e && !(e.nicht_wenn && passt(e.nicht_wenn, p.aFull))) r = Math.min(r, RANG[e.max_status ?? "vorsicht"]);
+        if (e && !(e.nicht_wenn && passt(e.nicht_wenn, p.aFull))) r = Math.min(r, rang(e.max_status, "vorsicht"));
         if (gg.some((q) => q[2] === -1)) hint = true;
         for (const sp of p.sperren) {
           // Sperren gelten immer, auch für empfohlene Übungen
           if (sperreTrifft(sp, x)) {
-            const rr = RANG[sp.status ?? "ausblenden"];
+            const rr = rang(sp.status, "ausblenden");
             r = Math.max(r, rr);
             gg.push(["@sperre", 0, rr]);
           }

@@ -359,6 +359,10 @@
             "additionalProperties": {
               "type": "string",
               "pattern": "^[A-Za-z0-9_.:\\-]{1,80}$"
+            },
+            "propertyNames": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_.:\\-]{1,80}$"
             }
           },
           "aktiv": {
@@ -382,13 +386,18 @@
           },
           "content_version": {
             "type": "string",
-            "maxLength": 64
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9_.:+\\-]{1,64}$"
           },
           "stopp_bestaetigt": {
             "type": "object",
             "additionalProperties": {
               "type": "integer",
               "minimum": 0
+            },
+            "propertyNames": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_.:\\-]{1,80}$"
             }
           }
         },
@@ -1317,7 +1326,7 @@
               },
               "rhythmus": {
                 "type": "integer",
-                "minimum": 1,
+                "minimum": 2,
                 "maximum": 14
               }
             },

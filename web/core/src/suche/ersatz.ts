@@ -1,6 +1,6 @@
 // Ersatzübungen. Port von tools/ersatz_referenz.py (Regel dort dokumentiert). Golden: ersatz.json.
 // Belastung: Schnittstelle zur Beschwerden-Engine (WP4) – nur ein Status je Übung wird gebraucht.
-import { equipmentLogik } from "./equipment.ts";
+import { equipmentLogik, hotelTauglich } from "./equipment.ts";
 import type { EquipmentEintrag, KatalogUebung, MuskelNamen } from "./typen.ts";
 import { vergleiche } from "./normalisierung.ts";
 
@@ -33,9 +33,12 @@ export interface ErsatzTreffer {
 export interface ErsatzOptionen {
   /** Equipment-IDs, unerweitert („ersetzt“-Abschluss geschieht hier). */
   have: Iterable<string>;
-  /** Status je Übungs-ID; Fehlendes zählt als ok; undefined = keine Beschwerden. */
+  /** Status je Übungs-ID; undefined = keine Beschwerden (alles ok). Fehlt bei vorhandener Bewertung eine Übung
+   *  (eigene Übung, neuer Inhalt), zählt sie als „unbewertet“ – nie als ok. */
   status?: ReadonlyMap<string, Bewertungsstatus> | Readonly<Record<string, Bewertungsstatus>>;
   ort?: string;
+  /** Hotelmodus des Orts (`orte.hotelmodus`): nur hoteltaugliche Kandidaten. */
+  hotel?: boolean;
   n?: number;
 }
 
@@ -51,7 +54,7 @@ export function ersatzuebungen(
   const x = katalog.find((k) => k.id === uebungId && !k.entfernt);
   if (!x) throw new Error(`unbekannte Übung ${uebungId}`);
   const s = opt.status;
-  const st = (i: string): Bewertungsstatus => (s === undefined ? "ok" : s instanceof Map ? s.get(i) : (s as Record<string, Bewertungsstatus>)[i]) ?? "ok";
+  const st = (i: string): Bewertungsstatus => (s === undefined ? "ok" : s instanceof Map ? s.get(i) : (Object.hasOwn(s, i) ? (s as Record<string, Bewertungsstatus>)[i] : undefined)) ?? "unbewertet";
   const rangX = STATUS_RANG[st(uebungId)];
   const px = new Set(x.muscles_hint.primary), bx = new Set(x.bewegung);
   type Kand = { key: [number, number, number, number, number, number]; id: string; gruende: ErsatzGrund[] };
@@ -60,12 +63,13 @@ export function ersatzuebungen(
     if (c.entfernt || c.id === x.id || c.typ !== x.typ || c.muskel_rolle !== x.muskel_rolle || c.muster !== x.muster) continue;
     const bc = new Set(c.bewegung), pc = new Set(c.muscles_hint.primary);
     if (!schneidet(bc, bx) || !schneidet(pc, px)) continue;
-    if (!available(c, h) || (opt.ort !== undefined && !c.orte.includes(opt.ort))) continue;
+    if (!available(c, h) || (opt.ort !== undefined && !c.orte.includes(opt.ort)) || (opt.hotel && !hotelTauglich(c))) continue;
     const stc = st(c.id);
     if ((stc !== "ok" && stc !== "vorsicht") || STATUS_RANG[stc] > rangX) continue;
     const fam = c.familie === x.familie, bgl = gleich(bc, bx), pgl = gleich(pc, px), d = c.schwierigkeit - x.schwierigkeit;
     kand.push({
-      key: [fam ? 0 : 1, STATUS_RANG[stc], bgl ? 0 : 1, pgl ? 0 : 1, Math.abs(d), c.prioritaet],
+      // Statusrang vor Familie: beim Ersetzen wegen Beschwerden zuerst unbedenkliche Übungen (Opus-Abnahme 08.12.2026).
+      key: [STATUS_RANG[stc], fam ? 0 : 1, bgl ? 0 : 1, pgl ? 0 : 1, Math.abs(d), c.prioritaet],
       id: c.id,
       gruende: [
         fam ? "gleiche-familie" : "andere-familie",

@@ -14,7 +14,7 @@ export interface KatalogUebung {
   familie: string;
   schwierigkeit: number;
   equipment: string[][]; // UND über Gruppen, ODER innerhalb einer Gruppe
-  umgebung: { draussen: boolean };
+  umgebung: { draussen: boolean; platz?: "klein" | "mittel" | "gross"; leise?: boolean };
   muster: string;
   bewegung: string[];
   muscles_hint: { primary: string[] };

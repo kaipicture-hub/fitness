@@ -2,7 +2,7 @@ export { dl, laenge, norm, stem, tokens, vergleiche } from "./normalisierung.ts"
 export { baueSuche } from "./suche.ts";
 export type { Suchindex } from "./suche.ts";
 export {
-  equipmentLogik, habeVonOrt, leiteOrteAb, orteFuer, ortEquipment, standardVorhanden, uebungenMitEquipment, zaehleMoeglich,
+  equipmentLogik, habeVonOrt, hotelTauglich, leiteOrteAb, orteFuer, ortEquipment, standardVorhanden, uebungenMitEquipment, zaehleMoeglich,
 } from "./equipment.ts";
 export type { Verfuegbar } from "./equipment.ts";
 export { begruendungText, ersatzuebungen, STATUS_RANG, statusVon } from "./ersatz.ts";

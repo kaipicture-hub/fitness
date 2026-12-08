@@ -150,7 +150,8 @@ def el(prof, s, kg):
     kgv = kg if kg and kg > 0 else None; z = s.get("zusatz_kg") or 0
     if t in ("gewicht_wdh", "zeit_gewicht", "distanz_gewicht"):
         if s.get("gewicht_kg") is None: return None
-        f = 1 if prof.get("unilateral") else (2 if (s.get("gewicht_modus") or prof.get("gewicht_eingabe")) in ("pro-hand", "pro-seite") else 1)
+        # Faktor nur nach Gewichtsmodus, auch bei unilateral (Opus-Abnahme 08.12.2026: pro-hand einseitig = zwei Hanteln)
+        f = 2 if (s.get("gewicht_modus") or prof.get("gewicht_eingabe")) in ("pro-hand", "pro-seite") else 1
         return rnd(s["gewicht_kg"] * f, 0.001)
     if t == "wdh":
         if anteil is None: return z if z > 0 else None
@@ -165,7 +166,8 @@ L = []
 def adde(name, prof, s, kg=None): L.append({"name": name, "profil": prof, "satz": s, "koerpergewicht_kg": kg, "erwartet": el(prof, s, kg)})
 adde("gesamt", {"tracking": "gewicht_wdh", "gewicht_eingabe": "gesamt"}, {"gewicht_kg": 80, "wdh": 8})
 adde("pro-hand: Kurzhantelpaar", {"tracking": "gewicht_wdh", "gewicht_eingabe": "pro-hand"}, {"gewicht_kg": 22.5, "wdh": 10})
-adde("pro-hand einseitig: eine Hantel", {"tracking": "gewicht_wdh", "gewicht_eingabe": "pro-hand", "unilateral": True}, {"gewicht_kg": 30, "wdh": 10})
+adde("pro-hand einseitig: zwei Hanteln (Split Squat)", {"tracking": "gewicht_wdh", "gewicht_eingabe": "pro-hand", "unilateral": True}, {"gewicht_kg": 30, "wdh": 10})
+adde("gesamt einseitig: eine Hantel (Einarm-Rudern)", {"tracking": "gewicht_wdh", "gewicht_eingabe": "gesamt", "unilateral": True}, {"gewicht_kg": 30, "wdh": 10})
 adde("pro-seite Maschine", {"tracking": "gewicht_wdh", "gewicht_eingabe": "pro-seite"}, {"gewicht_kg": 40, "wdh": 10})
 adde("stange+scheiben (inkl. Stange)", {"tracking": "gewicht_wdh", "gewicht_eingabe": "stange+scheiben", "stangengewicht_kg": 20}, {"gewicht_kg": 100, "wdh": 5})
 adde("scheiben-einseitig (ohne Stange)", {"tracking": "gewicht_wdh", "gewicht_eingabe": "scheiben-einseitig"}, {"gewicht_kg": 25, "wdh": 8})

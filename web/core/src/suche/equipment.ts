@@ -54,11 +54,17 @@ export function habeVonOrt(equipment: readonly EquipmentEintrag[], ort: { equipm
   return new Set([...standardVorhanden(equipment).filter((i) => !ab.has(i)), ...ort.equipment]);
 }
 
-/** Übungen, die mit dem Equipment machbar sind (Katalogreihenfolge). `have` ist unerweitert; optional Ortfilter. */
-export function uebungenMitEquipment(katalog: readonly KatalogUebung[], equipment: readonly EquipmentEintrag[], have: Iterable<string>, ort?: string): KatalogUebung[] {
+/** Hotelmodus (SPEC „Orte und Umgebung“): unterwegs machbar ∧ platz = klein ∧ leise ∧ nicht draußen.
+ *  `moebel_last` filtert nicht, sondern ist nur ein Hinweistext. Referenz: tools/ersatz_referenz.py hotel_tauglich(). */
+export function hotelTauglich(x: Pick<KatalogUebung, "orte" | "umgebung">): boolean {
+  return x.orte.includes("unterwegs") && x.umgebung.platz === "klein" && x.umgebung.leise === true && !x.umgebung.draussen;
+}
+
+/** Übungen, die mit dem Equipment machbar sind (Katalogreihenfolge). `have` ist unerweitert; optional Ort- und Hotelfilter. */
+export function uebungenMitEquipment(katalog: readonly KatalogUebung[], equipment: readonly EquipmentEintrag[], have: Iterable<string>, ort?: string, hotel = false): KatalogUebung[] {
   const { expand, available } = equipmentLogik(equipment);
   const h = expand(have);
-  return katalog.filter((x) => !x.entfernt && available(x, h) && (ort === undefined || x.orte.includes(ort)));
+  return katalog.filter((x) => !x.entfernt && available(x, h) && (ort === undefined || x.orte.includes(ort)) && (!hotel || hotelTauglich(x)));
 }
 
 /** Zähler „N von M Übungen möglich“. */

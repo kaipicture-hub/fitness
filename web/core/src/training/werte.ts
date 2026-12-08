@@ -115,7 +115,7 @@ export function anzeigeSatz(profil: UebungsProfil, satz: SatzWerte, opt: Anzeige
       const w = istZahl(satz.gewicht_kg) ? g(satz.gewicht_kg, e) : "–";
       const text = `${w} × ${wdh}${stufe}`;
       if (!istZahl(satz.gewicht_kg)) return { text };
-      if (modusFaktor(modus, profil.unilateral) === 2) return { text, hinweis: { art: modus === "pro-seite" ? "je_seite" : "je_hand", wert: g(satz.gewicht_kg * 2, e) } };
+      if (modusFaktor(modus) === 2) return { text, hinweis: { art: modus === "pro-seite" ? "je_seite" : "je_hand", wert: g(satz.gewicht_kg * 2, e) } };
       if (modus === "stange+scheiben") return { text, hinweis: { art: "inkl_stange" } };
       if (modus === "scheiben-einseitig") return { text, hinweis: { art: "scheiben_einseitig" } };
       return { text };
@@ -146,7 +146,7 @@ export function anzeigeSatz(profil: UebungsProfil, satz: SatzWerte, opt: Anzeige
     }
     case "distanz_gewicht": {
       const text = `${istZahl(satz.gewicht_kg) ? g(satz.gewicht_kg, e) : "–"} · ${istZahl(satz.distanz_m) ? distanzText(satz.distanz_m) : "–"}`;
-      return modusFaktor(modus, profil.unilateral) === 2 && istZahl(satz.gewicht_kg)
+      return modusFaktor(modus) === 2 && istZahl(satz.gewicht_kg)
         ? { text, hinweis: { art: "je_hand", wert: g(satz.gewicht_kg * 2, e) } }
         : { text };
     }

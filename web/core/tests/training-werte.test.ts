@@ -94,7 +94,7 @@ describe("Anzeige", () => {
   const tab: [string, UebungsProfil, SatzWerte, object, string, unknown][] = [
     ["gewicht_wdh gesamt", P("gewicht_wdh", { gewicht_eingabe: "gesamt" }), { gewicht_kg: 47.5, wdh: 10 }, {}, "47,5 kg × 10", undefined],
     ["gewicht_wdh pro-hand", P("gewicht_wdh", { gewicht_eingabe: "pro-hand" }), { gewicht_kg: 20, wdh: 10 }, {}, "20 kg × 10", { art: "je_hand", wert: "40 kg" }],
-    ["gewicht_wdh pro-hand einseitig", P("gewicht_wdh", { gewicht_eingabe: "pro-hand", unilateral: true }), { gewicht_kg: 20, wdh: 10 }, {}, "20 kg × 10", undefined],
+    ["gewicht_wdh pro-hand einseitig", P("gewicht_wdh", { gewicht_eingabe: "pro-hand", unilateral: true }), { gewicht_kg: 20, wdh: 10 }, {}, "20 kg × 10", { art: "je_hand", wert: "40 kg" }],
     ["gewicht_wdh pro-seite", P("gewicht_wdh", { gewicht_eingabe: "pro-seite" }), { gewicht_kg: 30, wdh: 8 }, {}, "30 kg × 8", { art: "je_seite", wert: "60 kg" }],
     ["gewicht_wdh stange+scheiben", P("gewicht_wdh", { gewicht_eingabe: "stange+scheiben" }), { gewicht_kg: 100, wdh: 5 }, {}, "100 kg × 5", { art: "inkl_stange" }],
     ["gewicht_wdh scheiben-einseitig", P("gewicht_wdh", { gewicht_eingabe: "scheiben-einseitig" }), { gewicht_kg: 25, wdh: 8 }, {}, "25 kg × 8", { art: "scheiben_einseitig" }],
@@ -154,10 +154,12 @@ describe("Gegen den Übungsbestand (702 Übungen)", () => {
       expect(effektiveLast(u, { wdh: 5, hilfe_kg: 0 }, 80).last_kg).toBe(Math.round(80 * u.koerpergewicht_anteil! * 1000) / 1000);
     }
   });
-  it("Pro-Hand-Übung mit einer Hantel (unilateral) zählt nicht doppelt", () => {
+  it("Einseitige Übung: Faktor nur nach Gewichtsmodus (pro-hand = zwei Hanteln, gesamt = eine)", () => {
     const u = liste.find((x) => x.gewicht_eingabe === "pro-hand" && x.unilateral);
     expect(u).toBeTruthy();
-    expect(effektiveLast(u!, { gewicht_kg: 20, wdh: 10 }).last_kg).toBe(20);
+    expect(effektiveLast(u!, { gewicht_kg: 20, wdh: 10 }).last_kg).toBe(40);
+    const u1 = liste.find((x) => x.gewicht_eingabe === "gesamt" && x.unilateral && x.tracking === "gewicht_wdh");
+    expect(effektiveLast(u1!, { gewicht_kg: 20, wdh: 10 }).last_kg).toBe(20);
     const u2 = liste.find((x) => x.gewicht_eingabe === "pro-hand" && !x.unilateral && x.tracking === "gewicht_wdh");
     expect(effektiveLast(u2!, { gewicht_kg: 20, wdh: 10 }).last_kg).toBe(40);
   });

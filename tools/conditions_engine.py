@@ -334,7 +334,10 @@ def antworten_komplett(c, ant=None):
         if zw and not all(out.get(q) in opts for q, opts in zw.items()):
             out[fr["id"]] = None
             continue
-        out[fr["id"]] = (ant or {}).get(fr["id"]) or fr.get("standard") or fr["optionen"][-1]["id"]
+        a = (ant or {}).get(fr["id"])
+        if not isinstance(a, str) or a not in [o["id"] for o in fr["optionen"]]:
+            a = None                                   # unbekannte Option (Inhaltsupdate, fremde Daten) = unbeantwortet
+        out[fr["id"]] = a or fr.get("standard") or fr["optionen"][-1]["id"]
     return out
 
 

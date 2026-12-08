@@ -3,7 +3,9 @@
  *
  * - gewicht_wdh / zeit_gewicht / distanz_gewicht: Wert × Faktor des `gewicht_modus`:
  *   gesamt 1 · pro-hand 2 · pro-seite 2 · stange+scheiben 1 (Wert enthält die Stange) · scheiben-einseitig 1 (Wert = Scheiben, ohne Stange).
- *   Ausnahme: einseitige (`unilateral`) Übungen – ein Satz = eine Seite, es liegt nur ein Gewicht an → Faktor 1.
+ *   Gilt auch für einseitige (`unilateral`) Übungen (Opus-Abnahme 08.12.2026, datenmodell.md §4 bestätigt): Der Inhalt kodiert
+ *   eine Hantel als `gesamt` (z. B. Einarm-Rudern) und zwei Hanteln als `pro-hand` (Split Squat, Step-up, Bulgarian Split
+ *   Squat, B-Stance-RDL mit je einer Hantel pro Hand) – dort trägt das Arbeitsbein beide Hanteln, Faktor 2.
  * - wdh: Körpergewicht × Anteil + Zusatz, nur wenn Anteil vorhanden; ohne Anteil nur ein Zusatz > 0.
  * - koerpergewicht_plus: Körpergewicht × Anteil (fehlt der Anteil: 1,0) + Zusatz.
  * - assistiert: Körpergewicht × Anteil (fehlt: 1,0) − Hilfe, nie unter 0. Fortschritt = weniger Hilfe.
@@ -24,8 +26,7 @@ export interface Last {
   koerper_kg?: number;
 }
 
-export function modusFaktor(modus: GewichtModus | null | undefined, unilateral?: boolean | null): number {
-  if (unilateral) return 1;
+export function modusFaktor(modus: GewichtModus | null | undefined): number {
   return modus === "pro-hand" || modus === "pro-seite" ? 2 : 1;
 }
 
@@ -40,7 +41,7 @@ export function effektiveLast(profil: UebungsProfil, satz: SatzWerte, koerpergew
     case "zeit_gewicht":
     case "distanz_gewicht": {
       if (!istZahl(satz.gewicht_kg)) return KEINE("wert_fehlt");
-      const faktor = modusFaktor(modusSnapshot ?? satz.gewicht_modus ?? profil.gewicht_eingabe, profil.unilateral);
+      const faktor = modusFaktor(modusSnapshot ?? satz.gewicht_modus ?? profil.gewicht_eingabe);
       return { last_kg: runde(satz.gewicht_kg * faktor, 0.001), faktor };
     }
     case "wdh": {

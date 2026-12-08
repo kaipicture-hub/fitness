@@ -1282,10 +1282,24 @@
    "erwartet": 45.0
   },
   {
-   "name": "pro-hand einseitig: eine Hantel",
+   "name": "pro-hand einseitig: zwei Hanteln (Split Squat)",
    "profil": {
     "tracking": "gewicht_wdh",
     "gewicht_eingabe": "pro-hand",
+    "unilateral": true
+   },
+   "satz": {
+    "gewicht_kg": 30,
+    "wdh": 10
+   },
+   "koerpergewicht_kg": null,
+   "erwartet": 60.0
+  },
+  {
+   "name": "gesamt einseitig: eine Hantel (Einarm-Rudern)",
+   "profil": {
+    "tracking": "gewicht_wdh",
+    "gewicht_eingabe": "gesamt",
     "unilateral": true
    },
    "satz": {

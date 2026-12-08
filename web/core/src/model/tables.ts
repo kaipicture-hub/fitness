@@ -146,13 +146,14 @@ const REGISTER: TabellenDef[] = [
     felder: {
       condition_id: S.idString(),
       seite: S.aufzaehlung(["links", "rechts", "beide", "unklar"]),
-      antworten: S.abbildung(S.idString()),
+      // Schlüssel auf Schema-Ebene geprüft (nicht nur in `pruefe`), damit die Regel auch bei Teil-Zeilen aus dem Sync greift.
+      antworten: S.abbildung(S.idString(), S.idString()),
       aktiv: S.bool(),
       quelle: S.aufzaehlung(["chip", "freitext", "koerperkarte"]),
       erfasst_am: ZEIT(),
       geaendert_am: ZEIT(),
-      content_version: S.str({ maxLength: 64 }),
-      stopp_bestaetigt: S.abbildung(ZEIT()),
+      content_version: S.str({ maxLength: 64, pattern: "^[A-Za-z0-9_.:+\\-]{1,64}$" }),
+      stopp_bestaetigt: S.abbildung(ZEIT(), S.idString()),
     },
     pflicht: ["condition_id", "seite", "antworten", "aktiv"],
     pruefe: (_id, d) => {
@@ -281,7 +282,8 @@ const REGISTER: TabellenDef[] = [
     felder: {
       typ: S.aufzaehlung(["kein", "adf", "fiveTwo", "tre", "custom"]),
       gueltig_ab: DATUM(), gueltig_bis: DATUM(),
-      adf: S.obj({ start_datum: DATUM(), rhythmus: S.int({ minimum: 1, maximum: 14 }) }, ["start_datum"]),
+      // Rhythmus ≥ 2: jeden Tag fasten ist nie zulässig (FACHGRUNDLAGEN §4, Opus-Abnahme 08.12.2026).
+      adf: S.obj({ start_datum: DATUM(), rhythmus: S.int({ minimum: 2, maximum: 14 }) }, ["start_datum"]),
       fiveTwo: S.obj({ wochentage: S.liste(S.int({ minimum: 1, maximum: 7 })) }, ["wochentage"]),
       tre: S.obj({ essfenster_start: S.str({ pattern: "^\\d{2}:\\d{2}$" }), essfenster_ende: S.str({ pattern: "^\\d{2}:\\d{2}$" }) }, ["essfenster_start", "essfenster_ende"]),
       erinnerungen: S.obj({ aktiv: S.bool(), zeit: S.str({ pattern: "^\\d{2}:\\d{2}$" }) }, ["aktiv"]),
@@ -295,6 +297,13 @@ const REGISTER: TabellenDef[] = [
       ),
     },
     pflicht: ["typ", "gueltig_ab"],
+    // 5:2: keine zwei Fasttage hintereinander (auch So→Mo). Ausnahmen-Konflikte prüft training/fasten.ts pruefeFastenPlan.
+    pruefe: (_id, d) => {
+      const f = d["fiveTwo"] as { wochentage?: unknown } | undefined;
+      const w = f && Array.isArray(f.wochentage) ? (f.wochentage as unknown[]) : [];
+      if (new Set(w).size !== w.length) return ["fiveTwo.wochentage doppelt"];
+      return w.some((x) => typeof x === "number" && w.includes((x % 7) + 1)) ? ["fiveTwo.wochentage benachbart (zwei Fasttage hintereinander)"] : [];
+    },
   }),
   dTabelle({
     name: "fasten_ausnahmen", release: 1, beschreibung: "Einzeltag-Ausnahme; id = fa-DATUM", idRegel: det("^fa-\\d{4}-\\d{2}-\\d{2}$", "fa-2026-12-24"),

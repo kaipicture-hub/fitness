@@ -1,5 +1,5 @@
 // Rückfragen-Logik (UI-nah, rein): sichtbare/offene Fragen, „Weiß ich nicht“, Vorbelegung aus Freitext, Profil -> aktive Beschwerden.
-import { antwortenKomplett, grenzenBerechnen } from "./bewertung.ts";
+import { antwortenKomplett, grenzenBerechnen, gueltigeAntwort } from "./bewertung.ts";
 import type { BeschwerdenDb } from "./db.ts";
 import type { AktiveBeschwerde, Antworten, Beschwerde, Rueckfrage, SeiteWert, Treffer } from "./typen.ts";
 
@@ -9,16 +9,19 @@ export function sichtbareRueckfragen(c: Beschwerde, antworten?: Antworten | null
   return c.rueckfragen.filter((f) => voll[f.id] !== null);
 }
 
-/** Sichtbare Fragen ohne eigene Antwort (Reihenfolge der Daten). */
+/** Sichtbare Fragen ohne eigene gültige Antwort (Reihenfolge der Daten). Eine Antwort, die keine Option der Frage
+ *  (mehr) ist, zählt als offen – die Frage wird erneut gestellt. */
 export function offeneRueckfragen(c: Beschwerde, antworten?: Antworten | null): Rueckfrage[] {
-  return sichtbareRueckfragen(c, antworten).filter((f) => !antworten?.[f.id]);
+  return sichtbareRueckfragen(c, antworten).filter((f) => gueltigeAntwort(f, antworten && Object.hasOwn(antworten, f.id) ? antworten[f.id] : undefined) === null);
 }
 
 export function naechsteRueckfrage(c: Beschwerde, antworten?: Antworten | null): Rueckfrage | null {
   return offeneRueckfragen(c, antworten)[0] ?? null;
 }
 
-/** Ist die gewählte Option „Weiß ich nicht“? Dann greift der konservative Standard der Frage. */
+/** Ist die gewählte Option „Weiß ich nicht“? Sie wirkt über die Regeln des Inhalts (`wenn` enthält meist „unklar“), NICHT
+ *  über `standard`. Achtung: `standard` (gilt für unbeantwortete Fragen) ist im Inhalt oft eine mittlere, nicht die
+ *  strengste Option – die UI darf sicherheitsrelevante Fragen daher nicht stillschweigend überspringen lassen. */
 export function istUnklar(frage: Rueckfrage, optionId: string): boolean {
   return frage.optionen.some((o) => o.id === optionId && o.unklar === true);
 }
@@ -53,12 +56,22 @@ export function bannerFuer(c: Beschwerde, antworten?: Antworten | null): string[
   return grenzenBerechnen(c, antworten).banner;
 }
 
-/** Zeile des Beschwerden-Profils (WP3, `beschwerden`) -> aktive Beschwerde für `bewerteAlle`. Inaktive/unbekannte entfallen. */
-export function aktiveAusProfil(db: BeschwerdenDb, zeilen: readonly { condition_id: string; seite?: SeiteWert | null; antworten?: Antworten | null; aktiv?: boolean; geloescht?: unknown }[]): AktiveBeschwerde[] {
+type ProfilZeile = { condition_id: string; seite?: SeiteWert | null; antworten?: Antworten | null; aktiv?: boolean; geloescht?: unknown };
+
+/** Zeile des Beschwerden-Profils (WP3, `beschwerden`) -> aktive Beschwerde für `bewerteAlle`. Inaktive, gelöschte
+ *  (Tombstone) und dem Inhalt unbekannte entfallen – Letztere MUSS die UI über `unbekannteAusProfil` anzeigen. */
+export function aktiveAusProfil(db: BeschwerdenDb, zeilen: readonly ProfilZeile[]): AktiveBeschwerde[] {
   const out: AktiveBeschwerde[] = [];
   for (const z of zeilen) {
-    if (z.aktiv === false || !db.cond.has(z.condition_id)) continue;
-    out.push([z.condition_id, z.antworten ?? null, z.seite ?? null]);
+    if (z.geloescht === true || z.aktiv === false || !db.cond.has(z.condition_id)) continue;
+    const ant = z.antworten && typeof z.antworten === "object" && !Array.isArray(z.antworten) ? z.antworten : null;
+    out.push([z.condition_id, ant, z.seite ?? null]);
   }
   return out;
+}
+
+/** Aktive Profil-Einträge, deren Beschwerde-ID der Inhalt nicht (mehr) kennt. Sie dürfen nicht still entfallen:
+ *  die UI zeigt „Beschwerde neu erfassen“ und wertet bis dahin konservativ (fail-safe). */
+export function unbekannteAusProfil(db: BeschwerdenDb, zeilen: readonly ProfilZeile[]): string[] {
+  return zeilen.filter((z) => z.geloescht !== true && z.aktiv !== false && !db.cond.has(z.condition_id)).map((z) => z.condition_id);
 }

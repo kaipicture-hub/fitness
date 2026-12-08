@@ -14,6 +14,8 @@ export interface Schema {
   required?: string[];
   items?: Schema;
   additionalProperties?: boolean | Schema;
+  /** Schema für die Schlüssel eines Objekts (nur `pattern`/`maxLength`/`minLength` werden geprüft). */
+  propertyNames?: Schema;
   minimum?: number;
   maximum?: number;
   minLength?: number;
@@ -48,8 +50,8 @@ export const S = {
     required,
     additionalProperties: true,
   }),
-  /** Objekt mit beliebigen Schlüsseln und einheitlichem Werttyp. */
-  abbildung: (wert: Schema): Schema => ({ type: "object", additionalProperties: wert }),
+  /** Objekt mit beliebigen Schlüsseln und einheitlichem Werttyp; optional Schema für die Schlüssel. */
+  abbildung: (wert: Schema, schluessel?: Schema): Schema => ({ type: "object", additionalProperties: wert, ...(schluessel ? { propertyNames: schluessel } : {}) }),
   beliebig: (o: Opt = {}): Schema => ({ ...o }),
   datum: (): Schema => ({ type: "string", pattern: "^\\d{4}-\\d{2}-\\d{2}$" }),
   /** Zeitpunkt UTC in ms. */
@@ -110,6 +112,15 @@ export function validiere(schema: Schema, wert: unknown, pfad = "", aus: Verstos
       if (!(r in wert) || (wert as JsonObj)[r] === undefined) aus.push({ pfad: `${pfad}/${r}`, meldung: "Pflichtfeld fehlt" });
     }
     const props = schema.properties ?? {};
+    const pn = schema.propertyNames;
+    if (pn) {
+      for (const k of Object.keys(wert)) {
+        const kurz = k.slice(0, 20);
+        if (pn.minLength !== undefined && k.length < pn.minLength) aus.push({ pfad: `${pfad}/${kurz}`, meldung: "Schlüssel zu kurz" });
+        if (pn.maxLength !== undefined && k.length > pn.maxLength) aus.push({ pfad: `${pfad}/${kurz}`, meldung: "Schlüssel zu lang" });
+        if (pn.pattern !== undefined && !new RegExp(pn.pattern).test(k)) aus.push({ pfad: `${pfad}/${kurz}`, meldung: "Schlüssel verletzt Muster" });
+      }
+    }
     for (const [k, v] of Object.entries(wert)) {
       const sub = props[k];
       if (sub) validiere(sub, v, `${pfad}/${k}`, aus);

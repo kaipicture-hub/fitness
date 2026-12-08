@@ -71,7 +71,7 @@ describe("Golden Beschwerden-Engine (exakt)", () => {
     const rang: Record<string, number> = { ok: 0, vorsicht: 1, ausblenden: 2 };
     for (const f of w) {
       const ant = szen.get(`${f.beschwerde}__${f.szenario}`)!;
-      const r = nachId(bewerteAlle(db, [[f.beschwerde, ant, f.seite]], [ex.get(f.uebung)!]))[0] as { status: string; seiten?: Record<string, { status: string }> };
+      const r = nachId(bewerteAlle(db, [[f.beschwerde, ant, f.seite]], [ex.get(f.uebung)!]))[0] as unknown as { status: string; seiten?: Record<string, { status: string }> };
       const ist = f.art === "seiten_waechter" && r.seiten ? r.seiten[f.ausfuehrung!]!.status : r.status;
       const [op, ziel] = f.soll.split(" ") as [string, string];
       const ok = op === ">=" ? rang[ist]! >= rang[ziel]! : op === "<=" ? rang[ist]! <= rang[ziel]! : ist === ziel;

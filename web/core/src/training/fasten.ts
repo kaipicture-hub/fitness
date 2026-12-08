@@ -72,6 +72,44 @@ export function pruefeAusnahme(plan: FastenPlanEin | null | undefined, ausnahmen
   return { ok: true };
 }
 
+/**
+ * Darf die Ausnahme für `datum` entfernt werden? Entfernen kann ebenfalls zwei Fasttage hintereinander erzeugen
+ * (z. B. ADF: `essen`-Ausnahme am Plan-Fasttag entfernt, während am Folgetag eine `fasten`-Ausnahme steht).
+ */
+export function pruefeAusnahmeEntfernen(plan: FastenPlanEin | null | undefined, ausnahmen: readonly FastenAusnahmeEin[], datum: string): AusnahmePruefung {
+  try { tagNummer(datum); } catch { return { ok: false, fehler: "datum_ungueltig" }; }
+  const rest = ausnahmen.filter((x) => x.datum !== datum);
+  if (tagestyp(datum, plan, rest) !== "fasttag") return { ok: true };
+  for (const nachbar of [addiereTage(datum, -1), addiereTage(datum, 1)]) {
+    if (tagestyp(nachbar, plan, rest) === "fasttag") return { ok: false, fehler: "aufeinanderfolgende_fasttage", konflikt_datum: nachbar };
+  }
+  return { ok: true };
+}
+
+export type PlanFehler = "rhythmus_ungueltig" | "wochentage_ungueltig" | "wochentage_benachbart" | "start_fehlt";
+export interface PlanPruefung { ok: boolean; fehler: PlanFehler[]; /** Tage d mit d und d+1 Fasttag im Prüfzeitraum (mit den Ausnahmen). */ konflikte: string[] }
+
+/**
+ * Prüft einen Fastenplan vor dem Speichern (neu oder geändert): ADF-Rhythmus ganzzahlig ≥ 2, 5:2-Wochentage 1–7, ohne
+ * Doppelte, nicht benachbart (auch So→Mo), und keine zwei Fasttage hintereinander zusammen mit den bestehenden Ausnahmen
+ * im Zeitraum `von` + `tage` (Standard ein Jahr). Speichern nur bei `ok`.
+ */
+export function pruefeFastenPlan(plan: FastenPlanEin, ausnahmen: readonly FastenAusnahmeEin[], von: string, tage = 366): PlanPruefung {
+  const fehler: PlanFehler[] = [];
+  if (plan.typ === "adf") {
+    if (!plan.adf?.start_datum) fehler.push("start_fehlt");
+    const r = plan.adf?.rhythmus;
+    if (r !== undefined && r !== null && (!Number.isInteger(r) || r < 2)) fehler.push("rhythmus_ungueltig");
+  }
+  if (plan.typ === "fiveTwo") {
+    const w = plan.fiveTwo?.wochentage ?? [];
+    if (w.length === 0 || w.some((x) => !Number.isInteger(x) || x < 1 || x > 7) || new Set(w).size !== w.length) fehler.push("wochentage_ungueltig");
+    else if (w.some((x) => w.includes((x % 7) + 1))) fehler.push("wochentage_benachbart");
+  }
+  const konflikte = fehler.length ? [] : fastenKonflikte(plan, ausnahmen, von, addiereTage(von, tage));
+  return { ok: fehler.length === 0 && konflikte.length === 0, fehler, konflikte };
+}
+
 /** Tage d (von…bis), an denen d und d+1 beide Fasttage sind – z. B. nach Sync-Konflikten zweier Geräte; die UI warnt. */
 export function fastenKonflikte(plan: FastenPlanEin | null | undefined, ausnahmen: readonly FastenAusnahmeEin[], von: string, bis: string): string[] {
   const out: string[] = [];
@@ -154,4 +192,61 @@ export function fastenSerie(plan: FastenPlanEin | null | undefined, ausnahmen: r
     else break;
   }
   return n;
+}
+
+// ---- Esstag-Ziel (Opus-Review Ernährung B6, SCHEMA §4, FACHGRUNDLAGEN §4) ------------------------------------
+
+export type ZielModus = "halten" | "abnehmen" | "aufbauen";
+/** Spannen der Anpassung in % vom Bedarf. ADF: Esstag Standard „halten“, bis +25 % wählbar, „abnehmen“ höchstens −10 %. */
+export const ESSTAG_SPANNE = {
+  allgemein: { abnehmen: { min: -25, max: -10, standard: -15 }, aufbauen: { min: 5, max: 15, standard: 10 } },
+  adf: { abnehmen: { min: -10, max: -1, standard: -10 }, aufbauen: { min: 1, max: 25, standard: 25 } },
+} as const;
+
+export interface EsstagZielEin {
+  bedarf_kcal: number;
+  modus: ZielModus;
+  /** Anpassung in % (negativ = Defizit); fehlt → Standard des Modus. */
+  prozent?: number | null;
+  /** Typ des aktiven Fastenplans (ADF hat eigene Spannen). */
+  plan_typ?: FastenPlanEin["typ"] | null;
+  /** „Abnehmen“ gesperrt (BMI < 18,5, Alter < 18, Gate wegen Schwangerschaft/Essstörung) – entscheidet der Aufrufer. */
+  abnehmen_gesperrt?: boolean;
+}
+export interface EsstagZiel {
+  ok: boolean;
+  fehler?: "eingabe_ungueltig" | "abnehmen_gesperrt";
+  kcal: number;
+  /** Tatsächlich angewendete Anpassung in %. */
+  prozent: number;
+  /** Eingabe lag außerhalb der Spanne und wurde begrenzt (UI zeigt Hinweis). */
+  begrenzt: boolean;
+}
+
+export function esstagZiel(e: EsstagZielEin): EsstagZiel {
+  if (!(Number.isFinite(e.bedarf_kcal) && e.bedarf_kcal > 0)) return { ok: false, fehler: "eingabe_ungueltig", kcal: 0, prozent: 0, begrenzt: false };
+  if (e.modus === "abnehmen" && e.abnehmen_gesperrt) return { ok: false, fehler: "abnehmen_gesperrt", kcal: Math.round(e.bedarf_kcal), prozent: 0, begrenzt: false };
+  if (e.modus === "halten") return { ok: true, kcal: Math.round(e.bedarf_kcal), prozent: 0, begrenzt: false };
+  const sp = (e.plan_typ === "adf" ? ESSTAG_SPANNE.adf : ESSTAG_SPANNE.allgemein)[e.modus];
+  let p = e.prozent ?? sp.standard;
+  if (!Number.isFinite(p)) return { ok: false, fehler: "eingabe_ungueltig", kcal: 0, prozent: 0, begrenzt: false };
+  let begrenzt = false;
+  if (p < sp.min) { p = sp.min; begrenzt = true; }
+  if (p > sp.max) { p = sp.max; begrenzt = true; }
+  return { ok: true, kcal: Math.round(e.bedarf_kcal * (1 + p / 100)), prozent: p, begrenzt };
+}
+
+export interface WochenHinweise {
+  /** Ø kcal je Tag (wie `durchschnittKcal`). */
+  durchschnitt_kcal: number;
+  /** Wochen-Ø unter dem Grundumsatz → neutraler Hinweis (B6). */
+  unter_grundumsatz: boolean;
+  /** Esstag unter 1,0 × GU oder unter 1 200 kcal (w) / 1 500 kcal (m, k. A.) → Hinweis „Sprich mit Ärztin/Arzt …“. */
+  esstag_unter_schwelle: boolean;
+}
+
+export function wochenHinweise(plan: FastenPlanEin | null | undefined, esstag_kcal: number, fasttag_kcal: number, grundumsatz_kcal: number, geschlecht: "m" | "w" | "k.A." | null | undefined): WochenHinweise {
+  const d = durchschnittKcal(plan, esstag_kcal, fasttag_kcal);
+  const schwelle = geschlecht === "w" ? 1200 : 1500;
+  return { durchschnitt_kcal: d, unter_grundumsatz: d < grundumsatz_kcal, esstag_unter_schwelle: esstag_kcal < grundumsatz_kcal || esstag_kcal < schwelle };
 }
