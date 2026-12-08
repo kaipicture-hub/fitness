@@ -49,3 +49,4 @@ export { erzeugeTabellenJson } from "./schema-export.ts";
 export type { TabellenJson } from "./schema-export.ts";
 export * from "./training/index.ts";
 export * as beschwerden from "./beschwerden/index.ts";
+export * as suche from "./suche/index.ts";

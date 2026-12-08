@@ -22,6 +22,7 @@ Format (Version 1) – alle Dateien UTF-8-JSON, Schlüssel sortiert, Listen stab
   waechter.json        207 Wächter w() + 48 Seiten-Wächter ws() mit Soll und Ist (Ist erfüllt Soll – sonst bricht der Export ab)
   suche.json           42 Suchtests mit Top-10-Rangfolge + erweiterte Anfragen (Namen, Kurznamen, Synonyme, Tippfehler, Orte) mit Top 5 und Trefferzahl
   equipment.json       Ersetzt-Abschluss je Equipment, ort_eq je Ort, orte je Übung (702), Profile mit Zählern 238/321/423/702
+  ersatz.json          Ersatzübungen (tools/ersatz_referenz.py): Fälle = Profil × Übung × Beschwerden-Szenario (Bewertungsdatei als Eingabe) mit Treffern + Begründungscodes
   primitive.json       norm()/norm_keep()/stem()/dl() Beispiele für die Basisfunktionen
 Sortierung `gruende`: Tupel [beschwerde, faktor, wert, rang] aufsteigend (Zeichenketten nach Codepoint).
 """
@@ -36,6 +37,7 @@ import conditions_engine as ce  # noqa: E402
 import conditions_erkennung_test as et  # noqa: E402
 import conditions_sim as sim  # noqa: E402
 import merge  # noqa: E402
+import ersatz_referenz as er  # noqa: E402
 
 FORMAT = 1
 STANDARD_OUT = os.path.join(ROOT, "web", "tests", "golden")
@@ -356,6 +358,59 @@ def equipment(out, B, z):
     z["profile"] = {p["id"]: p["anzahl"] for p in profile}
 
 
+# ------------------------------------------------------------------------------------------------ Ersatzübungen (WP5)
+ERSATZ_OHNE = 50      # Fälle ohne Beschwerden (alle Übungen ok)
+ERSATZ_MIT = 200      # Fälle mit Beschwerden-Szenario (Bewertung aus bewertung/*.json.gz)
+ERSATZ_PROFILE = [(pid, None) for pid, _, _ in PROFILE] + [("ohne-geraete", "unterwegs"), ("kurzhanteln-bank", "zuhause"), ("alles", "gym")]
+
+
+def ersatz(out, B, z):
+    """Fälle deterministisch (feste Schrittweiten, keine Zufallszahlen) über Profile × Übungen × Beschwerden-Szenarien."""
+    katalog = B.ex
+    eq = {e["id"]: e for e in merge.load("equipment.json")}
+    std = {q for q, e in eq.items() if e["standard_vorhanden"]}
+    profil_have = {pid: (set(eq) if extra is None else std | set(extra)) for pid, _, extra in PROFILE}
+    # Bewertungsquellen: (Dateiname relativ zum Golden-Verzeichnis, Status je Übung)
+    quellen = []
+    for c in B.db["conditions"]:
+        sb = bool(c.get("seitenbezogen"))
+        for sz in B.szenarien(c["id"]):
+            for seite in [None] + (["links", "rechts"] if sb else []):
+                quellen.append((f"bewertung/{c['id']}__{sz}" + (f"__{seite}" if seite else "") + ".json.gz", (c["id"], sz, seite)))
+    ids = [x["id"] for x in katalog]
+    faelle = []
+
+    def fall(i, bew, status):
+        pid, ort = ERSATZ_PROFILE[i % len(ERSATZ_PROFILE)]
+        if status is None:
+            kandidaten = ids
+        else:   # Ausgangsübung bevorzugt eine, die durch die Beschwerde betroffen ist (nicht ok), sonst beliebig
+            kandidaten = [u for u in ids if status.get(u, "ok") != "ok"] or ids
+        uid = kandidaten[(i * 37 + 11) % len(kandidaten)]
+        r = er.ersatz(katalog, eq, uid, profil_have[pid], status, ort, er.STANDARD_N)
+        faelle.append({"profil": pid, "ort": ort, "uebung": uid, "bewertung": bew, "n": er.STANDARD_N, "anzahl": r["anzahl"], "treffer": r["treffer"]})
+
+    for i in range(ERSATZ_OHNE):
+        fall(i, None, None)
+    for i in range(ERSATZ_MIT):
+        bew, (cid, sz, seite) = quellen[(i * 53 + 7) % len(quellen)]
+        status = {e["id"]: er.status_von(e) for e in (ergebnis(r) for r in B.einzel(cid, sz, seite).values())}
+        fall(i, bew, status)
+    # ein paar Kombinationen (Bewertungsdatei kombi-NN)
+    n = 0
+    for kombis, mit_seite in ((sim.KOMBIS, False), (sim.KOMBIS_SEITEN, True)):
+        for name, teile in kombis.items():
+            n += 1
+            aktiv = [(cid, sim.szen_ant(B.szen, cid, sz), sd) for cid, sz, sd in teile] if mit_seite else \
+                    [(cid, sim.szen_ant(B.szen, cid, sz), None) for cid, sz in teile]
+            status = {e["id"]: er.status_von(e) for e in (ergebnis(r) for r in B.bewerte(aktiv))}
+            fall(n + ERSATZ_MIT, f"bewertung/kombi-{n:02d}.json.gz", status)
+    ohne_treffer = sum(1 for f in faelle if not f["treffer"])
+    out.json("ersatz.json", {"regel": "tools/ersatz_referenz.py", "profile": [{"id": p, "ort": o} for p, o in ERSATZ_PROFILE], "faelle": faelle})
+    z["ersatz_faelle"] = len(faelle)
+    z["ersatz_ohne_treffer"] = ohne_treffer
+
+
 # ------------------------------------------------------------------------------------------------ Primitive
 def primitive(out, B, z):
     texte = [e[0] for e in et.T] + [tf["eingabe"] for c in B.db["conditions"] for tf in c["testfaelle"]]
@@ -380,7 +435,7 @@ def primitive(out, B, z):
 # ------------------------------------------------------------------------------------------------ Meta / Hauptablauf
 EINGABEN = ["data/conditions.json", "data/exercises.json", "data/seitenmodell.json", "data/factors.json", "data/suchsynonyme.json",
             "data/suchtests.json", "data/vokabular.json", "data/equipment.json", "data/muscle_names.json", "tools/conditions_szenarien.json",
-            "tools/conditions_engine.py", "tools/conditions_erkennung_test.py", "tools/conditions_sim.py", "data/merge.py"]
+            "tools/conditions_engine.py", "tools/conditions_erkennung_test.py", "tools/conditions_sim.py", "data/merge.py", "tools/ersatz_referenz.py"]
 
 
 def quellen_zaehlung(B):
@@ -402,6 +457,7 @@ def erzeugen(wurzel):
     waechter(out, B, z)
     suche(out, B, z)
     equipment(out, B, z)
+    ersatz(out, B, z)
     primitive(out, B, z)
     soll = quellen_zaehlung(B)
     fehl = [f"{k}: Golden {z[k]} != Quelle {v}" for k, v in soll.items() if k in z and z[k] != v]
@@ -414,8 +470,8 @@ def erzeugen(wurzel):
         raise ExportFehler(f"Bewertungen: {z['bewertung_beschwerde_szenario']} Beschwerde×Szenario != {soll['szenarien']} + {soll['beschwerden']} (standard) + 1 (streng-beugung)")
     meta = {"golden_format": FORMAT, "eingaben_sha256": {p: sha_datei(os.path.join(ROOT, p)) for p in EINGABEN},
             "zaehlung": dict(sorted(z.items())), "referenz": {"engine": "tools/conditions_engine.py", "suche": "data/merge.py baue_suche()",
-                                                              "equipment": "data/merge.py equipment_logik()/orte_fuer()"},
-            "nicht_vorhanden": ["ersatzuebungen (keine Python-Referenz; WP5 legt Regeln zuerst in Python fest)"],
+                                                              "equipment": "data/merge.py equipment_logik()/orte_fuer()", "ersatz": "tools/ersatz_referenz.py ersatz()"},
+            "nicht_vorhanden": [],
             "dateien": sorted(out.dateien)}
     out.json("meta.json", meta)
     return out, z
@@ -439,7 +495,7 @@ def zaehlung_ausgeben(z):
     gruppen = [("Erkennung", ["erkennung_freitext", "erkennung_testfaelle", "seiten_bewertungen"]),
                ("Bewertung", ["beschwerden", "szenarien", "bewertung_beschwerde_szenario", "bewertung_dateien", "bewertung_mit_seite", "kombinationen", "bewertung_ergebnisse", "grenzen"]),
                ("Wächter", ["waechter", "seiten_waechter"]), ("Suche", ["suche_tests", "suche_erweitert"]),
-               ("Equipment/Orte", ["equipment_abschluss", "orte_uebungen", "profile"]), ("Primitive", ["primitive_norm", "primitive_stem", "primitive_dl"])]
+               ("Equipment/Orte", ["equipment_abschluss", "orte_uebungen", "profile"]), ("Ersatz", ["ersatz_faelle", "ersatz_ohne_treffer"]), ("Primitive", ["primitive_norm", "primitive_stem", "primitive_dl"])]
     for g, ks in gruppen:
         print(f"  {g}: " + ", ".join(f"{k}={z[k]}" for k in ks if k in z))
 
