@@ -7,7 +7,7 @@
  * scheiben-einseitig zählt ein „Paar“ als zwei Scheiben, die auf dem einen Ende liegen dürfen).
  * Lösung: exakte Suche (beschränktes Rucksackproblem auf 0,01-kg-Raster), kein Greedy – damit auch ungewöhnliche
  * Scheibensätze (z. B. nur 2,5 / 2 / 1) die beste Annäherung liefern. Auswahl: kleinste Abweichung zum Ziel, dann
- * wenigste Scheiben, dann lieber darunter als darüber.
+ * wenigste Scheiben, dann wenigste verschiedene Größen (gleiche Scheiben je Seite), dann lieber darunter als darüber.
  */
 import type { GewichtModus } from "../model/types.ts";
 import { istZahl, runde } from "./typen.ts";
@@ -54,6 +54,7 @@ export function stangengewicht(profil: Pick<UebungsProfil, "stangengewicht_kg">,
 }
 
 const E = 100; // Raster 0,01 kg
+const KOSTE_SCHEIBE = 1000;
 const einheiten = (kg: number): number => Math.round(kg * E);
 
 function normalisiere(cfg: Scheibenkonfig | undefined, faktorPaar: number): { u: number; max: number }[] {
@@ -70,7 +71,7 @@ function normalisiere(cfg: Scheibenkonfig | undefined, faktorPaar: number): { u:
 
 /** Beste Scheibenkombination für eine Seite/ein Ende mit Zielsumme `ziel_u` (Einheiten 0,01 kg). */
 function besteKombination(ziel_u: number, plat: { u: number; max: number }[]): { summe: number; anzahl: number[] } {
-  const grenze = ziel_u + (plat[0]?.u ?? 0);
+  const grenze = Math.ceil(ziel_u) + (plat[0]?.u ?? 0);
   const n = plat.length;
   const INF = 1e9;
   let dp = new Float64Array(grenze + 1).fill(INF);
@@ -83,7 +84,7 @@ function besteKombination(ziel_u: number, plat: { u: number; max: number }[]): {
     const maxC = Math.min(p.max, 255);
     for (let s = 0; s <= grenze; s++) {
       for (let c = 0; c <= maxC && c * p.u <= s; c++) {
-        const v = dp[s - c * p.u]! + c;
+        const v = dp[s - c * p.u]! + c * KOSTE_SCHEIBE + (c > 0 ? 1 : 0); // zuerst wenigste Scheiben, dann wenigste verschiedene Größen
         if (v < nd[s]!) { nd[s] = v; w[s] = c; }
       }
     }
@@ -123,7 +124,7 @@ export function berechneScheiben(ziel_kg: number, modus: "stange+scheiben" | "sc
   } else {
     zielSeite = einheiten(ziel_kg);
   }
-  const { summe, anzahl } = besteKombination(Math.round(zielSeite), plat);
+  const { summe, anzahl } = besteKombination(zielSeite, plat);
   const pro_seite = plat.map((p, i) => ({ kg: p.u / E, anzahl: anzahl[i]! })).filter((x) => x.anzahl > 0);
   const erreicht = modus === "stange+scheiben" ? runde(stange_kg + (2 * summe) / E, 0.01) : runde(summe / E, 0.01);
   const diff = runde(erreicht - ziel_kg, 0.01);

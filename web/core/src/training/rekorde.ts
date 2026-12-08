@@ -149,7 +149,6 @@ export function pruefeRekorde(profil: UebungsProfil, rekorde: Rekorde, satz: Rek
   const treffer: PrTreffer[] = [];
   const eintrag = (wert: number): RekordEintrag => ({ wert, satz_id: satz.id, datum: satz.datum });
   const kandidaten = rekordKandidaten(profil, satz, opt);
-  // max_wdh_je_gewicht meldet nicht, wenn im selben Satz schon max_gewicht gemeldet wird (neue Last)
   for (const c of kandidaten) {
     if (c.art === "max_wdh_je_gewicht") {
       const m = (neu.max_wdh_je_gewicht ??= {});
@@ -160,7 +159,9 @@ export function pruefeRekorde(profil: UebungsProfil, rekorde: Rekorde, satz: Rek
       }
       continue;
     }
-    const alt = neu[c.art as Exclude<PrArt, "max_wdh_je_gewicht">];
+    let alt = neu[c.art as Exclude<PrArt, "max_wdh_je_gewicht">];
+    // Körpergewichtsübung: das erste Zusatzgewicht schlägt „ohne Zusatz“ (Basis 0 kg)
+    if (!alt && c.art === "max_gewicht" && hatBasis && (profil.tracking === "wdh" || profil.tracking === "koerpergewicht_plus")) alt = { wert: 0, satz_id: "", datum: "" };
     if (!alt || besser(c.wert, alt.wert, c.kleiner)) {
       if (alt && hatBasis) treffer.push({ art: c.art, wert: c.wert, vorher: alt.wert, satz_id: satz.id });
       (neu as Record<string, RekordEintrag>)[c.art] = eintrag(c.wert);
