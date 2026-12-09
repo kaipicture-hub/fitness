@@ -28,7 +28,7 @@
       "griff_y": 165.0,
       "griff_x": 8.0,
       "breite": 60.0,
-      "stack_x": -75
+      "stack_x": 72
     }
   ],
   "keyframes": [
@@ -76,11 +76,12 @@
         "knee_l": 90,
         "ankle_l": 0,
         "hip_abd_l": 0,
-        "trunk": -10,
+        "trunk": -6,
         "neck": -8,
-        "shoulder_l": 150,
-        "shoulder_plane_l": 92,
-        "elbow_l": 128,
+        "shoulder_l": 47,
+        "shoulder_plane_l": 42,
+        "shoulder_rot_l": -31,
+        "elbow_l": 123,
         "scap_elev_l": -3,
         "scap_pro_l": -2
       },
@@ -88,6 +89,14 @@
         {
           "point": "grip_l",
           "at": "keep"
+        },
+        {
+          "point": "chin",
+          "at": [
+            null,
+            209.0,
+            null
+          ]
         },
         {
           "segment": "farm_l",
@@ -101,7 +110,6 @@
       ],
       "free": [
         "root",
-        "trunk",
         "neck",
         "leg",
         "arm"
@@ -193,8 +201,10 @@
             "trunk": -42,
             "neck": -12,
             "hip_l": 12,
-            "shoulder_l": 150,
-            "elbow_l": 128
+            "shoulder_l": 47,
+            "shoulder_plane_l": 42,
+            "shoulder_rot_l": -31,
+            "elbow_l": 123
           },
           "fix": [
             {
@@ -238,8 +248,10 @@
       "keyframes": {
         "oben": {
           "pose": {
-            "shoulder_l": 160,
-            "elbow_l": 90,
+            "shoulder_l": 87,
+            "shoulder_plane_l": 35,
+            "shoulder_rot_l": -25,
+            "elbow_l": 95,
             "neck": 0
           },
           "fix": [

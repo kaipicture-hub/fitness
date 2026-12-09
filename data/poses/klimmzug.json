@@ -69,13 +69,14 @@
     {
       "name": "oben",
       "pose": {
-        "trunk": -8,
+        "trunk": -6,
         "hip_l": 8,
         "knee_l": 40,
         "neck": -8,
-        "shoulder_l": 144,
-        "shoulder_plane_l": 86,
-        "elbow_l": 132,
+        "shoulder_l": 47,
+        "shoulder_plane_l": 42,
+        "shoulder_rot_l": -31,
+        "elbow_l": 123,
         "scap_elev_l": -3,
         "scap_pro_l": -2
       },
@@ -83,6 +84,14 @@
         {
           "point": "grip_l",
           "at": "keep"
+        },
+        {
+          "point": "chin",
+          "at": [
+            null,
+            219.0,
+            null
+          ]
         },
         {
           "segment": "farm_l",
@@ -96,7 +105,6 @@
       ],
       "free": [
         "root",
-        "trunk",
         "neck",
         "leg",
         "arm"
@@ -197,7 +205,10 @@
             "neck": -15,
             "scap_elev_l": -3,
             "scap_pro_l": -2,
-            "shoulder_l": 148
+            "shoulder_l": 47,
+            "shoulder_plane_l": 42,
+            "shoulder_rot_l": -31,
+            "elbow_l": 123
           },
           "fix": [
             {
@@ -241,8 +252,10 @@
       "keyframes": {
         "oben": {
           "pose": {
-            "shoulder_l": 150,
-            "elbow_l": 105,
+            "shoulder_l": 87,
+            "shoulder_plane_l": 35,
+            "shoulder_rot_l": -25,
+            "elbow_l": 95,
             "neck": 0
           },
           "fix": [
@@ -329,11 +342,12 @@
           "pose": {
             "scap_elev_l": -3,
             "scap_pro_l": -2,
-            "shoulder_l": 176,
-            "shoulder_plane_l": 73,
-            "elbow_l": 132,
-            "neck": -8,
-            "trunk": -3
+            "shoulder_l": 40,
+            "shoulder_plane_l": 0,
+            "shoulder_rot_l": -3,
+            "elbow_l": 130,
+            "neck": -2,
+            "trunk": 0
           }
         }
       }

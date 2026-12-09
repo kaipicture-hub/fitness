@@ -18,6 +18,11 @@ const PFADE = {
   schliessen: "M6 6l12 12M18 6 6 18",
   tastatur: "M3 6h18v12H3zM7 10h.01M11 10h.01M15 10h.01M7 14h10",
   loeschen: "M21 5H9l-6 7 6 7h12zM12 9l5 6M17 9l-5 6",
+  play: "M7 4.5 19 12 7 19.5z",
+  pause: "M8 5v14M16 5v14",
+  lautsprecher: "M4 9.5h3.5L12 6v12l-4.5-3.5H4zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11",
+  zurueck: "M15 5l-7 7 7 7",
+  vor: "M9 5l7 7-7 7",
 } as const;
 
 export type IconName = keyof typeof PFADE;

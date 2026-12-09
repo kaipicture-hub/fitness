@@ -1,0 +1,118 @@
+/* Übungsbühne (ClipStage) und Muskelkarte. Farben/Maße über Tokens; Muskelfarben: Haupt #E53935, Neben #1E88E5, Dehnung #43A047 (immer schraffiert). */
+
+/* ---- gemeinsame Bühnenfelder ---- */
+.clip-feld, .clip-haupt, .clip-zweit {
+  position: relative; background: var(--color-stage); border-radius: var(--radius-s); overflow: hidden; min-width: 0;
+}
+.clip-flaeche, .clip-haupt, .clip-zweit { touch-action: pan-y; cursor: pointer; -webkit-user-select: none; user-select: none; }
+.clip-feld svg { display: block; width: 100%; height: auto; }
+/* Ausgeblendete Ansicht NICHT per display:none: fitfig-Muster/Clip-IDs (Schraffur!) der anderen Ansicht lägen sonst in einem
+   nicht gerenderten Teilbaum und würden im Browser nicht aufgelöst. */
+.clip-feld[hidden] { display: block; position: absolute; width: 0; height: 0; overflow: hidden; visibility: hidden; pointer-events: none; }
+.clip-vtag {
+  position: absolute; left: var(--space-8); top: var(--space-8); z-index: 2; pointer-events: none;
+  background: var(--color-ink); color: var(--color-on-ink); border-radius: var(--radius-xs);
+  padding: 2px var(--space-8); font-size: var(--font-caption-size); line-height: var(--font-caption-line);
+  font-weight: 700; letter-spacing: .04em;
+}
+
+/* ---- Doppelbühne (Karte A, Detail): Layout setzt render/src/layout.ts über data-modus ---- */
+.clip-dbl { display: flex; gap: 6px; align-items: flex-start; }
+.clip-dbl[data-modus="gestapelt"] { flex-direction: column; align-items: stretch; }
+.clip-dbl[data-modus="gestapelt"] .clip-feld, .clip-dbl[data-modus="einzeln"] .clip-feld { width: 100%; }
+.clip-rahmen-fehler .clip-feld { outline: 3px solid var(--color-danger); outline-offset: -3px; }
+.clip-rahmen-ok .clip-feld { outline: 3px solid var(--color-success); outline-offset: -3px; }
+
+/* ---- Liste B ---- */
+.clip-b { display: flex; flex-direction: column; gap: var(--space-8); min-width: 0; }
+.clip-b-unter { margin-top: calc(-1 * var(--space-4)); }
+.clip-b-zeile { display: flex; gap: var(--space-8); align-items: flex-start; }
+.clip-b-spalte { flex: 0 0 58%; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.clip-b-info { flex: 1 1 0; min-width: 0; }
+.clip-haupt { width: 100%; aspect-ratio: 4 / 3; }
+.clip-zweit { width: 68%; aspect-ratio: 4 / 3; border: 1px solid var(--color-border); }
+.clip-haupt svg, .clip-zweit svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.clip-wdh { position: absolute; right: var(--space-8); top: var(--space-8); z-index: 2; pointer-events: none; }
+.clip-play {
+  position: absolute; left: var(--space-8); bottom: var(--space-8); z-index: 2; pointer-events: none;
+  width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+  background: rgba(17, 24, 39, .78); color: #fff;
+}
+.clip-play .icon { fill: currentColor; }
+.clip-laeuft .clip-play { opacity: 0; }
+.clip-reduziert .clip-play { display: none; }
+.clip-b-ohne .clip-b-zeile { display: block; }
+
+/* ---- Platzhalter ---- */
+.clip-folgt { display: flex; align-items: center; gap: var(--space-4); color: var(--color-text-3); margin: 0; }
+
+/* ---- Streifen („Bewegung reduzieren“) ---- */
+.clip-streifen { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 6px; }
+.clip-streifen-feld { margin: 0; background: var(--color-stage); border-radius: var(--radius-xs); padding: var(--space-4); min-width: 0; }
+.clip-streifen-bild svg { display: block; width: 100%; height: auto; }
+.clip-streifen-feld figcaption { font-size: var(--font-caption-size); line-height: var(--font-caption-line); padding: 2px var(--space-4); overflow-wrap: anywhere; }
+.clip-streifen-feld figcaption b { display: block; font-size: var(--font-label-size); line-height: var(--font-label-line); }
+.clip-streifen-platz:empty { display: none; }
+
+/* ---- Karte A / Detail ---- */
+.clip-karte, .clip-detail { display: flex; flex-direction: column; gap: var(--space-8); min-width: 0; }
+.clip-einklappen { align-self: flex-end; min-height: var(--size-touch-min); padding: var(--space-8) var(--space-12); }
+.clip-koerper { display: flex; flex-direction: column; gap: var(--space-8); }
+.clip-koerper[hidden] { display: none; }
+.clip-detail > [hidden], .clip-koerper > [hidden] { display: none; }
+.clip-steuer { display: flex; align-items: center; gap: var(--space-8); flex-wrap: wrap; }
+.clip-steuer .clip-play-knopf { flex: 1 1 auto; min-width: 120px; }
+.clip-play-knopf .icon { fill: currentColor; }
+.btn-nur-icon { padding: 0; width: var(--size-touch-min); flex: none; }
+.clip-phase { font-size: var(--font-label-size); line-height: var(--font-label-line); font-weight: var(--font-label-weight); margin: 0; min-height: var(--font-label-line); }
+.clip-phase small { color: var(--color-text-2); font-weight: 500; }
+.clip-caption { display: flex; align-items: center; gap: var(--space-4); min-height: var(--font-label-line); margin: 0; color: var(--color-text-2); font-size: var(--font-label-size); font-weight: var(--font-label-weight); }
+.clip-spielbereich { display: flex; flex-direction: column; gap: var(--space-8); }
+.clip-spielbereich[hidden] { display: none; }
+.clip-spulen { position: relative; padding-bottom: 22px; }
+.clip-regler { display: block; width: 100%; height: 44px; margin: 0; accent-color: var(--color-ink); touch-action: pan-y; }
+.clip-marken { position: absolute; left: 0; right: 0; bottom: 0; height: 18px; }
+.clip-marke {
+  position: absolute; top: 0; white-space: nowrap; transform: translateX(calc(var(--p, 0%) * -1));
+  font-size: var(--font-caption-size); line-height: var(--font-caption-line); color: var(--color-text-2);
+}
+.clip-tempo .segment { width: 100%; }
+.clip-coaching { align-self: flex-start; }
+.clip-varianten { margin-top: var(--space-4); }
+.clip-varianten .chip { height: auto; min-height: 44px; padding-top: var(--space-8); padding-bottom: var(--space-8); text-align: left; }
+
+.clip-box { display: flex; gap: var(--space-12); align-items: flex-start; padding: var(--space-12); border-radius: var(--radius-s); border: 2px solid; }
+.clip-box p { margin: 0; }
+.clip-box .icon { margin-top: 2px; }
+.clip-box-fehler { border-color: var(--color-danger); background: var(--color-danger-soft); }
+.clip-box-anpassung { border-color: var(--color-success); background: var(--color-success-soft); }
+.clip-info:empty { display: none; }
+.clip-detail-seite { display: flex; flex-direction: column; gap: var(--space-16); }
+.clip-muskeln { display: flex; flex-direction: column; gap: var(--space-8); }
+
+/* ---- Muskelkarte ---- */
+.muskelkarte { margin: 0; display: flex; flex-direction: column; gap: var(--space-4); }
+.muskel-bild svg { display: block; width: 100%; height: auto; }
+.muskel-seiten { display: grid; grid-template-columns: 1fr 1fr; text-align: center; font-size: var(--font-caption-size); line-height: var(--font-caption-line); font-weight: 600; color: var(--color-text-2); }
+.muskel-punkt {
+  display: inline-block; flex: none; width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; vertical-align: -1px;
+  box-shadow: inset 0 0 0 1px rgba(17, 24, 39, .18);
+}
+.muskel-legende { list-style: none; margin: var(--space-4) 0 0; padding: 0; font-size: var(--font-caption-size); line-height: 1.35; color: var(--color-text); }
+.muskel-gruppe { font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--color-text-2); margin-top: var(--space-4); }
+.muskel-eintrag { display: flex; align-items: baseline; overflow-wrap: anywhere; }
+.muskel-schluessel { display: flex; align-items: center; flex-wrap: wrap; margin: 0; }
+.muskel-schluessel .muskel-punkt:not(:first-child) { margin-left: var(--space-8); }
+.muskel-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-4); }
+.muskel-chip {
+  display: inline-flex; align-items: center; padding: 2px var(--space-8) 2px var(--space-8); border-radius: var(--radius-pill);
+  background: var(--color-surface-2); border: 1px solid var(--color-border); font-size: var(--font-caption-size); line-height: var(--font-caption-line); font-weight: 600;
+}
+.muskel-leer { margin: 0; }
+@media (prefers-reduced-motion: reduce) { .clip-play { transition: none; } }
+
+/* Ohne Animation: Karte kompakt (Karte links, Legende rechts) statt großflächig */
+.clip-b-ohne .muskelkarte { display: grid; grid-template-columns: 46% minmax(0, 1fr); column-gap: var(--space-12); align-items: start; }
+.clip-b-ohne .muskel-bild, .clip-b-ohne .muskel-seiten { grid-column: 1; }
+.clip-b-ohne .muskel-legende { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; }
+.clip-b-ohne .muskel-schluessel, .clip-b-ohne .muskel-leer { grid-column: 2; }

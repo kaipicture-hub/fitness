@@ -3,6 +3,7 @@ import { seiteTab } from "./pages/tab-platzhalter.ts";
 import { seiteProfil } from "./pages/profil.ts";
 import { seiteUnbekannt } from "./pages/unbekannt.ts";
 import { seiteGalerie } from "./pages/galerie.ts";
+import { seiteDevClipDetail, seiteDevClipKarte, seiteDevClipListe } from "./pages/dev-clip.ts";
 
 export const startRoute = "/heute";
 
@@ -17,6 +18,10 @@ export const routen: Route[] = [
 // Komponenten-Galerie: nur in Entwicklung oder mit VITE_GALERIE=1 gebaut (Screens/A11y-Prüfung), nie im Release-Bundle.
 if (import.meta.env.DEV || import.meta.env.VITE_GALERIE === "1") {
   routen.push({ pfad: "/dev/komponenten", titel: "seite.galerie.titel", render: seiteGalerie });
+  routen.push({ pfad: "/dev/clip/:id", titel: "seite.galerie.titel", render: seiteDevClipDetail });
+  routen.push({ pfad: "/dev/clip/:id/:v", titel: "seite.galerie.titel", render: seiteDevClipDetail });
+  routen.push({ pfad: "/dev/clipliste/:ids", titel: "seite.galerie.titel", render: seiteDevClipListe });
+  routen.push({ pfad: "/dev/clipkarte/:id", titel: "seite.galerie.titel", render: seiteDevClipKarte });
 }
 
 export const fallbackRoute: Route = { pfad: "*", titel: "seite.unbekannt.titel", render: seiteUnbekannt };
