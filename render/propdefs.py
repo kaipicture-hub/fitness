@@ -138,6 +138,12 @@ def maschinensitz(pr):
         t = pr.get("lehne_laenge", 92) + 2
         out.append(_box([px - math.cos(a) * t + math.sin(a) * 4, py + math.sin(a) * t + math.cos(a) * 4, 0], [9, 12, 22],
                         "equip", rot=-pr["winkel"] + 90, layer=ly))
+    gr = pr.get("griffe")      # Seitengriffe am Sitz: {"x", "y", "z" (Betrag, je Seite gespiegelt), "laenge" (Griffachse = x)}
+    if gr:
+        gl = gr.get("laenge", 12)
+        for sg in (-1, 1):
+            out.append(_cyl([gr["x"], gr["y"], sg * gr["z"]], [1, 0, 0], 1.8, gl, color="equip", hub=1.0))
+            out.append(_box([gr["x"] - gl / 2 + 1.5, (gr["y"] - 2) / 2 + 2, sg * gr["z"]], [3, gr["y"] - 2, 3], "equip_dark", layer=ly))   # Stuetze zum Rahmen
     fp = pr.get("fussplatte")
     if fp:
         out.append(_box([fp[0], fp[1], 0], [3, fp[2], w], "equip", rot=pr.get("fuss_rot", 0), layer=ly))

@@ -32,7 +32,13 @@
       "w": 38,
       "sitz_laenge": 42,
       "lehne_laenge": 92,
-      "kopf": true
+      "kopf": true,
+      "griffe": {
+        "x": 22,
+        "y": 58.0,
+        "z": 24,
+        "laenge": 14
+      }
     },
     {
       "type": "hebelarm",
@@ -61,8 +67,8 @@
         "knee_l": 90,
         "ankle_l": 0,
         "neck": -3,
-        "shoulder_l": 10,
-        "elbow_l": 70
+        "shoulder_l": -10,
+        "elbow_l": 55
       },
       "fix": [
         {
@@ -96,6 +102,14 @@
           "on": {
             "y": 46.0
           }
+        },
+        {
+          "point": "grip_l",
+          "at": [
+            22,
+            58.0,
+            24
+          ]
         }
       ],
       "free": [
@@ -144,6 +158,10 @@
           "on": {
             "y": 46.0
           }
+        },
+        {
+          "point": "grip_l",
+          "at": "keep"
         }
       ],
       "hold": 0.4
@@ -220,45 +238,11 @@
           "gestreckt"
         ]
       },
-      "props": [
-        {
-          "type": "floor",
-          "cx": 0,
-          "w": 230,
-          "d": 140
-        },
-        {
-          "type": "maschinensitz",
-          "winkel": 66,
-          "pivot": [
-            -10.0,
-            46.0
-          ],
-          "w": 38,
-          "sitz_laenge": 42,
-          "lehne_laenge": 92,
-          "kopf": true
-        },
-        {
-          "type": "hebelarm",
-          "pivot": [
-            38,
-            50
-          ],
-          "pivot_z": 26,
-          "to": "shin_low_l",
-          "griff": "polster",
-          "polster_dx": 0,
-          "polster_r": 4.8
-        }
-      ],
       "keyframes": {
         "gebeugt": {
           "pose": {
             "trunk": -26,
-            "hip_l": 100,
-            "shoulder_l": 45,
-            "elbow_l": 25
+            "hip_l": 100
           },
           "fix": [
             {
@@ -269,21 +253,8 @@
                   46.0
                 ],
                 [
-                  -47.42,
-                  130.05
-                ]
-              ]
-            },
-            {
-              "point": "pelvis_back",
-              "on": [
-                [
-                  -10.0,
-                  46.0
-                ],
-                [
-                  -47.42,
-                  130.05
+                  -19.62,
+                  137.5
                 ]
               ]
             },
@@ -292,6 +263,14 @@
               "on": {
                 "y": 46.0
               }
+            },
+            {
+              "point": "grip_l",
+              "at": [
+                22,
+                58.0,
+                24
+              ]
             }
           ],
           "free": [
@@ -305,9 +284,7 @@
         "gestreckt": {
           "pose": {
             "trunk": -26,
-            "hip_l": 100,
-            "shoulder_l": 45,
-            "elbow_l": 25
+            "hip_l": 100
           },
           "fix": [
             {
@@ -318,21 +295,8 @@
                   46.0
                 ],
                 [
-                  -47.42,
-                  130.05
-                ]
-              ]
-            },
-            {
-              "point": "pelvis_back",
-              "on": [
-                [
-                  -10.0,
-                  46.0
-                ],
-                [
-                  -47.42,
-                  130.05
+                  -19.62,
+                  137.5
                 ]
               ]
             },
@@ -341,6 +305,14 @@
               "on": {
                 "y": 46.0
               }
+            },
+            {
+              "point": "grip_l",
+              "at": [
+                22,
+                58.0,
+                24
+              ]
             }
           ],
           "free": [
@@ -389,8 +361,16 @@
             {
               "point": "root",
               "on": {
-                "y": 69
+                "y": 63
               }
+            },
+            {
+              "point": "grip_l",
+              "at": [
+                22,
+                58.0,
+                24
+              ]
             }
           ],
           "free": [

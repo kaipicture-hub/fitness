@@ -250,6 +250,12 @@ def p3_maschinensitz_verschoben(d):   # P3 maschinensitz: Sitz/Lehne 60 cm zu we
             p["pivot"] = [p["pivot"][0] + 60, p["pivot"][1]]
     return d
 
+def p3_beinstrecker_griffe_verschoben(d):   # P3 maschinensitz.griffe: Seitengriffe 30 cm zu hoch -> Haende greifen ins Leere (A1)
+    for p in d["props"]:
+        if p["type"] == "maschinensitz" and p.get("griffe"):
+            p["griffe"] = dict(p["griffe"], y=p["griffe"]["y"] + 30)
+    return d
+
 def p3_hebelarm_am_ellbogen(d):  # P3 hebelarm: Hebel endet am Ellbogen statt am Griff (A1)
     return _prop(d, "hebelarm", to="elbow_l")
 
@@ -329,6 +335,7 @@ FAELLE = [
     ("P2_pullbar_verschoben", "klimmzug", p2_pullbar_verschoben, ["liegt nicht auf Boden/Requisit"]),
     ("P2_dipstation_breite", "dips-brust", p2_dipstation_breite, ["liegt nicht auf Boden/Requisit"]),
     ("P3_maschinensitz_verschoben", "brustpresse-maschine", p3_maschinensitz_verschoben, ["liegt nicht auf Boden/Requisit"]),
+    ("P3_beinstrecker_griffe_verschoben", "beinstrecker", p3_beinstrecker_griffe_verschoben, ["Kontakt grip_l liegt nicht auf Boden/Requisit"]),
     ("P3_hebelarm_am_ellbogen", "brustpresse-maschine", p3_hebelarm_am_ellbogen, ["Hebelarm endet an 'elbow_l'"]),
     ("P5_band_am_ellbogen", "band-rudern-sitzend", p5_band_am_ellbogen, ["Band haengt an 'elbow_l'"]),
     ("P5_band_matte_verschoben", "band-rudern-sitzend", p5_band_schwebt, ["liegt nicht auf Boden/Requisit"]),

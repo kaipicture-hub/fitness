@@ -1,0 +1,407 @@
+{
+  "id": "beinstrecker",
+  "version": 2,
+  "views": [
+    {
+      "id": "seite",
+      "cam": "side",
+      "yaw": 12,
+      "titel": "Seite"
+    },
+    {
+      "id": "front",
+      "cam": "front",
+      "pitch": 8,
+      "titel": "Front"
+    }
+  ],
+  "props": [
+    {
+      "type": "floor",
+      "cx": 0,
+      "w": 230,
+      "d": 140
+    },
+    {
+      "type": "maschinensitz",
+      "winkel": 84,
+      "pivot": [
+        -10.0,
+        46.0
+      ],
+      "w": 38,
+      "sitz_laenge": 42,
+      "lehne_laenge": 92,
+      "kopf": true,
+      "griffe": {
+        "x": 22,
+        "y": 88.0,
+        "z": 24,
+        "laenge": 14
+      }
+    },
+    {
+      "type": "hebelarm",
+      "pivot": [
+        38,
+        50
+      ],
+      "pivot_z": 26,
+      "to": "shin_low_l",
+      "griff": "polster",
+      "polster_dx": 0,
+      "polster_r": 4.8
+    }
+  ],
+  "keyframes": [
+    {
+      "name": "gebeugt",
+      "pose": {
+        "root": [
+          0,
+          57
+        ],
+        "trunk": -8,
+        "hip_l": 84,
+        "hip_abd_l": 4,
+        "knee_l": 90,
+        "ankle_l": 0,
+        "neck": -3,
+        "shoulder_l": -10,
+        "elbow_l": 55
+      },
+      "fix": [
+        {
+          "point": "upper_back",
+          "on": [
+            [
+              -10.0,
+              46.0
+            ],
+            [
+              -19.62,
+              137.5
+            ]
+          ]
+        },
+        {
+          "point": "pelvis_back",
+          "on": [
+            [
+              -10.0,
+              46.0
+            ],
+            [
+              -19.62,
+              137.5
+            ]
+          ]
+        },
+        {
+          "point": "seat",
+          "on": {
+            "y": 46.0
+          }
+        },
+        {
+          "point": "grip_l",
+          "at": [
+            22,
+            58.0,
+            24
+          ]
+        }
+      ],
+      "free": [
+        "root",
+        "trunk",
+        "neck",
+        "leg",
+        "arm"
+      ],
+      "hold": 0.15
+    },
+    {
+      "name": "gestreckt",
+      "pose": {
+        "knee_l": 8
+      },
+      "fix": [
+        {
+          "point": "upper_back",
+          "on": [
+            [
+              -10.0,
+              46.0
+            ],
+            [
+              -19.62,
+              137.5
+            ]
+          ]
+        },
+        {
+          "point": "pelvis_back",
+          "on": [
+            [
+              -10.0,
+              46.0
+            ],
+            [
+              -19.62,
+              137.5
+            ]
+          ]
+        },
+        {
+          "point": "seat",
+          "on": {
+            "y": 46.0
+          }
+        },
+        {
+          "point": "grip_l",
+          "at": "keep"
+        }
+      ],
+      "hold": 0.4
+    }
+  ],
+  "tempo": [
+    {
+      "dauer": 1.1,
+      "typ": "konzentrisch"
+    },
+    {
+      "dauer": 1.7,
+      "typ": "exzentrisch"
+    }
+  ],
+  "end_keyframe": "gestreckt",
+  "phasen": {
+    "gebeugt": {
+      "titel": "Gebeugt",
+      "sr": "Rücken an der Lehne, Knie etwa 90 Grad, Polster liegt knapp über den Füßen, Hände an den Haltegriffen."
+    },
+    "gestreckt": {
+      "titel": "Gestreckt",
+      "sr": "Beine fast gestreckt, Knie nicht durchgedrückt, Oberschenkel angespannt, Rücken bleibt an der Lehne."
+    }
+  },
+  "cues": [
+    {
+      "phase": "gebeugt",
+      "offset": 0,
+      "text": "Rücken an der Lehne.",
+      "wdh": "erste"
+    },
+    {
+      "phase": "gestreckt",
+      "offset": 0,
+      "text": "Oben Spannung halten.",
+      "wdh": "jede"
+    },
+    {
+      "phase": "gestreckt",
+      "offset": 0.9,
+      "text": "Langsam zurück.",
+      "wdh": "erste"
+    }
+  ],
+  "pfeile": [
+    {
+      "point": "ankle_l",
+      "von": "gebeugt",
+      "nach": "gestreckt",
+      "offset": [
+        8,
+        0,
+        0
+      ],
+      "views": [
+        "seite"
+      ]
+    }
+  ],
+  "fehler": [
+    {
+      "id": "schwung",
+      "titel": "Schwung aus dem Körper",
+      "text": "Rücken fest an der Lehne, Gewicht senken.",
+      "marker": {
+        "point": "chest",
+        "r": 13,
+        "views": [
+          "seite"
+        ],
+        "kf": [
+          "gestreckt"
+        ]
+      },
+      "keyframes": {
+        "gebeugt": {
+          "pose": {
+            "trunk": -26,
+            "hip_l": 100
+          },
+          "fix": [
+            {
+              "point": "upper_back",
+              "on": [
+                [
+                  -10.0,
+                  46.0
+                ],
+                [
+                  -19.62,
+                  137.5
+                ]
+              ]
+            },
+            {
+              "point": "seat",
+              "on": {
+                "y": 46.0
+              }
+            },
+            {
+              "point": "grip_l",
+              "at": [
+                22,
+                58.0,
+                24
+              ]
+            }
+          ],
+          "free": [
+            "root",
+            "trunk",
+            "neck",
+            "leg",
+            "arm"
+          ]
+        },
+        "gestreckt": {
+          "pose": {
+            "trunk": -26,
+            "hip_l": 100
+          },
+          "fix": [
+            {
+              "point": "upper_back",
+              "on": [
+                [
+                  -10.0,
+                  46.0
+                ],
+                [
+                  -19.62,
+                  137.5
+                ]
+              ]
+            },
+            {
+              "point": "seat",
+              "on": {
+                "y": 46.0
+              }
+            },
+            {
+              "point": "grip_l",
+              "at": [
+                22,
+                58.0,
+                24
+              ]
+            }
+          ],
+          "free": [
+            "root",
+            "trunk",
+            "neck",
+            "leg",
+            "arm"
+          ]
+        }
+      }
+    },
+    {
+      "id": "huefte-hebt-ab",
+      "titel": "Hüfte hebt ab",
+      "text": "Becken am Sitz halten.",
+      "marker": {
+        "point": "root",
+        "r": 13,
+        "views": [
+          "seite"
+        ],
+        "kf": [
+          "gestreckt"
+        ]
+      },
+      "keyframes": {
+        "gestreckt": {
+          "pose": {
+            "hip_l": 62
+          },
+          "fix": [
+            {
+              "point": "upper_back",
+              "on": [
+                [
+                  -10.0,
+                  46.0
+                ],
+                [
+                  -19.62,
+                  137.5
+                ]
+              ]
+            },
+            {
+              "point": "root",
+              "on": {
+                "y": 63
+              }
+            },
+            {
+              "point": "grip_l",
+              "at": [
+                22,
+                58.0,
+                24
+              ]
+            }
+          ],
+          "free": [
+            "root",
+            "neck",
+            "leg",
+            "arm"
+          ]
+        }
+      }
+    }
+  ],
+  "anpassungen": [
+    {
+      "id": "rom-90-45",
+      "titel": "Nur zwischen 90° und 45° Kniewinkel",
+      "text": "Leichtes Gewicht, nur zwischen 90 und 45 Grad bewegen.",
+      "marke": {
+        "point": "ankle_l",
+        "kf": "gestreckt",
+        "views": [
+          "seite"
+        ]
+      },
+      "keyframes": {
+        "gestreckt": {
+          "pose": {
+            "knee_l": 45
+          }
+        }
+      }
+    }
+  ]
+}

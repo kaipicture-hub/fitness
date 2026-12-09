@@ -45,8 +45,9 @@
         "neck": 6,
         "spine": 4,
         "knee_l": 4,
-        "elbow_l": 75,
-        "shoulder_l": 70
+        "elbow_l": 60,
+        "shoulder_l": 126,
+        "shoulder_plane_l": 0
       },
       "fix": [
         {
@@ -87,9 +88,9 @@
         "ankle_l": 0,
         "neck": 4,
         "spine": 0,
-        "shoulder_l": 12,
-        "shoulder_plane_l": 85,
-        "elbow_l": 8,
+        "shoulder_l": 41,
+        "shoulder_plane_l": 0,
+        "elbow_l": 60,
         "wrist_l": 0
       },
       "fix": [
@@ -193,8 +194,7 @@
             "trunk": 23,
             "neck": 10,
             "knee_l": 4,
-            "shoulder_l": 80,
-            "shoulder_plane_l": 90
+            "shoulder_l": 19
           }
         }
       }
@@ -217,7 +217,8 @@
         "unten": {
           "pose": {
             "spine": 32,
-            "neck": 10
+            "neck": 10,
+            "shoulder_l": 154
           }
         }
       }
