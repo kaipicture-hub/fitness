@@ -1,0 +1,739 @@
+{
+  "id": "lh-bankdruecken",
+  "version": 2,
+  "views": [
+    {
+      "id": "seite",
+      "cam": "side",
+      "yaw": 12,
+      "titel": "Seite"
+    },
+    {
+      "id": "front",
+      "cam": "front",
+      "pitch": 60,
+      "titel": "Front (Fußende)"
+    }
+  ],
+  "props": [
+    {
+      "type": "floor",
+      "cx": 0,
+      "w": 230,
+      "d": 140
+    },
+    {
+      "type": "bench",
+      "x": [
+        -78,
+        34
+      ],
+      "height": 43,
+      "w": 30
+    },
+    {
+      "type": "rack",
+      "x": -29.5,
+      "hook_y": 111,
+      "safety_y": 44,
+      "height": 150,
+      "zp": 58
+    },
+    {
+      "type": "langhantel",
+      "from": "grip_r",
+      "to": "grip_l",
+      "scheibe_z": 62,
+      "extend": 36
+    }
+  ],
+  "keyframes": [
+    {
+      "name": "oben",
+      "pose": {
+        "root": [
+          10,
+          53
+        ],
+        "trunk": -90,
+        "hip_l": -10,
+        "hip_abd_l": 12,
+        "knee_l": 95,
+        "ankle_l": 0,
+        "neck": 0,
+        "shoulder_l": 90,
+        "shoulder_plane_l": 10,
+        "elbow_l": 6,
+        "wrist_l": 0
+      },
+      "fix": [
+        {
+          "point": "upper_back",
+          "on": {
+            "y": 43
+          }
+        },
+        {
+          "point": "pelvis_back",
+          "on": {
+            "y": 43
+          }
+        },
+        {
+          "point": "head_back",
+          "on": {
+            "y": 43
+          }
+        },
+        {
+          "point": "heel_l",
+          "at": [
+            62,
+            0,
+            null
+          ]
+        },
+        {
+          "point": "ball_l",
+          "on": "floor"
+        },
+        {
+          "segment": "uarm_l",
+          "dir": [
+            0.05,
+            1,
+            0.33
+          ],
+          "weight": 0.6
+        },
+        {
+          "segment": "farm_l",
+          "dir": [
+            0,
+            1,
+            0.33
+          ],
+          "weight": 0.6
+        }
+      ],
+      "free": [
+        "root",
+        "trunk",
+        "neck",
+        "leg",
+        "arm"
+      ],
+      "hold": 0.25,
+      "linear": [
+        {
+          "point": "grip_l",
+          "free": [
+            "arm"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "unten",
+      "pose": {
+        "shoulder_l": 52,
+        "shoulder_plane_l": 95,
+        "elbow_l": 95,
+        "scap_pro_l": -3
+      },
+      "fix": [
+        {
+          "point": "upper_back",
+          "on": {
+            "y": 43
+          }
+        },
+        {
+          "point": "pelvis_back",
+          "on": {
+            "y": 43
+          }
+        },
+        {
+          "point": "head_back",
+          "on": {
+            "y": 43
+          }
+        },
+        {
+          "point": "heel_l",
+          "at": "keep"
+        },
+        {
+          "point": "ball_l",
+          "on": "floor"
+        },
+        {
+          "segment": "farm_l",
+          "dir": [
+            0,
+            1,
+            0
+          ],
+          "weight": 1.2
+        },
+        {
+          "point": "grip_l",
+          "to": "chest_mid",
+          "offset": [
+            9.5,
+            3.5,
+            36
+          ]
+        },
+        {
+          "point": "grip_l",
+          "on": {
+            "z": 36
+          }
+        }
+      ],
+      "hold": 0.15
+    }
+  ],
+  "tempo": [
+    {
+      "dauer": 1.5,
+      "typ": "exzentrisch"
+    },
+    {
+      "dauer": 1.0,
+      "typ": "konzentrisch"
+    }
+  ],
+  "end_keyframe": "unten",
+  "phasen": {
+    "oben": {
+      "titel": "Oben",
+      "sr": "Stange gestreckt über den Schultern, aus dem Rack gehoben. Schulterblätter zusammen, Rücken, Gesäß und Kopf liegen auf der Bank, Füße fest am Boden."
+    },
+    "unten": {
+      "titel": "Unten",
+      "sr": "Stange leicht an der unteren Brust, Unterarme senkrecht, Ellbogen schräg etwa 45 bis 60 Grad vom Rumpf. Gesäß bleibt auf der Bank."
+    }
+  },
+  "cues": [
+    {
+      "phase": "oben",
+      "offset": 0,
+      "text": "Schulterblätter in die Bank.",
+      "wdh": "erste"
+    },
+    {
+      "phase": "unten",
+      "offset": -0.6,
+      "text": "Stange zur unteren Brust.",
+      "wdh": "erste"
+    },
+    {
+      "phase": "unten",
+      "offset": 0.1,
+      "text": "Drück hoch.",
+      "wdh": "jede"
+    }
+  ],
+  "pfeile": [
+    {
+      "point": "grip_l",
+      "von": "oben",
+      "nach": "unten",
+      "offset": [
+        16,
+        0,
+        0
+      ],
+      "beide_enden": true,
+      "views": [
+        "seite"
+      ]
+    },
+    {
+      "point": "elbow_l",
+      "von": "oben",
+      "nach": "unten",
+      "offset": [
+        0,
+        0,
+        10
+      ],
+      "views": [
+        "front"
+      ]
+    }
+  ],
+  "fehler": [
+    {
+      "id": "ellbogen-90",
+      "titel": "Ellbogen zu weit abgespreizt",
+      "text": "Ellbogen nicht im rechten Winkel zur Seite (T-Form), sondern etwa 45–60° vom Körper weg führen.",
+      "marker": {
+        "point": "elbow_l",
+        "r": 9,
+        "views": [
+          "front"
+        ],
+        "kf": [
+          "unten"
+        ]
+      },
+      "keyframes": {
+        "unten": {
+          "pose": {
+            "shoulder_l": 84,
+            "shoulder_plane_l": 92,
+            "elbow_l": 117
+          },
+          "fix": [
+            {
+              "point": "upper_back",
+              "on": {
+                "y": 43
+              }
+            },
+            {
+              "point": "pelvis_back",
+              "on": {
+                "y": 43
+              }
+            },
+            {
+              "point": "head_back",
+              "on": {
+                "y": 43
+              }
+            },
+            {
+              "point": "heel_l",
+              "at": "keep"
+            },
+            {
+              "point": "ball_l",
+              "on": "floor"
+            },
+            {
+              "point": "grip_l",
+              "to": "chest_mid",
+              "offset": [
+                9.5,
+                0,
+                46
+              ]
+            },
+            {
+              "point": "grip_l",
+              "on": {
+                "z": 46
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "gesaess-hebt-ab",
+      "titel": "Gesäß hebt ab",
+      "text": "Gesäß bleibt auf der Bank, Füße drücken in den Boden – nicht in die Brücke drücken.",
+      "marker": {
+        "point": "root",
+        "r": 13,
+        "views": [
+          "seite"
+        ],
+        "kf": [
+          "unten"
+        ]
+      },
+      "keyframes": {
+        "unten": {
+          "pose": {
+            "trunk": -104,
+            "hip_l": -33,
+            "knee_l": 88
+          },
+          "fix": [
+            {
+              "point": "head_back",
+              "on": {
+                "y": 43
+              }
+            },
+            {
+              "point": "heel_l",
+              "at": "keep"
+            },
+            {
+              "point": "ball_l",
+              "on": "floor"
+            },
+            {
+              "segment": "farm_l",
+              "dir": [
+                0,
+                1,
+                0
+              ],
+              "weight": 1.2
+            },
+            {
+              "point": "grip_l",
+              "to": "chest_mid",
+              "offset": [
+                9.5,
+                3.5,
+                36
+              ]
+            },
+            {
+              "point": "grip_l",
+              "on": {
+                "z": 36
+              }
+            },
+            {
+              "point": "upper_back",
+              "at": "keep"
+            },
+            {
+              "point": "root",
+              "on": {
+                "y": 63.8
+              }
+            }
+          ],
+          "free": [
+            "root",
+            "trunk",
+            "neck",
+            "leg",
+            "arm"
+          ]
+        }
+      }
+    }
+  ],
+  "anpassungen": [
+    {
+      "id": "rom-kurz",
+      "titel": "Nur bis kurz über die Brust (Board)",
+      "text": "Board oder gefaltetes Handtuch auf die Brust legen; die Stange stoppt darauf, kurz über der Brust.",
+      "marke": {
+        "point": "grip_l",
+        "kf": "unten",
+        "views": [
+          "seite"
+        ]
+      },
+      "props": [
+        {
+          "type": "floor",
+          "cx": 0,
+          "w": 230,
+          "d": 140
+        },
+        {
+          "type": "bench",
+          "x": [
+            -78,
+            34
+          ],
+          "height": 43,
+          "w": 30
+        },
+        {
+          "type": "rack",
+          "x": -29.5,
+          "hook_y": 111,
+          "safety_y": 44,
+          "height": 150,
+          "zp": 58
+        },
+        {
+          "type": "langhantel",
+          "from": "grip_r",
+          "to": "grip_l",
+          "scheibe_z": 62,
+          "extend": 36
+        },
+        {
+          "type": "box",
+          "at": [
+            -3.5,
+            71.5,
+            0
+          ],
+          "size": [
+            22,
+            10,
+            24
+          ],
+          "color": "equip_light"
+        }
+      ],
+      "keyframes": {
+        "unten": {
+          "fix": [
+            {
+              "point": "upper_back",
+              "on": {
+                "y": 43
+              }
+            },
+            {
+              "point": "pelvis_back",
+              "on": {
+                "y": 43
+              }
+            },
+            {
+              "point": "head_back",
+              "on": {
+                "y": 43
+              }
+            },
+            {
+              "point": "heel_l",
+              "at": "keep"
+            },
+            {
+              "point": "ball_l",
+              "on": "floor"
+            },
+            {
+              "segment": "farm_l",
+              "dir": [
+                0,
+                1,
+                0
+              ],
+              "weight": 1.2
+            },
+            {
+              "point": "grip_l",
+              "to": "chest_mid",
+              "offset": [
+                9.5,
+                11.6,
+                36
+              ]
+            },
+            {
+              "point": "grip_l",
+              "on": {
+                "z": 36
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "schraeg-30",
+      "titel": "Schrägbank ca. 30°",
+      "text": "Auf einer Schrägbank mit etwa 30° liegen: Die Stange landet an der oberen Brust.",
+      "marke": {
+        "point": "head_back",
+        "kf": "unten",
+        "views": [
+          "seite"
+        ]
+      },
+      "props": [
+        {
+          "type": "floor",
+          "cx": 0,
+          "w": 230,
+          "d": 140
+        },
+        {
+          "type": "schraegbank",
+          "winkel": 30,
+          "pivot": [
+            26.0,
+            43.0
+          ],
+          "w": 30,
+          "lehne_laenge": 98,
+          "sitz_laenge": 34
+        },
+        {
+          "type": "rack",
+          "x": -52.5,
+          "hook_y": 124,
+          "safety_y": 44,
+          "height": 160,
+          "zp": 58
+        },
+        {
+          "type": "langhantel",
+          "from": "grip_r",
+          "to": "grip_l",
+          "scheibe_z": 62,
+          "extend": 36
+        }
+      ],
+      "keyframes": {
+        "oben": {
+          "linear": [],
+          "pose": {
+            "trunk": -60,
+            "hip_l": 30,
+            "knee_l": 95,
+            "shoulder_l": 111,
+            "shoulder_plane_l": 12
+          },
+          "fix": [
+            {
+              "point": "heel_l",
+              "at": [
+                62,
+                0,
+                null
+              ]
+            },
+            {
+              "point": "ball_l",
+              "on": "floor"
+            },
+            {
+              "segment": "uarm_l",
+              "dir": [
+                0.05,
+                1,
+                0.33
+              ],
+              "weight": 0.6
+            },
+            {
+              "segment": "farm_l",
+              "dir": [
+                0,
+                1,
+                0.33
+              ],
+              "weight": 0.6
+            },
+            {
+              "point": "upper_back",
+              "on": [
+                [
+                  26.0,
+                  43.0
+                ],
+                [
+                  -56.27,
+                  90.5
+                ]
+              ]
+            },
+            {
+              "point": "head_back",
+              "on": [
+                [
+                  26.0,
+                  43.0
+                ],
+                [
+                  -56.27,
+                  90.5
+                ]
+              ]
+            },
+            {
+              "point": "seat",
+              "on": {
+                "y": 43.0
+              }
+            }
+          ],
+          "free": [
+            "root",
+            "trunk",
+            "neck",
+            "leg",
+            "arm"
+          ]
+        },
+        "unten": {
+          "pose": {
+            "trunk": -60,
+            "shoulder_l": 45,
+            "shoulder_plane_l": 100,
+            "elbow_l": 120,
+            "wrist_l": 14
+          },
+          "fix": [
+            {
+              "point": "heel_l",
+              "at": "keep"
+            },
+            {
+              "point": "ball_l",
+              "on": "floor"
+            },
+            {
+              "segment": "farm_l",
+              "dir": [
+                0,
+                1,
+                0
+              ],
+              "weight": 0.5
+            },
+            {
+              "point": "grip_l",
+              "to": "chest_mid",
+              "offset": [
+                -9,
+                11.5,
+                36
+              ]
+            },
+            {
+              "point": "grip_l",
+              "on": {
+                "z": 36
+              }
+            },
+            {
+              "point": "upper_back",
+              "on": [
+                [
+                  26.0,
+                  43.0
+                ],
+                [
+                  -56.27,
+                  90.5
+                ]
+              ]
+            },
+            {
+              "point": "head_back",
+              "on": [
+                [
+                  26.0,
+                  43.0
+                ],
+                [
+                  -56.27,
+                  90.5
+                ]
+              ]
+            },
+            {
+              "point": "seat",
+              "on": {
+                "y": 43.0
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

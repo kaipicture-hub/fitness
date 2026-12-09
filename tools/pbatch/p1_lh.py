@@ -31,6 +31,9 @@ d["pfeile"] = [{"point": "grip_l", "von": "oben", "nach": "unten", "offset": [16
 f1 = d["fehler"][0]
 
 f1["text"] = "Ellbogen nicht im rechten Winkel zur Seite (T-Form), sondern etwa 45–60° vom Körper weg führen."
+f1["keyframes"]["unten"]["fix"] = [f for f in f1["keyframes"]["unten"]["fix"] if f.get("point") != "grip_l" and f.get("segment") != "farm_l"] + \
+    [{"point": "grip_l", "to": "chest_mid", "offset": [9.5, 0, 36]}, {"point": "grip_l", "on": {"z": 36}}]
+f1["keyframes"]["unten"]["pose"]["elbow_l"] = 117
 # --- Fehler 2: Gesäß hebt ab
 base_fix = [f for f in unten["fix"] if f.get("point") not in ("pelvis_back", "upper_back")] + [{"point": "upper_back", "at": "keep"}]
 d["fehler"].append({

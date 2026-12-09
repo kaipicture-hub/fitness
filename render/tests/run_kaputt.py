@@ -256,6 +256,15 @@ def p3_beinstrecker_griffe_verschoben(d):   # P3 maschinensitz.griffe: Seitengri
             p["griffe"] = dict(p["griffe"], y=p["griffe"]["y"] + 30)
     return d
 
+def lh_fehler_griff_weit(d):   # LH-Bank Nachbesserung: Fehlerspur ellbogen-90 greift unten 20 cm breiter als oben -> Haende rutschen (S1)
+    for f in next(x for x in d["fehler"] if x["id"] == "ellbogen-90")["keyframes"]["unten"]["fix"]:
+        if f.get("point") == "grip_l":
+            if "to" in f:
+                f["offset"] = [f["offset"][0], f["offset"][1], 46]
+            else:
+                f["on"] = {"z": 46}
+    return d
+
 def p3_hebelarm_am_ellbogen(d):  # P3 hebelarm: Hebel endet am Ellbogen statt am Griff (A1)
     return _prop(d, "hebelarm", to="elbow_l")
 
@@ -340,6 +349,7 @@ FAELLE = [
     ("P5_band_am_ellbogen", "band-rudern-sitzend", p5_band_am_ellbogen, ["Band haengt an 'elbow_l'"]),
     ("P5_band_matte_verschoben", "band-rudern-sitzend", p5_band_schwebt, ["liegt nicht auf Boden/Requisit"]),
     ("S1_stange_griff_rutscht_lh", palt("lh-bankdruecken"), None, ["Griffabstand an der starren Stange"]),
+    ("S1_lh_fehler_griff_weit", "lh-bankdruecken", lh_fehler_griff_weit, ["Griffabstand an der starren Stange"]),
     ("S1_stange_griff_rutscht_sz", palt("sz-scottcurl"), None, ["Griffabstand an der starren Stange"]),
     ("S2_fehler_aendert_geraet", "kh-bankdruecken", s2_fehler_aendert_geraet, ["(S2)"]),
     ("S2_beinstrecker_lehne_kippt", palt("beinstrecker"), None, ["(S2)"]),

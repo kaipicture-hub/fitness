@@ -285,7 +285,8 @@
         "unten": {
           "pose": {
             "shoulder_l": 84,
-            "shoulder_plane_l": 92
+            "shoulder_plane_l": 92,
+            "elbow_l": 117
           },
           "fix": [
             {
@@ -315,13 +316,19 @@
               "on": "floor"
             },
             {
-              "segment": "farm_l",
-              "dir": [
+              "point": "grip_l",
+              "to": "chest_mid",
+              "offset": [
+                9.5,
                 0,
-                1,
-                0
-              ],
-              "weight": 0.5
+                36
+              ]
+            },
+            {
+              "point": "grip_l",
+              "on": {
+                "z": 36
+              }
             }
           ]
         }
