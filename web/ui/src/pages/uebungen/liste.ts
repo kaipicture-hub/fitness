@@ -88,7 +88,7 @@ function baue(wurzel: HTMLElement, inh: Inhalt): void {
     hinweise.replaceChildren();
     if (inh.db === null) hinweise.append(banner({ art: "caution", text: t("liste.engineFehlt") }));
     if (sicht.unbekannte.length > 0) {
-      hinweise.append(banner({ art: "caution", text: t("liste.unbekannteBeschwerde"), aktionen: [{ label: t("liste.beschwerdenPruefen"), onClick: () => navigiere("/profil") }] }));
+      hinweise.append(banner({ art: "caution", text: t("liste.unbekannteBeschwerde"), aktionen: [{ label: t("liste.beschwerdenPruefen"), onClick: () => navigiere("/profil/beschwerden") }] }));
     }
   };
 

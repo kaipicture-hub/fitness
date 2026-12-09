@@ -1,4 +1,5 @@
 import type { PlatformAdapter } from "./adapter.ts";
+import { createAndroidPausenTimer } from "./pausentimer.ts";
 
 /**
  * Brücke zur Kotlin-Hülle. Die Hülle registriert per WebViewCompat.addWebMessageListener ein Objekt
@@ -46,5 +47,5 @@ export function createAndroidAdapter(bridge: BridgeObject, timeoutMs = 5000): Pl
       bridge.postMessage(JSON.stringify({ id, method, params }));
     });
   }
-  return { name: "android", ping: async () => String(await aufruf("ping")) };
+  return { name: "android", ping: async () => String(await aufruf("ping")), pausenTimer: createAndroidPausenTimer(aufruf) };
 }

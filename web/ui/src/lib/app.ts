@@ -1,6 +1,6 @@
 // App-Zustand für die Übungsseiten: Store (Arbeitsspeicher, bis WP7/WP11 die Persistenz anbinden), Beschwerden-Sicht,
 // „Was ich habe“ je Ort, Übungs-Einstellungen. Alles Ableitungen aus Store + Inhaltspaket; nichts wird doppelt gehalten.
-import { Store, beschwerden, suche, type Ort, type StoreEreignis, type UebungEinstellung } from "@fitness/core";
+import { Store, beschwerden, suche, type Ort, type PersistenceAdapter, type StoreEreignis, type UebungEinstellung } from "@fitness/core";
 import type { Inhalt, UiUebung } from "./inhalt.ts";
 
 export type Status = suche.Bewertungsstatus;
@@ -10,6 +10,11 @@ export const schlechter = (a: Status, b: Status): Status => (RANG[a] >= RANG[b] 
 let _store: Store | null = null;
 export function appStore(): Store {
   _store ??= Store.erzeuge({ geraetId: "web-ui" });
+  return _store;
+}
+/** Öffnet den Store mit dauerhaftem Speicher (WP10c: Wiederherstellung nach App-Kill). Vor jeder Nutzung von `appStore()` aufrufen. */
+export async function oeffneAppStore(adapter: PersistenceAdapter): Promise<Store> {
+  _store = await Store.oeffne({ geraetId: "web-ui", adapter });
   return _store;
 }
 

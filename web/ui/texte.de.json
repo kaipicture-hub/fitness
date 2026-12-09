@@ -54,6 +54,15 @@
     },
     "uebung": {
       "titel": "Übung"
+    },
+    "training": {
+      "titel": "Training"
+    },
+    "beschwerden": {
+      "titel": "Beschwerden"
+    },
+    "start": {
+      "titel": "Einrichtung"
     }
   },
   "platzhalter": {
@@ -312,7 +321,6 @@
     "zurListe": "Zu den Übungen",
     "unbekannt": "Diese Übung gibt es nicht (mehr).",
     "zumTraining": "Zum Training hinzufügen",
-    "zumTrainingHinweis": "Kommt mit den Plänen und dem Training.",
     "progression": "Leichter und schwerer",
     "leichter": "Leichtere Varianten",
     "schwerer": "Schwerere Varianten"
@@ -377,5 +385,324 @@
       "max_wdh_je_gewicht": "Meiste Wiederholungen"
     },
     "beideHanteln": "Bestwerte zählen beide Hanteln zusammen."
+  },
+  "heute": {
+    "fortsetzen": "Training fortsetzen",
+    "laeuft": "Läuft gerade",
+    "laufInfo": "{n} Übungen · {f} Sätze fertig",
+    "starten": "Training starten",
+    "dran": "Heute dran",
+    "einheitInfo": "{n} Übungen · ca. {min} Min",
+    "alsNaechstes": "Als Nächstes:",
+    "angepasst": "{n} Übungen mit Hinweis wegen Beschwerden. Details im Training.",
+    "keinPlan": "Noch kein Plan hinterlegt. Du kannst frei trainieren oder dir passende Übungen ansehen. Pläne kommen als Nächstes.",
+    "zuUebungen": "Übungen ansehen",
+    "frei": "Freies Training",
+    "trainiert": "trainiert",
+    "wochenInFolge": "{n} Wochen in Folge",
+    "streakInfo": "Ziel: {ziel} Einheiten pro Woche · diese Woche {n} von {ziel}"
+  },
+  "training": {
+    "keins": "Es läuft gerade kein Training.",
+    "zuHeute": "Zu „Heute“",
+    "freiesTraining": "Freies Training",
+    "minimieren": "Training minimieren (läuft weiter)",
+    "beenden": "Beenden",
+    "dauer": "Trainingsdauer",
+    "fortschritt": "Fortschritt der Übungen",
+    "segment": "Übung {n}: {name}, {fertig}",
+    "fertig": "fertig",
+    "begonnen": "begonnen",
+    "offen": "offen",
+    "uebungAnsage": "Übung {n} von {von}: {name}",
+    "uebungVon": "Übung {n} von {von}",
+    "vorige": "Vorherige Übung",
+    "naechste": "Nächste Übung",
+    "uebersicht": "Übersicht",
+    "saetze": "Sätze",
+    "spalteSatz": "Satz",
+    "spalteVorher": "Vorher",
+    "spalteWert": "Wert",
+    "satzPlus": "Satz",
+    "aufwaermsatz": "Aufwärmsatz",
+    "dropsatz": "Drop-Satz",
+    "satzFertig": "Satz fertig",
+    "satzFertigNr": "Satz {nr} fertig",
+    "satzOeffnen": "Satz {nr} wieder öffnen",
+    "satzWaehlen": "Satz {nr} bearbeiten: {text}",
+    "aktuellerSatz": "Aktueller Satz: {n} von {von}",
+    "aufwaerm": "Aufwärmen",
+    "alleFertig": "Alle Sätze dieser Übung sind fertig.",
+    "naechsteUebung": "Nächste Übung",
+    "trainingBeenden": "Training beenden",
+    "vorherZeile": "Vorher {vorher}",
+    "keinVorher": "Noch kein Vorwert.",
+    "satzGespeichert": "Satz gespeichert: {text}",
+    "naechsterSatz": "Nächster Satz {nr}: {text}",
+    "werteFehlen": "Bitte Werte prüfen: {felder}",
+    "clipZeigen": "Clip zeigen",
+    "leer": "In diesem Training ist noch keine Übung.",
+    "uebungWaehlen": "Übung wählen",
+    "uebungHinzu": "Übung hinzufügen",
+    "reserve": "Reserve (RIR)",
+    "rpe": "Anstrengung (RPE)",
+    "schmerzFrage": "Schmerz?",
+    "schmerzLeicht": "Notiert. Achte auf deinen Körper und reduziere bei Bedarf die Last.",
+    "schmerz": {
+      "kein": "Kein",
+      "leicht": "Leicht",
+      "deutlich": "Deutlich"
+    },
+    "schmerzStopp": "{name} beenden",
+    "warnEinleitung": "Abbrechen und ärztlich abklären, wenn …",
+    "weiter": "Weiter",
+    "pause": "Pause",
+    "pauseVorbei": "Pause vorbei",
+    "pauseVorbeiNaechster": "Pause vorbei. {satz}",
+    "pauseMinus": "Pause 15 Sekunden kürzer",
+    "pausePlus": "Pause 15 Sekunden länger",
+    "ueberspringen": "Pause überspringen",
+    "prChip": "PR",
+    "prToast": "PR · {satz}",
+    "prE1rm": "e1RM {wert}{plus}",
+    "prAnsage": "Neuer Rekord!",
+    "laeuft": "Training läuft",
+    "zumTraining": "Zum Training",
+    "prArt": {
+      "max_gewicht": "höchstes Gewicht",
+      "max_wdh_je_gewicht": "mehr Wiederholungen",
+      "max_e1rm": "geschätztes 1RM",
+      "max_satzvolumen": "Satzvolumen",
+      "max_zeit": "längste Zeit",
+      "max_distanz": "weiteste Distanz",
+      "beste_pace": "beste Pace",
+      "min_hilfe": "weniger Hilfe"
+    },
+    "feld": {
+      "gewicht_kg": "Gewicht",
+      "wdh": "Wiederholungen",
+      "zusatz_kg": "Zusatzgewicht",
+      "hilfe_kg": "Hilfe (Gewicht)",
+      "zeit_s": "Zeit",
+      "distanz_m": "Distanz"
+    },
+    "scheiben": {
+      "fehler": "Mit deinen Scheiben nicht ladbar.",
+      "keine": "keine Scheiben",
+      "stange": "Stange {kg} kg",
+      "naechster": "nächstes ladbar: {kg} kg",
+      "jeSeite": "Je Seite",
+      "einseitig": "Auf dem Gerät"
+    },
+    "ersetzen": "Ersetzen",
+    "alternativen": "Alternative Übungen",
+    "ersetztToast": "{alt} ersetzt durch {neu}.",
+    "ersetztInfo": "ersetzt {name}",
+    "satzZaehler": "{f} von {n} Sätzen",
+    "coaching": "Sprach-Coaching",
+    "coachingAn": "Sprach-Coaching ist an.",
+    "coachingHinweis": "Sagt Übung, nächsten Satz und Pausenende an (deutsche Sprachausgabe des Geräts).",
+    "verwerfen": "Training verwerfen",
+    "verwerfenTitel": "Training verwerfen?",
+    "verwerfenText": "Alle Sätze dieses Trainings gehen verloren.",
+    "verwerfenJa": "Verwerfen",
+    "schonDrin": "{name} ist schon im Training.",
+    "freiGestartet": "Freies Training gestartet mit {name}.",
+    "hinzugefuegt": "{name} zum Training hinzugefügt.",
+    "weiterKurz": "Weiter",
+    "hinweis": {
+      "jeHand": "je Hand",
+      "jeSeite": "je Seite",
+      "inklStange": "inkl. Stange",
+      "nurScheiben": "nur Scheiben"
+    }
+  },
+  "zf": {
+    "titel": "Training beenden",
+    "dauer": "Dauer",
+    "saetze": "Sätze",
+    "volumen": "Volumen",
+    "uebungen": "Übungen",
+    "prs": "Neue Rekorde: {n}",
+    "muskeln": "Trainiert:",
+    "leer": "Es ist noch kein Satz fertig. Das Training wird verworfen.",
+    "erholungHinweis": "Die beanspruchten Muskeln siehst du unter Fortschritt in der Erholung.",
+    "notiz": "Notiz zum Training (optional)",
+    "speichern": "Speichern",
+    "verwerfen": "Verwerfen",
+    "weiter": "Weiter trainieren",
+    "gespeichert": "Training gespeichert.",
+    "verworfen": "Training verworfen."
+  },
+  "profil": {
+    "einrichtung": {
+      "titel": "Einrichtung",
+      "aendern": "Einrichtung ändern",
+      "leer": "Noch nicht festgelegt"
+    }
+  },
+  "beschw": {
+    "abbrechen": "Abbrechen",
+    "zurueck": "Zurück",
+    "weiter": "Weiter",
+    "unklar": "Weiß ich nicht",
+    "aktualisiert": "Fragen aktualisiert.",
+    "offen": "Noch {n} Frage(n) offen. Beantworte alle, auch mit „Weiß ich nicht“.",
+    "unklarHinweis": "Bei „Weiß ich nicht“ wertet die App vorsichtig. Frag bei Gelegenheit nach und passe die Antwort an.",
+    "vorbelegt": "Aus deinem Text übernommen. Du kannst es ändern.",
+    "vorher": "Bisher: {text}",
+    "seite": {
+      "links": "links",
+      "rechts": "rechts",
+      "beide": "beide Seiten",
+      "frage": "Welche Seite ist betroffen?"
+    },
+    "eingabe": {
+      "titel": "Was belastet dich?",
+      "label": "Beschreibe es in eigenen Worten",
+      "platzhalter": "z. B. Knie links oder Schulter",
+      "hilfe": "Bis {max} Zeichen. Tippfehler sind kein Problem.",
+      "erkennen": "Erkennen",
+      "oder": "Oder wähle selbst",
+      "haeufig": "Häufige Bereiche",
+      "karte": "Körperkarte öffnen"
+    },
+    "treffer": {
+      "titel": "Meinst du …?",
+      "eingabe": "Du hast geschrieben: „{text}“",
+      "unsicher": "Nur grob erkannt",
+      "oderMeinst": "Oder meinst du das?",
+      "genauer": "Genauer eingrenzen",
+      "nichts": "Nichts davon passt"
+    },
+    "nichts": {
+      "titel": "Nichts erkannt",
+      "text": "Zu „{text}“ habe ich nichts gefunden. Tippe auf die Stelle am Körper oder wähle einen Bereich aus der Liste."
+    },
+    "karte": {
+      "titel": "Körperkarte",
+      "seitenTitel": "Wo tut es weh?",
+      "hinweis": "Tippe auf die betroffene Stelle. Die Karte zeigt Vorder- und Rückseite.",
+      "liste": "Oder Bereich aus der Liste wählen",
+      "ohneKarte": "Nicht auf der Karte, aber in der Liste: {bereiche}."
+    },
+    "regionen": {
+      "titel": "Welcher Bereich ist gemeint?"
+    },
+    "bereich": {
+      "titel": "{bereich}: was trifft zu?",
+      "hilfe": "Wähle, was am besten passt.",
+      "nichtsDavon": "Nichts davon / weiß ich nicht"
+    },
+    "fragen": {
+      "hilfe": "Ein paar Fragen, damit die Übungen passen. Keine davon lässt sich überspringen."
+    },
+    "ergebnis": {
+      "titel": "Das bedeutet für dein Training",
+      "liste": "Deine Übungsliste",
+      "wirkung": "{vorsicht} Übungen mit Vorsicht, {aus} nicht empfohlen (von {gesamt}).",
+      "zeigeAus": "{n} ausgeblendete Übungen ansehen",
+      "warnzeichen": "Wann du abbrechen solltest"
+    },
+    "stopp": {
+      "wort": "Stopp",
+      "bestaetigen": "Gelesen, ich habe verstanden",
+      "bestaetigt": "Bestätigt",
+      "offen": "Bestätige zuerst den Stopp-Hinweis ({n} offen)."
+    },
+    "speichern": {
+      "neu": "Beschwerde speichern",
+      "aendern": "Änderung speichern"
+    },
+    "profil": {
+      "titel": "Beschwerden",
+      "anzahl": "{n} aktiv",
+      "keine": "Keine Beschwerden erfasst.",
+      "liste": "{n} aktiv: {namen}",
+      "verwalten": "Beschwerden verwalten"
+    },
+    "verwalten": {
+      "einleitung": "Deine Beschwerden bestimmen, welche Übungen mit Vorsicht oder nicht empfohlen gezeigt werden.",
+      "keine": "Keine Beschwerden erfasst. Alle Übungen werden ohne Beschwerden-Prüfung gezeigt.",
+      "hinzufuegen": "Beschwerde hinzufügen",
+      "aendern": "Ändern",
+      "neuBewerten": "Neu bewerten",
+      "neuErfassen": "Neu erfassen",
+      "loeschen": "Löschen",
+      "loeschenFrage": "Diese Beschwerde wirklich löschen?",
+      "geloescht": "Beschwerde gelöscht.",
+      "gespeichert": "Beschwerde gespeichert.",
+      "unklar": "Mit „Weiß ich nicht“ beantwortet (streng gewertet): {fragen}",
+      "inhaltNeu": "Der Inhalt wurde aktualisiert. Bitte neu bewerten.",
+      "zurProfil": "Zurück zum Profil"
+    }
+  },
+  "start": {
+    "fortschritt": "Schritt {n} von {von}",
+    "weiter": "Weiter",
+    "ueberspringen": "Diesen Schritt überspringen",
+    "spaeter": "Alles lässt sich später unter Profil ändern.",
+    "spaeterKnopf": "Einrichtung später",
+    "abbrechen": "Abbrechen",
+    "fertig": "Einrichtung abgeschlossen.",
+    "ziele": {
+      "titel": "Was möchtest du erreichen?",
+      "hilfe": "Mehrfachwahl möglich.",
+      "kraft": "Kraft",
+      "muskel": "Muskelaufbau",
+      "fitness": "Fitness",
+      "beweglichkeit": "Beweglichkeit",
+      "reha-nah": "Reha-nah"
+    },
+    "orte": {
+      "titel": "Wo trainierst du?",
+      "hilfe": "Mehrfachwahl möglich.",
+      "standard": "Standardort"
+    },
+    "equip": {
+      "titel": "Was hast du?",
+      "hilfe": "Markiere, was du am Ort hast. Die Übungen werden danach gefiltert.",
+      "ort": "Ort",
+      "vorlagen": "Voreinstellung",
+      "zaehler": "{n} von {gesamt} Übungen möglich",
+      "vorlage": {
+        "koerper": "Nur Körpergewicht",
+        "homegym": "Kleines Homegym",
+        "studio": "Fitnessstudio"
+      },
+      "gruppe": {
+        "basis": "Körpergewicht",
+        "haushalt": "Haushalt",
+        "komfort": "Komfort",
+        "freihantel": "Freihanteln",
+        "bank": "Bänke",
+        "stange": "Racks und Stangen",
+        "band": "Bänder",
+        "aufhaengung": "Aufhängung und Stangen",
+        "kleingeraet": "Kleingeräte",
+        "kabel": "Kabelzug",
+        "maschine": "Maschinen",
+        "cardio": "Cardio",
+        "outdoor": "Draußen"
+      }
+    },
+    "level": {
+      "titel": "Wie erfahren bist du?",
+      "hilfe": "Du kannst das jederzeit ändern.",
+      "anfaenger": "Anfänger",
+      "anfaengerHilfe": "Neu dabei oder lange Pause",
+      "fortgeschritten": "Fortgeschritten",
+      "fortgeschrittenHilfe": "Regelmäßig seit einigen Monaten",
+      "profi": "Profi",
+      "profiHilfe": "Seit Jahren, sicher in der Technik"
+    },
+    "beschw": {
+      "titel": "Hast du Beschwerden?",
+      "hilfe": "Optional. Damit zeigt die App passende Übungen mit Vorsicht-Hinweisen oder blendet ungeeignete aus.",
+      "erfassen": "Beschwerde erfassen",
+      "weitere": "Weitere Beschwerde erfassen",
+      "keine": "Keine Beschwerden, los geht’s",
+      "fertig": "Fertig, zu „Heute“"
+    }
   }
 }

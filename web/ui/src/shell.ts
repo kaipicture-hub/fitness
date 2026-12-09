@@ -4,6 +4,7 @@ import { startRouter, type Route } from "./lib/router.ts";
 import { ansageRegion } from "./lib/announce.ts";
 import { t, type TextKey } from "./lib/texte.ts";
 import { toastHost } from "./components/toast.ts";
+import { minileiste } from "./pages/training/minileiste.ts";
 import { routen, startRoute, fallbackRoute } from "./routen.ts";
 
 interface TabDef {
@@ -36,7 +37,7 @@ export function baueShell(wurzel: HTMLElement): void {
 
   const links = TABS.map((d) => h("a", { class: "tab", href: `#${d.pfad}`, "data-tab": d.tab }, icon(d.icon, 24), h("span", {}, t(d.label))));
   const navi = h("nav", { class: "tabs", "aria-label": t("nav.label") }, ...links);
-  const huelle = h("div", { class: "navi-huelle" }, toastHost(), navi);
+  const huelle = h("div", { class: "navi-huelle" }, toastHost(), minileiste(), navi);
 
   wurzel.replaceChildren(skip, kopf, inhalt, huelle, ansageRegion());
 
@@ -48,11 +49,15 @@ export function baueShell(wurzel: HTMLElement): void {
     fokus: titel,
     beiWechsel: (route: Route, pfad: string) => {
       titel.textContent = t(route.titel);
+      // Aktives Training ist ein Vollbildmodus ohne Kopfzeile und Tabs (IA F3)
+      document.documentElement.dataset["vollbild"] = pfad === "/training" ? "1" : "0";
       for (const l of links) {
         if (l.dataset["tab"] === route.tab) l.setAttribute("aria-current", "page");
         else l.removeAttribute("aria-current");
       }
-      if (pfad === "/profil") profil.setAttribute("aria-current", "page");
+      // Einrichtung (F1): ohne Tabs, damit der Ablauf nicht verlassen wird
+      document.documentElement.dataset["einrichtung"] = pfad === "/start" ? "1" : "0";
+      if (pfad.startsWith("/profil")) profil.setAttribute("aria-current", "page");
       else profil.removeAttribute("aria-current");
     },
   });

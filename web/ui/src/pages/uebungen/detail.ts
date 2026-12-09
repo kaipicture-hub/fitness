@@ -16,6 +16,7 @@ import { beschreibungAbschnitt } from "./beschreibung.ts";
 import { ersatzAbschnitt } from "./ersatz.ts";
 import { verlaufAbschnitt } from "./verlauf.ts";
 import { filter } from "./filter.ts";
+import { zumTrainingHinzufuegen } from "../training/hinzufuegen.ts";
 
 let umleitungen: Promise<Record<string, string>> | null = null;
 function ladeUmleitungen(): Promise<Record<string, string>> {
@@ -122,7 +123,8 @@ function baue(wurzel: HTMLElement, inh: Inhalt, texte: Beschreibungen, x: UiUebu
   eqPlatz.append(equipmentAbschnitt(inh, x));
   zeichneErsatz();
   zeichneVerlauf();
-  const zumTraining = button({ label: t("detail.zumTraining"), art: "primaer", voll: true, deaktiviert: true, hinweis: t("detail.zumTrainingHinweis") });
+  const zumTraining = button({ label: t("detail.zumTraining"), art: "primaer", voll: true, onClick: () => zumTrainingHinzufuegen(inh, x.id) });
+  zumTraining.setAttribute("data-aktion", "zum-training");
 
   const prog = progression(inh, x);
   wurzel.replaceChildren(rueck(), kopf, hinweisPlatz, clipPlatz, beschrPlatz, eqPlatz, ersatzPlatz, verlaufPlatz, ...(prog ? [prog] : []), zumTraining);

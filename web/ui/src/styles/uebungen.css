@@ -93,3 +93,9 @@
 .satz-eintrag { display: flex; align-items: center; gap: var(--space-8); flex-wrap: wrap; font-variant-numeric: tabular-nums; }
 .pr-chip { display: inline-flex; align-items: center; gap: var(--space-4); padding: 0 var(--space-8); border-radius: var(--radius-pill); background: var(--color-pr-soft); color: var(--color-pr); font-size: var(--font-caption-size); font-weight: 700; }
 .prog .prog-chip { text-decoration: none; color: var(--color-text); }
+
+/* Banner im Übungsdetail: Knöpfe kompakt in einer Zeile über die volle Bannerbreite (Umbruch erst bei sehr großer Schrift). */
+.banner-mit-zeile { flex-wrap: wrap; }
+.banner-mit-zeile > .banner-text { flex: 1 1 0; }
+.banner-mit-zeile > .banner-aktionen-zeile { flex: 1 0 100%; display: flex; flex-wrap: wrap; gap: var(--space-4); margin-top: 0; }
+.banner-aktionen-zeile .btn { flex: 1 1 auto; min-width: 0; padding: var(--space-8) var(--space-4); font-size: var(--font-label-size); white-space: nowrap; justify-content: center; }

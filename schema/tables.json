@@ -1,7 +1,7 @@
 {
   "$comment": "GENERIERT aus web/core (node --experimental-strip-types web/core/scripts/gen-tables.ts). Nicht von Hand ändern.",
   "user_schema": 1,
-  "user_schema_minor": 0,
+  "user_schema_minor": 1,
   "hlc_format": "<ms 12 hex>-<zaehler 4 hex>-<geraete-hash 8 hex>",
   "tabellen": {
     "settings": {
@@ -2101,6 +2101,36 @@
       },
       "beschreibung": "Standardpause in s je Tracking-Typ (gewicht_wdh, wdh, koerpergewicht_plus, assistiert, zeit, zeit_gewicht, distanz_zeit, distanz_gewicht, zeit_cardio)"
     },
+    "scheiben_kg": {
+      "standard": [
+        25,
+        20,
+        15,
+        10,
+        5,
+        2.5,
+        1.25
+      ],
+      "schema": {
+        "type": "array",
+        "items": {
+          "type": "number",
+          "minimum": 0.25,
+          "maximum": 100
+        },
+        "maxItems": 20
+      },
+      "beschreibung": "Verfügbare Hantelscheiben in kg (je Größe 8 Paare); Orte können eine eigene Liste haben (Plate-Calculator)"
+    },
+    "stange_kg": {
+      "standard": 20,
+      "schema": {
+        "type": "number",
+        "minimum": 1,
+        "maximum": 50
+      },
+      "beschreibung": "Standard-Stangengewicht in kg (Plate-Calculator)"
+    },
     "ton": {
       "standard": true,
       "schema": {
@@ -2184,6 +2214,42 @@
         ]
       },
       "beschreibung": "Nur für Kalorienformel"
+    },
+    "ziele": {
+      "standard": [],
+      "schema": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "enum": [
+            "kraft",
+            "muskel",
+            "fitness",
+            "beweglichkeit",
+            "reha-nah"
+          ]
+        }
+      },
+      "beschreibung": "Trainingsziele (Onboarding, Mehrfachwahl)"
+    },
+    "level": {
+      "standard": "anfaenger",
+      "schema": {
+        "type": "string",
+        "enum": [
+          "anfaenger",
+          "fortgeschritten",
+          "profi"
+        ]
+      },
+      "beschreibung": "Eigenes Trainingslevel (Onboarding)"
+    },
+    "onboarding_fertig": {
+      "standard": false,
+      "schema": {
+        "type": "boolean"
+      },
+      "beschreibung": "Einrichtung (Onboarding) abgeschlossen oder bewusst übersprungen"
     }
   },
   "tracking": {

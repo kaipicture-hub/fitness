@@ -1,0 +1,110 @@
+/* Einrichtung (F1) und Beschwerden (WP10b). Nur Tokens, keine festen Farben. */
+.erfassen { display: flex; flex-direction: column; gap: var(--space-16); }
+.erf-titel { margin: 0; outline: none; hyphens: auto; overflow-wrap: break-word; }
+.erf-label { font-weight: var(--font-label-weight); }
+.erf-form { display: flex; flex-direction: column; gap: var(--space-8); }
+.feld-text {
+  width: 100%; min-height: var(--size-touch-min); padding: 0 var(--space-16);
+  background: var(--color-surface); color: var(--color-text); border: 2px solid var(--color-border-strong); border-radius: var(--radius-m);
+  font: inherit; font-size: var(--font-body-size);
+}
+.feld-text:focus { border-color: var(--color-ink); outline: none; }
+.feld-text::placeholder { color: var(--color-text-3); }
+.erf-chips { gap: var(--space-8); }
+.erf-haftung { margin: 0; }
+.erf-nav { display: flex; flex-direction: column; gap: var(--space-8); }
+.erf-nav:empty { display: none; }
+.erf-weiter { display: flex; flex-direction: column; }
+.erf-name { margin: 0; font-weight: var(--font-body-strong-weight); }
+.erf-vorbelegt { margin: var(--space-4) 0 0; }
+
+/* „Meinst du …?“ und Bereichsliste */
+.erf-treffer, .kk-liste, .start-liste { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-8); }
+.erf-kandidat {
+  width: 100%; min-height: 56px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: var(--space-4);
+  padding: var(--space-12) var(--space-16); text-align: left;
+  background: var(--color-surface); color: var(--color-text); border: 1px solid var(--color-border-strong); border-radius: var(--radius-s);
+  font: inherit; touch-action: manipulation;
+}
+.erf-kandidat:active { background: var(--color-surface-2); }
+.erf-kandidat-name { font-weight: var(--font-body-strong-weight); overflow-wrap: break-word; hyphens: auto; min-width: 0; }
+.erf-allgemein { border-style: dashed; }
+
+/* Antwortknöpfe */
+.ag { border: 0; margin: 0; padding: 0; min-width: 0; display: flex; flex-direction: column; gap: var(--space-8); }
+.ag-legende { padding: 0; font-weight: var(--font-body-strong-weight); font-size: var(--font-body-strong-size); line-height: var(--font-body-strong-line); }
+.ag-hilfe { margin: 0; }
+.ag-liste { display: flex; flex-direction: column; gap: var(--space-8); }
+.ag-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ag-opt {
+  display: flex; align-items: center; gap: var(--space-12); min-height: 52px; padding: var(--space-8) var(--space-16);
+  background: var(--color-surface); color: var(--color-text); border: 1px solid var(--color-border-strong); border-radius: var(--radius-s);
+  text-align: left; font: inherit; touch-action: manipulation; min-width: 0;
+}
+.ag-text { display: flex; flex-direction: column; min-width: 0; overflow-wrap: break-word; hyphens: auto; }
+.ag-zusatz { color: inherit; opacity: .8; }
+.ag-punkt { flex: none; width: 22px; height: 22px; display: grid; place-items: center; border: 2px solid var(--color-border-strong); border-radius: var(--radius-pill); }
+.ag-an { background: var(--color-ink); color: var(--color-on-ink); border-color: var(--color-ink); }
+.ag-an .ag-punkt { border-color: var(--color-on-ink); }
+.ag-unklar:not(.ag-an) { border-style: dashed; color: var(--color-text-2); }
+.ag-opt:active { filter: brightness(.92); }
+
+/* Ergebnis / Einschränkung */
+.erf-wirkung { display: flex; flex-direction: column; gap: var(--space-8); }
+.erf-wirkung h3, .erf-wirkung p { margin: 0; }
+.erf-details summary { min-height: var(--size-touch-min); display: flex; align-items: center; justify-content: space-between; gap: var(--space-12); cursor: pointer; font-weight: var(--font-label-weight); }
+.erf-namen { margin: var(--space-8) 0 0; overflow-wrap: break-word; }
+.erf-warn { margin: var(--space-8) 0 0; padding-left: var(--space-20); }
+.erf-bestaetigen { align-self: flex-start; }
+
+/* Körperkarte */
+.kk { display: flex; flex-direction: column; gap: var(--space-8); }
+.kk h3, .kk p { margin: 0; }
+.kk-bild { display: flex; flex-direction: column; align-items: center; gap: var(--space-4); padding: var(--space-8); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-m); }
+.kk-svg { width: 100%; max-width: 22rem; height: auto; touch-action: manipulation; }
+.kk-svg [data-m] { fill: var(--color-bg-sunken); stroke: none; }
+.kk-svg .kk-an { fill: var(--color-accent-soft); stroke: var(--color-accent-soft); stroke-width: 7; paint-order: stroke; cursor: pointer; }
+.kk-svg .kk-an:active, .kk-svg .kk-gewaehlt { fill: var(--color-accent); stroke: var(--color-accent); }
+.kk-bild .muskel-seiten { width: 100%; max-width: 22rem; }
+.kk-liste { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.kk-bereich { width: 100%; min-height: 48px; padding: var(--space-8) var(--space-12); background: var(--color-surface); color: var(--color-text); border: 1px solid var(--color-border-strong); border-radius: var(--radius-s); font: inherit; text-align: left; overflow-wrap: break-word; hyphens: auto; touch-action: manipulation; }
+.kk-bereich:active { background: var(--color-surface-2); }
+
+/* Beschwerden verwalten */
+.bz-liste { display: flex; flex-direction: column; gap: var(--space-12); }
+.bz { display: flex; flex-direction: column; gap: var(--space-8); }
+.bz-kopf { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-12); }
+.bz-name { margin: 0; min-width: 0; overflow-wrap: break-word; hyphens: auto; outline: none; }
+.bz-seite { flex: none; padding: 2px var(--space-12); border: 1px solid var(--color-border-strong); border-radius: var(--radius-pill); font-size: var(--font-label-size); font-weight: var(--font-label-weight); }
+.bz-unklar, .bz-alt { margin: 0; }
+.bz-knoepfe { display: flex; flex-wrap: wrap; gap: var(--space-8); }
+.bz-bestaetigung { display: flex; flex-direction: column; gap: var(--space-8); }
+.bz-bestaetigung p { margin: 0; font-weight: var(--font-body-strong-weight); }
+.bz-leer { margin: 0; outline: none; }
+.profil-dl { margin: 0; display: grid; grid-template-columns: minmax(0, auto) minmax(0, 1fr); gap: var(--space-4) var(--space-16); }
+.profil-dl dt { color: var(--color-text-2); }
+.profil-dl dd { margin: 0; overflow-wrap: break-word; }
+
+/* Onboarding */
+.start-kopf { display: flex; flex-direction: column; gap: var(--space-4); }
+.start-schritt { margin: 0; }
+.start-fortschritt { width: 100%; height: 8px; border: 0; border-radius: var(--radius-pill); overflow: hidden; background: var(--color-surface-2); accent-color: var(--color-ink); appearance: none; }
+.start-fortschritt::-webkit-progress-bar { background: var(--color-surface-2); }
+.start-fortschritt::-webkit-progress-value { background: var(--color-ink); }
+.start-fortschritt::-moz-progress-bar { background: var(--color-ink); }
+.start-hilfe { margin: 0; color: var(--color-text-2); }
+.start-label { margin: 0; font-weight: var(--font-label-weight); }
+.start-std { display: flex; flex-direction: column; gap: var(--space-8); }
+.start-std[hidden] { display: none; }
+.start-zaehler { margin: 0; font-weight: var(--font-body-strong-weight); }
+.start-gruppen { display: flex; flex-direction: column; gap: var(--space-8); }
+.start-gruppe { padding: var(--space-4) var(--space-16) var(--space-12); }
+.start-gruppe summary { list-style: none; }
+.start-gruppe summary::-webkit-details-marker { display: none; }
+.start-chips { margin-top: var(--space-4); }
+.start-zweit { gap: var(--space-8); }
+.start-nav { padding-top: var(--space-8); }
+.start-liste { list-style: disc inside; display: block; }
+.start-liste li { padding: var(--space-4) 0; }
+:root[data-einrichtung="1"] .tabs { display: none; }
+:root[data-einrichtung="1"] .profil-knopf { visibility: hidden; }

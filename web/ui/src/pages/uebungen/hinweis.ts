@@ -17,6 +17,15 @@ export function scrolleZu(ziel: HTMLElement | null): void {
   ziel.focus({ preventScroll: true });
 }
 
+/** Banner-Knöpfe in EINER Zeile unter dem Text (volle Bannerbreite), bei großer Schrift darf sie umbrechen (Design-Entscheidung, Screen 12). */
+function kompakteAktionen(el: HTMLElement): void {
+  const zeile = el.querySelector<HTMLElement>(".banner-aktionen");
+  if (!zeile) return;
+  zeile.classList.add("banner-aktionen-zeile");
+  el.append(zeile);
+  el.classList.add("banner-mit-zeile");
+}
+
 export function hinweisBereich(inh: Inhalt, sicht: Sicht, x: UiUebung, geaendert: () => void): HTMLElement {
   const wurzel = h("div", { class: "hinweise", "data-bereich": "beschwerden" });
 
@@ -25,7 +34,7 @@ export function hinweisBereich(inh: Inhalt, sicht: Sicht, x: UiUebung, geaendert
     return wurzel;
   }
   if (sicht.unbekannte.length > 0) {
-    wurzel.append(banner({ art: "caution", text: t("hinweis.unbekannt"), aktionen: [{ label: t("liste.beschwerdenPruefen"), onClick: () => navigiere("/profil") }] }));
+    wurzel.append(banner({ art: "caution", text: t("hinweis.unbekannt"), aktionen: [{ label: t("liste.beschwerdenPruefen"), onClick: () => navigiere("/profil/beschwerden") }] }));
   }
   if (!sicht.aktiv) return wurzel;
 
@@ -79,6 +88,7 @@ export function hinweisBereich(inh: Inhalt, sicht: Sicht, x: UiUebung, geaendert
   }
   aktionen.push(alternative);
   const el = banner({ art: "caution", text, aktionen });
+  kompakteAktionen(el);
   const knoepfe = el.querySelectorAll<HTMLElement>(".banner-aktionen .btn");
   if (anp) {
     knoepfe[0]?.setAttribute("data-aktion", "so-gehts");
@@ -86,8 +96,8 @@ export function hinweisBereich(inh: Inhalt, sicht: Sicht, x: UiUebung, geaendert
     knoepfe[0]?.setAttribute("aria-controls", soGehts.id);
     knoepfe[1]?.setAttribute("data-aktion", "anpassung-nutzen");
     knoepfe[1]?.setAttribute("aria-pressed", String(nutzt));
-    el.querySelector(".banner-text")?.insertBefore(soGehts, el.querySelector(".banner-aktionen"));
-    if (nutzt) el.querySelector(".banner-text")?.insertBefore(h("p", { class: "caption", "data-info": "anpassung-aktiv" }, t("hinweis.anpassungHinweis", { text: anp.text })), el.querySelector(".banner-aktionen"));
+    el.querySelector(".banner-text")?.append(soGehts);
+    if (nutzt) el.querySelector(".banner-text")?.append(h("p", { class: "caption", "data-info": "anpassung-aktiv" }, t("hinweis.anpassungHinweis", { text: anp.text })));
   }
   wurzel.append(el);
   return wurzel;

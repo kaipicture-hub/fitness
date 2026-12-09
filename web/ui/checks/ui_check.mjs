@@ -197,6 +197,9 @@ for (const theme of ["light", "dark"]) {
   const { ctx, page } = await kontext({ colorScheme: "light" });
   await page.goto(BASE);
   await page.waitForSelector("main.inhalt > *");
+  // WP10b: erster Start zeigt die Einrichtung; „Einrichtung später“ führt auf „Heute“
+  await page.getByRole("button", { name: "Einrichtung später" }).click();
+  await page.waitForSelector("[data-seite='heute']");
   ok("Start auf „Heute“", (await page.evaluate(() => location.hash)) === "#/heute" && (await page.locator("h1").textContent()) === "Heute");
   const tabs = page.getByRole("navigation", { name: "Hauptnavigation" }).getByRole("link");
   ok("4 Tabs in Navigation", (await tabs.count()) === 4, (await tabs.allTextContents()).join(","));

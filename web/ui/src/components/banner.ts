@@ -12,8 +12,8 @@ export interface BannerAktion {
 }
 
 /** Hinweis-Banner: Icon + Wort + Text (Farbe nie allein). „Vorsicht“ ist ein Hinweis, kein Fehler. */
-export function banner(o: { art: BannerArt; text: string; aktionen?: BannerAktion[] }): HTMLElement {
-  const text = h("div", { class: "banner-text" }, h("strong", { class: "banner-art" }, t(`banner.${o.art}`)), o.text);
+export function banner(o: { art: BannerArt; text: string; aktionen?: BannerAktion[]; /** eigenes Stufenwort statt des Standards der Art (z. B. „Stopp“) */ titel?: string }): HTMLElement {
+  const text = h("div", { class: "banner-text" }, h("strong", { class: "banner-art" }, o.titel ?? t(`banner.${o.art}`)), o.text);
   if (o.aktionen?.length) {
     text.append(
       h("div", { class: "banner-aktionen" }, ...o.aktionen.map((a) => button({ label: a.label, art: "sekundaer", onClick: a.onClick }))),
