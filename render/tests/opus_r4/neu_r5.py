@@ -1,10 +1,10 @@
-import sys, copy
 import os
-ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
-sys.path.insert(0, os.path.join(ROOT, 'render'))
+_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
+import sys, copy
+sys.path.insert(0, os.path.join(_ROOT,'render'))
 import pose3d as P
 from svgutil import load_json
-def pose(i): return load_json(os.path.join(ROOT, 'data', 'poses', f'{i}.json'))
+def pose(i): return load_json(os.path.join(_ROOT,'data','poses',f'{i}.json'))
 def run(name, d):
     e, w, _ = P.check(d, P.ex_meta_for(d['id'])); print(f'{name:45s}', 'GEFANGEN' if e else 'NICHT GEFANGEN', e[:2], w[:2])
 # 1) implizites Ersetzen ueber Keyframe-Rollen hinweg: rom-knie hat eigene spine-Norm nur an der Umkehr

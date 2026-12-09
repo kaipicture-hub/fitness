@@ -398,7 +398,8 @@ def check(data, meta=None):
     base_norms = [m for m in nm["pruefungen"]]
     if not any(m.get("ansicht") == 2 for m in base_norms if not m.get("_zusatz")):
         errs.append("Keine zentrale Norm in Ansicht 2 (Bildprojektion) - zweite Ansicht ungeprueft")
-    if not any(m["kf"] == "umkehr" for m in base_norms if not m.get("_zusatz")):
+    _iso_fam = _umkehr_typ(meta, data, load_normen())[0] == "isometrisch"   # Opus Pilot 08.12.: zentral (normen.json), nicht Posen-Flag
+    if not any(m["kf"] == "umkehr" or (data.get("isometric") and _iso_fam and m["kf"] == "alle") for m in base_norms if not m.get("_zusatz")):   # P7: isometrische Familien (umkehr_typ isometrisch) duerfen die Endstellung mit 'alle'-Normen pruefen
         errs.append("Keine zentrale Norm fuer die Umkehr-/Endstellung")
     run_norms(data, ex, base_norms, ex.base, "basis", views, errs, warns, lines)
     lying = 60 <= abs(ex.base.kfs[0]["params"]["trunk"]) <= 105   # Rumpf haengt nach unten (>105, z. B. Hyperextension unten): keine Liegeuebung
@@ -546,6 +547,93 @@ def _umkehr_typ(meta, data, nm_raw):
     return None, None
 
 
+P56_BAND_ENDEN = ("grip_", "ball_", "heel_", "ankle_", "shin_low_", "knee_", "thigh_")
+
+
+def _check_p56_props(ex, errs):
+    """Pilot P5/P6 (Requisiten ab_roller, band, trx, kabel_griffe, ergometer, crosstrainer): Geometrie-Regeln je Keyframe.
+    Haengende Teile enden an grip_*, Rad rollt auf dem Boden, Gurte/Arme bleiben gleich lang, Ballen liegt auf dem Kurbelkreis."""
+    for lbl, tr in ex.tracks():
+        lens = {}
+        for pr in tr.props:
+            t = pr["type"]
+            if t == "kabel_griffe" and not all(x.startswith("grip_") for x in str(pr.get("to", "grip_l+grip_r")).split("+")):
+                errs.append(f"[{lbl}] Kabel/Seil endet an '{pr.get('to')}' statt an grip_* (A1, kabel_griffe)")
+            if t == "band":
+                bad = [x for seg in pr["segmente"] for x in seg if isinstance(x, str) and not x.startswith(P56_BAND_ENDEN)]
+                if bad:
+                    errs.append(f"[{lbl}] Band haengt an '{bad[0]}' (nur grip_*, Fuss, Knoechel, Unterschenkel, Knie; A1, band)")
+        for k in tr.kfs:
+            S = tr.model.fk(k["params"])
+            for i, pr in enumerate(tr.props):
+                t = pr["type"]
+                if t == "ab_roller":
+                    gy = min(P.point(S, "grip_l")[1], P.point(S, "grip_r")[1]) - pr.get("r", 6.0)
+                    if abs(gy) > 2.0:
+                        errs.append(f"[{lbl}/{k['name']}] Rad des Ab-Rollers {'schwebt' if gy > 0 else 'steckt im Boden'} ({gy:+.1f} cm; "
+                                    f"Griffhoehe = Radradius, A1)")
+                elif t == "trx":
+                    for sg, g in ((1, "grip_l"), (-1, "grip_r")):
+                        a = (pr["anker"][0], pr["anker"][1] - 1, sg * 4)
+                        lens.setdefault((i, g), []).append((k["name"], math.dist(a, P.point(S, g))))
+                elif t == "crosstrainer":
+                    px, py = pr.get("pivot", [38, 125])
+                    hx, hy = pr.get("hinten", [-52, 22])
+                    for sg, g, b in ((1, "grip_l", "ball_l"), (-1, "grip_r", "ball_r")):
+                        lens.setdefault((i, g), []).append((k["name"], math.dist((px, py, sg * 17), P.point(S, g))))
+                        lens.setdefault((i, b), []).append((k["name"], math.dist((hx, hy, sg * 18), P.point(S, b))))
+                elif t == "ergometer":
+                    kx, ky = pr["kurbel"]
+                    for b in ("ball_l", "ball_r"):
+                        q = P.point(S, b)
+                        r = math.hypot(q[0] - kx, q[1] - ky)
+                        if abs(r - pr.get("kurbel_r", 17)) > 3.5:
+                            errs.append(f"[{lbl}/{k['name']}] Pedal {b} liegt {r:.0f} cm vom Tretlager statt auf dem Kurbelkreis "
+                                        f"({pr.get('kurbel_r', 17)} cm, A1 ergometer)")
+        for (i, nm_), vals in lens.items():
+            lo, hi = min(v for _, v in vals), max(v for _, v in vals)
+            if hi - lo > (6.0 if tr.props[i]["type"] == "trx" else 5.0):
+                errs.append(f"[{lbl}] {tr.props[i]['type']}: Laenge zu {nm_} schwankt {lo:.0f}..{hi:.0f} cm (starre Teile bleiben gleich lang, A1)")
+
+
+
+STARR_STANGE = ("bar", "langhantel", "trapbar")   # starre Stange: Griffabstand bleibt in jeder Spur gleich
+STARR_TOL = 2.0                                   # cm Spannweite je Spur
+FEHLER_PROPS_FREI = ("dumbbell", "kettlebell", "bar", "langhantel", "line", "cable", "band", "kabel_griffe")   # haengen am Koerper
+
+
+def _check_pilot_opus(data, meta, ex, nm_raw, errs):
+    """Opus Pilot P1-P7 (08.12.2026), Stopp-Regel: Klassen, die die Sichtpruefung fand und --check nicht meldete.
+    S1 starre Stange: Griffabstand grip_l-grip_r je Spur konstant (Haende rutschen nicht auf der Stange).
+    S2 Fehlerspur aendert ein Geraet: nur erlaubt, wenn der Fehler selbst ein Einstellungsfehler ist
+       (normen.json fehler.<id>.requisit_fehler = true, z. B. 'Bank zu steil').
+    S3 isometric:true in einer Familie mit dynamischem umkehr_typ (umgeht A5 und die Umkehr-Norm-Pflicht)."""
+    for lbl, tr in ex.tracks():
+        if any(pr["type"] in STARR_STANGE for pr in tr.props):
+            ds = [(k["name"], math.dist(P.point(tr.model.fk(k["params"]), "grip_l"), P.point(tr.model.fk(k["params"]), "grip_r")))
+                  for k in tr.kfs]
+            lo, hi = min(v for _, v in ds), max(v for _, v in ds)
+            if hi - lo > STARR_TOL:
+                errs.append(f"[{lbl}] Griffabstand an der starren Stange schwankt {lo:.0f}..{hi:.0f} cm "
+                            f"({', '.join(f'{n} {v:.0f}' for n, v in ds)}) - Haende rutschen auf der Stange (S1)")
+    fam = nm_raw.get("familien", {}).get(norm_familie(meta, data, nm_raw), {})
+    base_props = data.get("props", [])
+    for it in data.get("fehler", []):
+        if "props" not in it:
+            continue
+        geaendert = [p.get("type") for p in it["props"] if p not in base_props and p.get("type") not in FEHLER_PROPS_FREI]
+        geaendert += [p.get("type") for p in base_props if p not in it["props"] and p.get("type") not in FEHLER_PROPS_FREI]
+        entry = fam.get("fehler", {}).get(it["id"], {}) or nm_raw.get("muster", {}).get((meta or {}).get("muster"), {}).get("fehler", {}).get(it["id"], {})
+        if geaendert and not entry.get("requisit_fehler"):
+            errs.append(f"[fehler:{it['id']}] Fehlerspur veraendert das Geraet ({', '.join(sorted(set(geaendert)))}) - "
+                        f"ein Bewegungsfehler laesst das Geraet unveraendert; Einstellungsfehler brauchen "
+                        f"'requisit_fehler': true in normen.json (S2)")
+    ut = _umkehr_typ(meta, data, nm_raw)[0]
+    if data.get("isometric") and ut in ("exzentrisch", "konzentrisch"):
+        errs.append(f"Pose ist \"isometric\": true, Familie '{norm_familie(meta, data, nm_raw)}' ist aber dynamisch "
+                    f"(umkehr_typ {ut}) (S3/A5)")
+
+
 def check_r5(data, meta, ex, nm, views, errs, warns, lines):
     names = [k["name"] for k in data["keyframes"]]
     hands = data.get("hands", {})
@@ -569,6 +657,9 @@ def check_r5(data, meta, ex, nm, views, errs, warns, lines):
                     v = pr.get(k)
                     if isinstance(v, str) and not v.startswith(("grip_", "upper_back", "shoulder_top")):
                         errs.append(f"[{lbl}] Stange haengt an '{v}' statt an grip_* (A1)")
+
+    _check_p56_props(ex, errs)
+    _check_pilot_opus(data, meta, ex, nm_raw, errs)
 
     # ---- A1 Kontakte, A7 Bodenkontakt, Eindringen ---------------------------------------------------------
     for lbl, tr in ex.tracks():

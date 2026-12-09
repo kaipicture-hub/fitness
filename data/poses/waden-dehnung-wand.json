@@ -1,0 +1,359 @@
+{
+  "id": "waden-dehnung-wand",
+  "version": 2,
+  "mirror": false,
+  "asymmetrisch": true,
+  "isometric": true,
+  "views": [
+    {
+      "id": "seite",
+      "cam": "side",
+      "yaw": 12,
+      "titel": "Seite"
+    },
+    {
+      "id": "front",
+      "cam": "front",
+      "pitch": 6,
+      "titel": "Front"
+    }
+  ],
+  "props": [
+    {
+      "type": "floor",
+      "cx": 0,
+      "w": 230,
+      "d": 140
+    },
+    {
+      "type": "wand_tuerrahmen",
+      "x": 70.0,
+      "variante": "wand",
+      "zb": 60
+    }
+  ],
+  "keyframes": [
+    {
+      "name": "halten",
+      "pose": {
+        "root": [
+          -8.0,
+          88
+        ],
+        "trunk": 20,
+        "hip_l": 50,
+        "knee_l": 42,
+        "ankle_l": 18,
+        "hip_r": -8,
+        "knee_r": 2,
+        "ankle_r": 18,
+        "hip_abd_l": 2,
+        "hip_abd_r": 2,
+        "neck": 0,
+        "spine": 0,
+        "shoulder_l": 100,
+        "shoulder_r": 100,
+        "shoulder_plane_l": 20,
+        "shoulder_plane_r": 20,
+        "elbow_l": 15,
+        "elbow_r": 15,
+        "wrist_l": 0,
+        "wrist_r": 0
+      },
+      "fix": [
+        {
+          "point": "grip_l",
+          "at": [
+            70.0,
+            125.0,
+            17
+          ]
+        },
+        {
+          "point": "grip_r",
+          "at": [
+            70.0,
+            125.0,
+            -17
+          ]
+        },
+        {
+          "point": "heel_l",
+          "at": [
+            22.0,
+            0,
+            12
+          ]
+        },
+        {
+          "point": "ball_l",
+          "on": "floor"
+        },
+        {
+          "point": "heel_r",
+          "at": [
+            -42.0,
+            0,
+            -12
+          ]
+        },
+        {
+          "point": "ball_r",
+          "on": "floor"
+        }
+      ],
+      "free": [
+        "root",
+        "trunk",
+        "neck",
+        "leg",
+        "arm"
+      ],
+      "hold": 1.0
+    },
+    {
+      "name": "halten2",
+      "pose": {
+        "root": [
+          -8.0,
+          88
+        ],
+        "trunk": 20,
+        "hip_l": 50,
+        "knee_l": 42,
+        "ankle_l": 18,
+        "hip_r": -8,
+        "knee_r": 2,
+        "ankle_r": 18,
+        "hip_abd_l": 2,
+        "hip_abd_r": 2,
+        "neck": 0,
+        "spine": 0,
+        "shoulder_l": 100,
+        "shoulder_r": 100,
+        "shoulder_plane_l": 20,
+        "shoulder_plane_r": 20,
+        "elbow_l": 15,
+        "elbow_r": 15,
+        "wrist_l": 0,
+        "wrist_r": 0
+      },
+      "fix": [
+        {
+          "point": "grip_l",
+          "at": [
+            70.0,
+            125.0,
+            17
+          ]
+        },
+        {
+          "point": "grip_r",
+          "at": [
+            70.0,
+            125.0,
+            -17
+          ]
+        },
+        {
+          "point": "heel_l",
+          "at": [
+            22.0,
+            0,
+            12
+          ]
+        },
+        {
+          "point": "ball_l",
+          "on": "floor"
+        },
+        {
+          "point": "heel_r",
+          "at": [
+            -42.0,
+            0,
+            -12
+          ]
+        },
+        {
+          "point": "ball_r",
+          "on": "floor"
+        }
+      ],
+      "free": [
+        "root",
+        "trunk",
+        "neck",
+        "leg",
+        "arm"
+      ],
+      "hold": 1.0
+    }
+  ],
+  "tempo": [
+    {
+      "dauer": 0,
+      "typ": "halten"
+    },
+    {
+      "dauer": 0,
+      "typ": "halten"
+    }
+  ],
+  "end_keyframe": "halten",
+  "phasen": {
+    "halten": {
+      "titel": "Halten",
+      "sr": "Hände an der Wand, hinteres Bein gestreckt, Ferse am Boden, vorderes Knie gebeugt."
+    },
+    "halten2": {
+      "titel": "Halten",
+      "sr": "Position halten, ruhig atmen."
+    }
+  },
+  "cues": [
+    {
+      "phase": "halten",
+      "offset": 0,
+      "text": "Ferse bleibt unten.",
+      "wdh": "erste"
+    }
+  ],
+  "pfeile": [],
+  "fehler": [
+    {
+      "id": "ferse-hebt",
+      "titel": "Ferse hebt ab",
+      "text": "Die hintere Ferse bleibt am Boden.",
+      "marker": {
+        "point": "heel_r",
+        "r": 11,
+        "views": [
+          "seite"
+        ],
+        "kf": [
+          "halten",
+          "halten2"
+        ]
+      },
+      "keyframes": {
+        "halten": {
+          "fix": [
+            {
+              "point": "grip_l",
+              "at": [
+                70.0,
+                125.0,
+                17
+              ]
+            },
+            {
+              "point": "grip_r",
+              "at": [
+                70.0,
+                125.0,
+                -17
+              ]
+            },
+            {
+              "point": "heel_l",
+              "at": [
+                22.0,
+                0,
+                12
+              ]
+            },
+            {
+              "point": "ball_l",
+              "on": "floor"
+            },
+            {
+              "point": "ball_r",
+              "at": [
+                -18.0,
+                0.6,
+                -12
+              ]
+            }
+          ],
+          "pose": {
+            "ankle_r": -50,
+            "hip_rot_r": 0
+          }
+        },
+        "halten2": {
+          "fix": [
+            {
+              "point": "grip_l",
+              "at": [
+                70.0,
+                125.0,
+                17
+              ]
+            },
+            {
+              "point": "grip_r",
+              "at": [
+                70.0,
+                125.0,
+                -17
+              ]
+            },
+            {
+              "point": "heel_l",
+              "at": [
+                22.0,
+                0,
+                12
+              ]
+            },
+            {
+              "point": "ball_l",
+              "on": "floor"
+            },
+            {
+              "point": "ball_r",
+              "at": [
+                -18.0,
+                0.6,
+                -12
+              ]
+            }
+          ],
+          "pose": {
+            "ankle_r": -50,
+            "hip_rot_r": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "fuss-aussen",
+      "titel": "Fuß dreht nach außen",
+      "text": "Hinterer Fuß zeigt gerade nach vorn.",
+      "marker": {
+        "point": "toe_r",
+        "r": 11,
+        "views": [
+          "front"
+        ],
+        "kf": [
+          "halten",
+          "halten2"
+        ]
+      },
+      "keyframes": {
+        "halten": {
+          "pose": {
+            "hip_rot_r": -28
+          }
+        },
+        "halten2": {
+          "pose": {
+            "hip_rot_r": -28
+          }
+        }
+      }
+    }
+  ]
+}

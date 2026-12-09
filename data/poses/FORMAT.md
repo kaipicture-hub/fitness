@@ -13,6 +13,7 @@ python3 render/pose3d.py data/poses/<id>.json --report           # Winkel + Punk
 python3 render/pose3d.py --points                                # alle Punktnamen
 python3 render/tools/preview3d.py <id> -o /tmp/x.png --kf        # beide Ansichten je Keyframe (echter JS-Renderer)
 python3 render/pose3d.py --compile-all                           # -> data/poses_kompiliert/*.json + render/runtime/assets.json
+python3 render/pose3d.py --compile <id> [<id> …]                 # nur abgenommene Posen (bricht bei --check-Fehlern ab; §8 Batch-Ablauf)
 python3 render/build_demo_v3.py                                  # Demo + GIF-Seite in out/review/anim_v5/
 ```
 Muskeln stehen nicht in der Posen-Datei. Quelle ist `data/muscles.json`, ersatzweise `muscles_hint` aus `exercises.json`.
@@ -204,6 +205,14 @@ Fehlende Fehler-/Anpassungsnormen melden.
 
 `umkehr_typ` und `ersetzt` stehen in `normen.json` (freigegeben Opus 2026-12-04). Familien mit `umkehr_typ: "isometrisch"` verlangen
 `"isometric": true` in der Pose (sonst Fehler A5). Außerdem prüft `--check` das Schema (`pose.schema.json`).
+
+**Pilot P1–P7 (Opus 08.12.2026), Fehler:**
+| Klasse | Prüfung |
+|---|---|
+| S1 starre Stange | `langhantel`/`bar`/`trapbar`: Abstand grip_l–grip_r schwankt je Spur höchstens 2 cm (Hände rutschen nicht) |
+| S2 Gerät in Fehlerspur | Fehlerspur mit eigenen `props`, die ein Gerät ändern (nicht Hantel/Kabel/Band/Linie): nur mit `"requisit_fehler": true` am Fehler in normen.json (Einstellungsfehler wie „Bank zu steil“) |
+| S3 isometric-Flag | `"isometric": true` in einer Familie mit umkehr_typ exzentrisch/konzentrisch. Die Umkehr-Norm-Pflicht erfüllen `alle`-Normen nur bei umkehr_typ `isometrisch` (zentral) |
+| Muster ziehen-vertikal | Norm `ellbogen-unter-griff`: Griff ≥ 5 cm über dem Ellbogen (Last hängt am Griff; anderer IK-Zweig = Fehler) |
 
 **Startbedingungen V1/V2 (Runde 6):**
 - V1: Eine Anpassung ersetzt eine Basisnorm implizit (eigene Norm gleicher Messung) **nur an den Keyframes, die ihre eigene Norm abdeckt**. An allen übrigen Keyframes bleibt die Basisnorm aktiv (z. B. `spine@alle` im Stand, wenn die Anpassung nur an der Umkehr eine eigene `spine`-Norm hat).

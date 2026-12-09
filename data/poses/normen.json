@@ -41,6 +41,16 @@
      "max": 10,
      "gelenk": "neck",
      "id": "kopf"
+    },
+    {
+     "id": "ellbogen-unter-griff",
+     "kf": "alle",
+     "messung": "dy",
+     "punkt": "grip_l",
+     "bezug": "elbow_l",
+     "min": 5,
+     "text": "Unterarm hängt unter dem Griff (Griff ≥ 5 cm über dem Ellbogen)",
+     "kommentar": "Opus 2026-12-08 (Stopp-Regel, Pilot): klimmzug/klimmzug-assist oben mit Ellbogen 11-17 cm ÜBER dem Griff (IK-Zweig, Oberarm über Kopf) - bild_segment_vertikal ist vorzeichenlos und hat es nicht erkannt. Last hängt am Griff: Ellbogen liegt immer darunter. latzug-breit 12/30 cm."
     }
    ]
   },
@@ -1880,20 +1890,20 @@
     {
      "kf": "umkehr",
      "messung": "punkt_y",
-     "text": "Ellbogen etwa auf Bankhöhe (cm)",
-     "min": 44,
+     "text": "Ellbogen auf bis knapp unter Bankhöhe (cm)",
+     "min": 36,
      "max": 49,
      "punkt": "elbow_l",
-     "kommentar": "geerbt aus Familie bankdruecken (freigegeben)"
+     "kommentar": "geerbt aus Familie bankdruecken (freigegeben) | Opus 2026-12-08: Eichung 44..49 -> 36..49 (Ist 37,7 an lh-bankdruecken: Stange auf der Brust + Unterarm senkrecht legt den Ellbogen 5 cm unter die Bank (FK: Griff 70,1 - Unterarm/Hand 32,4); Kurzhantel-Wert nicht übertragbar)"
     },
     {
      "kf": "umkehr",
      "messung": "segment_horizontal",
-     "text": "Oberarm 5–18° unter der Waagerechten",
-     "min": -18,
+     "text": "Oberarm 5–25° unter der Waagerechten",
+     "min": -25,
      "max": -5,
      "segment": "uarm_l",
-     "kommentar": "geerbt aus Familie bankdruecken (freigegeben)"
+     "kommentar": "geerbt aus Familie bankdruecken (freigegeben) | Opus 2026-12-08: Eichung -18..-5 -> -25..-5 (Ist -22,7; Folge der Ellbogenhöhe)"
     },
     {
      "kf": "umkehr",
@@ -1954,13 +1964,13 @@
     },
     {
      "kf": "umkehr",
-     "messung": "abstand",
-     "text": "Stange berührt die Brust (cm Abstand Handmitte-Brustfläche)",
+     "messung": "dy",
+     "text": "Stange berührt die Brust (cm Handmitte über Brustmitte)",
      "min": 1,
      "max": 9,
      "punkt": "grip_l",
      "bezug": "chest_mid",
-     "kommentar": "Stange darf die Brust berühren (Handmitte = Stangenmitte, Radius 1,4). Hantelmitte statt 9-16 wie bei Kurzhanteln."
+     "kommentar": "Stange darf die Brust berühren (Handmitte = Stangenmitte, Radius 1,4). Hantelmitte statt 9-16 wie bei Kurzhanteln. | Opus 2026-12-08: Messfehler: abstand (3D) enthielt die halbe Griffbreite in z (~36 cm) und war unerreichbar -> dy (wie Familie bankdruecken). Ist 3,6"
     }
    ],
    "fehler": {
@@ -2061,22 +2071,22 @@
      "pruefungen": [
       {
        "kf": "umkehr",
-       "messung": "abstand",
+       "messung": "dy",
        "text": "Stange 9-18 cm über der Brust (Board)",
        "min": 9,
        "max": 18,
        "punkt": "grip_l",
        "bezug": "chest_mid",
-       "kommentar": "Board/Handtuch 5-8 cm + Basis-Abstand."
+       "kommentar": "Board/Handtuch 5-8 cm + Basis-Abstand. | Opus 2026-12-08: abstand -> dy (wie Basis; Ist 11,6)"
       },
       {
        "kf": "umkehr",
        "messung": "punkt_y",
-       "text": "Ellbogen 49-56 cm (über Bankhöhe)",
-       "min": 49,
+       "text": "Ellbogen 44-56 cm (über Bankhöhe)",
+       "min": 44,
        "max": 56,
        "punkt": "elbow_l",
-       "kommentar": "Ellbogen bleibt über der Bank (Basis 44-49)."
+       "kommentar": "Ellbogen bleibt über der Bank (Basis 44-49). | Opus 2026-12-08: Eichung 49..56 -> 44..56 (Ist 46,0: Board 8 cm hebt den Ellbogen über die Bank 43, Basis jetzt 36..49)"
       },
       {
        "kf": "umkehr",
@@ -2089,7 +2099,7 @@
       }
      ],
      "ersetzt": [
-      "abstand@umkehr:grip_l|chest_mid",
+      "dy@umkehr:grip_l|chest_mid",
       "punkt_y@umkehr:elbow_l",
       "segment_horizontal@umkehr:uarm_l"
      ],
@@ -2135,12 +2145,23 @@
        "min": -35,
        "max": -5,
        "kommentar": "Opus: Lehne 30°: der Oberarm fällt mit der Lehne ab (FK: -20..-35)."
+      },
+      {
+       "kf": "umkehr",
+       "messung": "dy",
+       "text": "Stange auf der oberen Brust (Schräge: Landepunkt über Brustmitte, cm)",
+       "min": 5,
+       "max": 13,
+       "punkt": "grip_l",
+       "bezug": "chest_mid",
+       "kommentar": "Opus 2026-12-08: Ersatznorm für dy@umkehr:grip_l|chest_mid. Auf der 30°-Lehne liegt die obere Brust 8-10 cm über chest_mid; Ist 11,3 an lh-bankdruecken (Stange berührt die obere Brust, Sicht)"
       }
      ],
      "ersetzt": [
       "punkt_y@umkehr:elbow_l",
       "dx@umkehr:grip_l|sternum_low",
-      "segment_horizontal@umkehr:uarm_l"
+      "segment_horizontal@umkehr:uarm_l",
+      "dy@umkehr:grip_l|chest_mid"
      ],
      "kommentar": "Schrägbank ändert die Referenzhöhen; Ersatznormen messen relativ zum Körper."
     }
@@ -2190,7 +2211,7 @@
     ],
     "ease": null
    },
-   "_status": "freigegeben Opus 2026-12-07"
+   "_status": "freigegeben Opus 2026-12-07; geeicht Opus 2026-12-08 an lh-bankdruecken (Normen; Pose NACHBESSERN wegen Fehlerspur)"
   },
   "bankdruecken-eng": {
    "pruefungen": [
@@ -2570,7 +2591,8 @@
        "segment": "torso_lo",
        "kommentar": "Basis ~60° gegen die Senkrechte (=30° Bank)."
       }
-     ]
+     ],
+     "requisit_fehler": true
     },
     "stange-zum-hals": {
      "titel": "Stange/Hanteln sinken zum Hals",
@@ -2653,7 +2675,7 @@
     ],
     "ease": null
    },
-   "_status": "vorläufig – Eichung an erster Pose (Opus 2026-12-07)"
+   "_status": "freigegeben Opus 2026-12-08 (geeicht an kh-schraegbankdruecken; lh-schraegbankdruecken braucht eigene Eichpose (Gerät Langhantel))"
   },
   "brustpresse": {
    "pruefungen": [
@@ -2851,7 +2873,7 @@
     ],
     "ease": null
    },
-   "_status": "vorläufig – Eichung an erster Pose (Opus 2026-12-07)"
+   "_status": "freigegeben Opus 2026-12-08 (geeicht an brustpresse-maschine)"
   },
   "fliegende-kh": {
    "pruefungen": [
@@ -3658,7 +3680,7 @@
     ],
     "ease": null
    },
-   "_status": "vorläufig – Eichung an erster Pose (Opus 2026-12-07)"
+   "_status": "freigegeben Opus 2026-12-08 (geeicht an dips-brust)"
   },
   "bankdips": {
    "pruefungen": [
@@ -4214,6 +4236,17 @@
      "max": 15,
      "ansicht": 2,
      "kommentar": "Frontansicht."
+    },
+    {
+     "id": "hanteln-ueber-schultern-front",
+     "kf": "start",
+     "messung": "dz",
+     "punkt": "grip_l",
+     "bezug": "shoulder_l",
+     "min": -2,
+     "max": 16,
+     "text": "Oben: Hanteln über den Schultern, kein V (cm seitlich des Schultergelenks)",
+     "kommentar": "Opus 2026-12-08 (Stopp-Regel, Pilot): kh-schulterdruecken oben stand 31 cm seitlich (Griffabstand 97 cm, V-Form) - von keiner Norm erfasst. FK: Elevation 165-170° in Ebene 55-65 -> dz 6-12."
     }
    ],
    "fehler": {
@@ -4324,11 +4357,11 @@
       {
        "kf": "alle",
        "messung": "gelenk",
-       "text": "Ellbogenebene 35-54° (Schulterblattebene)",
+       "text": "Ellbogenebene 20-38° (Ellbogen vor dem Körper, neutraler Griff)",
        "min": 20,
        "max": 38,
        "gelenk": "shoulder_plane_l",
-       "kommentar": "Basis 55-85. | Opus 2026-12-07: 35..54 -> 20..38 (Basis jetzt 40–75; Anpassung bleibt disjunkt)"
+       "kommentar": "Basis 55-85. | Opus 2026-12-07: 35..54 -> 20..38 (Basis jetzt 40–75; Anpassung bleibt disjunkt) | Opus 2026-12-08: Text an min/max angeglichen (Werte 20..38 gelten, Text war veraltet)"
       },
       {
        "kf": "start",
@@ -6496,7 +6529,7 @@
     ],
     "ease": null
    },
-   "_status": "vorläufig – Eichung an erster Pose (Opus 2026-12-07)"
+   "_status": "freigegeben Opus 2026-12-08 (geeicht an ruder-maschine)"
   },
   "rudern-band": {
    "pruefungen": [
@@ -8883,7 +8916,7 @@
     ],
     "ease": null
    },
-   "_status": "vorläufig – Eichung an erster Pose (Opus 2026-12-07)"
+   "_status": "vorläufig – Eichung an erster Pose (Opus 2026-12-07); Eichpose sz-scottcurl NACHBESSERN (Opus 2026-12-08: Griffabstand 55->36 cm, S1)"
   },
   "trizepsdruecken": {
    "pruefungen": [
@@ -9726,7 +9759,7 @@
     "ease": null
    },
    "umkehr_typ": "isometrisch",
-   "_status": "vorläufig – Eichung an erster Pose (Opus 2026-12-07)"
+   "_status": "freigegeben Opus 2026-12-08 (geeicht an dead-hang)"
   },
   "seitstuetz": {
    "pruefungen": [
@@ -13944,11 +13977,11 @@
     {
      "kf": "umkehr",
      "messung": "gelenk",
-     "text": "Unten Hüfte 80-125° gebeugt",
-     "min": 80,
-     "max": 125,
+     "text": "Unten Hüfte 40-80° gebeugt (Rücken am Schlitten)",
+     "min": 40,
+     "max": 80,
      "gelenk": "hip_l",
-     "kommentar": "Hüfte folgt."
+     "kommentar": "Hüfte folgt. | Opus 2026-12-08: Normkorrektur (FK, keine Eichung) 80..125 -> 40..80: Rücken liegt auf dem Schlitten (trunk -45..-35), Hüftbeugung = 90 + trunk + Oberschenkelwinkel; Oberschenkel -5..+30° über der Waagerechten -> 40-80 (Kniebeuge-Wert nicht übertragbar). FK-Probe: trunk -40, Knie 100, Oberschenkel +5° -> Hüfte 55, Sprunggelenk 5 + Plattenneigung"
     },
     {
      "kf": "alle",
@@ -14108,11 +14141,11 @@
       {
        "kf": "umkehr",
        "messung": "gelenk",
-       "text": "Hüfte 70-100°",
-       "min": 70,
-       "max": 100,
+       "text": "Hüfte 35-70°",
+       "min": 35,
+       "max": 70,
        "gelenk": "hip_l",
-       "kommentar": "Folge."
+       "kommentar": "Folge. | Opus 2026-12-08: Normkorrektur (FK) 70..100 -> 35..70 (Knie 90 bei gleicher Fußstellung: Hüfte ~50)"
       }
      ],
      "ersetzt": [
@@ -14153,7 +14186,8 @@
      "Neue Maschine (hackmaschine): Lehnenwinkel/Plattformwinkel in den ersten 3 Posen eichen; Norm 'trunk -55..-25' abhängig vom Gerät.",
      "Beinpresse-ähnlich: Marker (Knie) von der Plattform nicht verdecken."
     ],
-    "ease": null
+    "ease": null,
+    "rig_vorgabe_opus": "Opus 2026-12-08: Lehne winkel 50 (trunk -40), Fußplatte tilt 15-20 (nicht 50), Füße weit vorn: Sprunggelenk unten ca. 39 cm vor und 39 cm unter der Hüfte (Schlittenweg ~30 cm). Für Platte p [12, 6]: pivot ca. [-13, 22] statt [8, 22]. Hüfte unten ~55, Knie 100, Sprunggelenk ~20-25."
    },
    "_status": "vorläufig – Eichung an erster Pose (Opus 2026-12-07)"
   },
@@ -24347,7 +24381,7 @@
      "zeigt": "Seite: Ferse zum Gesäß, Knie nebeneinander.",
      "pitch1": 0
     },
-    "startkonvention": "Isometrisch. Standbein rechts (Hand an Wand/Stuhl), linker Fuß wird zum Gesäß gezogen (Hand greift Knöchel).",
+    "startkonvention": "Isometrisch. Standbein rechts (freie Hand balanciert oder an Wand/Stuhl; Opus 2026-12-08), linker Fuß wird zum Gesäß gezogen (Hand greift Knöchel).",
     "requisiten": [
      {
       "typ": "floor",
@@ -24371,7 +24405,7 @@
     "ease": null
    },
    "umkehr_typ": "isometrisch",
-   "_status": "vorläufig – Eichung an erster Pose (Opus 2026-12-07)"
+   "_status": "freigegeben Opus 2026-12-08 (geeicht an quadrizeps-dehnung-stehend)"
   },
   "beinbeuger-dehnung": {
    "pruefungen": [

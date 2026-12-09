@@ -1,0 +1,259 @@
+{
+  "id": "sz-scottcurl",
+  "version": 2,
+  "views": [
+    {
+      "id": "seite",
+      "cam": "side",
+      "yaw": 12,
+      "titel": "Seite"
+    },
+    {
+      "id": "front",
+      "cam": "front",
+      "pitch": 6,
+      "titel": "Front"
+    }
+  ],
+  "props": [
+    {
+      "type": "floor",
+      "cx": 0,
+      "w": 230,
+      "d": 140
+    },
+    {
+      "type": "scottbank",
+      "pad_top": [
+        8.0,
+        92.0
+      ],
+      "winkel": 45,
+      "laenge": 40,
+      "sitz": [
+        -14.0,
+        46.0
+      ],
+      "w": 52,
+      "bias": -14
+    },
+    {
+      "type": "langhantel",
+      "from": "grip_l",
+      "to": "grip_r",
+      "scheiben": 0,
+      "extend": 8
+    }
+  ],
+  "keyframes": [
+    {
+      "name": "unten",
+      "pose": {
+        "root": [
+          -8.0,
+          50.0
+        ],
+        "trunk": 4,
+        "hip_l": 88,
+        "knee_l": 95,
+        "ankle_l": 0,
+        "neck": 4,
+        "spine": 0,
+        "shoulder_l": 45,
+        "shoulder_plane_l": 4,
+        "elbow_l": 14,
+        "wrist_l": 0
+      },
+      "fix": [
+        {
+          "point": "seat",
+          "on": {
+            "y": 46.0
+          }
+        },
+        {
+          "point": "heel_l",
+          "on": "floor"
+        },
+        {
+          "point": "ball_l",
+          "on": "floor"
+        },
+        {
+          "point": "elbow_tip_l",
+          "on": [
+            [
+              8.0,
+              93.4
+            ],
+            [
+              36.2842712474619,
+              65.1157287525381
+            ]
+          ]
+        }
+      ],
+      "free": [
+        "root",
+        "trunk",
+        "leg",
+        "arm"
+      ],
+      "hold": 0.3
+    },
+    {
+      "name": "oben",
+      "pose": {
+        "elbow_l": 135,
+        "wrist_l": 0
+      },
+      "fix": [
+        {
+          "point": "seat",
+          "at": "keep"
+        },
+        {
+          "point": "heel_l",
+          "at": "keep"
+        },
+        {
+          "point": "ball_l",
+          "at": "keep"
+        },
+        {
+          "point": "elbow_tip_l",
+          "on": [
+            [
+              8.0,
+              93.4
+            ],
+            [
+              36.2842712474619,
+              65.1157287525381
+            ]
+          ]
+        }
+      ],
+      "free": [
+        "root",
+        "trunk",
+        "leg",
+        "arm"
+      ],
+      "hold": 0.3
+    }
+  ],
+  "tempo": [
+    {
+      "dauer": 1.0,
+      "typ": "konzentrisch"
+    },
+    {
+      "dauer": 2.2,
+      "typ": "exzentrisch"
+    }
+  ],
+  "end_keyframe": "oben",
+  "phasen": {
+    "unten": {
+      "titel": "Unten",
+      "sr": "Oberarme liegen auf dem Polster, Arme fast gestreckt, Rücken aufrecht."
+    },
+    "oben": {
+      "titel": "Oben",
+      "sr": "Ellbogen gebeugt, Oberarme bleiben auf dem Polster, Handgelenke gerade."
+    }
+  },
+  "cues": [
+    {
+      "phase": "unten",
+      "offset": 0,
+      "text": "Oberarme aufs Polster.",
+      "wdh": "erste"
+    },
+    {
+      "phase": "oben",
+      "offset": -0.3,
+      "text": "Ellbogen bleiben unten.",
+      "wdh": "erste"
+    }
+  ],
+  "pfeile": [
+    {
+      "point": "grip_l",
+      "von": "unten",
+      "nach": "oben",
+      "offset": [
+        8,
+        0,
+        0
+      ],
+      "views": [
+        "seite"
+      ]
+    }
+  ],
+  "fehler": [
+    {
+      "id": "oberarme-heben-ab",
+      "titel": "Oberarme heben ab",
+      "text": "Die Oberarme bleiben ganz auf dem Polster, kein Hochziehen der Ellbogen.",
+      "marker": {
+        "point": "elbow_l",
+        "r": 12,
+        "views": [
+          "seite"
+        ],
+        "kf": [
+          "oben"
+        ]
+      },
+      "keyframes": {
+        "oben": {
+          "pose": {
+            "shoulder_l": 85,
+            "elbow_l": 125
+          },
+          "fix": [
+            {
+              "point": "seat",
+              "at": "keep"
+            },
+            {
+              "point": "heel_l",
+              "at": "keep"
+            }
+          ],
+          "free": [
+            "root",
+            "trunk",
+            "leg",
+            "arm"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ellbogen-schlaegt",
+      "titel": "Ellbogen schlagen durch",
+      "text": "Unten nicht ins Durchstrecken fallen lassen.",
+      "marker": {
+        "point": "elbow_l",
+        "r": 12,
+        "views": [
+          "seite"
+        ],
+        "kf": [
+          "unten"
+        ]
+      },
+      "keyframes": {
+        "unten": {
+          "pose": {
+            "elbow_l": 0
+          }
+        }
+      }
+    }
+  ]
+}

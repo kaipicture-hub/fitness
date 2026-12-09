@@ -1,0 +1,519 @@
+{
+  "id": "miniband-seitgehen",
+  "version": 2,
+  "mirror": false,
+  "asymmetrisch": true,
+  "views": [
+    {
+      "id": "front",
+      "cam": "front",
+      "pitch": 6,
+      "titel": "Front"
+    },
+    {
+      "id": "seite",
+      "cam": "side",
+      "pitch": 6,
+      "titel": "Seite"
+    }
+  ],
+  "props": [
+    {
+      "type": "floor",
+      "cx": 0,
+      "w": 200,
+      "d": 120
+    },
+    {
+      "type": "band",
+      "segmente": [
+        [
+          "ankle_l",
+          "ankle_r"
+        ]
+      ],
+      "w": 3.4
+    }
+  ],
+  "keyframes": [
+    {
+      "name": "start",
+      "pose": {
+        "root": [
+          0,
+          80,
+          0
+        ],
+        "trunk": 16,
+        "neck": 0,
+        "spine": 0,
+        "ankle_l": 12,
+        "ankle_r": 12,
+        "hip_l": 40,
+        "hip_abd_l": 4,
+        "knee_l": 38,
+        "hip_rot_l": 0,
+        "hip_r": 40,
+        "hip_abd_r": 4,
+        "knee_r": 38,
+        "hip_rot_r": 0,
+        "shoulder_l": 25,
+        "shoulder_r": 25,
+        "elbow_l": 70,
+        "elbow_r": 70,
+        "shoulder_plane_l": 20,
+        "shoulder_plane_r": 20
+      },
+      "fix": [
+        {
+          "point": "heel_r",
+          "at": [
+            6,
+            0,
+            -12
+          ]
+        },
+        {
+          "point": "ball_r",
+          "at": [
+            20.4,
+            0,
+            -12
+          ]
+        },
+        {
+          "point": "heel_l",
+          "at": [
+            6,
+            0,
+            12
+          ]
+        },
+        {
+          "point": "ball_l",
+          "at": [
+            null,
+            0,
+            12
+          ]
+        }
+      ],
+      "free": [
+        "root3",
+        "leg",
+        "trunk"
+      ],
+      "hold": 0.3
+    },
+    {
+      "name": "heben",
+      "pose": {
+        "root": [
+          0,
+          80,
+          14
+        ],
+        "trunk": 16,
+        "neck": 0,
+        "spine": 0,
+        "ankle_l": 12,
+        "ankle_r": 12,
+        "hip_l": 40,
+        "hip_abd_l": 12,
+        "knee_l": 38,
+        "hip_rot_l": 0,
+        "hip_r": 40,
+        "hip_abd_r": 12,
+        "knee_r": 38,
+        "hip_rot_r": 0,
+        "shoulder_l": 25,
+        "shoulder_r": 25,
+        "elbow_l": 70,
+        "elbow_r": 70,
+        "shoulder_plane_l": 20,
+        "shoulder_plane_r": 20
+      },
+      "fix": [
+        {
+          "point": "heel_r",
+          "at": [
+            6,
+            0,
+            -12
+          ]
+        },
+        {
+          "point": "ball_r",
+          "at": [
+            20.4,
+            0,
+            -12
+          ]
+        },
+        {
+          "point": "ankle_l",
+          "at": [
+            9,
+            15,
+            28
+          ]
+        }
+      ],
+      "free": [
+        "root3",
+        "leg",
+        "trunk"
+      ],
+      "hold": 0.0
+    },
+    {
+      "name": "umkehr",
+      "pose": {
+        "root": [
+          0,
+          80,
+          27
+        ],
+        "trunk": 16,
+        "neck": 0,
+        "spine": 0,
+        "ankle_l": 12,
+        "ankle_r": 12,
+        "hip_l": 40,
+        "hip_abd_l": 8,
+        "knee_l": 38,
+        "hip_rot_l": 0,
+        "hip_r": 40,
+        "hip_abd_r": 22,
+        "knee_r": 38,
+        "hip_rot_r": 0,
+        "shoulder_l": 25,
+        "shoulder_r": 25,
+        "elbow_l": 70,
+        "elbow_r": 70,
+        "shoulder_plane_l": 20,
+        "shoulder_plane_r": 20
+      },
+      "fix": [
+        {
+          "point": "heel_r",
+          "at": [
+            6,
+            0,
+            -12
+          ]
+        },
+        {
+          "point": "ball_r",
+          "at": [
+            20.4,
+            0,
+            -12
+          ]
+        },
+        {
+          "point": "heel_l",
+          "at": [
+            6,
+            0,
+            43
+          ]
+        },
+        {
+          "point": "ball_l",
+          "at": [
+            null,
+            0,
+            43
+          ]
+        },
+        {
+          "point": "root",
+          "at": [
+            null,
+            null,
+            27
+          ]
+        }
+      ],
+      "free": [
+        "root3",
+        "leg",
+        "trunk"
+      ],
+      "hold": 0.5
+    },
+    {
+      "name": "rueck",
+      "pose": {
+        "root": [
+          0,
+          80,
+          14
+        ],
+        "trunk": 16,
+        "neck": 0,
+        "spine": 0,
+        "ankle_l": 12,
+        "ankle_r": 12,
+        "hip_l": 40,
+        "hip_abd_l": 12,
+        "knee_l": 38,
+        "hip_rot_l": 0,
+        "hip_r": 40,
+        "hip_abd_r": 12,
+        "knee_r": 38,
+        "hip_rot_r": 0,
+        "shoulder_l": 25,
+        "shoulder_r": 25,
+        "elbow_l": 70,
+        "elbow_r": 70,
+        "shoulder_plane_l": 20,
+        "shoulder_plane_r": 20
+      },
+      "fix": [
+        {
+          "point": "heel_r",
+          "at": [
+            6,
+            0,
+            -12
+          ]
+        },
+        {
+          "point": "ball_r",
+          "at": [
+            20.4,
+            0,
+            -12
+          ]
+        },
+        {
+          "point": "ankle_l",
+          "at": [
+            9,
+            15,
+            28
+          ]
+        }
+      ],
+      "free": [
+        "root3",
+        "leg",
+        "trunk"
+      ],
+      "hold": 0.0
+    }
+  ],
+  "tempo": [
+    {
+      "dauer": 0.6,
+      "typ": "konzentrisch"
+    },
+    {
+      "dauer": 0.6,
+      "typ": "konzentrisch"
+    },
+    {
+      "dauer": 0.8,
+      "typ": "exzentrisch"
+    },
+    {
+      "dauer": 0.8,
+      "typ": "exzentrisch"
+    }
+  ],
+  "end_keyframe": "umkehr",
+  "phasen": {
+    "heben": {
+      "titel": "Heben",
+      "sr": "Linker Fuß hebt ab und geht seitlich, das Band spannt."
+    },
+    "rueck": {
+      "titel": "Zurück",
+      "sr": "Linker Fuß kehrt kontrolliert zurück."
+    },
+    "start": {
+      "titel": "Start",
+      "sr": "Hüftbreiter Stand, Halbkniebeuge, Band um die Knöchel gespannt, Oberkörper leicht vorgeneigt."
+    },
+    "umkehr": {
+      "titel": "Schritt",
+      "sr": "Linker Fuß seitlich gesetzt, Band bleibt gespannt, Knie über den Füßen."
+    }
+  },
+  "cues": [
+    {
+      "phase": "start",
+      "offset": 0,
+      "text": "Band bleibt gespannt.",
+      "wdh": "erste"
+    },
+    {
+      "phase": "umkehr",
+      "offset": -0.3,
+      "text": "Knie bleiben außen.",
+      "wdh": "erste"
+    }
+  ],
+  "pfeile": [
+    {
+      "point": "heel_l",
+      "von": "start",
+      "nach": "umkehr",
+      "offset": [
+        0,
+        12,
+        0
+      ],
+      "views": [
+        "front"
+      ]
+    }
+  ],
+  "fehler": [
+    {
+      "id": "knie-innen",
+      "titel": "Knie fallen nach innen",
+      "text": "Drück die Knie dauerhaft nach außen.",
+      "marker": {
+        "point": "knee_l",
+        "r": 12,
+        "views": [
+          "front"
+        ],
+        "kf": [
+          "umkehr"
+        ]
+      },
+      "keyframes": {
+        "umkehr": {
+          "pose": {
+            "root": [
+              0,
+              86,
+              17
+            ],
+            "hip_rot_l": 20
+          },
+          "fix": [
+            {
+              "point": "heel_r",
+              "at": [
+                6,
+                0,
+                -12
+              ]
+            },
+            {
+              "point": "ball_r",
+              "at": [
+                20.4,
+                0,
+                -12
+              ]
+            },
+            {
+              "point": "heel_l",
+              "at": [
+                6,
+                0,
+                43
+              ]
+            },
+            {
+              "point": "ball_l",
+              "at": [
+                null,
+                0,
+                43
+              ]
+            },
+            {
+              "point": "root",
+              "at": [
+                null,
+                null,
+                18
+              ]
+            }
+          ],
+          "free": [
+            "root3",
+            "leg",
+            "trunk"
+          ]
+        }
+      }
+    },
+    {
+      "id": "fuesse-zu-eng",
+      "titel": "Füße zu eng",
+      "text": "Schulterbreit Abstand, Band gespannt.",
+      "marker": {
+        "point": "ankle_l",
+        "r": 12,
+        "views": [
+          "front"
+        ],
+        "kf": [
+          "umkehr"
+        ]
+      },
+      "keyframes": {
+        "umkehr": {
+          "pose": {
+            "hip_abd_l": 12
+          },
+          "fix": [
+            {
+              "point": "heel_r",
+              "at": [
+                6,
+                0,
+                -12
+              ]
+            },
+            {
+              "point": "ball_r",
+              "at": [
+                20.4,
+                0,
+                -12
+              ]
+            },
+            {
+              "point": "heel_l",
+              "at": [
+                6,
+                0,
+                24
+              ]
+            },
+            {
+              "point": "ball_l",
+              "at": [
+                null,
+                0,
+                24
+              ]
+            },
+            {
+              "point": "root",
+              "at": [
+                null,
+                null,
+                7
+              ]
+            }
+          ],
+          "free": [
+            "root3",
+            "leg",
+            "trunk"
+          ]
+        }
+      }
+    }
+  ]
+}

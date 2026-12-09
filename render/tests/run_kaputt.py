@@ -253,6 +253,41 @@ def p3_maschinensitz_verschoben(d):   # P3 maschinensitz: Sitz/Lehne 60 cm zu we
 def p3_hebelarm_am_ellbogen(d):  # P3 hebelarm: Hebel endet am Ellbogen statt am Griff (A1)
     return _prop(d, "hebelarm", to="elbow_l")
 
+def p5_band_am_ellbogen(d):    # P5 band: Bandende haengt am Ellbogen statt an der Hand (A1)
+    for p in d["props"]:
+        if p["type"] == "band":
+            p["segmente"] = [[("elbow_l" if a == "grip_l" else a), b] for a, b in p["segmente"]]
+    return d
+
+def p5_band_schwebt(d):       # P5 band/Matte: Matte 60 cm verschoben -> Sitz/Ferse ohne Auflage (A1)
+    for p in d["props"]:
+        if p["type"] == "mat":
+            p["x"] = [p["x"][0] + 200, p["x"][1] + 200]
+    return d
+
+# ---------------- Opus Pilot P1-P7 (08.12.2026): Stopp-Regel-Klassen S1-S3, Muster-Norm, wand_tuerrahmen ----------------
+def palt(i):   # Stand Pilot vor der Nachbesserung (render/tests/pilot_alt/), Mangel von der Opus-Sichtpruefung gefunden
+    return lambda: load_json(os.path.join(HERE, "pilot_alt", i + ".json"))
+
+def s2_fehler_aendert_geraet(d):   # S2: Bewegungsfehler mit veraenderter Bank (nur Breite, sonst unauffaellig)
+    pr = copy.deepcopy(d["props"])
+    for p in pr:
+        if p["type"] == "bench":
+            p["w"] = p.get("w", 30) + 4
+    d["fehler"][0]["props"] = pr
+    return d
+
+def s3_isometrisch_dynamisch(d):   # S3: dynamische Familie, Pose als isometrisch markiert (umgeht A5/Umkehr-Pflicht)
+    d["isometric"] = True
+    return d
+
+def p7_wand_verschoben(d):         # P7 wand_tuerrahmen: Wand 30 cm weiter weg -> Haende ohne Auflage (A1)
+    for p in d["props"]:
+        if p["type"] == "wand_tuerrahmen":
+            p["x"] = p["x"] + 30
+    return d
+
+
 FAELLE = [
     ("1_variante_ohne_wirkung", "kh-bankdruecken", k1, ["Normwert verfehlt: T-Form"]),
     ("2_rest_im_gelenk", "latzug-breit", k2, ["am Anschlag", "Fixpunkt-Rest"]),
@@ -295,6 +330,16 @@ FAELLE = [
     ("P2_dipstation_breite", "dips-brust", p2_dipstation_breite, ["liegt nicht auf Boden/Requisit"]),
     ("P3_maschinensitz_verschoben", "brustpresse-maschine", p3_maschinensitz_verschoben, ["liegt nicht auf Boden/Requisit"]),
     ("P3_hebelarm_am_ellbogen", "brustpresse-maschine", p3_hebelarm_am_ellbogen, ["Hebelarm endet an 'elbow_l'"]),
+    ("P5_band_am_ellbogen", "band-rudern-sitzend", p5_band_am_ellbogen, ["Band haengt an 'elbow_l'"]),
+    ("P5_band_matte_verschoben", "band-rudern-sitzend", p5_band_schwebt, ["liegt nicht auf Boden/Requisit"]),
+    ("S1_stange_griff_rutscht_lh", palt("lh-bankdruecken"), None, ["Griffabstand an der starren Stange"]),
+    ("S1_stange_griff_rutscht_sz", palt("sz-scottcurl"), None, ["Griffabstand an der starren Stange"]),
+    ("S2_fehler_aendert_geraet", "kh-bankdruecken", s2_fehler_aendert_geraet, ["(S2)"]),
+    ("S2_beinstrecker_lehne_kippt", palt("beinstrecker"), None, ["(S2)"]),
+    ("S3_isometrisch_dynamische_familie", "kh-bankdruecken", s3_isometrisch_dynamisch, ["(S3/A5)"]),
+    ("S4_ellbogen_ueber_griff_klimmzug", palt("klimmzug"), None, ["Unterarm hängt unter dem Griff"]),
+    ("S5_schulterdruecken_v_oben", palt("kh-schulterdruecken"), None, ["Hanteln über den Schultern, kein V"]),
+    ("P7_wand_verschoben", "waden-dehnung-wand", p7_wand_verschoben, ["liegt nicht auf Boden/Requisit"]),
     ("B1_beinpresse_stand_r4", alt("beinpresse"), None, ["Füße auf der Platte sichtbar", "von Requisit"]),
     ("B2_liegestuetz_erhoeht_stand_r4", alt("liegestuetz"), None, ["Kontakt palm_l liegt nicht auf Boden/Requisit"]),
 ]

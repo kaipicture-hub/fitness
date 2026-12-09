@@ -302,12 +302,179 @@ def trapbar(pr):
     return out
 
 
+def wand_tuerrahmen(pr):
+    """Wand (variante 'wand': Flaeche bei x = `x`, Dicke 12, Breite 2*zb, Hoehe h) oder Tuerrahmen (variante 'tuer': zwei Pfosten
+    bei z +-zb (Breite 8, in x-Richtung 10, Hoehe h) + Sturz).  Kontaktflaeche = Vorderkante bei x (zeigt zur Figur, Figur steht bei kleinerem x)."""
+    x = pr["x"]
+    zb = pr.get("zb", 45)
+    h = pr.get("height", 210)
+    ly = pr.get("layer", "under")
+    if pr.get("variante", "wand") == "wand":
+        return [_box([x + 6, h / 2, 0], [12, h, 2 * zb + 40], "equip_light", layer=ly)]
+    out = []
+    for sg in (-1, 1):
+        out.append(_box([x + 5, h / 2, sg * (zb + 4)], [10, h, 8], "equip_light", layer=ly))
+    out.append(_box([x + 5, h + 2, 0], [10, 4, 2 * zb + 16], "equip_light", layer=ly))
+    return out
+
+
+# ----------------------------------------------------------------------------------------------------------
+# P5 (Zubehoer) und P6 (Cardio-Geraete)
+# ----------------------------------------------------------------------------------------------------------
+BAND_FARBE = "#D97706"
+
+
+def ab_roller(pr):
+    """Bauchroller: Rad (r 6, Achse z) an der Griffmitte `grip_l+grip_r`, Achse + Griffe an den Haenden.
+    Das Rad rollt auf dem Boden: grip-Hoehe = Radradius (posecheck prueft `Rad auf dem Boden`)."""
+    r = pr.get("r", 6.0)
+    out = [{"type": "line", "from": "grip_l", "to": "grip_r", "w": 1.8, "extend": 4, "color": "equip_dark", "layer": "auto"},
+           _cyl([0, 0, 0], [0, 0, 1], r, pr.get("breite", 7.0), attach="grip_l+grip_r", hub=2.2, color="equip", layer="auto")]
+    for sd in ("l", "r"):
+        out.append(_cyl([0, 0, 0], [0, 0, 1], 1.7, 10.0, attach="grip_" + sd, color="equip_light", layer="auto"))
+    return out
+
+
+def kabel_griffe(pr):
+    """Kabelzug mit Seil (`seil`) oder V-Griff (`v`): Umlenkrolle `pulley` [x, y, z] am Turm, Kabel zur Griffmitte, zwei Seilenden an
+    grip_l / grip_r.  `to` = 'grip_l+grip_r' (A1: muss an grip_* enden)."""
+    px = pr["pulley"]
+    h = pr.get("turm_hoehe", px[1] + 12)
+    to = pr.get("to", "grip_l+grip_r")
+    out = [{"type": "line", "from": px, "to": to, "w": 0.9, "color": "equip_dark", "layer": pr.get("cable_layer", "under")},
+           _cyl(px, [0, 0, 1], 4.6, 2.6, hub=1.6, layer="under"),
+           _box([px[0] + 7, h / 2, px[2]], [12, h, 18], "equip_dark", layer="under"),
+           _box([px[0] + 16, 2, px[2]], [44, 4, 40], "equip_dark", layer="under")]
+    if pr.get("griff", "seil") == "seil":
+        for sd in ("grip_l", "grip_r"):
+            out.append({"type": "line", "from": to, "to": sd, "w": 1.7, "color": "equip_light", "layer": "auto"})
+            out.append({"type": "sphere", "attach": sd, "at": [0, 0, 0], "r": 2.0, "color": "equip"})
+    else:
+        out.append({"type": "box", "attach": to, "at": [1.5, 0, 0], "size": [5, 3, 14], "color": "equip", "layer": "auto"})
+    return out
+
+
+def trx(pr):
+    """Schlingentrainer: Deckenanker `anker` [x, y] (z = 0), zwei Gurte vom Anker zu grip_l / grip_r, Griffe an den Haenden."""
+    ax, ay = pr["anker"]
+    out = [_box([ax, ay + 2, 0], [10, 5, 16], "equip_dark", layer="under"),
+           _box([ax, ay + 7, 0], [4, 6, 6], "equip_dark", layer="under")]
+    for sd, sg in (("grip_l", 1), ("grip_r", -1)):
+        out.append({"type": "line", "from": [ax, ay - 1, sg * 4], "to": sd, "w": 2.4, "color": pr.get("gurt_farbe", "equip_light"),
+                    "layer": "auto"})
+        out.append(_cyl([0, 0, 0], [0, 0, 1], 1.6, 12, attach=sd, color="equip", layer="auto"))
+    return out
+
+
+def band(pr):
+    """Widerstandsband / Miniband als gespannte Linien zwischen Koerperpunkten oder Koordinaten.
+    segmente: [[a, b], ...]; w = Bandbreite im Bild (Standard 2.2, Miniband 3.4).  Haende nur an grip_*, sonst Fuss/Knoechel/
+    Unterschenkel (posecheck A1: Band haengt nicht an Ellbogen & Co.)."""
+    w = pr.get("w", 2.2)
+    out = [{"type": "line", "from": a, "to": b, "w": w, "color": pr.get("color", BAND_FARBE), "layer": pr.get("layer", "auto")}
+           for a, b in pr["segmente"]]
+    for pt in pr.get("ringe", []):       # Schlaufe um einen Koerperteil (kleiner Ring, Achse z)
+        out.append(_cyl([0, 0, 0], [0, 0, 1], pr.get("ring_r", 3.4), w + 0.6, attach=pt, color=pr.get("color", BAND_FARBE), layer="auto"))
+    return out
+
+
+def laufband(pr):
+    """Laufband: Deck (Oberflaeche y = `hoehe`, Mitte x, Laenge `laenge`, Breite `w`), Seitenflaechen, Motorverkleidung, Stuetzen vorn,
+    Handlaeufe (Achse x, y 95) und Konsole.  Kontaktflaeche = Deckoberflaeche (A1/A7: Fuesse tragen)."""
+    x = pr.get("x", 0)
+    L, W, h = pr.get("laenge", 150), pr.get("w", 52), pr.get("hoehe", 18)
+    ly = pr.get("layer", "under")
+    xf = x + L / 2 - 6
+    out = [_box([x, h - 4.5, 0], [L, 9, W], "equip_dark", layer="auto"),                       # Deck / Band
+           _box([x, (h - 9) / 2, 0], [L - 14, max(h - 9, 1), W - 12], "equip_dark", layer=ly),    # Rahmen
+           _box([x + L / 2 - 14, h / 2 + 1, 0], [34, h + 2, W + 6], "equip", layer=ly)]          # Motorverkleidung
+    for sg in (-1, 1):
+        out.append(_box([x - 4, h - 3.0, sg * (W / 2 + 3.5)], [L - 26, 6, 7], "equip_light", layer=ly))   # Seitenflaechen
+        out.append(_box([xf, (h + 100) / 2, sg * (W / 2 + 6)], [5, 100 - h, 5], "equip_dark", layer=ly))  # Stuetze
+        out.append(_cyl([xf - 30, 98, sg * (W / 2 + 6)], [1, 0, 0], 1.8, 64, color="equip", layer=ly))     # Handlauf
+    out.append(_box([xf - 3, 118, 0], [8, 20, W + 14], "equip", rot=-18, layer=ly))                  # Konsole
+    out.append(_cyl([xf, 98, 0], [0, 0, 1], 1.6, W + 12, color="equip", layer=ly))                   # Querholm
+    return out
+
+
+def ergometer(pr):
+    """Heimergometer (aufrecht): Sattel (Oberkante `sattel` [x, y]), Kurbel `kurbel` [x, y] (Radius `kurbel_r`, Standard 17), Lenker
+    `lenker` [x, y] (Oberkante, Griffe bei z +-17).  Pedale haengen an ball_l / ball_r (`attach`), Kurbelarme laufen vom Tretlager zum
+    Ballen.  posecheck prueft: Ballen liegt auf dem Kurbelkreis."""
+    sx, sy = pr["sattel"]
+    kx, ky = pr["kurbel"]
+    lx, ly_ = pr["lenker"]
+    kr = pr.get("kurbel_r", 17)
+    ly = pr.get("layer", "under")
+    out = [_box([(sx + lx) / 2, 2, 0], [abs(lx - sx) + 20, 4, 8], "equip_dark", layer=ly),
+           _box([sx, 2, 0], [8, 4, 50], "equip_dark", layer=ly), _box([lx, 2, 0], [8, 4, 50], "equip_dark", layer=ly),
+           _box([sx - 2, (sy - 6 + 4) / 2, 0], [5, sy - 10, 6], "equip_dark", layer=ly),                      # Sattelstuetze
+           {"type": "box", "at": [sx, sy - 2.6, 0], "size": [pr.get("sattel_l", 26), 5.2, 17], "color": "equip", "layer": "auto"},   # Sattel
+           {"type": "line", "from": [sx - 2, 14, 0], "to": [kx, ky, 0], "w": 5, "color": "equip_dark", "layer": ly},
+           {"type": "line", "from": [kx, ky, 0], "to": [lx, max(ly_ - 38, 30), 0], "w": 5, "color": "equip_dark", "layer": ly},
+           _box([lx, (ly_ - 2 + 4) / 2, 0], [5, ly_ - 6, 6], "equip_dark", layer=ly),                         # Lenkersaeule
+           _cyl([lx, ly_ - 1.6, 0], [0, 0, 1], 1.6, 46, color="equip", layer="auto"),                         # Lenkerstange
+           _cyl([kx, ky, 0], [0, 0, 1], 3.6, 22, hub=1.4, color="equip_dark", layer=ly)]                      # Tretlager
+    for sd, sg in (("ball_l", 1), ("ball_r", -1)):
+        out.append({"type": "line", "from": [kx, ky, sg * 9], "to": sd, "w": 3.2, "color": "equip_dark", "layer": "auto"})
+        out.append(_box([0, -2.4, 0], [11, 2.6, 9], "equip", attach=sd, layer="auto"))                       # Pedal unter dem Ballen
+    return out
+
+
+def crosstrainer(pr):
+    """Crosstrainer: Pedalplatten haengen an den Ballen (`attach` ball_l/ball_r, Oberkante = Sohle), Pedalarme zum hinteren Drehpunkt
+    `hinten` [x, y], bewegliche Griffarme von `schulter_pivot` [x, y] zu grip_l / grip_r, Saeule vorn, Grundrahmen + Schwungradgehaeuse."""
+    hx, hy = pr.get("hinten", [-52, 22])
+    px, py = pr.get("pivot", [38, 125])
+    ly = pr.get("layer", "under")
+    out = [_box([(hx + px) / 2 - 4, 4, 0], [abs(px - hx) + 60, 8, 56], "equip_dark", layer=ly),             # Grundrahmen
+           _box([hx - 14, 24, 0], [38, 40, 40], "equip", layer=ly),                                         # Schwungradgehaeuse hinten
+           _box([px + 12, (py + 8) / 2, 0], [9, py - 8, 16], "equip_dark", layer=ly),                         # Saeule vorn
+           _box([px + 10, py + 10, 0], [10, 20, 34], "equip", rot=-15, layer=ly)]                            # Konsole
+    for sd, sg in (("ball_l", 1), ("ball_r", -1)):
+        out.append(_box([-6, -1.6, 0], [32, 3.2, 11], "equip", attach=sd, layer="auto"))                      # Pedalplatte, Oberkante = Ballen
+        out.append({"type": "line", "from": [hx, hy, sg * 18], "to": sd, "w": 3.4, "color": "equip_dark", "layer": "auto"})
+        g = "grip_l" if sg > 0 else "grip_r"
+        out.append({"type": "line", "from": [px, py, sg * 17], "to": g, "w": 3.2, "color": "equip_dark", "layer": "auto"})
+        out.append(_cyl([0, 0, 0], [0, 0, 1], 1.7, 11, attach=g, color="equip", layer="auto"))
+    return out
+
+
+def rudergeraet(pr):
+    """Rudergeraet: Schiene (Oberkante `schiene_y`, von x_hinten bis x_vorn), Sitz haengt an `seat` (Schlitten), Fussplatten bei
+    `fuss` [x, y, tilt] (Plattenmitte, Neigung gegen die Senkrechte), Schwungrad vorn, Kette/Griff-Linie vom Schwungrad zu `to`
+    (Griffmitte grip_l+grip_r) mit Griffstange zwischen den Haenden."""
+    y0 = pr.get("schiene_y", 14)
+    xb, xv = pr.get("x_hinten", -110), pr.get("x_vorn", 105)
+    fx, fy = pr["fuss"][:2]
+    tilt = pr["fuss"][2] if len(pr["fuss"]) > 2 else 40
+    ly = pr.get("layer", "under")
+    fw = pr.get("rad", [xv + 8, 38])
+    out = [_box([(xb + xv) / 2, y0 - 3, 0], [xv - xb, 6, 8], "equip_dark", layer=ly),                    # Schiene
+           _box([xb + 6, 2.5, 0], [10, 5, 54], "equip_dark", layer=ly),
+           _box([xv - 12, 2.5, 0], [12, 5, 54], "equip_dark", layer=ly),
+           _box([xb + 6, (y0 - 6) / 2, 0], [6, y0 - 6, 14], "equip_dark", layer=ly),
+           _box([xv - 12, (y0 - 6) / 2, 0], [6, y0 - 6, 14], "equip_dark", layer=ly),
+           _cyl([fw[0], fw[1], 0], [0, 0, 1], 20, 16, hub=2.4, color="equip", layer=ly),                 # Schwungrad
+           _box([fx + 2, (fy - 4) / 2 + 3, 0], [8, fy, 10], "equip_dark", layer=ly)]                    # Fussplatten-Staender
+    for sg in (-1, 1):
+        out.append({"type": "box", "at": [fx, fy, sg * 11], "size": [3.4, 34, 15], "color": "equip", "rot_z": -tilt, "layer": "auto"})
+    out.append({"type": "line", "from": [fw[0] - 8, fw[1] + 6, 0], "to": pr.get("to", "grip_l+grip_r"), "w": 1.0,
+                "color": "equip_dark", "layer": "under"})
+    out.append({"type": "line", "from": "grip_l", "to": "grip_r", "w": 2.2, "extend": 5, "color": "equip", "layer": "auto"})
+    out.append(_box([0, -2.2, 0], [26, 4.4, 20], "equip", attach="seat", layer="auto"))                    # Sitz auf dem Schlitten
+    out.append(_box([0, -9.5, 0], [22, 10, 12], "equip_dark", attach="seat", layer=ly))                    # Schlitten + Raeder
+    return out
+
+
 def expand(pr):
     t = pr["type"]
     f = {"langhantel": langhantel, "rack": rack, "schraegbank": schraegbank, "pullbar": pullbar,
                                       "dipstation": dipstation, "maschinensitz": maschinensitz, "hebelarm": hebelarm,
                                       "hackmaschine": hackmaschine, "assist_maschine": assist_maschine, "scottbank": scottbank,
-                                      "hyperextensionbank": hyperextensionbank, "trapbar": trapbar}.get(t)
+                                      "hyperextensionbank": hyperextensionbank, "trapbar": trapbar, "wand_tuerrahmen": wand_tuerrahmen,
+                                      "ab_roller": ab_roller, "kabel_griffe": kabel_griffe, "trx": trx, "band": band, "laufband": laufband,
+                                      "ergometer": ergometer, "crosstrainer": crosstrainer, "rudergeraet": rudergeraet}.get(t)
     if f is None:
         raise ValueError(f"Unbekannter Requisiten-Typ {t}")
     return f(pr)

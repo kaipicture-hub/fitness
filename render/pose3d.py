@@ -967,11 +967,28 @@ def main():
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--report", action="store_true")
     ap.add_argument("--compile-all", action="store_true")
+    ap.add_argument("--compile", nargs="+", metavar="ID",
+                    help="nur diese abgenommenen Posen kompilieren (bricht bei --check-Fehlern ab; Opus Pilot 08.12.2026)")
     ap.add_argument("--points", action="store_true")
     a = ap.parse_args()
     if a.points:
         print(" ".join(sorted(POINTS)))
         return
+    if a.compile:
+        export_assets()
+        os.makedirs(COMPILED, exist_ok=True)
+        bad = 0
+        for pid in a.compile:
+            data = load_json(os.path.join(PROJECT, "data", "poses", pid + ".json"))
+            errs, warns, lines = check(data, ex_meta_for(data["id"]))
+            if errs:
+                print(f"{pid:28s} NICHT kompiliert: {len(errs)} Fehler - " + "; ".join(errs)[:300])
+                bad += 1
+                continue
+            with open(os.path.join(COMPILED, pid + ".json"), "w", encoding="utf-8") as f:
+                json.dump(compile_exercise(data, ex_meta_for(data["id"])), f, ensure_ascii=False, separators=(",", ":"))
+            print(f"{pid:28s} kompiliert{' (Warnungen: ' + str(len(warns)) + ')' if warns else ''}")
+        sys.exit(1 if bad else 0)
     if a.compile_all:
         export_assets()
         os.makedirs(COMPILED, exist_ok=True)

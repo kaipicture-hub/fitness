@@ -1,0 +1,293 @@
+{
+  "id": "band-rudern-sitzend",
+  "version": 2,
+  "views": [
+    {
+      "id": "seite",
+      "cam": "side",
+      "yaw": 12,
+      "titel": "Seite"
+    },
+    {
+      "id": "ruecken",
+      "cam": "back",
+      "pitch": 14,
+      "titel": "Rücken"
+    }
+  ],
+  "props": [
+    {
+      "type": "floor",
+      "cx": 40,
+      "w": 220,
+      "d": 110
+    },
+    {
+      "type": "mat",
+      "x": [
+        -45,
+        130
+      ],
+      "w": 70
+    },
+    {
+      "type": "band",
+      "segmente": [
+        [
+          "grip_l",
+          "ball_l"
+        ],
+        [
+          "grip_r",
+          "ball_r"
+        ],
+        [
+          "ball_l",
+          "ball_r"
+        ]
+      ]
+    }
+  ],
+  "keyframes": [
+    {
+      "name": "vorn",
+      "pose": {
+        "hip_abd_l": 4,
+        "knee_l": 14,
+        "ankle_l": 0,
+        "neck": 0,
+        "wrist_l": 0,
+        "root": [
+          0,
+          11
+        ],
+        "trunk": 14,
+        "hip_l": 104,
+        "spine": 0,
+        "shoulder_l": 66,
+        "shoulder_plane_l": 2,
+        "elbow_l": 12,
+        "scap_pro_l": 3
+      },
+      "fix": [
+        {
+          "point": "seat",
+          "on": {
+            "y": 1.6
+          }
+        },
+        {
+          "point": "heel_l",
+          "at": [
+            80,
+            1.6,
+            null
+          ]
+        },
+        {
+          "segment": "torso_lo",
+          "dir": [
+            0.2419,
+            0.9703,
+            0
+          ],
+          "weight": 1.0
+        }
+      ],
+      "free": [
+        "root",
+        "trunk",
+        "arm",
+        "leg",
+        "scap"
+      ],
+      "hold": 0.3
+    },
+    {
+      "name": "hinten",
+      "pose": {
+        "hip_abd_l": 4,
+        "knee_l": 14,
+        "ankle_l": 0,
+        "neck": 0,
+        "wrist_l": 0,
+        "trunk": -4,
+        "hip_l": 86,
+        "spine": 0,
+        "shoulder_l": -24,
+        "shoulder_plane_l": -20,
+        "elbow_l": 108,
+        "scap_pro_l": -4
+      },
+      "fix": [
+        {
+          "point": "seat",
+          "on": {
+            "y": 1.6
+          }
+        },
+        {
+          "point": "heel_l",
+          "at": [
+            80,
+            1.6,
+            null
+          ]
+        },
+        {
+          "segment": "torso_lo",
+          "dir": [
+            -0.0698,
+            0.9976,
+            0
+          ],
+          "weight": 1.0
+        }
+      ],
+      "free": [
+        "root",
+        "trunk",
+        "arm",
+        "leg",
+        "scap"
+      ],
+      "hold": 0.4
+    }
+  ],
+  "tempo": [
+    {
+      "dauer": 1.0,
+      "typ": "konzentrisch"
+    },
+    {
+      "dauer": 2.2,
+      "typ": "exzentrisch"
+    }
+  ],
+  "end_keyframe": "hinten",
+  "phasen": {
+    "vorn": {
+      "titel": "Vorn",
+      "sr": "Sitz auf der Matte, Beine gestreckt, Band um die Füße. Arme gestreckt, Rücken gerade, leichte Vorneigung."
+    },
+    "hinten": {
+      "titel": "Hinten",
+      "sr": "Hände am Bauch, Ellbogen hinter dem Rumpf, Schulterblätter zusammen, Oberkörper aufrecht."
+    }
+  },
+  "cues": [
+    {
+      "phase": "vorn",
+      "offset": 0,
+      "text": "Rücken bleibt gerade.",
+      "wdh": "erste"
+    },
+    {
+      "phase": "hinten",
+      "offset": -0.5,
+      "text": "Ellbogen nach hinten.",
+      "wdh": "erste"
+    }
+  ],
+  "pfeile": [
+    {
+      "point": "grip_l",
+      "von": "vorn",
+      "nach": "hinten",
+      "offset": [
+        0,
+        10,
+        12
+      ],
+      "views": [
+        "seite"
+      ]
+    }
+  ],
+  "fehler": [
+    {
+      "id": "zurueck-lehnen",
+      "titel": "Oberkörper lehnt zurück",
+      "text": "Rumpf bleibt aufrecht, der Zug kommt aus dem Rücken.",
+      "marker": {
+        "point": "upper_back",
+        "r": 13,
+        "views": [
+          "seite"
+        ],
+        "kf": [
+          "hinten"
+        ]
+      },
+      "keyframes": {
+        "hinten": {
+          "pose": {
+            "trunk": -26,
+            "hip_l": 64,
+            "shoulder_l": -42,
+            "shoulder_plane_l": -20,
+            "elbow_l": 100
+          },
+          "fix": [
+            {
+              "point": "seat",
+              "on": {
+                "y": 1.6
+              }
+            },
+            {
+              "point": "heel_l",
+              "at": [
+                80,
+                1.6,
+                null
+              ]
+            },
+            {
+              "segment": "torso_lo",
+              "dir": [
+                -0.4384,
+                0.8988,
+                0
+              ],
+              "weight": 1.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "runder-ruecken",
+      "titel": "Rücken wird rund",
+      "text": "Brust offen, Bauch fest, Rücken lang.",
+      "marker": {
+        "point": "upper_back",
+        "r": 13,
+        "views": [
+          "seite"
+        ],
+        "kf": [
+          "vorn"
+        ]
+      },
+      "keyframes": {
+        "vorn": {
+          "pose": {
+            "spine": 34,
+            "shoulder_l": 112,
+            "trunk": 14,
+            "hip_l": 104,
+            "neck": 12
+          }
+        },
+        "hinten": {
+          "pose": {
+            "spine": 32,
+            "neck": 10,
+            "hip_l": 86
+          }
+        }
+      }
+    }
+  ]
+}

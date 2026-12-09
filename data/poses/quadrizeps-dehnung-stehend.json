@@ -1,0 +1,342 @@
+{
+  "id": "quadrizeps-dehnung-stehend",
+  "version": 2,
+  "mirror": false,
+  "asymmetrisch": true,
+  "isometric": true,
+  "views": [
+    {
+      "id": "seite",
+      "cam": "side",
+      "yaw": 12,
+      "titel": "Seite"
+    },
+    {
+      "id": "front",
+      "cam": "front",
+      "pitch": 6,
+      "titel": "Front"
+    }
+  ],
+  "props": [
+    {
+      "type": "floor",
+      "cx": 0,
+      "w": 230,
+      "d": 140
+    }
+  ],
+  "keyframes": [
+    {
+      "name": "halten",
+      "pose": {
+        "root": [
+          28,
+          94
+        ],
+        "trunk": 2,
+        "hip_l": 4,
+        "hip_r": 0,
+        "knee_l": 150,
+        "knee_r": 4,
+        "ankle_l": -20,
+        "ankle_r": 0,
+        "hip_abd_l": 0,
+        "neck": 0,
+        "spine": 0,
+        "shoulder_r": 30,
+        "shoulder_plane_r": 30,
+        "elbow_r": 20,
+        "shoulder_l": -40,
+        "shoulder_plane_l": 5,
+        "elbow_l": 25,
+        "wrist_l": 0
+      },
+      "fix": [
+        {
+          "point": "heel_r",
+          "at": [
+            26,
+            0,
+            -10
+          ]
+        },
+        {
+          "point": "ball_r",
+          "on": "floor"
+        },
+        {
+          "point": "grip_l",
+          "to": "ankle_l",
+          "offset": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "free": [
+        "root",
+        "trunk",
+        "neck",
+        "leg",
+        "arm"
+      ],
+      "hold": 1.0
+    },
+    {
+      "name": "halten2",
+      "pose": {
+        "root": [
+          28,
+          94
+        ],
+        "trunk": 2,
+        "hip_l": 4,
+        "hip_r": 0,
+        "knee_l": 150,
+        "knee_r": 4,
+        "ankle_l": -20,
+        "ankle_r": 0,
+        "hip_abd_l": 0,
+        "neck": 0,
+        "spine": 0,
+        "shoulder_r": 30,
+        "shoulder_plane_r": 30,
+        "elbow_r": 20,
+        "shoulder_l": -40,
+        "shoulder_plane_l": 5,
+        "elbow_l": 25,
+        "wrist_l": 0
+      },
+      "fix": [
+        {
+          "point": "heel_r",
+          "at": [
+            26,
+            0,
+            -10
+          ]
+        },
+        {
+          "point": "ball_r",
+          "on": "floor"
+        },
+        {
+          "point": "grip_l",
+          "to": "ankle_l",
+          "offset": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "free": [
+        "root",
+        "trunk",
+        "neck",
+        "leg",
+        "arm"
+      ],
+      "hold": 1.0
+    }
+  ],
+  "tempo": [
+    {
+      "dauer": 0,
+      "typ": "halten"
+    },
+    {
+      "dauer": 0,
+      "typ": "halten"
+    }
+  ],
+  "end_keyframe": "halten",
+  "phasen": {
+    "halten": {
+      "titel": "Halten",
+      "sr": "Standbein fast gestreckt, Hand an der Wand, Fuß zum Gesäß gezogen, Knie nebeneinander, Rumpf aufrecht."
+    },
+    "halten2": {
+      "titel": "Halten",
+      "sr": "Position halten, ruhig atmen."
+    }
+  },
+  "cues": [
+    {
+      "phase": "halten",
+      "offset": 0,
+      "text": "Knie bleiben zusammen.",
+      "wdh": "erste"
+    }
+  ],
+  "pfeile": [],
+  "fehler": [
+    {
+      "id": "hohlkreuz",
+      "titel": "Hohlkreuz",
+      "text": "Becken aufrichten, Bauch fest, nicht ins Hohlkreuz kippen.",
+      "marker": {
+        "point": "low_back",
+        "r": 12,
+        "views": [
+          "seite"
+        ],
+        "kf": [
+          "halten",
+          "halten2"
+        ]
+      },
+      "keyframes": {
+        "halten": {
+          "pose": {
+            "spine": -18,
+            "trunk": -8,
+            "neck": 6,
+            "elbow_l": 54
+          }
+        },
+        "halten2": {
+          "pose": {
+            "spine": -18,
+            "trunk": -8,
+            "neck": 6,
+            "elbow_l": 54
+          }
+        }
+      }
+    },
+    {
+      "id": "knie-vor",
+      "titel": "Knie schiebt nach vorn",
+      "text": "Das Knie bleibt neben dem Standknie.",
+      "marker": {
+        "point": "knee_l",
+        "r": 12,
+        "views": [
+          "seite"
+        ],
+        "kf": [
+          "halten",
+          "halten2"
+        ]
+      },
+      "keyframes": {
+        "halten": {
+          "pose": {
+            "hip_l": 38,
+            "knee_l": 135
+          },
+          "fix": [
+            {
+              "point": "heel_r",
+              "at": [
+                26,
+                0,
+                -10
+              ]
+            },
+            {
+              "point": "ball_r",
+              "on": "floor"
+            }
+          ]
+        },
+        "halten2": {
+          "pose": {
+            "hip_l": 38,
+            "knee_l": 135
+          },
+          "fix": [
+            {
+              "point": "heel_r",
+              "at": [
+                26,
+                0,
+                -10
+              ]
+            },
+            {
+              "point": "ball_r",
+              "on": "floor"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "anpassungen": [
+    {
+      "id": "handtuch",
+      "titel": "Mit Handtuch",
+      "text": "Handtuch um den Knöchel, wenn die Hand nicht greift.",
+      "marke": {
+        "point": "ankle_l",
+        "kf": "halten",
+        "views": [
+          "seite"
+        ]
+      },
+      "props": [
+        {
+          "type": "floor",
+          "cx": 0,
+          "w": 230,
+          "d": 140
+        },
+        {
+          "type": "line",
+          "from": "grip_l",
+          "to": "ankle_l",
+          "w": 2.2,
+          "color": "equip"
+        }
+      ],
+      "keyframes": {
+        "halten": {
+          "fix": [
+            {
+              "point": "heel_r",
+              "at": [
+                26,
+                0,
+                -10
+              ]
+            },
+            {
+              "point": "ball_r",
+              "on": "floor"
+            }
+          ],
+          "pose": {
+            "knee_l": 118,
+            "shoulder_l": -25,
+            "elbow_l": 15
+          }
+        },
+        "halten2": {
+          "fix": [
+            {
+              "point": "heel_r",
+              "at": [
+                26,
+                0,
+                -10
+              ]
+            },
+            {
+              "point": "ball_r",
+              "on": "floor"
+            }
+          ],
+          "pose": {
+            "knee_l": 118,
+            "shoulder_l": -25,
+            "elbow_l": 15
+          }
+        }
+      }
+    }
+  ]
+}

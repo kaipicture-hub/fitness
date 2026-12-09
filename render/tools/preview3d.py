@@ -68,7 +68,13 @@ EXS.forEach(function(E){{
   }});
 }});
 </script></body></html>"""
-tmp = "/tmp/preview3d.html"
+import tempfile  # Opus Pilot 08.12.: eindeutiger Pfad (feste Datei /tmp/preview3d.html vermischte parallele Laeufe -> falsche GIF-Frames)
+_fd, tmp = tempfile.mkstemp(prefix="preview3d_", suffix=".html")
+os.close(_fd)
 open(tmp, "w").write(html)
 r = subprocess.run(["node", os.path.join(HERE, "shot.js"), tmp, a.out, str(2 * a.w + 160), "1", "200"], capture_output=True, text=True)
 print(r.stdout, r.stderr)
+try:
+    os.remove(tmp)
+except OSError:
+    pass
