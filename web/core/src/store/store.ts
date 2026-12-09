@@ -201,6 +201,7 @@ export class Store {
   private inbox: InboxEintrag[] = [];
   private readonly beiFehler: ((e: Error) => void) | undefined;
   private letzterFehlerWert: Error | null = null;
+  private nachRemote: ((geaendert: StoreEreignis["geaendert"]) => void) | undefined;
 
   private constructor(opt: StoreOptionen, hlcStart: string | undefined) {
     this.geraetId = opt.geraetId;
@@ -425,9 +426,63 @@ export class Store {
         liste.push({ tbl: r.tbl, id: r.id });
       }
       this.einreihen(batch);
+      // A3.2 (WP7): Migration empfangener Altzeilen, bevor Abonnenten (UI) benachrichtigt werden.
+      this.nachRemote?.(liste);
       this.melde({ quelle, geaendert: liste });
     }
     return erg;
+  }
+
+  /**
+   * Haken, der nach jedem `wendeRemoteAn` mit geänderten Zeilen läuft – nach dem Speichern, vor der Benachrichtigung der
+   * Abonnenten (A3.2: der Sync-Client migriert hier Zeilen mit `v` < `userSchema`). Höchstens ein Haken.
+   */
+  setzeNachRemoteHaken(fn: ((geaendert: StoreEreignis["geaendert"]) => void) | undefined): void {
+    this.nachRemote = fn;
+  }
+
+  /**
+   * A3.1 (WP7): Uhr nach einer Serverantwort korrigieren. Setzt den Offset; liegt die Uhr schon über dem, was der Server
+   * akzeptiert (Serverzeit + 24 h), wird sie auf die höchste noch gültige bekannte HLC zurückgesetzt.
+   */
+  korrigiereUhr(offsetMs: number, serverZeitMs: number): void {
+    this.uhr.setzeOffset(offsetMs);
+    const grenze = serverZeitMs + MAX_ZUKUNFT_MS;
+    const letzte = this.uhr.letzte;
+    if (letzte === null || parseHlc(letzte).ms <= grenze) return;
+    let beste: string | null = null;
+    const pruefe = (h: unknown): void => {
+      if (istHlc(h) && parseHlc(h).ms <= grenze && (beste === null || h > beste)) beste = h;
+    };
+    for (const m of this.tabellen.values()) for (const r of m.values()) for (const h of Object.values(r.hlc)) pruefe(h);
+    for (const e of this.oplog) for (const [, h] of Object.values(e.change.f)) pruefe(h);
+    this.uhr.zuruecksetzen(beste);
+  }
+
+  /**
+   * A3.1 (WP7): Stempelt Felder neu, deren Änderung der Server wegen einer unplausiblen HLC abgelehnt hat (neue HLC im Zeilen-
+   * `hlc` und neuer Oplog-Eintrag). Nur Felder, die noch genau die abgelehnte HLC tragen (sonst gibt es schon eine neuere
+   * Änderung mit eigenem Oplog-Eintrag). Gibt die Anzahl neu gestempelter Felder zurück.
+   */
+  stempleNeu(tbl: string, id: string, felder: readonly { feld: string; hlc: string }[]): number {
+    const alt = this.rohZeile(tbl, id);
+    if (!alt) return 0;
+    const r = kopiere(alt);
+    const f: Record<string, [Json, string]> = {};
+    for (const { feld, hlc } of felder) {
+      if (r.hlc[feld] !== hlc || !Object.hasOwn(r.data, feld)) continue;
+      const neu = this.uhr.tick();
+      r.hlc[feld] = neu;
+      f[feld] = [JSON.parse(JSON.stringify(r.data[feld])) as Json, neu];
+    }
+    const n = Object.keys(f).length;
+    if (n === 0) return 0;
+    r.seq = ++this.seqZaehler;
+    this.tabelle(tbl).set(id, r);
+    const eintrag: OplogEintrag = { seq: ++this.oplogSeq, change: { tbl, id, f, v: r.v }, erstellt: this.jetztFn() };
+    this.oplog.push(eintrag);
+    this.einreihen({ rows: [r], oplogNeu: [eintrag] });
+    return n;
   }
 
   /** Mischt die vom Hintergrund-Worker abgelegte Inbox (Kotlin legt `changes` unverändert ab). */

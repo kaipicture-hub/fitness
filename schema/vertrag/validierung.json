@@ -1,0 +1,314 @@
+{
+ "$comment": "Feldprüfung: Python fitsync.schema.Tabellen (Server) ↔ TS pruefeZeile(streng, ohne Pflichtprüfung). ok=false → beide lehnen ab. python_code = erwarteter Ablehnungscode des Servers (id/schema/unbekanntes_feld).",
+ "faelle": [
+  {
+   "name": "Beschwerden: gültige Antworten",
+   "tbl": "beschwerden",
+   "id": "0193a1b2-c3d4-7000-8000-000000000001",
+   "felder": {
+    "antworten": {
+     "f1": "o2",
+     "knie.q-3": "ja"
+    },
+    "seite": "links",
+    "aktiv": true,
+    "condition_id": "knie-arthrose",
+    "content_version": "2026.12.07-1",
+    "stopp_bestaetigt": {
+     "h1": 1800000000000
+    }
+   },
+   "ok": true
+  },
+  {
+   "name": "Beschwerden: null leert optionales Feld",
+   "tbl": "beschwerden",
+   "id": "0193a1b2-c3d4-7000-8000-000000000001",
+   "felder": {
+    "quelle": null
+   },
+   "ok": true
+  },
+  {
+   "name": "Einstellung einheit",
+   "tbl": "settings",
+   "id": "einheit",
+   "felder": {
+    "wert": "lb"
+   },
+   "ok": true
+  },
+  {
+   "name": "Einstellung wochenziel",
+   "tbl": "settings",
+   "id": "wochenziel",
+   "felder": {
+    "wert": 3
+   },
+   "ok": true
+  },
+  {
+   "name": "Einstellung koerpergroesse_cm darf null sein",
+   "tbl": "settings",
+   "id": "koerpergroesse_cm",
+   "felder": {
+    "wert": null
+   },
+   "ok": true
+  },
+  {
+   "name": "Fastentag mit null geschafft",
+   "tbl": "fasten_tage",
+   "id": "ft-2027-01-05",
+   "felder": {
+    "datum": "2027-01-05",
+    "geschafft": null
+   },
+   "ok": true
+  },
+  {
+   "name": "Workout",
+   "tbl": "workouts",
+   "id": "0193a1b2-c3d4-7000-8000-000000000001",
+   "felder": {
+    "gestartet_am": 1800000000000,
+    "datum": "2027-01-05",
+    "zeitzone": "Europe/Berlin",
+    "status": "aktiv"
+   },
+   "ok": true
+  },
+  {
+   "name": "Tombstone",
+   "tbl": "saetze",
+   "id": "0193a1b2-c3d4-7000-8000-000000000001",
+   "felder": {
+    "geloescht": true
+   },
+   "ok": true
+  },
+  {
+   "name": "Ort mit Stangen",
+   "tbl": "orte",
+   "id": "0193a1b2-c3d4-7000-8000-000000000001",
+   "felder": {
+    "name": "Zuhause",
+    "art": "zuhause",
+    "equipment": [
+     "kurzhantel"
+    ],
+    "stangen": {
+     "lh": 20,
+     "sz": null
+    }
+   },
+   "ok": true
+  },
+  {
+   "name": "Beschwerden: Freitext als Frage-ID",
+   "tbl": "beschwerden",
+   "id": "0193a1b2-c3d4-7000-8000-000000000001",
+   "felder": {
+    "antworten": {
+     "Mein Knie tut seit Montag weh": "o1"
+    }
+   },
+   "ok": false,
+   "python_code": "schema"
+  },
+  {
+   "name": "Beschwerden: Freitext als Antwort-ID",
+   "tbl": "beschwerden",
+   "id": "0193a1b2-c3d4-7000-8000-000000000001",
+   "felder": {
+    "antworten": {
+     "q1": "tut sehr weh"
+    }
+   },
+   "ok": false,
+   "python_code": "schema"
+  },
+  {
+   "name": "Beschwerden: Freitext als Hinweis-ID",
+   "tbl": "beschwerden",
+   "id": "0193a1b2-c3d4-7000-8000-000000000001",
+   "felder": {
+    "stopp_bestaetigt": {
+     "freier text": 1
+    }
+   },
+   "ok": false,
+   "python_code": "schema"
+  },
+  {
+   "name": "Beschwerden: unbekanntes Feld notiz",
+   "tbl": "beschwerden",
+   "id": "0193a1b2-c3d4-7000-8000-000000000001",
+   "felder": {
+    "notiz": "Mein Knie tut weh"
+   },
+   "ok": false,
+   "python_code": "unbekanntes_feld"
+  },
+  {
+   "name": "Beschwerden: content_version Freitext",
+   "tbl": "beschwerden",
+   "id": "0193a1b2-c3d4-7000-8000-000000000001",
+   "felder": {
+    "content_version": "Knie tut weh"
+   },
+   "ok": false,
+   "python_code": "schema"
+  },
+  {
+   "name": "Beschwerden: seite ungültig",
+   "tbl": "beschwerden",
+   "id": "0193a1b2-c3d4-7000-8000-000000000001",
+   "felder": {
+    "seite": "oben"
+   },
+   "ok": false,
+   "python_code": "schema"
+  },
+  {
+   "name": "Beschwerden: aktiv kein bool",
+   "tbl": "beschwerden",
+   "id": "0193a1b2-c3d4-7000-8000-000000000001",
+   "felder": {
+    "aktiv": "ja"
+   },
+   "ok": false,
+   "python_code": "schema"
+  },
+  {
+   "name": "Beschwerden: Pflichtfeld nicht null",
+   "tbl": "beschwerden",
+   "id": "0193a1b2-c3d4-7000-8000-000000000001",
+   "felder": {
+    "condition_id": null
+   },
+   "ok": false,
+   "python_code": "schema"
+  },
+  {
+   "name": "Beschwerden: ID kein UUIDv7",
+   "tbl": "beschwerden",
+   "id": "123",
+   "felder": {
+    "aktiv": true
+   },
+   "ok": false,
+   "python_code": "id"
+  },
+  {
+   "name": "Einstellung: Wert außerhalb der Aufzählung",
+   "tbl": "settings",
+   "id": "einheit",
+   "felder": {
+    "wert": "stone"
+   },
+   "ok": false,
+   "python_code": "schema"
+  },
+  {
+   "name": "Einstellung: wochenziel zu groß",
+   "tbl": "settings",
+   "id": "wochenziel",
+   "felder": {
+    "wert": 15
+   },
+   "ok": false,
+   "python_code": "schema"
+  },
+  {
+   "name": "Einstellung: unbekannter Schlüssel",
+   "tbl": "settings",
+   "id": "gibtsnicht",
+   "felder": {
+    "wert": 1
+   },
+   "ok": false,
+   "python_code": "id"
+  },
+  {
+   "name": "Fastentag: ID passt nicht zum Datum-Muster",
+   "tbl": "fasten_tage",
+   "id": "ft-2027-1-5",
+   "felder": {
+    "datum": "2027-01-05"
+   },
+   "ok": false,
+   "python_code": "id"
+  },
+  {
+   "name": "Fastentag: Datum ungültig",
+   "tbl": "fasten_tage",
+   "id": "ft-2027-01-05",
+   "felder": {
+    "datum": "05.01.2027"
+   },
+   "ok": false,
+   "python_code": "schema"
+  },
+  {
+   "name": "Workout: Status ungültig",
+   "tbl": "workouts",
+   "id": "0193a1b2-c3d4-7000-8000-000000000001",
+   "felder": {
+    "status": "kaputt"
+   },
+   "ok": false,
+   "python_code": "schema"
+  },
+  {
+   "name": "Workout: ID keine UUID",
+   "tbl": "workouts",
+   "id": "abc",
+   "felder": {
+    "status": "aktiv"
+   },
+   "ok": false,
+   "python_code": "id"
+  },
+  {
+   "name": "Workout: Zeit negativ",
+   "tbl": "workouts",
+   "id": "0193a1b2-c3d4-7000-8000-000000000001",
+   "felder": {
+    "gestartet_am": -1
+   },
+   "ok": false,
+   "python_code": "schema"
+  },
+  {
+   "name": "Ort: Name zu lang",
+   "tbl": "orte",
+   "id": "0193a1b2-c3d4-7000-8000-000000000001",
+   "felder": {
+    "name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+   },
+   "ok": false,
+   "python_code": "schema"
+  },
+  {
+   "name": "Satz: Typ falsch",
+   "tbl": "saetze",
+   "id": "0193a1b2-c3d4-7000-8000-000000000001",
+   "felder": {
+    "wdh": "zehn"
+   },
+   "ok": false,
+   "python_code": "schema"
+  },
+  {
+   "name": "Feld mit Zeilenumbruch im Muster-Feld",
+   "tbl": "fasten_tage",
+   "id": "ft-2027-01-05\n",
+   "felder": {
+    "datum": "2027-01-05"
+   },
+   "ok": false,
+   "python_code": "id"
+  }
+ ]
+}

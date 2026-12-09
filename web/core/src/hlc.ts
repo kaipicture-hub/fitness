@@ -76,6 +76,22 @@ export class HlcUhr {
     this.offsetMs = ms;
   }
 
+  /**
+   * A3.1 (WP7): Setzt den Zustand der Uhr auf `hoechsteGueltige` (die höchste bekannte HLC, die der Server noch akzeptiert,
+   * also ≤ Serverzeit + 24 h) zurück; `null` = Anfangszustand. Ohne das bliebe `ms` nach einer abgelehnten Zukunfts-HLC
+   * in der Zukunft (tick() ist monoton) und alle Folgeänderungen würden ebenfalls abgelehnt.
+   */
+  zuruecksetzen(hoechsteGueltige: string | null): void {
+    if (hoechsteGueltige === null) {
+      this.ms = 0;
+      this.zaehler = 0;
+      return;
+    }
+    const t = parseHlc(hoechsteGueltige);
+    this.ms = t.ms;
+    this.zaehler = t.zaehler;
+  }
+
   get offset(): number {
     return this.offsetMs;
   }

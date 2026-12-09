@@ -50,3 +50,4 @@ export type { TabellenJson } from "./schema-export.ts";
 export * from "./training/index.ts";
 export * as beschwerden from "./beschwerden/index.ts";
 export * as suche from "./suche/index.ts";
+export * as sync from "./sync/index.ts";

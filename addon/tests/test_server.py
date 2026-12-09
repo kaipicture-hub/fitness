@@ -71,7 +71,8 @@ class ServerTest(unittest.TestCase):
         req = urllib.request.Request(f"http://127.0.0.1:{self.port}/api/v1/sync", data=b"{}", method="POST")
         with self.assertRaises(urllib.error.HTTPError) as cm:
             urllib.request.urlopen(req, timeout=5)
-        self.assertEqual(cm.exception.code, 405)
+        # Ohne HA-Nutzer-Header kein Datenzugriff (WP7: Details in test_sync_*.py)
+        self.assertEqual(cm.exception.code, 403)
 
 
 class IngressTest(unittest.TestCase):

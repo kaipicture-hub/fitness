@@ -57,6 +57,88 @@ describe("Ersatzübungen: Golden", () => {
   });
 });
 
+interface BevFall extends Fall {
+  hotel: boolean; bevorzugt: string; status_ueberschreibt: Record<string, Bewertungsstatus | null> | null;
+  bevorzugt_ergebnis: { id: string; verwendet: boolean; grund: string | null };
+}
+const GB = ladeGolden<{ bevorzugt_faelle: BevFall[] }>("ersatz.json").bevorzugt_faelle;
+
+describe("Ersatzübungen: bevorzugte Übung (A5.1), Golden", () => {
+  it(`alle ${GB.length} Fälle identisch zur Python-Referenz (Treffer, 6. Code, Grund, Anzahl)`, () => {
+    expect(GB.length).toBeGreaterThan(199);
+    const abw: string[] = [];
+    const gruende = new Set<string>();
+    for (const f of GB) {
+      let st = status(f.bewertung);
+      if (f.status_ueberschreibt && st) {
+        st = new Map(st);
+        for (const [k, v] of Object.entries(f.status_ueberschreibt)) { if (v === null) st.delete(k); else st.set(k, v); }
+      }
+      const r = ersatzuebungen(katalog, equipment, f.uebung, { have: have.get(f.profil)!, status: st, ort: f.ort ?? undefined, hotel: f.hotel, n: f.n, bevorzugt: f.bevorzugt });
+      gruende.add(r.bevorzugt?.grund ?? "verwendet");
+      const gleich = r.anzahl === f.anzahl && JSON.stringify(r.treffer.map((t) => [t.id, t.gruende])) === JSON.stringify(f.treffer.map((t) => [t.id, t.gruende]))
+        && r.bevorzugt?.id === f.bevorzugt_ergebnis.id && r.bevorzugt.verwendet === f.bevorzugt_ergebnis.verwendet && r.bevorzugt.grund === f.bevorzugt_ergebnis.grund;
+      if (!gleich) abw.push(`${f.profil}/${f.uebung}/${f.bevorzugt}`);
+    }
+    expect(abw.slice(0, 5)).toEqual([]);
+    // alle acht Gründe und der Erfolgsfall sind im Golden vertreten
+    expect([...gruende].sort()).toEqual(["belastung-ausgeblendet", "belastung-schlechter", "belastung-unbewertet", "falscher-ort", "gleiche-uebung", "nicht-hoteltauglich", "nicht-verfuegbar", "unbekannt", "verwendet"]);
+  });
+  it("Invarianten: verwendet = Platz 1 mit 6 Codes, sonst nirgends; nie unverfügbar/schlechter", () => {
+    for (const f of GB) {
+      const e = f.bevorzugt_ergebnis;
+      if (e.verwendet) {
+        expect(f.treffer[0]!.id).toBe(f.bevorzugt);
+        expect(f.treffer[0]!.gruende.length).toBe(6);
+        expect(f.treffer[0]!.gruende[5]).toBe("bevorzugt");
+        expect(f.treffer.filter((t) => t.id === f.bevorzugt).length).toBe(1);
+      } else {
+        expect(f.treffer.some((t) => t.id === f.bevorzugt)).toBe(false);
+        expect(e.grund === null).toBe(false);
+      }
+    }
+  });
+});
+
+describe("Ersatzübungen: bevorzugte Übung (A5.1), Verhalten", () => {
+  it("nicht passendes Muster zählt nicht: Platz 1, Begründung mit 6. Code", () => {
+    const r = ersatzuebungen(katalog, equipment, "liegestuetz", { have: have.get("alles")!, bevorzugt: "kniebeuge" });
+    expect(r.treffer[0]!.id).toBe("kniebeuge");
+    expect(r.treffer[0]!.gruende.length).toBe(6);
+    expect(r.treffer.length).toBe(5);
+    expect(r.bevorzugt).toEqual({ id: "kniebeuge", verwendet: true, grund: null });
+    expect(begruendungText(r.treffer[0]!.gruende)).toMatch(/bevorzugt/);
+  });
+  it("nicht verfügbar, ausgeblendet, schlechter: erscheint nicht, mit Grund", () => {
+    const ohne = ersatzuebungen(katalog, equipment, "liegestuetz", { have: have.get("ohne-geraete")!, bevorzugt: "lh-bankdruecken" });
+    expect(ohne.bevorzugt).toEqual({ id: "lh-bankdruecken", verwendet: false, grund: "nicht-verfuegbar" });
+    expect(ohne.treffer.some((t) => t.id === "lh-bankdruecken")).toBe(false);
+    const st = new Map<string, Bewertungsstatus>(katalog.map((x) => [x.id, "ok"]));
+    st.set("kniebeuge", "ausblenden");
+    expect(ersatzuebungen(katalog, equipment, "liegestuetz", { have: have.get("alles")!, status: st, bevorzugt: "kniebeuge" }).bevorzugt?.grund).toBe("belastung-ausgeblendet");
+    st.set("kniebeuge", "vorsicht");
+    expect(ersatzuebungen(katalog, equipment, "liegestuetz", { have: have.get("alles")!, status: st, bevorzugt: "kniebeuge" }).bevorzugt?.grund).toBe("belastung-schlechter");
+    st.delete("kniebeuge");
+    expect(ersatzuebungen(katalog, equipment, "liegestuetz", { have: have.get("alles")!, status: st, bevorzugt: "kniebeuge" }).bevorzugt?.grund).toBe("belastung-schlechter");
+  });
+  it("ohne bevorzugt unverändert; unbekannt/gleiche Übung ohne Wirkung", () => {
+    const a = ersatzuebungen(katalog, equipment, "liegestuetz", { have: have.get("alles")! });
+    expect(a.bevorzugt).toBeUndefined();
+    const b = ersatzuebungen(katalog, equipment, "liegestuetz", { have: have.get("alles")!, bevorzugt: "gibt-es-nicht" });
+    expect(b.treffer).toEqual(a.treffer);
+    expect(b.bevorzugt?.grund).toBe("unbekannt");
+    expect(ersatzuebungen(katalog, equipment, "liegestuetz", { have: have.get("alles")!, bevorzugt: "liegestuetz" }).bevorzugt?.grund).toBe("gleiche-uebung");
+  });
+  it("bereits passende Übung rückt auf Platz 1, Anzahl bleibt", () => {
+    const a = ersatzuebungen(katalog, equipment, "liegestuetz", { have: have.get("alles")!, n: 50 });
+    const zweite = a.treffer[3]!.id;
+    const b = ersatzuebungen(katalog, equipment, "liegestuetz", { have: have.get("alles")!, n: 50, bevorzugt: zweite });
+    expect(b.treffer[0]!.id).toBe(zweite);
+    expect(b.anzahl).toBe(a.anzahl);
+    expect(b.treffer.length).toBe(a.treffer.length);
+  });
+});
+
 describe("Ersatzübungen: Verhalten", () => {
   it("unbekannte Übung → Fehler", () => {
     expect(() => ersatzuebungen(katalog, equipment, "gibt-es-nicht", { have: [] })).toThrow("unbekannte");

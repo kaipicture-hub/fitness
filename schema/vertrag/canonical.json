@@ -1,0 +1,23 @@
+{
+  "$comment": "Kanonische JSON-Darstellung (Gleichstand beim Feld-LWW): Python addon/fitsync/jsonutil.kanonisch und TS util/json.canonical müssen identisch sein.",
+  "faelle": [
+    { "wert": null, "erwartet": "null" },
+    { "wert": true, "erwartet": "true" },
+    { "wert": "ä\"\\\u0001/", "erwartet": "\"ä\\\"\\\\\\u0001/\"" },
+    { "wert": " \u007f", "erwartet": "\" \u007f\"" },
+    { "wert": 1.0, "erwartet": "1" },
+    { "wert": -0.0, "erwartet": "0" },
+    { "wert": 0.1, "erwartet": "0.1" },
+    { "wert": 1.5e-7, "erwartet": "1.5e-7" },
+    { "wert": 0.000001, "erwartet": "0.000001" },
+    { "wert": 1e21, "erwartet": "1e+21" },
+    { "wert": 123456789012345680000, "erwartet": "123456789012345680000" },
+    { "wert": 9007199254740991, "erwartet": "9007199254740991" },
+    { "wert": -42, "erwartet": "-42" },
+    { "wert": 70.25, "erwartet": "70.25" },
+    { "wert": [], "erwartet": "[]" },
+    { "wert": {}, "erwartet": "{}" },
+    { "wert": { "b": 1, "a": [true, null, { "z": 1, "y": 2 }] }, "erwartet": "{\"a\":[true,null,{\"y\":2,\"z\":1}],\"b\":1}" },
+    { "wert": { "B": 1, "a": 2, "_": 3 }, "erwartet": "{\"B\":1,\"_\":3,\"a\":2}" }
+  ]
+}

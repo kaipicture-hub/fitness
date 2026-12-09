@@ -1,0 +1,1155 @@
+{
+ "$comment": "Vertragsszenarien Sync (WP7): Python-Server und TS-Client prüfen dieselben Abläufe. Platzhalter <epoch> = Server-Epoche. Server-Zeit fest = now_ms. erwartet_client.zeilen ohne Tabelle geraete (servergepflegt).",
+ "now_ms": 1800000000000,
+ "szenarien": [
+  {
+   "name": "push_einfach",
+   "beschreibung": "Neue Einstellung wird gesendet, Echo und Geräte-Zeile kommen zurück",
+   "geraet": {
+    "id": "geraet-a",
+    "name": "Handy",
+    "plattform": "android",
+    "app_version": "1.0.0"
+   },
+   "client_jetzt_ms": 1800000000000,
+   "client_optionen": {},
+   "server": {},
+   "vorher": [],
+   "ops": [
+    {
+     "setze": [
+      "settings",
+      "einheit",
+      {
+       "wert": "lb"
+      }
+     ]
+    }
+   ],
+   "schritte": [
+    {
+     "pfad": "/api/v1/devices",
+     "request": {
+      "device_id": "geraet-a",
+      "name": "Handy",
+      "plattform": "android",
+      "app_version": "1.0.0",
+      "user_schema": 1
+     },
+     "status": 200,
+     "antwort": {
+      "ok": true,
+      "server_time_ms": 1800000000000
+     }
+    },
+    {
+     "pfad": "/api/v1/sync",
+     "request": {
+      "device_id": "geraet-a",
+      "user_schema": 1,
+      "cursor": 0,
+      "limit": 2000,
+      "epoch": null,
+      "changes": [
+       {
+        "tbl": "settings",
+        "id": "einheit",
+        "f": {
+         "wert": [
+          "lb",
+          "01a3185c5000-0000-9dc7f15f"
+         ]
+        },
+        "v": 1
+       }
+      ]
+     },
+     "status": 200,
+     "antwort": {
+      "applied": 1,
+      "rejected": [],
+      "cursor": 2,
+      "has_more": false,
+      "changes": [
+       {
+        "tbl": "geraete",
+        "id": "geraet-a",
+        "f": {
+         "name": [
+          "Handy",
+          "01a3185c5000-0000-00000000"
+         ],
+         "plattform": [
+          "android",
+          "01a3185c5000-0001-00000000"
+         ],
+         "app_version": [
+          "1.0.0",
+          "01a3185c5000-0002-00000000"
+         ],
+         "user_schema": [
+          1,
+          "01a3185c5000-0003-00000000"
+         ],
+         "ha_user_id": [
+          "u-admin",
+          "01a3185c5000-0004-00000000"
+         ],
+         "zuletzt_sync_am": [
+          1800000000000,
+          "01a3185c5000-0005-00000000"
+         ]
+        },
+        "v": 1,
+        "seq": 1
+       },
+       {
+        "tbl": "settings",
+        "id": "einheit",
+        "f": {
+         "wert": [
+          "lb",
+          "01a3185c5000-0000-9dc7f15f"
+         ]
+        },
+        "v": 1,
+        "seq": 2
+       }
+      ],
+      "epoch": "<epoch>",
+      "server_time_ms": 1800000000000
+     }
+    }
+   ],
+   "erwartet_client": {
+    "oplog": 0,
+    "cursor": 2,
+    "abgelehnt": [],
+    "fehler": null,
+    "zeilen": [
+     {
+      "tbl": "settings",
+      "id": "einheit",
+      "data": {
+       "wert": "lb"
+      },
+      "hlc": {
+       "wert": "01a3185c5000-0000-9dc7f15f"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "pull_fremde_aenderung",
+   "beschreibung": "Gerät B hat Training angelegt; Gerät A holt es ab",
+   "geraet": {
+    "id": "geraet-a",
+    "name": "Handy",
+    "plattform": "android",
+    "app_version": "1.0.0"
+   },
+   "client_jetzt_ms": 1800000000000,
+   "client_optionen": {},
+   "server": {},
+   "vorher": [
+    {
+     "pfad": "/api/v1/devices",
+     "geraet": {
+      "id": "geraet-b",
+      "name": "Browser",
+      "plattform": "web",
+      "app_version": "1.0.0"
+     },
+     "request": {
+      "device_id": "geraet-b",
+      "name": "Browser",
+      "plattform": "web",
+      "app_version": "1.0.0",
+      "user_schema": 1
+     }
+    },
+    {
+     "pfad": "/api/v1/sync",
+     "geraet": {
+      "id": "geraet-b",
+      "name": "Browser",
+      "plattform": "web",
+      "app_version": "1.0.0"
+     },
+     "request": {
+      "device_id": "geraet-b",
+      "user_schema": 1,
+      "cursor": 0,
+      "limit": 2000,
+      "epoch": null,
+      "changes": [
+       {
+        "tbl": "workouts",
+        "id": "0193a1b2-c3d4-7000-8000-000000000001",
+        "f": {
+         "gestartet_am": [
+          1799999995000,
+          "01a3185c3c78-0000-9ec7f2f2"
+         ],
+         "datum": [
+          "2027-01-15",
+          "01a3185c3c78-0001-9ec7f2f2"
+         ],
+         "zeitzone": [
+          "Europe/Berlin",
+          "01a3185c3c78-0002-9ec7f2f2"
+         ],
+         "status": [
+          "aktiv",
+          "01a3185c3c78-0003-9ec7f2f2"
+         ]
+        },
+        "v": 1
+       }
+      ]
+     }
+    }
+   ],
+   "ops": [],
+   "schritte": [
+    {
+     "pfad": "/api/v1/devices",
+     "request": {
+      "device_id": "geraet-a",
+      "name": "Handy",
+      "plattform": "android",
+      "app_version": "1.0.0",
+      "user_schema": 1
+     },
+     "status": 200,
+     "antwort": {
+      "ok": true,
+      "server_time_ms": 1800000000000
+     }
+    },
+    {
+     "pfad": "/api/v1/sync",
+     "request": {
+      "device_id": "geraet-a",
+      "user_schema": 1,
+      "cursor": 0,
+      "limit": 2000,
+      "epoch": null,
+      "changes": []
+     },
+     "status": 200,
+     "antwort": {
+      "applied": 0,
+      "rejected": [],
+      "cursor": 3,
+      "has_more": false,
+      "changes": [
+       {
+        "tbl": "geraete",
+        "id": "geraet-b",
+        "f": {
+         "name": [
+          "Browser",
+          "01a3185c5000-0000-00000000"
+         ],
+         "plattform": [
+          "web",
+          "01a3185c5000-0001-00000000"
+         ],
+         "app_version": [
+          "1.0.0",
+          "01a3185c5000-0002-00000000"
+         ],
+         "user_schema": [
+          1,
+          "01a3185c5000-0003-00000000"
+         ],
+         "ha_user_id": [
+          "u-admin",
+          "01a3185c5000-0004-00000000"
+         ],
+         "zuletzt_sync_am": [
+          1800000000000,
+          "01a3185c5000-0005-00000000"
+         ]
+        },
+        "v": 1,
+        "seq": 1
+       },
+       {
+        "tbl": "workouts",
+        "id": "0193a1b2-c3d4-7000-8000-000000000001",
+        "f": {
+         "gestartet_am": [
+          1799999995000,
+          "01a3185c3c78-0000-9ec7f2f2"
+         ],
+         "datum": [
+          "2027-01-15",
+          "01a3185c3c78-0001-9ec7f2f2"
+         ],
+         "zeitzone": [
+          "Europe/Berlin",
+          "01a3185c3c78-0002-9ec7f2f2"
+         ],
+         "status": [
+          "aktiv",
+          "01a3185c3c78-0003-9ec7f2f2"
+         ]
+        },
+        "v": 1,
+        "seq": 2
+       },
+       {
+        "tbl": "geraete",
+        "id": "geraet-a",
+        "f": {
+         "name": [
+          "Handy",
+          "01a3185c5000-0006-00000000"
+         ],
+         "plattform": [
+          "android",
+          "01a3185c5000-0007-00000000"
+         ],
+         "app_version": [
+          "1.0.0",
+          "01a3185c5000-0008-00000000"
+         ],
+         "user_schema": [
+          1,
+          "01a3185c5000-0009-00000000"
+         ],
+         "ha_user_id": [
+          "u-admin",
+          "01a3185c5000-000a-00000000"
+         ],
+         "zuletzt_sync_am": [
+          1800000000000,
+          "01a3185c5000-000b-00000000"
+         ]
+        },
+        "v": 1,
+        "seq": 3
+       }
+      ],
+      "epoch": "<epoch>",
+      "server_time_ms": 1800000000000
+     }
+    }
+   ],
+   "erwartet_client": {
+    "oplog": 0,
+    "cursor": 3,
+    "abgelehnt": [],
+    "fehler": null,
+    "zeilen": [
+     {
+      "tbl": "workouts",
+      "id": "0193a1b2-c3d4-7000-8000-000000000001",
+      "data": {
+       "gestartet_am": 1799999995000,
+       "datum": "2027-01-15",
+       "zeitzone": "Europe/Berlin",
+       "status": "aktiv"
+      },
+      "hlc": {
+       "gestartet_am": "01a3185c3c78-0000-9ec7f2f2",
+       "datum": "01a3185c3c78-0001-9ec7f2f2",
+       "zeitzone": "01a3185c3c78-0002-9ec7f2f2",
+       "status": "01a3185c3c78-0003-9ec7f2f2"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "uhr_plus_3_tage",
+   "beschreibung": "Client-Uhr geht 3 Tage vor: Server lehnt hlc_zukunft ab, Client korrigiert Uhr, stempelt neu, sendet erneut",
+   "geraet": {
+    "id": "geraet-a",
+    "name": "Handy",
+    "plattform": "android",
+    "app_version": "1.0.0"
+   },
+   "client_jetzt_ms": 1800259200000,
+   "client_optionen": {},
+   "server": {},
+   "vorher": [],
+   "ops": [
+    {
+     "setze": [
+      "settings",
+      "wochenziel",
+      {
+       "wert": 5
+      }
+     ]
+    }
+   ],
+   "schritte": [
+    {
+     "pfad": "/api/v1/devices",
+     "request": {
+      "device_id": "geraet-a",
+      "name": "Handy",
+      "plattform": "android",
+      "app_version": "1.0.0",
+      "user_schema": 1
+     },
+     "status": 200,
+     "antwort": {
+      "ok": true,
+      "server_time_ms": 1800000000000
+     }
+    },
+    {
+     "pfad": "/api/v1/sync",
+     "request": {
+      "device_id": "geraet-a",
+      "user_schema": 1,
+      "cursor": 0,
+      "limit": 2000,
+      "epoch": null,
+      "changes": [
+       {
+        "tbl": "settings",
+        "id": "wochenziel",
+        "f": {
+         "wert": [
+          5,
+          "01a327cf6400-0000-9dc7f15f"
+         ]
+        },
+        "v": 1
+       }
+      ]
+     },
+     "status": 200,
+     "antwort": {
+      "applied": 0,
+      "rejected": [
+       {
+        "i": 0,
+        "tbl": "settings",
+        "id": "wochenziel",
+        "feld": "wert",
+        "code": "hlc_zukunft",
+        "grund": "HLC liegt mehr als 24 h in der Zukunft"
+       }
+      ],
+      "cursor": 1,
+      "has_more": false,
+      "changes": [
+       {
+        "tbl": "geraete",
+        "id": "geraet-a",
+        "f": {
+         "name": [
+          "Handy",
+          "01a3185c5000-0000-00000000"
+         ],
+         "plattform": [
+          "android",
+          "01a3185c5000-0001-00000000"
+         ],
+         "app_version": [
+          "1.0.0",
+          "01a3185c5000-0002-00000000"
+         ],
+         "user_schema": [
+          1,
+          "01a3185c5000-0003-00000000"
+         ],
+         "ha_user_id": [
+          "u-admin",
+          "01a3185c5000-0004-00000000"
+         ],
+         "zuletzt_sync_am": [
+          1800000000000,
+          "01a3185c5000-0005-00000000"
+         ]
+        },
+        "v": 1,
+        "seq": 1
+       }
+      ],
+      "epoch": "<epoch>",
+      "server_time_ms": 1800000000000
+     }
+    },
+    {
+     "pfad": "/api/v1/sync",
+     "request": {
+      "device_id": "geraet-a",
+      "user_schema": 1,
+      "cursor": 1,
+      "limit": 2000,
+      "epoch": "<epoch>",
+      "changes": [
+       {
+        "tbl": "settings",
+        "id": "wochenziel",
+        "f": {
+         "wert": [
+          5,
+          "01a3185c5000-0000-9dc7f15f"
+         ]
+        },
+        "v": 1
+       }
+      ]
+     },
+     "status": 200,
+     "antwort": {
+      "applied": 1,
+      "rejected": [],
+      "cursor": 2,
+      "has_more": false,
+      "changes": [
+       {
+        "tbl": "settings",
+        "id": "wochenziel",
+        "f": {
+         "wert": [
+          5,
+          "01a3185c5000-0000-9dc7f15f"
+         ]
+        },
+        "v": 1,
+        "seq": 2
+       }
+      ],
+      "epoch": "<epoch>",
+      "server_time_ms": 1800000000000
+     }
+    }
+   ],
+   "erwartet_client": {
+    "oplog": 0,
+    "cursor": 2,
+    "abgelehnt": [],
+    "fehler": null,
+    "offset_ms": -259200000,
+    "zeilen": [
+     {
+      "tbl": "settings",
+      "id": "wochenziel",
+      "data": {
+       "wert": 5
+      },
+      "hlc": {
+       "wert": "01a3185c5000-0000-9dc7f15f"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "beschwerden_freitext_abgelehnt",
+   "beschreibung": "Server lehnt Freitext-Feld im Beschwerden-Profil endgültig ab; Client hält es als abgelehnt fest, bestätigt aber den Oplog erst danach",
+   "geraet": {
+    "id": "geraet-a",
+    "name": "Handy",
+    "plattform": "android",
+    "app_version": "1.0.0"
+   },
+   "client_jetzt_ms": 1800000000000,
+   "client_optionen": {},
+   "server": {},
+   "vorher": [],
+   "ops": [
+    {
+     "setze": [
+      "beschwerden",
+      "0193a1b2-c3d4-7000-8000-000000000002",
+      {
+       "condition_id": "knie-arthrose",
+       "seite": "links",
+       "antworten": {},
+       "aktiv": true
+      }
+     ]
+    },
+    {
+     "roh": [
+      "beschwerden",
+      "0193a1b2-c3d4-7000-8000-000000000002",
+      {
+       "notiz": "Mein Knie tut seit Montag weh"
+      }
+     ]
+    }
+   ],
+   "schritte": [
+    {
+     "pfad": "/api/v1/devices",
+     "request": {
+      "device_id": "geraet-a",
+      "name": "Handy",
+      "plattform": "android",
+      "app_version": "1.0.0",
+      "user_schema": 1
+     },
+     "status": 200,
+     "antwort": {
+      "ok": true,
+      "server_time_ms": 1800000000000
+     }
+    },
+    {
+     "pfad": "/api/v1/sync",
+     "request": {
+      "device_id": "geraet-a",
+      "user_schema": 1,
+      "cursor": 0,
+      "limit": 2000,
+      "epoch": null,
+      "changes": [
+       {
+        "tbl": "beschwerden",
+        "id": "0193a1b2-c3d4-7000-8000-000000000002",
+        "f": {
+         "condition_id": [
+          "knie-arthrose",
+          "01a3185c5000-0000-9dc7f15f"
+         ],
+         "seite": [
+          "links",
+          "01a3185c5000-0001-9dc7f15f"
+         ],
+         "antworten": [
+          {},
+          "01a3185c5000-0002-9dc7f15f"
+         ],
+         "aktiv": [
+          true,
+          "01a3185c5000-0003-9dc7f15f"
+         ],
+         "notiz": [
+          "Mein Knie tut seit Montag weh",
+          "01a3185c5000-0004-9dc7f15f"
+         ]
+        },
+        "v": 1
+       }
+      ]
+     },
+     "status": 200,
+     "antwort": {
+      "applied": 1,
+      "rejected": [
+       {
+        "i": 0,
+        "tbl": "beschwerden",
+        "id": "0193a1b2-c3d4-7000-8000-000000000002",
+        "feld": "notiz",
+        "code": "unbekanntes_feld",
+        "grund": "Feld in dieser Tabelle nicht zulässig: notiz"
+       }
+      ],
+      "cursor": 2,
+      "has_more": false,
+      "changes": [
+       {
+        "tbl": "geraete",
+        "id": "geraet-a",
+        "f": {
+         "name": [
+          "Handy",
+          "01a3185c5000-0000-00000000"
+         ],
+         "plattform": [
+          "android",
+          "01a3185c5000-0001-00000000"
+         ],
+         "app_version": [
+          "1.0.0",
+          "01a3185c5000-0002-00000000"
+         ],
+         "user_schema": [
+          1,
+          "01a3185c5000-0003-00000000"
+         ],
+         "ha_user_id": [
+          "u-admin",
+          "01a3185c5000-0004-00000000"
+         ],
+         "zuletzt_sync_am": [
+          1800000000000,
+          "01a3185c5000-0005-00000000"
+         ]
+        },
+        "v": 1,
+        "seq": 1
+       },
+       {
+        "tbl": "beschwerden",
+        "id": "0193a1b2-c3d4-7000-8000-000000000002",
+        "f": {
+         "condition_id": [
+          "knie-arthrose",
+          "01a3185c5000-0000-9dc7f15f"
+         ],
+         "seite": [
+          "links",
+          "01a3185c5000-0001-9dc7f15f"
+         ],
+         "antworten": [
+          {},
+          "01a3185c5000-0002-9dc7f15f"
+         ],
+         "aktiv": [
+          true,
+          "01a3185c5000-0003-9dc7f15f"
+         ]
+        },
+        "v": 1,
+        "seq": 2
+       }
+      ],
+      "epoch": "<epoch>",
+      "server_time_ms": 1800000000000
+     }
+    }
+   ],
+   "erwartet_client": {
+    "oplog": 0,
+    "cursor": 2,
+    "abgelehnt": [
+     {
+      "tbl": "beschwerden",
+      "id": "0193a1b2-c3d4-7000-8000-000000000002",
+      "feld": "notiz",
+      "code": "unbekanntes_feld"
+     }
+    ],
+    "fehler": null,
+    "zeilen": [
+     {
+      "tbl": "beschwerden",
+      "id": "0193a1b2-c3d4-7000-8000-000000000002",
+      "data": {
+       "condition_id": "knie-arthrose",
+       "seite": "links",
+       "antworten": {},
+       "aktiv": true,
+       "notiz": "Mein Knie tut seit Montag weh"
+      },
+      "hlc": {
+       "condition_id": "01a3185c5000-0000-9dc7f15f",
+       "seite": "01a3185c5000-0001-9dc7f15f",
+       "antworten": "01a3185c5000-0002-9dc7f15f",
+       "aktiv": "01a3185c5000-0003-9dc7f15f",
+       "notiz": "01a3185c5000-0004-9dc7f15f"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "app_zu_alt",
+   "beschreibung": "Server verlangt neueres user_schema: Client pausiert und behält alle Änderungen",
+   "geraet": {
+    "id": "geraet-a",
+    "name": "Handy",
+    "plattform": "android",
+    "app_version": "1.0.0"
+   },
+   "client_jetzt_ms": 1800000000000,
+   "client_optionen": {},
+   "server": {
+    "min_client_schema": 2
+   },
+   "vorher": [],
+   "ops": [
+    {
+     "setze": [
+      "settings",
+      "einheit",
+      {
+       "wert": "lb"
+      }
+     ]
+    }
+   ],
+   "schritte": [
+    {
+     "pfad": "/api/v1/devices",
+     "request": {
+      "device_id": "geraet-a",
+      "name": "Handy",
+      "plattform": "android",
+      "app_version": "1.0.0",
+      "user_schema": 1
+     },
+     "status": 426,
+     "antwort": {
+      "error": "App aktualisieren",
+      "code": "app_aktualisieren",
+      "min_client_schema": 2
+     }
+    }
+   ],
+   "erwartet_client": {
+    "oplog": 1,
+    "cursor": 0,
+    "abgelehnt": [],
+    "fehler": {
+     "art": "update",
+     "status": 426,
+     "wiederholbar": false
+    },
+    "zeilen": [
+     {
+      "tbl": "settings",
+      "id": "einheit",
+      "data": {
+       "wert": "lb"
+      },
+      "hlc": {
+       "wert": "01a3185c5000-0000-9dc7f15f"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "paging",
+   "beschreibung": "Kleine Seitengröße: has_more führt zu weiteren Abfragen bis alles geholt ist",
+   "geraet": {
+    "id": "geraet-a",
+    "name": "Handy",
+    "plattform": "android",
+    "app_version": "1.0.0"
+   },
+   "client_jetzt_ms": 1800000000000,
+   "client_optionen": {
+    "seitenGroesse": 2
+   },
+   "server": {},
+   "vorher": [
+    {
+     "pfad": "/api/v1/devices",
+     "geraet": {
+      "id": "geraet-b",
+      "name": "Browser",
+      "plattform": "web",
+      "app_version": "1.0.0"
+     },
+     "request": {
+      "device_id": "geraet-b",
+      "name": "Browser",
+      "plattform": "web",
+      "app_version": "1.0.0",
+      "user_schema": 1
+     }
+    },
+    {
+     "pfad": "/api/v1/sync",
+     "geraet": {
+      "id": "geraet-b",
+      "name": "Browser",
+      "plattform": "web",
+      "app_version": "1.0.0"
+     },
+     "request": {
+      "device_id": "geraet-b",
+      "user_schema": 1,
+      "cursor": 0,
+      "limit": 2000,
+      "epoch": null,
+      "changes": [
+       {
+        "tbl": "koerperwerte",
+        "id": "0193a1b2-c3d4-7000-8000-000000000003",
+        "f": {
+         "datum": [
+          "2027-01-11",
+          "01a3185c2cd9-0000-9ec7f2f2"
+         ],
+         "gewicht_kg": [
+          71,
+          "01a3185c2cd9-0001-9ec7f2f2"
+         ]
+        },
+        "v": 1
+       },
+       {
+        "tbl": "koerperwerte",
+        "id": "0193a1b2-c3d4-7000-8000-000000000004",
+        "f": {
+         "datum": [
+          "2027-01-12",
+          "01a3185c2cda-0000-9ec7f2f2"
+         ],
+         "gewicht_kg": [
+          72,
+          "01a3185c2cda-0001-9ec7f2f2"
+         ]
+        },
+        "v": 1
+       },
+       {
+        "tbl": "koerperwerte",
+        "id": "0193a1b2-c3d4-7000-8000-000000000005",
+        "f": {
+         "datum": [
+          "2027-01-13",
+          "01a3185c2cdb-0000-9ec7f2f2"
+         ],
+         "gewicht_kg": [
+          73,
+          "01a3185c2cdb-0001-9ec7f2f2"
+         ]
+        },
+        "v": 1
+       }
+      ]
+     }
+    }
+   ],
+   "ops": [],
+   "schritte": [
+    {
+     "pfad": "/api/v1/devices",
+     "request": {
+      "device_id": "geraet-a",
+      "name": "Handy",
+      "plattform": "android",
+      "app_version": "1.0.0",
+      "user_schema": 1
+     },
+     "status": 200,
+     "antwort": {
+      "ok": true,
+      "server_time_ms": 1800000000000
+     }
+    },
+    {
+     "pfad": "/api/v1/sync",
+     "request": {
+      "device_id": "geraet-a",
+      "user_schema": 1,
+      "cursor": 0,
+      "limit": 2,
+      "epoch": null,
+      "changes": []
+     },
+     "status": 200,
+     "antwort": {
+      "applied": 0,
+      "rejected": [],
+      "cursor": 2,
+      "has_more": true,
+      "changes": [
+       {
+        "tbl": "geraete",
+        "id": "geraet-b",
+        "f": {
+         "name": [
+          "Browser",
+          "01a3185c5000-0000-00000000"
+         ],
+         "plattform": [
+          "web",
+          "01a3185c5000-0001-00000000"
+         ],
+         "app_version": [
+          "1.0.0",
+          "01a3185c5000-0002-00000000"
+         ],
+         "user_schema": [
+          1,
+          "01a3185c5000-0003-00000000"
+         ],
+         "ha_user_id": [
+          "u-admin",
+          "01a3185c5000-0004-00000000"
+         ],
+         "zuletzt_sync_am": [
+          1800000000000,
+          "01a3185c5000-0005-00000000"
+         ]
+        },
+        "v": 1,
+        "seq": 1
+       },
+       {
+        "tbl": "koerperwerte",
+        "id": "0193a1b2-c3d4-7000-8000-000000000003",
+        "f": {
+         "datum": [
+          "2027-01-11",
+          "01a3185c2cd9-0000-9ec7f2f2"
+         ],
+         "gewicht_kg": [
+          71,
+          "01a3185c2cd9-0001-9ec7f2f2"
+         ]
+        },
+        "v": 1,
+        "seq": 2
+       }
+      ],
+      "epoch": "<epoch>",
+      "server_time_ms": 1800000000000
+     }
+    },
+    {
+     "pfad": "/api/v1/sync",
+     "request": {
+      "device_id": "geraet-a",
+      "user_schema": 1,
+      "cursor": 2,
+      "limit": 2,
+      "epoch": "<epoch>",
+      "changes": []
+     },
+     "status": 200,
+     "antwort": {
+      "applied": 0,
+      "rejected": [],
+      "cursor": 4,
+      "has_more": true,
+      "changes": [
+       {
+        "tbl": "koerperwerte",
+        "id": "0193a1b2-c3d4-7000-8000-000000000004",
+        "f": {
+         "datum": [
+          "2027-01-12",
+          "01a3185c2cda-0000-9ec7f2f2"
+         ],
+         "gewicht_kg": [
+          72,
+          "01a3185c2cda-0001-9ec7f2f2"
+         ]
+        },
+        "v": 1,
+        "seq": 3
+       },
+       {
+        "tbl": "koerperwerte",
+        "id": "0193a1b2-c3d4-7000-8000-000000000005",
+        "f": {
+         "datum": [
+          "2027-01-13",
+          "01a3185c2cdb-0000-9ec7f2f2"
+         ],
+         "gewicht_kg": [
+          73,
+          "01a3185c2cdb-0001-9ec7f2f2"
+         ]
+        },
+        "v": 1,
+        "seq": 4
+       }
+      ],
+      "epoch": "<epoch>",
+      "server_time_ms": 1800000000000
+     }
+    },
+    {
+     "pfad": "/api/v1/sync",
+     "request": {
+      "device_id": "geraet-a",
+      "user_schema": 1,
+      "cursor": 4,
+      "limit": 2,
+      "epoch": "<epoch>",
+      "changes": []
+     },
+     "status": 200,
+     "antwort": {
+      "applied": 0,
+      "rejected": [],
+      "cursor": 5,
+      "has_more": false,
+      "changes": [
+       {
+        "tbl": "geraete",
+        "id": "geraet-a",
+        "f": {
+         "name": [
+          "Handy",
+          "01a3185c5000-0006-00000000"
+         ],
+         "plattform": [
+          "android",
+          "01a3185c5000-0007-00000000"
+         ],
+         "app_version": [
+          "1.0.0",
+          "01a3185c5000-0008-00000000"
+         ],
+         "user_schema": [
+          1,
+          "01a3185c5000-0009-00000000"
+         ],
+         "ha_user_id": [
+          "u-admin",
+          "01a3185c5000-000a-00000000"
+         ],
+         "zuletzt_sync_am": [
+          1800000000000,
+          "01a3185c5000-000b-00000000"
+         ]
+        },
+        "v": 1,
+        "seq": 5
+       }
+      ],
+      "epoch": "<epoch>",
+      "server_time_ms": 1800000000000
+     }
+    }
+   ],
+   "erwartet_client": {
+    "oplog": 0,
+    "cursor": 5,
+    "abgelehnt": [],
+    "fehler": null,
+    "zeilen": [
+     {
+      "tbl": "koerperwerte",
+      "id": "0193a1b2-c3d4-7000-8000-000000000003",
+      "data": {
+       "datum": "2027-01-11",
+       "gewicht_kg": 71
+      },
+      "hlc": {
+       "datum": "01a3185c2cd9-0000-9ec7f2f2",
+       "gewicht_kg": "01a3185c2cd9-0001-9ec7f2f2"
+      }
+     },
+     {
+      "tbl": "koerperwerte",
+      "id": "0193a1b2-c3d4-7000-8000-000000000004",
+      "data": {
+       "datum": "2027-01-12",
+       "gewicht_kg": 72
+      },
+      "hlc": {
+       "datum": "01a3185c2cda-0000-9ec7f2f2",
+       "gewicht_kg": "01a3185c2cda-0001-9ec7f2f2"
+      }
+     },
+     {
+      "tbl": "koerperwerte",
+      "id": "0193a1b2-c3d4-7000-8000-000000000005",
+      "data": {
+       "datum": "2027-01-13",
+       "gewicht_kg": 73
+      },
+      "hlc": {
+       "datum": "01a3185c2cdb-0000-9ec7f2f2",
+       "gewicht_kg": "01a3185c2cdb-0001-9ec7f2f2"
+      }
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -20,8 +20,8 @@ d = {"id": "kh-schulterdruecken", "version": 2,
      "props": props,
      "keyframes": [
         {"name": "oben", "pose": {"root": [2, 56], "trunk": -9, "hip_l": 88, "hip_abd_l": 6, "knee_l": 92, "ankle_l": 0, "neck": 0,
-                                  "shoulder_l": 160, "shoulder_plane_l": 55, "shoulder_rot_l": -55, "elbow_l": 12, "wrist_l": 0},
-         "fix": CONT + [{"point": "grip_l", "to": "shoulder_l", "offset": [1, 55, None]}],
+                                  "shoulder_l": 159, "shoulder_plane_l": 48, "shoulder_rot_l": -3, "elbow_l": 15, "wrist_l": 0},
+         "fix": CONT + [{"point": "grip_l", "to": "shoulder_l", "offset": [1, 61.5, 13.2]}],
          "free": ["root", "trunk", "neck", "leg", "arm"], "hold": 0.25, "linear": [{"point": "grip_l", "free": ["arm"]}]},
         {"name": "unten", "pose": {"shoulder_l": 78, "shoulder_plane_l": 55, "shoulder_rot_l": -60, "elbow_l": 92, "wrist_l": 0},
          "fix": [dict(f, at="keep") if f.get("point") == "heel_l" else f for f in CONT] +
@@ -52,7 +52,7 @@ if os.environ.get("NOFEHLER") != "1":
       "text": "Hanteln parallel, Arme in der Schulterblattebene, oben nicht ganz durchstrecken.",
       "marke": {"point": "grip_l", "kf": "unten", "views": ["front"]},
       "props": [props[0], SB] + DB([1, 0, 0]),
-      "keyframes": {"oben": {"pose": {"shoulder_plane_l": 30, "elbow_l": 22, "shoulder_rot_l": -62}, "fix": [f for f in d["keyframes"][0]["fix"] if f.get("point") != "grip_l"] + [{"point": "grip_l", "to": "shoulder_l", "offset": [1, 57, None]}]},
+      "keyframes": {"oben": {"pose": {"shoulder_l": 156, "shoulder_plane_l": 27, "elbow_l": 21, "shoulder_rot_l": -21}, "fix": [f for f in d["keyframes"][0]["fix"] if f.get("point") != "grip_l"] + [{"point": "grip_l", "to": "shoulder_l", "offset": [1, 61.2, 12]}]},
                     "unten": {"pose": {"shoulder_plane_l": 30, "shoulder_l": 70, "shoulder_rot_l": -45}}}}]
 write(d)
 check("kh-schulterdruecken", os.environ.get("OK") == "1")

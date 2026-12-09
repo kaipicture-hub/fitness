@@ -27,7 +27,14 @@ Regel (fachlich, deterministisch, ohne Zufall):
     hauptmuskel:  hauptmuskel-gleich (Mengen identisch) | hauptmuskel-teilweise
     schwierigkeit: schwierigkeit-gleich | schwierigkeit-leichter | schwierigkeit-schwerer
     belastung:    belastung-ok | belastung-vorsicht
-Aufruf: python3 tools/ersatz_referenz.py <uebung-id> [--have id,id,...|alles] [--ort zuhause|gym|unterwegs] [--n 5]
+  Bevorzugte Übung (Option `bevorzugt`, Nutzereinstellung `uebung_einstellungen.ersatz_bevorzugt`, Opus-Auflage A5.1):
+    Platz 1, WENN sie (a) existiert und nicht die Ausgangsübung ist, (b) verfügbar ist (Equipment, `ort`, `hotel`) und
+    (c) belastungskonform ist (Status ok/vorsicht, Rang <= Rang der Ausgangsübung). Typ, Muster, Bewegung, Hauptmuskel und
+    Familie zählen dabei NICHT (ausdrückliche Wahl des Nutzers). Begründung: die 5 üblichen Codes (aus den Fakten der Übung
+    berechnet) plus als 6. Code `bevorzugt`. Sie zählt in `n` mit; `anzahl` zählt sie mit, auch wenn sie sonst nicht passt.
+    Sonst erscheint sie nicht; `bevorzugt` im Ergebnis nennt den Grund: unbekannt | gleiche-uebung | nicht-verfuegbar |
+    falscher-ort | nicht-hoteltauglich | belastung-ausgeblendet | belastung-unbewertet | belastung-schlechter.
+Aufruf: python3 tools/ersatz_referenz.py <uebung-id> [--have id,id,...|alles] [--ort zuhause|gym|unterwegs] [--n 5] [--bevorzugt id]
 """
 import json, os, sys
 
@@ -57,7 +64,7 @@ def hotel_tauglich(x):
     return "unterwegs" in x["orte"] and u.get("platz") == "klein" and u.get("leise") is True and not u.get("draussen")
 
 
-def ersatz(katalog, eq, uebung_id, have, status=None, ort=None, n=STANDARD_N, hotel=False):
+def ersatz(katalog, eq, uebung_id, have, status=None, ort=None, n=STANDARD_N, hotel=False, bevorzugt=None):
     """-> {"anzahl": Zahl aller geeigneten Kandidaten, "treffer": [{"id", "gruende": [5 Codes]}]} (höchstens n).
     have: Equipment-IDs, UNEXPANDIERT (der Abschluss über „ersetzt“ geschieht hier). status: {id: Status} oder None (alle ok)."""
     expand, available = merge.equipment_logik(eq)
@@ -67,6 +74,15 @@ def ersatz(katalog, eq, uebung_id, have, status=None, ort=None, n=STANDARD_N, ho
     st = (lambda i: "ok") if status is None else (lambda i: status.get(i, "unbewertet"))
     rang_x = STATUS_RANG[st(uebung_id)]
     px, mx, bx = set(x["muscles_hint"]["primary"]), x["muskel_rolle"], set(x["bewegung"])
+    def codes(c, s):
+        bc, pc = set(c["bewegung"]), set(c["muscles_hint"]["primary"])
+        d = c["schwierigkeit"] - x["schwierigkeit"]
+        return ["gleiche-familie" if c["familie"] == x["familie"] else "andere-familie",
+                "bewegung-gleich" if bc == bx else "bewegung-aehnlich",
+                "hauptmuskel-gleich" if pc == px else "hauptmuskel-teilweise",
+                "schwierigkeit-gleich" if d == 0 else ("schwierigkeit-leichter" if d < 0 else "schwierigkeit-schwerer"),
+                "belastung-ok" if s == "ok" else "belastung-vorsicht"]
+
     kand = []
     for c in katalog:
         if c["id"] == x["id"] or c["typ"] != x["typ"] or c["muskel_rolle"] != mx or c["muster"] != x["muster"]:
@@ -82,14 +98,42 @@ def ersatz(katalog, eq, uebung_id, have, status=None, ort=None, n=STANDARD_N, ho
         fam = c["familie"] == x["familie"]
         bgl, pgl = bc == bx, pc == px
         d = c["schwierigkeit"] - x["schwierigkeit"]
-        gr = ["gleiche-familie" if fam else "andere-familie",
-              "bewegung-gleich" if bgl else "bewegung-aehnlich",
-              "hauptmuskel-gleich" if pgl else "hauptmuskel-teilweise",
-              "schwierigkeit-gleich" if d == 0 else ("schwierigkeit-leichter" if d < 0 else "schwierigkeit-schwerer"),
-              "belastung-ok" if s == "ok" else "belastung-vorsicht"]
-        kand.append(((STATUS_RANG[s], 0 if fam else 1, 0 if bgl else 1, 0 if pgl else 1, abs(d), c["prioritaet"], c["id"]), c["id"], gr))
+        kand.append(((STATUS_RANG[s], 0 if fam else 1, 0 if bgl else 1, 0 if pgl else 1, abs(d), c["prioritaet"], c["id"]), c["id"], codes(c, s)))
     kand.sort(key=lambda k: k[0])
-    return {"anzahl": len(kand), "treffer": [{"id": i, "gruende": g} for _, i, g in kand[:n]]}
+    liste = [(i, g) for _, i, g in kand]
+    anzahl = len(liste)
+    ergebnis = {}
+    if bevorzugt is not None:
+        c = by_id.get(bevorzugt)
+        s = st(bevorzugt) if c is not None else None
+        if c is None:
+            grund = "unbekannt"
+        elif c["id"] == x["id"]:
+            grund = "gleiche-uebung"
+        elif not available(c, h):
+            grund = "nicht-verfuegbar"
+        elif ort is not None and ort not in c["orte"]:
+            grund = "falscher-ort"
+        elif hotel and not hotel_tauglich(c):
+            grund = "nicht-hoteltauglich"
+        elif s == "ausblenden":
+            grund = "belastung-ausgeblendet"
+        elif s == "unbewertet":
+            grund = "belastung-unbewertet"
+        elif STATUS_RANG[s] > rang_x:
+            grund = "belastung-schlechter"
+        else:
+            grund = None
+        if grund is None:
+            if any(i == bevorzugt for i, _ in liste):
+                liste = [(i, g) for i, g in liste if i != bevorzugt]
+            else:
+                anzahl += 1
+            liste.insert(0, (bevorzugt, codes(c, s) + ["bevorzugt"]))
+        ergebnis["bevorzugt"] = {"id": bevorzugt, "verwendet": grund is None, "grund": grund}
+    ergebnis["anzahl"] = anzahl
+    ergebnis["treffer"] = [{"id": i, "gruende": g} for i, g in liste[:n]]
+    return ergebnis
 
 
 def main(argv):
@@ -104,7 +148,8 @@ def main(argv):
         have = {q for q, e in eq.items() if e["standard_vorhanden"]}
     if "--ort" in argv: ort = argv[argv.index("--ort") + 1]
     if "--n" in argv: n = int(argv[argv.index("--n") + 1])
-    r = ersatz(katalog, eq, argv[0], have, None, ort, n)
+    bev = argv[argv.index("--bevorzugt") + 1] if "--bevorzugt" in argv else None
+    r = ersatz(katalog, eq, argv[0], have, None, ort, n, False, bev)
     print(json.dumps(r, ensure_ascii=False, indent=1))
     return 0
 

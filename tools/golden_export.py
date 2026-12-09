@@ -360,6 +360,7 @@ def equipment(out, B, z):
 
 # ------------------------------------------------------------------------------------------------ Ersatzübungen (WP5)
 ERSATZ_OHNE = 50      # Fälle ohne Beschwerden (alle Übungen ok)
+ERSATZ_BEVORZUGT = 220  # Fälle mit bevorzugter Ersatzübung (A5.1)
 ERSATZ_MIT = 200      # Fälle mit Beschwerden-Szenario (Bewertung aus bewertung/*.json.gz)
 ERSATZ_PROFILE = [(pid, None) for pid, _, _ in PROFILE] + [("ohne-geraete", "unterwegs"), ("kurzhanteln-bank", "zuhause"), ("alles", "gym")]
 
@@ -379,6 +380,13 @@ def ersatz(out, B, z):
                 quellen.append((f"bewertung/{c['id']}__{sz}" + (f"__{seite}" if seite else "") + ".json.gz", (c["id"], sz, seite)))
     ids = [x["id"] for x in katalog]
     faelle = []
+
+    def bev_status(datei):
+        cid, sz, seite = [q for b, q in quellen if b == datei][0] if datei.startswith("bewertung/") and not datei.startswith("bewertung/kombi") else (None, None, None)
+        if cid is None:
+            return kombi_status[datei]
+        return {e["id"]: er.status_von(e) for e in (ergebnis(r) for r in B.einzel(cid, sz, seite).values())}
+    kombi_status = {}
 
     def fall(i, bew, status):
         pid, ort = ERSATZ_PROFILE[i % len(ERSATZ_PROFILE)]
@@ -404,9 +412,45 @@ def ersatz(out, B, z):
             aktiv = [(cid, sim.szen_ant(B.szen, cid, sz), sd) for cid, sz, sd in teile] if mit_seite else \
                     [(cid, sim.szen_ant(B.szen, cid, sz), None) for cid, sz in teile]
             status = {e["id"]: er.status_von(e) for e in (ergebnis(r) for r in B.bewerte(aktiv))}
+            kombi_status[f"bewertung/kombi-{n:02d}.json.gz"] = status
             fall(n + ERSATZ_MIT, f"bewertung/kombi-{n:02d}.json.gz", status)
     ohne_treffer = sum(1 for f in faelle if not f["treffer"])
-    out.json("ersatz.json", {"regel": "tools/ersatz_referenz.py", "profile": [{"id": p, "ort": o} for p, o in ERSATZ_PROFILE], "faelle": faelle})
+    # Bevorzugte Ersatzübung (Opus A5.1): eigene Fälle, damit `faelle` unverändert bleibt. Je Fall wird die bevorzugte Übung
+    # deterministisch gewählt: gerade i = eine Übung aus der Kandidatenliste (tiefer als Platz 1), ungerade i = beliebige Übung.
+    bev_faelle = []
+    grund_zaehler = {}
+    for i in range(ERSATZ_BEVORZUGT):
+        f = faelle[(i * 7) % len(faelle)]
+        pid, ort = f["profil"], f["ort"]
+        status = None if f["bewertung"] is None else bev_status(f["bewertung"])
+        voll = er.ersatz(katalog, eq, f["uebung"], profil_have[pid], status, ort, 50)
+        if i % 2 == 0 and len(voll["treffer"]) > 1:
+            bev = voll["treffer"][min(len(voll["treffer"]) - 1, 1 + i % 5)]["id"]
+        else:
+            bev = ids[(i * 131 + 17) % len(ids)]
+        hotel = (i % 9 == 4)
+        ueberschreibe = None   # synthetische Status-Überschreibungen (None = Eintrag entfernen -> „unbewertet“)
+        if i % 11 == 3:
+            bev = "gibt-es-nicht"
+        elif i % 11 == 5 and status is not None:
+            ueberschreibe = {f["uebung"]: "ok", bev: "vorsicht"}      # Ersatz schlechter als Original
+        elif i % 11 == 7 and status is not None:
+            ueberschreibe = {f["uebung"]: "vorsicht", bev: None}      # Bewertung fehlt -> unbewertet
+        if ueberschreibe:
+            status = dict(status)
+            for k, v in ueberschreibe.items():
+                if v is None:
+                    status.pop(k, None)
+                else:
+                    status[k] = v
+        r = er.ersatz(katalog, eq, f["uebung"], profil_have[pid], status, ort, er.STANDARD_N, hotel, bev)
+        g = r["bevorzugt"]["grund"] or "verwendet"
+        grund_zaehler[g] = grund_zaehler.get(g, 0) + 1
+        bev_faelle.append({"profil": pid, "ort": ort, "hotel": hotel, "uebung": f["uebung"], "bewertung": f["bewertung"], "bevorzugt": bev, "status_ueberschreibt": ueberschreibe, "n": er.STANDARD_N,
+                           "anzahl": r["anzahl"], "treffer": r["treffer"], "bevorzugt_ergebnis": r["bevorzugt"]})
+    out.json("ersatz.json", {"regel": "tools/ersatz_referenz.py", "profile": [{"id": p, "ort": o} for p, o in ERSATZ_PROFILE], "faelle": faelle, "bevorzugt_faelle": bev_faelle})
+    z["ersatz_bevorzugt_faelle"] = len(bev_faelle)
+    z["ersatz_bevorzugt_gruende"] = dict(sorted(grund_zaehler.items()))
     z["ersatz_faelle"] = len(faelle)
     z["ersatz_ohne_treffer"] = ohne_treffer
 
@@ -495,7 +539,7 @@ def zaehlung_ausgeben(z):
     gruppen = [("Erkennung", ["erkennung_freitext", "erkennung_testfaelle", "seiten_bewertungen"]),
                ("Bewertung", ["beschwerden", "szenarien", "bewertung_beschwerde_szenario", "bewertung_dateien", "bewertung_mit_seite", "kombinationen", "bewertung_ergebnisse", "grenzen"]),
                ("Wächter", ["waechter", "seiten_waechter"]), ("Suche", ["suche_tests", "suche_erweitert"]),
-               ("Equipment/Orte", ["equipment_abschluss", "orte_uebungen", "profile"]), ("Ersatz", ["ersatz_faelle", "ersatz_ohne_treffer"]), ("Primitive", ["primitive_norm", "primitive_stem", "primitive_dl"])]
+               ("Equipment/Orte", ["equipment_abschluss", "orte_uebungen", "profile"]), ("Ersatz", ["ersatz_faelle", "ersatz_ohne_treffer", "ersatz_bevorzugt_faelle", "ersatz_bevorzugt_gruende"]), ("Primitive", ["primitive_norm", "primitive_stem", "primitive_dl"])]
     for g, ks in gruppen:
         print(f"  {g}: " + ", ".join(f"{k}={z[k]}" for k in ks if k in z))
 
