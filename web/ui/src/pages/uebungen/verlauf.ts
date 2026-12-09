@@ -1,5 +1,5 @@
 // Verlauf und Bestwerte einer Übung aus den Sätzen im Store (leer, solange kein Training erfasst ist: sauberer Leerzustand).
-import { berechneRekorde, prSaetze, anzeigeSatz, gewichtText, dauerText, distanzText, paceText, type RekordSatz, type UebungsProfil, type PrArt, type Rekorde } from "@fitness/core";
+import { modusFaktor, berechneRekorde, prSaetze, anzeigeSatz, gewichtText, dauerText, distanzText, paceText, type RekordSatz, type UebungsProfil, type PrArt, type Rekorde } from "@fitness/core";
 import { appStore } from "../../lib/app.ts";
 import type { UiUebung } from "../../lib/inhalt.ts";
 import { h } from "../../lib/dom.ts";
@@ -63,6 +63,7 @@ const REIHENFOLGE: Exclude<PrArt, "max_wdh_je_gewicht">[] = ["max_gewicht", "max
 /** Abschnitt „Verlauf“: Bestwerte (PR), letzte Einheiten; ohne Daten ein Satz Erklärung. */
 export function verlaufAbschnitt(x: UiUebung): HTMLElement {
   const v = ladeVerlauf(x);
+  const profil = profilVon(x);
   const sek = h("section", { class: "karte abschnitt verlauf", "data-abschnitt": "verlauf" }, h("h2", { class: "h-abschnitt" }, t("verlauf.titel")));
   if (v.einheiten.length === 0) {
     sek.setAttribute("data-leer", "1");
@@ -75,9 +76,10 @@ export function verlaufAbschnitt(x: UiUebung): HTMLElement {
     if (!r) continue;
     best.append(h("div", { class: "bestwert" }, h("dt", {}, t(`verlauf.art.${art}` as TextKey)), h("dd", {}, rekordText(art, r.wert), h("span", { class: "caption" }, ` · ${datumDe(r.datum)}`))));
   }
-  sek.append(h("h3", {}, t("verlauf.bestwerte")), best, h("h3", {}, t("verlauf.letzte")));
+  sek.append(h("h3", {}, t("verlauf.bestwerte")), best);
+  if (modusFaktor(profil.gewicht_eingabe) === 2) sek.append(h("p", { class: "caption" }, t("verlauf.beideHanteln")));
+  sek.append(h("h3", {}, t("verlauf.letzte")));
   const liste = h("ul", { class: "einheiten" });
-  const profil = profilVon(x);
   for (const e of v.einheiten.slice(0, 5)) {
     const zeilen = h("ul", { class: "satz-liste" });
     for (const z of e.saetze) {

@@ -10,7 +10,7 @@ import { leerZustand } from "../../components/leer.ts";
 import { button } from "../../components/button.ts";
 import { uebungsClipDetail } from "../../components/clipstage.ts";
 import { suche } from "@fitness/core";
-import { kategorieName, untertitel } from "./anzeige.ts";
+import { untertitel } from "./anzeige.ts";
 import { hinweisBereich } from "./hinweis.ts";
 import { beschreibungAbschnitt } from "./beschreibung.ts";
 import { ersatzAbschnitt } from "./ersatz.ts";
@@ -92,7 +92,7 @@ function progression(inh: Inhalt, x: UiUebung): HTMLElement | null {
 }
 
 function baue(wurzel: HTMLElement, inh: Inhalt, texte: Beschreibungen, x: UiUebung, pose: Pose | null): void {
-  const kopf = h("header", { class: "detail-kopf" }, h("h2", { class: "detail-name" }, x.name), h("p", { class: "caption" }, `${kategorieName(x.category)} · ${untertitel(inh, x)} · ${t(`level.${x.level}` as TextKey)}`));
+  const kopf = h("header", { class: "detail-kopf" }, h("h2", { class: "detail-name" }, x.name), h("p", { class: "caption" }, `${untertitel(inh, x)} · ${t(`level.${x.level}` as TextKey)}`));
   const hinweisPlatz = h("div", {});
   const clipPlatz = h("div", { class: "detail-clip" });
   const beschrPlatz = h("div", {});

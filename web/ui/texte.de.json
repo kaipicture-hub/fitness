@@ -187,7 +187,8 @@
     "details": "Details",
     "engineFehlt": "Die Beschwerden-Prüfung ist nicht verfügbar. Bitte App oder WebView aktualisieren. Bis dahin gilt jede Übung als „nicht geprüft“, nie als „passt“.",
     "unbekannteBeschwerde": "Eine gespeicherte Beschwerde kennt diese App-Version nicht mehr. Bitte neu erfassen. Bis dahin gilt jede Übung als „nicht geprüft“.",
-    "beschwerdenPruefen": "Beschwerden prüfen"
+    "beschwerdenPruefen": "Beschwerden prüfen",
+    "grund": "Grund: {grund}"
   },
   "filter": {
     "titel": "Filter",
@@ -209,9 +210,9 @@
     "keineBeschwerden": "Du hast keine Beschwerden angegeben. Alle Übungen gelten als „passt“.",
     "muskel": "Muskel",
     "rolle": "Rolle des Muskels",
-    "rolleBeide": "Haupt und Neben",
-    "rolleHaupt": "Hauptmuskel",
-    "rolleNeben": "Nebenmuskel",
+    "rolleBeide": "Beide",
+    "rolleHaupt": "Haupt",
+    "rolleNeben": "Neben",
     "kategorie": "Kategorie",
     "typ": "Typ",
     "level": "Level",
@@ -286,8 +287,9 @@
     "profi": "Profi"
   },
   "grund": {
-    "faktor": "{faktor} ({beschwerde})",
-    "sperre": "gesperrt wegen {beschwerde}"
+    "faktor": "{faktor} – {beschwerde}",
+    "sperre": "gesperrt wegen {beschwerde}",
+    "sperreKurz": "gesperrt"
   },
   "hinweis": {
     "passt": "Passt zu deinen Beschwerden.",
@@ -303,7 +305,8 @@
     "anpassungHinweis": "Du trainierst mit der Anpassung: {text}",
     "alternative": "Alternative",
     "engineFehlt": "Die Beschwerden-Prüfung ist nicht verfügbar. Bitte App oder WebView aktualisieren. Diese Übung gilt als „nicht geprüft“.",
-    "unbekannt": "Eine gespeicherte Beschwerde kennt diese App-Version nicht mehr. Bitte neu erfassen. Bis dahin gilt diese Übung als „nicht geprüft“."
+    "unbekannt": "Eine gespeicherte Beschwerde kennt diese App-Version nicht mehr. Bitte neu erfassen. Bis dahin gilt diese Übung als „nicht geprüft“.",
+    "wegen": "Wegen: {liste}."
   },
   "detail": {
     "zurListe": "Zu den Übungen",
@@ -372,6 +375,7 @@
       "beste_pace": "Beste Pace",
       "min_hilfe": "Geringste Hilfe",
       "max_wdh_je_gewicht": "Meiste Wiederholungen"
-    }
+    },
+    "beideHanteln": "Bestwerte zählen beide Hanteln zusammen."
   }
 }

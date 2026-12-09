@@ -8,6 +8,15 @@ import type { Inhalt, UiUebung } from "../../lib/inhalt.ts";
 import { banner, type BannerAktion } from "../../components/banner.ts";
 import { gruende, hinweisFaktoren, statusWort } from "./anzeige.ts";
 
+/** Scrollt nur den Inhaltsbereich (nicht das Dokument), sodass das Ziel oben steht; Fokus für Screenreader/Tastatur. */
+export function scrolleZu(ziel: HTMLElement | null): void {
+  const main = document.querySelector<HTMLElement>("main.inhalt");
+  if (!ziel || !main) return;
+  main.scrollTo({ top: main.scrollTop + ziel.getBoundingClientRect().top - main.getBoundingClientRect().top - 8, behavior: "auto" });
+  ziel.setAttribute("tabindex", "-1");
+  ziel.focus({ preventScroll: true });
+}
+
 export function hinweisBereich(inh: Inhalt, sicht: Sicht, x: UiUebung, geaendert: () => void): HTMLElement {
   const wurzel = h("div", { class: "hinweise", "data-bereich": "beschwerden" });
 
@@ -24,7 +33,7 @@ export function hinweisBereich(inh: Inhalt, sicht: Sicht, x: UiUebung, geaendert
   const b = sicht.bewertung(x.id);
   const alternative: BannerAktion = {
     label: t("hinweis.alternative"),
-    onClick: () => document.getElementById("ersatz")?.scrollIntoView({ block: "start" }),
+    onClick: () => scrolleZu(document.getElementById("ersatz")),
   };
   const seiten = b?.seiten ? t("hinweis.seiten", { links: statusWort(b.seiten.links.status), rechts: statusWort(b.seiten.rechts.status) }) : null;
 
@@ -35,7 +44,8 @@ export function hinweisBereich(inh: Inhalt, sicht: Sicht, x: UiUebung, geaendert
   }
 
   const gr = gruende(inh, sicht, b);
-  const grund = gr.length ? t("hinweis.grund", { gruende: gr.join("; ") }) : "";
+  const wegen = sicht.betroffen(x);
+  const grund = gr.length ? t("hinweis.grund", { gruende: gr.join("; ") }) : wegen.length ? t("hinweis.wegen", { liste: wegen.join(", ") }) : "";
   if (s === "ausblenden") {
     wurzel.append(banner({ art: "danger", text: [t("hinweis.nichtEmpfohlen"), grund, seiten].filter(Boolean).join(" "), aktionen: [alternative] }));
     return wurzel;

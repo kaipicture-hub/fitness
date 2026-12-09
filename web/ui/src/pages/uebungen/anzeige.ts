@@ -48,6 +48,15 @@ export function gruende(inh: Inhalt, sicht: Sicht, b: beschwerden.SeitenErgebnis
   return [...aus].slice(0, max);
 }
 
+/** Kurzer Grund für die Listenzeile: nur der Faktor („Kniebelastung“) bzw. „gesperrt“. */
+export function grundKurz(inh: Inhalt, b: beschwerden.SeitenErgebnis | undefined): string | null {
+  if (!b) return null;
+  const worst = Math.max(-1, ...b.gruende.map((g) => g[3]));
+  const g = b.gruende.find((q) => q[3] === worst && q[3] >= 1);
+  if (!g) return null;
+  return g[1] === "@sperre" ? t("grund.sperreKurz") : (inh.faktoren.get(String(g[1])) ?? String(g[1]));
+}
+
 export function hinweisFaktoren(inh: Inhalt, sicht: Sicht, b: beschwerden.SeitenErgebnis | undefined, max = 3): string[] {
   if (!b) return [];
   const aus = new Set<string>();

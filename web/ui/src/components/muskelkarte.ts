@@ -14,7 +14,15 @@ export function tiefeFuer(svgText: string): Set<string> {
 }
 
 /** Basis-SVG aus dem Inhaltspaket (muskelkarte.svg) parsen; Skripte/Fremdobjekte/Ereignis-Attribute werden verworfen. */
+const parseCache = new Map<string, SVGSVGElement>();
 export function parseKartenSvg(text: string): SVGSVGElement {
+  // Einmal parsen und bereinigen, danach nur klonen (Listenzeilen: 50 kB Markup je Zeile wären beim Scrollen zu teuer).
+  const vorlage = parseCache.get(text) ?? parseNeu(text);
+  parseCache.set(text, vorlage);
+  return vorlage.cloneNode(true) as SVGSVGElement;
+}
+
+function parseNeu(text: string): SVGSVGElement {
   const doc = new DOMParser().parseFromString(text, "image/svg+xml");
   const wurzel = doc.documentElement;
   if (!wurzel || wurzel.localName !== "svg" || doc.querySelector("parsererror")) throw new Error("muskelkarte.svg ungültig");

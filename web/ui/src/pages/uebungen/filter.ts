@@ -145,6 +145,7 @@ export function oeffneFilter(inh: Inhalt, sicht: Sicht, beiAenderung: () => void
     optionen: [{ wert: "alle", label: t("filter.ortAlle") }, { wert: "zuhause", label: t("ort.zuhause") }, { wert: "gym", label: t("ort.gym") }, { wert: "unterwegs", label: t("ort.unterwegs") }],
     onChange: (w) => { filter.ort = w === "alle" ? null : (w as OrtArt); aktualisiere(); },
   });
+  ortSeg.classList.add("segment-eng");
   const hotel = chip({ label: t("filter.hotel"), ausgewaehlt: filter.hotel, onChange: (an) => { filter.hotel = an; aktualisiere(); } });
   const habe = chip({ label: t("filter.wasIchHabe"), ausgewaehlt: filter.wasIchHabe, onChange: (an) => { filter.wasIchHabe = an; aktualisiere(); } });
   const equipBtn = h("button", { type: "button", class: "btn btn-sekundaer", "data-aktion": "equipment" }, t("filter.geraete"));
@@ -171,12 +172,14 @@ export function oeffneFilter(inh: Inhalt, sicht: Sicht, beiAenderung: () => void
     optionen: [{ wert: "beide", label: t("filter.rolleBeide") }, { wert: "haupt", label: t("filter.rolleHaupt") }, { wert: "neben", label: t("filter.rolleNeben") }],
     onChange: (w) => { filter.rolle = w; aktualisiere(); },
   });
+  rolle.classList.add("segment-eng");
 
   const schwer = segment<Schwierigkeit>({
     label: t("filter.schwierigkeit"), wert: filter.schwierigkeit,
     optionen: [{ wert: "alle", label: t("filter.ortAlle") }, { wert: "leicht", label: t("filter.leicht") }, { wert: "mittel", label: t("filter.mittel") }, { wert: "schwer", label: t("filter.schwer") }],
     onChange: (w) => { filter.schwierigkeit = w; aktualisiere(); },
   });
+  schwer.classList.add("segment-eng");
 
   const status = h(
     "div", { class: "reihe", role: "group", "aria-label": t("filter.beschwerden") },

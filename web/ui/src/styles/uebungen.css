@@ -22,6 +22,9 @@
 .suche-loeschen[hidden] { display: none; }
 .schnellfilter { display: flex; gap: var(--space-8); overflow-x: auto; padding: 2px 2px var(--space-4); scrollbar-width: none; }
 .schnellfilter > * { flex: none; }
+.schnellfilter { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent); padding-right: var(--space-24); }
+.segment-eng .segment-opt { padding: var(--space-8) var(--space-4); overflow-wrap: normal; hyphens: manual; }
+.banner .btn { padding: var(--space-8) var(--space-16); min-height: var(--size-touch-min); }
 .filter-knopf { min-height: 40px; padding: 0 var(--space-16); gap: var(--space-8); border-radius: var(--radius-pill); }
 .text-knopf { display: inline; min-height: 24px; padding: 0; border: 0; background: transparent; color: var(--color-text); font: inherit; font-weight: var(--font-label-weight); text-decoration: underline; text-underline-offset: 3px; }
 .text-knopf::after { content: ""; position: absolute; }
@@ -39,7 +42,6 @@
 .uz-name { font-weight: var(--font-body-strong-weight); line-height: 1.25; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
 .uz-unter, .uz-grund { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .uz-grund { color: var(--color-danger); }
-.uz-ausblenden .uz-name { -webkit-line-clamp: 1; line-clamp: 1; }
 .uz > .badge { flex: none; }
 
 /* Badges: Icon + Wort */

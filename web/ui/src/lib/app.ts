@@ -49,6 +49,8 @@ export interface Sicht {
   /** schlechtere Seite: gilt für Ersatz */
   statusSchlecht: (id: string) => Status;
   statusKarte: Map<string, Status>;
+  /** Namen der Beschwerden (mit Seite), die diese Übung ohne Anpassung über „ok“ heben – auch wenn eine Anpassung sie entschärft */
+  betroffen: (x: UiUebung) => string[];
   zaehler: { vorsicht: number; ausblenden: number; ungeprueft: number };
 }
 
@@ -94,6 +96,18 @@ export function beschwerdenSicht(inh: Inhalt): Sicht {
     status: (id) => stat(id, false),
     statusSchlecht: (id) => karte.get(id) ?? "unbewertet",
     statusKarte: karte,
+    betroffen: (x) => {
+      if (!db) return [];
+      const aus: string[] = [];
+      for (const a of aktive) {
+        const r = beschwerden.bewerteAlle(db, [a], [x])[0];
+        if (r && (r.status_ohne_anpassung !== "ok" || r.status !== "ok")) {
+          const seite = a[2] === "links" || a[2] === "rechts" ? ` ${a[2]}` : "";
+          aus.push(`${namen.get(a[0]) ?? a[0]}${seite}`);
+        }
+      }
+      return aus;
+    },
     zaehler: z,
   };
   sichtCache = { inh, v: versionBeschwerden, sicht };
