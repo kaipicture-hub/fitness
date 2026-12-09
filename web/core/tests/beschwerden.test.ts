@@ -1,7 +1,7 @@
 // WP4: Einheits-, Robustheits- und Leistungstests der Beschwerden-Engine (Golden: beschwerden-golden.test.ts).
 import { describe, expect, it } from "./harness.ts";
 import {
-  aktiveAusProfil, antwortSetzen, bannerFuer, bewerteAlle, bewerteEine, erkenne, istUnklar, naechsteRueckfrage, offeneRueckfragen,
+  aktiveAusProfil, antwortSetzen, dl, innerhalb1, MAX_EINGABE, MAX_FUZZY_TOKEN, bannerFuer, bewerteAlle, bewerteEine, erkenne, istUnklar, naechsteRueckfrage, offeneRueckfragen,
   seitenWirkung, sichtbareRueckfragen, vorbelegungAlsAntworten,
 } from "../src/beschwerden/index.ts";
 import { db, uebungen } from "./beschwerden-daten.ts";
@@ -149,5 +149,63 @@ describe("Leistung", () => {
     const t0 = performance.now();
     for (let i = 0; i < 20; i++) erkenne("Kniearthrose links, Rückenschmerzen und Schulter OP vor 3 Monaten", db);
     expect((performance.now() - t0) / 20).toBeLessThan(50);
+  });
+  it("A4.1: Worst-Case-Eingaben (<= 200 Zeichen) < 150 ms (Median von 5)", () => {
+    const zuf = (seed: number) => () => ((seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff);
+    const r = zuf(7);
+    const wort = (al: string, n: number) => Array.from({ length: n }, () => al[Math.floor(r() * al.length)]).join("");
+    const faelle: Record<string, string> = {
+      "ein Wort 2000 Zeichen": "x".repeat(2000),
+      "ein Wort 200 Zeichen": "knie" + "a".repeat(196),
+      "5 Wörter à 40 Zeichen": ("a".repeat(40) + " ").repeat(5),
+      "5 Zufallswörter à 40 (häufige Buchstaben)": Array.from({ length: 5 }, () => wort("enrstiglk", 40)).join(" "),
+      "5 Wörter à 41 Zeichen (keine Tippfehler-Suche)": ("knieschmerzen".repeat(3) + "xy ").repeat(4),
+      "viele Fachwörter": "kniearthrose rueckenschmerz ".repeat(10),
+      "Tippfehler-Wörter": "kneearthrose kreuzbandris ".repeat(8),
+      "Mittellange Kompositum-Kandidaten": "knieschmerzenx ".repeat(14),
+      "100 Kurzwörter": "ab ".repeat(66),
+      "Zufallswörter 5-12 Zeichen": Array.from({ length: 22 }, () => wort("enrstiglkau", 5 + Math.floor(r() * 8))).join(" "),
+      "Unicode (Umlaute, NFKD-Expansion, Emoji)": "ä".repeat(60) + "\uFDFA".repeat(60) + "😀".repeat(40) + "ﬁ".repeat(40),
+      "Trenner-Flut": ",und".repeat(50),
+      "100 Abschnitte": ",a".repeat(100),
+      "Abschnitte mit Tippfehlern": "kneee,".repeat(28),
+    };
+    const zeilen: string[] = [];
+    for (const [name, text] of Object.entries(faelle)) {
+      erkenne(text, db);
+      const z: number[] = [];
+      for (let i = 0; i < 5; i++) {
+        const t0 = performance.now();
+        erkenne(text, db);
+        z.push(performance.now() - t0);
+      }
+      z.sort((a, b) => a - b);
+      zeilen.push(`${name}: Median ${z[2]!.toFixed(1)} ms, max ${z[4]!.toFixed(1)} ms`);
+      expect(z[2]!).toBeLessThan(150);
+    }
+    console.log("LEISTUNG Erkennung (<= 200 Zeichen)\n  " + zeilen.join("\n  "));
+  });
+  it("A4.1: Eingabe wird nach 200 Zeichen abgeschnitten, Wörter > 40 Zeichen ohne Tippfehler-Suche", () => {
+    expect(MAX_EINGABE).toBe(200);
+    expect(MAX_FUZZY_TOKEN).toBe(40);
+    const vorn = "Kniearthrose links, ";
+    const fuell = " ".repeat(200 - vorn.length);
+    expect(ids(vorn + fuell + "Asthma")).not.toContain("asthma"); // hinter Zeichen 200
+    expect(ids(vorn + fuell.slice(0, -7) + " Asthma")).toContain("asthma"); // endet genau bei Zeichen 200
+    expect(JSON.stringify(erkenne(vorn + "q".repeat(5000), db))).toBe(JSON.stringify(erkenne((vorn + "q".repeat(5000)).slice(0, 200), db)));
+    // Emoji zählen als ein Zeichen (Codepoint), nicht als zwei UTF-16-Einheiten
+    expect(ids("😀".repeat(190) + " Asthma")).toContain("asthma");
+    // Tippfehler im Wort mit <= 40 Zeichen wird weiter gefunden
+    expect(ids("kreuzbandris")).toContain("kreuzbandriss");
+    expect(ids("x".repeat(20) + "kreuzbandris")).toContain("kreuzbandriss");
+  });
+  it("A4.1: innerhalb1 == (dl <= 1) und stimmt für alle kurzen Strings über {a,b,c}", () => {
+    const alle: string[] = [];
+    const bau = (s: string): void => {
+      if (s) alle.push(s);
+      if (s.length < 5) for (const c of "abc") bau(s + c);
+    };
+    bau("");
+    for (const a of alle) for (const b of alle) if (innerhalb1(a, b) !== dl(a, b, 1) <= 1) throw new Error(`Abweichung ${a} / ${b}`);
   });
 });

@@ -8,19 +8,27 @@ Zwei Teile:
 Nur Referenzlogik für Tests und Simulation (tools/ wird nie ausgeliefert). Die App implementiert dasselbe nach
 data/conditions_SCHEMA.md.
 """
-import json, os, re, unicodedata
+import functools, json, os, re, unicodedata
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(os.path.dirname(HERE), "data")
 RANG = {"ok": 0, "vorsicht": 1, "ausblenden": 2}
 NAME = {0: "ok", 1: "vorsicht", 2: "ausblenden"}
 INF = 99
+MAX_EINGABE = 200       # Freitext-Erkennung: Eingabe wird auf diese Zeichenzahl (Unicode-Codepoints) abgeschnitten (A4.1)
+MAX_FUZZY_TOKEN = 40    # Tippfehler-Suche (dl, Kompositum-Fenster) nur für Wörter bis zu dieser Länge (A4.1)
 
 
 def norm(s):
     s = s.lower().replace("ä", "ae").replace("ö", "oe").replace("ü", "ue").replace("ß", "ss")
     s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode()
     return re.sub(r"[^a-z0-9]+", " ", s).strip()
+
+
+@functools.lru_cache(maxsize=None)
+def _norm_lex(s):
+    """norm() für Lexikon-Begriffe (immer dieselben Strings, je Abschnitt neu -> zwischenspeichern; A4.1)."""
+    return norm(s)
 
 
 def norm_keep(s):
@@ -49,6 +57,30 @@ def dl(a, b, maxd):
         if best > maxd:
             return maxd + 1
     return d[-1][-1]
+
+
+def _innerhalb_1(a, b):
+    """Exakt `dl(a, b, 1) <= 1`, aber ohne Matrix (A4.1: Kompositum-Fenster)."""
+    la, lb = len(a), len(b)
+    if abs(la - lb) > 1:
+        return False
+    m = min(la, lb)
+    i = 0
+    while i < m and a[i] == b[i]:
+        i += 1
+    if i == m:
+        return True
+    if la == lb:
+        return a[i + 1:] == b[i + 1:] or (i + 1 < la and a[i] == b[i + 1] and a[i + 1] == b[i] and a[i + 2:] == b[i + 2:])
+    return a[i + 1:] == b[i:] if la > lb else a[i:] == b[i + 1:]
+
+
+def _drittel_fehlt(tok, t):
+    """True, wenn kein Drittel von t in tok vorkommt -> dann kann kein Fenster mit höchstens 1 Fehler passen
+    (ein Fehler berührt höchstens zwei benachbarte Zeichen, also bleibt mindestens ein Drittel intakt)."""
+    n = len(t)
+    a, b = n // 3, 2 * n // 3
+    return not (t[:a] in tok or t[a:b] in tok or t[b:] in tok)
 
 
 def laden(pfad=None):
@@ -81,25 +113,26 @@ def _term_treffer(tokens, term, fuzzy, lex):
     out = []
     if n == 1:
         t = tt[0]
+        rel = [x for x in lex["fuzzy"].get("kompositum_ausnahmen", []) if t in x]   # nur Ausnahmen, die den Begriff enthalten
         for i, tok in enumerate(tokens):
-            if tok != t and any(x in tok for x in lex["fuzzy"].get("kompositum_ausnahmen", []) if t in x):
+            if tok != t and any(x in tok for x in rel):
                 continue                                   # z. B. "bankdruecken" enthält nicht "ruecken"
             if tok == t:
                 out.append((i, i + 1, False))
-            elif len(t) >= lex["fuzzy"]["kompositum_min_laenge"] + 2 and t in tok and len(t) >= 6 and not any(x in tok for x in lex["fuzzy"].get("kompositum_ausnahmen", []) if t in x):
+            elif len(t) >= lex["fuzzy"]["kompositum_min_laenge"] + 2 and t in tok and len(t) >= 6 and not any(x in tok for x in rel):
                 out.append((i, i + 1, False))              # Kompositum: Teilstring
-            elif len(t) >= 4 and tok.endswith(t) and len(tok) > len(t) and not any(tok.endswith(x) for x in lex["fuzzy"].get("kompositum_ausnahmen", []) if t in x):
+            elif len(t) >= 4 and tok.endswith(t) and len(tok) > len(t) and not any(tok.endswith(x) for x in rel):
                 out.append((i, i + 1, False))              # Grundwort hinten (kreuzbandriss, knoechelbruch)
             elif len(t) >= 4 and tok.startswith(t) and tok[len(t):] in SUFFIX_OK:
                 out.append((i, i + 1, False))              # knieschmerzen, kniegelenk
-            elif fuzzy and len(t) >= lex["fuzzy"]["min_laenge_1_fehler"] and len(tok) >= 4 and t not in lex["fuzzy"].get("ausnahmen", []):
+            elif fuzzy and len(t) >= lex["fuzzy"]["min_laenge_1_fehler"] and 4 <= len(tok) <= MAX_FUZZY_TOKEN and t not in lex["fuzzy"].get("ausnahmen", []):
                 if dl(tok, t, _fehler(len(t))) <= _fehler(len(t)):
                     out.append((i, i + 1, True))
                 elif len(tok) > len(t) + 2 and len(t) >= 6:
                     # Tippfehler im Kompositum: Teilstring-Fenster gleicher Länge ± 1
-                    for L in (len(t) - 1, len(t), len(t) + 1):
+                    for L in (() if _drittel_fehlt(tok, t) else (len(t) - 1, len(t), len(t) + 1)):
                         for s in range(0, len(tok) - L + 1):
-                            if dl(tok[s:s + L], t, 1) <= 1:
+                            if _innerhalb_1(tok[s:s + L], t):
                                 out.append((i, i + 1, True)); break
                         else:
                             continue
@@ -152,6 +185,7 @@ def erkenne(text, db, fuzzy=True):
     """Gibt {'treffer': [...], 'rueckfragen_region': [...], 'abschnitte': [...]} zurück.
     treffer: {id, score, seite('links'|'rechts'|'beide'|'unklar'|None), rueckfrage_seite(bool), sicherheit('hoch'|'mittel'|'niedrig'), vorbelegung{frage:option}, quelle}"""
     lex = db["lexikon"]
+    text = text[:MAX_EINGABE]   # A4.1: Eingabe auf 200 Zeichen abgeschnitten (Rest wird ignoriert)
     abschn = _abschnitte(text, lex)
     neg = set(norm(x) for x in lex["negationen"])
     neg_nach = set(norm(x) for x in lex.get("negationen_nach", ["nein", "ausgeschlossen", "negativ"]))
@@ -169,7 +203,13 @@ def erkenne(text, db, fuzzy=True):
             hits.append((score, cid, s, e, q, sicher))
 
         # Begriffe sammeln (exakt zuerst, dann Tippfehler für nicht abgedeckte Stellen)
+        max_tok = max((len(x) for x in tokens), default=0)
+
         def finde(term, fz):
+            # Abkürzung (A4.1, Ergebnis identisch): Einwort-Begriff, der im Abschnitt nicht vorkommt, kann nur noch per
+            # Tippfehler-Suche treffen, und die braucht ein Wort mit >= 4 Zeichen
+            if " " not in term and term not in sec and (not fz or max_tok < 4):
+                return []
             return _term_treffer(tokens, term, fz, lex)
 
         reg_hits, art_hits = {}, {}
@@ -178,20 +218,20 @@ def erkenne(text, db, fuzzy=True):
                 break
             for rid, r in db["_reg"].items():
                 for b in r["begriffe"]:
-                    for (s, e, f) in finde(norm(b), fz):
+                    for (s, e, f) in finde(_norm_lex(b), fz):
                         if f and any(h[0] <= s < h[1] for h in reg_hits.get(rid, [])):
                             continue
                         reg_hits.setdefault(rid, []).append((s, e, f))
             for aid, a in lex["arten"].items():
                 for b in a["begriffe"]:
-                    for (s, e, f) in finde(norm(b), fz):
+                    for (s, e, f) in finde(_norm_lex(b), fz):
                         if f and any(h[0] <= s < h[1] for h in art_hits.get(aid, [])):
                             continue
                         art_hits.setdefault(aid, []).append((s, e, f))
             for c in db["conditions"]:
                 er = c["erkennung"]
                 for ph in er["phrasen"] + er.get("umgangssprache", []):
-                    p = norm(ph)
+                    p = _norm_lex(ph)
                     for (s, e, f) in finde(p, fz):
                         if f and any(h[4] == "phrase" and h[1] == c["id"] and h[2] <= s < h[3] for h in hits):
                             continue

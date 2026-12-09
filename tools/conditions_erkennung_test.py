@@ -311,8 +311,35 @@ def lauf(verbose=False):
     return n, nt, fehl
 
 
+def lauf_laufzeit(verbose=False):
+    """A4.1: Worst-Case-Eingaben (<= 200 Zeichen) < 150 ms; Eingabe wird nach 200 Zeichen abgeschnitten."""
+    import random, time
+    db = ce.laden()
+    r = random.Random(7)
+    zuf = lambda al, n: "".join(r.choice(al) for _ in range(n))
+    faelle = {"ein Wort 2000": "x" * 2000, "5x40": ("a" * 40 + " ") * 5, "Zufall 5x40": " ".join(zuf("enrstiglk", 40) for _ in range(5)),
+              "viele Fachwörter": "kniearthrose rueckenschmerz " * 10, "Tippfehler": "kneearthrose kreuzbandris " * 8,
+              "Kompositum": "knieschmerzenx " * 14, "Kurzwörter": "ab " * 66, "Unicode": "ä" * 60 + "\ufdfa" * 60 + "😀" * 40 + "ﬁ" * 40, "Trenner": ",und" * 50}
+    fehl = []
+    for name, text in faelle.items():
+        zs = []
+        for _ in range(3):
+            t0 = time.perf_counter(); ce.erkenne(text[:200], db); zs.append((time.perf_counter() - t0) * 1000)
+        zs.sort()
+        if verbose: print(f"  Laufzeit {name}: {zs[1]:.1f} ms")
+        if zs[1] >= 150: fehl.append((f"Laufzeit {name}", [f"{zs[1]:.0f} ms >= 150 ms"], []))
+    vorn = "Kniearthrose links, "
+    if "asthma" in {x["id"] for x in ce.erkenne(vorn + " " * (200 - len(vorn)) + "Asthma", db)["treffer"]}:
+        fehl.append(("Abschneiden nach 200 Zeichen", ["Treffer hinter Zeichen 200"], []))
+    a = ce.erkenne(vorn + "q" * 5000, db); b = ce.erkenne((vorn + "q" * 5000)[:200], db)
+    if a != b: fehl.append(("Abschneiden nach 200 Zeichen", ["Ergebnis ungleich"], []))
+    return len(faelle) + 2, fehl
+
+
 if __name__ == "__main__":
     n, nt, fehl = lauf("-v" in sys.argv)
+    nl, fl = lauf_laufzeit("-v" in sys.argv)
+    fehl += fl
     nb, fb = lauf_seiten("-v" in sys.argv)
     fehl += fb
     for e, p, ids in fehl:

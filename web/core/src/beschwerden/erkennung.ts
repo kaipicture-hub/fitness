@@ -1,7 +1,7 @@
 // Freitext-Erkennung: Port von erkenne() (tools/conditions_engine.py). Die Reihenfolge der Treffer (Score absteigend, bei
 // Gleichstand Fundreihenfolge) und alle Zwischenschritte sind Teil des Vertrags (Golden: erkennung.json).
 import type { BeschwerdenDb } from "./db.ts";
-import { dl, norm, normKeep } from "./norm.ts";
+import { dl, drittelFehlt, innerhalb1, norm, normKeep } from "./norm.ts";
 import type { ErkennungsErgebnis, Lexikon, RueckfrageRegion, SeiteWert, Sicherheit, Treffer, TrefferQuelle } from "./typen.ts";
 
 const SUFFIX_OK = new Set([
@@ -9,6 +9,11 @@ const SUFFIX_OK = new Set([
   "op", "bruch", "riss", "prothese", "tep", "schaden", "weh", "ziehen", "stechen", "entzuendung", "instabil",
 ]);
 const FUELLER = new Set(["ist", "sind", "war", "waren", "wieder", "alles", "komplett", "voellig", "ganz", "total", "sehr"]);
+
+/** A4.1: Eingabe wird auf diese Zeichenzahl (Unicode-Codepoints, wie Python) abgeschnitten. */
+export const MAX_EINGABE = 200;
+/** A4.1: Tippfehler-Suche nur für Wörter bis zu dieser Länge. */
+export const MAX_FUZZY_TOKEN = 40;
 
 type Fund = readonly [start: number, ende: number, fuzzy: boolean];
 interface Hit {
@@ -45,16 +50,16 @@ function termTreffer(tokens: string[], term: string, fuzzy: boolean, lex: Lexiko
         out.push([i, i + 1, false]); // Grundwort hinten (kreuzbandriss, knoechelbruch)
       } else if (t.length >= 4 && tok.startsWith(t) && SUFFIX_OK.has(tok.slice(t.length))) {
         out.push([i, i + 1, false]); // knieschmerzen, kniegelenk
-      } else if (fuzzy && t.length >= fz.min_laenge_1_fehler && tok.length >= 4 && !fzAusn.includes(t)) {
+      } else if (fuzzy && t.length >= fz.min_laenge_1_fehler && tok.length >= 4 && tok.length <= MAX_FUZZY_TOKEN && !fzAusn.includes(t)) {
         const k = fehler(t.length);
         if (dl(tok, t, k) <= k) {
           out.push([i, i + 1, true]);
         } else if (tok.length > t.length + 2 && t.length >= 6) {
           // Tippfehler im Kompositum: Teilstring-Fenster gleicher Länge ± 1
           let gefunden = false;
-          for (const L of [t.length - 1, t.length, t.length + 1]) {
+          for (const L of drittelFehlt(tok, t) ? [] : [t.length - 1, t.length, t.length + 1]) {
             for (let s = 0; s <= tok.length - L; s++) {
-              if (dl(tok.slice(s, s + L), t, 1) <= 1) {
+              if (innerhalb1(tok.slice(s, s + L), t)) {
                 out.push([i, i + 1, true]);
                 gefunden = true;
                 break;
@@ -118,7 +123,8 @@ interface Zwischen {
 /** Freitext -> Beschwerden (Fachbegriffe, Umgangssprache, Tippfehler, Verneinung, Seite, Vorbelegung). */
 export function erkenne(text: string, db: BeschwerdenDb, fuzzy = true): ErkennungsErgebnis {
   const lex = db.quelle.lexikon;
-  const abschn = abschnitte(text, db);
+  const eingabe = text.length > MAX_EINGABE ? Array.from(text).slice(0, MAX_EINGABE).join("") : text; // A4.1
+  const abschn = abschnitte(eingabe, db);
   const neg = db.neg;
   const negNach = db.negNach;
   const fenster = db.fenster;

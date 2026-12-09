@@ -41,3 +41,26 @@ export function dl(a: string, b: string, maxd: number): number {
   }
   return d[la * w + lb]!;
 }
+
+/** Exakt `dl(a, b, 1) <= 1` (für nicht leere a, b), aber ohne Matrix (A4.1: Kompositum-Fenster). Port von `_innerhalb_1`. */
+export function innerhalb1(a: string, b: string): boolean {
+  const la = a.length;
+  const lb = b.length;
+  if (Math.abs(la - lb) > 1) return false;
+  const m = Math.min(la, lb);
+  let i = 0;
+  while (i < m && a[i] === b[i]) i++;
+  if (i === m) return true;
+  if (la === lb) {
+    return a.slice(i + 1) === b.slice(i + 1) || (i + 1 < la && a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2));
+  }
+  return la > lb ? a.slice(i + 1) === b.slice(i) : a.slice(i) === b.slice(i + 1);
+}
+
+/** True, wenn kein Drittel von `t` in `tok` vorkommt: dann passt kein Fenster mit höchstens 1 Fehler (Port von `_drittel_fehlt`). */
+export function drittelFehlt(tok: string, t: string): boolean {
+  const n = t.length;
+  const a = Math.floor(n / 3);
+  const b = Math.floor((2 * n) / 3);
+  return !(tok.includes(t.slice(0, a)) || tok.includes(t.slice(a, b)) || tok.includes(t.slice(b)));
+}
