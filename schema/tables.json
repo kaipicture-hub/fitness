@@ -194,7 +194,10 @@
             "type": "boolean"
           },
           "ersatz_bevorzugt": {
-            "type": "string",
+            "type": [
+              "string",
+              "null"
+            ],
             "minLength": 1,
             "maxLength": 120
           },

@@ -24,6 +24,9 @@ export function setzeInhaltsBasis(url: string): void {
   posen.clear();
 }
 
+/** Aktuelle Basis-URL (mit abschließendem „/“) – für Inhaltsdateien, die nicht hier geladen werden (Katalog, Beschreibungen …). */
+export const inhaltsBasis = (): string => basis;
+
 async function json<T>(pfad: string): Promise<T> {
   const r = await fetch(basis + pfad);
   if (!r.ok) throw new Error(`Inhalt ${pfad}: HTTP ${r.status}`);

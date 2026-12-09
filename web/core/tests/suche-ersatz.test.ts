@@ -119,7 +119,7 @@ describe("Ersatzübungen: bevorzugte Übung (A5.1), Verhalten", () => {
     st.set("kniebeuge", "vorsicht");
     expect(ersatzuebungen(katalog, equipment, "liegestuetz", { have: have.get("alles")!, status: st, bevorzugt: "kniebeuge" }).bevorzugt?.grund).toBe("belastung-schlechter");
     st.delete("kniebeuge");
-    expect(ersatzuebungen(katalog, equipment, "liegestuetz", { have: have.get("alles")!, status: st, bevorzugt: "kniebeuge" }).bevorzugt?.grund).toBe("belastung-schlechter");
+    expect(ersatzuebungen(katalog, equipment, "liegestuetz", { have: have.get("alles")!, status: st, bevorzugt: "kniebeuge" }).bevorzugt?.grund).toBe("belastung-unbewertet");
   });
   it("ohne bevorzugt unverändert; unbekannt/gleiche Übung ohne Wirkung", () => {
     const a = ersatzuebungen(katalog, equipment, "liegestuetz", { have: have.get("alles")! });

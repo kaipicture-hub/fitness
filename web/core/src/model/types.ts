@@ -45,7 +45,7 @@ export interface UebungEinstellung extends ZeilenBasis {
   gewicht_schritt_kg?: number;
   seite_zuerst?: "links" | "rechts";
   manuell_ausgeblendet?: boolean;
-  ersatz_bevorzugt?: Id;
+  ersatz_bevorzugt?: Id | null;
   stangengewicht_kg?: number;
 }
 

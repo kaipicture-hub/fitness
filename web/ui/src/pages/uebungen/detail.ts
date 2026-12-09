@@ -1,0 +1,137 @@
+// Übungsdetail: Kopf, Beschwerden-Hinweis, Clip-Bühne (WP9), Beschreibung, Equipment, Ersatz, Verlauf/PRs.
+import { inhaltsBasis, ladePose, muskelnVon, type Pose } from "@fitness/render";
+import { h } from "../../lib/dom.ts";
+import { icon } from "../../lib/icons.ts";
+import { t, type TextKey } from "../../lib/texte.ts";
+import { navigiere } from "../../lib/router.ts";
+import { beiAenderung, beschwerdenSicht, habeVon, aktuellerOrt, uebungsEinst } from "../../lib/app.ts";
+import { ladeBeschreibungen, ladeInhalt, type Beschreibungen, type Inhalt, type UiUebung } from "../../lib/inhalt.ts";
+import { leerZustand } from "../../components/leer.ts";
+import { button } from "../../components/button.ts";
+import { uebungsClipDetail } from "../../components/clipstage.ts";
+import { suche } from "@fitness/core";
+import { kategorieName, untertitel } from "./anzeige.ts";
+import { hinweisBereich } from "./hinweis.ts";
+import { beschreibungAbschnitt } from "./beschreibung.ts";
+import { ersatzAbschnitt } from "./ersatz.ts";
+import { verlaufAbschnitt } from "./verlauf.ts";
+import { filter } from "./filter.ts";
+
+let umleitungen: Promise<Record<string, string>> | null = null;
+function ladeUmleitungen(): Promise<Record<string, string>> {
+  umleitungen ??= fetch(`${inhaltsBasis()}id_umleitungen.json`)
+    .then((r) => r.json() as Promise<{ umleitungen: Record<string, string> }>)
+    .then((j) => j.umleitungen, () => ({}));
+  return umleitungen;
+}
+
+export function seiteUebungDetail(params: Record<string, string>): HTMLElement {
+  const wurzel = h("div", { class: "seite seite-detail", "data-seite": "uebung-detail" });
+  wurzel.append(h("p", { class: "caption", role: "status" }, t("liste.laedt")));
+  const id0 = params["id"] ?? "";
+  Promise.all([ladeInhalt(), ladeBeschreibungen()]).then(
+    async ([inh, texte]) => {
+      let id = id0;
+      if (!inh.byId.has(id)) id = (await ladeUmleitungen())[id] ?? id;
+      const x = inh.byId.get(id);
+      if (!x || x.entfernt) {
+        wurzel.replaceChildren(rueck(), leerZustand({ icon: "suche", text: t("detail.unbekannt"), aktion: t("detail.zurListe"), onAktion: () => navigiere("/uebungen") }));
+        wurzel.setAttribute("data-bereit", "1");
+        return;
+      }
+      const pose = await ladePose(x.id).catch(() => null);
+      baue(wurzel, inh, texte, x, pose);
+      wurzel.setAttribute("data-bereit", "1");
+    },
+    (err: unknown) => {
+      wurzel.replaceChildren(rueck(), h("p", { role: "alert" }, t("liste.fehler", { fehler: String(err) })));
+      wurzel.setAttribute("data-bereit", "fehler");
+    },
+  );
+  return wurzel;
+}
+
+function rueck(): HTMLElement {
+  const b = h("a", { class: "zurueck", href: "#/uebungen", "data-aktion": "zurueck" }, icon("zurueck", 20), t("detail.zurListe"));
+  b.addEventListener("click", (e) => {
+    // Browser-/Android-Back behält Filter und Scrollposition; der sichtbare Link verhält sich gleich.
+    if (history.length > 1) {
+      e.preventDefault();
+      history.back();
+    }
+  });
+  return b;
+}
+
+function equipmentAbschnitt(inh: Inhalt, x: UiUebung): HTMLElement {
+  const sek = h("section", { class: "karte abschnitt", "data-abschnitt": "equipment" }, h("h2", { class: "h-abschnitt" }, t("equipment.titel")));
+  const { expand } = suche.equipmentLogik(inh.equipment);
+  const have = expand(habeVon(inh, aktuellerOrt(filter.ort)));
+  const liste = h("ul", { class: "equipment-liste" });
+  for (const g of x.equipment) {
+    const da = g.some((q) => have.has(q));
+    const namen = g.map((q) => inh.eqById.get(q)?.name ?? q).join(` ${t("equipment.oder")} `);
+    liste.append(h("li", { class: da ? "eq-da" : "eq-fehlt", "data-eq": da ? "da" : "fehlt" }, icon(da ? "haken" : "verboten", 18), h("span", {}, namen), h("span", { class: "caption" }, da ? t("equipment.da") : t("equipment.fehlt"))));
+  }
+  if (x.equipment.length === 0) liste.append(h("li", {}, t("equipment.keins")));
+  sek.append(liste);
+  const opt = x.equipment_optional.map((q) => inh.eqById.get(q)?.name ?? q);
+  if (opt.length) sek.append(h("p", { class: "caption" }, t("equipment.optional", { liste: opt.join(", ") })));
+  return sek;
+}
+
+function progression(inh: Inhalt, x: UiUebung): HTMLElement | null {
+  const mk = (ids: string[], key: TextKey): HTMLElement | null => {
+    const l = ids.map((i) => inh.byId.get(i)).filter((y): y is UiUebung => !!y && !y.entfernt);
+    if (!l.length) return null;
+    return h("div", { class: "prog" }, h("h3", {}, t(key)), h("div", { class: "reihe" }, ...l.map((y) => h("a", { class: "chip prog-chip", href: `#/uebungen/${encodeURIComponent(y.id)}` }, y.kurzname || y.name))));
+  };
+  const l = mk(x.progression.vorher, "detail.leichter"), s = mk(x.progression.nachher, "detail.schwerer");
+  if (!l && !s) return null;
+  return h("section", { class: "karte abschnitt", "data-abschnitt": "progression" }, h("h2", { class: "h-abschnitt" }, t("detail.progression")), l, s);
+}
+
+function baue(wurzel: HTMLElement, inh: Inhalt, texte: Beschreibungen, x: UiUebung, pose: Pose | null): void {
+  const kopf = h("header", { class: "detail-kopf" }, h("h2", { class: "detail-name" }, x.name), h("p", { class: "caption" }, `${kategorieName(x.category)} · ${untertitel(inh, x)} · ${t(`level.${x.level}` as TextKey)}`));
+  const hinweisPlatz = h("div", {});
+  const clipPlatz = h("div", { class: "detail-clip" });
+  const beschrPlatz = h("div", {});
+  const ersatzPlatz = h("div", {});
+  const verlaufPlatz = h("div", {});
+  const eqPlatz = h("div", {});
+
+  const zeichneHinweis = (): void => {
+    hinweisPlatz.replaceChildren(hinweisBereich(inh, beschwerdenSicht(inh), x, () => { zeichneHinweis(); zeichneClip(); zeichneErsatz(); }));
+  };
+  const zeichneClip = (): void => {
+    const sicht = beschwerdenSicht(inh);
+    const einst = uebungsEinst(x.id);
+    // „Anpassung nutzen“: Bühne zeigt die gewählte Anpassung, falls die Animation sie kennt
+    const anfang = einst.anpassung_nutzen && pose?.anpassungen.some((a) => a.id === einst.anpassung_nutzen) && sicht.aktiv ? { art: "anpassung" as const, id: einst.anpassung_nutzen } : null;
+    clipPlatz.replaceChildren(uebungsClipDetail({ id: x.id, name: x.name, pose, muskeln: muskelnVon(inh.basis, x.id), namen: inh.basis.muskelNamen, kartenSvg: inh.basis.muskelKarteSvg, anfang }));
+  };
+  const zeichneErsatz = (): void => {
+    ersatzPlatz.replaceChildren(ersatzAbschnitt(inh, beschwerdenSicht(inh), x, zeichneErsatz));
+  };
+  const zeichneVerlauf = (): void => {
+    verlaufPlatz.replaceChildren(verlaufAbschnitt(x));
+  };
+  zeichneHinweis();
+  zeichneClip();
+  beschrPlatz.append(beschreibungAbschnitt(texte.nachId.get(x.id), texte));
+  eqPlatz.append(equipmentAbschnitt(inh, x));
+  zeichneErsatz();
+  zeichneVerlauf();
+  const zumTraining = button({ label: t("detail.zumTraining"), art: "primaer", voll: true, deaktiviert: true, hinweis: t("detail.zumTrainingHinweis") });
+
+  const prog = progression(inh, x);
+  wurzel.replaceChildren(rueck(), kopf, hinweisPlatz, clipPlatz, beschrPlatz, eqPlatz, ersatzPlatz, verlaufPlatz, ...(prog ? [prog] : []), zumTraining);
+
+  const ab = beiAenderung(() => {
+    if (!wurzel.isConnected) { ab(); return; }
+    zeichneHinweis();
+    zeichneErsatz();
+    zeichneVerlauf();
+    eqPlatz.replaceChildren(equipmentAbschnitt(inh, x));
+  });
+}

@@ -1,5 +1,7 @@
 {
-  "app": { "name": "Fitness" },
+  "app": {
+    "name": "Fitness"
+  },
   "a11y": {
     "zumInhalt": "Zum Inhalt springen",
     "seiteGeladen": "{titel} geöffnet"
@@ -42,11 +44,16 @@
       "bewegungReduzieren": "Bewegung reduzieren",
       "bewegungHinweis": "Keine Endlos-Animationen, nur kurzes Einblenden. Folgt standardmäßig der Systemeinstellung."
     },
-    "galerie": { "titel": "Komponenten (Entwicklung)" },
+    "galerie": {
+      "titel": "Komponenten (Entwicklung)"
+    },
     "unbekannt": {
       "titel": "Seite nicht gefunden",
       "text": "Diese Seite gibt es nicht.",
       "aktion": "Zu „Heute“"
+    },
+    "uebung": {
+      "titel": "Übung"
     }
   },
   "platzhalter": {
@@ -70,14 +77,18 @@
     "erhoehen": "{label} erhöhen um {schritt}",
     "verringern": "{label} verringern um {schritt}"
   },
-  "toast": { "schliessen": "Meldung schließen" },
+  "toast": {
+    "schliessen": "Meldung schließen"
+  },
   "banner": {
     "info": "Hinweis",
     "caution": "Vorsicht",
     "danger": "Nicht empfohlen",
     "success": "Erledigt"
   },
-  "button": { "deaktiviert": "nicht verfügbar" },
+  "button": {
+    "deaktiviert": "nicht verfügbar"
+  },
   "galerie": {
     "buttons": "Buttons",
     "primaer": "Primär",
@@ -154,5 +165,213 @@
     "schluesselNeben": "Neben",
     "keine": "Keine Muskeln hinterlegt.",
     "chips": "Beanspruchte Muskeln"
+  },
+  "suche": {
+    "label": "Übung suchen",
+    "platzhalter": "Übung suchen, z. B. „Latzug“",
+    "loeschen": "Suche leeren"
+  },
+  "liste": {
+    "laedt": "Übungen werden geladen …",
+    "fehler": "Die Übungen konnten nicht geladen werden: {fehler}",
+    "label": "Übungen",
+    "ansicht": "Ansicht und Schnellfilter",
+    "mitClips": "Mit Clips",
+    "anzahl": "{n} von {m} Übungen",
+    "wegenBeschwerden": "{n} wegen Beschwerden ausgeblendet",
+    "anzeigen": "anzeigen",
+    "leerSuche": "Keine Übung zu „{q}“ gefunden. Prüfe die Schreibweise oder lockere die Filter.",
+    "leerFilter": "Mit diesen Filtern passt keine Übung. Lockere die Filter, zum Beispiel „Was ich habe“.",
+    "zuruecksetzen": "Filter zurücksetzen",
+    "mehr": "Weitere anzeigen",
+    "details": "Details",
+    "engineFehlt": "Die Beschwerden-Prüfung ist nicht verfügbar. Bitte App oder WebView aktualisieren. Bis dahin gilt jede Übung als „nicht geprüft“, nie als „passt“.",
+    "unbekannteBeschwerde": "Eine gespeicherte Beschwerde kennt diese App-Version nicht mehr. Bitte neu erfassen. Bis dahin gilt jede Übung als „nicht geprüft“.",
+    "beschwerdenPruefen": "Beschwerden prüfen"
+  },
+  "filter": {
+    "titel": "Filter",
+    "knopf": "Filter",
+    "knopfN": "Filter ({n})",
+    "fertig": "Fertig",
+    "zuruecksetzen": "Alle Filter zurücksetzen",
+    "ergebnis": "{n} Übungen passen",
+    "moeglich": "{n} von {m} Übungen damit möglich",
+    "equipment": "Equipment und Ort",
+    "wasIchHabe": "Was ich habe",
+    "hotel": "Hotelmodus",
+    "geraete": "Meine Geräte wählen",
+    "ort": "Ort",
+    "ortAlle": "Alle",
+    "beschwerden": "Passt zu meinen Beschwerden",
+    "ausgeblendetZeigen": "Nicht empfohlene einblenden",
+    "beschwerdenHinweis": "Übungen, die nicht zu deinen Beschwerden passen, sind standardmäßig ausgeblendet. Sie bleiben hier auffindbar, mit Grund.",
+    "keineBeschwerden": "Du hast keine Beschwerden angegeben. Alle Übungen gelten als „passt“.",
+    "muskel": "Muskel",
+    "rolle": "Rolle des Muskels",
+    "rolleBeide": "Haupt und Neben",
+    "rolleHaupt": "Hauptmuskel",
+    "rolleNeben": "Nebenmuskel",
+    "kategorie": "Kategorie",
+    "typ": "Typ",
+    "level": "Level",
+    "schwierigkeit": "Schwierigkeit",
+    "leicht": "Leicht",
+    "mittel": "Mittel",
+    "schwer": "Schwer",
+    "animation": "Animation",
+    "nurAnimation": "Nur mit Animation",
+    "mitAnimation": "Mit Animation"
+  },
+  "geraete": {
+    "titel": "Meine Geräte",
+    "haushalt": "Im Haushalt",
+    "haushaltHinweis": "Standardmäßig vorhanden. Tippe ein Gerät an, das du nicht hast.",
+    "gruppe": {
+      "maschine": "Maschinen",
+      "kleingeraet": "Kleingeräte",
+      "cardio": "Cardio",
+      "freihantel": "Freihanteln",
+      "haushalt": "Haushalt",
+      "bank": "Bänke",
+      "band": "Bänder",
+      "aufhaengung": "Aufhängung",
+      "stange": "Stangen",
+      "outdoor": "Draußen",
+      "komfort": "Komfort",
+      "kabel": "Kabelzug",
+      "basis": "Basis"
+    }
+  },
+  "ort": {
+    "zuhause": "Zuhause",
+    "gym": "Gym",
+    "unterwegs": "Unterwegs"
+  },
+  "status": {
+    "ok": "Passt",
+    "vorsicht": "Vorsicht",
+    "unbewertet": "Nicht geprüft",
+    "ausblenden": "Nicht empfohlen"
+  },
+  "kat": {
+    "brust": "Brust",
+    "ruecken": "Rücken",
+    "schultern": "Schultern",
+    "bizeps": "Bizeps",
+    "trizeps": "Trizeps",
+    "unterarme": "Unterarme",
+    "bauch": "Bauch",
+    "beine": "Beine",
+    "gesaess": "Gesäß",
+    "waden": "Waden",
+    "ganzkoerper": "Ganzkörper",
+    "cardio": "Cardio",
+    "mobilitaet": "Mobilität"
+  },
+  "typ": {
+    "kraft": "Kraft",
+    "hiit": "HIIT",
+    "cardio": "Cardio",
+    "dehnen": "Dehnen",
+    "mobilitaet": "Mobilität",
+    "faszien": "Faszien",
+    "aufwaermen": "Aufwärmen",
+    "reha": "Reha",
+    "balance": "Balance"
+  },
+  "level": {
+    "anfaenger": "Anfänger",
+    "fortgeschritten": "Fortgeschritten",
+    "profi": "Profi"
+  },
+  "grund": {
+    "faktor": "{faktor} ({beschwerde})",
+    "sperre": "gesperrt wegen {beschwerde}"
+  },
+  "hinweis": {
+    "passt": "Passt zu deinen Beschwerden.",
+    "okMitHinweis": "Passt, mit kleinem Hinweis: {gruende}.",
+    "grund": "Grund: {gruende}.",
+    "vorsichtAllgemein": "Bei dieser Übung ist wegen deiner Beschwerden Vorsicht angesagt.",
+    "nichtEmpfohlen": "Wegen deiner Beschwerden nicht empfohlen.",
+    "ungeprueft": "Vorsicht, noch nicht bewertet: Für diese Übung liegt keine geprüfte Belastung vor.",
+    "seiten": "Links: {links}, rechts: {rechts}.",
+    "soGehts": "So geht’s",
+    "anpassungNutzen": "Anpassung nutzen",
+    "anpassungAktiv": "Anpassung aktiv",
+    "anpassungHinweis": "Du trainierst mit der Anpassung: {text}",
+    "alternative": "Alternative",
+    "engineFehlt": "Die Beschwerden-Prüfung ist nicht verfügbar. Bitte App oder WebView aktualisieren. Diese Übung gilt als „nicht geprüft“.",
+    "unbekannt": "Eine gespeicherte Beschwerde kennt diese App-Version nicht mehr. Bitte neu erfassen. Bis dahin gilt diese Übung als „nicht geprüft“."
+  },
+  "detail": {
+    "zurListe": "Zu den Übungen",
+    "unbekannt": "Diese Übung gibt es nicht (mehr).",
+    "zumTraining": "Zum Training hinzufügen",
+    "zumTrainingHinweis": "Kommt mit den Plänen und dem Training.",
+    "progression": "Leichter und schwerer",
+    "leichter": "Leichtere Varianten",
+    "schwerer": "Schwerere Varianten"
+  },
+  "beschreibung": {
+    "titel": "Beschreibung",
+    "fehlt": "Für diese Übung gibt es noch keine Beschreibung.",
+    "ausgang": "Ausgangsposition",
+    "schritte": "So geht’s",
+    "sicherheit": "Sicherheit:",
+    "mehr": "Mehr zur Übung",
+    "cues": "Merksätze",
+    "fehler": "Häufige Fehler",
+    "atmungTempo": "Atmung und Tempo",
+    "einsteiger": "Tipp für Einsteiger",
+    "profi": "Tipp für Fortgeschrittene"
+  },
+  "equipment": {
+    "titel": "Equipment",
+    "da": "vorhanden",
+    "fehlt": "fehlt",
+    "oder": "oder",
+    "keins": "Kein Equipment nötig.",
+    "optional": "Optional: {liste}"
+  },
+  "ersatz": {
+    "titel": "Ersatzübungen",
+    "anzahl": "{n} von {m} passenden Übungen",
+    "keine": "Zurzeit passt keine Ersatzübung zu deinem Equipment und deinen Beschwerden.",
+    "warum": "Warum: ",
+    "waehlen": "Als Ersatz wählen",
+    "gemerkt": "Bevorzugter Ersatz",
+    "toast": "{ersatz} ersetzt künftig {original}.",
+    "bevorzugtNicht": "Dein bevorzugter Ersatz „{name}“ steht nicht oben:",
+    "bevorzugtEntfernen": "Auswahl aufheben",
+    "grund": {
+      "unbekannt": "Die Übung gibt es nicht mehr.",
+      "gleiche-uebung": "Es ist dieselbe Übung.",
+      "nicht-verfuegbar": "Dir fehlt dafür Equipment.",
+      "falscher-ort": "Sie ist an diesem Ort nicht machbar.",
+      "nicht-hoteltauglich": "Sie ist im Hotelmodus nicht machbar.",
+      "belastung-ausgeblendet": "Sie ist wegen deiner Beschwerden nicht empfohlen.",
+      "belastung-unbewertet": "Sie ist noch nicht auf deine Beschwerden geprüft.",
+      "belastung-schlechter": "Sie belastet deine Beschwerden stärker als die Ausgangsübung."
+    }
+  },
+  "verlauf": {
+    "titel": "Verlauf",
+    "leer": "Noch kein Training mit dieser Übung. Sobald du Sätze erfasst, siehst du hier Bestwerte und Verlauf.",
+    "bestwerte": "Bestwerte",
+    "letzte": "Letzte Einheiten",
+    "pr": "PR",
+    "e1rmHinweis": "e1RM = geschätztes Maximalgewicht für eine Wiederholung.",
+    "art": {
+      "max_gewicht": "Höchstes Gewicht",
+      "max_e1rm": "Geschätztes 1RM",
+      "max_satzvolumen": "Größtes Satzvolumen",
+      "max_zeit": "Längste Zeit",
+      "max_distanz": "Größte Distanz",
+      "beste_pace": "Beste Pace",
+      "min_hilfe": "Geringste Hilfe",
+      "max_wdh_je_gewicht": "Meiste Wiederholungen"
+    }
   }
 }

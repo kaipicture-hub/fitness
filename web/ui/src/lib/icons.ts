@@ -23,6 +23,10 @@ const PFADE = {
   lautsprecher: "M4 9.5h3.5L12 6v12l-4.5-3.5H4zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11",
   zurueck: "M15 5l-7 7 7 7",
   vor: "M9 5l7 7-7 7",
+  suche: "M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-5-5",
+  filter: "M4 6h16M7 12h10M10 18h4",
+  ausgeblendet: "M3 3l18 18M10.6 6.2A9.6 9.6 0 0 1 12 6c6 0 9.5 6 9.5 6a16 16 0 0 1-3 3.6M6.6 7.6A15.6 15.6 0 0 0 2.5 12S6 18 12 18a9.5 9.5 0 0 0 4-.9",
+  tausch: "M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7",
 } as const;
 
 export type IconName = keyof typeof PFADE;

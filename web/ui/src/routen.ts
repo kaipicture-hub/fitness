@@ -1,4 +1,6 @@
 import type { Route } from "./lib/router.ts";
+import { seiteUebungen } from "./pages/uebungen/liste.ts";
+import { seiteUebungDetail } from "./pages/uebungen/detail.ts";
 import { seiteTab } from "./pages/tab-platzhalter.ts";
 import { seiteProfil } from "./pages/profil.ts";
 import { seiteUnbekannt } from "./pages/unbekannt.ts";
@@ -10,7 +12,8 @@ export const startRoute = "/heute";
 export const routen: Route[] = [
   { pfad: "/heute", titel: "seite.heute.titel", tab: "heute", render: () => seiteTab("heute", "heute") },
   { pfad: "/plaene", titel: "seite.plaene.titel", tab: "plaene", render: () => seiteTab("plaene", "plaene") },
-  { pfad: "/uebungen", titel: "seite.uebungen.titel", tab: "uebungen", render: () => seiteTab("uebungen", "uebungen") },
+  { pfad: "/uebungen", titel: "seite.uebungen.titel", tab: "uebungen", render: seiteUebungen },
+  { pfad: "/uebungen/:id", titel: "seite.uebung.titel", tab: "uebungen", render: seiteUebungDetail },
   { pfad: "/fortschritt", titel: "seite.fortschritt.titel", tab: "fortschritt", render: () => seiteTab("fortschritt", "fortschritt") },
   { pfad: "/profil", titel: "seite.profil.titel", render: seiteProfil },
 ];

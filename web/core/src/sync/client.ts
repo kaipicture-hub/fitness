@@ -263,9 +263,12 @@ export class SyncClient {
       }
 
       // 1. Uhr (vor dem Mischen: sonst würden Serverdaten bei nachgehender Uhr als „Zukunft“ abgelehnt)
+      // Immer prüfen, auch bei unverändertem Offset: Wurde die Gerätezeit schon vor dem Sync korrigiert (NTP), bleibt der
+      // Offset gleich, die HLC-Uhr steht aber noch in der Zukunft (korrigiereUhr kehrt sonst sofort zurück).
       const offsetNeu = Math.round(antwort.server_time_ms - (t0 + t1) / 2);
-      if (Math.abs(offsetNeu - this.store.uhr.offset) > OFFSET_SCHWELLE_MS) {
-        this.store.korrigiereUhr(offsetNeu, antwort.server_time_ms);
+      const offsetAendern = Math.abs(offsetNeu - this.store.uhr.offset) > OFFSET_SCHWELLE_MS;
+      this.store.korrigiereUhr(offsetAendern ? offsetNeu : this.store.uhr.offset, antwort.server_time_ms);
+      if (offsetAendern) {
         z.offsetMs = offsetNeu;
         this.o.beiEreignis?.({ art: "uhr_korrigiert" });
       }

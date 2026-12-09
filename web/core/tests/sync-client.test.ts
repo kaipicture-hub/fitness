@@ -197,6 +197,30 @@ describe("A3.1: abgelehnte Änderungen", () => {
     expect(store.oplogLaenge).toBe(0);
   });
 
+  it("Gerätezeit vor dem Sync schon korrigiert (Offset unverändert): Uhr wird trotzdem zurückgesetzt, Neustempeln gelingt", async () => {
+    const SKEW = 3 * 86_400_000;
+    let jetztWert = N + SKEW;
+    const jetzt = (): number => jetztWert;
+    const t = new SkriptTransport([
+      ok(),
+      syncSchritt({ rejected: [rejZukunft("settings", "wochenziel", "wert")] }),
+      syncSchritt({ applied: 1, cursor: 1 }),
+    ]);
+    const { store, client } = bauen(t, { jetzt });
+    store.setze("settings", "wochenziel", { wert: 5 }); // offline mit falscher Uhr gestempelt
+    jetztWert = N; // NTP hat die Gerätezeit korrigiert, bevor synchronisiert wird → Offset bleibt 0
+    const erg = await client.sync();
+    expect(erg.ok).toBe(true);
+    expect(erg.endgueltigAbgelehnt).toBe(0);
+    expect(erg.neuGestempelt).toBe(1);
+    const neuHlc = (t.protokoll[2]!.body as { changes: Change[] }).changes[0]!.f["wert"]![1];
+    expect(parseInt(neuHlc.slice(0, 12), 16)).toBeLessThan(N + 60_000);
+    expect(store.uhr.offset).toBe(0);
+    store.setze("settings", "einheit", { wert: "lb" });
+    const h2 = store.snapshot().find((r) => r.id === "einheit")!.hlc["wert"]!;
+    expect(parseInt(h2.slice(0, 12), 16)).toBeLessThan(N + 60_000);
+  });
+
   it("wiederholte Ablehnung nach dem Neustempeln wird nicht endlos wiederholt, sondern festgehalten", async () => {
     const schritte: Skript[] = [ok()];
     for (let i = 0; i < 6; i++) schritte.push(syncSchritt({ rejected: [rejZukunft("settings", "wochenziel", "wert")] }));

@@ -117,7 +117,7 @@ const REGISTER: TabellenDef[] = [
       gewicht_schritt_kg: S.num({ minimum: 0.1, maximum: 50 }),
       seite_zuerst: S.aufzaehlung(["links", "rechts"]),
       manuell_ausgeblendet: S.bool(),
-      ersatz_bevorzugt: ID(),
+      ersatz_bevorzugt: S.oderNull(ID()),
       stangengewicht_kg: S.num({ minimum: 0, maximum: 60 }),
     },
     pflicht: [],
