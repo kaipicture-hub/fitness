@@ -241,12 +241,14 @@
       "keyframes": {
         "gebeugt": {
           "pose": {
-            "trunk": -26,
-            "hip_l": 100
+            "trunk": -24,
+            "hip_l": 100,
+            "shoulder_l": -33,
+            "elbow_l": 75
           },
           "fix": [
             {
-              "point": "upper_back",
+              "point": "head_back",
               "on": [
                 [
                   -10.0,
@@ -275,7 +277,6 @@
           ],
           "free": [
             "root",
-            "trunk",
             "neck",
             "leg",
             "arm"
@@ -283,12 +284,12 @@
         },
         "gestreckt": {
           "pose": {
-            "trunk": -26,
+            "trunk": -24,
             "hip_l": 100
           },
           "fix": [
             {
-              "point": "upper_back",
+              "point": "head_back",
               "on": [
                 [
                   -10.0,
@@ -317,7 +318,6 @@
           ],
           "free": [
             "root",
-            "trunk",
             "neck",
             "leg",
             "arm"

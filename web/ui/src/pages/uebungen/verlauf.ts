@@ -41,12 +41,12 @@ export function ladeVerlauf(x: UiUebung): Verlauf {
   return { einheiten, rekorde, prs, saetzeGesamt: saetze.length };
 }
 
-const datumDe = (d: string): string => {
+export const datumDe = (d: string): string => {
   const [j, m, t2] = d.split("-");
   return `${t2}.${m}.${j}`;
 };
 
-function rekordText(art: PrArt, wert: number): string {
+export function rekordText(art: PrArt, wert: number): string {
   switch (art) {
     case "max_gewicht": case "max_e1rm": return gewichtText(wert, "kg");
     case "max_satzvolumen": return `${Math.round(wert).toLocaleString("de-DE")} kg`;
@@ -58,7 +58,7 @@ function rekordText(art: PrArt, wert: number): string {
   }
 }
 
-const REIHENFOLGE: Exclude<PrArt, "max_wdh_je_gewicht">[] = ["max_gewicht", "max_e1rm", "max_satzvolumen", "max_zeit", "max_distanz", "beste_pace", "min_hilfe"];
+export const REIHENFOLGE: Exclude<PrArt, "max_wdh_je_gewicht">[] = ["max_gewicht", "max_e1rm", "max_satzvolumen", "max_zeit", "max_distanz", "beste_pace", "min_hilfe"];
 
 /** Abschnitt „Verlauf“: Bestwerte (PR), letzte Einheiten; ohne Daten ein Satz Erklärung. */
 export function verlaufAbschnitt(x: UiUebung): HTMLElement {

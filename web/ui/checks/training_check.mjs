@@ -60,11 +60,11 @@ async function main() {
   // ---------- Heute ohne Plan
   let p = await seite();
   await p.goto(`${BASE}#/heute`); await warteHeute(p);
-  ok("Heute ohne Plan: Leerzustand + Link auf Übungen + Freies Training", (await p.locator(".leer").count()) === 1 && (await p.locator('[data-aktion="freies-training"]').count()) === 1 && /Pläne kommen/.test(await T(p)));
+  ok("Heute ohne Plan: Leerzustand + Link auf Pläne + Freies Training", (await p.locator(".leer").count()) === 1 && (await p.locator('[data-aktion="freies-training"]').count()) === 1 && /Vorlage/.test(await T(p)));
   ok("Heute: Streak-Karte (0 Wochen) sichtbar", (await p.locator('[data-karte="streak"]').count()) === 1);
   await shot(p, "01_heute_leer_hell");
-  await p.click(".leer .btn"); await p.waitForFunction(() => location.hash === "#/uebungen");
-  ok("Leerzustand-Aktion führt auf Übungen", true);
+  await p.click(".leer .btn"); await p.waitForFunction(() => location.hash === "#/plaene");
+  ok("Leerzustand-Aktion führt auf Pläne", true);
   await seed(p);
   await p.goto(`${BASE}#/heute`); await p.reload(); await warteHeute(p);
   await p.waitForTimeout(800);

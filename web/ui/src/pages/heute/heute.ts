@@ -95,7 +95,7 @@ function baue(wurzel: HTMLElement, inh: Inhalt): void {
     karte.append(start);
     teile.push(karte);
   } else {
-    teile.push(leerZustand({ icon: "heute", text: t("heute.keinPlan"), aktion: t("heute.zuUebungen"), onAktion: () => navigiere("/uebungen") }));
+    teile.push(leerZustand({ icon: "heute", text: t("heute.keinPlan"), aktion: t("heute.zuUebungen"), onAktion: () => navigiere("/plaene") }));
   }
 
   if (!lauf) {

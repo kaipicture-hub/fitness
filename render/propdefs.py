@@ -260,13 +260,14 @@ def hyperextensionbank(pr):
     cx, cy = pr["pad"]
     L = pr.get("laenge", 42)
     th = 9
-    nrm = (math.sin(a), -math.cos(a))      # Koerperseite (Bauch) liegt auf der Unterseite? Polster unter dem Koerper -> Normale zur Figur
-    out = [_box([cx - nrm[0] * th / 2, cy - nrm[1] * th / 2, 0], [L, th, w], "equip_light", rot=ang, layer=ly)]
+    nrm = (math.sin(a), -math.cos(a))      # Normale vom Koerper weg (Polster liegt vorn-unten unter Huefte/Oberschenkel)
+    # Opus-Gate 2 (09.12.): Polster lag mit -nrm IN der Figur (Seitenansicht unsichtbar, Figur schwebte); jetzt +nrm.
+    out = [_box([cx + nrm[0] * th / 2, cy + nrm[1] * th / 2, 0], [L, th, w], "equip_light", rot=ang, layer=ly)]
     fx, fy = pr.get("platte", [cx - 62, 22])
     out.append(_box([fx, fy, 0], [4, 34, w + 8], "equip", rot=ang, layer=ly))
     out.append(_box([(fx + cx) / 2 - 8, (fy + cy) / 2 - 24, 0], [abs(cx - fx) + 20, 5, 8], "equip_dark", rot=ang, layer=ly))
     out.append(_box([(fx + cx) / 2, 3, 0], [abs(cx - fx) + 70, 6, w + 4], "equip_dark", layer=ly))
-    out.append(_box([cx + 4, (cy - 28) / 2, 0], [8, cy - 28, 14], "equip_dark", layer=ly))
+    out.append(_box([cx + 4, (cy - 9) / 2, 0], [8, cy - 9, 14], "equip_dark", layer=ly))   # Pfosten bis an die Polsterunterseite (vorher cy-28: Luecke ~19 cm)
     return out
 
 

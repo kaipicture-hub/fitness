@@ -26,6 +26,9 @@ const PFADE = {
   suche: "M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-5-5",
   filter: "M4 6h16M7 12h10M10 18h4",
   ausgeblendet: "M3 3l18 18M10.6 6.2A9.6 9.6 0 0 1 12 6c6 0 9.5 6 9.5 6a16 16 0 0 1-3 3.6M6.6 7.6A15.6 15.6 0 0 0 2.5 12S6 18 12 18a9.5 9.5 0 0 0 4-.9",
+  hoch: "M6 15l6-6 6 6",
+  runter: "M6 9l6 6 6-6",
+  papierkorb: "M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5",
   tausch: "M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7",
 } as const;
 

@@ -1,5 +1,6 @@
 // Aktives Training (WP10c, IA F3): Fokus-Modus mit einer Übung, Satztabelle für alle Tracking-Typen, Pausentimer,
 // PR-Toast, Schmerz-Frage, Beschwerden-Hinweis. Zustand liegt im Store; Neuladen/App-Kill stellt es wieder her.
+import { gruppenMarke, gruppeVon, gruppenWort } from "./gruppe.ts";
 import { anzeigeSatz, anstrengungText, dauerText, gewichtText, scheibenFuerSatz, suche, zahlDe, type TrackingTyp, type PrTreffer } from "@fitness/core";
 import { inhaltsBasis, ladePose, muskelnVon } from "@fitness/render";
 import { h } from "../../lib/dom.ts";
@@ -386,7 +387,7 @@ function baue(wurzel: HTMLElement, inh: Inhalt): void {
       h("p", { class: "caption tr-zaehler" }, t("training.uebungVon", { n: idx + 1, von: l.length })),
       navKnopf("vor", t("training.naechste"), idx >= l.length - 1, () => gehe(idx + 1)),
       navKnopf("filter", t("training.uebersicht"), false, uebersicht, "uebersicht"));
-    const kopfU = h("div", { class: "tr-uebung-kopf" }, h("h2", { class: "tr-uebung-name", "data-feld": "name" }, x.name), h("p", { class: "caption" }, uebungInfo(x, wu)));
+    const kopfU = h("div", { class: "tr-uebung-kopf" }, h("h2", { class: "tr-uebung-name", "data-feld": "name" }, x.name), gruppenMarke(inh, wu, l), h("p", { class: "caption" }, uebungInfo(x, wu)));
     const tab = h("ul", { class: "tr-tabelle", "aria-label": t("training.saetze") });
     saetze.forEach((z, i) => tab.append(satzZeile(x, wu, saetze, z, i, vor, pr, w)));
     const kopfZeile = h("div", { class: "tr-tab-kopf caption", "aria-hidden": "true" }, h("span", {}, t("training.spalteSatz")), h("span", {}, t("training.spalteVorher")), h("span", {}, t("training.spalteWert")), h("span", {}));
@@ -423,7 +424,7 @@ function baue(wurzel: HTMLElement, inh: Inhalt): void {
       const x = ladeX(wu);
       const sz = saetzeVon(wu["id"]);
       const f = sz.filter((z) => z["erledigt"] === true).length;
-      const b = h("button", { type: "button", class: `tr-uebersicht-knopf${i === idx ? " aktiv" : ""}`, "aria-current": i === idx ? "true" : null }, h("strong", {}, x?.name ?? "?"), h("span", { class: "caption" }, t("training.satzZaehler", { f, n: sz.length })));
+      const b = h("button", { type: "button", class: `tr-uebersicht-knopf${i === idx ? " aktiv" : ""}`, "aria-current": i === idx ? "true" : null }, h("strong", {}, x?.name ?? "?"), gruppeVon(wu) ? h("span", { class: "gruppe-marke" }, gruppenWort(gruppeVon(wu)!)) : null, h("span", { class: "caption" }, t("training.satzZaehler", { f, n: sz.length })));
       b.addEventListener("click", () => { sh?.schliessen(); gehe(i); });
       ul.append(h("li", {}, b));
     });

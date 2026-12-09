@@ -13,11 +13,12 @@ import { button } from "../../components/button.ts";
 import { ersetzeKinder, auswahlGruppe } from "./auswahl.ts";
 import { beschwerdeErfassen } from "./erfassen.ts";
 import { profilZeilen } from "./logik.ts";
+import { aktiverPlanId, aktiviere, ladeVorlagen, uebernehmeVorlage, type Vorlage as PlanVorlage } from "../plaene/logik.ts";
 import {
   LEVEL, ORT_ARTEN, ZIELE, einrichtungFertig, einstellung, ortDerArt, setzeEinstellung, setzeStandardort, speichereOrt, vorlage, type Level, type Vorlage, type Ziel,
 } from "./einstellungen.ts";
 
-const SCHRITTE = 5;
+const SCHRITTE = 6;
 const GRUPPEN_REIHENFOLGE = ["basis", "haushalt", "komfort", "freihantel", "bank", "stange", "band", "aufhaengung", "kleingeraet", "kabel", "maschine", "cardio", "outdoor"];
 
 interface Zustand {
@@ -29,6 +30,8 @@ interface Zustand {
   ortTab: OrtArt;
   level: Level;
   beschwerdeFlow: boolean;
+  /** gewählte Plan-Vorlage (optionaler Schritt 6) */
+  vorlageId: string | null;
 }
 
 export function seiteOnboarding(): HTMLElement {
@@ -67,6 +70,7 @@ function startZustand(inh: Inhalt): Zustand {
     ortTab: [...orte][0] ?? "zuhause",
     level: einstellung<Level>("level"),
     beschwerdeFlow: false,
+    vorlageId: null,
   };
 }
 
@@ -241,7 +245,7 @@ function baue(wurzel: HTMLElement, inh: Inhalt): void {
   const schrittBeschwerden = (): void => {
     if (z.beschwerdeFlow) {
       ersetzeKinder(wurzel, 
-        h("p", { class: "caption start-schritt" }, t("start.fortschritt", { n: SCHRITTE, von: SCHRITTE })),
+        h("p", { class: "caption start-schritt" }, t("start.fortschritt", { n: 5, von: SCHRITTE })),
         beschwerdeErfassen({
           inh,
           beiFertig: () => {
@@ -263,7 +267,7 @@ function baue(wurzel: HTMLElement, inh: Inhalt): void {
       : null;
     const haftung = (inh.db?.quelle as unknown as { texte?: { physio_hinweis?: string } } | undefined)?.texte?.physio_hinweis;
     ersetzeKinder(wurzel, 
-      h("div", { class: "start-kopf" }, h("p", { class: "caption start-schritt" }, t("start.fortschritt", { n: SCHRITTE, von: SCHRITTE })), h("progress", { class: "start-fortschritt", max: SCHRITTE, value: SCHRITTE, "aria-label": t("start.fortschritt", { n: SCHRITTE, von: SCHRITTE }) })),
+      h("div", { class: "start-kopf" }, h("p", { class: "caption start-schritt" }, t("start.fortschritt", { n: 5, von: SCHRITTE })), h("progress", { class: "start-fortschritt", max: SCHRITTE, value: 5, "aria-label": t("start.fortschritt", { n: 5, von: SCHRITTE }) })),
       h("h2", { class: "erf-titel", tabindex: -1 }, t("start.beschw.titel")),
       h("p", { class: "start-hilfe" }, t("start.beschw.hilfe")),
       liste,
@@ -278,12 +282,36 @@ function baue(wurzel: HTMLElement, inh: Inhalt): void {
     );
   }
 
-  function zeige(): void {
+    // ---- 6 Vorlage (optional)
+  let vorlagen: PlanVorlage[] | null = null;
+  const schrittVorlage = (): void => {
+    const ort = z.standard ?? [...z.orte][0] ?? null;
+    const punkte = (v: PlanVorlage): number => (ort && v.ort === ort ? 2 : 0) + (v.level === z.level ? 1 : 0);
+    const liste = (vorlagen ?? []).slice().sort((a, b) => punkte(b) - punkte(a)).slice(0, 5);
+    const inhalt: Node[] = vorlagen === null
+      ? [h("p", { class: "caption", role: "status" }, t("liste.laedt"))]
+      : [auswahlGruppe({
+        legende: t("start.vorlage.titel"),
+        optionen: [...liste.map((v) => ({ id: v.id, text: v.name, hinweis: v.kurz })), { id: "", text: t("start.vorlage.keineWahl"), unklar: true }],
+        wert: z.vorlageId ?? "", schluessel: "vorlage",
+        onWaehl: (id) => { z.vorlageId = id || null; schrittVorlage(); wurzel.querySelector<HTMLElement>(`[data-fokus="vorlage:${id}"]`)?.focus({ preventScroll: true }); },
+      }), h("p", { class: "caption" }, t("start.vorlage.mehr"))];
+    rahmen(t("start.vorlage.titel"), t("start.vorlage.hilfe"), inhalt, () => {
+      const v = vorlagen?.find((q) => q.id === z.vorlageId);
+      if (!v) return;
+      const id = uebernehmeVorlage(v, inh, false);
+      if (aktiverPlanId() === null) aktiviere(id);
+    }, z.vorlageId ? t("start.vorlage.uebernehmen") : t("start.vorlage.ohne"));
+    if (vorlagen === null) ladeVorlagen().then((v) => { vorlagen = v; if (z.schritt === 6) schrittVorlage(); }, () => { vorlagen = []; if (z.schritt === 6) schrittVorlage(); });
+  };
+
+function zeige(): void {
     if (z.schritt === 1) schrittZiele();
     else if (z.schritt === 2) schrittOrte();
     else if (z.schritt === 3) schrittEquipment();
     else if (z.schritt === 4) schrittLevel();
-    else schrittBeschwerden();
+    else if (z.schritt === 5) schrittBeschwerden();
+    else schrittVorlage();
   }
   zeige();
 }

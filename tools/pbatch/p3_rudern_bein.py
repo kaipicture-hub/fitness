@@ -72,8 +72,10 @@ if which in ("bein", "beide"):
                   {"phase": "gestreckt", "offset": 0.9, "text": "Langsam zurück.", "wdh": "erste"}],
          "pfeile": [{"point": "ankle_l", "von": "gebeugt", "nach": "gestreckt", "offset": [8, 0, 0], "views": ["seite"]}]}
     # Fehlerspur "schwung": Geraet unveraendert (S2). Becken rutscht nach vorn, Oberkoerper lehnt sich zurueck und holt Schwung.
-    C_SCHW = [{"point": "upper_back", "on": LINE}, {"point": "seat", "on": {"y": SY}}, HAND]
-    SCHW_POSE = {"trunk": -26, "hip_l": 100}
+    # Opus-Gate 2 (09.12.): vorher upper_back auf der Lehnenlinie -> Kopf 9 cm in der Kopfstuetze (head_back -9,4, head_top -3,5).
+    # Bei Ruecklage ueber den Lehnenwinkel hinaus liegt nur der Hinterkopf an; der Ruecken loest sich vom Polster.
+    C_SCHW = [{"point": "head_back", "on": LINE}, {"point": "seat", "on": {"y": SY}}, HAND]
+    SCHW_POSE = {"trunk": int(os.environ.get("SCHW_TRUNK", -24)), "hip_l": 100}  # Opus-Gate 2: trunk fest (nicht frei), sonst richtet der Loeser auf -14 auf
     d["fehler"] = [
      {"id": "brust-loest-sich", "titel": "Brust löst sich", "text": "Brust bleibt am Polster, der Zug kommt aus dem Rücken.",
       "marker": {"point": "upper_back", "r": 13, "views": ["seite"], "kf": ["hinten"]},
@@ -117,8 +119,8 @@ if which in ("bein", "beide"):
     d["fehler"] = [
      {"id": "schwung", "titel": "Schwung aus dem Körper", "text": "Rücken fest an der Lehne, Gewicht senken.",
       "marker": {"point": "chest", "r": 13, "views": ["seite"], "kf": ["gestreckt"]},
-      "keyframes": {"gebeugt": {"pose": SCHW_POSE, "fix": C_SCHW, "free": ["root", "trunk", "neck", "leg", "arm"]},
-                    "gestreckt": {"pose": SCHW_POSE, "fix": C_SCHW + [], "free": ["root", "trunk", "neck", "leg", "arm"]}}},
+      "keyframes": {"gebeugt": {"pose": dict(SCHW_POSE, shoulder_l=-33, elbow_l=75), "fix": C_SCHW, "free": ["root", "neck", "leg", "arm"]},
+                    "gestreckt": {"pose": SCHW_POSE, "fix": C_SCHW + [], "free": ["root", "neck", "leg", "arm"]}}},
      {"id": "huefte-hebt-ab", "titel": "Hüfte hebt ab", "text": "Becken am Sitz halten.",
       "marker": {"point": "root", "r": 13, "views": ["seite"], "kf": ["gestreckt"]},
       "keyframes": {"gestreckt": {"pose": {"hip_l": 62}, "fix": [f for f in C2 if f.get("point") not in ("pelvis_back", "seat")] + [{"point": "root", "on": {"y": 63}}, HAND],

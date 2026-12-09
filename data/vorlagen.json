@@ -1,0 +1,1287 @@
+{
+ "_meta": {
+  "version": 1,
+  "stand": "2026-12-09",
+  "hinweis": "Richtwerte für Sätze, Wiederholungen und Dauer; kein individueller Trainingsplan und keine medizinische Beratung. Beschwerden werden von der App je Übung geprüft; Inhalt wird fachlich geprüft (Opus).",
+  "felder": "einheiten[].eintraege[]: uebung_id, saetze, wdh_min/wdh_max oder zeit_s, pause_s?, block? {typ superset|zirkel, gruppe, runden?}; Gruppen stehen direkt hintereinander."
+ },
+ "vorlagen": [
+  {
+   "id": "einsteiger-koerpergewicht",
+   "name": "Einsteiger: nur Körpergewicht",
+   "kurz": "Zwei einfache Ganzkörper-Einheiten ohne Geräte, abwechselnd 2–3× pro Woche.",
+   "beschreibung": "Für den Einstieg: Übungen mit dem eigenen Körpergewicht, Stuhl und Tisch aus dem Haushalt. Immer abwechselnd Einheit A und B, dazwischen mindestens ein Ruhetag. Wiederholungen sind Richtwerte – ruhig kontrolliert und mit Reserve trainieren.",
+   "ziel": "fitness",
+   "level": "anfaenger",
+   "tage_pro_woche": 3,
+   "minuten": 30,
+   "ort": "zuhause",
+   "equipment": [],
+   "einheiten": [
+    {
+     "name": "Ganzkörper A",
+     "eintraege": [
+      {
+       "uebung_id": "kniebeuge",
+       "saetze": 3,
+       "wdh_min": 8,
+       "wdh_max": 12
+      },
+      {
+       "uebung_id": "liegestuetz-knie",
+       "saetze": 3,
+       "wdh_min": 6,
+       "wdh_max": 10
+      },
+      {
+       "uebung_id": "tisch-rudern",
+       "saetze": 3,
+       "wdh_min": 6,
+       "wdh_max": 10
+      },
+      {
+       "uebung_id": "glute-bridge",
+       "saetze": 3,
+       "wdh_min": 10,
+       "wdh_max": 15
+      },
+      {
+       "uebung_id": "plank",
+       "saetze": 3,
+       "zeit_s": 20
+      }
+     ]
+    },
+    {
+     "name": "Ganzkörper B",
+     "eintraege": [
+      {
+       "uebung_id": "ausfallschritt-rueckwaerts",
+       "saetze": 3,
+       "wdh_min": 6,
+       "wdh_max": 10
+      },
+      {
+       "uebung_id": "liegestuetz-wand",
+       "saetze": 3,
+       "wdh_min": 10,
+       "wdh_max": 15
+      },
+      {
+       "uebung_id": "superman",
+       "saetze": 3,
+       "wdh_min": 8,
+       "wdh_max": 12
+      },
+      {
+       "uebung_id": "bird-dog",
+       "saetze": 3,
+       "wdh_min": 8,
+       "wdh_max": 10
+      },
+      {
+       "uebung_id": "wadenheben",
+       "saetze": 3,
+       "wdh_min": 12,
+       "wdh_max": 15
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ganzkoerper-zuhause-kurzhanteln",
+   "name": "Ganzkörper Zuhause mit Kurzhanteln",
+   "kurz": "Zwei Ganzkörper-Einheiten, 2–3× pro Woche, mit Kurzhanteln und Stuhl.",
+   "beschreibung": "Abwechselnd A und B. Benötigt werden Kurzhanteln und ein stabiler Stuhl. Arme in der Einheit B als Supersatz: zwei Übungen im Wechsel, dann erst die Pause.",
+   "ziel": "muskel",
+   "level": "anfaenger",
+   "tage_pro_woche": 3,
+   "minuten": 45,
+   "ort": "zuhause",
+   "equipment": [
+    "kurzhanteln"
+   ],
+   "einheiten": [
+    {
+     "name": "Ganzkörper A",
+     "eintraege": [
+      {
+       "uebung_id": "goblet-squat",
+       "saetze": 3,
+       "wdh_min": 8,
+       "wdh_max": 12
+      },
+      {
+       "uebung_id": "kh-bodendruecken",
+       "saetze": 3,
+       "wdh_min": 8,
+       "wdh_max": 12
+      },
+      {
+       "uebung_id": "kh-rudern-vorgebeugt",
+       "saetze": 3,
+       "wdh_min": 8,
+       "wdh_max": 12
+      },
+      {
+       "uebung_id": "kh-rdl",
+       "saetze": 3,
+       "wdh_min": 8,
+       "wdh_max": 12
+      },
+      {
+       "uebung_id": "plank",
+       "saetze": 3,
+       "zeit_s": 30
+      }
+     ]
+    },
+    {
+     "name": "Ganzkörper B",
+     "eintraege": [
+      {
+       "uebung_id": "kh-ausfallschritt-rueckwaerts",
+       "saetze": 3,
+       "wdh_min": 8,
+       "wdh_max": 12
+      },
+      {
+       "uebung_id": "kh-schulterdruecken-stehend",
+       "saetze": 3,
+       "wdh_min": 8,
+       "wdh_max": 12
+      },
+      {
+       "uebung_id": "kh-rudern-einarmig",
+       "saetze": 3,
+       "wdh_min": 8,
+       "wdh_max": 12
+      },
+      {
+       "uebung_id": "kh-hip-thrust",
+       "saetze": 3,
+       "wdh_min": 10,
+       "wdh_max": 15
+      },
+      {
+       "uebung_id": "kh-curl",
+       "saetze": 2,
+       "wdh_min": 10,
+       "wdh_max": 12,
+       "block": {
+        "typ": "superset",
+        "gruppe": "A"
+       }
+      },
+      {
+       "uebung_id": "kh-trizeps-ueberkopf",
+       "saetze": 2,
+       "wdh_min": 10,
+       "wdh_max": 12,
+       "block": {
+        "typ": "superset",
+        "gruppe": "A"
+       }
+      },
+      {
+       "uebung_id": "dead-bug",
+       "saetze": 3,
+       "wdh_min": 8,
+       "wdh_max": 10
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ganzkoerper-gym-3x",
+   "name": "Ganzkörper im Fitnessstudio (3×)",
+   "kurz": "Drei Ganzkörper-Einheiten pro Woche mit Geräten und Kurzhanteln.",
+   "beschreibung": "Klassischer Ganzkörper-Plan für das Studio: A, B und C im Wechsel, jeweils ein Beinbewegung, Druck, Zug und etwas für Schulter oder Rumpf. Gewichte so wählen, dass einige Wiederholungen in Reserve bleiben.",
+   "ziel": "muskel",
+   "level": "anfaenger",
+   "tage_pro_woche": 3,
+   "minuten": 55,
+   "ort": "gym",
+   "equipment": [
+    "kurzhanteln",
+    "hantelbank",
+    "schraegbank",
+    "beinpresse",
+    "latzug-maschine",
+    "kabelzug",
+    "brustpresse-maschine",
+    "beinbeuger-liegend-maschine"
+   ],
+   "einheiten": [
+    {
+     "name": "Ganzkörper A",
+     "eintraege": [
+      {
+       "uebung_id": "beinpresse",
+       "saetze": 3,
+       "wdh_min": 8,
+       "wdh_max": 12,
+       "pause_s": 120
+      },
+      {
+       "uebung_id": "kh-bankdruecken",
+       "saetze": 3,
+       "wdh_min": 8,
+       "wdh_max": 12,
+       "pause_s": 120
+      },
+      {
+       "uebung_id": "latzug-breit",
+       "saetze": 3,
+       "wdh_min": 8,
+       "wdh_max": 12,
+       "pause_s": 90
+      },
+      {
+       "uebung_id": "kh-seitheben",
+       "saetze": 2,
+       "wdh_min": 12,
+       "wdh_max": 15
+      },
+      {
+       "uebung_id": "plank",
+       "saetze": 3,
+       "zeit_s": 30
+      }
+     ]
+    },
+    {
+     "name": "Ganzkörper B",
+     "eintraege": [
+      {
+       "uebung_id": "goblet-squat",
+       "saetze": 3,
+       "wdh_min": 8,
+       "wdh_max": 12,
+       "pause_s": 120
+      },
+      {
+       "uebung_id": "brustpresse-maschine",
+       "saetze": 3,
+       "wdh_min": 8,
+       "wdh_max": 12,
+       "pause_s": 90
+      },
+      {
+       "uebung_id": "kabel-rudern-sitzend",
+       "saetze": 3,
+       "wdh_min": 8,
+       "wdh_max": 12,
+       "pause_s": 90
+      },
+      {
+       "uebung_id": "kh-hip-thrust",
+       "saetze": 3,
+       "wdh_min": 8,
+       "wdh_max": 12
+      },
+      {
+       "uebung_id": "face-pull",
+       "saetze": 2,
+       "wdh_min": 12,
+       "wdh_max": 15
+      }
+     ]
+    },
+    {
+     "name": "Ganzkörper C",
+     "eintraege": [
+      {
+       "uebung_id": "beinbeuger-liegend",
+       "saetze": 3,
+       "wdh_min": 8,
+       "wdh_max": 12
+      },
+      {
+       "uebung_id": "kh-schulterdruecken",
+       "saetze": 3,
+       "wdh_min": 8,
+       "wdh_max": 12,
+       "pause_s": 90
+      },
+      {
+       "uebung_id": "kabel-rudern-breit",
+       "saetze": 3,
+       "wdh_min": 8,
+       "wdh_max": 12,
+       "pause_s": 90
+      },
+      {
+       "uebung_id": "kh-schraegbankdruecken",
+       "saetze": 3,
+       "wdh_min": 8,
+       "wdh_max": 12,
+       "pause_s": 90
+      },
+      {
+       "uebung_id": "kabel-trizeps-seil",
+       "saetze": 2,
+       "wdh_min": 10,
+       "wdh_max": 12,
+       "block": {
+        "typ": "superset",
+        "gruppe": "A"
+       }
+      },
+      {
+       "uebung_id": "kabel-curl",
+       "saetze": 2,
+       "wdh_min": 10,
+       "wdh_max": 12,
+       "block": {
+        "typ": "superset",
+        "gruppe": "A"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "oberkoerper-unterkoerper-gym",
+   "name": "Oberkörper / Unterkörper im Studio (4×)",
+   "kurz": "Vier Einheiten pro Woche: zweimal Oberkörper, zweimal Unterkörper.",
+   "beschreibung": "Aufteilung in Oberkörper (OK) und Unterkörper (UK), jeweils zwei verschiedene Varianten. Üblich: OK 1, UK 1, Pause, OK 2, UK 2. Geeignet, wenn schon etwas Trainingserfahrung da ist.",
+   "ziel": "muskel",
+   "level": "fortgeschritten",
+   "tage_pro_woche": 4,
+   "minuten": 60,
+   "ort": "gym",
+   "equipment": [
+    "kurzhanteln",
+    "hantelbank",
+    "schraegbank",
+    "kabelzug",
+    "latzug-maschine",
+    "beinpresse",
+    "beinstrecker-maschine",
+    "beinbeuger-sitzend-maschine",
+    "beinbeuger-liegend-maschine",
+    "brustpresse-maschine",
+    "schulterpresse-maschine"
+   ],
+   "einheiten": [
+    {
+     "name": "Oberkörper 1",
+     "eintraege": [
+      {
+       "uebung_id": "kh-bankdruecken",
+       "saetze": 3,
+       "wdh_min": 6,
+       "wdh_max": 10,
+       "pause_s": 120
+      },
+      {
+       "uebung_id": "kabel-rudern-sitzend",
+       "saetze": 3,
+       "wdh_min": 8,
+       "wdh_max": 12,
+       "pause_s": 90
+      },
+      {
+       "uebung_id": "kh-schulterdruecken",
+       "saetze": 3,
+       "wdh_min": 8,
+       "wdh_max": 12,
+       "pause_s": 90
+      },
+      {
+       "uebung_id": "latzug-eng",
+       "saetze": 3,
+       "wdh_min": 8,
+       "wdh_max": 12,
+       "pause_s": 90
+      },
+      {
+       "uebung_id": "kabel-trizeps-seil",
+       "saetze": 2,
+       "wdh_min": 10,
+       "wdh_max": 12,
+       "block": {
+        "typ": "superset",
+        "gruppe": "A"
+       }
+      },
+      {
+       "uebung_id": "kabel-curl",
+       "saetze": 2,
+       "wdh_min": 10,
+       "wdh_max": 12,
+       "block": {
+        "typ": "superset",
+        "gruppe": "A"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Unterkörper 1",
+     "eintraege": [
+      {
+       "uebung_id": "beinpresse",
+       "saetze": 3,
+       "wdh_min": 8,
+       "wdh_max": 12,
+       "pause_s": 120
+      },
+      {
+       "uebung_id": "kh-rdl",
+       "saetze": 3,
+       "wdh_min": 8,
+       "wdh_max": 12,
+       "pause_s": 120
+      },
+      {
+       "uebung_id": "beinstrecker",
+       "saetze": 2,
+       "wdh_min": 10,
+       "wdh_max": 15
+      },
+      {
+       "uebung_id": "beinbeuger-sitzend",
+       "saetze": 3,
+       "wdh_min": 10,
+       "wdh_max": 12
+      },
+      {
+       "uebung_id": "kh-wadenheben",
+       "saetze": 3,
+       "wdh_min": 12,
+       "wdh_max": 15
+      }
+     ]
+    },
+    {
+     "name": "Oberkörper 2",
+     "eintraege": [
+      {
+       "uebung_id": "brustpresse-maschine",
+       "saetze": 3,
+       "wdh_min": 8,
+       "wdh_max": 12,
+       "pause_s": 90
+      },
+      {
+       "uebung_id": "latzug-breit",
+       "saetze": 3,
+       "wdh_min": 8,
+       "wdh_max": 12,
+       "pause_s": 90
+      },
+      {
+       "uebung_id": "schulterpresse-maschine",
+       "saetze": 3,
+       "wdh_min": 8,
+       "wdh_max": 12,
+       "pause_s": 90
+      },
+      {
+       "uebung_id": "kabel-rudern-breit",
+       "saetze": 3,
+       "wdh_min": 8,
+       "wdh_max": 12,
+       "pause_s": 90
+      },
+      {
+       "uebung_id": "kh-seitheben",
+       "saetze": 3,
+       "wdh_min": 12,
+       "wdh_max": 15
+      },
+      {
+       "uebung_id": "hammercurl",
+       "saetze": 2,
+       "wdh_min": 10,
+       "wdh_max": 12
+      }
+     ]
+    },
+    {
+     "name": "Unterkörper 2",
+     "eintraege": [
+      {
+       "uebung_id": "goblet-squat",
+       "saetze": 3,
+       "wdh_min": 8,
+       "wdh_max": 12,
+       "pause_s": 120
+      },
+      {
+       "uebung_id": "kh-hip-thrust",
+       "saetze": 3,
+       "wdh_min": 8,
+       "wdh_max": 12,
+       "pause_s": 90
+      },
+      {
+       "uebung_id": "kh-ausfallschritt-rueckwaerts",
+       "saetze": 3,
+       "wdh_min": 8,
+       "wdh_max": 12
+      },
+      {
+       "uebung_id": "beinbeuger-liegend",
+       "saetze": 3,
+       "wdh_min": 10,
+       "wdh_max": 12
+      },
+      {
+       "uebung_id": "beinpresse-wadendruecken",
+       "saetze": 3,
+       "wdh_min": 12,
+       "wdh_max": 15
+      },
+      {
+       "uebung_id": "plank",
+       "saetze": 3,
+       "zeit_s": 30
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "oberkoerper-unterkoerper-zuhause",
+   "name": "Oberkörper / Unterkörper Zuhause (4×)",
+   "kurz": "Vier Einheiten pro Woche mit Kurzhanteln, Bank und Fitnessband.",
+   "beschreibung": "Zuhause-Variante der Oberkörper-/Unterkörper-Aufteilung. Benötigt: Kurzhanteln, Hantelbank (oder stabile Alternative laut Übung) und ein Fitnessband.",
+   "ziel": "muskel",
+   "level": "fortgeschritten",
+   "tage_pro_woche": 4,
+   "minuten": 50,
+   "ort": "zuhause",
+   "equipment": [
+    "kurzhanteln",
+    "hantelbank",
+    "band-loop"
+   ],
+   "einheiten": [
+    {
+     "name": "Oberkörper 1",
+     "eintraege": [
+      {
+       "uebung_id": "kh-bankdruecken",
+       "saetze": 3,
+       "wdh_min": 8,
+       "wdh_max": 12
+      },
+      {
+       "uebung_id": "kh-rudern-einarmig",
+       "saetze": 3,
+       "wdh_min": 8,
+       "wdh_max": 12
+      },
+      {
+       "uebung_id": "kh-schulterdruecken-stehend",
+       "saetze": 3,
+       "wdh_min": 8,
+       "wdh_max": 12
+      },
+      {
+       "uebung_id": "band-rudern-sitzend",
+       "saetze": 3,
+       "wdh_min": 10,
+       "wdh_max": 15
+      },
+      {
+       "uebung_id": "kh-trizeps-ueberkopf",
+       "saetze": 2,
+       "wdh_min": 10,
+       "wdh_max": 12,
+       "block": {
+        "typ": "superset",
+        "gruppe": "A"
+       }
+      },
+      {
+       "uebung_id": "kh-curl",
+       "saetze": 2,
+       "wdh_min": 10,
+       "wdh_max": 12,
+       "block": {
+        "typ": "superset",
+        "gruppe": "A"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Unterkörper 1",
+     "eintraege": [
+      {
+       "uebung_id": "goblet-squat",
+       "saetze": 3,
+       "wdh_min": 8,
+       "wdh_max": 12
+      },
+      {
+       "uebung_id": "kh-rdl",
+       "saetze": 3,
+       "wdh_min": 8,
+       "wdh_max": 12
+      },
+      {
+       "uebung_id": "kh-ausfallschritt-rueckwaerts",
+       "saetze": 3,
+       "wdh_min": 8,
+       "wdh_max": 12
+      },
+      {
+       "uebung_id": "glute-bridge",
+       "saetze": 3,
+       "wdh_min": 12,
+       "wdh_max": 15
+      },
+      {
+       "uebung_id": "kh-wadenheben",
+       "saetze": 3,
+       "wdh_min": 12,
+       "wdh_max": 15
+      }
+     ]
+    },
+    {
+     "name": "Oberkörper 2",
+     "eintraege": [
+      {
+       "uebung_id": "kh-bankdruecken-neutral",
+       "saetze": 3,
+       "wdh_min": 8,
+       "wdh_max": 12
+      },
+      {
+       "uebung_id": "kh-rudern-vorgebeugt",
+       "saetze": 3,
+       "wdh_min": 8,
+       "wdh_max": 12
+      },
+      {
+       "uebung_id": "kh-seitheben",
+       "saetze": 3,
+       "wdh_min": 12,
+       "wdh_max": 15
+      },
+      {
+       "uebung_id": "band-pull-apart",
+       "saetze": 3,
+       "wdh_min": 12,
+       "wdh_max": 20
+      },
+      {
+       "uebung_id": "hammercurl",
+       "saetze": 2,
+       "wdh_min": 10,
+       "wdh_max": 12
+      },
+      {
+       "uebung_id": "kh-kickback",
+       "saetze": 2,
+       "wdh_min": 10,
+       "wdh_max": 12
+      }
+     ]
+    },
+    {
+     "name": "Unterkörper 2",
+     "eintraege": [
+      {
+       "uebung_id": "kh-sumo-kniebeuge",
+       "saetze": 3,
+       "wdh_min": 8,
+       "wdh_max": 12
+      },
+      {
+       "uebung_id": "kh-hip-thrust",
+       "saetze": 3,
+       "wdh_min": 10,
+       "wdh_max": 15
+      },
+      {
+       "uebung_id": "kh-split-squat",
+       "saetze": 3,
+       "wdh_min": 8,
+       "wdh_max": 12
+      },
+      {
+       "uebung_id": "band-beinbeuger",
+       "saetze": 3,
+       "wdh_min": 12,
+       "wdh_max": 15
+      },
+      {
+       "uebung_id": "plank",
+       "saetze": 3,
+       "zeit_s": 30
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "push-pull-beine-gym",
+   "name": "Push / Pull / Beine im Studio (3×)",
+   "kurz": "Drei Einheiten: Drücken, Ziehen, Beine – ein- bis zweimal pro Woche im Wechsel.",
+   "beschreibung": "Push: Brust, Schulter, Trizeps. Pull: Rücken und Bizeps. Beine: Beine, Gesäß, Waden. Mit 3 Einheiten pro Woche jede Gruppe einmal, bei 6 zweimal.",
+   "ziel": "muskel",
+   "level": "fortgeschritten",
+   "tage_pro_woche": 3,
+   "minuten": 60,
+   "ort": "gym",
+   "equipment": [
+    "kurzhanteln",
+    "hantelbank",
+    "schraegbank",
+    "kabelzug",
+    "latzug-maschine",
+    "beinpresse",
+    "beinbeuger-liegend-maschine"
+   ],
+   "einheiten": [
+    {
+     "name": "Push",
+     "eintraege": [
+      {
+       "uebung_id": "kh-bankdruecken",
+       "saetze": 3,
+       "wdh_min": 6,
+       "wdh_max": 10,
+       "pause_s": 120
+      },
+      {
+       "uebung_id": "kh-schraegbankdruecken",
+       "saetze": 3,
+       "wdh_min": 8,
+       "wdh_max": 12,
+       "pause_s": 90
+      },
+      {
+       "uebung_id": "kh-schulterdruecken",
+       "saetze": 3,
+       "wdh_min": 8,
+       "wdh_max": 12,
+       "pause_s": 90
+      },
+      {
+       "uebung_id": "kh-seitheben",
+       "saetze": 3,
+       "wdh_min": 12,
+       "wdh_max": 15
+      },
+      {
+       "uebung_id": "kabel-trizeps-seil",
+       "saetze": 3,
+       "wdh_min": 10,
+       "wdh_max": 12
+      }
+     ]
+    },
+    {
+     "name": "Pull",
+     "eintraege": [
+      {
+       "uebung_id": "latzug-breit",
+       "saetze": 3,
+       "wdh_min": 8,
+       "wdh_max": 12,
+       "pause_s": 90
+      },
+      {
+       "uebung_id": "kabel-rudern-sitzend",
+       "saetze": 3,
+       "wdh_min": 8,
+       "wdh_max": 12,
+       "pause_s": 90
+      },
+      {
+       "uebung_id": "kh-rudern-einarmig",
+       "saetze": 3,
+       "wdh_min": 8,
+       "wdh_max": 12
+      },
+      {
+       "uebung_id": "face-pull",
+       "saetze": 3,
+       "wdh_min": 12,
+       "wdh_max": 15
+      },
+      {
+       "uebung_id": "kh-curl",
+       "saetze": 2,
+       "wdh_min": 10,
+       "wdh_max": 12,
+       "block": {
+        "typ": "superset",
+        "gruppe": "A"
+       }
+      },
+      {
+       "uebung_id": "hammercurl",
+       "saetze": 2,
+       "wdh_min": 10,
+       "wdh_max": 12,
+       "block": {
+        "typ": "superset",
+        "gruppe": "A"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Beine",
+     "eintraege": [
+      {
+       "uebung_id": "beinpresse",
+       "saetze": 3,
+       "wdh_min": 8,
+       "wdh_max": 12,
+       "pause_s": 120
+      },
+      {
+       "uebung_id": "kh-rdl",
+       "saetze": 3,
+       "wdh_min": 8,
+       "wdh_max": 12,
+       "pause_s": 120
+      },
+      {
+       "uebung_id": "kh-hip-thrust",
+       "saetze": 3,
+       "wdh_min": 8,
+       "wdh_max": 12
+      },
+      {
+       "uebung_id": "beinbeuger-liegend",
+       "saetze": 3,
+       "wdh_min": 10,
+       "wdh_max": 12
+      },
+      {
+       "uebung_id": "kh-wadenheben",
+       "saetze": 3,
+       "wdh_min": 12,
+       "wdh_max": 15
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "push-pull-beine-zuhause",
+   "name": "Push / Pull / Beine Zuhause (3×)",
+   "kurz": "Drei Einheiten mit Kurzhanteln, Klimmzugstange und Fitnessband.",
+   "beschreibung": "Home-Gym-Variante: Push, Pull, Beine. Benötigt: Kurzhanteln, Hantelbank, Fitnessband und eine Klimmzugstange (für Klimmzug-Varianten; mit Band-Hilfe oder Negativ-Klimmzug).",
+   "ziel": "muskel",
+   "level": "fortgeschritten",
+   "tage_pro_woche": 3,
+   "minuten": 50,
+   "ort": "zuhause",
+   "equipment": [
+    "kurzhanteln",
+    "hantelbank",
+    "band-loop",
+    "klimmzugstange"
+   ],
+   "einheiten": [
+    {
+     "name": "Push",
+     "eintraege": [
+      {
+       "uebung_id": "kh-bankdruecken",
+       "saetze": 3,
+       "wdh_min": 6,
+       "wdh_max": 10
+      },
+      {
+       "uebung_id": "kh-schulterdruecken-stehend",
+       "saetze": 3,
+       "wdh_min": 8,
+       "wdh_max": 12
+      },
+      {
+       "uebung_id": "liegestuetz",
+       "saetze": 2,
+       "wdh_min": 8,
+       "wdh_max": 15
+      },
+      {
+       "uebung_id": "kh-seitheben",
+       "saetze": 3,
+       "wdh_min": 12,
+       "wdh_max": 15
+      },
+      {
+       "uebung_id": "kh-trizeps-ueberkopf",
+       "saetze": 3,
+       "wdh_min": 10,
+       "wdh_max": 12
+      }
+     ]
+    },
+    {
+     "name": "Pull",
+     "eintraege": [
+      {
+       "uebung_id": "klimmzug-band",
+       "saetze": 3,
+       "wdh_min": 5,
+       "wdh_max": 10
+      },
+      {
+       "uebung_id": "kh-rudern-einarmig",
+       "saetze": 3,
+       "wdh_min": 8,
+       "wdh_max": 12
+      },
+      {
+       "uebung_id": "band-pull-apart",
+       "saetze": 3,
+       "wdh_min": 12,
+       "wdh_max": 20
+      },
+      {
+       "uebung_id": "kh-reverse-fly",
+       "saetze": 2,
+       "wdh_min": 12,
+       "wdh_max": 15
+      },
+      {
+       "uebung_id": "kh-curl",
+       "saetze": 3,
+       "wdh_min": 10,
+       "wdh_max": 12
+      }
+     ]
+    },
+    {
+     "name": "Beine",
+     "eintraege": [
+      {
+       "uebung_id": "goblet-squat",
+       "saetze": 3,
+       "wdh_min": 8,
+       "wdh_max": 12
+      },
+      {
+       "uebung_id": "kh-rdl",
+       "saetze": 3,
+       "wdh_min": 8,
+       "wdh_max": 12
+      },
+      {
+       "uebung_id": "kh-ausfallschritt-rueckwaerts",
+       "saetze": 3,
+       "wdh_min": 8,
+       "wdh_max": 12
+      },
+      {
+       "uebung_id": "kh-hip-thrust",
+       "saetze": 3,
+       "wdh_min": 10,
+       "wdh_max": 15
+      },
+      {
+       "uebung_id": "kh-wadenheben",
+       "saetze": 3,
+       "wdh_min": 12,
+       "wdh_max": 15
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hotel-reise-20",
+   "name": "Hotel / Reise: 20 Minuten Körpergewicht",
+   "kurz": "Ein kurzer Zirkel ohne Geräte, leise und mit wenig Platz.",
+   "beschreibung": "Für unterwegs: ein Zirkel aus fünf Übungen, drei Runden, ohne Geräte und ohne Lärm. Die Übungen laufen direkt hintereinander, nach jeder Runde Pause.",
+   "ziel": "fitness",
+   "level": "anfaenger",
+   "tage_pro_woche": 3,
+   "minuten": 20,
+   "ort": "unterwegs",
+   "equipment": [],
+   "einheiten": [
+    {
+     "name": "Hotel-Zirkel",
+     "eintraege": [
+      {
+       "uebung_id": "kniebeuge",
+       "saetze": 3,
+       "wdh_min": 10,
+       "wdh_max": 15,
+       "block": {
+        "typ": "zirkel",
+        "gruppe": "A",
+        "runden": 3
+       }
+      },
+      {
+       "uebung_id": "liegestuetz-knie",
+       "saetze": 3,
+       "wdh_min": 8,
+       "wdh_max": 12,
+       "block": {
+        "typ": "zirkel",
+        "gruppe": "A",
+        "runden": 3
+       }
+      },
+      {
+       "uebung_id": "glute-bridge",
+       "saetze": 3,
+       "wdh_min": 12,
+       "wdh_max": 15,
+       "block": {
+        "typ": "zirkel",
+        "gruppe": "A",
+        "runden": 3
+       }
+      },
+      {
+       "uebung_id": "dead-bug",
+       "saetze": 3,
+       "wdh_min": 8,
+       "wdh_max": 10,
+       "block": {
+        "typ": "zirkel",
+        "gruppe": "A",
+        "runden": 3
+       }
+      },
+      {
+       "uebung_id": "plank",
+       "saetze": 3,
+       "zeit_s": 30,
+       "block": {
+        "typ": "zirkel",
+        "gruppe": "A",
+        "runden": 3
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "zirkel-ganzkoerper",
+   "name": "Zirkel: Ganzkörper ohne Geräte",
+   "kurz": "Zwei Zirkel-Einheiten für Kondition und Kraftausdauer, ohne Geräte.",
+   "beschreibung": "Zirkeltraining: mehrere Übungen direkt hintereinander, dann Pause, dann wieder von vorn. Abwechselnd Zirkel A und B, 2–3× pro Woche.",
+   "ziel": "fitness",
+   "level": "anfaenger",
+   "tage_pro_woche": 3,
+   "minuten": 30,
+   "ort": "zuhause",
+   "equipment": [],
+   "einheiten": [
+    {
+     "name": "Zirkel A",
+     "eintraege": [
+      {
+       "uebung_id": "kniebeuge",
+       "saetze": 3,
+       "wdh_min": 12,
+       "wdh_max": 15,
+       "block": {
+        "typ": "zirkel",
+        "gruppe": "A",
+        "runden": 3
+       }
+      },
+      {
+       "uebung_id": "liegestuetz",
+       "saetze": 3,
+       "wdh_min": 6,
+       "wdh_max": 12,
+       "block": {
+        "typ": "zirkel",
+        "gruppe": "A",
+        "runden": 3
+       }
+      },
+      {
+       "uebung_id": "hampelmann",
+       "saetze": 3,
+       "zeit_s": 30,
+       "block": {
+        "typ": "zirkel",
+        "gruppe": "A",
+        "runden": 3
+       }
+      },
+      {
+       "uebung_id": "glute-bridge",
+       "saetze": 3,
+       "wdh_min": 12,
+       "wdh_max": 15,
+       "block": {
+        "typ": "zirkel",
+        "gruppe": "A",
+        "runden": 3
+       }
+      },
+      {
+       "uebung_id": "bird-dog",
+       "saetze": 3,
+       "wdh_min": 8,
+       "wdh_max": 10,
+       "block": {
+        "typ": "zirkel",
+        "gruppe": "A",
+        "runden": 3
+       }
+      }
+     ]
+    },
+    {
+     "name": "Zirkel B",
+     "eintraege": [
+      {
+       "uebung_id": "ausfallschritt",
+       "saetze": 3,
+       "wdh_min": 8,
+       "wdh_max": 12,
+       "block": {
+        "typ": "zirkel",
+        "gruppe": "A",
+        "runden": 3
+       }
+      },
+      {
+       "uebung_id": "tisch-rudern",
+       "saetze": 3,
+       "wdh_min": 8,
+       "wdh_max": 12,
+       "block": {
+        "typ": "zirkel",
+        "gruppe": "A",
+        "runden": 3
+       }
+      },
+      {
+       "uebung_id": "high-knees",
+       "saetze": 3,
+       "zeit_s": 30,
+       "block": {
+        "typ": "zirkel",
+        "gruppe": "A",
+        "runden": 3
+       }
+      },
+      {
+       "uebung_id": "fahrrad-crunch",
+       "saetze": 3,
+       "wdh_min": 12,
+       "wdh_max": 20,
+       "block": {
+        "typ": "zirkel",
+        "gruppe": "A",
+        "runden": 3
+       }
+      },
+      {
+       "uebung_id": "superman",
+       "saetze": 3,
+       "wdh_min": 10,
+       "wdh_max": 12,
+       "block": {
+        "typ": "zirkel",
+        "gruppe": "A",
+        "runden": 3
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mobilitaet-taeglich",
+   "name": "Mobilität: kurze Einheiten",
+   "kurz": "Zwei kurze Beweglichkeits-Einheiten, auch täglich machbar.",
+   "beschreibung": "Sanfte Bewegungsübungen für Hüfte, Beine, Schulter und Rücken. Nichts erzwingen: nur in einem angenehmen Bewegungsraum arbeiten. Kein Ersatz für ärztliche oder physiotherapeutische Anleitung.",
+   "ziel": "beweglichkeit",
+   "level": "anfaenger",
+   "tage_pro_woche": 5,
+   "minuten": 15,
+   "ort": "zuhause",
+   "equipment": [],
+   "einheiten": [
+    {
+     "name": "Hüfte und Beine",
+     "eintraege": [
+      {
+       "uebung_id": "hueftkreisen",
+       "saetze": 2,
+       "wdh_min": 10,
+       "wdh_max": 10
+      },
+      {
+       "uebung_id": "90-90-hueftwechsel",
+       "saetze": 2,
+       "wdh_min": 8,
+       "wdh_max": 10
+      },
+      {
+       "uebung_id": "tiefe-hocke",
+       "saetze": 2,
+       "zeit_s": 30
+      },
+      {
+       "uebung_id": "knie-umarmen-gehend",
+       "saetze": 2,
+       "wdh_min": 10,
+       "wdh_max": 10
+      },
+      {
+       "uebung_id": "katze-kuh",
+       "saetze": 2,
+       "wdh_min": 10,
+       "wdh_max": 10
+      }
+     ]
+    },
+    {
+     "name": "Schulter und Rücken",
+     "eintraege": [
+      {
+       "uebung_id": "armkreisen",
+       "saetze": 2,
+       "wdh_min": 10,
+       "wdh_max": 10
+      },
+      {
+       "uebung_id": "open-book",
+       "saetze": 2,
+       "wdh_min": 8,
+       "wdh_max": 10
+      },
+      {
+       "uebung_id": "thread-the-needle",
+       "saetze": 2,
+       "wdh_min": 8,
+       "wdh_max": 10
+      },
+      {
+       "uebung_id": "katze-kuh",
+       "saetze": 2,
+       "wdh_min": 10,
+       "wdh_max": 10
+      },
+      {
+       "uebung_id": "kindhaltung",
+       "saetze": 2,
+       "zeit_s": 30
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

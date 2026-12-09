@@ -36,12 +36,20 @@ d = {"id": "kh-schulterdruecken", "version": 2,
               {"phase": "unten", "offset": 0.1, "text": "Drück hoch.", "wdh": "jede"}],
      "pfeile": [{"point": "grip_l", "von": "unten", "nach": "oben", "offset": [14, 0, 0], "beide_enden": True, "views": ["seite"]},
                 {"point": "grip_l", "von": "unten", "nach": "oben", "offset": [0, 0, 10], "views": ["front"]}]}
+# Opus-Gate 2 (09.12.): Hohlkreuz lehnte vorher mit trunk -24 durch die Lehne (upper_back 11 cm, head_back 27 cm hinter der Polsterflaeche).
+# Jetzt: Becken rutscht nach vorn, Oberkoerper lehnt zurueck, nur der Hinterkopf liegt an der Lehne (Kopf aufrecht, neck ~ +19); upper_back 12 cm vor dem Polster.
+# Variante "Schulterblaetter an der Lehne, LWS hebt ab" verworfen: Figur hat keine LWS-Kette, Verschiebung nur 2 % Bildbreite.
+HK_TRUNK = int(os.environ.get("HK_TRUNK", -22)); HK_SPINE = int(os.environ.get("HK_SPINE", -12))
+HK_LEHNE = [{"point": "head_back", "on": LINE}]
 d["fehler"] = []
 if os.environ.get("NOFEHLER") != "1":
     d["fehler"] = [
      {"id": "hohlkreuz", "titel": "Hohlkreuz", "text": "Bauch und Gesäß anspannen, Rippen zum Becken – der Rücken bleibt an der Lehne.",
       "marker": {"point": "waist", "r": 13, "views": ["seite"], "kf": ["unten"]},
-      "keyframes": {"unten": {"pose": {"trunk": -24, "spine": -12, "hip_l": 62, "shoulder_rot_l": -30}, "fix": [f for f in d["keyframes"][1]["fix"] if f.get("point") not in ("upper_back", "head_back", "seat", "ball_l")] + [{"point": "seat", "on": {"y": 43.0}}, {"point": "ball_l", "at": "keep"}],
+      "keyframes": {"oben": {"pose": {"trunk": HK_TRUNK, "spine": HK_SPINE, "hip_l": 62, "shoulder_l": 138, "shoulder_plane_l": 21, "shoulder_rot_l": -3},   # Opus-Gate 2: Ruecklage bleibt ueber die ganze Wdh. (kein Vor-/Zurueckrutschen je Wdh.)
+                             "fix": [f for f in d["keyframes"][0]["fix"] if f.get("point") not in ("upper_back", "head_back", "seat")] + [{"point": "seat", "on": {"y": 43.0}}] + HK_LEHNE,
+                             "free": ["root", "neck", "leg", "arm"]},
+                    "unten": {"pose": {"trunk": HK_TRUNK, "spine": HK_SPINE, "hip_l": 62, "shoulder_rot_l": -30}, "fix": [f for f in d["keyframes"][1]["fix"] if f.get("point") not in ("upper_back", "head_back", "seat", "ball_l")] + [{"point": "seat", "on": {"y": 43.0}}, {"point": "ball_l", "at": "keep"}] + HK_LEHNE,
                               "free": ["root", "neck", "leg", "arm"]}}},
      {"id": "ellbogen-weit", "titel": "Ellbogen weit zur Seite", "text": "Ellbogen leicht vor den Körper führen, Unterarme bleiben senkrecht.",
       "marker": {"point": "elbow_l", "r": 9, "views": ["seite"], "kf": ["unten"]},

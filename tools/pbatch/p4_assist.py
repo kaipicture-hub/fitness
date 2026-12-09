@@ -3,7 +3,7 @@ import sys, os
 sys.path.insert(0, os.path.dirname(__file__))
 from lib import *
 GY, GZ, GX = 205.0, 30.0, 8.0
-M = {"type": "assist_maschine", "griff_y": GY, "griff_x": GX, "breite": 2 * GZ, "stack_x": 72}
+M = {"type": "assist_maschine", "griff_y": GY, "griff_x": GX, "breite": 2 * GZ, "stack_x": 82}  # Opus-Gate 2: 72 -> 82, Knie in fehler:schwung/oben (x 59) stak 5 cm in der Stapelfront (x 59)
 props = [{"type": "floor", "cx": 0, "w": 230, "d": 140}, M]
 G = {"point": "grip_l", "at": [GX, GY, GZ]}
 FREE = ["root", "trunk", "neck", "leg", "arm"]
