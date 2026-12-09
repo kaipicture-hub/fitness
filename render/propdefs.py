@@ -295,16 +295,24 @@ def trapbar(pr):
         seg([x - L / 2, gy, sg * zg], [x + L / 2, gy, sg * zg])
         seg([x + L / 2, gy, sg * zg], [x + L / 2 + 9, gy, sg * (zg + 18)])
         seg([x - L / 2, gy, sg * zg], [x - L / 2 - 9, gy, sg * (zg + 18)])
-    for sx in (1, -1):
+    # Huelsen (real: Stangenenden) links/rechts des Laeufers entlang z, ab den Griffmitten nach aussen; Scheiben-Achse z.
+    # In der Seitenansicht ist die nahe Scheibe durchscheinend (verdeckt sonst Knie/Schienbein).
+    for sg in (1, -1):
+        z0, z1 = sg * zg, sg * (zg + 30 + pr.get("scheiben", 2) * 4.4 + 4)
+        if att:
+            out.append({"type": "cyl", "attach": att, "at": [0, 0, round((z0 + z1) / 2 - zg, 2)], "axis": [0, 0, 1],
+                        "r": 1.8, "length": round(abs(z1 - z0), 2), "color": "equip", "layer": ly})
+        else:
+            out.append({"type": "line", "from": [x, gy, z0], "to": [x, gy, z1], "w": 3.6, "color": "equip", "layer": ly})
         for i in range(pr.get("scheiben", 2)):
-            cx = x + sx * (L / 2 + 9 + 3 + i * 4.4)
-            c = _cyl([x + sx * (L / 2 + 9 + 3 + i * 4.4), gy, 0], [1, 0, 0], 22.5, 4.0, layer=ly, hub=3.0)
+            cz = sg * (zg + 30 + i * 4.4)
+            c = _cyl([x, gy, cz], [0, 0, 1], 22.5, 4.0, layer=ly, hub=3.0)
+            if sg > 0:
+                c["opacity_by_view"] = {"seite": 0.3}
             if att:
                 c["attach"] = att
-                c["at"] = [round(cx - x, 2), 0, -zg]
+                c["at"] = [0, 0, round(cz - zg, 2)]
             out.append(c)
-    seg([x + L / 2 + 9, gy, zg + 18], [x + L / 2 + 9, gy, -zg - 18])
-    seg([x - L / 2 - 9, gy, zg + 18], [x - L / 2 - 9, gy, -zg - 18])
     return out
 
 

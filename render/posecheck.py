@@ -602,6 +602,29 @@ STARR_TOL = 2.0                                   # cm Spannweite je Spur
 FEHLER_PROPS_FREI = ("dumbbell", "kettlebell", "bar", "langhantel", "line", "cable", "band", "kabel_griffe")   # haengen am Koerper
 
 
+def _check_trapbar(ex, errs):
+    """Trap-Bar (09.12.): Fuesse stehen in Basis-Keyframes mittig IM Rahmen (x zwischen den Quer-Streben, z innerhalb der Griffe);
+    die Haende halten die Griffe (Rahmen haengt an grip_*, Haelse entlang z)."""
+    for lbl, tr in ex.tracks():
+        if lbl != "basis":
+            continue
+        for pr in tr.props:
+            if pr["type"] != "trapbar":
+                continue
+            L, zg = pr.get("laenge", 56), pr.get("griff_z", 26)
+            for k in tr.kfs:
+                S = tr.model.fk(k["params"])
+                g = P.point(S, str(pr.get("attach", "grip_l")))
+                for pn in ("heel_l", "ball_l", "toe_l"):
+                    q = P.point(S, pn)
+                    dx, az = q[0] - g[0], abs(q[2])
+                    if abs(dx) > L / 2 or az > abs(g[2]) - 3:
+                        errs.append(f"[{lbl}/{k['name']}] {pn} steht nicht im Rahmen der Trap-Bar (dx {dx:+.0f} zum Griff, Rahmen +-{L / 2:.0f}; "
+                                    f"z {az:.0f} bei Griff {abs(g[2]):.0f}) (A1, trapbar)")
+                if abs(abs(g[2]) - zg) > 3:
+                    errs.append(f"[{lbl}/{k['name']}] Hand haelt die Trap-Bar nicht am Griff (z {abs(g[2]):.0f} statt {zg:.0f}; A1, trapbar)")
+
+
 def _check_pilot_opus(data, meta, ex, nm_raw, errs):
     """Opus Pilot P1-P7 (08.12.2026), Stopp-Regel: Klassen, die die Sichtpruefung fand und --check nicht meldete.
     S1 starre Stange: Griffabstand grip_l-grip_r je Spur konstant (Haende rutschen nicht auf der Stange).
@@ -659,6 +682,7 @@ def check_r5(data, meta, ex, nm, views, errs, warns, lines):
                         errs.append(f"[{lbl}] Stange haengt an '{v}' statt an grip_* (A1)")
 
     _check_p56_props(ex, errs)
+    _check_trapbar(ex, errs)
     _check_pilot_opus(data, meta, ex, nm_raw, errs)
 
     # ---- A1 Kontakte, A7 Bodenkontakt, Eindringen ---------------------------------------------------------

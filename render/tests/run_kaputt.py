@@ -232,6 +232,18 @@ def p4_trapbar_am_ellbogen(d):    # P4 trapbar: Rahmen haengt am Ellbogen statt 
             p["attach"] = "elbow_l"
     return d
 
+def p4_trapbar_rahmen_zu_kurz(d):   # P4 trapbar: Rahmen nur 20 cm lang -> Fuesse stehen ausserhalb (Rahmen-Check)
+    for p in d["props"]:
+        if p["type"] == "trapbar":
+            p["laenge"] = 20
+    return d
+
+def p4_trapbar_fuesse_breit(d):   # P4 trapbar: Griffe enger als die Standbreite -> Fuesse ausserhalb des Rahmens, Hand nicht am Griff
+    for p in d["props"]:
+        if p["type"] == "trapbar":
+            p["griff_z"] = 8
+    return d
+
 def p4_assist_griff_verschoben(d):   # P4 assist_maschine: Griffstange 40 cm tiefer -> Hand ohne Griff (A1)
     for p in d["props"]:
         if p["type"] == "assist_maschine":
@@ -340,6 +352,8 @@ FAELLE = [
     ("P4_hyperbank_verschoben", "hyperextension", p4_hyperbank_verschoben, ["liegt nicht auf Boden/Requisit"]),
     ("P4_scottbank_verschoben", "sz-scottcurl", p4_scottbank_verschoben, ["liegt nicht auf Boden/Requisit"]),
     ("P4_trapbar_am_ellbogen", "trap-bar-kreuzheben", p4_trapbar_am_ellbogen, ["liegt nicht auf Boden/Requisit"]),
+    ("P4_trapbar_rahmen_zu_kurz", "trap-bar-kreuzheben", p4_trapbar_rahmen_zu_kurz, ["steht nicht im Rahmen der Trap-Bar"]),
+    ("P4_trapbar_griffe_zu_eng", "trap-bar-kreuzheben", p4_trapbar_fuesse_breit, ["Hand haelt die Trap-Bar nicht am Griff"]),
     ("P4_assist_griff_verschoben", "klimmzug-assist-maschine", p4_assist_griff_verschoben, ["liegt nicht auf Boden/Requisit"]),
     ("P2_pullbar_verschoben", "klimmzug", p2_pullbar_verschoben, ["liegt nicht auf Boden/Requisit"]),
     ("P2_dipstation_breite", "dips-brust", p2_dipstation_breite, ["liegt nicht auf Boden/Requisit"]),

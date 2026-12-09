@@ -26,7 +26,7 @@
       "type": "trapbar",
       "x": 0,
       "griff_y": 26.0,
-      "griff_z": 20.0,
+      "griff_z": 28.0,
       "attach": "grip_l"
     }
   ],
@@ -38,16 +38,16 @@
           -30,
           48.0
         ],
-        "trunk": 46.0,
+        "trunk": 30.0,
         "hip_l": 118,
-        "hip_abd_l": 4,
-        "knee_l": 100,
-        "ankle_l": 18,
+        "hip_abd_l": 5,
+        "knee_l": 115,
+        "ankle_l": 26,
         "neck": -4,
         "spine": 0,
-        "shoulder_l": 40,
-        "shoulder_plane_l": 28,
-        "elbow_l": 2
+        "shoulder_l": 35,
+        "shoulder_plane_l": -1,
+        "elbow_l": 0
       },
       "fix": [
         {
@@ -55,7 +55,7 @@
           "at": [
             -10,
             0,
-            14
+            14.0
           ]
         },
         {
@@ -75,7 +75,7 @@
           "at": [
             0,
             26.0,
-            20.0
+            28.0
           ]
         }
       ],
@@ -85,27 +85,21 @@
         "leg",
         "arm"
       ],
-      "hold": 0.3,
-      "linear": [
-        {
-          "point": "grip_l",
-          "free": [
-            "arm"
-          ]
-        }
-      ]
+      "hold": 0.3
     },
     {
       "name": "lockout",
       "pose": {
         "trunk": 0,
         "hip_l": 0,
-        "knee_l": 3,
+        "knee_l": 2,
+        "ankle_l": 6,
+        "hip_abd_l": 0,
         "spine": 0,
         "neck": 0,
-        "shoulder_l": 4,
-        "shoulder_plane_l": 80,
-        "elbow_l": 2
+        "shoulder_l": 5,
+        "shoulder_plane_l": 79,
+        "elbow_l": 0
       },
       "fix": [
         {
@@ -119,9 +113,9 @@
         {
           "point": "grip_l",
           "at": [
+            -1.0,
             null,
-            78,
-            20.0
+            28.0
           ]
         }
       ],
@@ -205,7 +199,36 @@
           "pose": {
             "spine": 32,
             "neck": 10
-          }
+          },
+          "fix": [
+            {
+              "point": "heel_l",
+              "at": [
+                -10,
+                0,
+                14.0
+              ]
+            },
+            {
+              "point": "ball_l",
+              "on": "floor"
+            },
+            {
+              "point": "grip_l",
+              "at": [
+                0,
+                26.0,
+                28.0
+              ]
+            }
+          ],
+          "free": [
+            "root",
+            "trunk",
+            "neck",
+            "leg",
+            "arm"
+          ]
         }
       }
     },
@@ -237,7 +260,7 @@
               "at": [
                 -10,
                 0,
-                14
+                14.0
               ]
             },
             {
@@ -248,8 +271,8 @@
               "point": "grip_l",
               "at": [
                 null,
-                31,
-                20.0
+                36,
+                28.0
               ]
             }
           ],
@@ -279,6 +302,14 @@
       },
       "keyframes": {
         "boden": {
+          "pose": {
+            "trunk": 46,
+            "hip_l": 128,
+            "knee_l": 104,
+            "ankle_l": 22,
+            "shoulder_l": 61,
+            "elbow_l": 0
+          },
           "linear": [],
           "fix": [
             {
@@ -286,7 +317,7 @@
               "at": [
                 -10,
                 0,
-                14
+                14.0
               ]
             },
             {
@@ -298,9 +329,16 @@
               "at": [
                 17,
                 26.0,
-                20.0
+                28.0
               ]
             }
+          ],
+          "free": [
+            "root",
+            "trunk",
+            "neck",
+            "leg",
+            "arm"
           ]
         }
       }
