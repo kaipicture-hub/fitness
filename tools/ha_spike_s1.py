@@ -3,6 +3,7 @@
 
 Aufruf (Token NICHT als Argument, sondern per Umgebung oder Eingabeaufforderung):
     HA_TOKEN=<Long-Lived-Token> python3 tools/ha_spike_s1.py --url https://ha.example.de [--slug xxxxxxxx_fitness]
+    (http:// nur mit --http-erlauben; TLS-Zertifikate werden immer geprüft)
 
 Schritte (alles nur lesend, es werden keine Daten verändert):
   1. WebSocket-Login mit Long-Lived-Token
@@ -266,7 +267,16 @@ def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     p.add_argument("--url", required=True, help="HA-Adresse, z. B. https://ha.example.de (ohne Pfad)")
     p.add_argument("--slug", help="Add-on-Slug, sonst automatisch (*_fitness)")
+    p.add_argument("--http-erlauben", action="store_true",
+                   help="unverschlüsseltes http:// zulassen (Token geht im Klartext übers Netz; nur im eigenen LAN/VPN)")
     a = p.parse_args(argv)
+    u = urllib.parse.urlsplit(a.url)
+    if u.scheme not in ("http", "https") or not u.hostname:
+        print("--url muss mit https:// beginnen.", file=sys.stderr)
+        return 2
+    if u.scheme == "http" and not a.http_erlauben and u.hostname not in ("localhost", "127.0.0.1", "::1"):
+        print("Abbruch: http:// würde den Token unverschlüsselt senden. https:// verwenden oder --http-erlauben angeben.", file=sys.stderr)
+        return 2
     token = os.environ.get("HA_TOKEN") or getpass.getpass("Long-Lived-Token (Eingabe unsichtbar): ")
     if not token:
         print("Kein Token.", file=sys.stderr)

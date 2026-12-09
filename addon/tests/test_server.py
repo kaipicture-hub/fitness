@@ -105,6 +105,15 @@ class KonfigTest(unittest.TestCase):
         self.assertEqual(c["ingress_port"], 8099)
         self.assertIsNone(c["ports"]["8100/tcp"])
 
+    def test_config_vorlage_backup_regeln(self):
+        """Ohne PyYAML: Wiederherstellungs-Marke ist aus HA-Backups ausgenommen, Sicherung im Stillstand (SQLite-WAL)."""
+        with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "config.yaml.vorlage"), encoding="utf-8") as f:
+            t = f.read()
+        self.assertRegex(t, r"(?m)^backup: cold$")
+        self.assertRegex(t, r'(?m)^backup_exclude:\n  - "\*\.marke"$')
+        from fitsync.speicher import MARKE_ENDUNG
+        self.assertEqual(MARKE_ENDUNG, ".marke")
+
 
 if __name__ == "__main__":
     unittest.main()

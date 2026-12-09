@@ -6,6 +6,7 @@ Der Server kennt keine Fachlogik: Er validiert Form und Feldwerte (schema.py), m
 import hashlib
 import hmac
 import json
+import os
 import re
 import secrets
 import sqlite3
@@ -22,6 +23,10 @@ SCHLUESSEL_RE = re.compile(r"fk1_([0-9a-f]{8})_([A-Za-z0-9_\-]{43})", re.ASCII)
 MAX_ZEILEN_VERSION = 10_000
 GERAET_AKTUALISIERUNG_MS = 5 * 60 * 1000
 PLATTFORMEN = ("android", "web")
+# Wiederherstellungs-Marke neben der DB (`<db>.marke`, in config.yaml per `backup_exclude: ["*.marke"]` aus HA-Backups
+# ausgenommen). Fehlt sie, passt die Epoche nicht oder ist ihr seq größer als der der DB, wurde die DB ersetzt (Backup-
+# Wiederherstellung, Kopie) → neue Epoche, alle Clients bekommen `reset` und senden ihre Zeilen erneut.
+MARKE_ENDUNG = ".marke"
 
 
 def jetzt_ms():
@@ -121,6 +126,8 @@ class Zeilenspeicher:
         self._db.execute("PRAGMA journal_mode=WAL")
         self._db.execute("PRAGMA foreign_keys=ON")
         self._uhr = ServerUhr()
+        self._marke = None if pfad == ":memory:" or str(pfad).startswith("file:") else str(pfad) + MARKE_ENDUNG
+        self._marke_seq = None
         self._init()
 
     # ---- Einrichtung ---------------------------------------------------------------------------------------
@@ -144,6 +151,40 @@ class Zeilenspeicher:
             r = self._db.execute("SELECT MAX(seq) FROM rows").fetchone()[0]
             if r and r > self.seq:
                 self._setze_meta("seq", str(r))
+            self._pruefe_wiederherstellung()
+
+    def _pruefe_wiederherstellung(self):
+        """Erkennt eine ersetzte DB (Backup-Wiederherstellung). Die Epoche steckt in der DB und wird mit ihr wiederhergestellt;
+        ohne neue Epoche würden Clients mit Cursor ≤ neuem seq Zeilen überspringen und bereits bestätigte, durch die
+        Wiederherstellung verlorene Änderungen nie erneut senden (Datenverlust)."""
+        if not self._marke:
+            return
+        m = None
+        try:
+            with open(self._marke, encoding="utf-8") as f:
+                m = json.load(f)
+        except (OSError, ValueError):
+            m = None
+        gueltig = isinstance(m, dict) and m.get("epoch") == self.epoch and isinstance(m.get("seq"), int) and m["seq"] <= self.seq
+        if not gueltig:
+            self._setze_meta("epoch", secrets.token_hex(8))
+        self._marke_aktualisieren(erzwingen=True)
+
+    def _marke_aktualisieren(self, erzwingen=False):
+        """Nach jedem Commit, der seq erhöht hat: Marke atomar schreiben (Fehler nur zählen, nie Nutzdaten loggen)."""
+        if not self._marke:
+            return
+        seq = self.seq
+        if not erzwingen and seq == self._marke_seq:
+            return
+        tmp = self._marke + ".tmp"
+        try:
+            with open(tmp, "w", encoding="utf-8") as f:
+                json.dump({"epoch": self.epoch, "seq": seq}, f)
+            os.replace(tmp, self._marke)
+            self._marke_seq = seq
+        except OSError:
+            pass  # ohne Marke: nächster Start wählt vorsichtshalber eine neue Epoche (nur Mehraufwand, kein Verlust)
 
     def _meta(self, k):
         r = self._db.execute("SELECT v FROM meta WHERE k=?", (k,)).fetchone()
@@ -229,6 +270,7 @@ class Zeilenspeicher:
             try:
                 self._wende_an("geraete", geraet_id, felder, None, 1)
                 self._db.execute("COMMIT")
+                self._marke_aktualisieren()
             except BaseException:
                 self._db.execute("ROLLBACK")
                 raise
@@ -245,6 +287,7 @@ class Zeilenspeicher:
             try:
                 self._wende_an("geraete", geraet_id, {"zuletzt_sync_am": (jetzt, self._uhr.tick(jetzt))}, None, 1)
                 self._db.execute("COMMIT")
+                self._marke_aktualisieren()
             except BaseException:
                 self._db.execute("ROLLBACK")
                 raise
@@ -275,12 +318,14 @@ class Zeilenspeicher:
                     if self._wende_an(c["tbl"], c["id"], ok, c.get("v"), user_schema):
                         angewendet += 1
                 reset = False
-                if (epoch is not None and epoch != self.epoch) or cursor > self.seq:
+                # Cursor ohne Epoche ist nicht prüfbar (z. B. Hintergrund-Worker ohne sync_state) → sicherheitshalber ab 0
+                if (epoch is None and cursor > 0) or (epoch is not None and epoch != self.epoch) or cursor > self.seq:
                     reset, cursor = True, 0
                 zeilen = self._db.execute(
                     "SELECT tbl,id,data,hlc,v,seq FROM rows WHERE seq > ? ORDER BY seq LIMIT ?", (cursor, limit + 1)
                 ).fetchall()
                 self._db.execute("COMMIT")
+                self._marke_aktualisieren()
             except BaseException:
                 self._db.execute("ROLLBACK")
                 raise
@@ -328,6 +373,7 @@ class Zeilenspeicher:
                     if self._wende_an(c["tbl"], c["id"], ok, c.get("v"), self.tabellen.user_schema):
                         angewendet += 1
                 self._db.execute("COMMIT")
+                self._marke_aktualisieren()
             except BaseException:
                 self._db.execute("ROLLBACK")
                 raise

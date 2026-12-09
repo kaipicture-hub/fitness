@@ -13,6 +13,7 @@ schema/tables.json. Keine Fremdabhängigkeiten.
 import http.server
 import mimetypes
 import os
+import re
 import sys
 import threading
 import urllib.parse
@@ -108,7 +109,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
         if cl is None:
             self._body_gelesen = False
             raise Abgelehnt(411, "laenge", "Content-Length erforderlich")
-        if not cl.isdigit() or len(cl) > 12:
+        if not re.fullmatch(r"[0-9]{1,12}", cl):  # nicht str.isdigit(): akzeptiert z. B. "²", int() wirft dann
             self._body_gelesen = False
             raise Abgelehnt(400, "laenge", "Content-Length ungültig")
         n = int(cl)

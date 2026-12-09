@@ -64,6 +64,10 @@ def gruppen(wert):
 def pruefe_ingress(headers, konfig):
     """Gibt (prinzipal|None, status, code, text) zurück. status 200 bei Erfolg."""
     uid = headers.get("X-Remote-User-Id")
+    get_all = getattr(headers, "get_all", None)
+    if get_all is not None and any(len(get_all(h) or []) > 1 for h in USER_HEADER):
+        # Doppelte Nutzer-Header: Der Supervisor setzt jeden genau einmal → Manipulationsversuch, nie den ersten glauben
+        return None, 403, "nutzer_ungueltig", "Nutzer-Header mehrfach vorhanden"
     if not uid:
         if konfig.legacy_nur_lesen:
             return Prinzipal("ingress", None, None, None, True), 200, "kein_nutzer_header", "Header fehlt (alte HA-Version): nur lesend"
@@ -113,6 +117,8 @@ class Fensterzaehler:
         """Zählt ein Ereignis (z. B. Fehlversuch) ohne Prüfung."""
         jetzt = self.uhr()
         with self._lock:
+            if schluessel not in self._d and len(self._d) >= self.max_schluessel:
+                self._aufraeumen(jetzt)
             q = self._d.setdefault(schluessel, deque())
             q.append(jetzt)
             while q and jetzt - q[0] >= self.fenster:

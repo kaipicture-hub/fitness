@@ -18,6 +18,12 @@ panel_icon: mdi:dumbbell
 panel_title: Fitness
 # Nur Admins sehen/öffnen das Panel; zusätzlich prüft das Add-on X-Remote-User-* gegen `besitzer` (sync.md §1)
 panel_admin: true
+# SQLite (WAL) nur im Stillstand sichern; die Wiederherstellungs-Marke darf nicht ins Backup, sonst erkennt der Server
+# eine Wiederherstellung nicht (neue Epoche → Clients senden erneut, speicher.py `_pruefe_wiederherstellung`).
+backup: cold
+backup_exclude:
+  - "*.marke"
+  - "*.marke.tmp"
 # Optionaler direkter Port (Sync-Variante B), standardmäßig aus (null = nicht veröffentlicht)
 ports:
   8100/tcp: null

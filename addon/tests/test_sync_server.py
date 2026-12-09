@@ -21,7 +21,13 @@ def hlc(ms, z=0, g="aaaaaaaa"):
     return "%012x-%04x-%s" % (ms, z, g)
 
 
-def sync(api, changes=(), cursor=0, geraet="g1", limit=2000, epoch=None, **kw):
+OHNE = object()
+
+
+def sync(api, changes=(), cursor=0, geraet="g1", limit=2000, epoch=OHNE, **kw):
+    """Wie ein korrekter Client: mit Cursor > 0 wird die aktuelle Epoche mitgeschickt (epoch=None → ausdrücklich keine)."""
+    if epoch is OHNE:
+        epoch = api.speicher.epoch if cursor > 0 else None
     return rufe(api, "POST", "/api/v1/sync", {"device_id": geraet, "user_schema": 1, "cursor": cursor, "limit": limit, "epoch": epoch, "changes": list(changes)}, **kw)
 
 
@@ -293,6 +299,10 @@ class SyncProtokollTest(unittest.TestCase):
         st, j, _ = sync(self.api, cursor=99)
         self.assertTrue(j.get("reset"))
         self.assertEqual(len(j["changes"]), 2)  # ab 0
+        st, j, _ = sync(self.api, cursor=1, epoch=None)  # Cursor ohne Epoche: nicht prüfbar → ab 0
+        self.assertTrue(j.get("reset"))
+        self.assertEqual(len(j["changes"]), 2)
+        self.assertNotIn("reset", sync(self.api, cursor=0, epoch=None)[1])  # Erstsync
         st, j, _ = sync(self.api, cursor=1, epoch="deadbeef")
         self.assertTrue(j.get("reset"))
         e = self.api.speicher.epoch
@@ -356,6 +366,67 @@ class SyncProtokollTest(unittest.TestCase):
             api2, _ = neue_api(db=pfad)
             self.assertEqual((api2.speicher.epoch, api2.speicher.seq, api2.speicher.zaehle_zeilen()), (epoch, seq, 2))
             api2.speicher.schliessen()
+
+    def test_backup_wiederherstellung_neue_epoche_kein_datenverlust(self):
+        """HA-Backup-Restore ersetzt /data (DB mit alter Epoche, Marke ausgenommen). Ohne neue Epoche: Gerät A (Cursor
+        hinter dem wiederhergestellten seq) überspringt B's neue Zeilen und sendet seine verlorene Änderung nie erneut."""
+        import shutil
+        with tempfile.TemporaryDirectory() as d:
+            pfad = os.path.join(d, "fitness_v1.db")
+            sicherung = os.path.join(d, "sicherung.db")
+            api, _ = neue_api(db=pfad)
+            registriere(api, "ga")
+            registriere(api, "gb")
+            epoch_alt = api.speicher.epoch
+            api.speicher.schliessen()
+            shutil.copy(pfad, sicherung)  # Backup (Marke ist per backup_exclude nicht enthalten)
+            api, _ = neue_api(db=pfad)
+            self.assertEqual(api.speicher.epoch, epoch_alt)  # normaler Neustart: gleiche Epoche
+            st, j, _ = sync(api, [aend("settings", "einheit", wert="lb")], geraet="ga", epoch=epoch_alt)
+            cursor_a = j["cursor"]
+            api.speicher.schliessen()
+            # Wiederherstellung: Datenordner ersetzt, Marke fehlt
+            for f in os.listdir(d):
+                if f.startswith("fitness_v1.db"):
+                    os.remove(os.path.join(d, f))
+            shutil.copy(sicherung, pfad)
+            api, _ = neue_api(db=pfad)
+            self.assertNotEqual(api.speicher.epoch, epoch_alt)
+            # B schreibt nach der Wiederherstellung mehrere Zeilen (seq übersteigt A's Cursor)
+            for i in range(5):
+                sync(api, [aend("koerperwerte", "0193a1b2-c3d4-7000-8000-00000000010%d" % i, datum="2027-01-0%d" % (i + 1))], geraet="gb")
+            self.assertGreater(api.speicher.seq, cursor_a)
+            st, j, _ = sync(api, cursor=cursor_a, geraet="ga", epoch=epoch_alt)
+            self.assertTrue(j.get("reset"))  # A holt alles ab 0 und sendet seine Zeilen erneut
+            self.assertEqual(sum(1 for c in j["changes"] if c["tbl"] == "koerperwerte"), 5)
+            api.speicher.schliessen()
+
+    def test_marke_erkennt_aeltere_db_auch_wenn_sie_nicht_geloescht_wurde(self):
+        import shutil
+        with tempfile.TemporaryDirectory() as d:
+            pfad = os.path.join(d, "f.db")
+            api, _ = neue_api(db=pfad)
+            registriere(api)
+            api.speicher.schliessen()
+            shutil.copy(pfad, pfad + ".alt")
+            api, _ = neue_api(db=pfad)
+            e = api.speicher.epoch
+            sync(api, [aend("settings", "einheit", wert="lb")])
+            api.speicher.schliessen()
+            shutil.copy(pfad + ".alt", pfad)  # ältere DB, Marke (höherer seq) bleibt liegen
+            for w in ("-wal", "-shm"):
+                if os.path.exists(pfad + w):
+                    os.remove(pfad + w)
+            api, _ = neue_api(db=pfad)
+            self.assertNotEqual(api.speicher.epoch, e)
+            api.speicher.schliessen()
+            api, _ = neue_api(db=pfad)  # danach wieder stabil
+            self.assertEqual(api.speicher.epoch, api.speicher.epoch)
+            e2 = api.speicher.epoch
+            api.speicher.schliessen()
+            api, _ = neue_api(db=pfad)
+            self.assertEqual(api.speicher.epoch, e2)
+            api.speicher.schliessen()
 
 
 class ExportImportTest(unittest.TestCase):
@@ -465,6 +536,42 @@ class HttpGrenzenTest(unittest.TestCase):
         self.assertIn(b" 411 ", s.recv(4096).split(b"\r\n")[0])
         s.close()
 
+    def test_content_length_nur_ascii_ziffern(self):
+        s = socket.create_connection(("127.0.0.1", self.h.port), timeout=5)
+        kopf = "POST /api/v1/sync HTTP/1.1\r\nHost: x\r\nContent-Type: application/json\r\nContent-Length: \xb2\r\n" + \
+               "".join("%s: %s\r\n" % kv for kv in ADMIN.items()) + "\r\n"
+        s.sendall(kopf.encode("latin-1"))
+        antwort = s.recv(4096)
+        s.close()
+        self.assertIn(b" 400 ", antwort.split(b"\r\n")[0])
+
+    def test_interner_fehler_ohne_details(self):
+        import contextlib
+        import io
+        from unittest import mock
+        err = io.StringIO()
+        with mock.patch.object(self.api.speicher, "synchronisiere", side_effect=ValueError("GEHEIM-nutzdaten")), \
+                contextlib.redirect_stderr(err):
+            st, j, _ = self.h.anfrage("POST", "/api/v1/sync", {"device_id": "g1", "user_schema": 1, "changes": []}, headers=ADMIN)
+        self.assertEqual((st, j["code"]), (500, "intern"))
+        self.assertNotIn("GEHEIM", json.dumps(j) + err.getvalue())
+        self.assertIn("ValueError", err.getvalue())
+
+    def test_doppelte_nutzer_header_403(self):
+        s = socket.create_connection(("127.0.0.1", self.h.port), timeout=5)
+        kopf = "GET /api/v1/export HTTP/1.1\r\nHost: x\r\nX-Remote-User-Id: fremd\r\n" + \
+               "".join("%s: %s\r\n" % kv for kv in ADMIN.items()) + "\r\n"
+        s.sendall(kopf.encode())
+        antwort = b""
+        while b"nutzer_ungueltig" not in antwort:
+            d = s.recv(65536)
+            if not d:
+                break
+            antwort += d
+        s.close()
+        self.assertIn(b" 403 ", antwort.split(b"\r\n")[0])
+        self.assertIn(b"nutzer_ungueltig", antwort)
+
     def test_inhaltstyp(self):
         self.assertEqual(self.sync_roh(b"{}", ctype="text/plain")[0], 415)
         self.assertEqual(self.sync_roh(b"{}", ctype="application/json; charset=utf-8")[0], 400)  # {} ohne device_id, aber Typ ok
@@ -535,6 +642,8 @@ class InhaltPfadTest(unittest.TestCase):
         self.assertEqual(rufe(self.api, "GET", "/api/v1/content/file?pfad=a.json&sha=" + self.sha_b)[0], 404)
         self.assertEqual(rufe(self.api, "GET", "/api/v1/content/file?pfad=a.json&sha=xyz")[0], 404)
         self.assertEqual(rufe(self.api, "GET", "/api/v1/content/file")[0], 404)
+        st, j, _ = rufe(self.api, "GET", "/api/v1/content/file?" + "&".join("x%d=1" % i for i in range(20)))
+        self.assertEqual((st, j["code"]), (400, "form"))  # zu viele Felder: kein interner Fehler
 
     def test_ohne_inhalt(self):
         api, _ = neue_api()

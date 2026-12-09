@@ -80,6 +80,13 @@ class Api:
             return self._route(methode, pfad, query, headers, client_ip, lese_body, modus)
         except Abgelehnt as e:
             return fehler(e.status, e.code, e.text, **e.extra)
+        except Exception as e:  # noqa: BLE001 – nie Traceback/Nutzdaten ins Add-on-Log, nur der Fehlertyp
+            import sys
+            import traceback
+            sys.stderr.write("interner Fehler: %s\n" % type(e).__name__)
+            if os.environ.get("FITNESS_DEBUG"):
+                traceback.print_exc()
+            return fehler(500, "intern", "Interner Fehler")
 
     def _route(self, methode, pfad, query, headers, client_ip, lese_body, modus):
         if pfad == "/api/v1/info" and methode == "GET":
@@ -276,7 +283,10 @@ class Api:
     def _datei(self, query):
         """Nur Dateien, die im Manifest stehen, und nur mit passendem sha256 (unveränderlich cachebar)."""
         m = self._manifest_laden()
-        q = urllib.parse.parse_qs(query, keep_blank_values=True, max_num_fields=8)
+        try:
+            q = urllib.parse.parse_qs(query, keep_blank_values=True, max_num_fields=8)
+        except ValueError:  # zu viele Felder
+            return fehler(400, "form", "Anfrage ungültig")
         pfad = (q.get("pfad") or [""])[0]
         sha = (q.get("sha") or [""])[0]
         if m is None or not isinstance(m.get("dateien"), list) or not _SHA_RE.fullmatch(sha):

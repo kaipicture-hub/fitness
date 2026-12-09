@@ -6,10 +6,12 @@ import io
 import json
 import os
 import socketserver
+import ssl
 import struct
 import threading
 import unittest
 from contextlib import redirect_stdout
+from unittest import mock
 
 HIER = os.path.dirname(os.path.abspath(__file__))
 spec = importlib.util.spec_from_file_location("spike", os.path.join(HIER, "..", "..", "tools", "ha_spike_s1.py"))
@@ -138,6 +140,28 @@ class SpikeTest(unittest.TestCase):
     def test_nicht_erreichbar(self):
         b, code, _, out = self.laufe("http://127.0.0.1:1")
         self.assertEqual(code, 2)
+
+    def test_http_ohne_freigabe_abgelehnt_vor_tokenabfrage(self):
+        import contextlib
+        fehler = io.StringIO()
+        with mock.patch.dict(os.environ, {"HA_TOKEN": TOKEN}), mock.patch.object(spike, "lauf") as lauf, \
+                contextlib.redirect_stderr(fehler):
+            self.assertEqual(spike.main(["--url", "http://ha.lan:8123"]), 2)
+            self.assertEqual(spike.main(["--url", "ftp://ha.lan"]), 2)
+            lauf.assert_not_called()
+            lauf.return_value = (spike.Bericht(), 5)
+            with redirect_stdout(io.StringIO()):
+                self.assertEqual(spike.main(["--url", "http://ha.lan:8123", "--http-erlauben"]), 5)
+        self.assertNotIn(TOKEN, fehler.getvalue())
+
+    def test_tls_pruefung_aktiv(self):
+        """https: Zertifikat und Hostname werden geprüft (Standardkontext, kein CERT_NONE)."""
+        ctx = ssl.create_default_context()
+        self.assertEqual((ctx.verify_mode, ctx.check_hostname), (ssl.CERT_REQUIRED, True))
+        with open(spike.__file__, encoding="utf-8") as f:
+            quelle = f.read()
+        for verboten in ("CERT_NONE", "check_hostname = False", "_create_unverified_context", "verify=False"):
+            self.assertNotIn(verboten, quelle)
 
 
 if __name__ == "__main__":
