@@ -173,7 +173,7 @@
 {"art":"waechter","ausfuehrung":null,"beschwerde":"sprunggelenk-bandverletzung","grund":"Opus: Stand bei Teilbelastung","ist":"ausblenden","seite":null,"soll":"= ausblenden","szenario":"streng","uebung":"tibialis-heben"},
 {"art":"waechter","ausfuehrung":null,"beschwerde":"achillessehne","grund":"Opus: Fußheben über neutral dehnt die heilende Sehne","ist":"ausblenden","seite":null,"soll":"= ausblenden","szenario":"riss-frueh","uebung":"band-dorsalflexion"},
 {"art":"waechter","ausfuehrung":null,"beschwerde":"achillessehne","grund":"Opus","ist":"ausblenden","seite":null,"soll":">= vorsicht","szenario":"riss-frueh","uebung":"fusskreisen"},
-{"art":"waechter","ausfuehrung":null,"beschwerde":"achillessehne","grund":"Opus: Standard = Riss, 6 Wochen bis 3 Monate","ist":"vorsicht","seite":null,"soll":">= vorsicht","szenario":"standard","uebung":"band-dorsalflexion"},
+{"art":"waechter","ausfuehrung":null,"beschwerde":"achillessehne","grund":"Opus: Standard = Riss, 6 Wochen bis 3 Monate","ist":"ausblenden","seite":null,"soll":">= vorsicht","szenario":"standard","uebung":"band-dorsalflexion"},
 {"art":"waechter","ausfuehrung":null,"beschwerde":"achillessehne","grund":"Reizung: empfohlen","ist":"ok","seite":null,"soll":"<= ok","szenario":"typisch","uebung":"band-dorsalflexion"},
 {"art":"waechter","ausfuehrung":null,"beschwerde":"bluthochdruck","grund":"Opus: Werte unbekannt -> keine hohe Intensität","ist":"ausblenden","seite":null,"soll":"= ausblenden","szenario":"standard","uebung":"burpee"},
 {"art":"waechter","ausfuehrung":null,"beschwerde":"bluthochdruck","grund":"Opus","ist":"ausblenden","seite":null,"soll":">= vorsicht","szenario":"standard","uebung":"ergometer"},

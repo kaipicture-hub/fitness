@@ -57,7 +57,7 @@ BLUTHOCHDRUCK = C(
 KHK = C(
     "khk", "KHK / nach Herzinfarkt", "KHK / Herzinfarkt", "erkrankung", ["herz-kreislauf"], seiten=False,
     phrasen=["khk", "koronare herzkrankheit", "herzinfarkt", "herzinfarkt gehabt", "myokardinfarkt", "stent", "herzstent", "bypass", "bypass op", "herzbypass", "herz op", "herzkatheter", "herzkranzgefaesse",
-             "koronarsklerose", "koronare herzerkrankung", "angina pectoris", "herzkranzgefaessverengung", "ptca", "herzreha", "herzsport", "stents im herzen", "verengte herzkranzgefaesse", "herzklappen op"],
+             "koronarsklerose", "koronare herzerkrankung", "koronare herzerkrankungen", "koronare herzkrankheiten", "angina pectoris", "herzkranzgefaessverengung", "ptca", "herzreha", "herzsport", "stents im herzen", "verengte herzkranzgefaesse", "herzklappen op"],
     umgang=["ich hatte einen herzinfarkt", "stent im herz", "bypass bekommen", "herz op gehabt", "herz ist operiert", "engegefuehl in der brust bei anstrengung", "herzprobleme nach infarkt"],
     nicht=["bluthochdruck", "herz-kreislauf-sonstiges"],
     fragen=[
@@ -113,16 +113,16 @@ KHK = C(
 # ----------------------------------------------------------------------------------------------------------------
 HERZ_SONST = C(
     "herz-kreislauf-sonstiges", "Herz-/Kreislaufbeschwerden (allgemein)", "Herz / Kreislauf", "zustand", ["herz-kreislauf"], seiten=False,
-    phrasen=["herzprobleme", "herzbeschwerden", "herzschwaeche", "herzinsuffizienz", "herzrhythmusstoerung", "herzrhythmusstoerungen", "vorhofflimmern", "herzrasen", "herzstolpern", "extrasystolen",
-             "niedriger blutdruck", "hypotonie", "kreislaufprobleme", "kreislaufbeschwerden", "kreislaufschwaeche", "herzklappenfehler", "herzmuskelentzuendung", "myokarditis", "herz kreislauf", "herzschrittmacher",
+    phrasen=["herzprobleme", "herzbeschwerden", "herzerkrankung", "herzerkrankungen", "herzkrankheit", "herzkrankheiten", "herzkrank", "herzerkrankt", "herzleiden", "herzschaden", "herzpatient", "herzpatientin", "herzschwaeche", "herzinsuffizienz", "herzrhythmusstoerung", "herzrhythmusstoerungen", "vorhofflimmern", "herzrasen", "herzstolpern", "extrasystolen",
+             "niedriger blutdruck", "hypotonie", "kreislaufprobleme", "kreislaufbeschwerden", "kreislaufschwaeche", "herzklappenfehler", "herzklappe", "herzklappen", "herzklappenerkrankung", "herzmuskelentzuendung", "myokarditis", "herz kreislauf", "herzschrittmacher",
              "schrittmacher", "kardiomyopathie", "herzfehler", "pfo", "marcumar", "kreislauf"],
-    umgang=["herz macht probleme", "herz stolpert", "mein herz rast", "kreislauf macht schlapp", "mir wird schnell schwarz vor augen", "kreislauf kippt", "herz schwach", "herz nicht ganz gesund"],
+    umgang=["herz macht probleme", "herz stolpert", "mein herz rast", "kreislauf macht schlapp", "mir wird schnell schwarz vor augen", "kreislauf kippt", "herz schwach", "hab was am herzen", "habe was am herzen", "hab es am herzen", "habe es am herzen", "herz nicht ganz gesund"],
     nicht=["khk", "bluthochdruck"],
     fragen=[
         Q("art", "Was trifft am ehesten zu?", ["rhythmus|Herzrhythmus (Vorhofflimmern, Stolpern, Schrittmacher)", "schwaeche|Herzschwäche oder Herzfehler", "niedrig|Niedriger Blutdruck, Kreislaufschwäche", "unklar|Weiß ich nicht|u"], "unklar"),
         Q("freigabe", "Hast du eine ärztliche Freigabe fürs Training?", ["ja|Ja, mit Vorgaben zur Belastung", "nein|Nein, noch nicht", "unklar|Weiß ich nicht|u"], "unklar"),
         Q("beschwerden", "Hast du bei Anstrengung Beschwerden (Brustschmerz, Atemnot, Schwindel, Herzrasen)?", ["nie|Nie", "manchmal|Manchmal", "oft|Oft"], "manchmal"),
-        Q("geraet", "Wurde dir in den letzten 6 Wochen ein Herzschrittmacher oder Defibrillator eingesetzt?", ["nein|Nein", "ja|Ja", "unklar|Weiß ich nicht|u"], "nein",
+        Q("geraet", "Wurde dir in den letzten 6 Wochen ein Herzschrittmacher oder Defibrillator eingesetzt?", ["nein|Nein", "ja|Ja", "unklar|Weiß ich nicht|u"], "unklar",
           hilfe="In den ersten Wochen darf der Arm auf der Seite des Geräts meist nicht über Schulterhöhe und nicht schwer belastet werden, damit die Kabel einwachsen.",
           wenn={"art": ["rhythmus", "schwaeche", "unklar"]},
           text=[(r"(schrittmacher|defibrillator|\bdefi\b|\bicd\b)\w*.{0,25}" + ZEIT_6W, "ja"), (ZEIT_6W + r".{0,25}(schrittmacher|defibrillator|\bdefi\b|\bicd\b)", "ja")]),
@@ -137,7 +137,7 @@ HERZ_SONST = C(
         R("beschwerden-oft", {"beschwerden": ["oft"]}, G(pa=(None, 1), ina=(None, 2), kt=(None, 1)),
           banner=("stopp", "Beschwerden bei Anstrengung bitte zeitnah ärztlich abklären. Bis dahin nur sehr sanfte Bewegung.")),
         R("niedrig", {"art": ["niedrig"]}, G(kt=(1, 2), bd=(3, None), bs=(2, 3))),
-        R("schwaeche", {"art": ["schwaeche"]}, G(pa=(None, 1), ina=(2, 3))),
+        R("schwaeche", {"art": ["schwaeche", "unklar"]}, G(pa=(None, 1), ina=(2, 3))),
         R("geraet-frisch", {"geraet": ["ja", "unklar"]}, G(sue=(1, 2), sen=(1, 2), asz=(2, 3), gr=(2, 3), pa=(1, 2)),
           banner=("warnung", "Frisch eingesetzter Schrittmacher oder Defibrillator: Arm auf der Seite des Geräts etwa 4–6 Wochen nicht über Schulterhöhe heben und nicht schwer belasten. Es gelten die Vorgaben deiner Klinik.")),
     ],
@@ -145,7 +145,7 @@ HERZ_SONST = C(
     empf=[E("gehen", "Gehen ist die Grundlage – in dem Tempo, das deine Ärztin freigibt.", "vorsicht"), E("zwerchfellatmung", "Ruhige Atemübung zur Erholung.", "ok"), E("ergometer", "Gut dosierbar – Belastung nach Vorgabe deiner Ärztin.", "vorsicht")],
     warn=WARN_HERZ + ["der Puls in Ruhe oder bei leichter Belastung plötzlich auffällig hoch oder unregelmäßig ist"],
     info="Diese Auffang-Beschwerde greift bei Herz- oder Kreislaufbeschwerden ohne genaue Diagnose. Die App meidet Pressatmung, hohe Intensität und lange Kopf-tief-Positionen, bis du Freigabe und Belastungsgrenzen kennst.",
-    tests=T(("herzprobleme", True), ("vorhofflimmern", True), ("niedriger blutdruck", True), ("herzschwäche", True), ("herzschrittmacher", True), ("Herzschrittmacher seit 2 Wochen", True), ("kein herzproblem", False), ("Rückenschmerzen", False)),
+    tests=T(("herzprobleme", True), ("vorhofflimmern", True), ("niedriger blutdruck", True), ("herzschwäche", True), ("herzschrittmacher", True), ("Herzschrittmacher seit 2 Wochen", True), ("Herzerkrankung", True), ("herzkrank", True), ("Herzleiden", True), ("kein herzproblem", False), ("Rückenschmerzen", False)),
     antworten={"typisch": {"art": "rhythmus", "freigabe": "ja", "beschwerden": "nie", "geraet": "nein"},
                "schrittmacher-frisch": {"art": "rhythmus", "freigabe": "ja", "beschwerden": "nie", "geraet": "ja"},
                "mild": {"art": "niedrig", "freigabe": "ja", "beschwerden": "nie"},

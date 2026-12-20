@@ -27,7 +27,7 @@ SCHWANGER = C(
     "schwangerschaft", "Schwangerschaft", "Schwangerschaft", "zustand", ["rumpf", "beckenboden"], seiten=False,
     phrasen=["schwangerschaft", "schwanger", "ich bin schwanger", "bin schwanger", "schwangere", "baby unterwegs", "erwarte ein kind", "erwarte ein baby", "trimester", "1 trimester", "2 trimester", "3 trimester",
              "ssw", "schwangerschaftswoche", "wochenbett", "nach der geburt", "nach geburt", "rueckbildung", "rueckbildungskurs", "frisch entbunden", "stillzeit", "kaiserschnitt", "sectio", "postpartal", "postnatal", "schwangerschaftssport"],
-    umgang=["bin in der 20 woche", "ich erwarte ein baby", "bin hochschwanger", "baby kommt bald", "hab gerade entbunden", "bin frisch mama", "bauch waechst", "bin in der ssw", "bin schwanger und will trainieren", "hab vor kurzem ein kind bekommen"],
+    umgang=["bin in der 20 woche", "ich erwarte ein baby", "bin hochschwanger", "baby kommt bald", "hab gerade entbunden", "bin frisch mama", "bauch waechst", "bin in der ssw", "bin schwanger und will trainieren", "werdende mutter", "in anderen umstaenden", "guter hoffnung", "hab vor kurzem ein kind bekommen"],
     nicht=["rektusdiastase", "beckenboden-schwaeche"],
     fragen=[
         Q("zeit", "Wo stehst du gerade?", ["t1|1. Trimester (bis 12. Woche)", "t2|2. Trimester (13.–27. Woche)", "t3|3. Trimester (ab 28. Woche)", "wochenbett|Nach der Geburt (bis ca. 8 Wochen)", "unklar|Weiß ich nicht|u"], "t3",
@@ -47,7 +47,7 @@ SCHWANGER = C(
         R("wochenbett", {"zeit": ["wochenbett"]}, G(bd=(2, 3), st=(None, 1), pa=(1, 3), wax=(2, 3), wbe=(2, 3), wro=(2, 3), ina=(2, 3), bs=(2, 3), rl=(3, None), bla=(3, None)),
           banner=("warnung", "Nach der Geburt braucht der Körper Zeit. Starte Rückbildung und Beckenboden mit Freigabe deiner Hebamme oder Ärztin (meist nach 6–8 Wochen); nach Kaiserschnitt oft später.")),
         R("anfaengerin", {"gewohnt": ["nein"], "zeit": ["t1", "t2", "t3", "unklar"]}, G(ina=(None, 3), st=(2, 3), pa=(2, 3), bs=(2, 3))),
-        R("komplikation", {"komplikation": ["ja"]}, G(ina=(2, 3), pa=(1, 2), bd=(1, 2), st=(None, 1), bs=(1, 2), rl=(2, 3), bla=(1, 2), kt=(1, 2)),
+        R("komplikation", {"komplikation": ["ja", "unklar"]}, G(ina=(2, 3), pa=(1, 2), bd=(1, 2), st=(None, 1), bs=(1, 2), rl=(2, 3), bla=(1, 2), kt=(1, 2)),
           banner=("stopp", "Bei Komplikationen in der Schwangerschaft trainierst du nur mit ausdrücklicher Freigabe deiner Ärztin oder Hebamme.")),
         R("komplikation-unklar", {"komplikation": ["unklar"]}, banner=("info", "Frag deine Ärztin oder Hebamme, ob für dich Einschränkungen gelten. Bei Komplikationen trainierst du nur mit ausdrücklicher Freigabe.")),
     ],
@@ -62,7 +62,7 @@ SCHWANGER = C(
     warn=["vaginale Blutungen oder Flüssigkeitsabgang auftreten", "regelmäßige Kontraktionen, Unterleibsschmerzen oder Rückenschmerzen im Rhythmus auftreten", "Schwindel, Ohnmachtsgefühl, Atemnot schon vor der Anstrengung oder Herzrasen auftreten",
           "starke Kopfschmerzen, Sehstörungen oder plötzliche Wassereinlagerungen auftreten", "die Wade schmerzt oder anschwillt (Thrombose-Verdacht) oder du weniger Kindsbewegungen spürst"],
     info="In der Schwangerschaft ist Bewegung meist ausdrücklich erwünscht. Kritisch sind längeres flaches Liegen auf dem Rücken (ab dem 2. Trimester), Druck auf den Bauch, Pressatmung, Sturz- und Stoßrisiko sowie Überhitzung. Besprich dein Training mit deiner Ärztin oder Hebamme.",
-    tests=T(("ich bin schwanger", True), ("schwangerschaft", True), ("schwanger 20 ssw", True), ("bin hochschwanger", True), ("schwangerscahft", True), ("nach der geburt", True), ("nicht schwanger", False), ("Kniearthrose", False)),
+    tests=T(("ich bin schwanger", True), ("schwangerschaft", True), ("schwanger 20 ssw", True), ("werdende Mutter", True), ("bin hochschwanger", True), ("schwangerscahft", True), ("nach der geburt", True), ("nicht schwanger", False), ("Kniearthrose", False)),
     antworten={"typisch": {"zeit": "t2", "komplikation": "nein", "gewohnt": "ja"},
                "mild": {"zeit": "t1", "komplikation": "nein", "gewohnt": "ja"},
                "t3": {"zeit": "t3", "komplikation": "nein", "gewohnt": "ja"},
@@ -73,7 +73,7 @@ SCHWANGER = C(
 DIASTASE = C(
     "rektusdiastase", "Rektusdiastase (Bauchmuskel-Lücke)", "Rektusdiastase", "zustand", ["rumpf"], seiten=False,
     phrasen=["rektusdiastase", "rectusdiastase", "diastase", "diastasis recti", "bauchmuskeldiastase", "bauchmuskellücke", "bauchmuskelluecke", "bauchmuskeln auseinander", "bauchmuskeln auseinandergewichen",
-             "auseinanderklaffende bauchmuskeln", "bauchspalt", "linea alba", "nabelbruch", "bauchwandbruch", "bauchwandhernie", "rektus", "bauchdeckenbruch", "narbenbruch bauch", "hernie bauch", "leistenbruch", "bauchbruch"],
+             "auseinanderklaffende bauchmuskeln", "bauchspalt", "linea alba", "nabelbruch", "bauchwandbruch", "bauchwandhernie", "rektus", "bauchdeckenbruch", "narbenbruch bauch", "hernie bauch", "leistenbruch", "leistenhernie", "leistenbruch op", "leisten op", "leistenoperation", "bauchbruch"],
     umgang=["bauch wölbt sich beim aufrichten", "bauch spitzt sich zu beim aufsetzen", "bauch ragt kegelfoermig vor", "bauchmuskeln sind auseinander", "bauch steht vor beim sit up", "bauch dach beim aufrichten", "bauch nach der schwangerschaft schlaff"],
     nicht=["schwangerschaft", "beckenboden-schwaeche"],
     fragen=[
@@ -82,7 +82,7 @@ DIASTASE = C(
           text=[(r"bruch|hernie", "gross")]),
         Q("doming", "Wölbt sich der Bauch beim Aufrichten in der Mitte vor?", ["nein|Nein", "ja|Ja", "unklar|Weiß ich nicht|u"], "ja",
           hilfe="Kegel- oder dachförmiges Vorwölben entlang der Bauchmitte, wenn du dich im Liegen aufrichtest oder anspannst."),
-        Q("op", "Wurde der Bauch operiert (Kaiserschnitt, Bruch-OP) in den letzten 3 Monaten?", ["nein|Nein", "ja|Ja"], "nein", text=[(r"kaiserschnitt|sectio|bruch ?op|bruchoperation|hernien ?op", "ja")]),
+        Q("op", "Wurde der Bauch operiert (Kaiserschnitt, Bruch-OP) in den letzten 3 Monaten?", ["nein|Nein", "ja|Ja"], "ja", text=[(r"kaiserschnitt|sectio|bruch ?op|bruchoperation|hernien ?op", "ja")]),
     ],
     basis=G(bd=(2, 3), wbe=(2, 3), wro=(3, None), pa=(2, None)),
     regeln=[
@@ -113,7 +113,7 @@ DIASTASE = C(
 BECKENBODEN = C(
     "beckenboden-schwaeche", "Beckenbodenschwäche", "Beckenboden", "zustand", ["beckenboden", "rumpf"], seiten=False,
     phrasen=["beckenbodenschwaeche", "beckenboden schwach", "beckenbodenprobleme", "beckenbodensenkung", "beckenboden senkung", "inkontinenz", "belastungsinkontinenz", "stressinkontinenz", "dranginkontinenz",
-             "harninkontinenz", "blasenschwaeche", "blasenschwaeche belastung", "urinverlust", "harnverlust", "urinverlust beim", "geht urin ab", "urin geht ab", "gebaermuttersenkung", "scheidensenkung", "beckenbodensenkung", "organsenkung", "descensus",
+             "harninkontinenz", "blasenschwaeche", "blasenschwaeche belastung", "urinverlust", "harnverlust", "urinverlust beim", "geht urin ab", "urin geht ab", "gebaermutterprolaps", "gebaermuttervorfall", "uterusprolaps", "genitalprolaps", "rektumprolaps", "blasenvorfall", "gebaermuttersenkung", "scheidensenkung", "beckenbodensenkung", "organsenkung", "descensus",
              "beckenbodenschmerzen", "beckenbodenverspannung", "beckenboden", "beckenboden op", "senkungs op", "blasensenkung", "darmsenkung", "stuhlinkontinenz", "beckenbodentraining", "blasenschwäche"],
     umgang=["ich verliere urin beim husten", "beim springen geht tropfen urin ab", "beim niesen geht was ab", "pipi verlieren beim sport", "druck nach unten im becken", "gefuehl als faellt etwas heraus", "beim trampolin springen nasse hose", "tropft beim lachen"],
     nicht=["rektusdiastase", "schwangerschaft"],
@@ -121,7 +121,7 @@ BECKENBODEN = C(
         Q("symptom", "Was trifft am ehesten zu?", ["stress|Urinverlust bei Husten, Niesen, Springen", "senkung|Druck nach unten oder Senkungsgefühl", "schmerz|Schmerzen oder Verspannung im Beckenboden", "unklar|Weiß ich nicht|u"], "senkung",
           text=[(r"urin\w*|harn\w*|inkontinenz|blasenschwaeche|husten|niesen|tropf\w*", "stress"), (r"senkung|prolaps|druck nach unten|faellt", "senkung"), (r"schmerz\w*|verspann\w*", "schmerz")]),
         Q("staerke", "Wie stark ist es?", ["gering|Gelegentlich, nur bei starker Belastung", "mittel|Häufig, bei normaler Belastung", "stark|Ständig oder schon bei leichter Belastung"], "mittel"),
-        Q("op", "Wurde eine Senkungs- oder Inkontinenz-OP gemacht (in den letzten 3 Monaten)?", ["nein|Nein", "ja|Ja"], "nein"),
+        Q("op", "Wurde eine Senkungs- oder Inkontinenz-OP gemacht (in den letzten 3 Monaten)?", ["nein|Nein", "ja|Ja"], "ja"),
     ],
     basis=G(st=(2, 3), bd=(2, 3), pa=(2, 3), wax=(3, None)),
     regeln=[
@@ -228,7 +228,7 @@ SCHWINDEL = C(
 # ----------------------------------------------------------------------------------------------------------------
 ASTHMA = C(
     "asthma", "Asthma / COPD", "Asthma / COPD", "erkrankung", ["atemwege"], seiten=False,
-    phrasen=["asthma", "asthmatiker", "bronchialasthma", "belastungsasthma", "anstrengungsasthma", "allergisches asthma", "copd", "chronische bronchitis", "raucherlunge", "lungenemphysem", "emphysem",
+    phrasen=["asthma", "asma", "astma", "asthmatiker", "bronchialasthma", "belastungsasthma", "anstrengungsasthma", "allergisches asthma", "copd", "chronische bronchitis", "raucherlunge", "lungenemphysem", "emphysem",
              "lungenkrankheit", "lungenerkrankung", "atemwegserkrankung", "atemwegserkrankungen", "chronische lungenerkrankung", "cortison spray", "asthmaspray", "notfallspray", "inhalator", "lungenfibrose",
              "lungenfunktion eingeschraenkt", "bronchitis", "belastungsatemnot"],
     umgang=["ich hab asthma", "krieg schlecht luft beim sport", "pfeifende atmung", "bei anstrengung schlecht luft", "atemnot bei belastung", "ich huste viel bei anstrengung", "lunge ist nicht gut", "ich brauche mein spray"],

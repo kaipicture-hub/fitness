@@ -24,10 +24,10 @@ BANNER_AUSFAELLE = ("stopp", "Taubheit, Lähmungsgefühl oder Probleme mit Blase
 # ----------------------------------------------------------------------------------------------------------------
 BS_LWS = C(
     "bandscheibenvorfall-lws", "Bandscheibenvorfall (Lendenwirbelsäule)", "Bandscheibe LWS", "erkrankung", ["wirbelsaeule"], seiten=False,
-    phrasen=["bandscheibenvorfall", "bandscheibenvorfall lws", "bandscheibe lws", "bandscheibenvorwoelbung", "bandscheibenprotrusion", "bandscheibenprolaps", "bandscheibe", "bandscheiben",
+    phrasen=["bandscheibenvorfall", "bandscheibenvorfall lws", "bandscheibe lws", "bandscheibenvorwoelbung", "bandscheibenprotrusion", "bandscheibenprolaps", "protrusion", "bandscheibe", "bandscheiben",
              "lws bandscheibe", "bandscheibe l5", "bandscheibe l4", "bandscheibe l4 l5", "bandscheibe l5 s1", "l5 s1", "l4 l5", "diskusprolaps", "discusprolaps", "bandscheibenschaden",
              "bandscheiben op", "bandscheibenoperation", "nukleotomie", "bandscheibenleiden", "hernie lws", "ischiassyndrom", "ischias", "ischiasschmerzen", "lumbale radikulopathie"],
-    umgang=["bandscheibe raus", "bandscheibe draussen", "bandscheibe eingeklemmt", "bandscheibe rutscht", "nerv eingeklemmt im ruecken", "schmerz strahlt ins bein aus", "ischias zwickt", "ruecken mit ausstrahlung ins bein"],
+    umgang=["ruecken op", "ruecken operiert", "rueckenoperation", "wirbelsaeulen op", "wirbelsaeule operiert", "op an der wirbelsaeule", "lws op", "lws operiert", "bandscheibe raus", "bandscheibe draussen", "bandscheibe eingeklemmt", "bandscheibe rutscht", "nerv eingeklemmt im ruecken", "schmerz strahlt ins bein aus", "ischias zwickt", "ruecken mit ausstrahlung ins bein"],
     nicht=["rueckenschmerzen-unspezifisch", "bandscheibenvorfall-hws", "spinalkanalstenose"],
     fragen=[
         Q("zeit", "Wie lange bestehen die Beschwerden bzw. wie lange ist die OP her?", ["unter-6w|Weniger als 6 Wochen (akut)", "6w-3m|6 Wochen bis 3 Monate", "ueber-3m|Länger als 3 Monate"], "unter-6w", text=[(r"(vor|seit) (\d+|zwei|drei|vier|fuenf|sechs|mehreren|vielen) jahren?|letztes jahr|\b(19\d\d|20[01]\d|202[0-4])\b", "ueber-3m")]),
@@ -36,7 +36,7 @@ BS_LWS = C(
         Q("ausfaelle", "Taubheit, Lähmung (Fuß hebt sich nicht) oder Blasen-/Darmprobleme?", ["nein|Nein", "ja|Ja"], "nein",
           text=[(r"taub\w*|laehm\w*|fussheber\w*|kraftverlust|blase|inkontinen\w*|reithose\w*", "ja")]),
         Q("richtung", "Wann werden die Beschwerden schlechter?", ["vorbeugen|Beim Vorbeugen und langen Sitzen", "hohlkreuz|Beim Stehen, Gehen oder Hohlkreuz", "beides|Beides oder je nach Tag", "unklar|Weiß ich nicht|u"], "unklar"),
-        Q("op", "Wurde der Vorfall operiert?", ["nein|Nein", "ja|Ja"], "nein", text=[(r"\bop\b|operiert|operation|nukleotomie", "ja")]),
+        Q("op", "Wurde der Vorfall operiert?", ["nein|Nein", "ja|Ja"], "ja", text=[(r"\bop\b|operiert|operation|nukleotomie", "ja")]),
     ],
     basis=G(wbe=(2, 3), wax=(2, 3), wro=(2, 3), pa=(2, None), st=(2, 3), wst=(3, None)),
     regeln=[
@@ -65,7 +65,7 @@ BS_LWS = C(
           E("ergometer", "Radfahren mit aufrechtem Oberkörper ist meist gut verträglich.", "ok", {"ausfaelle": ["ja"]})],
     warn=WARN_RUECKEN,
     info="Bei einem Bandscheibenvorfall sind Beugung unter Last, Heben vom Boden, Drehungen und Pressen kritisch. Bewegung und kräftiger Rumpf helfen meist – in der akuten Phase gilt der Rat deiner Ärztin. Gehen ist fast immer erlaubt.",
-    tests=T(("Bandscheibenvorfall", True), ("bandscheibe l5", True), ("bandscheibe l4/l5", True), ("bandscheibn vorfall lws", True), ("ischias", True), ("bandscheiben op 2018", True),
+    tests=T(("Bandscheibenvorfall", True), ("bandscheibe l5", True), ("bandscheibe l4/l5", True), ("bandscheibn vorfall lws", True), ("ischias", True), ("bandscheiben op 2018", True), ("Rücken OP", True), ("Protrusion", True),
             ("kein bandscheibenvorfall", False), ("Nackenschmerzen", False), ("Kniearthrose", False)),
     antworten={"typisch": {"zeit": "ueber-3m", "ausstrahlung": "oberschenkel", "ausfaelle": "nein", "richtung": "vorbeugen", "op": "nein"},
                "mild": {"zeit": "ueber-3m", "ausstrahlung": "nein", "ausfaelle": "nein", "richtung": "vorbeugen", "op": "nein"},
@@ -128,7 +128,7 @@ STENOSE = C(
         Q("gehstrecke", "Wie weit kannst du ohne Pause gehen?", ["ueber-1km|Mehr als 1 km", "200m-1km|200 m bis 1 km", "unter-200m|Unter 200 m", "unklar|Weiß ich nicht|u"], "200m-1km"),
         Q("ausfaelle", "Hast du Taubheit, Lähmungsgefühl in den Beinen oder Probleme mit Blase oder Darm?", ["nein|Nein", "ja|Ja"], "nein"),
         Q("besser", "Werden die Beschwerden beim Vorbeugen oder Sitzen besser?", ["ja|Ja", "nein|Nein", "unklar|Weiß ich nicht|u"], "ja"),
-        Q("op", "Wurde die Enge operiert (Dekompression)?", ["nein|Nein", "ja-frisch|Ja, vor weniger als 3 Monaten", "ja-spaet|Ja, vor mehr als 3 Monaten"], "nein"),
+        Q("op", "Wurde die Enge operiert (Dekompression)?", ["nein|Nein", "ja-frisch|Ja, vor weniger als 3 Monaten", "ja-spaet|Ja, vor mehr als 3 Monaten"], "ja-frisch"),
     ],
     basis=G(wst=(2, 3), wax=(2, 3), wro=(3, None), st=(2, 3), pa=(3, None), wbe=(3, None)),
     regeln=[
@@ -165,7 +165,7 @@ SPONDYLO = C(
     fragen=[
         Q("grad", "Wie stark ist das Gleiten (Meyerding-Grad)?", ["1|Grad 1 (bis 25 %)", "2|Grad 2 (bis 50 %)", "3-4|Grad 3–4 (über 50 %)", "unklar|Weiß ich nicht|u"], "unklar",
           text=[(r"(meyerding|grad) (1|i)\b", "1"), (r"(meyerding|grad) (2|ii)\b", "2"), (r"(meyerding|grad) (3|4|iii|iv)\b", "3-4")]),
-        Q("op", "Wurde der Wirbel operativ versteift (Fusion)?", ["nein|Nein", "ja-frisch|Ja, vor weniger als 6 Monaten", "ja-spaet|Ja, vor mehr als 6 Monaten"], "nein", text=[(r"fusion|spondylodese|versteift\w*|\bop\b", "ja-spaet")]),
+        Q("op", "Wurde der Wirbel operativ versteift (Fusion)?", ["nein|Nein", "ja-frisch|Ja, vor weniger als 6 Monaten", "ja-spaet|Ja, vor mehr als 6 Monaten"], "ja-frisch", text=[(r"fusion|spondylodese|versteift\w*|\bop\b", "ja-spaet")]),
         Q("schmerz", "Wie stark sind die Schmerzen bei Belastung?", ["gering|Gering (bis 3 von 10)", "mittel|Mittel (4–6)", "stark|Stark (7 oder mehr)"], "mittel"),
         Q("ausfaelle", "Hast du Taubheit, Lähmungsgefühl in den Beinen oder Probleme mit Blase oder Darm?", ["nein|Nein", "ja|Ja"], "nein"),
     ],
@@ -199,7 +199,7 @@ SPONDYLO = C(
 # ----------------------------------------------------------------------------------------------------------------
 RUECKEN_UNSPEZ = C(
     "rueckenschmerzen-unspezifisch", "Rückenschmerzen (unspezifisch)", "Rückenschmerzen", "zustand", ["wirbelsaeule"], seiten=False,
-    phrasen=["rueckenschmerzen", "rueckenschmerz", "ruecken tut weh", "rueckenprobleme", "kreuzschmerzen", "kreuzschmerz", "hexenschuss", "lumbago", "lumbalgie", "verspannter ruecken",
+    phrasen=["rueckenschmerzen", "rueckenschmerz", "ruecken tut weh", "rueckenprobleme", "kreuzschmerzen", "kreuzschmerz", "hexenschuss", "lumbago", "lws syndrom", "lumbalsyndrom", "lws beschwerden", "lumbalgie", "verspannter ruecken",
              "rueckenverspannung", "ruecken verspannt", "unterer ruecken", "unterer ruecken schmerzen", "lws schmerzen", "lws beschwerden", "bws schmerzen", "bws beschwerden", "iliosakralgelenk",
              "isg blockade", "isg schmerzen", "kreuz tut weh", "ruecken schmerzt"],
     umgang=["hab ruecken", "ich hab ruecken", "mein ruecken", "ruecken zwickt", "ruecken ziept", "ruecken macht probleme", "kreuz zwickt", "ruecken ist kaputt", "ruecken streikt", "ruecken zieht", "bandscheiben wahrscheinlich"],
@@ -234,7 +234,7 @@ RUECKEN_UNSPEZ = C(
           E("ergometer", "Radfahren ist meist gut verträglich.", "ok")],
     warn=WARN_RUECKEN,
     info="Die meisten Rückenschmerzen sind unspezifisch und bessern sich mit Bewegung und kräftigem Rumpf. Die App meidet schwere Last mit rundem Rücken und Drehungen, solange du Beschwerden hast. Bei Ausstrahlung ins Bein oder Taubheit bitte ärztlich abklären.",
-    tests=T(("hab rücken", True), ("rückenschmerzen", True), ("hexenschuss", True), ("ruecken tut weh", True), ("rückn schmerzen", True), ("kreuzschmerzen seit 2 wochen", True), ("kein rücken", False), ("keine rückenschmerzen", False), ("Kniearthrose", False)),
+    tests=T(("hab rücken", True), ("rückenschmerzen", True), ("hexenschuss", True), ("LWS-Syndrom", True), ("ruecken tut weh", True), ("rückn schmerzen", True), ("kreuzschmerzen seit 2 wochen", True), ("kein rücken", False), ("keine rückenschmerzen", False), ("Kniearthrose", False)),
     antworten={"typisch": {"dauer": "ueber-3m", "staerke": "mittel", "ausstrahlung": "nein", "richtung": "vorbeugen"},
                "mild": {"dauer": "ueber-3m", "staerke": "gering", "ausstrahlung": "nein", "richtung": "keine"},
                "streng": {"dauer": "unter-6w", "staerke": "stark", "ausstrahlung": "unterschenkel", "richtung": "vorbeugen"}})

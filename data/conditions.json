@@ -632,7 +632,8 @@
     "druecken",
     "zuruecken",
     "abdruecken",
-    "ausdruecken"
+    "ausdruecken",
+    "herzkrankh"
    ]
   }
  },
@@ -1244,7 +1245,7 @@
        "text": "Mehr als 9 Monate"
       }
      ],
-     "standard": "3-9m",
+     "standard": "unter-3m",
      "antwort_aus_text": [
       {
        "muster": "(vor|seit) (\\d+|zwei|drei|vier|fuenf|sechs|mehreren|vielen) jahren?|letztes jahr|\\b(19\\d\\d|20[01]\\d|202[0-4])\\b",
@@ -1728,7 +1729,7 @@
        "text": "Mehr als ein Jahr"
       }
      ],
-     "standard": "6w-3m",
+     "standard": "unter-6w",
      "antwort_aus_text": [
       {
        "muster": "(vor|seit) (\\d+|zwei|drei|vier|fuenf|sechs|mehreren|vielen) jahren?|letztes jahr|vorletztes jahr|\\b(19\\d\\d|20[01]\\d|202[0-4])\\b|\\bfrueher\\b|vor langer zeit",
@@ -2642,7 +2643,11 @@
      "retropatellar",
      "patellaluxation",
      "kniescheibe luxiert",
-     "kniescheibe herausgesprungen"
+     "kniescheibe herausgesprungen",
+     "kniescheibe springt raus",
+     "kniescheibe springt heraus",
+     "kniescheibe rausgesprungen",
+     "kniescheibe ausgerenkt"
     ],
     "umgangssprache": [
      "kniescheibe tut weh",
@@ -3050,6 +3055,9 @@
      "knie endoprothese",
      "knieendoprothese",
      "kunstknie",
+     "kuenstliches knie",
+     "kuenstliches kniegelenk",
+     "kniegelenk kuenstlich",
      "total endoprothese knie",
      "knie implantat",
      "knie gelenkersatz",
@@ -3098,7 +3106,7 @@
        "text": "Mehr als ein Jahr"
       }
      ],
-     "standard": "6w-3m",
+     "standard": "unter-6w",
      "antwort_aus_text": [
       {
        "muster": "(vor|seit) (\\d+|zwei|drei|vier|fuenf|sechs|mehreren|vielen) jahren?|letztes jahr|vorletztes jahr|\\b(19\\d\\d|20[01]\\d|202[0-4])\\b|\\bfrueher\\b|vor langer zeit",
@@ -3546,7 +3554,11 @@
     },
     {
      "eingabe": "künstliches knie",
-     "erwartet": false
+     "erwartet": true
+    },
+    {
+     "eingabe": "künstliches Kniegelenk links",
+     "erwartet": true
     },
     {
      "eingabe": "Hüft-TEP",
@@ -3591,6 +3603,7 @@
      "kniereizung",
      "knie verstaucht",
      "knie verdreht",
+     "knie umgeknickt",
      "knie angeschlagen"
     ],
     "umgangssprache": [
@@ -4447,7 +4460,7 @@
        "text": "Mehr als ein Jahr"
       }
      ],
-     "standard": "6w-3m",
+     "standard": "unter-6w",
      "antwort_aus_text": [
       {
        "muster": "(vor|seit) (\\d+|zwei|drei|vier|fuenf|sechs|mehreren|vielen) jahren?|letztes jahr|vorletztes jahr|\\b(19\\d\\d|20[01]\\d|202[0-4])\\b|\\bfrueher\\b|vor langer zeit",
@@ -6124,7 +6137,13 @@
      "fuss gebrochen am knoechel",
      "beim umknicken gebrochen",
      "fussgelenk kaputt nach bruch",
-     "knoechel mit schrauben und platte"
+     "knoechel mit schrauben und platte",
+     "sprunggelenk op",
+     "sprunggelenk operiert",
+     "op am sprunggelenk",
+     "sprunggelenksoperation",
+     "knoechel op",
+     "knoechel operiert"
     ],
     "nicht_verwechseln_mit": [
      "sprunggelenk-bandverletzung",
@@ -6154,7 +6173,7 @@
        "text": "Mehr als ein Jahr"
       }
      ],
-     "standard": "6w-3m",
+     "standard": "unter-6w",
      "antwort_aus_text": [
       {
        "muster": "(vor|seit) (\\d+|zwei|drei|vier|fuenf|sechs|mehreren|vielen) jahren?|letztes jahr|vorletztes jahr|\\b(19\\d\\d|20[01]\\d|202[0-4])\\b|\\bfrueher\\b|vor langer zeit",
@@ -6903,6 +6922,12 @@
      "fuss umgeknickt",
      "fussgelenk verstaucht",
      "baenderdehnung sprunggelenk",
+     "baenderdehnung",
+     "baenderdehnung knoechel",
+     "baender gedehnt",
+     "baenderzerrung",
+     "umgeknickt",
+     "bin umgeknickt",
      "fibulaband",
      "sprunggelenk baender",
      "aussenband",
@@ -7006,7 +7031,7 @@
        "text": "Mehr als ein Jahr"
       }
      ],
-     "standard": "3-12m",
+     "standard": "unter-6w",
      "antwort_aus_text": [
       {
        "muster": "(vor|seit) (\\d+|zwei|drei|vier|fuenf|sechs|mehreren|vielen) jahren?|letztes jahr|vorletztes jahr|\\b(19\\d\\d|20[01]\\d|202[0-4])\\b|\\bfrueher\\b|vor langer zeit",
@@ -7542,6 +7567,14 @@
      "erwartet": true
     },
     {
+     "eingabe": "bin umgeknickt",
+     "erwartet": true
+    },
+    {
+     "eingabe": "Bänderdehnung",
+     "erwartet": true
+    },
+    {
      "eingabe": "ich knicke immer wieder um",
      "erwartet": true
     },
@@ -7673,7 +7706,7 @@
        "text": "Mehr als ein Jahr"
       }
      ],
-     "standard": "6w-3m",
+     "standard": "unter-6w",
      "antwort_aus_text": [
       {
        "muster": "(vor|seit) (\\d+|zwei|drei|vier|fuenf|sechs|mehreren|vielen) jahren?|letztes jahr|vorletztes jahr|\\b(19\\d\\d|20[01]\\d|202[0-4])\\b|\\bfrueher\\b|vor langer zeit",
@@ -9388,6 +9421,7 @@
      "bandscheibenvorwoelbung",
      "bandscheibenprotrusion",
      "bandscheibenprolaps",
+     "protrusion",
      "bandscheibe",
      "bandscheiben",
      "lws bandscheibe",
@@ -9411,6 +9445,14 @@
      "lumbale radikulopathie"
     ],
     "umgangssprache": [
+     "ruecken op",
+     "ruecken operiert",
+     "rueckenoperation",
+     "wirbelsaeulen op",
+     "wirbelsaeule operiert",
+     "op an der wirbelsaeule",
+     "lws op",
+     "lws operiert",
      "bandscheibe raus",
      "bandscheibe draussen",
      "bandscheibe eingeklemmt",
@@ -9544,7 +9586,7 @@
        "text": "Ja"
       }
      ],
-     "standard": "nein",
+     "standard": "ja",
      "antwort_aus_text": [
       {
        "muster": "\\bop\\b|operiert|operation|nukleotomie",
@@ -9988,6 +10030,14 @@
     },
     {
      "eingabe": "bandscheiben op 2018",
+     "erwartet": true
+    },
+    {
+     "eingabe": "Rücken OP",
+     "erwartet": true
+    },
+    {
+     "eingabe": "Protrusion",
      "erwartet": true
     },
     {
@@ -10662,7 +10712,7 @@
        "text": "Ja, vor mehr als 3 Monaten"
       }
      ],
-     "standard": "nein"
+     "standard": "ja-frisch"
     }
    ],
    "basis_grenzen": {
@@ -11102,7 +11152,7 @@
        "text": "Ja, vor mehr als 6 Monaten"
       }
      ],
-     "standard": "nein",
+     "standard": "ja-frisch",
      "antwort_aus_text": [
       {
        "muster": "fusion|spondylodese|versteift\\w*|\\bop\\b",
@@ -11552,6 +11602,9 @@
      "kreuzschmerz",
      "hexenschuss",
      "lumbago",
+     "lws syndrom",
+     "lumbalsyndrom",
+     "lws beschwerden",
      "lumbalgie",
      "verspannter ruecken",
      "rueckenverspannung",
@@ -11559,7 +11612,6 @@
      "unterer ruecken",
      "unterer ruecken schmerzen",
      "lws schmerzen",
-     "lws beschwerden",
      "bws schmerzen",
      "bws beschwerden",
      "iliosakralgelenk",
@@ -11956,6 +12008,10 @@
     },
     {
      "eingabe": "hexenschuss",
+     "erwartet": true
+    },
+    {
+     "eingabe": "LWS-Syndrom",
      "erwartet": true
     },
     {
@@ -12422,6 +12478,9 @@
      "supraspinatus syndrom",
      "subacromiale bursitis",
      "bursitis schulter",
+     "schleimbeutelentzuendung schulter",
+     "schulter schleimbeutelentzuendung",
+     "schleimbeutel schulter",
      "schulter bursitis",
      "engpasssyndrom schulter",
      "painful arc",
@@ -12553,7 +12612,7 @@
        "text": "Ja, vor mehr als 3 Monaten"
       }
      ],
-     "standard": "nein",
+     "standard": "ja-frisch",
      "antwort_aus_text": [
       {
        "muster": "arthroskopie|operiert|\\bop\\b|dekompression",
@@ -12936,6 +12995,10 @@
      "schulter sehne kaputt",
      "schulter nach op",
      "schulter operiert",
+     "schulter op",
+     "schulteroperation",
+     "schulter operation",
+     "op an der schulter",
      "arm kann ich nicht mehr heben nach sturz",
      "schulter genaeht"
     ],
@@ -13513,6 +13576,10 @@
     },
     {
      "eingabe": "schulter nach op",
+     "erwartet": true
+    },
+    {
+     "eingabe": "Schulter-OP",
      "erwartet": true
     },
     {
@@ -15827,7 +15894,7 @@
        "text": "Ja, vor mehr als 3 Monaten"
       }
      ],
-     "standard": "nein",
+     "standard": "ja-frisch",
      "antwort_aus_text": [
       {
        "muster": "\\bop\\b|operiert|spaltung",
@@ -16919,6 +16986,8 @@
      "herzkranzgefaesse",
      "koronarsklerose",
      "koronare herzerkrankung",
+     "koronare herzerkrankungen",
+     "koronare herzkrankheiten",
      "angina pectoris",
      "herzkranzgefaessverengung",
      "ptca",
@@ -17544,6 +17613,16 @@
     "phrasen": [
      "herzprobleme",
      "herzbeschwerden",
+     "herzerkrankung",
+     "herzerkrankungen",
+     "herzkrankheit",
+     "herzkrankheiten",
+     "herzkrank",
+     "herzerkrankt",
+     "herzleiden",
+     "herzschaden",
+     "herzpatient",
+     "herzpatientin",
      "herzschwaeche",
      "herzinsuffizienz",
      "herzrhythmusstoerung",
@@ -17558,6 +17637,9 @@
      "kreislaufbeschwerden",
      "kreislaufschwaeche",
      "herzklappenfehler",
+     "herzklappe",
+     "herzklappen",
+     "herzklappenerkrankung",
      "herzmuskelentzuendung",
      "myokarditis",
      "herz kreislauf",
@@ -17577,6 +17659,10 @@
      "mir wird schnell schwarz vor augen",
      "kreislauf kippt",
      "herz schwach",
+     "hab was am herzen",
+     "habe was am herzen",
+     "hab es am herzen",
+     "habe es am herzen",
      "herz nicht ganz gesund"
     ],
     "nicht_verwechseln_mit": [
@@ -17670,7 +17756,7 @@
        "unklar": true
       }
      ],
-     "standard": "nein",
+     "standard": "unklar",
      "hilfe": "In den ersten Wochen darf der Arm auf der Seite des Geräts meist nicht über Schulterhöhe und nicht schwer belastet werden, damit die Kabel einwachsen.",
      "zeige_wenn": {
       "art": [
@@ -17844,7 +17930,8 @@
      "id": "schwaeche",
      "wenn": {
       "art": [
-       "schwaeche"
+       "schwaeche",
+       "unklar"
       ]
      },
      "grenzen": {
@@ -17980,6 +18067,18 @@
      "erwartet": true
     },
     {
+     "eingabe": "Herzerkrankung",
+     "erwartet": true
+    },
+    {
+     "eingabe": "herzkrank",
+     "erwartet": true
+    },
+    {
+     "eingabe": "Herzleiden",
+     "erwartet": true
+    },
+    {
      "eingabe": "kein herzproblem",
      "erwartet": false
     },
@@ -18038,6 +18137,9 @@
      "bauch waechst",
      "bin in der ssw",
      "bin schwanger und will trainieren",
+     "werdende mutter",
+     "in anderen umstaenden",
+     "guter hoffnung",
      "hab vor kurzem ein kind bekommen"
     ],
     "nicht_verwechseln_mit": [
@@ -18364,7 +18466,8 @@
      "id": "komplikation",
      "wenn": {
       "komplikation": [
-       "ja"
+       "ja",
+       "unklar"
       ]
      },
      "grenzen": {
@@ -18531,6 +18634,10 @@
      "erwartet": true
     },
     {
+     "eingabe": "werdende Mutter",
+     "erwartet": true
+    },
+    {
      "eingabe": "bin hochschwanger",
      "erwartet": true
     },
@@ -18582,6 +18689,10 @@
      "narbenbruch bauch",
      "hernie bauch",
      "leistenbruch",
+     "leistenhernie",
+     "leistenbruch op",
+     "leisten op",
+     "leistenoperation",
      "bauchbruch"
     ],
     "umgangssprache": [
@@ -18667,7 +18778,7 @@
        "text": "Ja"
       }
      ],
-     "standard": "nein",
+     "standard": "ja",
      "antwort_aus_text": [
       {
        "muster": "kaiserschnitt|sectio|bruch ?op|bruchoperation|hernien ?op",
@@ -18981,6 +19092,12 @@
      "urinverlust beim",
      "geht urin ab",
      "urin geht ab",
+     "gebaermutterprolaps",
+     "gebaermuttervorfall",
+     "uterusprolaps",
+     "genitalprolaps",
+     "rektumprolaps",
+     "blasenvorfall",
      "gebaermuttersenkung",
      "scheidensenkung",
      "organsenkung",
@@ -19084,7 +19201,7 @@
        "text": "Ja"
       }
      ],
-     "standard": "nein"
+     "standard": "ja"
     }
    ],
    "basis_grenzen": {
@@ -20237,6 +20354,8 @@
    "erkennung": {
     "phrasen": [
      "asthma",
+     "asma",
+     "astma",
      "asthmatiker",
      "bronchialasthma",
      "belastungsasthma",

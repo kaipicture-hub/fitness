@@ -64,7 +64,7 @@ HUEFTE_TEP = C(
         Q("zugang", "Von wo wurde die Hüfte operiert (Zugang)?", ["hinten|Von hinten (posterior)", "seitlich|Seitlich oder vorn-seitlich (lateral)", "vorne|Von vorn (anterior, DAA)", "unklar|Weiß ich nicht|u"], "unklar",
           hilfe="Steht im OP-Bericht oder Prothesenpass. Der Zugang bestimmt, welche Bewegungen die Prothese auskugeln könnten: bei „hinten“ tiefe Beugung und Eindrehen, bei „vorne“ Strecken und Ausdrehen.",
           text=[(r"\bhinten|posterior|dorsal", "hinten"), (r"\bseitlich|lateral|bauer|watson", "seitlich"), (r"\bvorne|\bvorn\b|anterior|\bdaa\b|minimal invasiv", "vorne")]),
-        Q("zeit", "Wie lange ist die OP her?", ["unter-6w|Weniger als 6 Wochen", "6w-3m|6 Wochen bis 3 Monate", "3-12m|3 bis 12 Monate", "ueber-1j|Mehr als ein Jahr"], "6w-3m", text=JAHR_TEXT),
+        Q("zeit", "Wie lange ist die OP her?", ["unter-6w|Weniger als 6 Wochen", "6w-3m|6 Wochen bis 3 Monate", "3-12m|3 bis 12 Monate", "ueber-1j|Mehr als ein Jahr"], "unter-6w", text=JAHR_TEXT),
         Q("belastung", "Darfst du das Bein voll belasten?", ["voll|Ja, voll", "teil|Nur teilweise (z. B. mit Krücken)", "keine|Nein, gar nicht (Entlastung)", "unklar|Weiß ich nicht|u"], "unklar", wenn={"zeit": ["unter-6w", "6w-3m"]}, text=BELASTUNG_TEXT),
         Q("luxation", "Ist die Prothese schon einmal ausgekugelt?", ["nein|Nein", "ja|Ja"], "nein"),
         Q("schmerz", "Schmerzen oder Schwellung nach Belastung?", ["nein|Nein", "leicht|Leicht", "deutlich|Deutlich"], "leicht"),

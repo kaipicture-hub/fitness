@@ -21,7 +21,7 @@ SCHULTER_MUSKELN = ["schulter-vorne", "schulter-seite", "schulter-hinten", "brus
 IMPINGEMENT = C(
     "schulter-impingement", "Schulter-Impingement (Engpass)", "Schulter-Impingement", "erkrankung", ["schulter"], seiten=True,
     phrasen=["impingement", "schulter impingement", "impingement schulter", "impingementsyndrom", "schulterimpingement", "subacromiales impingement", "subakromiales impingement",
-             "supraspinatussehnensyndrom", "supraspinatus syndrom", "subacromiale bursitis", "bursitis schulter", "schulter bursitis", "engpasssyndrom schulter", "painful arc",
+             "supraspinatussehnensyndrom", "supraspinatus syndrom", "subacromiale bursitis", "bursitis schulter", "schleimbeutelentzuendung schulter", "schulter schleimbeutelentzuendung", "schleimbeutel schulter", "schulter bursitis", "engpasssyndrom schulter", "painful arc",
              "schmerzhafter bogen", "schultereng", "tendinitis schulter", "kalkschulter", "tendinosis calcarea", "schulter kalk", "akromion", "subakromial", "subacromial"],
     umgang=["schulter tut beim hochheben weh", "schulter zwickt beim ueberkopf", "schulter zwickt beim ueber kopf", "schulter schmerzt ueber kopf", "schulter schmerzt beim heben", "schulter tut beim armheben weh", "arm seitlich heben schmerzt", "schulter zwickt beim ueber kopf",
             "schulter klemmt beim heben", "schmerz in der schulter wenn ich den arm hebe", "schulter tut beim ueberkopf weh", "schulter schmerzt nachts beim liegen", "schulter ziept beim anheben"],
@@ -32,7 +32,7 @@ IMPINGEMENT = C(
         Q("ueberkopf", "Kannst du den Arm schmerzfrei ganz über den Kopf heben?", ["ja|Ja", "schmerz|Mit Schmerz", "nein|Nein, nicht ganz"], "schmerz"),
         Q("nachts", "Schmerzt die Schulter nachts oder beim Liegen auf der Seite?", ["nein|Nein", "ja|Ja"], "nein"),
         Q("staerke", "Wie stark sind die Schmerzen bei Belastung?", ["gering|Gering (bis 3 von 10)", "mittel|Mittel (4–6)", "stark|Stark (7 oder mehr)"], "mittel"),
-        Q("op", "Wurde die Schulter operiert (z. B. Engpass-Erweiterung)?", ["nein|Nein", "ja-frisch|Ja, vor weniger als 3 Monaten", "ja-spaet|Ja, vor mehr als 3 Monaten"], "nein", text=[(r"arthroskopie|operiert|\bop\b|dekompression", "ja-spaet")]),
+        Q("op", "Wurde die Schulter operiert (z. B. Engpass-Erweiterung)?", ["nein|Nein", "ja-frisch|Ja, vor weniger als 3 Monaten", "ja-spaet|Ja, vor mehr als 3 Monaten"], "ja-frisch", text=[(r"arthroskopie|operiert|\bop\b|dekompression", "ja-spaet")]),
     ],
     # A4: sha ab 2 (sonst ~85 Druckübungen), sir ab 1 (Seit-/Frontheben), sue ab 2
     basis=G(sue=(2, 3), sen=(2, 3), sha=(2, 3), sir=(1, 3), asz=(3, None)),
@@ -71,7 +71,7 @@ ROTATOREN = C(
              "rm riss", "rm ruptur", "cuff tear", "rotator cuff", "rotatorenmanschetten naht", "sehnenriss schulter", "schultersehne gerissen", "rotatorenmanschetten tendinopathie",
              "rotatorenmanschetten teilruptur", "rotatorenmanschettenreizung", "schulter sehne naht", "schulter op sehne"],
     kombis=[("schulter", "riss")],
-    umgang=["sehne in der schulter gerissen", "schultersehne gerissen", "schulter sehne kaputt", "schulter nach op", "schulter operiert", "arm kann ich nicht mehr heben nach sturz", "schulter genaeht"],
+    umgang=["sehne in der schulter gerissen", "schultersehne gerissen", "schulter sehne kaputt", "schulter nach op", "schulter operiert", "schulter op", "schulteroperation", "schulter operation", "op an der schulter", "arm kann ich nicht mehr heben nach sturz", "schulter genaeht"],
     nicht=["schulter-impingement", "schulter-instabilitaet", "frozen-shoulder"],
     fragen=[
         Q("art", "Was liegt vor?", ["reizung|Reizung, Verkalkung oder kleiner Teilriss (nicht operiert)", "riss|Riss, nicht operiert", "op|Riss, operiert (Naht/Rekonstruktion)", "unklar|Weiß ich nicht|u"], "unklar",
@@ -110,7 +110,7 @@ ROTATOREN = C(
           E("gehen", "Gehen hält die Ausdauer ohne Armbelastung.", "ok")],
     warn=WARN_SCHULTER,
     info="Bei Rotatorenmanschetten-Problemen sind Überkopf, Querzug, Stütz auf den Armen und schweres Heben kritisch. Nach einer OP gilt der Plan deiner Klinik und die App zeigt zuerst nur Übungen ohne Armlast.",
-    tests=T(("Rotatorenmanschettenriss", True), ("rotatorenmanschette op links", True), ("supraspinatus riss", True), ("sehne in der schulter gerissen", True), ("rotatorenmanschete", True), ("schulter nach op", True),
+    tests=T(("Rotatorenmanschettenriss", True), ("rotatorenmanschette op links", True), ("supraspinatus riss", True), ("sehne in der schulter gerissen", True), ("rotatorenmanschete", True), ("schulter nach op", True), ("Schulter-OP", True),
             ("kein rotatorenmanschettenriss", False), ("kreuzbandriss", False)),
     antworten={"typisch": {"art": "reizung", "zeit": "ueber-6m", "kraft": "muehe", "schmerz": "mittel"},
                "mild": {"art": "reizung", "zeit": "ueber-6m", "kraft": "ja", "schmerz": "gering"},

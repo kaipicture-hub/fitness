@@ -366,7 +366,9 @@ def erkenne(text, db, fuzzy=True):
 # 2. Bewertung
 # ----------------------------------------------------------------------------------------------------------------
 def antworten_komplett(c, ant=None):
-    """Antworten je Frage in Reihenfolge. Sichtbare Frage: gegebene Antwort, sonst 'standard' (konservativ).
+    """Antworten je Frage in Reihenfolge. Sichtbare Frage: gegebene Antwort, sonst 'standard'
+    (Inhaltsregel A4.2: bei Herz-, Schwangerschafts- und OP-Fragen die strengste Option ohne Stopp-Zustand bzw. „unklar“;
+    sonst nicht zwingend die strengste – die UI lässt sicherheitsrelevante Fragen nicht unbeantwortet).
     Versteckte Frage (zeige_wenn nicht erfüllt): keine Antwort (None) -> Regeln auf dieser Frage greifen nicht."""
     out = {}
     for fr in c["rueckfragen"]:

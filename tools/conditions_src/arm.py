@@ -57,7 +57,7 @@ KARPAL = C(
     nicht=["handgelenk", "tennis-golferarm", "bandscheibenvorfall-hws"],
     fragen=[
         Q("symptome", "Was trifft zu?", ["kribbeln|Nachts oder morgens Kribbeln/Einschlafen der Finger", "taub|Dauerhafte Taubheit oder Schmerzen in der Hand", "kraft|Kraftverlust oder Muskelschwund am Daumenballen", "unklar|Weiß ich nicht|u"], "taub"),
-        Q("op", "Wurde der Karpaltunnel operiert?", ["nein|Nein", "ja-frisch|Ja, vor weniger als 3 Monaten", "ja-spaet|Ja, vor mehr als 3 Monaten"], "nein", text=[(r"\bop\b|operiert|spaltung", "ja-spaet")]),
+        Q("op", "Wurde der Karpaltunnel operiert?", ["nein|Nein", "ja-frisch|Ja, vor weniger als 3 Monaten", "ja-spaet|Ja, vor mehr als 3 Monaten"], "ja-frisch", text=[(r"\bop\b|operiert|spaltung", "ja-spaet")]),
         Q("schiene", "Trägst du nachts oder bei Belastung eine Schiene?", ["nein|Nein", "ja|Ja"], "nein"),
         Q("staerke", "Wie stark sind die Beschwerden bei Belastung?", ["gering|Gering", "mittel|Mittel", "stark|Stark"], "mittel"),
     ],

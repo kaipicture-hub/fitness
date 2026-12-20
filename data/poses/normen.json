@@ -1996,12 +1996,12 @@
        "messung": "bild_winkel",
        "text": "Ansicht 2: T-Form im Bild (Grad)",
        "min": 82,
-       "max": 100,
+       "max": 102,
        "ansicht": 2,
        "a": "elbow_l",
        "b": "shoulder_l",
        "c": "hip_l",
-       "kommentar": "Wie Familie bankdruecken: im Bild 82-100° = T-Form."
+       "kommentar": "Wie Familie bankdruecken: im Bild 82-100° = T-Form. | Opus 2026-12-20 (Entscheidung Flachbank-Front vom Kopfende, yaw 180): Eichung 82..100 -> 82..102 (+2°). Ist 101,2 vom Kopfende (Fußende 82,2); 3D-Norm T-Form 80..92 unverändert, Abstand zur Basis (45..72) bleibt > 10°."
       },
       {
        "kf": "umkehr",
@@ -2155,15 +2155,26 @@
        "punkt": "grip_l",
        "bezug": "chest_mid",
        "kommentar": "Opus 2026-12-08: Ersatznorm für dy@umkehr:grip_l|chest_mid. Auf der 30°-Lehne liegt die obere Brust 8-10 cm über chest_mid; Ist 11,3 an lh-bankdruecken (Stange berührt die obere Brust, Sicht)"
+      },
+      {
+       "kf": "umkehr",
+       "messung": "bild_sichtbar",
+       "text": "Ansicht 2: Ellbogen sichtbar (Schräge vom Kopfende)",
+       "min": 1,
+       "max": 1,
+       "ansicht": 2,
+       "punkt": "elbow_l",
+       "kommentar": "Opus 2026-12-20 (Entscheidung Flachbank-Front vom Kopfende, yaw 180): Ersatznorm für bild_winkel@umkehr#2. Vom Kopfende verkürzt die 30°-Lehne den Rumpf im Bild; 45–65° Abspreizung (3D 58,2) erscheinen als ~95° und sind von der T-Form nicht unterscheidbar. Die Abspreizung sichert weiter die 3D-Basisnorm arm_abspreizung 45..65 (nicht ersetzt); die Schräge zeigt die Seitenansicht."
       }
      ],
      "ersetzt": [
       "punkt_y@umkehr:elbow_l",
       "dx@umkehr:grip_l|sternum_low",
       "segment_horizontal@umkehr:uarm_l",
-      "dy@umkehr:grip_l|chest_mid"
+      "dy@umkehr:grip_l|chest_mid",
+      "bild_winkel@umkehr:elbow_l-shoulder_l-hip_l#2"
      ],
-     "kommentar": "Schrägbank ändert die Referenzhöhen; Ersatznormen messen relativ zum Körper."
+     "kommentar": "Schrägbank ändert die Referenzhöhen; Ersatznormen messen relativ zum Körper. | Opus 2026-12-20 (Entscheidung Flachbank-Front vom Kopfende, yaw 180): Bildwinkel Ansicht 2 ersetzt (eigene Norm, s. normen_kopfende.md)."
     }
    },
    "umkehr_typ": "exzentrisch",
@@ -2176,8 +2187,8 @@
      "haupt": "side",
      "zweite": "front",
      "pitch": 60,
-     "yaw": 12,
-     "zeigt": "Seite: Stangenbahn, Brustkontakt, Ellbogen auf Bankhöhe. Front (Fußende, Pitch 55-65): Ellbogen 45-65° statt T-Form, Griffbreite.",
+     "yaw": 180,
+     "zeigt": "Seite: Stangenbahn, Brustkontakt, Ellbogen auf Bankhöhe. Front (Kopfende, Pitch 55-65): Ellbogen 45-65° statt T-Form, Griffbreite.",
      "pitch1": 0
     },
     "startkonvention": "Start = oben (Stange gestreckt über den Schultern, aus dem Rack gehoben); Umkehr = unten (Stange berührt die untere Brust).",
@@ -2211,7 +2222,7 @@
     ],
     "ease": null
    },
-   "_status": "freigegeben Opus 2026-12-07; geeicht Opus 2026-12-08 an lh-bankdruecken (Normen; Pose NACHBESSERN wegen Fehlerspur)"
+   "_status": "freigegeben Opus 2026-12-07; geeicht Opus 2026-12-08 an lh-bankdruecken (Normen; Pose NACHBESSERN wegen Fehlerspur); Opus 2026-12-20 (Entscheidung Flachbank-Front vom Kopfende, yaw 180): T-Form Ansicht 2 geeicht (+2°), schraeg-30 eigene Ansicht-2-Norm"
   },
   "bankdruecken-eng": {
    "pruefungen": [
@@ -2415,8 +2426,8 @@
      "haupt": "side",
      "zweite": "front",
      "pitch": 60,
-     "yaw": 12,
-     "zeigt": "Seite: Stangenbahn nah am Körper. Front (Fußende, Pitch 55-65): enger Griff, Ellbogen eng am Rumpf.",
+     "yaw": 180,
+     "zeigt": "Seite: Stangenbahn nah am Körper. Front (Kopfende, Pitch 55-65): enger Griff, Ellbogen eng am Rumpf.",
      "pitch1": 0
     },
     "startkonvention": "Start = oben (Stange gestreckt über den Schultern); Umkehr = unten (Stange an der unteren Brust).",
@@ -3077,8 +3088,8 @@
      "haupt": "side",
      "zweite": "front",
      "pitch": 60,
-     "yaw": 12,
-     "zeigt": "Seite: Ellbogenbeugung, Hantelbahn. Front (Kopfende/Fußende, Pitch 55-65): Bogenbahn der Arme, Hantelabstand.",
+     "yaw": 180,
+     "zeigt": "Seite: Ellbogenbeugung, Hantelbahn. Front (Kopfende, Pitch 55-65): Bogenbahn der Arme, Hantelabstand.",
      "pitch1": 0
     },
     "startkonvention": "Start = oben (Hanteln zusammen über der Brust, Ellbogen leicht gebeugt); Umkehr = unten (Arme seitlich in Körperhöhe).",

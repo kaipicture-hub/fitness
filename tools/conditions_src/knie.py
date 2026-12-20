@@ -104,7 +104,7 @@ KREUZBAND = C(
           text=[(r"\b(vkb|acl|vorder\w*)", "vorderes"), (r"\b(hkb|pcl|hinter\w*)", "hinteres")]),
         Q("operiert", "Wurde das Kreuzband operiert?", ["ja|Ja (Kreuzbandplastik)", "nein|Nein, konservativ behandelt", "geplant|OP ist geplant"], "nein",
           text=[(r"plastik|operiert|\bop\b|ersatz", "ja")]),
-        Q("zeit", "Wie lange ist der Riss bzw. die OP her?", ["unter-3m|Weniger als 3 Monate", "3-9m|3 bis 9 Monate", "ueber-9m|Mehr als 9 Monate"], "3-9m",
+        Q("zeit", "Wie lange ist der Riss bzw. die OP her?", ["unter-3m|Weniger als 3 Monate", "3-9m|3 bis 9 Monate", "ueber-9m|Mehr als 9 Monate"], "unter-3m",
           text=[(r"(vor|seit) (\d+|zwei|drei|vier|fuenf|sechs|mehreren|vielen) jahren?|letztes jahr|\b(19\d\d|20[01]\d|202[0-4])\b", "ueber-9m"),
                 (r"(vor|seit) ([3-8]|drei|vier|fuenf|sechs|sieben|acht) monaten?", "3-9m"),
                 (r"(vor|seit) (\d+|ein\w*|zwei|drei|vier|fuenf|sechs|sieben|acht|zehn|zwoelf) (tag|tagen|woche|wochen)\b|(vor|seit) (1|2|ein\w*|zwei) monaten?", "unter-3m")]),
@@ -154,7 +154,7 @@ MENISKUS = C(
     fragen=[
         Q("art", "Was wurde gemacht?", ["konservativ|Kein Eingriff (Riss/Reizung)", "teilentfernt|OP: Teil entfernt (Teilresektion)", "naht|OP: Meniskus genäht (Naht)", "unklar|Weiß ich nicht|u"], "unklar",
           text=[(r"naht\b|genaeht", "naht"), (r"teilentfern\w*|resektion", "teilentfernt")]),
-        Q(ZEIT_OP[0], "Wie lange ist der Riss bzw. die OP her?", ZEIT_OP[2], "6w-3m", text=JAHR_TEXT),
+        Q(ZEIT_OP[0], "Wie lange ist der Riss bzw. die OP her?", ZEIT_OP[2], "unter-6w", text=JAHR_TEXT),
         Q("symptome", "Hast du Einklemmen, Blockieren oder Schnappen im Knie?", ["nein|Nein", "manchmal|Manchmal", "oft|Oft oder Streckdefizit"], "manchmal"),
         Q("tiefe", "Tut tiefe Beugung (Hocke) weh?", ["nein|Nein", "etwas|Etwas", "ja|Ja, deutlich"], "etwas"),
         Q("belastung", "Darfst du das Bein voll belasten?", ["voll|Ja, voll", "teil|Nur teilweise (z. B. mit Krücken)", "keine|Nein, gar nicht (Entlastung)", "unklar|Weiß ich nicht|u"], "unklar",
@@ -231,7 +231,7 @@ PATELLOFEMORAL = C(
     "patellofemoral-schmerz", "Kniescheibenschmerz (patellofemoral)", "Kniescheibenschmerz", "zustand", ["knie"], seiten=True,
     phrasen=["patellofemoral", "patellofemorales schmerzsyndrom", "pfps", "kniescheibenschmerz", "kniescheibenschmerzen", "vorderer knieschmerz",
              "chondropathia patellae", "chondropathie patella", "runners knee", "laeuferknie", "kniescheibe schmerzt", "retropatellar", "patellaluxation",
-             "kniescheibe luxiert", "kniescheibe herausgesprungen"],
+             "kniescheibe luxiert", "kniescheibe herausgesprungen", "kniescheibe springt raus", "kniescheibe springt heraus", "kniescheibe rausgesprungen", "kniescheibe ausgerenkt"],
     umgang=["kniescheibe tut weh", "schmerz hinter der kniescheibe", "knie schmerzt beim treppensteigen", "kniescheibe knirscht", "vorne am knie weh"],
     nicht=["patellaspitzensyndrom", "knie-arthrose"],
     fragen=[
@@ -267,13 +267,13 @@ PATELLOFEMORAL = C(
 # ---------------------------------------------------------------------------------------------------------------
 KNIE_TEP = C(
     "knie-tep", "Knie-Prothese (Knie-TEP)", "Knie-TEP", "nach-op", ["knie"], seiten=True,
-    phrasen=["knie tep", "knie prothese", "knieprothese", "kniegelenksersatz", "kniegelenkersatz", "knie endoprothese", "knieendoprothese", "kunstknie",
+    phrasen=["knie tep", "knie prothese", "knieprothese", "kniegelenksersatz", "kniegelenkersatz", "knie endoprothese", "knieendoprothese", "kunstknie", "kuenstliches knie", "kuenstliches kniegelenk", "kniegelenk kuenstlich",
              "knie-tep", "total endoprothese knie", "knie implantat", "knie gelenkersatz", "schlittenprothese", "teilprothese knie", "knie kunstgelenk"],
     kombis=[("knie", "op")],
     umgang=["neues knie", "knie ersetzt", "knie operiert und prothese", "knie auswechseln lassen"],
     nicht=["kreuzbandriss", "meniskus", "huefte-tep"],
     fragen=[
-        Q(ZEIT_OP[0], "Wie lange ist die OP her?", ZEIT_OP[2], "6w-3m", text=JAHR_TEXT),
+        Q(ZEIT_OP[0], "Wie lange ist die OP her?", ZEIT_OP[2], "unter-6w", text=JAHR_TEXT),
         Q("belastung", "Darfst du das Bein voll belasten?", ["voll|Ja, voll", "teil|Nur teilweise (z. B. mit Krücken)", "keine|Nein, gar nicht (Entlastung)", "unklar|Weiß ich nicht|u"], "unklar", wenn={"zeit": ["unter-6w", "6w-3m"]}, text=BELASTUNG_TEXT),
         Q("beugung", "Wie weit kannst du das Knie beugen?", ["gut|Gut (ca. 110° oder mehr)", "mittel|Mittel (ca. 90°)", "wenig|Wenig (unter 90°)", "unklar|Weiß ich nicht|u"], "mittel",
           hilfe="Setz dich auf einen Stuhl und zieh die Ferse unter den Stuhl: Wird das Knie spitzer als der rechte Winkel, sind es mehr als 90°."),
@@ -300,7 +300,7 @@ KNIE_TEP = C(
           E("glute-bridge", "Kräftigt Gesäß und Beinrückseite ohne Kniebeugung unter Last – Druck auf den Fuß im Rahmen deiner Belastungsvorgabe.", "vorsicht", {"belastung": ["keine"]})],
     warn=["das Knie plötzlich stark anschwillt, sich überwärmt oder rötet (besonders mit Fieber)", "die Wade schmerzt, anschwillt oder sich überwärmt (Thrombose-Verdacht)", "sich das Knie instabil anfühlt oder knackt, mit neuen Schmerzen"],
     info="Mit Knieprothese sind Stöße, schnelle Drehungen und tiefes Knien kritisch. Kräftigung, Radfahren und Gehen sind meist ausdrücklich erwünscht. Die Grenzen hängen stark vom Zeitpunkt der OP ab.",
-    tests=T(("Knie TEP", True), ("kniegelenksersatz links", True), ("knie prothese seit 2 jahren", True), ("künstliches knie", False), ("Hüft-TEP", False), ("knie op", True)),
+    tests=T(("Knie TEP", True), ("kniegelenksersatz links", True), ("knie prothese seit 2 jahren", True), ("künstliches knie", True), ("künstliches Kniegelenk links", True), ("Hüft-TEP", False), ("knie op", True)),
     antworten={"typisch": {"zeit": "ueber-1j", "beugung": "gut", "schmerz": "nein"},
                "mild": {"zeit": "ueber-1j", "beugung": "gut", "schmerz": "nein"},
                "frisch": {"zeit": "6w-3m", "belastung": "voll", "beugung": "mittel", "schmerz": "leicht"},
@@ -312,7 +312,7 @@ KNIE_SONSTIGES = C(
     "knie-sonstiges", "Knieschmerzen (allgemein)", "Knie (allgemein)", "zustand", ["knie"], seiten=True,
     phrasen=["knieschmerzen", "knieprobleme", "knie schmerzen", "knie tut weh", "innenbandriss", "aussenbandriss", "innenband", "aussenband", "seitenband",
              "aussenband knie", "knie aussenband", "aussenbandriss knie", "aussenband am knie", "aussenbandriss am knie", "innenband am knie",
-             "baker zyste", "bakerzyste", "kniegelenkserguss", "kniereizung", "knie verstaucht", "knie verdreht", "knie angeschlagen"],
+             "baker zyste", "bakerzyste", "kniegelenkserguss", "kniereizung", "knie verstaucht", "knie verdreht", "knie umgeknickt", "knie angeschlagen"],
     umgang=["knie ziept", "knie zwickt", "knie macht probleme", "knie schmerzt", "knie schwillt an"],
     nicht=["knie-arthrose", "kreuzbandriss", "meniskus", "sprunggelenk-bandverletzung"],
     fragen=[
