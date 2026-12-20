@@ -36,9 +36,10 @@ def _int(v, minimum, maximum):
 class Api:
     """`modus`: "ingress" (Header vom Supervisor-Gateway) oder "geraet" (Bearer-Schlüssel, Variante B)."""
 
-    def __init__(self, speicher, konfig=None, version="0.0.0-dev", content_dir=None, uhr=None):
+    def __init__(self, speicher, konfig=None, version="0.0.0-dev", content_dir=None, uhr=None, sicherungen=None):
         import time
         self.speicher = speicher
+        self.sicherungen = sicherungen  # fitsync.sicherung.Sicherungen oder None
         self.konfig = konfig or Konfig()
         self.version = version
         self.content_dir = content_dir
@@ -95,7 +96,8 @@ class Api:
             return self._whoami(modus, headers, client_ip)
         bekannt = {"/api/v1/devices": "POST", "/api/v1/sync": "POST", "/api/v1/content/manifest": "GET",
                    "/api/v1/content/file": "GET", "/api/v1/export": "GET", "/api/v1/import": "POST",
-                   "/api/v1/device-keys": ("GET", "POST")}
+                   "/api/v1/device-keys": ("GET", "POST"), "/api/v1/backups": ("GET", "POST"),
+                   "/api/v1/backups/restore": "POST"}
         ist_schluessel_pfad = pfad.startswith("/api/v1/device-keys/")
         if pfad not in bekannt and not ist_schluessel_pfad:
             return fehler(404, "unbekannt", "unbekannter Endpunkt")
@@ -105,7 +107,8 @@ class Api:
         p, f = self._prinzipal(modus, headers, client_ip)
         if f:
             return f
-        nur_besitzer = ist_schluessel_pfad or pfad in ("/api/v1/export", "/api/v1/import", "/api/v1/device-keys")
+        nur_besitzer = ist_schluessel_pfad or pfad in ("/api/v1/export", "/api/v1/import", "/api/v1/device-keys",
+                                              "/api/v1/backups", "/api/v1/backups/restore")
         if nur_besitzer and (p.art != "ingress" or p.nur_lesen):
             return fehler(403, "nur_ingress", "Nur für den Besitzer über Home-Assistant")
         lim = self._limit(p)
@@ -125,6 +128,8 @@ class Api:
             return self._import(p, lese_body)
         if pfad == "/api/v1/device-keys":
             return self._schluessel(methode, lese_body)
+        if pfad in ("/api/v1/backups", "/api/v1/backups/restore"):
+            return self._backups(pfad, methode, lese_body)
         return self._schluessel_loeschen(pfad)
 
     # ---- Endpunkte ---------------------------------------------------------------------------------------------------
@@ -242,6 +247,17 @@ class Api:
         daten = self._lese_json(lese_body, MAX_IMPORT_BODY)
         angewendet, abgelehnt = self.speicher.importiere(daten)
         return Antwort(200, {"applied": angewendet, "rejected": abgelehnt[:200], "rejected_count": len(abgelehnt)})
+
+    def _backups(self, pfad, methode, lese_body):
+        if self.sicherungen is None:
+            return fehler(404, "nicht_aktiv", "Sicherungen sind nicht eingerichtet")
+        if pfad.endswith("/restore"):
+            b = self._lese_json(lese_body, 4096)
+            name = b.get("name") if isinstance(b, dict) else None
+            return Antwort(200, {"ok": True, "epoch": self.sicherungen.stelle_wieder_her(name)})
+        if methode == "POST":
+            return Antwort(201, {"name": self.sicherungen.erstelle("manuell")})
+        return Antwort(200, {"sicherungen": self.sicherungen.liste()})
 
     def _schluessel(self, methode, lese_body):
         if methode == "GET":

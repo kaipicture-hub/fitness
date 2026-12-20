@@ -38,6 +38,7 @@ android/app/src/main/assets/web/*
 android/app/src/main/assets/content/*
 addon/static/*
 addon/content/*
+addon/tables.json
 !.gitkeep
 .gradle/
 .idea/

@@ -193,8 +193,32 @@ def make_server(host="0.0.0.0", port=8099, static_dir=None, require_ingress=True
     return http.server.ThreadingHTTPServer((host, port), h)
 
 
+def starte_dienste(env, speicher, daten_dir, optionen, hintergrund=True):
+    """Migration v0.3 (einmalig), tägliche Sicherungen, optionale HA-Sensoren. Gibt `Sicherungen` zurück."""
+    from fitsync import migration, sensoren
+    from fitsync.sicherung import Sicherungen
+    sicherungen = Sicherungen(os.path.join(daten_dir, "backups"), speicher)
+    alt = env.get("FITNESS_ALT_DB", os.path.join(daten_dir, "fitness.db"))
+    if os.path.isfile(alt) and not speicher.meta_lesen(migration.MARKER):
+        try:
+            b = migration.migriere(alt, speicher, sicherungen, optionen, os.path.join(daten_dir, "migration_v03_protokoll.json"),
+                                   kopie_alt=os.path.join(daten_dir, "fitness_v03.db"))
+            print("Migration v0.3 -> v1:", b.get("status"), flush=True)
+        except migration.MigrationFehler as e:  # nie abstürzen: das Add-on startet leer weiter, die alte DB bleibt unberührt
+            print("Migration v0.3 abgebrochen, nichts verändert:", e, flush=True)
+    if not hintergrund:
+        return sicherungen
+    sicherungen.starte_thread()
+    token = env.get("SUPERVISOR_TOKEN")
+    if optionen.get("ha_sensoren") is True and token:
+        sensoren.starte_thread(speicher, token)
+    return sicherungen
+
+
 def main():
+    from fitsync.zugriff import lese_optionen
     env = os.environ
+    optionen = lese_optionen(env)
     port = int(env.get("FITNESS_PORT", "8099"))
     require = env.get("FITNESS_REQUIRE_INGRESS", "1") != "0"
     if not require and env.get("FITNESS_DEV") != "1":
@@ -203,10 +227,12 @@ def main():
     konfig.vertraue_headern = not require
     db = env.get("FITNESS_DB", "/data/fitness_v1.db")
     api = baue_api(db, konfig, env.get("FITNESS_CONTENT_DIR", os.path.join(HIER, "content")))
+    api.sicherungen = starte_dienste(env, api.speicher, os.path.dirname(os.path.abspath(db)), optionen)
     srv = make_server(env.get("FITNESS_HOST", "0.0.0.0"), port, env.get("FITNESS_STATIC", STATIC_DEFAULT), require, api)
     print(f"Fitness-Add-on {SERVER_VERSION} lauscht auf :{srv.server_address[1]} (Ingress-Pflicht: {require}, "
           f"Besitzer konfiguriert: {bool(konfig.besitzer)})", flush=True)
-    dport = int(env.get("FITNESS_DEVICE_PORT", "0") or 0)
+    # Direktzugang (Variante B): nur wenn Option `direktzugang` an ist (und der Port in HA veröffentlicht wird) oder FITNESS_DEVICE_PORT gesetzt
+    dport = int(env.get("FITNESS_DEVICE_PORT", "0") or 0) or (8100 if optionen.get("direktzugang") is True else 0)
     if dport:
         dsrv = make_server(env.get("FITNESS_HOST", "0.0.0.0"), dport, require_ingress=False, api=api, modus="geraet")
         threading.Thread(target=dsrv.serve_forever, daemon=True).start()

@@ -1,7 +1,7 @@
-# Vorlage für kaipicture-hub/ha-addons/fitness/config.yaml (WP12/WP13: CI setzt `version` und kopiert diese Datei).
+# Vorlage für kaipicture-hub/ha-addons/fitness/config.yaml (WP12: Version 1.0.0; WP13: CI setzt `version` je Release und kopiert diese Datei).
 # Hier nicht als config.yaml, damit das Repo nicht versehentlich als HA-Add-on-Repository erkannt wird.
 name: Fitness
-version: "0.0.0-dev"
+version: "1.0.0"
 slug: fitness
 description: Privater Trainings- und Fasten-Tracker (Sync-Sammelstelle, nur für Admins)
 url: https://github.com/kaipicture-hub/fitness
@@ -24,7 +24,9 @@ backup: cold
 backup_exclude:
   - "*.marke"
   - "*.marke.tmp"
-# Optionaler direkter Port (Sync-Variante B), standardmäßig aus (null = nicht veröffentlicht)
+# Nur für die optionalen HA-Sensoren (Option `ha_sensoren`, Standard aus): Zugriff auf die Core-API des Supervisors
+homeassistant_api: true
+# Optionaler direkter Port (Sync-Variante B), standardmäßig aus (null = nicht veröffentlicht). Zusätzlich Option `direktzugang` nötig.
 ports:
   8100/tcp: null
 ports_description:
@@ -32,11 +34,17 @@ ports_description:
 options:
   besitzer: []
   ha_sensoren: false
+  direktzugang: false
+  # Nur für die einmalige Übernahme aus v0.3 (danach ohne Wirkung):
+  erlaubte_nutzer_ids: []
   adf_startdatum: ""
   adf_startet_mit: fasttag
 schema:
   besitzer:
     - str
   ha_sensoren: bool
+  direktzugang: bool
+  erlaubte_nutzer_ids:
+    - str
   adf_startdatum: str?
   adf_startet_mit: list(fasttag|esstag)

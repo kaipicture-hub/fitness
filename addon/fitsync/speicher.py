@@ -12,6 +12,7 @@ import secrets
 import sqlite3
 import threading
 import time
+import urllib.parse
 
 from .hlc import MAX_ZUKUNFT_MS, ServerUhr, hlc_ms, ist_hlc
 from .jsonutil import kanonisch_ge
@@ -193,6 +194,59 @@ class Zeilenspeicher:
     def _setze_meta(self, k, v):
         self._db.execute("INSERT INTO meta(k,v) VALUES(?,?) ON CONFLICT(k) DO UPDATE SET v=excluded.v", (k, v))
 
+    def meta_lesen(self, k):
+        with self._lock:
+            return self._meta(k)
+
+    def meta_setzen(self, k, v):
+        with self._lock:
+            self._setze_meta(k, str(v))
+
+    # ---- Sicherung / Wiederherstellung (WP12) --------------------------------------------------------------------
+    def sichere_nach(self, ziel):
+        """Konsistente Momentaufnahme über die SQLite-Backup-API (unter Sperre, WAL-sicher) in die neue Datei `ziel`."""
+        tmp = ziel + ".tmp"
+        with self._lock:
+            kopie = sqlite3.connect(tmp)
+            try:
+                self._db.backup(kopie)
+            finally:
+                kopie.close()
+        os.replace(tmp, ziel)
+        return ziel
+
+    def stelle_wieder_her(self, quelle):
+        """Ersetzt den gesamten Inhalt durch die Sicherung `quelle` und wählt IMMER eine neue Epoche (abnahme_WP7 F1):
+        Clients bekommen `reset` und senden ihre Zeilen erneut. Die Sicherung wird vorher geprüft; bei Fehler bleibt alles
+        unverändert (Backup-API arbeitet transaktional im Ziel)."""
+        q = sqlite3.connect("file:%s?mode=ro" % urllib.parse.quote(quelle), uri=True)
+        try:
+            if q.execute("PRAGMA integrity_check").fetchone()[0] != "ok":
+                raise Abgelehnt(400, "sicherung_defekt", "Sicherung ist beschädigt")
+            tabellen = {r[0] for r in q.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+            if not {"rows", "meta"} <= tabellen:
+                raise Abgelehnt(400, "sicherung_form", "Datei ist keine Sicherung dieses Add-ons")
+            with self._lock:
+                q.backup(self._db)
+                self._db.executescript(
+                    """
+                    CREATE TABLE IF NOT EXISTS rows (
+                      tbl TEXT NOT NULL, id TEXT NOT NULL, data TEXT NOT NULL, hlc TEXT NOT NULL,
+                      v INTEGER NOT NULL, seq INTEGER NOT NULL, PRIMARY KEY (tbl, id));
+                    CREATE INDEX IF NOT EXISTS rows_seq ON rows(seq);
+                    CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT NOT NULL);
+                    CREATE TABLE IF NOT EXISTS geraeteschluessel (
+                      id TEXT PRIMARY KEY, name TEXT NOT NULL, hash TEXT NOT NULL, geraet_id TEXT,
+                      erstellt INTEGER NOT NULL, zuletzt INTEGER, widerrufen INTEGER);
+                    """
+                )
+                hoechste = self._db.execute("SELECT MAX(seq) FROM rows").fetchone()[0] or 0
+                self._setze_meta("seq", str(max(hoechste, int(self._meta("seq") or 0))))
+                self._setze_meta("epoch", secrets.token_hex(8))
+                self._marke_aktualisieren(erzwingen=True)
+        finally:
+            q.close()
+
     @property
     def epoch(self):
         return self._meta("epoch")
@@ -246,6 +300,11 @@ class Zeilenspeicher:
     def alle_zeilen(self):
         with self._lock:
             return [self._hole(t, i) for t, i in self._db.execute("SELECT tbl,id FROM rows ORDER BY tbl,id").fetchall()]
+
+    def daten_von(self, tbl):
+        """Nur die Datenfelder aller Zeilen einer Tabelle (Soft-gelöschte inklusive, `geloescht` steht in den Daten)."""
+        with self._lock:
+            return [json.loads(r[0]) for r in self._db.execute("SELECT data FROM rows WHERE tbl=?", (tbl,)).fetchall()]
 
     # ---- Geräte ------------------------------------------------------------------------------------------------
     def geraet_bekannt(self, geraet_id):

@@ -1,0 +1,9500 @@
+{
+"content_version": "2026.12.09-1",
+"equipment": {
+"45 bank": "hyperextension-bank",
+"ab crunch machine": "bauchmaschine",
+"ab roller": "ab-roller",
+"ab roller bauchroller": "ab-roller",
+"ab wheel": "ab-roller",
+"abduktoren maschine": "abduktoren-maschine",
+"adduktoren maschine": "adduktoren-maschine",
+"air bike": "air-bike",
+"air bike luftwiderstand": "air-bike",
+"arm bike": "armergometer",
+"armkurbel": "armergometer",
+"armkurbel ergometer": "armergometer",
+"assault bike": "air-bike",
+"assist maschine": "klimmzug-assist-maschine",
+"assisted pull up machine": "klimmzug-assist-maschine",
+"back extension machine": "rueckenstrecker-maschine",
+"balance pad": "balancekissen",
+"balancekissen": "balancekissen",
+"balancekissen wackelbrett": "balancekissen",
+"band loop": "band-loop",
+"band tube": "band-tube",
+"bank": "hantelbank",
+"barbell": "langhantel",
+"barren": "dip-station",
+"battle rope": "battle-ropes",
+"battle ropes": "battle-ropes",
+"bauchmaschine": "bauchmaschine",
+"bauchrad": "ab-roller",
+"beinbeuger liegend": "beinbeuger-liegend-maschine",
+"beinbeuger maschine liegend": "beinbeuger-liegend-maschine",
+"beinbeuger maschine sitzend": "beinbeuger-sitzend-maschine",
+"beinbeuger maschine stehend": "beinbeuger-stehend-maschine",
+"beinbeuger sitzend": "beinbeuger-sitzend-maschine",
+"beinbeuger stehend": "beinbeuger-stehend-maschine",
+"beinpresse": "beinpresse",
+"beinpresse horizontal sitzend": "beinpresse-horizontal",
+"beinstrecker": "beinstrecker-maschine",
+"beinstrecker maschine": "beinstrecker-maschine",
+"biceps curl machine": "bizeps-maschine",
+"bike": "fahrrad",
+"bizepscurl maschine": "bizeps-maschine",
+"bizepsmaschine": "bizeps-maschine",
+"blackroll": "foam-roller",
+"bodyweight": "koerpergewicht",
+"booty band": "miniband",
+"box": "step-box",
+"boxsack": "boxsack",
+"brustpresse": "brustpresse-maschine",
+"brustpresse iso": "brustpresse-iso-maschine",
+"brustpresse iso lateral scheibenbeladen": "brustpresse-iso-maschine",
+"brustpresse maschine": "brustpresse-maschine",
+"butterfly": "butterfly-maschine",
+"butterfly maschine pec deck": "butterfly-maschine",
+"cable": "kabelzug",
+"chair": "stuhl",
+"chest press machine": "brustpresse-maschine",
+"chest supported t bar row machine": "t-bar-brustauflage-maschine",
+"crosstrainer": "crosstrainer",
+"decline bench": "negativbank",
+"dip bars": "dip-station",
+"dip maschine": "dip-maschine",
+"dip maschine sitzend": "dip-maschine",
+"dip station": "dip-station",
+"dip station barren": "dip-station",
+"door": "tuer",
+"door anchor": "tueranker",
+"dumbbells": "kurzhanteln",
+"echo bike": "air-bike",
+"elliptical": "crosstrainer",
+"ergometer": "ergometer",
+"exercise bike": "ergometer",
+"ez bar": "sz-stange",
+"fahrrad": "fahrrad",
+"fahrradergometer heimtrainer": "ergometer",
+"faszienrolle": "foam-roller",
+"fitnessband mit griffen": "band-tube",
+"flachbank": "hantelbank",
+"flat bench": "hantelbank",
+"foam roller": "foam-roller",
+"fussfixierung": "fussfixierung",
+"fussfixierung sofa partner bandose": "fussfixierung",
+"fusshalter": "fussfixierung",
+"gewichtsscheibe": "hantelscheibe",
+"gewichtsweste": "gewichtsweste",
+"gewichtsweste rucksack mit gewicht": "gewichtsweste",
+"ghd": "ghd",
+"gleitscheiben": "sliders",
+"gliding discs": "sliders",
+"glute drive": "glute-drive-maschine",
+"glute ham bank ghd": "ghd",
+"glute ham developer": "ghd",
+"glute kickback machine": "kickback-maschine",
+"glute kickback maschine": "kickback-maschine",
+"gravitron": "klimmzug-assist-maschine",
+"gripper": "handtrainer",
+"gymnastic rings": "ringe",
+"gymnastikball": "gymnastikball",
+"hack squat machine": "hackenschmidt-maschine",
+"hackenschmidt": "hackenschmidt-maschine",
+"hackenschmidt maschine": "hackenschmidt-maschine",
+"hallenbad": "schwimmbad",
+"hammer strength": "brustpresse-iso-maschine",
+"hammer strength row": "ruder-iso-maschine",
+"hand grip": "handtrainer",
+"handtrainer": "handtrainer",
+"handtrainer gripper": "handtrainer",
+"handtuch": "handtuch",
+"hantelbank flach": "hantelbank",
+"hanteln": "kurzhanteln",
+"hantelscheibe": "hantelscheibe",
+"hantelstander": "rack",
+"heavy bag": "boxsack",
+"heimtrainer": "ergometer",
+"hex bar": "trap-bar",
+"hip abduction machine": "abduktoren-maschine",
+"hip adduction machine": "adduktoren-maschine",
+"hip thrust machine": "glute-drive-maschine",
+"hip thrust maschine": "glute-drive-maschine",
+"hip thrust maschine glute drive": "glute-drive-maschine",
+"home gym station": "kabelstation-latzug",
+"hyperextension bank": "hyperextension-bank",
+"hyperextension bank 45": "hyperextension-bank",
+"igelball": "massageball",
+"incline bench": "schraegbank",
+"iso lateral chest press": "brustpresse-iso-maschine",
+"iso lateral pulldown": "latzug-iso-maschine",
+"iso lateral row": "ruder-iso-maschine",
+"jump rope": "springseil",
+"kabelstation": "kabelstation-latzug",
+"kabelstation mit latzug heimgerat": "kabelstation-latzug",
+"kabelturm": "kabelzug",
+"kabelturm mit latzug": "kabelstation-latzug",
+"kabelzug": "kabelzug",
+"kb": "kettlebell",
+"kettlebell": "kettlebell",
+"kh": "kurzhanteln",
+"kickback maschine": "kickback-maschine",
+"kissen": "kniepolster",
+"klimmzug dip assist maschine": "klimmzug-assist-maschine",
+"klimmzugstange": "klimmzugstange",
+"knee pad": "kniepolster",
+"kniepolster": "kniepolster",
+"kniepolster kissen": "kniepolster",
+"korpergewicht": "koerpergewicht",
+"korpergewicht ohne gerate": "koerpergewicht",
+"kugelhantel": "kettlebell",
+"kurzhanteln": "kurzhanteln",
+"lacrosse ball": "massageball",
+"landmine": "landmine",
+"landmine halterung": "landmine",
+"langhantel": "langhantel",
+"lat pulldown machine": "latzug-maschine",
+"lateral raise machine": "seitheben-maschine",
+"latzug": "latzug-maschine",
+"latzug iso": "latzug-iso-maschine",
+"latzug iso lateral scheibenbeladen": "latzug-iso-maschine",
+"latzug maschine": "latzug-maschine",
+"laufband": "laufband",
+"leg extension machine": "beinstrecker-maschine",
+"leg press": "beinpresse",
+"lh": "langhantel",
+"liegeergometer": "liegeergometer",
+"liegestutzgriffe": "liegestuetzgriffe",
+"loop band": "band-loop",
+"lying leg curl machine": "beinbeuger-liegend-maschine",
+"massageball": "massageball",
+"massageball lacrosse ball": "massageball",
+"mat": "matte",
+"matte": "matte",
+"medicine ball": "medizinball",
+"medizinball": "medizinball",
+"medizinball slam ball": "medizinball",
+"mini band": "miniband",
+"mini barren": "paralletten",
+"mini stepper": "stepper",
+"miniband": "miniband",
+"mp": "multipresse",
+"multipresse": "multipresse",
+"multipresse smith machine": "multipresse",
+"negativbank": "negativbank",
+"nordic walking stocke": "nordic-walking-stoecke",
+"ohne gerate": "koerpergewicht",
+"paralletten": "paralletten",
+"parallettes": "paralletten",
+"partner": "fussfixierung",
+"pec deck": "butterfly-maschine",
+"pendel kniebeuge": "pendel-kniebeuge-maschine",
+"pendel kniebeuge maschine": "pendel-kniebeuge-maschine",
+"pendulum squat": "pendel-kniebeuge-maschine",
+"pezziball": "gymnastikball",
+"plate": "hantelscheibe",
+"plyobox": "step-box",
+"pool": "schwimmbad",
+"power rack": "rack",
+"power rack hantelablage": "rack",
+"power rack mit klimmzugstange": "rack-mit-klimmzugstange",
+"power rack mit pull up bar": "rack-mit-klimmzugstange",
+"powerband": "band-loop",
+"preacher bench": "scott-bank",
+"prowler": "schlitten",
+"pull up bar": "klimmzugstange",
+"push up bars": "liegestuetzgriffe",
+"push up handles": "liegestuetzgriffe",
+"rack": "rack",
+"rack stange": "rack-mit-klimmzugstange",
+"rad": "fahrrad",
+"reckstange": "klimmzugstange",
+"recumbent bike": "liegeergometer",
+"ringe": "ringe",
+"roman chair": "hyperextension-bank",
+"rotary torso": "rotationsmaschine",
+"rotationsmaschine": "rotationsmaschine",
+"rotationsmaschine rumpfdrehung": "rotationsmaschine",
+"rower": "rudergeraet",
+"rowing machine": "rudergeraet",
+"ruckenstrecker": "rueckenstrecker-maschine",
+"ruckenstrecker maschine": "rueckenstrecker-maschine",
+"rucksack": "gewichtsweste",
+"rudergerat": "rudergeraet",
+"rudermaschine": "ruder-maschine-sitzend",
+"rudermaschine brustauflage": "ruder-maschine-sitzend",
+"rudermaschine iso lateral scheibenbeladen": "ruder-iso-maschine",
+"rudern iso": "ruder-iso-maschine",
+"sandsack": "boxsack",
+"schlingentrainer": "trx",
+"schlingentrainer trx": "trx",
+"schlitten": "schlitten",
+"schragbank": "schraegbank",
+"schragbank verstellbar": "schraegbank",
+"schreibtisch": "tisch",
+"schulterpresse": "schulterpresse-maschine",
+"schulterpresse maschine": "schulterpresse-maschine",
+"schwimmbad": "schwimmbad",
+"scottbank": "scott-bank",
+"scottbank preacher": "scott-bank",
+"seal row bank": "seal-row-bank",
+"seal row bank erhohte flachbank": "seal-row-bank",
+"seal row bench": "seal-row-bank",
+"seated calf machine": "wadenmaschine-sitzend",
+"seated dip machine": "dip-maschine",
+"seated leg curl machine": "beinbeuger-sitzend-maschine",
+"seated leg press": "beinpresse-horizontal",
+"seated row machine": "ruder-maschine-sitzend",
+"seil": "springseil",
+"seilzug": "kabelzug",
+"seitheben maschine": "seitheben-maschine",
+"sessel": "stuhl",
+"shoulder press machine": "schulterpresse-maschine",
+"sitz beinpresse": "beinpresse-horizontal",
+"ski ergometer": "ski-ergometer",
+"skierg": "ski-ergometer",
+"slam ball": "medizinball",
+"sled": "schlitten",
+"sliders": "sliders",
+"sliders gleitscheiben": "sliders",
+"smith machine": "multipresse",
+"sofa": "fussfixierung",
+"spinning bike": "ergometer",
+"springseil": "springseil",
+"squat rack": "rack",
+"stabiler stuhl": "stuhl",
+"stabiler tisch": "tisch",
+"stair climber": "stepper",
+"stairs": "treppe",
+"standing calf machine": "wadenmaschine-stehend",
+"standing leg curl machine": "beinbeuger-stehend-maschine",
+"stange": "langhantel",
+"step box": "step-box",
+"step box plyo box": "step-box",
+"stepper": "stepper",
+"stepper box": "step-box",
+"stepper treppensteiger": "stepper",
+"stufe": "treppe",
+"stuhl": "stuhl",
+"superband": "band-loop",
+"suspension trainer": "trx",
+"swiss ball": "gymnastikball",
+"sz": "sz-stange",
+"sz stange": "sz-stange",
+"t bar": "t-bar",
+"t bar brustauflage": "t-bar-brustauflage-maschine",
+"t bar row": "t-bar",
+"t bar rudergerat": "t-bar",
+"t bar rudermaschine mit brustauflage": "t-bar-brustauflage-maschine",
+"table": "tisch",
+"tisch": "tisch",
+"towel": "handtuch",
+"trainingsmatte": "matte",
+"trainingsschlitten sled": "schlitten",
+"trap bar": "trap-bar",
+"trap bar hex stange": "trap-bar",
+"treadmill": "laufband",
+"treppe": "treppe",
+"treppe stufe": "treppe",
+"triceps machine": "trizeps-maschine",
+"trizeps maschine": "trizeps-maschine",
+"trizepsmaschine": "trizeps-maschine",
+"trx": "trx",
+"tube": "band-tube",
+"tur": "tuer",
+"tur turrahmen": "tuer",
+"turanker": "tueranker",
+"turanker fur bander": "tueranker",
+"turnringe": "ringe",
+"turrahmen": "tuer",
+"ube": "armergometer",
+"unterarmroller": "unterarmroller",
+"unterarmroller wrist roller": "unterarmroller",
+"verstellbare bank": "schraegbank",
+"wackelbrett": "balancekissen",
+"wadenmaschine sitzend": "wadenmaschine-sitzend",
+"wadenmaschine stehend": "wadenmaschine-stehend",
+"walking poles": "nordic-walking-stoecke",
+"walking stocke": "nordic-walking-stoecke",
+"wall": "wand",
+"wand": "wand",
+"weight vest": "gewichtsweste",
+"widerstandsband loop powerband": "band-loop",
+"widerstandsband mit griffen tube": "band-tube",
+"wrist roller": "unterarmroller",
+"yogamatte": "matte"
+},
+"kuratiert": {
+"Ausfallschritte": "ausfallschritt",
+"Band Pull-Apart": "band-pull-apart",
+"Bank-Dips (Trizeps-Dips an der Bank)": "dips-bank",
+"Bauchroller kniend (Ab Wheel Rollout)": null,
+"Beckenheben (Glute Bridge)": "glute-bridge",
+"Beinbeuger liegend (Maschine)": "beinbeuger-liegend",
+"Beinpresse (begrenzter Bewegungsumfang)": "beinpresse",
+"Bird Dog (Vierfüßlerstand diagonal)": "bird-dog",
+"Bizeps-Curl mit Kurzhanteln": "kh-curl",
+"Brustpresse (Maschine)": "brustpresse-maschine",
+"Crosstrainer (Ellipsentrainer)": "crosstrainer",
+"Crunch": "crunch",
+"Dead Bug (Toter Käfer)": "dead-bug",
+"Einarmiges Kurzhantelrudern": "kh-rudern-einarmig",
+"Face Pull (Kabelzug oder Band)": "face-pull",
+"Fahrradergometer / Heimtrainer": "ergometer",
+"Hammer-Curl": "hammercurl",
+"Hip Thrust (Kurzhantel/Langhantel, Schultern auf Bank)": "hip-thrust",
+"Hüftabduktion an der Maschine": "abduktoren-maschine",
+"Kabelzug-Crossover (Fliegende am Kabel)": "kabel-crossover",
+"Klimmzug (assistiert: Maschine oder Band)": "klimmzug-assist-maschine",
+"Kniebeuge zur Bank (Box Squat, hohe Bank)": null,
+"Kurzhantel-Bankdrücken": "kh-bankdruecken",
+"Kurzhantel-Schrägbankdrücken": "kh-schraegbankdruecken",
+"Kurzhantel-Schulterdrücken sitzend": "kh-schulterdruecken",
+"Latzug eng (V-Griff)": "latzug-eng",
+"Liegestütz": "liegestuetz",
+"Pallof Press (Anti-Rotation)": "pallof-press",
+"Reverse Crunch (Beckenheben liegend)": "crunch-reverse",
+"Reverse Fly auf der Schrägbank": "kh-reverse-fly-schraegbank",
+"Rudern sitzend am Kabelzug": "kabel-rudern-sitzend",
+"Rumänisches Kreuzheben mit Kurzhanteln": "kh-rdl",
+"Rückenstrecken (Hyperextension)": "hyperextension",
+"Seitheben mit Kurzhanteln": "kh-seitheben",
+"Seitliches Gehen mit Mini-Band (Monster Walk)": "miniband-seitgehen",
+"Seitstütz (Side Plank)": "seitstuetz",
+"Superman (Rückenstrecken am Boden)": "superman",
+"Tiefe Kniebeuge mit Langhantel": "lh-kniebeuge",
+"Trizepsdrücken am Kabelzug (Seil)": "kabel-trizeps-seil",
+"Trizepsstrecken über Kopf mit Kurzhantel": "kh-trizeps-ueberkopf",
+"Umgekehrtes Rudern (Inverted Row / Tischrudern)": "umgekehrtes-rudern",
+"Unterarmstütz (Plank)": "plank",
+"Zügiges Gehen auf dem Laufband (leichte Steigung)": "laufband-steigung"
+},
+"muskeln": {
+"adduktoren": "adduktoren",
+"adduktoren innenschenkel": "adduktoren",
+"beckenboden": "beckenboden",
+"beinbeuger": "beinbeuger",
+"bizeps": "bizeps",
+"breiter ruckenmuskel latissimus": "latissimus",
+"brust": "brust",
+"fussmuskeln": "fussmuskeln",
+"gerader bauch": "bauch-gerade",
+"gerader bauchmuskel": "bauch-gerade",
+"gesass": "gesaess",
+"halsbeuger": "halsbeuger",
+"hintere schulter": "schulter-hinten",
+"huftbeuger": "hueftbeuger",
+"huftrotatoren": "hueftrotatoren",
+"latissimus": "latissimus",
+"nacken": "nacken-trapez",
+"nacken oberer trapez": "nacken-trapez",
+"oberer rucken": "oberer-ruecken",
+"oberschenkel vorne quadrizeps": "quadrizeps",
+"quadrizeps": "quadrizeps",
+"querer bauch": "bauch-tief",
+"querer bauchmuskel": "bauch-tief",
+"rotatoren aussen": "rotatorenmanschette-aussen",
+"rotatoren innen": "rotatorenmanschette-innen",
+"rotatorenmanschette aussen": "rotatorenmanschette-aussen",
+"rotatorenmanschette innen": "rotatorenmanschette-innen",
+"sagemuskel": "saegemuskel",
+"schienbein": "schienbein",
+"schienbeinmuskel": "schienbein",
+"seitl bauch": "bauch-seitlich",
+"seitl gesass": "gesaess-seite",
+"seitl schulter": "schulter-seite",
+"seitliche bauchmuskeln": "bauch-seitlich",
+"seitliche schulter": "schulter-seite",
+"seitliches gesass abduktoren": "gesaess-seite",
+"trizeps": "trizeps",
+"unterarme": "unterarme",
+"unterer rucken": "unterer-ruecken",
+"vordere schulter": "schulter-vorne",
+"waden": "waden",
+"wadenbein": "wadenbeinmuskeln",
+"wadenbeinmuskeln": "wadenbeinmuskeln",
+"zwerchfell": "zwerchfell"
+},
+"uebungen": [
+{
+"al": [
+"Liegestütze",
+"Push-up",
+"Push-ups",
+"Pushup"
+],
+"en": "Push-Up",
+"id": "liegestuetz",
+"n": "Liegestütz",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": 1551
+},
+{
+"al": [
+"Wand-Liegestütz",
+"Wall Push-up"
+],
+"en": "Wall Push-Up",
+"id": "liegestuetz-wand",
+"n": "Liegestütz (Wand)",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": 713
+},
+{
+"al": [
+"Erhöhter Liegestütz",
+"Incline Push-up",
+"Schräger Liegestütz"
+],
+"en": "Incline Push-Up",
+"id": "liegestuetz-erhoeht",
+"n": "Liegestütz (erhöht)",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": 1111
+},
+{
+"al": [
+"Knie-Liegestütz",
+"Knee Push-up"
+],
+"en": "Knee Push-Up",
+"id": "liegestuetz-knie",
+"n": "Liegestütz (Knie)",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": 1218
+},
+{
+"al": [
+"Negativ-Liegestütz",
+"Exzentrischer Liegestütz"
+],
+"en": "Eccentric Push-Up",
+"id": "liegestuetz-negativ",
+"n": "Liegestütz (negativ)",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Decline Push-up",
+"Liegestütz mit erhöhten Füßen"
+],
+"en": "Decline Push-Up",
+"id": "liegestuetz-fuesse-erhoeht",
+"n": "Liegestütz (Füße erhöht)",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": 1112
+},
+{
+"al": [
+"Breiter Liegestütz",
+"Wide Push-up"
+],
+"en": "Wide Push-Up",
+"id": "liegestuetz-breit",
+"n": "Liegestütz (breit)",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": 1964
+},
+{
+"al": [
+"Enger Liegestütz",
+"Close-Grip Push-up"
+],
+"en": "Close-Grip Push-Up",
+"id": "liegestuetz-eng",
+"n": "Liegestütz (eng)",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": 1086
+},
+{
+"al": [
+"Liegestütz an Griffen",
+"Push-up Bars",
+"Liegestützgriffe"
+],
+"en": "Push-Up on Handles",
+"id": "liegestuetz-griffe",
+"n": "Liegestütz (Griffe)",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Deficit Push-up",
+"Defizit-Liegestütz"
+],
+"en": "Deficit Push-Up",
+"id": "liegestuetz-defizit",
+"n": "Liegestütz (Defizit)",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Banded Push-up",
+"Liegestütz mit Widerstandsband"
+],
+"en": "Banded Push-Up",
+"id": "liegestuetz-band",
+"n": "Liegestütz (Band)",
+"t": "wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Hindu Push-up",
+"Hindu Pushups"
+],
+"en": "Hindu Push-Up",
+"id": "liegestuetz-hindu",
+"n": "Hindu-Liegestütz",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Spiderman Push-up",
+"Spiderman-Liegestütze"
+],
+"en": "Spiderman Push-Up",
+"id": "liegestuetz-spiderman",
+"n": "Spiderman-Liegestütz",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Klatsch-Liegestütz",
+"Clap Push-up",
+"Plyo-Liegestütz",
+"Explosiver Liegestütz mit Klatschen"
+],
+"en": "Clap Push-Up",
+"id": "liegestuetz-klatsch",
+"n": "Liegestütz (Klatschen)",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": 1554
+},
+{
+"al": [
+"Archer Push-up",
+"Bogenschützen-Liegestütz"
+],
+"en": "Archer Push-Up",
+"id": "liegestuetz-archer",
+"n": "Archer-Liegestütz",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Pseudo Planche Push-up",
+"PPPU"
+],
+"en": "Pseudo Planche Push-Up",
+"id": "liegestuetz-pseudo-planche",
+"n": "Pseudo-Planche-Liegestütz",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Einarmiger Liegestütz",
+"One-Arm Push-up"
+],
+"en": "One-Arm Push-Up",
+"id": "liegestuetz-einarmig",
+"n": "Liegestütz (einarmig)",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": 1293
+},
+{
+"al": [
+"Ring Push-up",
+"Ringliegestütz",
+"Liegestütz an Ringen"
+],
+"en": "Ring Push-Up",
+"id": "liegestuetz-ringe",
+"n": "Liegestütz (Ringe)",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"TRX Push-up",
+"Schlingentrainer-Liegestütz",
+"TRX-Liegestütz"
+],
+"en": "TRX Push-Up",
+"id": "trx-liegestuetz",
+"n": "Liegestütz (TRX)",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": 2764
+},
+{
+"al": [
+"TRX Chest Fly",
+"TRX Flys",
+"TRX-Fliegende"
+],
+"en": "TRX Chest Fly",
+"id": "trx-fliegende",
+"n": "Fliegende (TRX)",
+"t": "wdh",
+"typ": "kraft",
+"w": 2763
+},
+{
+"al": [
+"Ring Fly",
+"Ringfliegende",
+"Fliegende an Ringen"
+],
+"en": "Ring Fly",
+"id": "ringe-fliegende",
+"n": "Fliegende (Ringe)",
+"t": "wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"KH-Bankdrücken",
+"Dumbbell Press",
+"KH Bank",
+"Dumbbell Bench",
+"Kurzhantel-Bankdrücken"
+],
+"en": "Dumbbell Bench Press",
+"id": "kh-bankdruecken",
+"n": "Bankdrücken (Kurzhantel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 75
+},
+{
+"al": [
+"Neutralgriff-Bankdrücken",
+"Hammergriff-Bankdrücken",
+"Kurzhantel-Bankdrücken mit neutralem Griff"
+],
+"en": "Neutral-Grip Dumbbell Bench Press",
+"id": "kh-bankdruecken-neutral",
+"n": "Bankdrücken (Kurzhantel, neutraler Griff)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"KH-Schrägbank",
+"Incline Dumbbell Press",
+"Schrägbank KH",
+"Kurzhantel-Schrägbankdrücken",
+"Incline Press"
+],
+"en": "Incline Dumbbell Press",
+"id": "kh-schraegbankdruecken",
+"n": "Schrägbankdrücken (Kurzhantel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 537
+},
+{
+"al": [
+"Decline Dumbbell Press",
+"KH-Negativbankdrücken",
+"Kurzhantel-Negativbankdrücken"
+],
+"en": "Decline Dumbbell Bench Press",
+"id": "kh-negativ-bankdruecken",
+"n": "Negativbankdrücken (Kurzhantel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Floor Press",
+"KH-Bodendrücken",
+"Kurzhantel-Bodendrücken"
+],
+"en": "Dumbbell Floor Press",
+"id": "kh-bodendruecken",
+"n": "Bodendrücken (Kurzhantel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 1084
+},
+{
+"al": [
+"Squeeze Press",
+"Crush Press"
+],
+"en": "Dumbbell Hex Press",
+"id": "kh-hex-press",
+"n": "Hex Press (Kurzhantel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 1353
+},
+{
+"al": [
+"Flys",
+"Dumbbell Fly",
+"Flies",
+"KH-Fliegende"
+],
+"en": "Dumbbell Fly",
+"id": "kh-fliegende",
+"n": "Fliegende (Kurzhantel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 238
+},
+{
+"al": [
+"Schrägbank-Fliegende",
+"Incline Fly",
+"Kurzhantel-Fliegende auf der Schrägbank"
+],
+"en": "Incline Dumbbell Fly",
+"id": "kh-fliegende-schraeg",
+"n": "Fliegende (Kurzhantel, Schrägbank)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 308
+},
+{
+"al": [
+"Floor Fly",
+"Boden-Fliegende",
+"Kurzhantel-Fliegende am Boden"
+],
+"en": "Floor Dumbbell Fly",
+"id": "kh-fliegende-boden",
+"n": "Fliegende (Kurzhantel, Boden)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Überzüge",
+"Dumbbell Pullover",
+"Überzug KH",
+"Kurzhantel-Pullover"
+],
+"en": "Dumbbell Pullover",
+"id": "kh-pullover",
+"n": "Pullover (Kurzhantel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 161
+},
+{
+"al": [
+"Kettlebell Floor Press",
+"KB-Bodendrücken",
+"Einarmiges Kettlebell-Bodendrücken"
+],
+"en": "Single-Arm Kettlebell Floor Press",
+"id": "kb-bodendruecken",
+"n": "Bodendrücken (Kettlebell, einarmig)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Band Chest Press",
+"Brustpresse Band",
+"Brustdrücken mit Widerstandsband"
+],
+"en": "Resistance Band Chest Press",
+"id": "band-brustdruecken",
+"n": "Brustdrücken (Band)",
+"t": "wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Band Fly",
+"Band-Fliegende",
+"Fliegende mit Widerstandsband"
+],
+"en": "Resistance Band Chest Fly",
+"id": "band-fliegende",
+"n": "Fliegende (Band)",
+"t": "wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Bankdrücken",
+"Flachbankdrücken",
+"Bench Press",
+"Bankdruck",
+"LH-Bankdrücken"
+],
+"en": "Barbell Bench Press",
+"id": "lh-bankdruecken",
+"n": "Bankdrücken (Langhantel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 73
+},
+{
+"al": [
+"Paused Bench",
+"Pause Bench Press",
+"Bankdrücken mit Pause"
+],
+"en": "Paused Bench Press",
+"id": "lh-bankdruecken-pause",
+"n": "Bankdrücken (Langhantel, Pause)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 445
+},
+{
+"al": [
+"Schrägbankdrücken",
+"Incline Bench Press",
+"LH-Schrägbank",
+"Incline Press"
+],
+"en": "Incline Barbell Bench Press",
+"id": "lh-schraegbankdruecken",
+"n": "Schrägbankdrücken (Langhantel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 538
+},
+{
+"al": [
+"Decline Bench Press",
+"Negativ-Bankdrücken"
+],
+"en": "Decline Barbell Bench Press",
+"id": "lh-negativ-bankdruecken",
+"n": "Negativbankdrücken (Langhantel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 185
+},
+{
+"al": [
+"Barbell Floor Press",
+"LH-Bodendrücken",
+"Langhantel-Bodendrücken"
+],
+"en": "Barbell Floor Press",
+"id": "lh-bodendruecken",
+"n": "Bodendrücken (Langhantel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Smith Bench Press",
+"Bankdrücken Smith Machine",
+"Bankdrücken an der Multipresse"
+],
+"en": "Smith Machine Bench Press",
+"id": "mp-bankdruecken",
+"n": "Bankdrücken (Multipresse)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Smith Incline Press",
+"Schrägbank Multipresse",
+"Schrägbankdrücken an der Multipresse",
+"Incline Press"
+],
+"en": "Smith Machine Incline Press",
+"id": "mp-schraegbankdruecken",
+"n": "Schrägbankdrücken (Multipresse)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 539
+},
+{
+"al": [
+"Chest Press",
+"Brustpresse",
+"Brustdrücken Maschine"
+],
+"en": "Machine Chest Press",
+"id": "brustpresse-maschine",
+"n": "Brustpresse (Maschine)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 129
+},
+{
+"al": [
+"Incline Chest Press Machine",
+"Schräg-Brustpresse",
+"Incline Chest Press"
+],
+"en": "Incline Machine Chest Press",
+"id": "brustpresse-schraeg-maschine",
+"n": "Brustpresse (Maschine, schräg)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Hammer Strength Chest Press",
+"Iso-laterale Brustpresse",
+"Hammer Strength Brustpresse"
+],
+"en": "Iso-Lateral Chest Press (Plate-Loaded)",
+"id": "brustpresse-iso-lateral",
+"n": "Brustpresse (Maschine, iso-lateral)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Pec Deck",
+"Butterfly",
+"Flys Maschine"
+],
+"en": "Pec Deck Fly",
+"id": "butterfly-maschine",
+"n": "Butterfly (Maschine)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 135
+},
+{
+"al": [
+"Cable Crossover",
+"Kabelziehen",
+"Kabel-Fliegende",
+"Cable Fly"
+],
+"en": "Cable Crossover",
+"id": "kabel-crossover",
+"n": "Kabel-Crossover (oben nach unten)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 323
+},
+{
+"al": [
+"Low-to-High Cable Fly",
+"Kabel-Fliegende von unten",
+"Kabel-Fliegende von unten nach oben"
+],
+"en": "Low-to-High Cable Fly",
+"id": "kabel-fliegende-tief",
+"n": "Kabel-Fliegende (unten nach oben)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 1270
+},
+{
+"al": [
+"Single-Arm Cable Crossover",
+"Einarmige Kabel-Fliegende",
+"Einarmiger Kabel-Crossover"
+],
+"en": "Single-Arm Cable Crossover",
+"id": "kabel-crossover-einarmig",
+"n": "Kabel-Crossover (einarmig)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Cable Fly on Bench",
+"Kabel-Fliegende liegend",
+"Kabel-Fliegende auf der Flachbank"
+],
+"en": "Flat Bench Cable Fly",
+"id": "kabel-fliegende-bank",
+"n": "Fliegende (Kabel, Flachbank)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Standing Cable Press",
+"Kabel-Brustdrücken",
+"Kabel-Brustdrücken im Stehen"
+],
+"en": "Standing Cable Chest Press",
+"id": "kabel-brustdruecken",
+"n": "Brustdrücken (Kabel, stehend)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Incline Cable Press",
+"Kabel-Schrägbank",
+"Kabel-Schrägbankdrücken"
+],
+"en": "Incline Cable Press",
+"id": "kabel-schraegbankdruecken",
+"n": "Schrägbankdrücken (Kabel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Plate Squeeze Press",
+"Scheibe zusammendrücken"
+],
+"en": "Svend Press",
+"id": "svend-press",
+"n": "Svend Press (Hantelscheibe)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Landmine Chest Press",
+"Landmine Press beidarmig",
+"Landmine-Brustpresse beidarmig"
+],
+"en": "Two-Hand Landmine Chest Press",
+"id": "landmine-brustpresse",
+"n": "Brustpresse (Landmine)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Dips",
+"Barrendips",
+"Chest Dips",
+"Barrenstütz"
+],
+"en": "Chest Dips",
+"id": "dips-brust",
+"n": "Dips (Brust)",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": 194
+},
+{
+"al": [
+"Assisted Dips",
+"Dip-Assist"
+],
+"en": "Assisted Dips",
+"id": "dips-assistiert",
+"n": "Dips (assistiert, Maschine)",
+"t": "assistiert",
+"typ": "kraft",
+"w": 1372
+},
+{
+"al": [
+"Ring Dips",
+"Ringdips",
+"Ring-Dips"
+],
+"en": "Ring Dips",
+"id": "dips-ringe",
+"n": "Dips (Ringe)",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Medicine Ball Chest Pass",
+"Medizinball-Pass"
+],
+"en": "Medicine Ball Chest Pass",
+"id": "medizinball-brustpass",
+"n": "Brustpass (Medizinball)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Klimmzüge",
+"Pull-up",
+"Pull-ups",
+"Pullups",
+"Obergriff-Klimmzug"
+],
+"en": "Pull-Up",
+"id": "klimmzug",
+"n": "Klimmzug",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": 475
+},
+{
+"al": [
+"Breiter Klimmzug",
+"Wide-Grip Pull-up",
+"Klimmzug mit weitem Griff"
+],
+"en": "Wide-Grip Pull-Up",
+"id": "klimmzug-weit",
+"n": "Klimmzug (breit)",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": 1695
+},
+{
+"al": [
+"Neutral-Grip Pull-up",
+"Hammergriff-Klimmzug",
+"Klimmzug mit neutralem Griff"
+],
+"en": "Neutral-Grip Pull-Up",
+"id": "klimmzug-neutral",
+"n": "Klimmzug (neutraler Griff)",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": 1696
+},
+{
+"al": [
+"Untergriff-Klimmzug",
+"Chin-ups",
+"Chinups",
+"Klimmzug Untergriff"
+],
+"en": "Chin-Up",
+"id": "chin-up",
+"n": "Chin-up (Klimmzug im Untergriff)",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": 152
+},
+{
+"al": [
+"Negativer Chin-up",
+"Negative Chin-up"
+],
+"en": "Negative Chin-Up",
+"id": "chin-up-negativ",
+"n": "Chin-up (negativ)",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Band-Assisted Chin-up",
+"Chin-up mit Band",
+"Chin-up mit Bandunterstützung"
+],
+"en": "Band-Assisted Chin-Up",
+"id": "chin-up-band",
+"n": "Chin-up (Band)",
+"t": "wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Band-Assisted Pull-up",
+"Unterstützter Klimmzug",
+"Klimmzug mit Bandunterstützung"
+],
+"en": "Band-Assisted Pull-Up",
+"id": "klimmzug-band",
+"n": "Klimmzug (Band)",
+"t": "wdh",
+"typ": "kraft",
+"w": 1929
+},
+{
+"al": [
+"Negative Pull-up",
+"Exzentrischer Klimmzug"
+],
+"en": "Negative Pull-Up",
+"id": "klimmzug-negativ",
+"n": "Klimmzug (negativ)",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": 2730
+},
+{
+"al": [
+"Jumping Pull-up",
+"Sprungklimmzug",
+"Klimmzug mit Absprung"
+],
+"en": "Jumping Pull-Up",
+"id": "klimmzug-springend",
+"n": "Klimmzug (mit Absprung)",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Active Hang",
+"Aktiver Hang",
+"Schulterblätter aktiv hängen"
+],
+"en": "Active Hang",
+"id": "klimmzug-aktiv-haengen",
+"n": "Aktives Hängen",
+"t": "zeit",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Schulterblatt-Klimmzug",
+"Scapular Pull-up",
+"Scap Pulls"
+],
+"en": "Scapular Pull-Up",
+"id": "scapula-pull",
+"n": "Scapula Pull-up",
+"t": "wdh",
+"typ": "kraft",
+"w": 1435
+},
+{
+"al": [
+"Assisted Pull-up",
+"Klimmzugmaschine",
+"Gravitron",
+"Klimmzug an der Assist-Maschine"
+],
+"en": "Assisted Pull-Up Machine",
+"id": "klimmzug-assist-maschine",
+"n": "Klimmzug (assistiert, Maschine)",
+"t": "assistiert",
+"typ": "kraft",
+"w": 477
+},
+{
+"al": [
+"L-Sit Pull-up",
+"L-Sitz-Klimmzug"
+],
+"en": "L-Sit Pull-Up",
+"id": "klimmzug-l-sitz",
+"n": "Klimmzug (L-Sitz)",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Archer Pull-up",
+"Bogenschützen-Klimmzug"
+],
+"en": "Archer Pull-Up",
+"id": "klimmzug-archer",
+"n": "Archer-Klimmzug",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": 1545
+},
+{
+"al": [
+"Typewriter Pull-up",
+"Schreibmaschinen-Klimmzug"
+],
+"en": "Typewriter Pull-Up",
+"id": "klimmzug-typewriter",
+"n": "Typewriter-Klimmzug",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"One-Arm Pull-up Progression",
+"Einarmiger Klimmzug"
+],
+"en": "Assisted One-Arm Pull-Up",
+"id": "klimmzug-einarmig-assistiert",
+"n": "Klimmzug (einarmig, assistiert)",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Muscle Up",
+"Bar Muscle-up",
+"Muscle-Up"
+],
+"en": "Muscle-Up",
+"id": "muscle-up",
+"n": "Muscle-up (Stange)",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": 423
+},
+{
+"al": [
+"Ring Muscle-up",
+"Ring-Muscle-up",
+"Muscle-Up an Ringen"
+],
+"en": "Ring Muscle-Up",
+"id": "muscle-up-ringe",
+"n": "Muscle-up (Ringe)",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Tuck Front Lever",
+"Front Lever Tuck",
+"Front Lever gehockt"
+],
+"en": "Tuck Front Lever",
+"id": "front-lever-gehockt",
+"n": "Front Lever (gehockt)",
+"t": "zeit",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Frontlever",
+"Front Lever Hold"
+],
+"en": "Front Lever",
+"id": "front-lever",
+"n": "Front Lever",
+"t": "zeit",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Tuck Back Lever",
+"Backlever"
+],
+"en": "Tuck Back Lever",
+"id": "back-lever-gehockt",
+"n": "Back Lever (gehockt)",
+"t": "zeit",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Latziehen",
+"Lat Pulldown",
+"Lat-Zug",
+"Latzug zur Brust",
+"Lat Zug",
+"Latzug breit zur Brust"
+],
+"en": "Wide-Grip Lat Pulldown",
+"id": "latzug-breit",
+"n": "Latzug (breit)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 723
+},
+{
+"al": [
+"Close-Grip Pulldown",
+"V-Griff-Latzug",
+"Latziehen eng"
+],
+"en": "Close-Grip Lat Pulldown",
+"id": "latzug-eng",
+"n": "Latzug (eng, V-Griff)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 158
+},
+{
+"al": [
+"Underhand Pulldown",
+"Reverse-Grip Lat Pulldown",
+"Latzug im Untergriff"
+],
+"en": "Underhand Lat Pulldown",
+"id": "latzug-untergriff",
+"n": "Latzug (Untergriff)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 684
+},
+{
+"al": [
+"Iso-Lateral Pulldown",
+"Hammer Strength Pulldown",
+"Hammer Strength Latzug"
+],
+"en": "Iso-Lateral Lat Pulldown (Plate-Loaded)",
+"id": "latzug-iso-lateral",
+"n": "Latzug (Maschine, iso-lateral)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Single-Arm Lat Pulldown",
+"Einarmiger Latzug",
+"Einarmiger Latzug am Kabel"
+],
+"en": "Single-Arm Cable Lat Pulldown",
+"id": "latzug-einarmig",
+"n": "Latzug (Kabel, einarmig)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 1972
+},
+{
+"al": [
+"Band Lat Pulldown",
+"Latziehen mit Band",
+"Latzug mit Widerstandsband"
+],
+"en": "Band Lat Pulldown",
+"id": "band-latzug",
+"n": "Latzug (Band)",
+"t": "wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Band Pull-down ohne Türanker",
+"Band-Zug über Kopf"
+],
+"en": "Overhead Band Pull-Apart Pulldown",
+"id": "band-latzug-auseinanderziehen",
+"n": "Latzug (Band, ohne Anker)",
+"t": "wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Prone Lat Pulldown",
+"Floor Pulldown",
+"Boden-Latzug",
+"Superman-Latzug"
+],
+"en": "Prone Floor Lat Pulldown",
+"id": "boden-latzug-bauchlage",
+"n": "Latzug (Bauchlage, Boden)",
+"t": "wdh",
+"typ": "aufwaermen",
+"w": null
+},
+{
+"al": [
+"Towel Lat Pulldown",
+"Isometrischer Latzug",
+"Isometrischer Handtuch-Latzug"
+],
+"en": "Isometric Towel Lat Pulldown",
+"id": "handtuch-latzug-isometrisch",
+"n": "Latzug (Handtuch, isometrisch)",
+"t": "zeit",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Floor Slide Pull",
+"Body Drag Pull",
+"Gleitzug am Boden",
+"Floor Pull"
+],
+"en": "Prone Floor Slide Pull",
+"id": "boden-gleitzug",
+"n": "Gleitzug (Boden)",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Straight-Arm Pulldown",
+"Lat Pullover Kabel",
+"Überzüge am Kabel"
+],
+"en": "Straight-Arm Cable Pulldown",
+"id": "kabel-ueberzug",
+"n": "Überzug (Kabel, gestreckte Arme)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 628
+},
+{
+"al": [
+"Band Straight-Arm Pulldown",
+"Band-Überzug"
+],
+"en": "Band Straight-Arm Pulldown",
+"id": "band-ueberzug",
+"n": "Überzug (Band, gestreckte Arme)",
+"t": "wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Kurzhantelrudern",
+"KH-Rudern",
+"One-Arm Row",
+"Einarmiges Rudern",
+"Dumbbell Row",
+"Einarmiges Kurzhantelrudern"
+],
+"en": "One-Arm Dumbbell Row",
+"id": "kh-rudern-einarmig",
+"n": "Rudern (Kurzhantel, einarmig)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 81
+},
+{
+"al": [
+"Bent-Over Dumbbell Row",
+"Vorgebeugtes KH-Rudern"
+],
+"en": "Bent-Over Dumbbell Row",
+"id": "kh-rudern-vorgebeugt",
+"n": "Rudern vorgebeugt (Kurzhantel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 2762
+},
+{
+"al": [
+"Chest-Supported Row",
+"Incline Row",
+"Brustgestütztes Rudern"
+],
+"en": "Chest-Supported Dumbbell Row",
+"id": "kh-rudern-schraegbank",
+"n": "Rudern (Kurzhantel, Brustauflage)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 1283
+},
+{
+"al": [
+"Plank Row",
+"Liegestütz-Rudern",
+"Renegade Row"
+],
+"en": "Renegade Row",
+"id": "renegade-row",
+"n": "Renegade Row (Kurzhantel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 490
+},
+{
+"al": [
+"Kettlebell Row",
+"KB-Rudern",
+"Einarmiges Kettlebell-Rudern"
+],
+"en": "Single-Arm Kettlebell Row",
+"id": "kb-rudern",
+"n": "Rudern (Kettlebell, einarmig)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Gorilla Row",
+"Kettlebell Gorilla Row",
+"Gorilla-Rudern mit Kettlebells"
+],
+"en": "Kettlebell Gorilla Row",
+"id": "kb-gorilla-rudern",
+"n": "Gorilla-Rudern (Kettlebell)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Langhantelrudern",
+"LH-Rudern",
+"Barbell Row",
+"Bent-Over Row"
+],
+"en": "Barbell Bent-Over Row",
+"id": "lh-rudern",
+"n": "Rudern vorgebeugt (Langhantel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 1698
+},
+{
+"al": [
+"Yates Row",
+"Underhand Barbell Row",
+"Untergriff-Rudern",
+"Langhantelrudern im Untergriff"
+],
+"en": "Underhand Barbell Row",
+"id": "lh-rudern-untergriff",
+"n": "Rudern vorgebeugt (Langhantel, Untergriff)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 1699
+},
+{
+"al": [
+"Pendlay-Rudern",
+"Dead-Stop Row",
+"Pendlay Row"
+],
+"en": "Pendlay Row",
+"id": "pendlay-row",
+"n": "Pendlay Row (Langhantel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 448
+},
+{
+"al": [
+"Seal Rows",
+"Bankrudern bäuchlings"
+],
+"en": "Seal Row",
+"id": "seal-row",
+"n": "Seal Row (Langhantel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Smith Machine Row",
+"Multipresse Rudern",
+"Vorgebeugtes Rudern an der Multipresse"
+],
+"en": "Smith Machine Bent-Over Row",
+"id": "mp-rudern",
+"n": "Rudern vorgebeugt (Multipresse)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"T-Bar Row",
+"T-Hantel-Rudern"
+],
+"en": "T-Bar Row",
+"id": "t-bar-rudern",
+"n": "T-Bar-Rudern",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 513
+},
+{
+"al": [
+"Chest-Supported T-Bar Row",
+"Brustgestütztes T-Bar-Rudern"
+],
+"en": "Chest-Supported T-Bar Row",
+"id": "t-bar-rudern-brustgestuetzt",
+"n": "T-Bar-Rudern (Brustauflage)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Landmine T-Bar Row",
+"T-Bar Landmine"
+],
+"en": "Landmine T-Bar Row",
+"id": "landmine-t-bar-rudern",
+"n": "T-Bar-Rudern (Landmine)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Meadows Rows",
+"Landmine-Rudern einarmig"
+],
+"en": "Meadows Row",
+"id": "landmine-rudern",
+"n": "Meadows Row (Landmine, einarmig)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 1304
+},
+{
+"al": [
+"Seated Cable Row",
+"Kabelrudern",
+"Low Row",
+"Rudern am Kabel"
+],
+"en": "Seated Cable Row",
+"id": "kabel-rudern-sitzend",
+"n": "Rudern sitzend (Kabel, V-Griff)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 1117
+},
+{
+"al": [
+"Wide-Grip Cable Row",
+"Breites Kabelrudern",
+"Kabelrudern mit breitem Griff"
+],
+"en": "Wide-Grip Seated Cable Row",
+"id": "kabel-rudern-breit",
+"n": "Rudern sitzend (Kabel, breit)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Single-Arm Cable Row",
+"Einarmiges Kabelrudern"
+],
+"en": "Single-Arm Cable Row",
+"id": "kabel-rudern-einarmig",
+"n": "Rudern (Kabel, einarmig)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 1621
+},
+{
+"al": [
+"Seated Row Machine",
+"Rudermaschine",
+"Maschinenrudern"
+],
+"en": "Seated Machine Row",
+"id": "ruder-maschine",
+"n": "Rudern (Maschine)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 1725
+},
+{
+"al": [
+"Iso-Lateral Row",
+"Hammer Strength Row",
+"Hammer Strength Rudern"
+],
+"en": "Iso-Lateral Row (Plate-Loaded)",
+"id": "ruder-maschine-iso-lateral",
+"n": "Rudern (Maschine, iso-lateral)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Australian Pull-up",
+"Inverted Row",
+"Australian Pullups"
+],
+"en": "Inverted Row",
+"id": "umgekehrtes-rudern",
+"n": "Umgekehrtes Rudern (Stange)",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": 1198
+},
+{
+"al": [
+"Tischrudern",
+"Table Row",
+"Rudern unter dem Tisch"
+],
+"en": "Table Inverted Row",
+"id": "tisch-rudern",
+"n": "Umgekehrtes Rudern (Tisch)",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Underhand Table Row",
+"Tischrudern Untergriff",
+"Rudern unter dem Tisch im Untergriff"
+],
+"en": "Underhand Table Row",
+"id": "tisch-rudern-untergriff",
+"n": "Umgekehrtes Rudern (Tisch, Untergriff)",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Ring Row",
+"Ringrudern",
+"Rudern an Ringen"
+],
+"en": "Ring Row",
+"id": "ringe-rudern",
+"n": "Umgekehrtes Rudern (Ringe)",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"TRX Row",
+"TRX-Rudern",
+"Schlingentrainer-Rudern"
+],
+"en": "TRX Row",
+"id": "trx-rudern",
+"n": "Umgekehrtes Rudern (TRX)",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": 674
+},
+{
+"al": [
+"TRX Power Pull",
+"Rudern mit Rotation"
+],
+"en": "TRX Power Pull",
+"id": "trx-power-pull",
+"n": "Power Pull (TRX, einarmig)",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Doorframe Row",
+"Türrahmen-Rudern",
+"Rudern an der Tür",
+"Rudern am Türrahmen",
+"Türrahmen-Zug"
+],
+"en": "Doorframe Row",
+"id": "tuerrahmen-rudern",
+"n": "Rudern (Türrahmen)",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Towel Door Row",
+"Handtuch-Rudern",
+"Handtuch-Rudern an der Tür"
+],
+"en": "Door Towel Row",
+"id": "handtuch-rudern-tuer",
+"n": "Rudern (Handtuch, Tür)",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Seated Band Row",
+"Band-Rudern sitzend"
+],
+"en": "Seated Band Row",
+"id": "band-rudern-sitzend",
+"n": "Rudern sitzend (Band)",
+"t": "wdh",
+"typ": "kraft",
+"w": 2635
+},
+{
+"al": [
+"Bent-Over Band Row",
+"Band-Rudern ohne Anker"
+],
+"en": "Band Bent-Over Row",
+"id": "band-rudern-vorgebeugt",
+"n": "Rudern vorgebeugt (Band)",
+"t": "wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Single-Arm Band Row",
+"Einarmiges Band-Rudern"
+],
+"en": "Single-Arm Band Row",
+"id": "band-rudern-einarmig",
+"n": "Rudern (Band, einarmig)",
+"t": "wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Schneeengel Bauchlage",
+"Prone Snow Angel"
+],
+"en": "Reverse Snow Angel",
+"id": "reverse-snow-angel",
+"n": "Reverse Snow Angel",
+"t": "wdh",
+"typ": "kraft",
+"w": 1215
+},
+{
+"al": [
+"Superman-Übung",
+"Supermans"
+],
+"en": "Superman",
+"id": "superman",
+"n": "Superman",
+"t": "wdh",
+"typ": "kraft",
+"w": 636
+},
+{
+"al": [
+"Rückenheber Boden",
+"Rückenstrecken Bauchlage",
+"Back Extension Floor"
+],
+"en": "Prone Back Extension (Hands Behind Head)",
+"id": "rueckenheben-bauchlage",
+"n": "Rückenheben (Bauchlage, Hände am Kopf)",
+"t": "wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Superman statisch",
+"Rückenstrecker halten",
+"Prone Hold"
+],
+"en": "Superman Hold",
+"id": "superman-halten",
+"n": "Superman (Halten)",
+"t": "zeit",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Swimmers",
+"Schwimmer Bauchlage",
+"Alternating Superman"
+],
+"en": "Superman Swimmers",
+"id": "superman-schwimmer",
+"n": "Superman im Wechsel (Schwimmer)",
+"t": "wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Diagonales Rückenheben in Bauchlage",
+"Schwimmer-Heben",
+"Alternating Superman",
+"Prone Opposite Arm Leg Raise"
+],
+"en": "Superman Alternating Arm and Leg Raise",
+"id": "superman-diagonal",
+"n": "Superman diagonal (Bauchlage)",
+"t": "wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Hyperextensions",
+"Rückenstrecker",
+"Back Extension"
+],
+"en": "Back Extension",
+"id": "hyperextension",
+"n": "Hyperextension (Rücken)",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": 301
+},
+{
+"al": [
+"Swiss Ball Back Extension",
+"Rückenstrecken auf dem Ball",
+"Rückenstrecken auf dem Gymnastikball"
+],
+"en": "Swiss Ball Back Extension",
+"id": "hyperextension-ball",
+"n": "Hyperextension (Gymnastikball)",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Back Extension Machine",
+"Lower Back Machine",
+"Rückenstrecker-Maschine"
+],
+"en": "Back Extension Machine",
+"id": "rueckenstrecker-maschine",
+"n": "Rückenstrecker (Maschine)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 1143
+},
+{
+"al": [
+"Kreuzheben",
+"Deadlift",
+"Deadlifts",
+"Conventional Deadlift"
+],
+"en": "Barbell Deadlift",
+"id": "kreuzheben",
+"n": "Kreuzheben (Langhantel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 184
+},
+{
+"al": [
+"Deficit Deadlift",
+"Defizit-Kreuzheben"
+],
+"en": "Deficit Deadlift",
+"id": "kreuzheben-defizit",
+"n": "Kreuzheben (Langhantel, Defizit)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Rack Deadlift",
+"Kreuzheben ab Knie",
+"Block Pull"
+],
+"en": "Rack Pull",
+"id": "rack-pull",
+"n": "Rack Pull (Langhantel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 484
+},
+{
+"al": [
+"KH Good Morning",
+"Good Mornings Kurzhantel",
+"Kurzhantel-Good-Morning"
+],
+"en": "Dumbbell Good Morning",
+"id": "kh-good-morning",
+"n": "Good Morning (Kurzhantel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"KB Good Morning",
+"Good Morning Kettlebell",
+"Kettlebell-Good-Morning"
+],
+"en": "Kettlebell Good Morning",
+"id": "kb-good-morning",
+"n": "Good Morning (Kettlebell)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"KH-Schulterdrücken",
+"Dumbbell Shoulder Press",
+"Shoulder Press"
+],
+"en": "Seated Dumbbell Shoulder Press",
+"id": "kh-schulterdruecken",
+"n": "Schulterdrücken (Kurzhantel, sitzend)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 567
+},
+{
+"al": [
+"Standing Dumbbell Press",
+"KH-Schulterdrücken stehend"
+],
+"en": "Standing Dumbbell Shoulder Press",
+"id": "kh-schulterdruecken-stehend",
+"n": "Schulterdrücken (Kurzhantel, stehend)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Single-Arm Dumbbell Press",
+"Einarmiges Schulterdrücken",
+"Einarmiges Kurzhantel-Schulterdrücken"
+],
+"en": "Single-Arm Dumbbell Shoulder Press",
+"id": "kh-schulterdruecken-einarmig",
+"n": "Schulterdrücken (Kurzhantel, einarmig)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 1968
+},
+{
+"al": [
+"Arnold-Drücken",
+"Arnold Presses",
+"Arnold Press"
+],
+"en": "Arnold Press",
+"id": "arnold-press",
+"n": "Arnold Press (Kurzhantel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 20
+},
+{
+"al": [
+"Kettlebell Press",
+"KB-Drücken",
+"Einarmiges Kettlebell-Schulterdrücken"
+],
+"en": "Single-Arm Kettlebell Press",
+"id": "kb-schulterdruecken",
+"n": "Schulterdrücken (Kettlebell, einarmig)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Bottoms-Up Press",
+"KB Bottoms Up",
+"Bottoms-up-Kettlebell-Drücken"
+],
+"en": "Bottoms-Up Kettlebell Press",
+"id": "kb-bottoms-up-press",
+"n": "Bottoms-up-Press (Kettlebell)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Military Press",
+"OHP",
+"Overhead Press",
+"Frontdrücken"
+],
+"en": "Barbell Overhead Press",
+"id": "lh-schulterdruecken",
+"n": "Schulterdrücken (Langhantel, stehend)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 1893
+},
+{
+"al": [
+"Seated Barbell Press",
+"LH-Schulterdrücken sitzend",
+"Sitzendes Langhantel-Schulterdrücken"
+],
+"en": "Seated Barbell Overhead Press",
+"id": "lh-schulterdruecken-sitzend",
+"n": "Schulterdrücken (Langhantel, sitzend)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Z Press",
+"Schulterdrücken am Boden sitzend"
+],
+"en": "Barbell Z Press",
+"id": "z-press",
+"n": "Z-Press (Langhantel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Smith Machine Shoulder Press",
+"Frontdrücken Multipresse",
+"Schulterdrücken an der Multipresse"
+],
+"en": "Smith Machine Shoulder Press",
+"id": "mp-schulterdruecken",
+"n": "Schulterdrücken (Multipresse)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 569
+},
+{
+"al": [
+"Shoulder Press Machine",
+"Schultermaschine"
+],
+"en": "Machine Shoulder Press",
+"id": "schulterpresse-maschine",
+"n": "Schulterpresse (Maschine)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 543
+},
+{
+"al": [
+"Band Overhead Press",
+"Band-Schulterdrücken",
+"Schulterdrücken mit Widerstandsband"
+],
+"en": "Band Overhead Press",
+"id": "band-schulterdruecken",
+"n": "Schulterdrücken (Band)",
+"t": "wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Einarmiger Landmine-Press",
+"Landmine Presses"
+],
+"en": "Single-Arm Landmine Press",
+"id": "landmine-press",
+"n": "Landmine Press (einarmig)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 346
+},
+{
+"al": [
+"Half-Kneeling Landmine Press",
+"Halbkniende Landmine-Press"
+],
+"en": "Half-Kneeling Landmine Press",
+"id": "landmine-press-kniend",
+"n": "Landmine Press (halbkniend)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Push Presses",
+"Schwungdrücken",
+"Push Press"
+],
+"en": "Push Press",
+"id": "push-press",
+"n": "Push Press (Langhantel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 478
+},
+{
+"al": [
+"Dumbbell Push Press",
+"KH-Push-Press",
+"Kurzhantel-Push-Press"
+],
+"en": "Dumbbell Push Press",
+"id": "kh-push-press",
+"n": "Push Press (Kurzhantel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Kettlebell Push Press",
+"KB-Push-Press",
+"Kettlebell-Push-Press"
+],
+"en": "Kettlebell Push Press",
+"id": "kb-push-press",
+"n": "Push Press (Kettlebell)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Pike Push-up",
+"Hecht-Liegestütz",
+"Pike Pushups"
+],
+"en": "Pike Push-Up",
+"id": "pike-liegestuetz",
+"n": "Pike-Liegestütz",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": 454
+},
+{
+"al": [
+"Elevated Pike Push-up",
+"Box Pike Push-up",
+"Pike-Liegestütz mit erhöhten Füßen"
+],
+"en": "Elevated Pike Push-Up",
+"id": "pike-liegestuetz-erhoeht",
+"n": "Pike-Liegestütz (Füße erhöht)",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": 2621
+},
+{
+"al": [
+"HSPU",
+"Wall Handstand Push-up",
+"Handstand Push-up",
+"Handstand-Liegestütz an der Wand"
+],
+"en": "Wall Handstand Push-Up",
+"id": "handstand-liegestuetz",
+"n": "Handstand-Liegestütz (Wand)",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": 282
+},
+{
+"al": [
+"Freestanding HSPU",
+"Freier Handstand-Liegestütz",
+"Freistehender Handstand-Liegestütz"
+],
+"en": "Freestanding Handstand Push-Up",
+"id": "handstand-liegestuetz-frei",
+"n": "Handstand-Liegestütz (frei)",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Wall Handstand",
+"Handstand an der Wand"
+],
+"en": "Wall Handstand Hold",
+"id": "handstand-wand",
+"n": "Handstand (Wand, Rücken zur Wand)",
+"t": "zeit",
+"typ": "kraft",
+"w": 711
+},
+{
+"al": [
+"Chest-to-Wall Handstand",
+"Wall Walk Handstand",
+"Handstand mit Bauch zur Wand"
+],
+"en": "Chest-to-Wall Handstand",
+"id": "handstand-wand-brust",
+"n": "Handstand (Wand, Bauch zur Wand)",
+"t": "zeit",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Freestanding Handstand",
+"Freier Handstand"
+],
+"en": "Freestanding Handstand",
+"id": "handstand-frei",
+"n": "Handstand (frei)",
+"t": "zeit",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Planche-Vorlehne",
+"Planche Leans"
+],
+"en": "Planche Lean",
+"id": "planche-lean",
+"n": "Planche Lean",
+"t": "zeit",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Tuck Planche",
+"Planche Tuck"
+],
+"en": "Tuck Planche",
+"id": "planche-gehockt",
+"n": "Planche (gehockt)",
+"t": "zeit",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Crow Pose",
+"Bakasana",
+"Frog Stand"
+],
+"en": "Crow Pose",
+"id": "kraehe",
+"n": "Krähe",
+"t": "zeit",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Seitheben",
+"Lateral Raise",
+"Lateral Raises",
+"Side Raises",
+"Seitheben mit Kurzhanteln"
+],
+"en": "Dumbbell Lateral Raise",
+"id": "kh-seitheben",
+"n": "Seitheben (Kurzhantel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 348
+},
+{
+"al": [
+"Seated Lateral Raise",
+"Sitzendes Seitheben"
+],
+"en": "Seated Dumbbell Lateral Raise",
+"id": "kh-seitheben-sitzend",
+"n": "Seitheben (Kurzhantel, sitzend)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Lean-Away Lateral Raise",
+"Seitheben einarmig weggelehnt",
+"Seitheben einarmig, seitlich weggelehnt"
+],
+"en": "Lean-Away Dumbbell Lateral Raise",
+"id": "kh-seitheben-weggelehnt",
+"n": "Seitheben (Kurzhantel, weggelehnt)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Cable Lateral Raise",
+"Kabel-Seitheben",
+"Einarmiges Seitheben am Kabel"
+],
+"en": "Single-Arm Cable Lateral Raise",
+"id": "kabel-seitheben",
+"n": "Seitheben (Kabel, einarmig)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 1378
+},
+{
+"al": [
+"Lateral Raise Machine",
+"Seitheben-Maschine",
+"Seitheben an der Maschine"
+],
+"en": "Machine Lateral Raise",
+"id": "seitheben-maschine",
+"n": "Seitheben (Maschine)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 1744
+},
+{
+"al": [
+"Band Lateral Raise",
+"Band-Seitheben",
+"Seitheben mit Widerstandsband"
+],
+"en": "Band Lateral Raise",
+"id": "band-seitheben",
+"n": "Seitheben (Band)",
+"t": "wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Isometric Lateral Raise",
+"Wand-Seitheben",
+"Isometrisches Seitheben gegen die Wand"
+],
+"en": "Isometric Wall Lateral Raise",
+"id": "seitheben-isometrisch-wand",
+"n": "Seitheben (isometrisch, Wand)",
+"t": "zeit",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Lu Raises",
+"Lu-Heben",
+"Lu Raise"
+],
+"en": "Lu Raise",
+"id": "kh-lu-heben",
+"n": "Lu Raise (Kurzhantel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Heben in der Schulterblattebene",
+"Y-Heben stehend",
+"Scaption Raise",
+"Full Can",
+"Scaption"
+],
+"en": "Dumbbell Scaption",
+"id": "kh-scaption",
+"n": "Scaption (Kurzhantel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 1602
+},
+{
+"al": [
+"Front Raise",
+"Front Raises",
+"Frontheben KH",
+"Frontheben mit Kurzhanteln"
+],
+"en": "Dumbbell Front Raise",
+"id": "kh-frontheben",
+"n": "Frontheben (Kurzhantel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Cable Front Raise",
+"Kabel-Frontheben",
+"Frontheben am Kabel"
+],
+"en": "Cable Front Raise",
+"id": "kabel-frontheben",
+"n": "Frontheben (Kabel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 1731
+},
+{
+"al": [
+"Band Front Raise",
+"Band-Frontheben",
+"Frontheben mit Widerstandsband"
+],
+"en": "Band Front Raise",
+"id": "band-frontheben",
+"n": "Frontheben (Band)",
+"t": "wdh",
+"typ": "kraft",
+"w": 2622
+},
+{
+"al": [
+"Plate Front Raise",
+"Scheiben-Frontheben",
+"Frontheben mit Hantelscheibe"
+],
+"en": "Plate Front Raise",
+"id": "scheiben-frontheben",
+"n": "Frontheben (Hantelscheibe)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Reverse Flys",
+"Vorgebeugtes Seitheben",
+"Rear Delt Fly",
+"Hintere Schulter"
+],
+"en": "Bent-Over Dumbbell Reverse Fly",
+"id": "kh-reverse-fly",
+"n": "Reverse Fly (Kurzhantel, vorgebeugt)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 487
+},
+{
+"al": [
+"Chest-Supported Reverse Fly",
+"Reverse Fly Schrägbank"
+],
+"en": "Chest-Supported Reverse Fly",
+"id": "kh-reverse-fly-schraegbank",
+"n": "Reverse Fly (Kurzhantel, Brustauflage)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 1825
+},
+{
+"al": [
+"Reverse Pec Deck",
+"Butterfly Reverse",
+"Rear Delt Machine"
+],
+"en": "Reverse Pec Deck",
+"id": "reverse-butterfly",
+"n": "Reverse Butterfly (Maschine)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 139
+},
+{
+"al": [
+"Cable Rear Delt Fly",
+"Kabel Reverse Fly",
+"Reverse Fly am Kabel"
+],
+"en": "Cable Rear Delt Fly",
+"id": "kabel-reverse-fly",
+"n": "Reverse Fly (Kabel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 822
+},
+{
+"al": [
+"Band Reverse Fly",
+"Band Rear Delt Fly"
+],
+"en": "Band Reverse Fly",
+"id": "band-reverse-fly",
+"n": "Reverse Fly (Band)",
+"t": "wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Pull Aparts",
+"Band auseinanderziehen",
+"Pull-Aparts"
+],
+"en": "Band Pull-Apart",
+"id": "band-pull-apart",
+"n": "Band Pull-apart",
+"t": "wdh",
+"typ": "kraft",
+"w": 1380
+},
+{
+"al": [
+"Face Pulls",
+"Facepull",
+"Gesichtszug",
+"Face Pull am Kabel"
+],
+"en": "Cable Face Pull",
+"id": "face-pull",
+"n": "Face Pull (Kabel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 222
+},
+{
+"al": [
+"Band Face Pull",
+"Band-Face-Pull",
+"Face Pull mit Widerstandsband"
+],
+"en": "Band Face Pull",
+"id": "band-face-pull",
+"n": "Face Pull (Band)",
+"t": "wdh",
+"typ": "kraft",
+"w": 1732
+},
+{
+"al": [
+"TRX Face Pull",
+"Schlingentrainer Face Pull"
+],
+"en": "TRX Face Pull",
+"id": "trx-face-pull",
+"n": "Face Pull (TRX)",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Incline Y-Raise",
+"Y Raise",
+"Y-Heben auf der Schrägbank"
+],
+"en": "Incline Dumbbell Y-Raise",
+"id": "kh-y-heben-schraegbank",
+"n": "Y-Heben (Kurzhantel, Schrägbank)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 1879
+},
+{
+"al": [
+"Cable Y-Raise",
+"Kabel-Y-Raise",
+"Kabel-Y-Heben"
+],
+"en": "Cable Y-Raise",
+"id": "kabel-y-heben",
+"n": "Y-Heben (Kabel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"TRX Y-Raise",
+"TRX Y Fly",
+"TRX Y-Heben"
+],
+"en": "TRX Y-Raise",
+"id": "trx-y-heben",
+"n": "Y-Heben (TRX)",
+"t": "wdh",
+"typ": "kraft",
+"w": 2765
+},
+{
+"al": [
+"YTW",
+"YTWs",
+"Prone Y-T-W",
+"Y-T-W-Heben in Bauchlage"
+],
+"en": "Prone Y-T-W Raise",
+"id": "ytw-heben",
+"n": "Y-T-W-Heben (Bauchlage)",
+"t": "wdh",
+"typ": "kraft",
+"w": 2454
+},
+{
+"al": [
+"Upright Row",
+"Aufrechtes Rudern KH",
+"Aufrechtes Rudern mit Kurzhanteln"
+],
+"en": "Dumbbell Upright Row",
+"id": "kh-aufrechtes-rudern",
+"n": "Aufrechtes Rudern (Kurzhantel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 694
+},
+{
+"al": [
+"Barbell Upright Row",
+"Kinnziehen",
+"Aufrechtes Rudern mit Langhantel"
+],
+"en": "Barbell Upright Row",
+"id": "lh-aufrechtes-rudern",
+"n": "Aufrechtes Rudern (Langhantel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Cable Upright Row",
+"Kabel aufrechtes Rudern",
+"Aufrechtes Rudern am Kabel"
+],
+"en": "Cable Upright Row",
+"id": "kabel-aufrechtes-rudern",
+"n": "Aufrechtes Rudern (Kabel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Band Upright Row",
+"Band aufrechtes Rudern",
+"Aufrechtes Rudern mit Band"
+],
+"en": "Band Upright Row",
+"id": "band-aufrechtes-rudern",
+"n": "Aufrechtes Rudern (Band)",
+"t": "wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"External Rotation",
+"Rotatorenmanschette",
+"Außenrotation liegend",
+"Außenrotation mit Kurzhantel in Seitenlage"
+],
+"en": "Side-Lying Dumbbell External Rotation",
+"id": "kh-aussenrotation-seitlage",
+"n": "Außenrotation (Kurzhantel, Seitlage)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 578
+},
+{
+"al": [
+"Cable External Rotation",
+"Kabel-Außenrotation",
+"Außenrotation am Kabel"
+],
+"en": "Cable External Rotation",
+"id": "kabel-aussenrotation",
+"n": "Außenrotation (Kabel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 142
+},
+{
+"al": [
+"Band External Rotation",
+"Rotatorenmanschette Band",
+"Außenrotation mit Widerstandsband"
+],
+"en": "Band External Rotation",
+"id": "band-aussenrotation",
+"n": "Außenrotation (Band)",
+"t": "wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Kubanisches Drücken",
+"Cuban Rotation",
+"Cuban Press"
+],
+"en": "Dumbbell Cuban Press",
+"id": "kh-cuban-press",
+"n": "Cuban Press (Kurzhantel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Cable Internal Rotation",
+"Kabel-Innenrotation",
+"Innenrotation am Kabel",
+"Innenrotation Kabel"
+],
+"en": "Cable Internal Rotation",
+"id": "kabel-innenrotation",
+"n": "Innenrotation (Kabel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 1728
+},
+{
+"al": [
+"Band Internal Rotation",
+"Band-Innenrotation",
+"Innenrotation mit Widerstandsband",
+"Innenrotation",
+"Rotatorenmanschette"
+],
+"en": "Band Internal Rotation",
+"id": "band-innenrotation",
+"n": "Innenrotation (Band)",
+"t": "wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Kettlebell Halo",
+"KB-Halo",
+"Kettlebell-Halo"
+],
+"en": "Kettlebell Halo",
+"id": "kb-halo",
+"n": "Halo (Kettlebell)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Schulterheben",
+"Dumbbell Shrug",
+"Trapez",
+"Schulterzucken",
+"Kurzhantel-Shrugs"
+],
+"en": "Dumbbell Shrug",
+"id": "kh-shrugs",
+"n": "Shrugs (Kurzhantel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 572
+},
+{
+"al": [
+"Barbell Shrug",
+"Schulterheben LH",
+"Langhantel-Shrugs"
+],
+"en": "Barbell Shrug",
+"id": "lh-shrugs",
+"n": "Shrugs (Langhantel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 571
+},
+{
+"al": [
+"Trap Bar Shrug",
+"Hex Bar Shrug",
+"Trap-Bar-Shrugs"
+],
+"en": "Trap Bar Shrug",
+"id": "trap-bar-shrugs",
+"n": "Shrugs (Trap-Bar)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Cable Shrug",
+"Kabel-Shrugs"
+],
+"en": "Cable Shrug",
+"id": "kabel-shrugs",
+"n": "Shrugs (Kabel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Band Shrug",
+"Band-Shrugs",
+"Shrugs mit Band"
+],
+"en": "Band Shrug",
+"id": "band-shrugs",
+"n": "Shrugs (Band)",
+"t": "wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Push-up Plus",
+"Scapular Push-up",
+"Liegestütz-Plus"
+],
+"en": "Scapular Push-Up",
+"id": "scapula-liegestuetz",
+"n": "Scapula-Liegestütz",
+"t": "wdh",
+"typ": "kraft",
+"w": 2681
+},
+{
+"al": [
+"Serratus Punch",
+"Band Punch",
+"Serratus-Punch mit Widerstandsband"
+],
+"en": "Band Serratus Punch",
+"id": "band-serratus-punch",
+"n": "Serratus-Punch (Band)",
+"t": "wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Supine Serratus Punch",
+"Dumbbell Punch"
+],
+"en": "Supine Dumbbell Serratus Punch",
+"id": "kh-serratus-punch",
+"n": "Serratus-Punch (Kurzhantel, Rückenlage)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Serratus Wall Slide",
+"Wall Slide",
+"Wall Slides",
+"Wandgleiten"
+],
+"en": "Serratus Wall Slide",
+"id": "wand-gleiten",
+"n": "Wand-Gleiten (Unterarme)",
+"t": "wdh",
+"typ": "kraft",
+"w": 716
+},
+{
+"al": [
+"Neck Isometrics",
+"Nackenkräftigung",
+"Isometrisches Nackentraining"
+],
+"en": "Isometric Neck Strengthening",
+"id": "nacken-isometrie",
+"n": "Nacken isometrisch (Hand gegen Kopf)",
+"t": "zeit",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Kurzhantel-Curl",
+"KH-Curl",
+"Dumbbell Curl",
+"Curls",
+"Bizeps Curls",
+"Bizepscurl"
+],
+"en": "Dumbbell Curl",
+"id": "kh-curl",
+"n": "Bizepscurl (Kurzhantel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 92
+},
+{
+"al": [
+"Alternating Dumbbell Curl",
+"Abwechselnde Curls",
+"Abwechselnder Kurzhantel-Curl"
+],
+"en": "Alternating Dumbbell Curl",
+"id": "kh-curl-abwechselnd",
+"n": "Bizepscurl (Kurzhantel, abwechselnd)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 1192
+},
+{
+"al": [
+"Hammer Curls",
+"Hammercurls",
+"Hammer Curl",
+"Hammercurl"
+],
+"en": "Hammer Curl",
+"id": "hammercurl",
+"n": "Hammercurl (Kurzhantel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 272
+},
+{
+"al": [
+"Cross-Body Hammer Curl",
+"Crossbody Curl",
+"Hammercurl über den Körper"
+],
+"en": "Cross-Body Hammer Curl",
+"id": "kh-hammercurl-kreuz",
+"n": "Hammercurl (Kurzhantel, über Kreuz)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Incline Dumbbell Curl",
+"Schrägbankcurls",
+"Kurzhantel-Curl auf der Schrägbank"
+],
+"en": "Incline Dumbbell Curl",
+"id": "kh-curl-schraegbank",
+"n": "Bizepscurl (Kurzhantel, Schrägbank)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 204
+},
+{
+"al": [
+"Concentration Curl",
+"Konzentrations-Curls"
+],
+"en": "Concentration Curl",
+"id": "konzentrationscurl",
+"n": "Konzentrationscurl (Kurzhantel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 202
+},
+{
+"al": [
+"Spider Curls",
+"Spidercurl",
+"Spider Curl"
+],
+"en": "Spider Curl",
+"id": "spider-curl",
+"n": "Spider Curl (Kurzhantel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 1465
+},
+{
+"al": [
+"Zottman Curl",
+"Zottman Curls",
+"Zottman-Curl"
+],
+"en": "Zottman Curl",
+"id": "zottman-curl",
+"n": "Zottman-Curl (Kurzhantel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 1683
+},
+{
+"al": [
+"Preacher Curl Dumbbell",
+"Einarmiger Scottcurl",
+"Einarmiger Kurzhantel-Scottcurl"
+],
+"en": "Single-Arm Dumbbell Preacher Curl",
+"id": "kh-scottcurl",
+"n": "Scottcurl (Kurzhantel, einarmig)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 584
+},
+{
+"al": [
+"Preacher Curl on Incline Bench",
+"Scottcurl ohne Scottbank",
+"Scottcurl über die Schrägbanklehne"
+],
+"en": "Incline Bench Preacher Curl",
+"id": "kh-scottcurl-schraegbank",
+"n": "Scottcurl (Kurzhantel, Schrägbanklehne)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"SZ-Curl",
+"EZ-Bar Curl",
+"SZ-Stangen-Curl"
+],
+"en": "EZ-Bar Curl",
+"id": "sz-curl",
+"n": "Bizepscurl (SZ-Stange)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 94
+},
+{
+"al": [
+"Langhantel-Curl",
+"LH-Curl",
+"Barbell Curl",
+"Stangencurl",
+"Bizeps LH-Curl"
+],
+"en": "Barbell Curl",
+"id": "lh-curl",
+"n": "Bizepscurl (Langhantel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 91
+},
+{
+"al": [
+"Drag Curls",
+"Barbell Drag Curl",
+"Drag Curl mit Langhantel"
+],
+"en": "Barbell Drag Curl",
+"id": "lh-drag-curl",
+"n": "Drag Curl (Langhantel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Preacher Curl",
+"Scott-Curls",
+"Scottcurls",
+"Scottcurl mit SZ-Stange"
+],
+"en": "EZ-Bar Preacher Curl",
+"id": "sz-scottcurl",
+"n": "Scottcurl (SZ-Stange)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 465
+},
+{
+"al": [
+"Cable Preacher Curl",
+"Kabel-Scottcurl"
+],
+"en": "Cable Preacher Curl",
+"id": "kabel-scottcurl",
+"n": "Scottcurl (Kabel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Cable Curl",
+"Kabelcurl",
+"Bizeps am Kabel"
+],
+"en": "Cable Curl",
+"id": "kabel-curl",
+"n": "Bizepscurl (Kabel, Stange)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 95
+},
+{
+"al": [
+"Single-Arm Cable Curl",
+"Einarmiger Kabelcurl"
+],
+"en": "Single-Arm Cable Curl",
+"id": "kabel-curl-einarmig",
+"n": "Bizepscurl (Kabel, einarmig)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Overhead Cable Curl",
+"Double Biceps Cable Curl",
+"Überkopf-Kabelcurl"
+],
+"en": "Overhead Cable Curl",
+"id": "kabel-curl-ueberkopf",
+"n": "Bizepscurl (Kabel, über Kopf)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Bayesian Cable Curl",
+"Kabelcurl hinter dem Körper"
+],
+"en": "Bayesian Cable Curl",
+"id": "bayesian-curl",
+"n": "Bayesian Curl (Kabel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 1493
+},
+{
+"al": [
+"Rope Hammer Curl",
+"Seil-Hammercurl",
+"Hammercurl am Seil"
+],
+"en": "Cable Rope Hammer Curl",
+"id": "kabel-hammercurl-seil",
+"n": "Hammercurl (Kabel, Seil)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 275
+},
+{
+"al": [
+"Biceps Curl Machine",
+"Bizepsmaschine",
+"Bizepscurl-Maschine"
+],
+"en": "Machine Biceps Curl",
+"id": "bizeps-maschine",
+"n": "Bizepscurl (Maschine)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 1424
+},
+{
+"al": [
+"Kettlebell Curl",
+"KB-Curl"
+],
+"en": "Two-Handed Kettlebell Curl",
+"id": "kb-curl",
+"n": "Bizepscurl (Kettlebell, beidhändig)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 974
+},
+{
+"al": [
+"Single-Arm Kettlebell Curl",
+"KB-Curl einarmig",
+"Einarmiger Kettlebell-Curl"
+],
+"en": "Single-Arm Kettlebell Curl",
+"id": "kb-curl-einarmig",
+"n": "Bizepscurl (Kettlebell, einarmig)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 975
+},
+{
+"al": [
+"Band Curl",
+"Bizepscurl mit Widerstandsband",
+"Gummiband Curl"
+],
+"en": "Resistance Band Curl",
+"id": "band-curl",
+"n": "Bizepscurl (Band)",
+"t": "wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Band Hammer Curl",
+"Band-Hammercurl",
+"Hammercurl mit Widerstandsband"
+],
+"en": "Resistance Band Hammer Curl",
+"id": "band-hammercurl",
+"n": "Hammercurl (Band)",
+"t": "wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"TRX Curl",
+"TRX Bizeps",
+"TRX-Bizepscurl"
+],
+"en": "TRX Biceps Curl",
+"id": "trx-bizepscurl",
+"n": "Bizepscurl (TRX)",
+"t": "wdh",
+"typ": "kraft",
+"w": 958
+},
+{
+"al": [
+"Ring Curl",
+"Ringcurl",
+"Bizepscurl an Ringen"
+],
+"en": "Ring Biceps Curl",
+"id": "ringe-bizepscurl",
+"n": "Bizepscurl (Ringe)",
+"t": "wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Bodyweight Curl",
+"Tisch-Curl",
+"Körpergewicht-Bizepscurl am Tisch"
+],
+"en": "Bodyweight Biceps Curl (Table)",
+"id": "bizepscurl-tisch",
+"n": "Bizepscurl (Körpergewicht, Tisch)",
+"t": "wdh",
+"typ": "kraft",
+"w": 1608
+},
+{
+"al": [
+"Towel Curl",
+"Handtuch-Curl",
+"Handtuch-Curl gegen Beinwiderstand"
+],
+"en": "Towel Curl (Leg Resistance)",
+"id": "bizepscurl-handtuch",
+"n": "Bizepscurl (Handtuch, Beinwiderstand)",
+"t": "wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Self-Resisted Curl",
+"Isometrischer Curl",
+"Bizepscurl mit Selbstwiderstand"
+],
+"en": "Self-Resisted Biceps Curl",
+"id": "bizepscurl-selbstwiderstand",
+"n": "Bizepscurl (Selbstwiderstand)",
+"t": "wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Diamond Push-up",
+"Diamond Pushups",
+"Trizeps-Liegestütz"
+],
+"en": "Diamond Push-Up",
+"id": "liegestuetz-diamant",
+"n": "Diamant-Liegestütz",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": 386
+},
+{
+"al": [
+"Bodyweight Skull Crusher",
+"Bodyweight Triceps Extension"
+],
+"en": "Bodyweight Triceps Extension",
+"id": "trizeps-strecken-koerpergewicht",
+"n": "Trizepsstrecken (Körpergewicht, erhöht)",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Floor Dips",
+"Boden-Dips"
+],
+"en": "Floor Dips",
+"id": "dips-boden",
+"n": "Dips (Boden)",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": 1000
+},
+{
+"al": [
+"Bench Dips",
+"Dips am Stuhl",
+"Chair Dips",
+"Stuhl-Dips",
+"Dips an der Bank"
+],
+"en": "Bench Dips",
+"id": "dips-bank",
+"n": "Bankdips (Bank/Stuhl)",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": 1774
+},
+{
+"al": [
+"Triceps Dips",
+"Trizeps-Dips"
+],
+"en": "Triceps Dips",
+"id": "dips-trizeps",
+"n": "Dips (Trizeps, aufrecht)",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Negative Dips",
+"Exzentrische Dips",
+"Negativ-Dips"
+],
+"en": "Negative Dips",
+"id": "dips-negativ",
+"n": "Dips (negativ)",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Support Hold",
+"Barrenstütz halten",
+"Dip Hold",
+"Stütz halten am Barren"
+],
+"en": "Parallel Bar Support Hold",
+"id": "dips-stuetz-halten",
+"n": "Stütz halten (Barren)",
+"t": "zeit",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Ring Support Hold",
+"Ringstütz",
+"Stütz an Ringen"
+],
+"en": "Ring Support Hold",
+"id": "ringe-stuetz",
+"n": "Stütz halten (Ringe)",
+"t": "zeit",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Seated Dip Machine",
+"Dip-Maschine",
+"Dip-Maschine sitzend"
+],
+"en": "Seated Dip Machine",
+"id": "dips-maschine",
+"n": "Dips (Maschine, sitzend)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Triceps Kickback",
+"Kickbacks",
+"Trizeps-Kickback",
+"Kurzhantel-Kickback"
+],
+"en": "Dumbbell Triceps Kickback",
+"id": "kh-kickback",
+"n": "Kickback (Kurzhantel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 655
+},
+{
+"al": [
+"Cable Triceps Kickback",
+"Kabel-Kickback Trizeps",
+"Trizeps-Kickback am Kabel",
+"Kabel-Kickback"
+],
+"en": "Cable Triceps Kickback",
+"id": "kabel-kickback",
+"n": "Kickback (Kabel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 1509
+},
+{
+"al": [
+"Band Kickback",
+"Band-Kickback Trizeps",
+"Trizeps-Kickback mit Band"
+],
+"en": "Band Triceps Kickback",
+"id": "band-trizeps-kickback",
+"n": "Kickback (Band)",
+"t": "wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"French Press stehend",
+"Overhead Triceps Extension",
+"Trizepsdrücken über Kopf"
+],
+"en": "Overhead Dumbbell Triceps Extension",
+"id": "kh-trizeps-ueberkopf",
+"n": "Trizepsstrecken über Kopf (Kurzhantel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 1336
+},
+{
+"al": [
+"Single-Arm Overhead Extension",
+"Einarmiges Trizepsstrecken",
+"Einarmiges Kurzhantel-Trizepsdrücken über Kopf"
+],
+"en": "Single-Arm Overhead Dumbbell Extension",
+"id": "kh-trizeps-ueberkopf-einarmig",
+"n": "Trizepsstrecken über Kopf (Kurzhantel, einarmig)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Kettlebell Overhead Extension",
+"KB Trizeps",
+"Kettlebell-Trizepsdrücken über Kopf"
+],
+"en": "Kettlebell Overhead Triceps Extension",
+"id": "kb-trizeps-ueberkopf",
+"n": "Trizepsstrecken über Kopf (Kettlebell)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"EZ-Bar Overhead Extension",
+"French Press SZ stehend",
+"SZ-Trizepsdrücken über Kopf"
+],
+"en": "EZ-Bar Overhead Triceps Extension",
+"id": "sz-trizeps-ueberkopf",
+"n": "Trizepsstrecken über Kopf (SZ-Stange)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 1519
+},
+{
+"al": [
+"Overhead Cable Extension",
+"Overhead Rope Extension"
+],
+"en": "Overhead Cable Triceps Extension",
+"id": "kabel-trizeps-ueberkopf",
+"n": "Trizepsstrecken über Kopf (Kabel, Seil)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 1513
+},
+{
+"al": [
+"Band Overhead Extension",
+"Band French Press",
+"Trizepsstrecken über Kopf mit Band"
+],
+"en": "Band Overhead Triceps Extension",
+"id": "band-trizeps-ueberkopf",
+"n": "Trizepsstrecken über Kopf (Band)",
+"t": "wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Skull Crusher Kurzhantel",
+"Dumbbell Skull Crusher",
+"Stirndrücken KH",
+"Skull Crusher KH"
+],
+"en": "Dumbbell Skull Crusher",
+"id": "kh-french-press",
+"n": "French Press (Kurzhantel, liegend)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 245
+},
+{
+"al": [
+"Skull Crusher",
+"Skullcrusher",
+"Stirndrücken",
+"Lying Triceps Extension"
+],
+"en": "EZ-Bar Skull Crusher",
+"id": "sz-french-press",
+"n": "French Press (SZ-Stange, liegend)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 246
+},
+{
+"al": [
+"Barbell Skull Crusher",
+"LH-Skullcrusher",
+"Langhantel-Skullcrusher"
+],
+"en": "Barbell Skull Crusher",
+"id": "lh-french-press",
+"n": "French Press (Langhantel, liegend)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Tate Presses",
+"Elbows-out Extension",
+"Tate Press"
+],
+"en": "Dumbbell Tate Press",
+"id": "tate-press",
+"n": "Tate Press (Kurzhantel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 1824
+},
+{
+"al": [
+"JM Presses",
+"JM-Drücken",
+"JM Press"
+],
+"en": "Barbell JM Press",
+"id": "jm-press",
+"n": "JM Press (Langhantel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"TRX Triceps Extension",
+"TRX Skull Crusher",
+"TRX-Trizepsstrecken"
+],
+"en": "TRX Triceps Extension",
+"id": "trx-trizepsstrecken",
+"n": "Trizepsstrecken (TRX)",
+"t": "wdh",
+"typ": "kraft",
+"w": 1266
+},
+{
+"al": [
+"Close-Grip Dumbbell Press",
+"Enges KH-Bankdrücken",
+"Enges Kurzhantel-Bankdrücken"
+],
+"en": "Close-Grip Dumbbell Press",
+"id": "kh-bankdruecken-eng",
+"n": "Bankdrücken eng (Kurzhantel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 1228
+},
+{
+"al": [
+"Close-Grip Bench Press",
+"Enges Bankdrücken",
+"CGBP"
+],
+"en": "Close-Grip Bench Press",
+"id": "lh-bankdruecken-eng",
+"n": "Bankdrücken eng (Langhantel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 76
+},
+{
+"al": [
+"Smith Close-Grip Bench",
+"Enges Bankdrücken Multipresse",
+"Enges Bankdrücken an der Multipresse"
+],
+"en": "Smith Machine Close-Grip Bench Press",
+"id": "mp-bankdruecken-eng",
+"n": "Bankdrücken eng (Multipresse)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Pushdown",
+"Triceps Pushdown",
+"Trizepsdrücken am Kabel",
+"Pushdowns"
+],
+"en": "Cable Triceps Pushdown (Bar)",
+"id": "kabel-trizeps-stange",
+"n": "Trizepsdrücken (Kabel, Stange)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 660
+},
+{
+"al": [
+"Rope Pushdown",
+"Seil-Pushdown",
+"Trizeps Seil",
+"Trizepsdrücken am Seil"
+],
+"en": "Rope Triceps Pushdown",
+"id": "kabel-trizeps-seil",
+"n": "Trizepsdrücken (Kabel, Seil)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 1900
+},
+{
+"al": [
+"Single-Arm Pushdown",
+"Einarmiger Pushdown",
+"Einarmiges Trizepsdrücken am Kabel"
+],
+"en": "Single-Arm Cable Pushdown",
+"id": "kabel-trizeps-einarmig",
+"n": "Trizepsdrücken (Kabel, einarmig)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 1969
+},
+{
+"al": [
+"Reverse-Grip Pushdown",
+"Untergriff Pushdown",
+"Trizepsdrücken im Untergriff"
+],
+"en": "Reverse-Grip Cable Pushdown",
+"id": "kabel-trizeps-untergriff",
+"n": "Trizepsdrücken (Kabel, Untergriff)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Cross-Body Cable Extension",
+"Cable Cross Triceps",
+"Trizepsstrecken über Kreuz am Kabel"
+],
+"en": "Cross-Body Cable Triceps Extension",
+"id": "kabel-trizeps-kreuz",
+"n": "Trizepsstrecken über Kreuz (Kabel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Band Pushdown",
+"Pushdown mit Band",
+"Trizepsdrücken mit Widerstandsband"
+],
+"en": "Band Triceps Pushdown",
+"id": "band-trizepsdruecken",
+"n": "Trizepsdrücken (Band)",
+"t": "wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Triceps Machine",
+"Trizepsmaschine",
+"Triceps Extension Machine"
+],
+"en": "Triceps Machine",
+"id": "trizeps-maschine",
+"n": "Trizepsstrecken (Maschine)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 661
+},
+{
+"al": [
+"Wrist Curl",
+"Handgelenk-Curl",
+"Unterarmcurl",
+"Handgelenk-Curl mit Kurzhanteln"
+],
+"en": "Dumbbell Wrist Curl",
+"id": "kh-handgelenk-curl",
+"n": "Handgelenkcurl (Kurzhantel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 1205
+},
+{
+"al": [
+"Barbell Wrist Curl",
+"LH-Handgelenkcurl",
+"Handgelenk-Curl mit Langhantel"
+],
+"en": "Barbell Wrist Curl",
+"id": "lh-handgelenk-curl",
+"n": "Handgelenkcurl (Langhantel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 51
+},
+{
+"al": [
+"Band Wrist Curl",
+"Band-Handgelenkcurl",
+"Handgelenk-Curl mit Widerstandsband"
+],
+"en": "Band Wrist Curl",
+"id": "band-handgelenk-curl",
+"n": "Handgelenkcurl (Band)",
+"t": "wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Reverse Wrist Curl",
+"Wrist Extension",
+"Reverse Handgelenkcurl",
+"Reverse Handgelenk-Curl mit Kurzhanteln"
+],
+"en": "Dumbbell Wrist Extension",
+"id": "kh-handgelenk-strecken",
+"n": "Handgelenkstrecken (Kurzhantel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 1881
+},
+{
+"al": [
+"Barbell Wrist Extension",
+"Reverse Wrist Curl LH",
+"Handgelenkstrecken mit Langhantel"
+],
+"en": "Barbell Reverse Wrist Curl",
+"id": "lh-handgelenk-strecken",
+"n": "Handgelenkstrecken (Langhantel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Reverse Curls",
+"Obergriff-Curl"
+],
+"en": "Dumbbell Reverse Curl",
+"id": "kh-reverse-curl",
+"n": "Reverse Curl (Kurzhantel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 495
+},
+{
+"al": [
+"EZ-Bar Reverse Curl",
+"Reverse Curl SZ",
+"Reverse Curl mit SZ-Stange"
+],
+"en": "EZ-Bar Reverse Curl",
+"id": "sz-reverse-curl",
+"n": "Reverse Curl (SZ-Stange)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 493
+},
+{
+"al": [
+"Barbell Reverse Curl",
+"Reverse Curl LH",
+"Reverse Curl mit Langhantel"
+],
+"en": "Barbell Reverse Curl",
+"id": "lh-reverse-curl",
+"n": "Reverse Curl (Langhantel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Pronation Supination",
+"Wrist Rotation",
+"Tennisarm-Übung",
+"Unterarm-Rotation",
+"Hammer-Drehen"
+],
+"en": "Dumbbell Forearm Pronation/Supination",
+"id": "kh-unterarm-rotation",
+"n": "Unterarmdrehung (Kurzhantel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Dead Hang",
+"Deadhang",
+"Hängen an der Stange"
+],
+"en": "Dead Hang",
+"id": "dead-hang",
+"n": "Hängen (passiv, Dead Hang)",
+"t": "zeit",
+"typ": "kraft",
+"w": 182
+},
+{
+"al": [
+"Towel Hang",
+"Towel Dead Hang",
+"Hängen am Handtuch"
+],
+"en": "Towel Dead Hang",
+"id": "handtuch-haengen",
+"n": "Hängen (Handtuch)",
+"t": "zeit",
+"typ": "kraft",
+"w": 2732
+},
+{
+"al": [
+"Wrist Roller",
+"Rollstange"
+],
+"en": "Wrist Roller",
+"id": "unterarmroller",
+"n": "Unterarmroller",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 2740
+},
+{
+"al": [
+"Bottoms-Up Hold",
+"KB Bottoms Up Hold",
+"Kettlebell Bottoms-Up halten"
+],
+"en": "Kettlebell Bottoms-Up Hold",
+"id": "kb-bottoms-up-halten",
+"n": "Bottoms-up halten (Kettlebell)",
+"t": "zeit_gewicht",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Plate Pinch",
+"Scheiben-Pinch",
+"Pinch Hold",
+"Hantelscheiben-Pinch halten"
+],
+"en": "Plate Pinch Hold",
+"id": "hantelscheibe-pinch",
+"n": "Pinch Grip (Hantelscheiben)",
+"t": "zeit_gewicht",
+"typ": "kraft",
+"w": 1430
+},
+{
+"al": [
+"Hand Gripper",
+"Griffkraft",
+"Gripper"
+],
+"en": "Hand Gripper Squeeze",
+"id": "handtrainer",
+"n": "Handtrainer (Gripper)",
+"t": "wdh",
+"typ": "kraft",
+"w": 2741
+},
+{
+"al": [
+"Isometric Handgrip",
+"Handgriff halten",
+"IHG",
+"Handgrip isometrisch"
+],
+"en": "Isometric Handgrip Training",
+"id": "isometrischer-handgriff",
+"n": "Handgriff isometrisch (Handtrainer)",
+"t": "zeit",
+"typ": "reha",
+"w": null
+},
+{
+"al": [
+"Towel Wring",
+"Towel Twist"
+],
+"en": "Towel Wring",
+"id": "handtuch-auswringen",
+"n": "Handtuch auswringen",
+"t": "wdh",
+"typ": "reha",
+"w": null
+},
+{
+"al": [
+"Fist Clenches",
+"Hand öffnen schließen"
+],
+"en": "Fist Clenches",
+"id": "faustschluss",
+"n": "Faustschluss (schnell öffnen/schließen)",
+"t": "wdh",
+"typ": "reha",
+"w": null
+},
+{
+"al": [
+"Finger Extensions",
+"Band Finger Extension",
+"Fingerstrecken gegen Gummiband"
+],
+"en": "Band Finger Extension",
+"id": "band-fingerstrecken",
+"n": "Fingerstrecken (Band)",
+"t": "wdh",
+"typ": "reha",
+"w": 2742
+},
+{
+"al": [
+"Fingertip Push-up",
+"Fingerliegestütz",
+"Fingerspitzen-Liegestütz"
+],
+"en": "Fingertip Push-Up",
+"id": "fingerliegestuetz",
+"n": "Liegestütz (Fingerspitzen)",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": 1217
+},
+{
+"al": [
+"Planke",
+"Brett",
+"Planks"
+],
+"en": "Forearm Plank",
+"id": "plank",
+"n": "Unterarmstütz (Plank)",
+"t": "zeit",
+"typ": "kraft",
+"w": 1307
+},
+{
+"al": [
+"Liegestützposition halten",
+"Hoher Stütz"
+],
+"en": "High Plank",
+"id": "plank-hoch",
+"n": "Hoher Stütz (High Plank)",
+"t": "zeit",
+"typ": "kraft",
+"w": 1001
+},
+{
+"al": [
+"Shoulder Taps",
+"Plank Shoulder Taps"
+],
+"en": "Plank Shoulder Taps",
+"id": "plank-schultertippen",
+"n": "Plank mit Schultertippen",
+"t": "wdh",
+"typ": "kraft",
+"w": 1091
+},
+{
+"al": [
+"Plank Pike",
+"Plank-Hund-Wechsel",
+"Downdog Plank"
+],
+"en": "Plank to Downward Dog",
+"id": "plank-zu-hund",
+"n": "Plank zum Herabschauenden Hund",
+"t": "zeit_cardio",
+"typ": "hiit",
+"w": null
+},
+{
+"al": [
+"Weighted Plank",
+"Plank mit Gewicht",
+"Plank mit Zusatzgewicht"
+],
+"en": "Weighted Plank",
+"id": "plank-gewicht",
+"n": "Unterarmstütz (Zusatzgewicht)",
+"t": "zeit_gewicht",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Plank Saw",
+"Body Saws"
+],
+"en": "Body Saw",
+"id": "body-saw",
+"n": "Body Saw (Sliders)",
+"t": "wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Side Plank",
+"Seitliche Planke",
+"Seitstütz Unterarm"
+],
+"en": "Side Plank",
+"id": "seitstuetz",
+"n": "Seitstütz",
+"t": "zeit",
+"typ": "kraft",
+"w": 580
+},
+{
+"al": [
+"Kneeling Side Plank",
+"Seitstütz kniend",
+"Seitstütz auf den Knien"
+],
+"en": "Kneeling Side Plank",
+"id": "seitstuetz-knie",
+"n": "Seitstütz (Knie)",
+"t": "zeit",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Side Plank Hip Dips",
+"Hip Dips"
+],
+"en": "Side Plank Hip Dips",
+"id": "seitstuetz-hueftheben",
+"n": "Seitstütz mit Hüftheben",
+"t": "wdh",
+"typ": "kraft",
+"w": 1288
+},
+{
+"al": [
+"Side Plank Rotation",
+"Seitstütz Durchfädeln"
+],
+"en": "Side Plank Thread the Needle",
+"id": "seitstuetz-rotation",
+"n": "Seitstütz mit Rotation",
+"t": "wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Crunches",
+"Bauchpresse",
+"Bauchcrunch"
+],
+"en": "Crunch",
+"id": "crunch",
+"n": "Crunch",
+"t": "wdh",
+"typ": "kraft",
+"w": 167
+},
+{
+"al": [
+"Weighted Crunch",
+"Crunch mit Gewicht",
+"Crunch mit Zusatzgewicht"
+],
+"en": "Weighted Crunch",
+"id": "crunch-gewicht",
+"n": "Crunch (Zusatzgewicht)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 1648
+},
+{
+"al": [
+"Reverse Crunches",
+"Umgekehrter Crunch"
+],
+"en": "Reverse Crunch",
+"id": "crunch-reverse",
+"n": "Reverse Crunch",
+"t": "wdh",
+"typ": "kraft",
+"w": 1772
+},
+{
+"al": [
+"Oblique Crunch",
+"Seitlicher Crunch",
+"Schräger Crunch"
+],
+"en": "Oblique Crunch",
+"id": "crunch-schraeg",
+"n": "Crunch (seitlich)",
+"t": "wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Bicycle Crunch",
+"Bicycle Crunches",
+"Radfahrer-Crunch"
+],
+"en": "Bicycle Crunch",
+"id": "fahrrad-crunch",
+"n": "Fahrrad-Crunch",
+"t": "wdh",
+"typ": "kraft",
+"w": 1412
+},
+{
+"al": [
+"Standing Cross Crunch",
+"Stehender Crunch über Kreuz",
+"Knee to Elbow"
+],
+"en": "Standing Cross-Body Knee to Elbow",
+"id": "knie-ellbogen-stehend",
+"n": "Knie zum Ellbogen (stehend, über Kreuz)",
+"t": "zeit_cardio",
+"typ": "hiit",
+"w": null
+},
+{
+"al": [
+"Heel Touches",
+"Heel Taps"
+],
+"en": "Heel Touches",
+"id": "fersentippen",
+"n": "Fersentippen",
+"t": "wdh",
+"typ": "kraft",
+"w": 1411
+},
+{
+"al": [
+"Decline Crunch",
+"Negativ-Crunch",
+"Crunch auf der Negativbank"
+],
+"en": "Decline Crunch",
+"id": "crunch-negativbank",
+"n": "Crunch (Negativbank)",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Swiss Ball Crunch",
+"Ball Crunch",
+"Crunch auf dem Gymnastikball"
+],
+"en": "Swiss Ball Crunch",
+"id": "ball-crunch",
+"n": "Crunch (Gymnastikball)",
+"t": "wdh",
+"typ": "kraft",
+"w": 165
+},
+{
+"al": [
+"Cable Crunch",
+"Seilzug-Crunch",
+"Kabelcrunch"
+],
+"en": "Cable Crunch",
+"id": "kabel-crunch",
+"n": "Crunch (Kabel, kniend)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 173
+},
+{
+"al": [
+"Band Crunch",
+"Kniender Band-Crunch"
+],
+"en": "Kneeling Band Crunch",
+"id": "band-crunch-kniend",
+"n": "Crunch (Band, kniend)",
+"t": "wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Ab Crunch Machine",
+"Bauchmaschine",
+"Bauchtrainer"
+],
+"en": "Machine Crunch",
+"id": "bauchmaschine",
+"n": "Crunch (Maschine)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 172
+},
+{
+"al": [
+"McGill Curl Up",
+"Curl-up"
+],
+"en": "McGill Curl-Up",
+"id": "mcgill-curl-up",
+"n": "McGill Curl-up",
+"t": "zeit",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Situps",
+"Sit-ups",
+"Aufrichten",
+"Sit Up"
+],
+"en": "Sit-Up",
+"id": "sit-up",
+"n": "Sit-up",
+"t": "wdh",
+"typ": "kraft",
+"w": 591
+},
+{
+"al": [
+"Decline Sit-up",
+"Negativ-Sit-up",
+"Sit-up auf der Negativbank"
+],
+"en": "Decline Sit-Up",
+"id": "sit-up-negativbank",
+"n": "Sit-up (Negativbank)",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"V-Ups",
+"Klappmesser",
+"Jackknife"
+],
+"en": "V-Up",
+"id": "v-up",
+"n": "V-Up",
+"t": "wdh",
+"typ": "kraft",
+"w": 2689
+},
+{
+"al": [
+"Tuck Ups",
+"Gehockter V-Up"
+],
+"en": "Tuck-Up",
+"id": "tuck-up",
+"n": "Tuck-up",
+"t": "wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Hollow Body Hold",
+"Hollow Body",
+"Schiffchen"
+],
+"en": "Hollow Body Hold",
+"id": "hollow-hold",
+"n": "Hollow Hold",
+"t": "zeit",
+"typ": "kraft",
+"w": 297
+},
+{
+"al": [
+"Tuck Hollow Hold",
+"Hollow gehockt",
+"Hollow Hold gehockt"
+],
+"en": "Tuck Hollow Hold",
+"id": "hollow-hold-gehockt",
+"n": "Hollow Hold (gehockt)",
+"t": "zeit",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Hollow Rocks",
+"Schaukelschiff"
+],
+"en": "Hollow Body Rock",
+"id": "hollow-rock",
+"n": "Hollow Rock",
+"t": "wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Deadbug",
+"Toter Käfer",
+"Dead Bugs"
+],
+"en": "Dead Bug",
+"id": "dead-bug",
+"n": "Dead Bug",
+"t": "wdh",
+"typ": "kraft",
+"w": 178
+},
+{
+"al": [
+"Vierfüßlerstand Arm Bein",
+"Quadruped Arm Leg Raise",
+"Bird Dogs"
+],
+"en": "Bird Dog",
+"id": "bird-dog",
+"n": "Bird Dog",
+"t": "wdh",
+"typ": "kraft",
+"w": 1572
+},
+{
+"al": [
+"Leg Raises",
+"Lying Leg Raise",
+"Beinheben liegend",
+"Beinheben im Liegen"
+],
+"en": "Lying Leg Raise",
+"id": "beinheben-liegend",
+"n": "Beinheben (liegend)",
+"t": "wdh",
+"typ": "kraft",
+"w": 377
+},
+{
+"al": [
+"Beinflattern",
+"Flutterkicks",
+"Scherenschlag"
+],
+"en": "Flutter Kicks",
+"id": "flutter-kicks",
+"n": "Flutter Kicks",
+"t": "zeit",
+"typ": "kraft",
+"w": 235
+},
+{
+"al": [
+"Hanging Knee Raise",
+"Knieheben an der Stange",
+"Hängendes Knieheben"
+],
+"en": "Hanging Knee Raise",
+"id": "knieheben-haengend",
+"n": "Knieheben (hängend)",
+"t": "wdh",
+"typ": "kraft",
+"w": 978
+},
+{
+"al": [
+"Hanging Leg Raise",
+"Hängendes Beinheben"
+],
+"en": "Hanging Leg Raise",
+"id": "beinheben-haengend",
+"n": "Beinheben (hängend)",
+"t": "wdh",
+"typ": "kraft",
+"w": 283
+},
+{
+"al": [
+"T2B",
+"Zehen zur Stange"
+],
+"en": "Toes to Bar",
+"id": "toes-to-bar",
+"n": "Toes to Bar",
+"t": "wdh",
+"typ": "kraft",
+"w": 1529
+},
+{
+"al": [
+"Captain's Chair",
+"Knee Raise",
+"Beinheben am Barren",
+"Roman Chair"
+],
+"en": "Captain's Chair Knee Raise",
+"id": "knieheben-dip-station",
+"n": "Knieheben (Dip-Station)",
+"t": "wdh",
+"typ": "kraft",
+"w": 2674
+},
+{
+"al": [
+"Lying Windshield Wipers",
+"Scheibenwischer",
+"Liegende Scheibenwischer"
+],
+"en": "Lying Windshield Wipers",
+"id": "scheibenwischer-liegend",
+"n": "Scheibenwischer (liegend)",
+"t": "wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Hanging Windshield Wipers",
+"Windshield Wipers",
+"Hängende Scheibenwischer"
+],
+"en": "Hanging Windshield Wipers",
+"id": "scheibenwischer-haengend",
+"n": "Scheibenwischer (hängend)",
+"t": "wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Russischer Twist",
+"Russian Twists"
+],
+"en": "Russian Twist",
+"id": "russian-twist",
+"n": "Russian Twist",
+"t": "wdh",
+"typ": "kraft",
+"w": 1193
+},
+{
+"al": [
+"Weighted Russian Twist",
+"Russian Twist mit Gewicht"
+],
+"en": "Weighted Russian Twist",
+"id": "russian-twist-gewicht",
+"n": "Russian Twist (Gewicht)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"L-Sit",
+"L Sit"
+],
+"en": "L-Sit",
+"id": "l-sitz",
+"n": "L-Sitz (Dip-Station)",
+"t": "zeit",
+"typ": "kraft",
+"w": 1852
+},
+{
+"al": [
+"Tuck L-Sit",
+"Tuck Sit",
+"L-Sitz gehockt"
+],
+"en": "Tuck L-Sit",
+"id": "l-sitz-gehockt",
+"n": "L-Sitz (gehockt)",
+"t": "zeit",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Parallette L-Sit",
+"L-Sit Paralletten",
+"L-Sitz an Paralletten"
+],
+"en": "Parallette L-Sit",
+"id": "l-sitz-paralletten",
+"n": "L-Sitz (Paralletten)",
+"t": "zeit",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Dragonflag",
+"Drachenflagge"
+],
+"en": "Dragon Flag",
+"id": "dragon-flag",
+"n": "Dragon Flag",
+"t": "wdh",
+"typ": "kraft",
+"w": 1409
+},
+{
+"al": [
+"Negative Dragon Flag",
+"Dragon Flag exzentrisch",
+"Negativer Dragon Flag"
+],
+"en": "Eccentric Dragon Flag",
+"id": "dragon-flag-negativ",
+"n": "Dragon Flag (negativ)",
+"t": "wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Ab Wheel",
+"Bauchroller",
+"Ab Rollout",
+"Bauchrad"
+],
+"en": "Kneeling Ab Wheel Rollout",
+"id": "ab-roller-kniend",
+"n": "Ab-Roller (kniend)",
+"t": "wdh",
+"typ": "kraft",
+"w": 1573
+},
+{
+"al": [
+"Standing Ab Wheel Rollout",
+"Ab-Rollout stehend",
+"Ab-Roller im Stand"
+],
+"en": "Standing Ab Wheel Rollout",
+"id": "ab-roller-stehend",
+"n": "Ab-Roller (stehend)",
+"t": "wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Swiss Ball Rollout",
+"Ball Rollout",
+"Rollout auf dem Gymnastikball"
+],
+"en": "Swiss Ball Rollout",
+"id": "ball-rollout",
+"n": "Rollout (Gymnastikball)",
+"t": "wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Topf umrühren",
+"Ball Stir the Pot"
+],
+"en": "Stir the Pot",
+"id": "stir-the-pot",
+"n": "Stir the Pot (Gymnastikball)",
+"t": "wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Swiss Ball Jackknife",
+"Ball Pike"
+],
+"en": "Swiss Ball Jackknife",
+"id": "ball-klappmesser",
+"n": "Klappmesser (Gymnastikball)",
+"t": "wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Slider Knee Tuck",
+"Slider Mountain Climber",
+"Knieanzug mit Sliders im Stütz"
+],
+"en": "Slider Knee Tuck",
+"id": "slider-knieanzug",
+"n": "Knieanzug (Sliders)",
+"t": "wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"TRX Knee Tuck",
+"TRX Crunch",
+"Knieanzug im Schlingentrainer"
+],
+"en": "TRX Knee Tuck",
+"id": "trx-knieanzug",
+"n": "Knieanzug (TRX)",
+"t": "wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"TRX Pike",
+"TRX Pikes",
+"Pike im Schlingentrainer"
+],
+"en": "TRX Pike",
+"id": "trx-pike",
+"n": "Pike (TRX)",
+"t": "wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Pallof Press",
+"Anti-Rotation Press",
+"Pallof Presse",
+"Anti-Rotation"
+],
+"en": "Cable Pallof Press",
+"id": "pallof-press",
+"n": "Pallof Press (Kabel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 1194
+},
+{
+"al": [
+"Band Pallof Press",
+"Pallof mit Band",
+"Pallof Press mit Widerstandsband"
+],
+"en": "Band Pallof Press",
+"id": "pallof-press-band",
+"n": "Pallof Press (Band)",
+"t": "wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Pallof Hold",
+"Pallof isometrisch",
+"Pallof-Halten mit Band"
+],
+"en": "Band Pallof Hold",
+"id": "pallof-press-isometrisch-band",
+"n": "Pallof-Halten (Band)",
+"t": "zeit",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Woodchopper",
+"Wood Chop",
+"Holzhacker Kabelzug",
+"Holzhacker am Kabel"
+],
+"en": "Cable Woodchopper",
+"id": "holzhacker-kabel",
+"n": "Holzhacker (Kabel, hoch nach tief)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 145
+},
+{
+"al": [
+"Low-to-High Woodchop",
+"Reverse Wood Chop"
+],
+"en": "Low-to-High Cable Chop",
+"id": "holzhacker-kabel-tief-hoch",
+"n": "Holzhacker (Kabel, tief nach hoch)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Band Woodchopper",
+"Band-Holzhacker",
+"Holzhacker mit Widerstandsband"
+],
+"en": "Band Woodchopper",
+"id": "holzhacker-band",
+"n": "Holzhacker (Band)",
+"t": "wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Dumbbell Woodchop",
+"KH-Holzhacker",
+"Holzhacker mit Kurzhantel"
+],
+"en": "Dumbbell Woodchopper",
+"id": "kh-holzhacker",
+"n": "Holzhacker (Kurzhantel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Side Bend",
+"Seitneigung",
+"Dumbbell Side Bend",
+"Seitbeugen mit Kurzhantel"
+],
+"en": "Dumbbell Side Bend",
+"id": "kh-seitbeugen",
+"n": "Seitbeugen (Kurzhantel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 1650
+},
+{
+"al": [
+"Kettlebell Windmill",
+"Windmühle",
+"Kettlebell-Windmill"
+],
+"en": "Kettlebell Windmill",
+"id": "kb-windmill",
+"n": "Windmill (Kettlebell)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Rotary Torso",
+"Torso Rotation Machine",
+"Bauch-Twist-Gerät"
+],
+"en": "Rotary Torso Machine",
+"id": "rotationsmaschine",
+"n": "Rumpfdrehung (Maschine)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 1374
+},
+{
+"al": [
+"Landmine Twist",
+"Landmine Rotations"
+],
+"en": "Landmine Rotation",
+"id": "landmine-rotation",
+"n": "Landmine-Rotation",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 1779
+},
+{
+"al": [
+"Rotational Med Ball Throw",
+"Medizinball seitlich werfen"
+],
+"en": "Medicine Ball Rotational Throw",
+"id": "medizinball-rotationswurf",
+"n": "Rotationswurf (Medizinball)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Kettlebell Around the World",
+"KB um den Körper"
+],
+"en": "Kettlebell Around the World",
+"id": "kb-around-the-world",
+"n": "Around the World (Kettlebell)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Vacuum",
+"Bauch einziehen"
+],
+"en": "Stomach Vacuum",
+"id": "stomach-vacuum",
+"n": "Bauchnabel einziehen (Vakuum)",
+"t": "zeit",
+"typ": "reha",
+"w": 2673
+},
+{
+"al": [
+"Bauchatmung",
+"Diaphragmatic Breathing",
+"90/90 Breathing"
+],
+"en": "90/90 Diaphragmatic Breathing",
+"id": "zwerchfellatmung",
+"n": "Zwerchfellatmung (90/90)",
+"t": "zeit",
+"typ": "reha",
+"w": 2564
+},
+{
+"al": [
+"Kegel",
+"Kegel-Übung",
+"Beckenboden",
+"Pelvic Floor"
+],
+"en": "Pelvic Floor Contractions (Kegel)",
+"id": "beckenboden-training",
+"n": "Beckenboden anspannen (Kegel)",
+"t": "zeit",
+"typ": "reha",
+"w": 2555
+},
+{
+"al": [
+"Sit to Stand",
+"Stuhl-Kniebeuge",
+"Chair Squat"
+],
+"en": "Sit-to-Stand",
+"id": "sitz-steh",
+"n": "Aufstehen vom Stuhl (Sit-to-Stand)",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Mini Squat",
+"Quarter Squat",
+"Viertelkniebeuge",
+"Viertel-Kniebeuge"
+],
+"en": "Mini Squat",
+"id": "mini-kniebeuge",
+"n": "Kniebeuge (Viertel, Mini)",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Kniebeugen",
+"Squat",
+"Squats",
+"Air Squat",
+"Bodyweight Squat"
+],
+"en": "Bodyweight Squat",
+"id": "kniebeuge",
+"n": "Kniebeuge (Körpergewicht)",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": 1312
+},
+{
+"al": [
+"Schnelle Kniebeugen",
+"Tempo-Kniebeugen",
+"Squat Intervalle"
+],
+"en": "Speed Squats",
+"id": "speed-squats",
+"n": "Kniebeuge (schnell, Speed Squats)",
+"t": "zeit_cardio",
+"typ": "hiit",
+"w": null
+},
+{
+"al": [
+"Sumo Squat",
+"Breite Kniebeuge"
+],
+"en": "Bodyweight Sumo Squat",
+"id": "sumo-kniebeuge",
+"n": "Sumo-Kniebeuge (Körpergewicht)",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Dumbbell Sumo Squat",
+"Plié Squat",
+"Sumo-Kniebeuge mit Kurzhantel"
+],
+"en": "Dumbbell Sumo Squat",
+"id": "kh-sumo-kniebeuge",
+"n": "Sumo-Kniebeuge (Kurzhantel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Goblet Squats",
+"Goblet-Kniebeuge",
+"Kelchkniebeuge"
+],
+"en": "Dumbbell Goblet Squat",
+"id": "goblet-squat",
+"n": "Goblet Squat (Kurzhantel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 203
+},
+{
+"al": [
+"Kettlebell Goblet Squat",
+"KB Goblet",
+"Goblet Squat mit Kettlebell"
+],
+"en": "Kettlebell Goblet Squat",
+"id": "kb-goblet-squat",
+"n": "Goblet Squat (Kettlebell)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Goblet Box Squat",
+"Box Squat Kurzhantel"
+],
+"en": "Dumbbell Goblet Box Squat",
+"id": "box-kniebeuge-kh",
+"n": "Box-Kniebeuge (Kurzhantel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Dumbbell Squat",
+"KH-Kniebeuge"
+],
+"en": "Dumbbell Squat",
+"id": "kh-kniebeuge",
+"n": "Kniebeuge (Kurzhantel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Dumbbell Front Squat",
+"KH-Frontkniebeuge",
+"Kurzhantel-Frontkniebeuge"
+],
+"en": "Dumbbell Front Squat",
+"id": "kh-frontkniebeuge",
+"n": "Frontkniebeuge (Kurzhantel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Double Kettlebell Front Squat",
+"KB Front Squat",
+"Doppel-Kettlebell-Frontkniebeuge"
+],
+"en": "Double Kettlebell Front Squat",
+"id": "kb-frontkniebeuge",
+"n": "Frontkniebeuge (Kettlebell, doppelt)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Band Squat",
+"Banded Squat",
+"Kniebeuge mit Band"
+],
+"en": "Band Squat",
+"id": "band-kniebeuge",
+"n": "Kniebeuge (Band)",
+"t": "wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"TRX Squat",
+"Assistierte Kniebeuge"
+],
+"en": "TRX Assisted Squat",
+"id": "trx-kniebeuge",
+"n": "Kniebeuge (TRX, assistiert)",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Back Squat",
+"Barbell Squat",
+"LH-Kniebeuge",
+"Kniebeugen LH",
+"Kniebeugen"
+],
+"en": "Barbell Back Squat",
+"id": "lh-kniebeuge",
+"n": "Kniebeuge (Langhantel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 615
+},
+{
+"al": [
+"Pause Squat",
+"Paused Squat"
+],
+"en": "Paused Back Squat",
+"id": "lh-kniebeuge-pause",
+"n": "Kniebeuge (Langhantel, Pause)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Barbell Box Squat",
+"Box Squat",
+"Box-Kniebeuge mit Langhantel"
+],
+"en": "Barbell Box Squat",
+"id": "lh-box-kniebeuge",
+"n": "Box-Kniebeuge (Langhantel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Zercher Squat",
+"Zercher Squats"
+],
+"en": "Zercher Squat",
+"id": "zercher-kniebeuge",
+"n": "Zercher-Kniebeuge (Langhantel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Front Squat",
+"Frontsquat"
+],
+"en": "Barbell Front Squat",
+"id": "frontkniebeuge",
+"n": "Frontkniebeuge (Langhantel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 257
+},
+{
+"al": [
+"Smith Machine Squat",
+"Multipresse Kniebeuge",
+"Kniebeuge an der Multipresse"
+],
+"en": "Smith Machine Squat",
+"id": "mp-kniebeuge",
+"n": "Kniebeuge (Multipresse)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 1747
+},
+{
+"al": [
+"Landmine Squat",
+"Landmine Squats",
+"Landmine-Kniebeuge"
+],
+"en": "Landmine Squat",
+"id": "landmine-kniebeuge",
+"n": "Kniebeuge (Landmine)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Hack Squat",
+"Hack-Squat",
+"Hackenschmidt Maschine"
+],
+"en": "Machine Hack Squat",
+"id": "hackenschmidt",
+"n": "Hackenschmidt-Kniebeuge (Maschine)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 1414
+},
+{
+"al": [
+"Pendulum Squat",
+"Pendel Squat",
+"Pendel-Kniebeuge"
+],
+"en": "Pendulum Squat",
+"id": "pendel-kniebeuge",
+"n": "Pendel-Kniebeuge (Maschine)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Leg Press",
+"Beindrücken",
+"45-Grad-Beinpresse",
+"Beinpresse"
+],
+"en": "Leg Press",
+"id": "beinpresse",
+"n": "Beinpresse (45°)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 371
+},
+{
+"al": [
+"Seated Leg Press",
+"Horizontale Beinpresse"
+],
+"en": "Seated Horizontal Leg Press",
+"id": "beinpresse-horizontal",
+"n": "Beinpresse (horizontal, sitzend)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"High Foot Leg Press",
+"Beinpresse Gesäßfokus"
+],
+"en": "Leg Press (High Foot Placement)",
+"id": "beinpresse-fuesse-hoch",
+"n": "Beinpresse (Füße hoch)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Single-Leg Press",
+"Einbeinige Beinpresse"
+],
+"en": "Single-Leg Press",
+"id": "beinpresse-einbeinig",
+"n": "Beinpresse (einbeinig)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 2677
+},
+{
+"al": [
+"Band Leg Press",
+"Liegende Beinpresse Band",
+"Beinpresse liegend mit Band"
+],
+"en": "Band Lying Leg Press",
+"id": "band-beinpresse-liegend",
+"n": "Beinpresse (Band, liegend)",
+"t": "wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Wall Sit",
+"Wandsitzen",
+"Stuhl an der Wand"
+],
+"en": "Wall Sit",
+"id": "wandsitz",
+"n": "Wandsitz",
+"t": "zeit",
+"typ": "kraft",
+"w": 1408
+},
+{
+"al": [
+"Spanish Squats",
+"Band-Kniebeuge isometrisch",
+"Spanish Squat mit Band"
+],
+"en": "Banded Spanish Squat",
+"id": "spanish-squat",
+"n": "Spanish Squat (Band)",
+"t": "zeit",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Single-Leg Box Squat",
+"Einbeiniges Aufstehen",
+"Einbeinige Box-Kniebeuge"
+],
+"en": "Single-Leg Box Squat",
+"id": "box-kniebeuge-einbeinig",
+"n": "Box-Kniebeuge (einbeinig)",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": 1948
+},
+{
+"al": [
+"TRX Pistol",
+"Assisted Pistol Squat",
+"Einbeinige Kniebeuge am Schlingentrainer"
+],
+"en": "TRX Assisted Pistol Squat",
+"id": "trx-pistol-assistiert",
+"n": "Pistol Squat (TRX, assistiert)",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Skater Squats",
+"Einbeinige Kniebeuge Skater"
+],
+"en": "Skater Squat",
+"id": "skater-kniebeuge",
+"n": "Skater Squat",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Shrimp Squats",
+"Krabben-Kniebeuge"
+],
+"en": "Shrimp Squat",
+"id": "shrimp-kniebeuge",
+"n": "Shrimp Squat",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Pistol",
+"Pistols",
+"Einbeinige Kniebeuge"
+],
+"en": "Pistol Squat",
+"id": "pistol-squat",
+"n": "Pistol Squat",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": 456
+},
+{
+"al": [
+"Sissy Squats",
+"Sissy-Kniebeuge"
+],
+"en": "Sissy Squat",
+"id": "sissy-squat",
+"n": "Sissy Squat",
+"t": "wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Cossack Squat",
+"Cossack Squats"
+],
+"en": "Cossack Squat",
+"id": "kosaken-kniebeuge",
+"n": "Kosaken-Kniebeuge",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": 1407
+},
+{
+"al": [
+"Lateral Step-Down",
+"Seitlicher Step-Down",
+"Step-down",
+"Eccentric Step-Down"
+],
+"en": "Lateral Step-Down",
+"id": "step-down-seitlich",
+"n": "Step-down (seitlich)",
+"t": "wdh",
+"typ": "reha",
+"w": null
+},
+{
+"al": [
+"Forward Step-Down",
+"Step Down",
+"Heel Tap Step-Down"
+],
+"en": "Eccentric Step-Down",
+"id": "step-down",
+"n": "Step-down (vorwärts)",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Step-ups",
+"Aufsteiger",
+"Box Step-up",
+"Stufensteigen"
+],
+"en": "Step-Up",
+"id": "step-up",
+"n": "Step-up",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": 981
+},
+{
+"al": [
+"Dumbbell Step-up",
+"Weighted Step-up",
+"Step-up mit Kurzhanteln"
+],
+"en": "Dumbbell Step-Up",
+"id": "kh-step-up",
+"n": "Step-up (Kurzhantel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 722
+},
+{
+"al": [
+"Lateral Step-up",
+"Seitlicher Step-up"
+],
+"en": "Lateral Step-Up",
+"id": "step-up-seitlich",
+"n": "Step-up (seitlich)",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Ausfallschritte",
+"Lunges",
+"Lunge",
+"Forward Lunge",
+"Ausfallschritt vorwärts"
+],
+"en": "Forward Lunge",
+"id": "ausfallschritt",
+"n": "Ausfallschritt (vorwärts)",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": 984
+},
+{
+"al": [
+"Dumbbell Lunge",
+"KH-Ausfallschritte",
+"Kurzhantel-Ausfallschritt vorwärts"
+],
+"en": "Dumbbell Forward Lunge",
+"id": "kh-ausfallschritt-vorwaerts",
+"n": "Ausfallschritt (Kurzhantel, vorwärts)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Reverse Lunge",
+"Reverse Lunges",
+"Rückwärts-Ausfallschritt",
+"Ausfallschritt rückwärts"
+],
+"en": "Reverse Lunge",
+"id": "ausfallschritt-rueckwaerts",
+"n": "Ausfallschritt (rückwärts)",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": 999
+},
+{
+"al": [
+"Ausfallschritte im Wechsel",
+"Alternating Reverse Lunges",
+"Lunge-Intervalle"
+],
+"en": "Alternating Reverse Lunge Intervals",
+"id": "ausfallschritt-wechsel-schnell",
+"n": "Ausfallschritt rückwärts (schnell im Wechsel)",
+"t": "zeit_cardio",
+"typ": "hiit",
+"w": null
+},
+{
+"al": [
+"Dumbbell Reverse Lunge",
+"KH-Ausfallschritt rückwärts",
+"Ausfallschritt rückwärts mit Kurzhanteln"
+],
+"en": "Dumbbell Reverse Lunge",
+"id": "kh-ausfallschritt-rueckwaerts",
+"n": "Ausfallschritt (Kurzhantel, rückwärts)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 1651
+},
+{
+"al": [
+"Goblet Reverse Lunge",
+"KB Reverse Lunge"
+],
+"en": "Kettlebell Goblet Reverse Lunge",
+"id": "kb-ausfallschritt-rueckwaerts",
+"n": "Ausfallschritt (Kettlebell, rückwärts)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Barbell Reverse Lunge",
+"LH Reverse Lunge",
+"Langhantel-Ausfallschritt rückwärts"
+],
+"en": "Barbell Reverse Lunge",
+"id": "lh-ausfallschritt-rueckwaerts",
+"n": "Ausfallschritt (Langhantel, rückwärts)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Landmine Reverse Lunge",
+"Landmine Lunge",
+"Landmine-Ausfallschritt rückwärts"
+],
+"en": "Landmine Reverse Lunge",
+"id": "landmine-ausfallschritt-rueckwaerts",
+"n": "Ausfallschritt (Landmine, rückwärts)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Walking Lunges",
+"Dumbbell Walking Lunge",
+"Ausfallschritte im Gehen mit Kurzhanteln"
+],
+"en": "Dumbbell Walking Lunge",
+"id": "kh-ausfallschritt-gehend",
+"n": "Ausfallschritt gehend (Kurzhantel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 206
+},
+{
+"al": [
+"Barbell Walking Lunge",
+"LH Walking Lunges",
+"Langhantel-Ausfallschritt gehend"
+],
+"en": "Barbell Walking Lunge",
+"id": "lh-ausfallschritt-gehend",
+"n": "Ausfallschritt gehend (Langhantel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Split Squats",
+"Statischer Ausfallschritt"
+],
+"en": "Split Squat",
+"id": "split-squat",
+"n": "Split Squat",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Dumbbell Split Squat",
+"KH Split Squat",
+"Split Squat mit Kurzhanteln"
+],
+"en": "Dumbbell Split Squat",
+"id": "kh-split-squat",
+"n": "Split Squat (Kurzhantel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 1366
+},
+{
+"al": [
+"Band Split Squat",
+"Banded Split Squat",
+"Split Squat mit Band"
+],
+"en": "Band Split Squat",
+"id": "band-split-squat",
+"n": "Split Squat (Band)",
+"t": "wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Smith Machine Split Squat",
+"Multipresse Split Squat",
+"Split Squat an der Multipresse"
+],
+"en": "Smith Machine Split Squat",
+"id": "mp-split-squat",
+"n": "Split Squat (Multipresse)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"BSS",
+"Bulgarische Kniebeuge",
+"Bulgarian Split Squats",
+"Bulgarischer Split Squat"
+],
+"en": "Bulgarian Split Squat",
+"id": "bulgarian-split-squat",
+"n": "Bulgarian Split Squat",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Dumbbell Bulgarian Split Squat",
+"KH BSS",
+"Bulgarischer Split Squat mit Kurzhanteln"
+],
+"en": "Dumbbell Bulgarian Split Squat",
+"id": "kh-bulgarian-split-squat",
+"n": "Bulgarian Split Squat (Kurzhantel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 1706
+},
+{
+"al": [
+"Barbell Bulgarian Split Squat",
+"LH BSS",
+"Langhantel-Bulgarian-Split-Squat"
+],
+"en": "Barbell Bulgarian Split Squat",
+"id": "lh-bulgarian-split-squat",
+"n": "Bulgarian Split Squat (Langhantel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"TRX Suspended Lunge",
+"TRX Ausfallschritt",
+"Ausfallschritt mit Fuß im Schlingentrainer"
+],
+"en": "TRX Suspended Lunge",
+"id": "trx-ausfallschritt-haengend",
+"n": "Bulgarian Split Squat (TRX)",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Side Lunge",
+"Lateral Lunge",
+"Seitlicher Ausfallschritt"
+],
+"en": "Lateral Lunge",
+"id": "seitlicher-ausfallschritt",
+"n": "Ausfallschritt (seitlich)",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Dumbbell Lateral Lunge",
+"KH Side Lunge",
+"Seitlicher Ausfallschritt mit Kurzhantel"
+],
+"en": "Dumbbell Lateral Lunge",
+"id": "kh-ausfallschritt-seitlich",
+"n": "Ausfallschritt (Kurzhantel, seitlich)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Jump Squat",
+"Jump Squats",
+"Squat Jumps"
+],
+"en": "Jump Squat",
+"id": "sprungkniebeuge",
+"n": "Sprungkniebeuge",
+"t": "wdh",
+"typ": "kraft",
+"w": 614
+},
+{
+"al": [
+"Tuck Jump",
+"Tuck Jumps",
+"Knieanzug-Sprung"
+],
+"en": "Tuck Jump",
+"id": "hocksprung",
+"n": "Hocksprung (Tuck Jump)",
+"t": "wdh",
+"typ": "hiit",
+"w": null
+},
+{
+"al": [
+"Box Jumps",
+"Kastensprung",
+"Sprung auf Box"
+],
+"en": "Box Jump",
+"id": "box-jumps",
+"n": "Box Jump",
+"t": "wdh",
+"typ": "kraft",
+"w": 1373
+},
+{
+"al": [
+"Broad Jump",
+"Weitsprung aus dem Stand"
+],
+"en": "Standing Broad Jump",
+"id": "standweitsprung",
+"n": "Standweitsprung",
+"t": "wdh",
+"typ": "kraft",
+"w": 2771
+},
+{
+"al": [
+"Jumping Lunges",
+"Split Jumps",
+"Wechselsprung",
+"Ausfallschritt-Sprünge"
+],
+"en": "Jumping Lunges",
+"id": "ausfallschritt-sprung",
+"n": "Ausfallschritt-Sprung",
+"t": "wdh",
+"typ": "hiit",
+"w": null
+},
+{
+"al": [
+"Leg Extension",
+"Leg Extensions",
+"Beinstrecken"
+],
+"en": "Leg Extension",
+"id": "beinstrecker",
+"n": "Beinstrecker (Maschine)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 369
+},
+{
+"al": [
+"Single-Leg Extension",
+"Einbeiniger Beinstrecker"
+],
+"en": "Single-Leg Leg Extension",
+"id": "beinstrecker-einbeinig",
+"n": "Beinstrecker (Maschine, einbeinig)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Band Leg Extension",
+"Beinstrecker mit Band",
+"Beinstrecker sitzend mit Band"
+],
+"en": "Seated Band Leg Extension",
+"id": "band-beinstrecker-sitzend",
+"n": "Beinstrecker (Band, sitzend)",
+"t": "wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Reverse Nordic Curl",
+"Reverse Nordics"
+],
+"en": "Reverse Nordic Curl",
+"id": "reverse-nordic",
+"n": "Reverse Nordic",
+"t": "wdh",
+"typ": "kraft",
+"w": 909
+},
+{
+"al": [
+"TKE",
+"Terminal Knee Extension"
+],
+"en": "Banded Terminal Knee Extension",
+"id": "terminal-knee-extension",
+"n": "Terminale Knieextension (Band)",
+"t": "wdh",
+"typ": "reha",
+"w": 2494
+},
+{
+"al": [
+"Quad Sets",
+"Quadrizeps-Anspannung"
+],
+"en": "Quad Set",
+"id": "quadrizeps-anspannen",
+"n": "Quadrizeps anspannen (Quad Set)",
+"t": "zeit",
+"typ": "reha",
+"w": 2617
+},
+{
+"al": [
+"Straight Leg Raise",
+"SLR",
+"Gestrecktes Beinheben im Liegen"
+],
+"en": "Straight Leg Raise",
+"id": "beinheben-gestreckt",
+"n": "Beinheben gestreckt (Rückenlage)",
+"t": "wdh",
+"typ": "reha",
+"w": null
+},
+{
+"al": [
+"Backward Sled Drag",
+"Sled Drag",
+"Schlitten rückwärts ziehen",
+"Sled Drag rückwärts",
+"Reverse Sled Drag"
+],
+"en": "Backward Sled Drag",
+"id": "schlitten-ziehen-rueckwaerts",
+"n": "Schlitten ziehen (rückwärts)",
+"t": "distanz_gewicht",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Trap Bar Deadlift",
+"Hex Bar Deadlift",
+"Hexbar-Kreuzheben",
+"Trap-Bar-Kreuzheben",
+"Hex-Bar-Kreuzheben"
+],
+"en": "Trap Bar Deadlift",
+"id": "trap-bar-kreuzheben",
+"n": "Kreuzheben (Trap-Bar)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"RDL",
+"Romanian Deadlift",
+"LH-RDL",
+"Rumänisches Kreuzheben"
+],
+"en": "Barbell Romanian Deadlift",
+"id": "lh-rdl",
+"n": "Rumänisches Kreuzheben (Langhantel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 507
+},
+{
+"al": [
+"KH-RDL",
+"Dumbbell RDL",
+"Rumänisches Kreuzheben KH",
+"Rumänisches Kreuzheben mit Kurzhanteln"
+],
+"en": "Dumbbell Romanian Deadlift",
+"id": "kh-rdl",
+"n": "Rumänisches Kreuzheben (Kurzhantel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 1652
+},
+{
+"al": [
+"Kettlebell RDL",
+"KB-RDL",
+"Rumänisches Kreuzheben mit Kettlebell"
+],
+"en": "Kettlebell Romanian Deadlift",
+"id": "kb-rdl",
+"n": "Rumänisches Kreuzheben (Kettlebell)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Smith Machine RDL",
+"RDL Smith",
+"Rumänisches Kreuzheben an der Multipresse"
+],
+"en": "Smith Machine Romanian Deadlift",
+"id": "mp-rdl",
+"n": "Rumänisches Kreuzheben (Multipresse)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Landmine RDL",
+"Landmine Romanian Deadlift",
+"Landmine-RDL"
+],
+"en": "Landmine Romanian Deadlift",
+"id": "landmine-rdl",
+"n": "Rumänisches Kreuzheben (Landmine)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Band RDL",
+"Banded RDL",
+"Rumänisches Kreuzheben mit Widerstandsband"
+],
+"en": "Band Romanian Deadlift",
+"id": "band-rdl",
+"n": "Rumänisches Kreuzheben (Band)",
+"t": "wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"B-Stance RDL",
+"Kickstand RDL",
+"B-Stance-RDL mit Kurzhanteln"
+],
+"en": "B-Stance Dumbbell RDL",
+"id": "kh-rdl-b-stance",
+"n": "Rumänisches Kreuzheben (Kurzhantel, B-Stance)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Stiff-Legged Deadlift",
+"SLDL",
+"Steifes Kreuzheben"
+],
+"en": "Barbell Stiff-Leg Deadlift",
+"id": "lh-kreuzheben-gestreckt",
+"n": "Kreuzheben mit gestreckten Beinen (Langhantel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Dumbbell Stiff-Leg Deadlift",
+"KH SLDL"
+],
+"en": "Dumbbell Stiff-Leg Deadlift",
+"id": "kh-kreuzheben-gestreckt",
+"n": "Kreuzheben mit gestreckten Beinen (Kurzhantel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Single-Leg RDL",
+"Einbeiniges Kreuzheben",
+"Standwaage"
+],
+"en": "Single-Leg Romanian Deadlift",
+"id": "rdl-einbeinig",
+"n": "Rumänisches Kreuzheben (einbeinig)",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": 1388
+},
+{
+"al": [
+"Single-Leg Dumbbell RDL",
+"KH einbeiniges Kreuzheben",
+"Einbeiniges Kreuzheben mit Kurzhantel"
+],
+"en": "Single-Leg Dumbbell RDL",
+"id": "kh-rdl-einbeinig",
+"n": "Rumänisches Kreuzheben (Kurzhantel, einbeinig)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 1736
+},
+{
+"al": [
+"Single-Leg Kettlebell RDL",
+"KB einbeiniges Kreuzheben",
+"Einbeiniges Kettlebell-RDL"
+],
+"en": "Single-Leg Kettlebell RDL",
+"id": "kb-rdl-einbeinig",
+"n": "Rumänisches Kreuzheben (Kettlebell, einbeinig)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Good Mornings",
+"Guten Morgen"
+],
+"en": "Bodyweight Good Morning",
+"id": "good-morning",
+"n": "Good Morning (Körpergewicht)",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": 1392
+},
+{
+"al": [
+"Band Good Morning",
+"Banded Good Morning",
+"Good Morning mit Band"
+],
+"en": "Band Good Morning",
+"id": "band-good-morning",
+"n": "Good Morning (Band)",
+"t": "wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Barbell Good Morning",
+"LH Good Morning"
+],
+"en": "Barbell Good Morning",
+"id": "lh-good-morning",
+"n": "Good Morning (Langhantel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Lying Leg Curl",
+"Leg Curl",
+"Beinbeuger"
+],
+"en": "Lying Leg Curl",
+"id": "beinbeuger-liegend",
+"n": "Beinbeuger (Maschine, liegend)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 365
+},
+{
+"al": [
+"Seated Leg Curl",
+"Leg Curl sitzend"
+],
+"en": "Seated Leg Curl",
+"id": "beinbeuger-sitzend",
+"n": "Beinbeuger (Maschine, sitzend)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 366
+},
+{
+"al": [
+"Standing Leg Curl",
+"Leg Curl stehend"
+],
+"en": "Standing Leg Curl",
+"id": "beinbeuger-stehend",
+"n": "Beinbeuger (Maschine, stehend)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 367
+},
+{
+"al": [
+"Cable Leg Curl",
+"Kabel-Beinbeuger",
+"Stehender Beinbeuger am Kabel"
+],
+"en": "Standing Cable Leg Curl",
+"id": "beinbeuger-kabel-stehend",
+"n": "Beinbeuger (Kabel, stehend)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Dumbbell Leg Curl",
+"KH-Beinbeuger"
+],
+"en": "Dumbbell Lying Leg Curl",
+"id": "kh-beinbeuger",
+"n": "Beinbeuger (Kurzhantel, Bank)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Band Leg Curl",
+"Band-Beinbeuger"
+],
+"en": "Band Leg Curl",
+"id": "band-beinbeuger",
+"n": "Beinbeuger (Band)",
+"t": "wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Swiss Ball Leg Curl",
+"Ball Hamstring Curl",
+"Beinbeuger auf dem Gymnastikball"
+],
+"en": "Swiss Ball Hamstring Curl",
+"id": "ball-beinbeuger",
+"n": "Beinbeuger (Gymnastikball)",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Slider Leg Curl",
+"Slider Hamstring Curl",
+"Beinbeuger mit Sliders"
+],
+"en": "Slider Hamstring Curl",
+"id": "slider-beinbeuger",
+"n": "Beinbeuger (Sliders)",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": 1833
+},
+{
+"al": [
+"Towel Leg Curl",
+"Towel Hamstring Curl",
+"Beinbeuger mit Handtuch auf glattem Boden"
+],
+"en": "Towel Hamstring Curl",
+"id": "handtuch-beinbeuger",
+"n": "Beinbeuger (Handtuch)",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"TRX Hamstring Curl",
+"TRX Leg Curl",
+"Beinbeuger im Schlingentrainer"
+],
+"en": "TRX Hamstring Curl",
+"id": "trx-beinbeuger",
+"n": "Beinbeuger (TRX)",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Nordic Hamstring Curl",
+"Nordics",
+"Nordic Curls"
+],
+"en": "Nordic Hamstring Curl",
+"id": "nordic-curl",
+"n": "Nordic Curl",
+"t": "wdh",
+"typ": "kraft",
+"w": 910
+},
+{
+"al": [
+"GHR",
+"Glute Ham Raise"
+],
+"en": "Glute-Ham Raise",
+"id": "glute-ham-raise",
+"n": "Glute-Ham-Raise (GHD)",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Adduktoren-Maschine",
+"Hip Adduction",
+"Adduktoren",
+"Innenschenkel"
+],
+"en": "Hip Adduction Machine",
+"id": "adduktoren-maschine",
+"n": "Adduktion (Maschine)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 12
+},
+{
+"al": [
+"Cable Hip Adduction",
+"Kabel-Adduktion"
+],
+"en": "Cable Hip Adduction",
+"id": "kabel-adduktion",
+"n": "Adduktion (Kabel, stehend)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 1724
+},
+{
+"al": [
+"Band Hip Adduction",
+"Band-Adduktion",
+"Hüftadduktion stehend mit Band"
+],
+"en": "Standing Band Hip Adduction",
+"id": "adduktion-band-stehend",
+"n": "Adduktion (Band, stehend)",
+"t": "wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Side-Lying Adduction",
+"Innenschenkel liegend"
+],
+"en": "Side-Lying Hip Adduction",
+"id": "adduktion-seitlage",
+"n": "Adduktion (Seitlage)",
+"t": "wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Ball Squeeze",
+"Adductor Squeeze",
+"Ball zwischen den Knien zusammendrücken"
+],
+"en": "Ball Squeeze Adduction",
+"id": "ball-adduktion",
+"n": "Adduktion (Ball zwischen den Knien)",
+"t": "zeit",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Copenhagen Adduction",
+"Copenhagen Planks"
+],
+"en": "Copenhagen Plank",
+"id": "copenhagen-plank",
+"n": "Copenhagen Plank (lang)",
+"t": "zeit",
+"typ": "kraft",
+"w": 1605
+},
+{
+"al": [
+"Short Lever Copenhagen",
+"Copenhagen kurzer Hebel"
+],
+"en": "Short-Lever Copenhagen Plank",
+"id": "copenhagen-plank-kurz",
+"n": "Copenhagen Plank (kurz, Knie auf Bank)",
+"t": "zeit",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Band Hip Flexion",
+"Hip Flexor Raise",
+"Hüftbeugung gegen Band im Stand",
+"Psoas-March",
+"Hip Flexor March"
+],
+"en": "Standing Banded Hip Flexion",
+"id": "band-hueftbeugung",
+"n": "Hüftbeugung (Band, stehend)",
+"t": "wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Single-Leg Balance",
+"Storch",
+"Auf einem Bein stehen",
+"Einbeinig stehen",
+"Single Leg Balance"
+],
+"en": "Single-Leg Stance",
+"id": "einbeinstand",
+"n": "Einbeinstand",
+"t": "zeit",
+"typ": "balance",
+"w": null
+},
+{
+"al": [
+"Balance Pad",
+"Einbeinstand instabil",
+"Wackelbrett",
+"Einbeinstand auf instabiler Unterlage",
+"Balancekissen"
+],
+"en": "Single-Leg Balance on Unstable Surface",
+"id": "einbeinstand-instabil",
+"n": "Einbeinstand (Balancekissen)",
+"t": "zeit",
+"typ": "balance",
+"w": null
+},
+{
+"al": [
+"Tandem Walk",
+"Seiltänzergang",
+"Fuß vor Fuß",
+"Heel-to-Toe Walk"
+],
+"en": "Tandem Walk",
+"id": "tandemgang",
+"n": "Tandemgang",
+"t": "wdh",
+"typ": "balance",
+"w": null
+},
+{
+"al": [
+"Y Balance Reach",
+"Sternreichweite",
+"Star Excursion",
+"Y-Balance Test"
+],
+"en": "Y-Balance Reach",
+"id": "y-balance",
+"n": "Y-Balance",
+"t": "wdh",
+"typ": "balance",
+"w": null
+},
+{
+"al": [
+"Rückwärtsstütz",
+"Reverse Planks"
+],
+"en": "Reverse Plank",
+"id": "plank-rueckwaerts",
+"n": "Umgekehrter Stütz (Reverse Plank)",
+"t": "zeit",
+"typ": "kraft",
+"w": 500
+},
+{
+"al": [
+"Reverse Hack Squat",
+"Umgekehrter Hack Squat",
+"Umgekehrte Hackenschmidt-Kniebeuge"
+],
+"en": "Reverse Hack Squat",
+"id": "hackenschmidt-reverse",
+"n": "Hackenschmidt-Kniebeuge (umgekehrt)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Skater Jumps",
+"Skaters",
+"Eisschnellläufer",
+"Lateral Bounds"
+],
+"en": "Skater Jumps",
+"id": "skater-sprung",
+"n": "Skater-Sprung",
+"t": "wdh",
+"typ": "hiit",
+"w": null
+},
+{
+"al": [
+"Band Deadlift",
+"Banded Deadlift",
+"Kreuzheben mit Band"
+],
+"en": "Band Deadlift",
+"id": "band-kreuzheben",
+"n": "Kreuzheben (Band)",
+"t": "wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Knicks-Ausfallschritt",
+"Curtsy Lunges",
+"Überkreuz-Ausfallschritt"
+],
+"en": "Curtsy Lunge",
+"id": "curtsy-lunge",
+"n": "Curtsy Lunge",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Skater Step",
+"Eisschnellläufer-Schritt",
+"Skater leise"
+],
+"en": "Low-Impact Skater",
+"id": "skater-schritt",
+"n": "Skater-Schritt (ohne Sprung)",
+"t": "zeit_cardio",
+"typ": "hiit",
+"w": null
+},
+{
+"al": [
+"Beckenheben",
+"Hüftbrücke",
+"Bridge",
+"Glute Bridges"
+],
+"en": "Glute Bridge",
+"id": "glute-bridge",
+"n": "Glute Bridge",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": 1906
+},
+{
+"al": [
+"Single-Leg Glute Bridge",
+"Einbeiniges Beckenheben",
+"Einbeinige Glute Bridge"
+],
+"en": "Single-Leg Glute Bridge",
+"id": "glute-bridge-einbeinig",
+"n": "Glute Bridge (einbeinig)",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": 1740
+},
+{
+"al": [
+"Glute Bridge March",
+"Marching Bridge"
+],
+"en": "Glute Bridge March",
+"id": "glute-bridge-marsch",
+"n": "Glute Bridge mit Marschieren",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Dumbbell Glute Bridge",
+"KH Glute Bridge",
+"Glute Bridge mit Kurzhantel"
+],
+"en": "Dumbbell Glute Bridge",
+"id": "glute-bridge-kh",
+"n": "Glute Bridge (Kurzhantel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Barbell Glute Bridge",
+"LH Glute Bridge",
+"Langhantel-Glute-Bridge"
+],
+"en": "Barbell Glute Bridge",
+"id": "lh-glute-bridge",
+"n": "Glute Bridge (Langhantel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Banded Glute Bridge",
+"Glute Bridge Band Knie",
+"Glute Bridge mit Miniband"
+],
+"en": "Banded Glute Bridge",
+"id": "glute-bridge-miniband",
+"n": "Glute Bridge (Miniband)",
+"t": "wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Band Glute Bridge",
+"Resistance Band Bridge",
+"Glute Bridge mit Band über der Hüfte"
+],
+"en": "Banded Glute Bridge (Band over Hips)",
+"id": "band-glute-bridge",
+"n": "Glute Bridge (Band über der Hüfte)",
+"t": "wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Froschbrücke",
+"Frog Pump"
+],
+"en": "Frog Pumps",
+"id": "frog-pumps",
+"n": "Frog Pumps",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Bodyweight Hip Thrust",
+"Hip Thrusts ohne Gewicht"
+],
+"en": "Bodyweight Hip Thrust",
+"id": "hip-thrust",
+"n": "Hip Thrust (Körpergewicht)",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Hip Thrust",
+"Hip Thrusts",
+"Barbell Hip Thrust",
+"Beckenheben LH"
+],
+"en": "Barbell Hip Thrust",
+"id": "lh-hip-thrust",
+"n": "Hip Thrust (Langhantel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 294
+},
+{
+"al": [
+"Dumbbell Hip Thrust",
+"KH Hip Thrust",
+"Hip Thrust mit Kurzhantel"
+],
+"en": "Dumbbell Hip Thrust",
+"id": "kh-hip-thrust",
+"n": "Hip Thrust (Kurzhantel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 1642
+},
+{
+"al": [
+"Smith Machine Hip Thrust",
+"Multipresse Hip Thrust",
+"Hip Thrust an der Multipresse"
+],
+"en": "Smith Machine Hip Thrust",
+"id": "mp-hip-thrust",
+"n": "Hip Thrust (Multipresse)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Single-Leg Hip Thrust",
+"Einbeiniger Hip Thrust"
+],
+"en": "Single-Leg Hip Thrust",
+"id": "hip-thrust-einbeinig",
+"n": "Hip Thrust (einbeinig)",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": 1913
+},
+{
+"al": [
+"Glute Drive",
+"Hip Thrust Machine",
+"Glute Maschine"
+],
+"en": "Hip Thrust Machine",
+"id": "glute-maschine",
+"n": "Hip Thrust (Maschine)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 1528
+},
+{
+"al": [
+"Glute Kickback Machine",
+"Gesäßkickback Maschine",
+"Gesäß-Kickback an der Maschine"
+],
+"en": "Machine Glute Kickback",
+"id": "glute-kickback-maschine",
+"n": "Glute Kickback (Maschine)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 1723
+},
+{
+"al": [
+"Cable Kickback",
+"Kabel-Kickback Gesäß",
+"Glute Kickbacks",
+"Gesäß-Kickback am Kabel"
+],
+"en": "Cable Glute Kickback",
+"id": "kabel-gesaess-kickback",
+"n": "Glute Kickback (Kabel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 1131
+},
+{
+"al": [
+"Bent-Over Cable Kickback",
+"Kabel-Kickback gebeugt"
+],
+"en": "Bent-Over Cable Glute Kickback",
+"id": "kabel-kickback-gebeugt",
+"n": "Glute Kickback (Kabel, vorgebeugt)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Band Glute Kickback",
+"Band-Kickback Gesäß"
+],
+"en": "Band Glute Kickback",
+"id": "band-kickback",
+"n": "Glute Kickback (Band)",
+"t": "wdh",
+"typ": "kraft",
+"w": 1613
+},
+{
+"al": [
+"Standing Glute Kickback",
+"Kickback im Stand"
+],
+"en": "Standing Glute Kickback",
+"id": "kickback-stehend",
+"n": "Glute Kickback (stehend, Körpergewicht)",
+"t": "wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Donkey Kicks",
+"Donkey Kick",
+"Kickback kniend"
+],
+"en": "Donkey Kick",
+"id": "eselstritt",
+"n": "Eselstritt (Vierfüßlerstand)",
+"t": "wdh",
+"typ": "kraft",
+"w": 990
+},
+{
+"al": [
+"Prone Leg Lift",
+"Prone Hip Extension",
+"Beinheben in Bauchlage"
+],
+"en": "Prone Leg Lift",
+"id": "beinheben-bauchlage",
+"n": "Beinheben (Bauchlage)",
+"t": "wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Reverse Hyper",
+"Umgekehrte Hyperextension"
+],
+"en": "Reverse Hyperextension",
+"id": "reverse-hyperextension",
+"n": "Reverse Hyperextension (Bank)",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": 1809
+},
+{
+"al": [
+"45 Degree Hip Extension",
+"Glute Hyperextension",
+"45°-Rückenstrecker mit Gesäßfokus"
+],
+"en": "45° Back Extension (Glute Bias)",
+"id": "hyperextension-45-gesaess",
+"n": "Hyperextension (45°, Gesäß)",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Cable Pull-Through",
+"Pull Through"
+],
+"en": "Cable Pull-Through",
+"id": "kabel-pull-through",
+"n": "Pull-through (Kabel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 1751
+},
+{
+"al": [
+"Band Pull-Through",
+"Band Pull Through",
+"Pull-Through mit Widerstandsband"
+],
+"en": "Band Pull-Through",
+"id": "band-pull-through",
+"n": "Pull-through (Band)",
+"t": "wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"KB Swing",
+"Swings",
+"Kettlebell Swings",
+"Russian Swing",
+"KB-Swing"
+],
+"en": "Kettlebell Swing",
+"id": "kb-swing",
+"n": "Kettlebell Swing",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 960
+},
+{
+"al": [
+"One-Arm Kettlebell Swing",
+"Einarmiger Swing",
+"Einarmiger Kettlebell Swing"
+],
+"en": "Single-Arm Kettlebell Swing",
+"id": "kb-swing-einarmig",
+"n": "Kettlebell Swing (einarmig)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"American Kettlebell Swing",
+"American Swing",
+"Amerikanischer Kettlebell-Swing"
+],
+"en": "American Kettlebell Swing",
+"id": "kb-swing-amerikanisch",
+"n": "Kettlebell Swing (amerikanisch)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Kettlebell Deadlift",
+"KB-Kreuzheben",
+"Kettlebell-Kreuzheben",
+"KB-Deadlift"
+],
+"en": "Kettlebell Deadlift",
+"id": "kb-kreuzheben",
+"n": "Kreuzheben (Kettlebell)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 1003
+},
+{
+"al": [
+"Dumbbell Deadlift",
+"KH-Kreuzheben",
+"Kurzhantel-Kreuzheben"
+],
+"en": "Dumbbell Deadlift",
+"id": "kh-kreuzheben",
+"n": "Kreuzheben (Kurzhantel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 1370
+},
+{
+"al": [
+"Kettlebell Sumo Deadlift",
+"KB Sumo",
+"Sumo-Kreuzheben mit Kettlebell"
+],
+"en": "Kettlebell Sumo Deadlift",
+"id": "kb-sumo-kreuzheben",
+"n": "Sumo-Kreuzheben (Kettlebell)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 1612
+},
+{
+"al": [
+"Dumbbell Sumo Deadlift",
+"KH Sumo",
+"Sumo-Kreuzheben mit Kurzhantel"
+],
+"en": "Dumbbell Sumo Deadlift",
+"id": "kh-sumo-kreuzheben",
+"n": "Sumo-Kreuzheben (Kurzhantel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 1088
+},
+{
+"al": [
+"Sumo Deadlift",
+"Sumo Kreuzheben LH"
+],
+"en": "Barbell Sumo Deadlift",
+"id": "lh-sumo-kreuzheben",
+"n": "Sumo-Kreuzheben (Langhantel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 630
+},
+{
+"al": [
+"Hüft-Flugzeug",
+"Airplane"
+],
+"en": "Hip Airplane",
+"id": "hip-airplane",
+"n": "Hip Airplane",
+"t": "wdh",
+"typ": "balance",
+"w": 2447
+},
+{
+"al": [
+"Muschel",
+"Clamshells",
+"Clam Shell"
+],
+"en": "Clamshell",
+"id": "clamshell",
+"n": "Clamshell",
+"t": "wdh",
+"typ": "kraft",
+"w": 1823
+},
+{
+"al": [
+"Banded Clamshell",
+"Muschel mit Band",
+"Clamshell mit Miniband"
+],
+"en": "Banded Clamshell",
+"id": "clamshell-miniband",
+"n": "Clamshell (Miniband)",
+"t": "wdh",
+"typ": "kraft",
+"w": 1842
+},
+{
+"al": [
+"Side Plank Clamshell",
+"Seitstütz Muschel",
+"Seitstütz mit Clamshell"
+],
+"en": "Side Plank Clamshell",
+"id": "seitstuetz-clamshell",
+"n": "Clamshell im Seitstütz",
+"t": "wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Seitliches Beinheben",
+"Side-Lying Leg Raise",
+"Side Leg Raise",
+"Seitliches Beinheben in Seitenlage"
+],
+"en": "Side-Lying Hip Abduction",
+"id": "seitliches-beinheben",
+"n": "Abduktion (Seitlage)",
+"t": "wdh",
+"typ": "kraft",
+"w": 1202
+},
+{
+"al": [
+"Standing Hip Abduction",
+"Bein seitlich heben",
+"Abduktion im Stand"
+],
+"en": "Standing Hip Abduction",
+"id": "stehende-abduktion",
+"n": "Abduktion (stehend)",
+"t": "wdh",
+"typ": "kraft",
+"w": 1096
+},
+{
+"al": [
+"Abduktoren-Maschine",
+"Hip Abduction Machine",
+"Außenschenkel"
+],
+"en": "Hip Abduction Machine",
+"id": "abduktoren-maschine",
+"n": "Abduktion (Maschine)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 1748
+},
+{
+"al": [
+"Cable Hip Abduction",
+"Kabel-Abduktion"
+],
+"en": "Cable Hip Abduction",
+"id": "kabel-abduktion",
+"n": "Abduktion (Kabel, stehend)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Seated Banded Abduction",
+"Miniband sitzend",
+"Sitzende Abduktion mit Miniband"
+],
+"en": "Seated Banded Hip Abduction",
+"id": "miniband-abduktion-sitzend",
+"n": "Abduktion (Miniband, sitzend)",
+"t": "wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Fire Hydrants",
+"Hydrant",
+"Hund am Baum"
+],
+"en": "Fire Hydrant",
+"id": "fire-hydrant",
+"n": "Fire Hydrant",
+"t": "wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Banded Fire Hydrant",
+"Fire Hydrant Band",
+"Fire Hydrant mit Miniband"
+],
+"en": "Banded Fire Hydrant",
+"id": "miniband-fire-hydrant",
+"n": "Fire Hydrant (Miniband)",
+"t": "wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Lateral Band Walk",
+"Band Walk",
+"Seitwärtsgehen Band",
+"Seitgehen mit Miniband"
+],
+"en": "Banded Lateral Walk",
+"id": "miniband-seitgehen",
+"n": "Seitgehen (Miniband)",
+"t": "wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Monster Walks",
+"Monstergang",
+"Monster Walk mit Miniband"
+],
+"en": "Banded Monster Walk",
+"id": "monster-walk",
+"n": "Monster Walk (Miniband)",
+"t": "wdh",
+"typ": "kraft",
+"w": 2665
+},
+{
+"al": [
+"Pelvic Drop",
+"Becken heben im Stand",
+"Hip Hike"
+],
+"en": "Hip Hitch",
+"id": "hip-hitch",
+"n": "Hip Hitch (Stufe)",
+"t": "wdh",
+"typ": "reha",
+"w": null
+},
+{
+"al": [
+"Calf Raises",
+"Zehenstand",
+"Calf Raise"
+],
+"en": "Standing Calf Raise",
+"id": "wadenheben",
+"n": "Wadenheben (stehend)",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": 1243
+},
+{
+"al": [
+"Single-Leg Calf Raise",
+"Einbeiniges Wadenheben"
+],
+"en": "Single-Leg Calf Raise",
+"id": "wadenheben-einbeinig",
+"n": "Wadenheben (einbeinig)",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": 702
+},
+{
+"al": [
+"Calf Raise on Step",
+"Wadenheben an der Treppe",
+"Wadenheben auf der Stufe"
+],
+"en": "Calf Raise on a Step",
+"id": "wadenheben-stufe",
+"n": "Wadenheben (Stufe)",
+"t": "wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Eccentric Calf Raise",
+"Alfredson",
+"Exzentrisches Wadenheben an der Stufe",
+"Alfredson-Protokoll",
+"Heel Drop"
+],
+"en": "Eccentric Heel Drop",
+"id": "wadenheben-exzentrisch",
+"n": "Wadenheben exzentrisch (Stufe)",
+"t": "koerpergewicht_plus",
+"typ": "reha",
+"w": null
+},
+{
+"al": [
+"Dumbbell Calf Raise",
+"KH Wadenheben",
+"Wadenheben mit Kurzhanteln"
+],
+"en": "Dumbbell Calf Raise",
+"id": "kh-wadenheben",
+"n": "Wadenheben (Kurzhantel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 2661
+},
+{
+"al": [
+"Single-Leg Dumbbell Calf Raise",
+"KH Wadenheben einbeinig",
+"Einbeiniges Wadenheben mit Kurzhantel"
+],
+"en": "Single-Leg Dumbbell Calf Raise",
+"id": "kh-wadenheben-einbeinig",
+"n": "Wadenheben (Kurzhantel, einbeinig)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Kettlebell Calf Raise",
+"KB Wadenheben",
+"Einbeiniges Wadenheben mit Kettlebell"
+],
+"en": "Single-Leg Kettlebell Calf Raise",
+"id": "kb-wadenheben-einbeinig",
+"n": "Wadenheben (Kettlebell, einbeinig)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Barbell Calf Raise",
+"LH Wadenheben",
+"Langhantel-Wadenheben stehend"
+],
+"en": "Barbell Standing Calf Raise",
+"id": "lh-wadenheben",
+"n": "Wadenheben (Langhantel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Smith Machine Calf Raise",
+"Multipresse Wadenheben",
+"Wadenheben an der Multipresse"
+],
+"en": "Smith Machine Calf Raise",
+"id": "mp-wadenheben",
+"n": "Wadenheben (Multipresse)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Standing Calf Raise Machine",
+"Wadenmaschine"
+],
+"en": "Standing Calf Raise Machine",
+"id": "wadenmaschine-stehend",
+"n": "Wadenheben (Maschine, stehend)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 622
+},
+{
+"al": [
+"Leg Press Calf Raise",
+"Calf Press",
+"Wadendrücken an der Beinpresse"
+],
+"en": "Leg Press Calf Raise",
+"id": "beinpresse-wadendruecken",
+"n": "Wadendrücken (Beinpresse)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 146
+},
+{
+"al": [
+"Seated Calf Raise",
+"Soleus-Maschine"
+],
+"en": "Seated Calf Raise Machine",
+"id": "wadenmaschine-sitzend",
+"n": "Wadenheben (Maschine, sitzend)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 590
+},
+{
+"al": [
+"Seated Dumbbell Calf Raise",
+"Sitzendes Wadenheben",
+"Wadenheben sitzend mit Kurzhanteln"
+],
+"en": "Seated Dumbbell Calf Raise",
+"id": "kh-wadenheben-sitzend",
+"n": "Wadenheben (Kurzhantel, sitzend)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 1620
+},
+{
+"al": [
+"Bent-Knee Calf Raise",
+"Soleus Raise"
+],
+"en": "Bent-Knee Calf Raise (Soleus)",
+"id": "wadenheben-gebeugt",
+"n": "Wadenheben (Knie gebeugt, Soleus)",
+"t": "wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Band Plantar Flexion",
+"Band Calf Press"
+],
+"en": "Band Plantar Flexion",
+"id": "band-wadendruecken",
+"n": "Wadendrücken (Band, sitzend)",
+"t": "wdh",
+"typ": "kraft",
+"w": 1242
+},
+{
+"al": [
+"Toe Walk",
+"Zehengang"
+],
+"en": "Toe Walk",
+"id": "zehenspitzengang",
+"n": "Zehenspitzengang",
+"t": "zeit",
+"typ": "reha",
+"w": null
+},
+{
+"al": [
+"Heel Walk",
+"Hackengang"
+],
+"en": "Heel Walk",
+"id": "fersengang",
+"n": "Fersengang",
+"t": "zeit",
+"typ": "reha",
+"w": null
+},
+{
+"al": [
+"Schienbeinheben",
+"Tibialis Raises",
+"Tib Raise"
+],
+"en": "Tibialis Raise",
+"id": "tibialis-heben",
+"n": "Tibialis Raise (Wand)",
+"t": "wdh",
+"typ": "kraft",
+"w": 1200
+},
+{
+"al": [
+"Band Dorsiflexion",
+"Fußheben Band"
+],
+"en": "Band Dorsiflexion",
+"id": "band-dorsalflexion",
+"n": "Dorsalflexion (Band)",
+"t": "wdh",
+"typ": "reha",
+"w": 1241
+},
+{
+"al": [
+"Ankle Eversion",
+"Fuß nach außen",
+"Pronation gegen Band"
+],
+"en": "Band Ankle Eversion",
+"id": "band-eversion",
+"n": "Fuß-Eversion (Band)",
+"t": "wdh",
+"typ": "reha",
+"w": null
+},
+{
+"al": [
+"Ankle Inversion",
+"Fuß nach innen",
+"Supination gegen Band"
+],
+"en": "Band Ankle Inversion",
+"id": "band-inversion",
+"n": "Fuß-Inversion (Band)",
+"t": "wdh",
+"typ": "reha",
+"w": null
+},
+{
+"al": [
+"Short Foot",
+"Fußgewölbe aktivieren",
+"Fußgewölbe-Training"
+],
+"en": "Short Foot Exercise",
+"id": "kurzer-fuss",
+"n": "Kurzer Fuß",
+"t": "zeit",
+"typ": "reha",
+"w": null
+},
+{
+"al": [
+"Pogo Jumps",
+"Pogos",
+"Sprunggelenk-Sprünge",
+"Fußgelenksprünge"
+],
+"en": "Pogo Hops",
+"id": "pogo-spruenge",
+"n": "Pogo-Sprünge",
+"t": "wdh",
+"typ": "kraft",
+"w": 2768
+},
+{
+"al": [
+"Burpees",
+"Liegestützsprung"
+],
+"en": "Burpee",
+"id": "burpee",
+"n": "Burpee",
+"t": "wdh",
+"typ": "hiit",
+"w": 132
+},
+{
+"al": [
+"Step-Back Burpee",
+"Low-Impact Burpee",
+"Burpee ohne Sprung"
+],
+"en": "Step-Back Burpee",
+"id": "burpee-ohne-sprung",
+"n": "Burpee (ohne Sprung)",
+"t": "wdh",
+"typ": "hiit",
+"w": null
+},
+{
+"al": [
+"Raupe mit Liegestütz",
+"Walkout Push-up",
+"Inchworm Pushups"
+],
+"en": "Inchworm Push-up",
+"id": "inchworm-liegestuetz",
+"n": "Inchworm mit Liegestütz",
+"t": "wdh",
+"typ": "hiit",
+"w": null
+},
+{
+"al": [
+"Squat Thrusts",
+"Halber Burpee"
+],
+"en": "Squat Thrust",
+"id": "squat-thrust",
+"n": "Squat Thrust",
+"t": "wdh",
+"typ": "hiit",
+"w": null
+},
+{
+"al": [
+"Man Makers",
+"Manmaker",
+"Man Maker"
+],
+"en": "Dumbbell Man Maker",
+"id": "man-maker",
+"n": "Man Maker (Kurzhantel)",
+"t": "gewicht_wdh",
+"typ": "hiit",
+"w": null
+},
+{
+"al": [
+"Devils Press",
+"Devil Press",
+"Devil's Press"
+],
+"en": "Devil's Press",
+"id": "devils-press",
+"n": "Devil's Press (Kurzhantel)",
+"t": "gewicht_wdh",
+"typ": "hiit",
+"w": 1556
+},
+{
+"al": [
+"Bear Crawl",
+"Bear Crawls",
+"Vierfüßlergang"
+],
+"en": "Bear Crawl",
+"id": "baerengang",
+"n": "Bärengang (Bear Crawl)",
+"t": "zeit",
+"typ": "kraft",
+"w": 57
+},
+{
+"al": [
+"Bear Shuffle",
+"Bear Crawl Shuffle",
+"Bärenschritt"
+],
+"en": "Bear Crawl in Place",
+"id": "baerengang-stelle",
+"n": "Bärengang auf der Stelle",
+"t": "zeit_cardio",
+"typ": "hiit",
+"w": null
+},
+{
+"al": [
+"Bear Hold",
+"Schwebender Vierfüßlerstand"
+],
+"en": "Bear Plank Hold",
+"id": "bear-plank",
+"n": "Bear Plank",
+"t": "zeit",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Crab Walk",
+"Crab Crawl"
+],
+"en": "Crab Walk",
+"id": "krabbengang",
+"n": "Krabbengang",
+"t": "zeit",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Farmers Walk",
+"Farmer's Carry",
+"Bauernlauf"
+],
+"en": "Dumbbell Farmer's Carry",
+"id": "farmers-walk",
+"n": "Farmer's Walk (Kurzhantel)",
+"t": "distanz_gewicht",
+"typ": "kraft",
+"w": 1116
+},
+{
+"al": [
+"Kettlebell Farmer's Carry",
+"KB Farmers Walk",
+"Farmer's Walk mit Kettlebells"
+],
+"en": "Kettlebell Farmer's Carry",
+"id": "kb-farmers-walk",
+"n": "Farmer's Walk (Kettlebell)",
+"t": "distanz_gewicht",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Trap Bar Carry",
+"Hex Bar Carry",
+"Farmer's Walk mit Trap-Bar"
+],
+"en": "Trap Bar Farmer's Carry",
+"id": "trap-bar-farmers-walk",
+"n": "Farmer's Walk (Trap-Bar)",
+"t": "distanz_gewicht",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Koffertragen",
+"Einseitiges Tragen"
+],
+"en": "Suitcase Carry",
+"id": "suitcase-carry",
+"n": "Suitcase Carry (Kurzhantel, einseitig)",
+"t": "distanz_gewicht",
+"typ": "kraft",
+"w": 1776
+},
+{
+"al": [
+"Kettlebell Rack Carry",
+"Front Carry",
+"Kettlebell-Tragen in Frontposition"
+],
+"en": "Kettlebell Front Rack Carry",
+"id": "kb-rack-carry",
+"n": "Front Rack Carry (Kettlebell)",
+"t": "distanz_gewicht",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Overhead Carry",
+"Kellnergang"
+],
+"en": "Kettlebell Waiter Walk",
+"id": "kb-ueberkopf-tragen",
+"n": "Waiter Walk (Kettlebell, über Kopf)",
+"t": "distanz_gewicht",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"TGU",
+"Türkisches Aufstehen",
+"Get-up"
+],
+"en": "Turkish Get-Up",
+"id": "turkish-get-up",
+"n": "Turkish Get-up (Kettlebell)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 675
+},
+{
+"al": [
+"Kettlebell Clean",
+"KB-Umsetzen"
+],
+"en": "Single-Arm Kettlebell Clean",
+"id": "kb-clean",
+"n": "Clean (Kettlebell, einarmig)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Kettlebell Clean and Press",
+"KB Clean Press"
+],
+"en": "Single-Arm Kettlebell Clean and Press",
+"id": "kb-clean-press",
+"n": "Clean & Press (Kettlebell, einarmig)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Dumbbell Clean",
+"KH-Clean",
+"Kurzhantel-Umsetzen"
+],
+"en": "Dumbbell Clean",
+"id": "kh-clean",
+"n": "Umsetzen (Kurzhantel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Dumbbell Clean and Press",
+"KH Clean Press",
+"Kurzhantel-Umsetzen und Drücken"
+],
+"en": "Dumbbell Clean and Press",
+"id": "kh-clean-press",
+"n": "Umsetzen & Drücken (Kurzhantel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Power Clean",
+"Umsetzen",
+"Clean"
+],
+"en": "Barbell Power Clean",
+"id": "lh-power-clean",
+"n": "Power Clean (Langhantel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 683
+},
+{
+"al": [
+"Hang Clean",
+"Umsetzen aus dem Hang"
+],
+"en": "Barbell Hang Power Clean",
+"id": "lh-hang-power-clean",
+"n": "Hang Power Clean (Langhantel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Kettlebell Snatch",
+"KB-Reißen"
+],
+"en": "Kettlebell Snatch",
+"id": "kb-snatch",
+"n": "Snatch (Kettlebell)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Dumbbell Snatch",
+"KH-Reißen"
+],
+"en": "Single-Arm Dumbbell Snatch",
+"id": "kh-snatch",
+"n": "Snatch (Kurzhantel, einarmig)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 1947
+},
+{
+"al": [
+"Power Snatch",
+"Reißen"
+],
+"en": "Barbell Power Snatch",
+"id": "lh-power-snatch",
+"n": "Power Snatch (Langhantel)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Kettlebell High Pull",
+"KB High Pull"
+],
+"en": "Kettlebell High Pull",
+"id": "kb-high-pull",
+"n": "High Pull (Kettlebell)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Dumbbell Thruster",
+"KH-Thruster",
+"Kurzhantel-Thruster"
+],
+"en": "Dumbbell Thruster",
+"id": "kh-thruster",
+"n": "Thruster (Kurzhantel)",
+"t": "gewicht_wdh",
+"typ": "hiit",
+"w": 1684
+},
+{
+"al": [
+"Kettlebell Thruster",
+"KB Thruster",
+"Kettlebell-Thruster"
+],
+"en": "Kettlebell Thruster",
+"id": "kb-thruster",
+"n": "Thruster (Kettlebell)",
+"t": "gewicht_wdh",
+"typ": "hiit",
+"w": null
+},
+{
+"al": [
+"Barbell Thruster",
+"Thrusters"
+],
+"en": "Barbell Thruster",
+"id": "lh-thruster",
+"n": "Thruster (Langhantel)",
+"t": "gewicht_wdh",
+"typ": "hiit",
+"w": 650
+},
+{
+"al": [
+"Landmine Squat to Press",
+"Landmine Thruster",
+"Landmine-Kniebeuge mit Drücken"
+],
+"en": "Landmine Squat to Press",
+"id": "landmine-kniebeuge-press",
+"n": "Kniebeuge mit Drücken (Landmine)",
+"t": "gewicht_wdh",
+"typ": "kraft",
+"w": 1829
+},
+{
+"al": [
+"Wall Balls",
+"Wallball"
+],
+"en": "Wall Ball",
+"id": "wall-balls",
+"n": "Wall Ball (Medizinball)",
+"t": "gewicht_wdh",
+"typ": "hiit",
+"w": 1100
+},
+{
+"al": [
+"Slam Ball",
+"Med Ball Slams",
+"Medizinball-Slams",
+"Ball Slams"
+],
+"en": "Medicine Ball Slam",
+"id": "medizinball-slam",
+"n": "Ball Slam (Medizinball)",
+"t": "gewicht_wdh",
+"typ": "hiit",
+"w": 1525
+},
+{
+"al": [
+"Sled Push",
+"Prowler Push",
+"Schlittenschieben"
+],
+"en": "Sled Push",
+"id": "schlitten-schieben",
+"n": "Schlitten schieben",
+"t": "distanz_gewicht",
+"typ": "kraft",
+"w": 1523
+},
+{
+"al": [
+"Floor Transfer",
+"Vom Boden aufstehen",
+"Floor Get-up",
+"Get-up vom Boden"
+],
+"en": "Floor-to-Stand Transfer",
+"id": "boden-aufstehen",
+"n": "Aufstehen vom Boden",
+"t": "koerpergewicht_plus",
+"typ": "kraft",
+"w": null
+},
+{
+"al": [
+"Heimtrainer",
+"Ergometer",
+"Spinning",
+"Stationary Bike",
+"Indoor Cycling"
+],
+"en": "Stationary Bike",
+"id": "ergometer",
+"n": "Fahrradergometer",
+"t": "zeit_cardio",
+"typ": "cardio",
+"w": 1618
+},
+{
+"al": [
+"Recumbent Bike",
+"Liegerad"
+],
+"en": "Recumbent Bike",
+"id": "liegeergometer",
+"n": "Liegeergometer",
+"t": "zeit_cardio",
+"typ": "cardio",
+"w": 1376
+},
+{
+"al": [
+"Assault Bike",
+"Echo Bike",
+"Airbike",
+"Fan Bike"
+],
+"en": "Air Bike",
+"id": "air-bike",
+"n": "Air Bike",
+"t": "zeit_cardio",
+"typ": "hiit",
+"w": null
+},
+{
+"al": [
+"Fahrrad fahren",
+"Cycling",
+"Biken",
+"Radtour"
+],
+"en": "Outdoor Cycling",
+"id": "radfahren",
+"n": "Radfahren (draußen)",
+"t": "distanz_zeit",
+"typ": "cardio",
+"w": 177
+},
+{
+"al": [
+"Elliptical",
+"Ellipsentrainer",
+"Cross Trainer"
+],
+"en": "Elliptical Trainer",
+"id": "crosstrainer",
+"n": "Crosstrainer",
+"t": "zeit_cardio",
+"typ": "cardio",
+"w": 962
+},
+{
+"al": [
+"Rowing Machine",
+"Ruderergometer",
+"Rower",
+"Indoor Rowing",
+"Rudern Cardio"
+],
+"en": "Rowing Machine",
+"id": "rudergeraet",
+"n": "Rudergerät",
+"t": "distanz_zeit",
+"typ": "cardio",
+"w": 1093
+},
+{
+"al": [
+"SkiErg",
+"Ski Erg"
+],
+"en": "SkiErg",
+"id": "ski-ergometer",
+"n": "Ski-Ergometer",
+"t": "distanz_zeit",
+"typ": "cardio",
+"w": 1526
+},
+{
+"al": [
+"Handbike",
+"Arm Bike",
+"Armergometer"
+],
+"en": "Upper Body Ergometer",
+"id": "armkurbel",
+"n": "Armkurbel-Ergometer",
+"t": "zeit_cardio",
+"typ": "cardio",
+"w": null
+},
+{
+"al": [
+"Treadmill Walk",
+"Laufband gehen",
+"Gehen auf dem Laufband"
+],
+"en": "Treadmill Walking",
+"id": "laufband-gehen",
+"n": "Gehen (Laufband)",
+"t": "distanz_zeit",
+"typ": "cardio",
+"w": null
+},
+{
+"al": [
+"Incline Walk",
+"Bergauf gehen Laufband",
+"12-3-30",
+"Steigungsgehen auf dem Laufband"
+],
+"en": "Incline Treadmill Walking",
+"id": "laufband-steigung",
+"n": "Steigungsgehen (Laufband)",
+"t": "distanz_zeit",
+"typ": "cardio",
+"w": null
+},
+{
+"al": [
+"Retro Walking",
+"Backward Treadmill Walk"
+],
+"en": "Backward Treadmill Walk",
+"id": "laufband-rueckwaerts",
+"n": "Rückwärtsgehen (Laufband)",
+"t": "distanz_zeit",
+"typ": "cardio",
+"w": null
+},
+{
+"al": [
+"Spazieren",
+"Spazierengehen",
+"Walking",
+"Spaziergang",
+"Gehen / Spazierengehen"
+],
+"en": "Walking",
+"id": "gehen",
+"n": "Gehen (draußen)",
+"t": "distanz_zeit",
+"typ": "cardio",
+"w": 1104
+},
+{
+"al": [
+"Walken mit Stöcken",
+"Nordic Walk",
+"Walking mit Stöcken"
+],
+"en": "Nordic Walking",
+"id": "nordic-walking",
+"n": "Nordic Walking",
+"t": "distanz_zeit",
+"typ": "cardio",
+"w": null
+},
+{
+"al": [
+"Hiking",
+"Bergwandern",
+"Wanderung",
+"Trekking"
+],
+"en": "Hiking",
+"id": "wandern",
+"n": "Wandern",
+"t": "distanz_zeit",
+"typ": "cardio",
+"w": null
+},
+{
+"al": [
+"Gehen mit Gewicht",
+"Weighted Walk",
+"Rucksackmarsch"
+],
+"en": "Rucking",
+"id": "rucking",
+"n": "Rucking (Gehen mit Rucksack)",
+"t": "distanz_zeit",
+"typ": "cardio",
+"w": null
+},
+{
+"al": [
+"Treadmill Run",
+"Laufband joggen",
+"Joggen Laufband",
+"Joggen auf dem Laufband"
+],
+"en": "Treadmill Running",
+"id": "laufband-joggen",
+"n": "Laufen (Laufband)",
+"t": "distanz_zeit",
+"typ": "cardio",
+"w": 530
+},
+{
+"al": [
+"Joggen",
+"Running",
+"Jogging",
+"Laufen gehen",
+"Laufen"
+],
+"en": "Running",
+"id": "joggen",
+"n": "Laufen (draußen)",
+"t": "distanz_zeit",
+"typ": "cardio",
+"w": 319
+},
+{
+"al": [
+"Sprint Intervals",
+"Sprintintervalle",
+"Intervallsprints",
+"Sprinten",
+"HIIT-Sprints"
+],
+"en": "Sprint Intervals",
+"id": "sprints",
+"n": "Sprints",
+"t": "distanz_zeit",
+"typ": "hiit",
+"w": null
+},
+{
+"al": [
+"Stair Climber",
+"Stairmaster",
+"Treppensteiger",
+"Stepper / Treppensteiger"
+],
+"en": "Stair Climber",
+"id": "stepper",
+"n": "Stepper",
+"t": "zeit_cardio",
+"typ": "cardio",
+"w": 1548
+},
+{
+"al": [
+"Stair Climbing",
+"Treppenlaufen",
+"Treppen steigen"
+],
+"en": "Stair Climbing",
+"id": "treppensteigen",
+"n": "Treppensteigen",
+"t": "zeit_cardio",
+"typ": "cardio",
+"w": null
+},
+{
+"al": [
+"Kraulschwimmen",
+"Freistil",
+"Freestyle",
+"Swimming"
+],
+"en": "Swimming (Freestyle)",
+"id": "schwimmen-kraul",
+"n": "Schwimmen (Kraul)",
+"t": "distanz_zeit",
+"typ": "cardio",
+"w": 2480
+},
+{
+"al": [
+"Rückenschwimmen",
+"Backstroke"
+],
+"en": "Swimming (Backstroke)",
+"id": "schwimmen-ruecken",
+"n": "Schwimmen (Rücken)",
+"t": "distanz_zeit",
+"typ": "cardio",
+"w": null
+},
+{
+"al": [
+"Brustschwimmen",
+"Breaststroke",
+"Brust schwimmen"
+],
+"en": "Swimming (Breaststroke)",
+"id": "schwimmen-brust",
+"n": "Schwimmen (Brust)",
+"t": "distanz_zeit",
+"typ": "cardio",
+"w": null
+},
+{
+"al": [
+"Aquajogging",
+"Water Running",
+"Wasserlaufen"
+],
+"en": "Aqua Jogging",
+"id": "aqua-jogging",
+"n": "Aqua-Jogging",
+"t": "zeit_cardio",
+"typ": "cardio",
+"w": null
+},
+{
+"al": [
+"March in Place",
+"Auf der Stelle gehen"
+],
+"en": "March in Place",
+"id": "marschieren-stelle",
+"n": "Marschieren auf der Stelle",
+"t": "zeit_cardio",
+"typ": "cardio",
+"w": 1584
+},
+{
+"al": [
+"Step Jack",
+"Low-Impact Jumping Jack",
+"Hampelmann leise"
+],
+"en": "Step Jack",
+"id": "step-jack",
+"n": "Hampelmann (ohne Sprung)",
+"t": "zeit_cardio",
+"typ": "cardio",
+"w": 1962
+},
+{
+"al": [
+"Jumping Jacks",
+"Jumping Jack",
+"Hampelmänner"
+],
+"en": "Jumping Jacks",
+"id": "hampelmann",
+"n": "Hampelmann",
+"t": "zeit_cardio",
+"typ": "hiit",
+"w": 320
+},
+{
+"al": [
+"Plank Jack",
+"Liegestütz-Hampelmann"
+],
+"en": "Plank Jacks",
+"id": "plank-jacks",
+"n": "Plank Jacks",
+"t": "zeit_cardio",
+"typ": "hiit",
+"w": null
+},
+{
+"al": [
+"Kniehebelauf",
+"Knieheben schnell"
+],
+"en": "High Knees",
+"id": "high-knees",
+"n": "High Knees",
+"t": "zeit_cardio",
+"typ": "hiit",
+"w": 983
+},
+{
+"al": [
+"Butt Kicks",
+"Butt Kickers"
+],
+"en": "Butt Kicks",
+"id": "anfersen",
+"n": "Anfersen",
+"t": "zeit_cardio",
+"typ": "cardio",
+"w": null
+},
+{
+"al": [
+"A-Skip",
+"Skippings",
+"Kniehebelauf vorwärts"
+],
+"en": "A-Skips",
+"id": "a-skips",
+"n": "A-Skips",
+"t": "zeit_cardio",
+"typ": "aufwaermen",
+"w": null
+},
+{
+"al": [
+"Lateral Shuffle",
+"Side Shuffle",
+"Sidesteps"
+],
+"en": "Lateral Shuffle",
+"id": "seitwaerts-shuffle",
+"n": "Seitwärts-Shuffle",
+"t": "zeit_cardio",
+"typ": "cardio",
+"w": null
+},
+{
+"al": [
+"Jump Rope",
+"Rope Skipping",
+"Seilhüpfen",
+"Springseil"
+],
+"en": "Jump Rope",
+"id": "seilspringen",
+"n": "Seilspringen",
+"t": "zeit_cardio",
+"typ": "cardio",
+"w": 595
+},
+{
+"al": [
+"Double Under",
+"Doppelsprünge"
+],
+"en": "Double Unders",
+"id": "double-unders",
+"n": "Double Unders",
+"t": "wdh",
+"typ": "hiit",
+"w": null
+},
+{
+"al": [
+"Mountain Climbers",
+"Mountain Climber",
+"Kletterer"
+],
+"en": "Mountain Climbers",
+"id": "bergsteiger",
+"n": "Bergsteiger",
+"t": "zeit_cardio",
+"typ": "hiit",
+"w": 996
+},
+{
+"al": [
+"Cross-Body Mountain Climber",
+"Cross Mountain Climbers",
+"Bergsteiger über Kreuz"
+],
+"en": "Cross-Body Mountain Climber",
+"id": "bergsteiger-kreuz",
+"n": "Bergsteiger (über Kreuz)",
+"t": "zeit_cardio",
+"typ": "hiit",
+"w": null
+},
+{
+"al": [
+"Shadow Boxing",
+"Shadowboxing",
+"Boxen ohne Sack"
+],
+"en": "Shadow Boxing",
+"id": "schattenboxen",
+"n": "Schattenboxen",
+"t": "zeit_cardio",
+"typ": "cardio",
+"w": null
+},
+{
+"al": [
+"Boxen mit Squats",
+"Punch Squats",
+"Squat Punches"
+],
+"en": "Shadow Boxing Squats",
+"id": "schattenboxen-kniebeuge",
+"n": "Schattenboxen mit Kniebeuge",
+"t": "zeit_cardio",
+"typ": "hiit",
+"w": null
+},
+{
+"al": [
+"Heavy Bag",
+"Sandsack",
+"Boxsacktraining",
+"Boxsack-Training"
+],
+"en": "Heavy Bag Boxing",
+"id": "boxsack",
+"n": "Boxsack",
+"t": "zeit_cardio",
+"typ": "hiit",
+"w": null
+},
+{
+"al": [
+"Battle Rope",
+"Wellen-Seile",
+"Kampfseile"
+],
+"en": "Battle Ropes",
+"id": "battle-ropes",
+"n": "Battle Ropes",
+"t": "zeit_cardio",
+"typ": "hiit",
+"w": 1524
+},
+{
+"al": [
+"Aerobic",
+"Dance Workout",
+"Zumba",
+"Tanzen",
+"Tanz-/Aerobic-Workout"
+],
+"en": "Dance Workout",
+"id": "tanz-workout",
+"n": "Tanz-Workout",
+"t": "zeit_cardio",
+"typ": "cardio",
+"w": null
+},
+{
+"al": [
+"Cat-Cow",
+"Katzenbuckel",
+"Cat Cow"
+],
+"en": "Cat-Cow",
+"id": "katze-kuh",
+"n": "Katze-Kuh",
+"t": "wdh",
+"typ": "mobilitaet",
+"w": 1244
+},
+{
+"al": [
+"Child's Pose",
+"Kinderpose",
+"Balasana"
+],
+"en": "Child's Pose",
+"id": "kindhaltung",
+"n": "Kindhaltung (Child's Pose)",
+"t": "zeit",
+"typ": "dehnen",
+"w": 1002
+},
+{
+"al": [
+"Cobra Stretch",
+"Cobra",
+"Bhujangasana"
+],
+"en": "Cobra Stretch",
+"id": "kobra",
+"n": "Kobra (Bauchlage)",
+"t": "zeit",
+"typ": "dehnen",
+"w": 1450
+},
+{
+"al": [
+"Sphinx Pose",
+"Sphinx-Haltung"
+],
+"en": "Sphinx Pose",
+"id": "sphinx",
+"n": "Sphinx (Bauchlage, Unterarme)",
+"t": "zeit",
+"typ": "dehnen",
+"w": 1810
+},
+{
+"al": [
+"Upward Dog",
+"Upward Facing Dog"
+],
+"en": "Upward Dog",
+"id": "heraufschauender-hund",
+"n": "Heraufschauender Hund",
+"t": "zeit",
+"typ": "dehnen",
+"w": null
+},
+{
+"al": [
+"Downward Dog",
+"Downdog",
+"Adho Mukha"
+],
+"en": "Downward Dog",
+"id": "herabschauender-hund",
+"n": "Herabschauender Hund",
+"t": "zeit",
+"typ": "dehnen",
+"w": null
+},
+{
+"al": [
+"Sun Salutation",
+"Surya Namaskar"
+],
+"en": "Sun Salutation",
+"id": "sonnengruss",
+"n": "Sonnengruß (Yoga-Flow)",
+"t": "wdh",
+"typ": "aufwaermen",
+"w": null
+},
+{
+"al": [
+"BWS-Rotation",
+"Thoracic Rotation",
+"Buch aufschlagen"
+],
+"en": "Open Book Thoracic Rotation",
+"id": "open-book",
+"n": "Open Book (Seitlage)",
+"t": "wdh",
+"typ": "mobilitaet",
+"w": 1822
+},
+{
+"al": [
+"Faden einfädeln",
+"Thoracic Thread"
+],
+"en": "Thread the Needle",
+"id": "thread-the-needle",
+"n": "Thread the Needle (Vierfüßler)",
+"t": "wdh",
+"typ": "mobilitaet",
+"w": null
+},
+{
+"al": [
+"Thoracic Extension",
+"Foam Roller Extension",
+"BWS-Streckung auf der Faszienrolle"
+],
+"en": "Thoracic Extension on Foam Roller",
+"id": "bws-streckung-rolle",
+"n": "BWS-Streckung (Faszienrolle)",
+"t": "wdh",
+"typ": "mobilitaet",
+"w": null
+},
+{
+"al": [
+"WGS",
+"Weltbeste Dehnung",
+"Spiderman mit Rotation"
+],
+"en": "World's Greatest Stretch",
+"id": "weltbeste-dehnung",
+"n": "World's Greatest Stretch",
+"t": "wdh",
+"typ": "aufwaermen",
+"w": null
+},
+{
+"al": [
+"Lunge with Twist",
+"Rotational Lunge"
+],
+"en": "Lunge with Twist",
+"id": "ausfallschritt-rotation",
+"n": "Ausfallschritt mit Rumpfdrehung",
+"t": "wdh",
+"typ": "aufwaermen",
+"w": null
+},
+{
+"al": [
+"Scorpion Stretch",
+"Scorpion",
+"Skorpion-Dehnung"
+],
+"en": "Scorpion Stretch",
+"id": "skorpion",
+"n": "Skorpion",
+"t": "wdh",
+"typ": "aufwaermen",
+"w": null
+},
+{
+"al": [
+"Hip Flexor Stretch",
+"Psoas-Dehnung",
+"Kniender Ausfallschritt Dehnung",
+"Hüftbeuger-Dehnung im Halbkniestand"
+],
+"en": "Half-Kneeling Hip Flexor Stretch",
+"id": "hueftbeuger-dehnung-kniend",
+"n": "Hüftbeuger-Dehnung (Halbkniestand)",
+"t": "zeit",
+"typ": "dehnen",
+"w": 1867
+},
+{
+"al": [
+"Standing Hip Flexor Stretch",
+"Hüftbeuger dehnen im Stand",
+"Hüftbeuger-Dehnung im Stand"
+],
+"en": "Standing Hip Flexor Stretch",
+"id": "hueftbeuger-dehnung-stehend",
+"n": "Hüftbeuger-Dehnung (stehend)",
+"t": "zeit",
+"typ": "dehnen",
+"w": null
+},
+{
+"al": [
+"Sofa-Dehnung",
+"Couch-Dehnung"
+],
+"en": "Couch Stretch",
+"id": "couch-stretch",
+"n": "Couch Stretch",
+"t": "zeit",
+"typ": "dehnen",
+"w": 2525
+},
+{
+"al": [
+"Quad Stretch",
+"Oberschenkel vorne dehnen",
+"Quadrizeps-Dehnung im Stand"
+],
+"en": "Standing Quad Stretch",
+"id": "quadrizeps-dehnung-stehend",
+"n": "Quadrizeps-Dehnung (stehend)",
+"t": "zeit",
+"typ": "dehnen",
+"w": 2687
+},
+{
+"al": [
+"Lying Hamstring Stretch",
+"Hamstring Stretch Band",
+"Beinbeuger-Dehnung im Liegen mit Band"
+],
+"en": "Lying Hamstring Stretch with Band",
+"id": "beinbeuger-dehnung-band",
+"n": "Beinbeuger-Dehnung (Rückenlage, Band)",
+"t": "zeit",
+"typ": "dehnen",
+"w": 1870
+},
+{
+"al": [
+"Standing Hamstring Stretch",
+"Oberschenkel hinten dehnen",
+"Stehende Beinbeuger-Dehnung"
+],
+"en": "Standing Hamstring Stretch",
+"id": "beinbeuger-dehnung-stehend",
+"n": "Beinbeuger-Dehnung (stehend)",
+"t": "zeit",
+"typ": "dehnen",
+"w": null
+},
+{
+"al": [
+"Seated Forward Fold",
+"Sit and Reach",
+"Paschimottanasana",
+"Sitzende Vorbeuge"
+],
+"en": "Seated Forward Fold",
+"id": "vorbeuge-sitzend",
+"n": "Vorbeuge (sitzend)",
+"t": "zeit",
+"typ": "dehnen",
+"w": null
+},
+{
+"al": [
+"Calf Stretch",
+"Wade dehnen",
+"Wadendehnung an der Wand"
+],
+"en": "Standing Calf Stretch",
+"id": "waden-dehnung-wand",
+"n": "Wadendehnung (Wand)",
+"t": "zeit",
+"typ": "dehnen",
+"w": 1239
+},
+{
+"al": [
+"Soleus Stretch",
+"Soleus dehnen"
+],
+"en": "Bent-Knee Calf Stretch",
+"id": "soleus-dehnung",
+"n": "Wadendehnung (Knie gebeugt, Soleus)",
+"t": "zeit",
+"typ": "dehnen",
+"w": null
+},
+{
+"al": [
+"Knee to Wall",
+"Ankle Mobility",
+"Dorsalflexion"
+],
+"en": "Knee-to-Wall Ankle Mobilization",
+"id": "sprunggelenk-mobilisation",
+"n": "Sprunggelenk-Mobilisation (Knie zur Wand)",
+"t": "wdh",
+"typ": "mobilitaet",
+"w": 1804
+},
+{
+"al": [
+"Ankle Circles",
+"Sprunggelenk kreisen"
+],
+"en": "Ankle Circles",
+"id": "fusskreisen",
+"n": "Fußkreisen",
+"t": "wdh",
+"typ": "aufwaermen",
+"w": null
+},
+{
+"al": [
+"Ankle Alphabet",
+"Buchstaben mit dem Fuß",
+"Sprunggelenk-ABC"
+],
+"en": "Ankle Alphabet",
+"id": "fuss-alphabet",
+"n": "Fuß-ABC",
+"t": "wdh",
+"typ": "reha",
+"w": null
+},
+{
+"al": [
+"Figure Four Stretch",
+"Piriformis-Dehnung"
+],
+"en": "Lying Figure-Four Stretch",
+"id": "figur-vier-dehnung",
+"n": "Figur-4-Dehnung (Rückenlage)",
+"t": "zeit",
+"typ": "dehnen",
+"w": 1869
+},
+{
+"al": [
+"Seated Glute Stretch",
+"Piriformis sitzend",
+"Sitzende Gesäßdehnung"
+],
+"en": "Seated Glute Stretch",
+"id": "gesaess-dehnung-sitzend",
+"n": "Gesäßdehnung (sitzend)",
+"t": "zeit",
+"typ": "dehnen",
+"w": null
+},
+{
+"al": [
+"Pigeon Pose",
+"Pigeon Stretch",
+"Tauben-Haltung"
+],
+"en": "Pigeon Stretch",
+"id": "taube",
+"n": "Taube (Pigeon Pose)",
+"t": "zeit",
+"typ": "dehnen",
+"w": 1872
+},
+{
+"al": [
+"Butterfly Stretch",
+"Schneidersitz-Dehnung"
+],
+"en": "Butterfly Stretch",
+"id": "schmetterling",
+"n": "Schmetterlingsdehnung",
+"t": "zeit",
+"typ": "dehnen",
+"w": 1843
+},
+{
+"al": [
+"Frog Stretch",
+"Frosch"
+],
+"en": "Frog Stretch",
+"id": "froschdehnung",
+"n": "Froschdehnung",
+"t": "zeit",
+"typ": "dehnen",
+"w": null
+},
+{
+"al": [
+"Side Lunge Stretch",
+"Innenschenkel dehnen",
+"Seitliche Adduktorendehnung im Stand"
+],
+"en": "Standing Side Lunge Stretch",
+"id": "adduktoren-dehnung-seitlich",
+"n": "Adduktorendehnung (stehend, seitlich)",
+"t": "zeit",
+"typ": "dehnen",
+"w": null
+},
+{
+"al": [
+"Deep Squat Hold",
+"Asian Squat",
+"Malasana"
+],
+"en": "Deep Squat Hold",
+"id": "tiefe-hocke",
+"n": "Tiefe Hocke halten",
+"t": "zeit",
+"typ": "mobilitaet",
+"w": null
+},
+{
+"al": [
+"90/90 Hip Switch",
+"Hip Switches"
+],
+"en": "90/90 Hip Switches",
+"id": "90-90-hueftwechsel",
+"n": "90/90-Hüftwechsel",
+"t": "wdh",
+"typ": "mobilitaet",
+"w": 2613
+},
+{
+"al": [
+"Hip CARs",
+"Hüftkreisen kontrolliert"
+],
+"en": "Hip Controlled Articular Rotations",
+"id": "hueft-cars",
+"n": "Hüft-CARs",
+"t": "wdh",
+"typ": "mobilitaet",
+"w": null
+},
+{
+"al": [
+"Hip Circles",
+"Becken kreisen",
+"Hüftkreisen im Stand"
+],
+"en": "Hip Circles",
+"id": "hueftkreisen",
+"n": "Hüftkreisen (stehend)",
+"t": "wdh",
+"typ": "aufwaermen",
+"w": null
+},
+{
+"al": [
+"Knee to Chest",
+"Knie-Umarmung liegend"
+],
+"en": "Knee-to-Chest Stretch",
+"id": "knie-zur-brust",
+"n": "Knie zur Brust (Rückenlage)",
+"t": "zeit",
+"typ": "dehnen",
+"w": 1452
+},
+{
+"al": [
+"Walking Knee Hug",
+"Knee Hugs",
+"Gehendes Knie-Umarmen"
+],
+"en": "Walking Knee Hugs",
+"id": "knie-umarmen-gehend",
+"n": "Knie-Umarmen (gehend)",
+"t": "wdh",
+"typ": "aufwaermen",
+"w": null
+},
+{
+"al": [
+"Supine Twist",
+"Liegende Drehung",
+"Liegende Drehdehnung"
+],
+"en": "Supine Spinal Twist",
+"id": "drehdehnung-liegend",
+"n": "Drehdehnung (Rückenlage)",
+"t": "zeit",
+"typ": "dehnen",
+"w": null
+},
+{
+"al": [
+"Standing Side Stretch",
+"Flankendehnung",
+"Seitliche Rumpfdehnung im Stand"
+],
+"en": "Standing Side Bend Stretch",
+"id": "seitdehnung-stehend",
+"n": "Seitdehnung (stehend)",
+"t": "zeit",
+"typ": "dehnen",
+"w": null
+},
+{
+"al": [
+"Standing Torso Twist",
+"Oberkörper drehen",
+"Rumpfdrehen im Stand"
+],
+"en": "Standing Torso Twists",
+"id": "rumpfdrehen-stehend",
+"n": "Rumpfdrehen (stehend)",
+"t": "wdh",
+"typ": "aufwaermen",
+"w": null
+},
+{
+"al": [
+"Leg Swings",
+"Beinschwingen",
+"Beinpendel vor und zurück"
+],
+"en": "Leg Swings (Front-Back)",
+"id": "beinpendel",
+"n": "Beinpendel (vor und zurück)",
+"t": "wdh",
+"typ": "aufwaermen",
+"w": 1670
+},
+{
+"al": [
+"Lateral Leg Swings",
+"Beinschwingen seitlich",
+"Beinpendel seitlich"
+],
+"en": "Lateral Leg Swings",
+"id": "beinpendel-seitlich",
+"n": "Beinpendel (seitlich)",
+"t": "wdh",
+"typ": "aufwaermen",
+"w": null
+},
+{
+"al": [
+"Frankenstein Kicks",
+"Toy Soldier"
+],
+"en": "Frankenstein Walk",
+"id": "frankenstein-walk",
+"n": "Frankenstein-Walk",
+"t": "wdh",
+"typ": "aufwaermen",
+"w": null
+},
+{
+"al": [
+"Raupe",
+"Walkout",
+"Inchworms"
+],
+"en": "Inchworm",
+"id": "inchworm",
+"n": "Inchworm (Raupe)",
+"t": "wdh",
+"typ": "aufwaermen",
+"w": null
+},
+{
+"al": [
+"Jefferson Curls",
+"Wirbel-für-Wirbel-Abrollen"
+],
+"en": "Jefferson Curl",
+"id": "jefferson-curl",
+"n": "Jefferson Curl (Kurzhantel)",
+"t": "gewicht_wdh",
+"typ": "mobilitaet",
+"w": null
+},
+{
+"al": [
+"Heel Slides",
+"Knie beugen liegend"
+],
+"en": "Heel Slides",
+"id": "fersen-rutschen",
+"n": "Fersenrutschen (Rückenlage)",
+"t": "wdh",
+"typ": "reha",
+"w": null
+},
+{
+"al": [
+"Heel Prop",
+"Passive Knee Extension",
+"Knie durchhängen lassen"
+],
+"en": "Heel Prop Knee Extension",
+"id": "knie-streckung-passiv",
+"n": "Kniestreckung passiv (Ferse erhöht)",
+"t": "zeit",
+"typ": "reha",
+"w": null
+},
+{
+"al": [
+"Sciatic Nerve Glide",
+"Neural Flossing",
+"Neurodynamik",
+"Slump-Gleiten"
+],
+"en": "Seated Sciatic Nerve Glide",
+"id": "ischias-nervengleiten",
+"n": "Nervengleiten Ischiasnerv (sitzend)",
+"t": "wdh",
+"typ": "reha",
+"w": null
+},
+{
+"al": [
+"Doorway Stretch",
+"Pec Stretch",
+"Brust dehnen",
+"Brustdehnung im Türrahmen"
+],
+"en": "Doorway Pec Stretch",
+"id": "brustdehnung-tuer",
+"n": "Brustdehnung (Türrahmen)",
+"t": "zeit",
+"typ": "dehnen",
+"w": 1713
+},
+{
+"al": [
+"Pec Release",
+"Lacrosse Ball Brust",
+"Brustmuskel mit Massageball an der Wand"
+],
+"en": "Massage Ball Pec Release",
+"id": "massageball-brust",
+"n": "Brust (Massageball, Wand)",
+"t": "zeit",
+"typ": "faszien",
+"w": null
+},
+{
+"al": [
+"Lat Stretch",
+"Seitlicher Rücken dehnen"
+],
+"en": "Standing Lat Stretch",
+"id": "lat-dehnung-stehend",
+"n": "Latissimus-Dehnung (stehend)",
+"t": "zeit",
+"typ": "dehnen",
+"w": null
+},
+{
+"al": [
+"Cross-Body Stretch",
+"Schulter dehnen",
+"Posterior Capsule Stretch",
+"Schulter-Querzug-Dehnung"
+],
+"en": "Cross-Body Shoulder Stretch",
+"id": "schulter-querzug",
+"n": "Schulterdehnung (Querzug)",
+"t": "zeit",
+"typ": "dehnen",
+"w": 2685
+},
+{
+"al": [
+"Schläferdehnung",
+"Sleeper"
+],
+"en": "Sleeper Stretch",
+"id": "sleeper-stretch",
+"n": "Sleeper Stretch",
+"t": "zeit",
+"typ": "dehnen",
+"w": null
+},
+{
+"al": [
+"Triceps Stretch",
+"Overhead Triceps Stretch",
+"Trizeps-Dehnung über Kopf"
+],
+"en": "Overhead Triceps Stretch",
+"id": "trizeps-dehnung",
+"n": "Trizepsdehnung (über Kopf)",
+"t": "zeit",
+"typ": "dehnen",
+"w": null
+},
+{
+"al": [
+"Biceps Stretch",
+"Wall Biceps Stretch",
+"Bizeps-Dehnung an der Wand"
+],
+"en": "Wall Biceps Stretch",
+"id": "bizeps-dehnung-wand",
+"n": "Bizepsdehnung (Wand)",
+"t": "zeit",
+"typ": "dehnen",
+"w": null
+},
+{
+"al": [
+"Wrist Stretch",
+"Unterarm dehnen"
+],
+"en": "Wrist Stretch",
+"id": "handgelenk-dehnung",
+"n": "Handgelenk-Dehnung",
+"t": "zeit",
+"typ": "dehnen",
+"w": 2686
+},
+{
+"al": [
+"Shoulder Dislocates",
+"Pass-throughs",
+"Schulterdurchschwingen"
+],
+"en": "Band Shoulder Dislocates",
+"id": "schulter-dislokation",
+"n": "Schulter-Dislocates (Band)",
+"t": "wdh",
+"typ": "mobilitaet",
+"w": 1081
+},
+{
+"al": [
+"Shoulder CARs",
+"Kontrolliertes Schulterkreisen"
+],
+"en": "Shoulder Controlled Articular Rotations",
+"id": "schulter-cars",
+"n": "Schulter-CARs",
+"t": "wdh",
+"typ": "mobilitaet",
+"w": null
+},
+{
+"al": [
+"Arm Circles",
+"Arme kreisen"
+],
+"en": "Arm Circles",
+"id": "armkreisen",
+"n": "Armkreisen",
+"t": "wdh",
+"typ": "aufwaermen",
+"w": 994
+},
+{
+"al": [
+"Wall Angels",
+"Wandengel"
+],
+"en": "Wall Angels",
+"id": "wand-engel",
+"n": "Wand-Engel",
+"t": "wdh",
+"typ": "mobilitaet",
+"w": 1679
+},
+{
+"al": [
+"Codman Pendulum",
+"Pendelübung Schulter",
+"Pendelübung nach Codman",
+"Pendelübung",
+"Schulterpendel"
+],
+"en": "Codman Pendulum",
+"id": "codman-pendel",
+"n": "Codman-Pendel",
+"t": "zeit",
+"typ": "reha",
+"w": 1714
+},
+{
+"al": [
+"Neck Stretch",
+"Nacken dehnen",
+"Nackendehnung seitlich"
+],
+"en": "Lateral Neck Stretch",
+"id": "nacken-dehnung",
+"n": "Nackendehnung (seitlich)",
+"t": "zeit",
+"typ": "dehnen",
+"w": null
+},
+{
+"al": [
+"Chin Tucks",
+"Doppelkinn-Übung",
+"Kinn zurück"
+],
+"en": "Chin Tuck",
+"id": "kinn-einziehen",
+"n": "Kinn einziehen (Chin Tuck)",
+"t": "wdh",
+"typ": "reha",
+"w": 1006
+},
+{
+"al": [
+"Foam Rolling Rücken",
+"Blackroll Rücken",
+"Faszienrolle oberer Rücken"
+],
+"en": "Foam Roll Upper Back",
+"id": "foam-roller-ruecken",
+"n": "Faszienrolle (oberer Rücken)",
+"t": "zeit",
+"typ": "faszien",
+"w": null
+},
+{
+"al": [
+"Foam Roll Quads",
+"Blackroll Oberschenkel",
+"Faszienrolle Oberschenkel vorne"
+],
+"en": "Foam Roll Quads",
+"id": "foam-roller-oberschenkel",
+"n": "Faszienrolle (Oberschenkel vorne)",
+"t": "zeit",
+"typ": "faszien",
+"w": 1858
+},
+{
+"al": [
+"Foam Roll Hamstrings",
+"Blackroll Beinbeuger",
+"Faszienrolle Beinbeuger"
+],
+"en": "Foam Roll Hamstrings",
+"id": "foam-roller-beinbeuger",
+"n": "Faszienrolle (Beinbeuger)",
+"t": "zeit",
+"typ": "faszien",
+"w": null
+},
+{
+"al": [
+"Foam Roll Glutes",
+"Blackroll Po",
+"Faszienrolle Gesäß"
+],
+"en": "Foam Roll Glutes",
+"id": "foam-roller-gesaess",
+"n": "Faszienrolle (Gesäß)",
+"t": "zeit",
+"typ": "faszien",
+"w": null
+},
+{
+"al": [
+"Foam Roll Adductors",
+"Blackroll Innenschenkel",
+"Faszienrolle Adduktoren"
+],
+"en": "Foam Roll Adductors",
+"id": "foam-roller-adduktoren",
+"n": "Faszienrolle (Adduktoren)",
+"t": "zeit",
+"typ": "faszien",
+"w": null
+},
+{
+"al": [
+"Foam Roll Lats",
+"Blackroll Lat",
+"Faszienrolle Latissimus"
+],
+"en": "Foam Roll Lats",
+"id": "foam-roller-latissimus",
+"n": "Faszienrolle (Latissimus)",
+"t": "zeit",
+"typ": "faszien",
+"w": null
+},
+{
+"al": [
+"Foam Roll Calves",
+"Blackroll Waden",
+"Faszienrolle Waden",
+"Waden rollen"
+],
+"en": "Foam Roll Calves",
+"id": "foam-roller-waden",
+"n": "Faszienrolle (Waden)",
+"t": "zeit",
+"typ": "faszien",
+"w": 1854
+},
+{
+"al": [
+"Plantar Fascia Release",
+"Igelball Fuß",
+"Fußsohle mit Massageball rollen"
+],
+"en": "Massage Ball Foot Roll",
+"id": "massageball-fuss",
+"n": "Fußsohle (Massageball)",
+"t": "zeit",
+"typ": "faszien",
+"w": null
+}
+]
+}

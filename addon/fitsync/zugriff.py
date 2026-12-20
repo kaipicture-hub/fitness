@@ -30,16 +30,28 @@ class Konfig:
     def aus_umgebung(cls, env=None):
         env = os.environ if env is None else env
         besitzer = [b.strip() for b in env.get("FITNESS_BESITZER", "").split(",") if b.strip()]
-        optionen = env.get("FITNESS_OPTIONS", "/data/options.json")
-        if not besitzer and optionen and os.path.isfile(optionen):
-            try:
-                with open(optionen, encoding="utf-8") as f:
-                    b = json.load(f).get("besitzer", [])
-                besitzer = [x for x in b if isinstance(x, str) and x]
-            except (OSError, ValueError):
-                besitzer = []
+        if not besitzer:
+            o = lese_optionen(env)
+            # `besitzer` (v1); übernommen wird auch die alte Option `erlaubte_nutzer_ids` (v0.3), falls `besitzer` leer ist
+            for schluessel in ("besitzer", "erlaubte_nutzer_ids"):
+                liste = o.get(schluessel)
+                besitzer = [x for x in liste if isinstance(x, str) and x] if isinstance(liste, list) else []
+                if besitzer:
+                    break
         rate = int(env.get("FITNESS_RATE_PRO_MINUTE", "60") or 60)  # Tests erhöhen das Limit
         return cls(besitzer=besitzer, legacy_nur_lesen=env.get("FITNESS_LEGACY_NUR_LESEN") == "1", rate_pro_minute=rate)
+
+
+def lese_optionen(env=None):
+    """Add-on-Optionen aus /data/options.json (FITNESS_OPTIONS); {} wenn nicht lesbar."""
+    env = os.environ if env is None else env
+    pfad = env.get("FITNESS_OPTIONS", "/data/options.json")
+    try:
+        with open(pfad, encoding="utf-8") as f:
+            o = json.load(f)
+        return o if isinstance(o, dict) else {}
+    except (OSError, ValueError):
+        return {}
 
 
 class Prinzipal:
