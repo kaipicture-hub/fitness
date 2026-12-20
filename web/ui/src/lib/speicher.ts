@@ -1,44 +1,115 @@
-// Dauerhafter Speicher des Stores im Browser/Add-on: ein JSON-Dokument in localStorage (synchron geschrieben, damit ein
-// Prozess-Kill nach „Satz fertig“ nichts verliert). Gedacht für die Web-/Add-on-Variante und die Entwicklung; die
-// Android-Hülle bringt SQLite über denselben `PersistenceAdapter` (WP11, Core-Port) und ersetzt diese Datei dort.
-import type { CommitBatch, GespeicherterZustand, PersistenceAdapter, Row } from "@fitness/core";
+// Dauerhafter Speicher des Stores im Browser/Add-on: localStorage, in Shards geteilt und synchron geschrieben (ein Prozess-Kill nach
+// „Satz fertig“ verliert nichts). Gedacht für die Web-/Add-on-Variante und die Entwicklung; die Android-Hülle bringt SQLite über
+// denselben `PersistenceAdapter` (WP11, Core-Port) und ersetzt diese Datei dort.
+import type { CommitBatch, GespeicherterZustand, InboxEintrag, OplogEintrag, PersistenceAdapter, Row } from "@fitness/core";
 
-const SCHLUESSEL = "fit.store.v1";
+const ALT_SCHLUESSEL = "fit.store.v1"; // frühere Ablage: ein JSON-Dokument (wird beim ersten Start übernommen)
+const P = "fit.s2.";
 const CACHE_PRAEFIX = "fit.cache.v1.";
+const ZEILEN_SHARDS = 64; // Zeilen nach Hash von Tabelle/ID verteilt: ein Commit schreibt nur die berührten Shards (UX Nr. 5: kein Vollschreiben bei 31 000 Sätzen)
+const OPLOG_BLOCK = 128; // Oplog in Blöcken zu je 128 Sequenznummern
 
-const leer = (): GespeicherterZustand => ({ rows: [], oplog: [], inbox: [], kv: {} });
-
-function lies(): GespeicherterZustand {
+const shardVon = (tbl: string, id: string): number => {
+  let hsh = 5381;
+  const k = `${tbl}\u0000${id}`;
+  for (let i = 0; i < k.length; i++) hsh = ((hsh << 5) + hsh + k.charCodeAt(i)) | 0;
+  return Math.abs(hsh) % ZEILEN_SHARDS;
+};
+const lies = <T>(k: string, standard: T): T => {
   try {
-    const roh = localStorage.getItem(SCHLUESSEL);
-    if (!roh) return leer();
-    const z = JSON.parse(roh) as Partial<GespeicherterZustand>;
-    return { rows: z.rows ?? [], oplog: z.oplog ?? [], inbox: z.inbox ?? [], kv: z.kv ?? {} };
+    const roh = localStorage.getItem(k);
+    return roh ? (JSON.parse(roh) as T) : standard;
   } catch {
-    return leer(); // beschädigt oder gesperrt: leer starten statt abstürzen
+    return standard; // beschädigt oder gesperrt: leer starten statt abstürzen
   }
-}
+};
 
+/**
+ * Persistenz in localStorage, synchron geschrieben (ein Prozess-Kill nach „Satz fertig“ verliert nichts). Zeilen und Oplog sind
+ * in Shards/Blöcke geteilt; ein Commit schreibt nur, was er berührt. Schreibfehler (Speicher voll) werfen weiter – der Store
+ * meldet sie über `beiPersistenzFehler`, die UI zeigt ein dauerhaftes Banner.
+ */
 export function createWebSpeicher(): PersistenceAdapter {
-  const zeilen = new Map<string, Row>();
-  let zustand = lies();
-  for (const r of zustand.rows) zeilen.set(`${r.tbl}\u0000${r.id}`, r);
+  const shards: Map<string, Row>[] = Array.from({ length: ZEILEN_SHARDS }, () => new Map());
+  const op = new Map<number, OplogEintrag[]>();
+  let inbox: InboxEintrag[] = [];
+  let kv: Record<string, string> = {};
+  const schmutzig = new Set<string>(); // Schlüssel, die noch geschrieben werden müssen (bleiben nach einem Fehler erhalten)
 
-  const schreibe = (): void => {
-    zustand.rows = [...zeilen.values()];
-    localStorage.setItem(SCHLUESSEL, JSON.stringify(zustand));
+  // Laden (und einmalige Übernahme der alten Ablage)
+  const alt = lies<Partial<GespeicherterZustand> | null>(ALT_SCHLUESSEL, null);
+  if (alt && !localStorage.getItem(`${P}kv`)) {
+    for (const r of alt.rows ?? []) shards[shardVon(r.tbl, r.id)]!.set(`${r.tbl}\u0000${r.id}`, r);
+    for (const e of alt.oplog ?? []) { const k = Math.floor(e.seq / OPLOG_BLOCK); (op.get(k) ?? op.set(k, []).get(k)!).push(e); }
+    inbox = alt.inbox ?? [];
+    kv = (alt.kv ?? {}) as Record<string, string>;
+    for (let i = 0; i < ZEILEN_SHARDS; i++) schmutzig.add(`${P}z.${i}`);
+    for (const k of op.keys()) schmutzig.add(`${P}o.${k}`);
+    schmutzig.add(`${P}kv`); schmutzig.add(`${P}inbox`);
+  } else {
+    for (let i = 0; i < ZEILEN_SHARDS; i++) for (const r of lies<Row[]>(`${P}z.${i}`, [])) shards[i]!.set(`${r.tbl}\u0000${r.id}`, r);
+    try {
+      for (const key of Object.keys(localStorage)) if (key.startsWith(`${P}o.`)) op.set(Number(key.slice(P.length + 2)), lies<OplogEintrag[]>(key, []));
+    } catch { /* gesperrt */ }
+    inbox = lies<InboxEintrag[]>(`${P}inbox`, []);
+    kv = lies<Record<string, string>>(`${P}kv`, {});
+  }
+
+  const schreibeSchmutzige = (): void => {
+    for (const key of [...schmutzig]) {
+      if (key.startsWith(`${P}z.`)) {
+        localStorage.setItem(key, JSON.stringify([...shards[Number(key.slice(P.length + 2))]!.values()]));
+      } else if (key.startsWith(`${P}o.`)) {
+        const liste = op.get(Number(key.slice(P.length + 2)));
+        if (liste && liste.length) localStorage.setItem(key, JSON.stringify(liste));
+        else localStorage.removeItem(key);
+      } else if (key === `${P}kv`) localStorage.setItem(key, JSON.stringify(kv));
+      else if (key === `${P}inbox`) localStorage.setItem(key, JSON.stringify(inbox));
+      schmutzig.delete(key);
+    }
+    if (alt) { localStorage.removeItem(ALT_SCHLUESSEL); }
   };
+  // Übernahme der alten Ablage sofort sichern (scheitert das, bleibt die alte erhalten und die Daten liegen im Speicher)
+  if (alt && schmutzig.size > 0) { try { schreibeSchmutzige(); } catch { /* beim nächsten Commit erneut */ } }
 
   return {
-    laden: () => Promise.resolve(structuredClone(zustand)),
+    laden: () => {
+      const rows: Row[] = [];
+      for (const sh of shards) rows.push(...sh.values());
+      const oplog = [...op.entries()].sort((a, b) => a[0] - b[0]).flatMap(([, l]) => l);
+      return Promise.resolve(structuredClone({ rows, oplog, inbox, kv }));
+    },
     commit: (b: CommitBatch) => {
       try {
-        for (const r of b.rows) zeilen.set(`${r.tbl}\u0000${r.id}`, r);
-        zustand.oplog.push(...b.oplogNeu);
-        if (b.oplogBis !== undefined) zustand.oplog = zustand.oplog.filter((e) => e.seq > b.oplogBis!);
-        if (b.inboxBis !== undefined) zustand.inbox = zustand.inbox.filter((e) => e.seq > b.inboxBis!);
-        Object.assign(zustand.kv, b.kv ?? {});
-        schreibe();
+        for (const r of b.rows) {
+          const i = shardVon(r.tbl, r.id);
+          shards[i]!.set(`${r.tbl}\u0000${r.id}`, r);
+          schmutzig.add(`${P}z.${i}`);
+        }
+        // Wiederholter Commit nach einem Schreibfehler: schon enthaltene Einträge nicht doppeln
+        const maxSeq = (): number => { let m = 0; for (const l of op.values()) if (l.length) m = Math.max(m, l[l.length - 1]!.seq); return m; };
+        let letzte = maxSeq();
+        for (const e of b.oplogNeu) {
+          if (e.seq <= letzte) continue;
+          const k = Math.floor(e.seq / OPLOG_BLOCK);
+          let l = op.get(k);
+          if (!l) op.set(k, (l = []));
+          l.push(e);
+          letzte = e.seq;
+          schmutzig.add(`${P}o.${k}`);
+        }
+        if (b.oplogBis !== undefined) {
+          for (const [k, l] of [...op.entries()]) {
+            const rest = l.filter((e) => e.seq > b.oplogBis!);
+            if (rest.length === l.length) continue;
+            if (rest.length) op.set(k, rest); else op.set(k, []);
+            schmutzig.add(`${P}o.${k}`);
+          }
+        }
+        if (b.inboxBis !== undefined) { inbox = inbox.filter((e) => e.seq > b.inboxBis!); schmutzig.add(`${P}inbox`); }
+        if (b.kv && Object.keys(b.kv).length) { Object.assign(kv, b.kv); schmutzig.add(`${P}kv`); }
+        schreibeSchmutzige();
+        for (const [k, l] of [...op.entries()]) if (l.length === 0) op.delete(k);
         return Promise.resolve();
       } catch (e) {
         return Promise.reject(e instanceof Error ? e : new Error(String(e)));

@@ -176,7 +176,7 @@ async function main() {
   await p.goto(`${BASE}#/heute`); await warteHeute(p); await seed(p);
   await p.evaluate(() => { const s = window.__fit.store; s.einfuegen("beschwerden", { condition_id: "schulter-impingement", seite: "rechts", antworten: {}, aktiv: true, quelle: "chip" }); });
   await p.reload(); await warteHeute(p); await p.waitForTimeout(500);
-  ok("Heute: Hinweis zu Übungen mit Beschwerden-Bezug", /mit Hinweis wegen Beschwerden/.test(await T(p)));
+  ok("Heute: Hinweis zu Übungen mit Beschwerden-Bezug (getrennt: nicht empfohlen / mit Vorsicht / ungeprüft)", /\d+ (nicht empfohlen|mit Vorsicht|ungeprüft)/.test(await T(p)) && !/mit Hinweis wegen/.test(await T(p)));
   await p.click('[data-aktion="training-starten"]'); await warteTraining(p);
   for (let k = 0; k < 9 && (await p.locator(".banner").count()) === 0; k++) { await p.click('[aria-label="Nächste Übung"]'); await p.waitForTimeout(150); }
   ok("Training: Beschwerden-Banner an der Übung (Icon + Wort)", (await p.locator(".banner").count()) >= 1, (await p.locator(".banner").first().textContent()).replace(/\s+/g, " ").slice(0, 100));
@@ -186,8 +186,9 @@ async function main() {
   await p.click('[data-feld="schmerz"] .segment-opt:has-text("Deutlich")'); await p.waitForSelector(".sheet .warn-liste li", { timeout: 5000 });
   ok("„Deutlich“ beendet die Übung, Warnzeichen-Text (Core-Inhalt) + Alternative", (await p.locator(".sheet .warn-liste li").count()) >= 3 && /Alternative/.test(await p.textContent(".sheet")));
   await shot(p, "14_schmerz_stopp_hell");
-  await p.click('.sheet .btn:has-text("Weiter")'); await p.waitForTimeout(250);
-  ok("Übung nach „deutlich“: offene Sätze entfernt", (await p.locator(".tr-satz-offen, .tr-satz-aktiv").count()) === 0);
+  ok("Schmerz-Sheet: sagt, dass die restlichen Sätze gestrichen sind; Knopf „Zur nächsten Übung“ (UX Nr. 11)", /restlichen Sätze dieser Übung sind gestrichen/.test(await p.textContent(".sheet")) && (await p.locator('.sheet .btn:has-text("Zur nächsten Übung")').count()) === 1);
+  await p.click('.sheet .btn:has-text("Zur nächsten Übung")'); await p.waitForTimeout(250);
+  ok("Übung nach „deutlich“: offene Sätze entfernt", await p.evaluate(() => { const s = window.__fit.store; const z = s.alle("saetze").find((x) => x.schmerz === "deutlich"); return !!z && s.alle("saetze").filter((x) => x.workout_uebung_id === z.workout_uebung_id && x.erledigt !== true).length === 0; }));
   await p.close();
 
   // ---------- Darstellung: dunkel, 200 % Schrift, reduzierte Bewegung

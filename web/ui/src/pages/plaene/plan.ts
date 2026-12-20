@@ -9,7 +9,7 @@ import { banner } from "../../components/banner.ts";
 import { button } from "../../components/button.ts";
 import { toast } from "../../components/toast.ts";
 import { statusBadge } from "../uebungen/anzeige.ts";
-import { starteAusPlan } from "../heute/heute.ts";
+import { startMitPruefung } from "../heute/heute.ts";
 import {
   aktiviere, benennePlan, bewerte, deaktiviere, einheiten, eintraege, ersetzeEintrag, istAktiv, loeschePlan, minutenSchaetzung, neueEinheit, plan, verschiebeEinheit, loescheEinheit, benenneEinheit,
   type EintragInfo, type Zeile,
@@ -56,7 +56,7 @@ function baue(inh: Inhalt, p: Zeile): HTMLElement[] {
     if (i === ein.length - 1) runter.setAttribute("aria-disabled", "true");
     hoch.addEventListener("click", () => { if (i > 0) verschiebeEinheit(p["id"], e["id"], -1); });
     runter.addEventListener("click", () => { if (i < ein.length - 1) verschiebeEinheit(p["id"], e["id"], 1); });
-    const start = button({ label: t("plaene.starten"), art: "akzent", icon: "play", onClick: () => starteAusPlan(inh, { plan: p, einheit: e, eintraege: eintraege(e["id"]) }) });
+    const start = button({ label: t("plaene.starten"), art: "akzent", icon: "play", onClick: () => startMitPruefung(inh, { plan: p, einheit: e, eintraege: eintraege(e["id"]) }) });
     start.setAttribute("data-aktion", "einheit-starten");
     if (n === 0) { start.setAttribute("aria-disabled", "true"); start.setAttribute("tabindex", "0"); }
     liste.append(h("li", { class: "karte einheit-karte", "data-einheit": e["id"] },

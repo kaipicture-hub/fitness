@@ -2,13 +2,14 @@
 // PR-Toast, Schmerz-Frage, Beschwerden-Hinweis. Zustand liegt im Store; Neuladen/App-Kill stellt es wieder her.
 import { gruppenMarke, gruppeVon, gruppenWort } from "./gruppe.ts";
 import { anzeigeSatz, anstrengungText, anzeigeZuKg, dauerText, gewichtText, kgZuAnzeige, scheibenFuerSatz, suche, zahlDe, type TrackingTyp, type PrTreffer } from "@fitness/core";
-import { inhaltsBasis, ladePose, muskelnVon } from "@fitness/render";
+import { ladePose, muskelnVon, type Pose } from "@fitness/render";
 import { h } from "../../lib/dom.ts";
+import { fehlerBlock } from "../../components/fehler.ts";
 import { icon } from "../../lib/icons.ts";
 import { t, type TextKey } from "../../lib/texte.ts";
 import { navigiere } from "../../lib/router.ts";
 import { sage } from "../../lib/announce.ts";
-import { beschwerdenSicht, appStore, aktuellerOrt, habeVon, setzeUebungsEinst, uebungsEinst } from "../../lib/app.ts";
+import { beschwerdenSicht, appStore, aktuellerOrt, habeVon, setzeUebungsEinst, speicherBestaetigt, uebungsEinst } from "../../lib/app.ts";
 import { ladeInhalt, type Inhalt, type UiUebung } from "../../lib/inhalt.ts";
 import { coachingAktiv, setzeCoaching, sprich } from "../../lib/coaching.ts";
 import { button } from "../../components/button.ts";
@@ -31,6 +32,7 @@ import { zeigeZusammenfassung } from "./zusammenfassung.ts";
 
 type Zeile = Record<string, any>;
 const IDX_KEY = "fit.training.idx";
+const poseCache = new Map<string, Pose | null>();
 const mmss = (s: number): string => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 export const uhr = (ms: number): string => {
   const s = Math.max(0, Math.floor(ms / 1000));
@@ -44,7 +46,7 @@ export function seiteTraining(): HTMLElement {
   ladeInhalt().then(
     (inh) => baue(wurzel, inh),
     (err: unknown) => {
-      wurzel.replaceChildren(h("p", { role: "alert" }, t("liste.fehler", { fehler: String(err) })));
+      wurzel.replaceChildren(fehlerBlock(err));
       wurzel.setAttribute("data-bereit", "fehler");
     },
   );
@@ -97,6 +99,7 @@ function baue(wurzel: HTMLElement, inh: Inhalt): void {
     if (x) sage(t("training.uebungAnsage", { n: idx + 1, von: n, name: x.name }));
     if (x) sprich(x.name);
     document.querySelector<HTMLElement>("main.inhalt")?.scrollTo({ top: 0 });
+    koerper.querySelector<HTMLElement>(".tr-uebung-name")?.focus({ preventScroll: true });
   };
 
   // ---------------------------------------------------------------- Kopf + Band
@@ -232,16 +235,61 @@ function baue(wurzel: HTMLElement, inh: Inhalt): void {
       st.addEventListener("wert", (e) => { const sp = kopfZ.querySelector("[data-dauer]"); if (sp) sp.textContent = dauerText((e as CustomEvent<number>).detail); });
       gitter.append(h("div", { class: "tr-feld", "data-feld": f }, kopfZ, st));
     }
+    const tm = zeitTimer(x, z, box);
+    if (tm) box.append(tm);
     // Plate-Calculator: nur bei Scheiben-Übungen (Core `scheibenFuerSatz`, Einstellungen scheiben_kg/stange_kg)
     const pl = typeof z["gewicht_kg"] === "number" ? scheibenFuerSatz(profilVon(x), z["gewicht_kg"], scheibenKonfig(), { modus: z["gewicht_modus"] ?? x.gewicht_eingabe, einstellung: uebungsEinst(x.id) }) : null;
     if (pl) box.append(h("p", { class: "tr-scheiben caption", "data-feld": "scheiben" }, scheibenText(pl)));
     return box;
   };
+  // Stoppuhr für Zeitübungen (UX Nr. 12): zählt hoch, meldet die Zielzeit (Ton, Vibration, Ansage), „Stopp“ übernimmt die Zeit in den Satz.
+  let stopAktivTimer: (() => void) | null = null;
+  const piep = (): void => {
+    try {
+      const C = (window as unknown as { AudioContext?: typeof AudioContext; webkitAudioContext?: typeof AudioContext }).AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+      if (!C) return;
+      const c = new C(), o = c.createOscillator(), g = c.createGain();
+      o.frequency.value = 880; g.gain.value = 0.2; o.connect(g); g.connect(c.destination); o.start();
+      window.setTimeout(() => { o.stop(); void c.close(); }, 350);
+    } catch { /* kein Ton verfügbar */ }
+  };
+  const zeitTimer = (x: UiUebung, z: Zeile, box: HTMLElement): HTMLElement | null => {
+    if (!FELDER[x.tracking as TrackingTyp].includes("zeit_s")) return null;
+    const wert = h("strong", { class: "tr-timer-wert", "data-timer": "wert", role: "timer", "aria-live": "off" }, "0:00");
+    let start: number | null = null, tick = 0, gemeldet = false;
+    const ziel = (): number => ((appStore().hole("saetze", z["id"]) as Zeile | undefined)?.["zeit_s"] as number | undefined) ?? 0;
+    const sekunden = (): number => (start === null ? 0 : Math.floor((Date.now() - start) / 1000));
+    const knopf = button({ label: t("training.timerStart"), art: "sekundaer", icon: "play", onClick: () => (start === null ? los() : halt(true)) });
+    knopf.setAttribute("data-aktion", "zeit-timer");
+    const beschrifte = (txt: string): void => { const b = knopf.matches("button") ? knopf : knopf.querySelector("button"); const sp = b?.querySelector("span:not(.icon)") ?? b; if (sp) sp.textContent = txt; };
+    const zeigen = (): void => { wert.textContent = ziel() > 0 ? `${mmss(sekunden())} / ${mmss(ziel())}` : mmss(sekunden()); };
+    const los = (): void => {
+      start = Date.now(); gemeldet = false; stopAktivTimer = () => halt(true);
+      beschrifte(t("training.timerStopp"));
+      tick = window.setInterval(() => {
+        if (!box.isConnected) { window.clearInterval(tick); start = null; stopAktivTimer = null; return; }
+        zeigen();
+        if (!gemeldet && ziel() > 0 && sekunden() >= ziel()) { gemeldet = true; piep(); timerAdapter().haptik("pr"); sage(t("training.timerZiel")); }
+      }, 250);
+      zeigen();
+    };
+    const halt = (uebernehmen: boolean): void => {
+      window.clearInterval(tick);
+      const s = sekunden();
+      start = null; stopAktivTimer = null;
+      if (uebernehmen && s >= 1) { aendereSatz(z["id"], { zeit_s: Math.min(86400, s) }); zeichne(); } else beschrifte(t("training.timerStart"));
+    };
+    zeigen();
+    return h("div", { class: "tr-timer", "data-timer": "1" }, h("span", { class: "tr-feld-label" }, t("training.timerLabel")), wert, knopf);
+  };
   const scheibenText = (pl: NonNullable<ReturnType<typeof scheibenFuerSatz>>): string => {
     if (!pl.ok) return t("training.scheiben.fehler");
-    const teile = pl.pro_seite.map((p) => `${p.anzahl} × ${formatZahl(p.kg, 2)}`).join(" + ") || t("training.scheiben.keine");
-    const stange = pl.modus === "stange+scheiben" ? t("training.scheiben.stange", { kg: formatZahl(pl.stange_kg, 2) }) + " · " : "";
-    const ab = pl.exakt ? "" : ` · ${t("training.scheiben.naechster", { kg: formatZahl(pl.erreicht_kg, 2) })}`;
+    // Einheit lb: Anzeige umgerechnet (gespeichert und gerechnet wird in kg)
+    const lbm = einheit === "lb";
+    const gw = (kg: number): string => (lbm ? `${formatZahl(kgZuAnzeige(kg, "lb"), 1)} lb` : formatZahl(kg, 2));
+    const teile = pl.pro_seite.map((p) => `${p.anzahl} × ${gw(p.kg)}`).join(" + ") || t("training.scheiben.keine");
+    const stange = pl.modus === "stange+scheiben" ? t("training.scheiben.stange", { kg: lbm ? `${formatZahl(kgZuAnzeige(pl.stange_kg, "lb"), 1)} lb` : `${formatZahl(pl.stange_kg, 2)} kg` }) + " · " : "";
+    const ab = pl.exakt ? "" : ` · ${t("training.scheiben.naechster", { kg: lbm ? `${formatZahl(kgZuAnzeige(pl.erreicht_kg, "lb"), 1)} lb` : `${formatZahl(pl.erreicht_kg, 2)} kg` })}`;
     return `${stange}${t(pl.seiten === 2 ? "training.scheiben.jeSeite" : "training.scheiben.einseitig")}: ${teile}${ab}`;
   };
 
@@ -256,9 +304,10 @@ function baue(wurzel: HTMLElement, inh: Inhalt): void {
   };
   const vorherText = (x: UiUebung, v: Zeile | undefined): string => (v ? anzeigeSatz(profilVon(x), v as never, { einheit }).text : "–");
 
+  const ZEIT_TYPEN = ["zeit", "zeit_gewicht", "zeit_cardio", "distanz_zeit"];
   const anstrengungZeile = (z: Zeile): HTMLElement | null => {
     const skala = einstellung<"rir" | "rpe" | "aus">("anstrengung");
-    if (skala === "aus") return null;
+    if (skala === "aus" || ZEIT_TYPEN.includes(z["tracking"])) return null; // Zeit-/Cardio-Typen: keine Wiederholungsreserve (UX Nr. 12)
     const opts = skala === "rir" ? [0, 1, 2, 3] : [6, 7, 8, 9, 10];
     const feld = skala === "rir" ? "rir" : "rpe";
     const cur = z[feld] as number | undefined;
@@ -293,17 +342,14 @@ function baue(wurzel: HTMLElement, inh: Inhalt): void {
   const schmerzStopp = (x: UiUebung, wu: Zeile): void => {
     for (const z of saetzeVon(wu["id"])) if (z["erledigt"] !== true) appStore().loesche("saetze", z["id"]);
     beendePause();
-    const einl = h("p", {}, t("training.warnEinleitung"));
-    const ul = h("ul", { class: "warn-liste" });
-    fetch(`${inhaltsBasis()}beschwerden.json`).then((r) => r.json() as Promise<{ texte?: { warnzeichen_einleitung?: string; warnzeichen_allgemein?: string[]; physio_hinweis?: string } }>).then((j) => {
-      if (j.texte?.warnzeichen_einleitung) einl.textContent = j.texte.warnzeichen_einleitung;
-      for (const z of j.texte?.warnzeichen_allgemein ?? []) ul.append(h("li", {}, z));
-      if (j.texte?.physio_hinweis) ul.after(h("p", { class: "caption" }, j.texte.physio_hinweis));
-    }, () => undefined);
+    const tx = inh.beschTexte;
+    const einl = h("p", {}, tx.warnzeichen_einleitung ?? t("training.warnEinleitung"));
+    const ul = h("ul", { class: "warn-liste" }, ...(tx.warnzeichen_allgemein ?? []).map((z) => h("li", {}, z)));
+    const physio = tx.physio_hinweis ? h("p", { class: "caption" }, tx.physio_hinweis) : null;
     let sh: ReturnType<typeof oeffneSheet> | null = null;
     sh = oeffneSheet({
       titel: t("training.schmerzStopp", { name: x.name }),
-      inhalt: [einl, ul, button({ label: t("hinweis.alternative"), art: "primaer", voll: true, onClick: () => { sh?.schliessen(); alternativen(x, wu); } }), button({ label: t("training.weiter"), art: "sekundaer", voll: true, onClick: () => sh?.schliessen() })],
+      inhalt: [h("p", { class: "caption", "data-info": "schmerz-gestrichen" }, t("training.schmerzGestrichen")), einl, ul, ...(physio ? [physio] : []), button({ label: t("hinweis.alternative"), art: "primaer", voll: true, onClick: () => { sh?.schliessen(); alternativen(x, wu); } }), button({ label: t("training.weiter"), art: "sekundaer", voll: true, onClick: () => { sh?.schliessen(); if (idx < liste().length - 1) gehe(idx + 1); } })],
       beiZu: () => zeichne(),
     });
   };
@@ -350,20 +396,21 @@ function baue(wurzel: HTMLElement, inh: Inhalt): void {
   };
 
   // ---------------------------------------------------------------- Übung
+  // „Clip zeigen“ nur, wenn es eine Animation gibt (UX Nr. 13); sonst bleibt es bei Muskelzeile und Hinweisen
   const clipFuer = (x: UiUebung): HTMLElement => {
     const platz = h("div", { class: "tr-clip" });
     if (clipOffen.has(x.id) && clipCache.has(x.id)) { platz.append(clipCache.get(x.id)!); return platz; }
     const knopf = button({ label: t("training.clipZeigen"), art: "sekundaer", icon: "play", onClick: () => {
       clipOffen.add(x.id);
-      knopf.setAttribute("aria-busy", "true");
-      ladePose(x.id).then((pose) => {
-        const el = pose ? clipKarteA({ daten: { id: x.id, name: x.name, pose, muskeln: muskelnVon(inh.basis, x.id) } }) : h("p", { class: "caption" }, t("clip.folgt"));
-        clipCache.set(x.id, el);
-        platz.replaceChildren(el);
-      }, () => platz.replaceChildren(h("p", { class: "caption" }, t("clip.folgt"))));
+      const pose = poseCache.get(x.id);
+      if (!pose) return;
+      const el = clipKarteA({ daten: { id: x.id, name: x.name, pose, muskeln: muskelnVon(inh.basis, x.id) } });
+      clipCache.set(x.id, el);
+      platz.replaceChildren(el);
     } });
     knopf.setAttribute("data-aktion", "clip");
-    platz.append(knopf);
+    if (poseCache.has(x.id)) { if (poseCache.get(x.id)) platz.append(knopf); }
+    else ladePose(x.id).then((pose) => { poseCache.set(x.id, pose ?? null); if (pose && platz.isConnected) platz.append(knopf); }, () => { poseCache.set(x.id, null); });
     return platz;
   };
 
@@ -394,7 +441,7 @@ function baue(wurzel: HTMLElement, inh: Inhalt): void {
       h("p", { class: "caption tr-zaehler" }, t("training.uebungVon", { n: idx + 1, von: l.length })),
       navKnopf("vor", t("training.naechste"), idx >= l.length - 1, () => gehe(idx + 1)),
       navKnopf("filter", t("training.uebersicht"), false, uebersicht, "uebersicht"));
-    const kopfU = h("div", { class: "tr-uebung-kopf" }, h("h2", { class: "tr-uebung-name", "data-feld": "name" }, x.name), gruppenMarke(inh, wu, l), h("p", { class: "caption" }, uebungInfo(x, wu)));
+    const kopfU = h("div", { class: "tr-uebung-kopf" }, h("h2", { class: "tr-uebung-name", "data-feld": "name", tabindex: -1 }, x.name), gruppenMarke(inh, wu, l), h("p", { class: "caption" }, uebungInfo(x, wu)));
     const tab = h("ul", { class: "tr-tabelle", "aria-label": t("training.saetze") });
     saetze.forEach((z, i) => tab.append(satzZeile(x, wu, saetze, z, i, vor, pr, w)));
     const kopfZeile = h("div", { class: "tr-tab-kopf caption", "aria-hidden": "true" }, h("span", {}, t("training.spalteSatz")), h("span", {}, t("training.spalteVorher")), h("span", {}, t("training.spalteWert")), h("span", {}));
@@ -456,6 +503,7 @@ function baue(wurzel: HTMLElement, inh: Inhalt): void {
 
   // ---------------------------------------------------------------- Satz fertig + Fuß
   const fertigSatz = (): void => {
+    stopAktivTimer?.(); // läuft die Stoppuhr, wird ihre Zeit zuerst in den Satz übernommen
     const wu = aktuelle(), x = ladeX(wu);
     if (!wu || !x || !aktivId) return;
     const z = saetzeVon(wu["id"]).find((s) => s["id"] === aktivId);
@@ -476,9 +524,17 @@ function baue(wurzel: HTMLElement, inh: Inhalt): void {
     const nt = naechst ? naechstText(x, wu, naechst) : undefined;
     if (r.pauseS && r.pauseS > 0) starteAuto(r.pauseS, wu["id"], x.name, nt);
     else beendePause();
-    sage(t("training.satzGespeichert", { text: satzTextZ(x, z, undefined) }));
+    const satzT = satzTextZ(x, z, undefined);
     zeichne();
+    // „gespeichert“ erst melden, wenn der Speicher es bestätigt hat (UX Nr. 2); sonst klar sagen, dass es nicht gespeichert ist
+    fokusAufAktion();
+    void speicherBestaetigt().then((ok) => sage(ok ? t("training.satzGespeichert", { text: satzT }) : t("speicher.satzNichtGespeichert")));
     if (coachingAktiv() && nt) window.setTimeout(() => { if (!pauseZustand()) sprich(nt); }, 400);
+  };
+  /** Nach dem Neuzeichnen den Fokus auf die nächste Hauptaktion setzen (Tastatur/TalkBack verlieren ihn sonst auf `body`, UX Nr. 10). */
+  const fokusAufAktion = (): void => {
+    const ziel = fuss.querySelector<HTMLElement>('[data-aktion="satz-fertig"], [data-aktion="naechste-uebung"], [data-aktion="beenden-fuss"]');
+    ziel?.focus({ preventScroll: true });
   };
   const naechstText = (x: UiUebung, wu: Zeile, z: Zeile): string => {
     const nr = satzNummer(saetzeVon(wu["id"]), z);
@@ -541,4 +597,6 @@ function baue(wurzel: HTMLElement, inh: Inhalt): void {
   }, 1000);
 
   zeichne();
+  // Beim Wechsel ins Training: Fokus auf den Übungsnamen (die Kopfzeile ist im Vollbild ausgeblendet, UX Nr. 10)
+  window.setTimeout(() => koerper.querySelector<HTMLElement>(".tr-uebung-name")?.focus({ preventScroll: true }), 60);
 }

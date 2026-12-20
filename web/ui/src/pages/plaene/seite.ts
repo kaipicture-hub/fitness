@@ -1,5 +1,6 @@
 // Seitengerüst der Plan-Seiten: Inhalt laden, zeichnen, bei Store-Änderungen neu zeichnen (solange die Seite im DOM ist).
 import { h } from "../../lib/dom.ts";
+import { fehlerBlock } from "../../components/fehler.ts";
 import { t } from "../../lib/texte.ts";
 import { beiAenderung } from "../../lib/app.ts";
 import { ladeInhalt, type Inhalt } from "../../lib/inhalt.ts";
@@ -16,7 +17,7 @@ export function plaeneSeite(name: string, zeichne: (wurzel: HTMLElement, inh: In
         void Promise.resolve(zeichne(wurzel, inh));
       });
     },
-    (err: unknown) => { wurzel.replaceChildren(h("p", { role: "alert" }, t("liste.fehler", { fehler: String(err) }))); wurzel.setAttribute("data-bereit", "fehler"); },
+    (err: unknown) => { wurzel.replaceChildren(fehlerBlock(err)); wurzel.setAttribute("data-bereit", "fehler"); },
   );
   return wurzel;
 }

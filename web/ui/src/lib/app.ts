@@ -2,6 +2,7 @@
 // „Was ich habe“ je Ort, Übungs-Einstellungen. Alles Ableitungen aus Store + Inhaltspaket; nichts wird doppelt gehalten.
 import { Store, beschwerden, suche, type Ort, type PersistenceAdapter, type StoreEreignis, type UebungEinstellung } from "@fitness/core";
 import type { Inhalt, UiUebung } from "./inhalt.ts";
+import { setzeSpeicherStatus, speicherStatus } from "./speicherstatus.ts";
 
 export type Status = suche.Bewertungsstatus;
 const RANG = suche.STATUS_RANG;
@@ -14,8 +15,28 @@ export function appStore(): Store {
 }
 /** Öffnet den Store mit dauerhaftem Speicher (WP10c: Wiederherstellung nach App-Kill). Vor jeder Nutzung von `appStore()` aufrufen. */
 export async function oeffneAppStore(adapter: PersistenceAdapter): Promise<Store> {
-  _store = await Store.oeffne({ geraetId: "web-ui", adapter });
+  _store = await Store.oeffne({ geraetId: "web-ui", adapter, beiPersistenzFehler: () => setzeSpeicherStatus("fehler") });
+  ueberwacheSpeicher(_store);
   return _store;
+}
+
+/** Oplog ohne Sync begrenzen (Verdichten je Zeile) und nach einem Schreibfehler die Erholung erkennen. */
+const OPLOG_SCHWELLE = 400;
+let oplogNachVerdichten = 0;
+function ueberwacheSpeicher(s: Store): void {
+  s.abonniere(() => {
+    if (s.oplogLaenge > Math.max(OPLOG_SCHWELLE, oplogNachVerdichten * 2)) {
+      s.verdichteOplog();
+      oplogNachVerdichten = s.oplogLaenge;
+    }
+    if (speicherStatus() === "fehler") s.flush().then(() => setzeSpeicherStatus("ok"), () => undefined);
+  });
+}
+
+/** Wird true, sobald alle Änderungen wirklich im dauerhaften Speicher liegen (sonst false). Nur danach „gespeichert“ melden. */
+export function speicherBestaetigt(): Promise<boolean> {
+  if (speicherStatus() === "nurRam") return Promise.resolve(false);
+  return appStore().flush().then(() => true, () => false);
 }
 
 type Listener = () => void;
@@ -24,17 +45,19 @@ let abonniert = false;
 let versionBeschwerden = 0;
 let versionOrte = 0;
 /** Ruft `f` bei jeder Änderung an Beschwerden, Orten, Einstellungen oder Trainingsdaten. */
+function sichereAbo(): void {
+  if (abonniert) return;
+  abonniert = true;
+  appStore().abonniere((e: StoreEreignis) => {
+    for (const g of e.geaendert) {
+      if (g.tbl === "beschwerden") versionBeschwerden++;
+      if (g.tbl === "orte") versionOrte++;
+    }
+    for (const l of [...hoerer]) l();
+  });
+}
 export function beiAenderung(f: Listener): () => void {
-  if (!abonniert) {
-    abonniert = true;
-    appStore().abonniere((e: StoreEreignis) => {
-      for (const g of e.geaendert) {
-        if (g.tbl === "beschwerden") versionBeschwerden++;
-        if (g.tbl === "orte") versionOrte++;
-      }
-      for (const l of [...hoerer]) l();
-    });
-  }
+  sichereAbo();
   hoerer.add(f);
   return () => hoerer.delete(f);
 }
@@ -61,6 +84,7 @@ export interface Sicht {
 
 let sichtCache: { inh: Inhalt; v: number; sicht: Sicht } | null = null;
 export function beschwerdenSicht(inh: Inhalt): Sicht {
+  sichereAbo(); // Cache-Version muss auch ohne Seiten-Abonnenten mitlaufen (sonst veraltete Sicht nach Änderung der Beschwerden)
   if (sichtCache && sichtCache.inh === inh && sichtCache.v === versionBeschwerden) return sichtCache.sicht;
   const zeilen = appStore().alle("beschwerden").map((z) => ({ condition_id: z.condition_id, seite: z.seite, antworten: z.antworten, aktiv: z.aktiv }));
   const db = inh.db;

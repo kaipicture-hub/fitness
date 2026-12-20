@@ -1,6 +1,7 @@
 // Übungsdetail: Kopf, Beschwerden-Hinweis, Clip-Bühne (WP9), Beschreibung, Equipment, Ersatz, Verlauf/PRs.
 import { inhaltsBasis, ladePose, muskelnVon, type Pose } from "@fitness/render";
 import { h } from "../../lib/dom.ts";
+import { fehlerBlock } from "../../components/fehler.ts";
 import { icon } from "../../lib/icons.ts";
 import { t, type TextKey } from "../../lib/texte.ts";
 import { navigiere } from "../../lib/router.ts";
@@ -9,7 +10,8 @@ import { ladeBeschreibungen, ladeInhalt, type Beschreibungen, type Inhalt, type 
 import { leerZustand } from "../../components/leer.ts";
 import { button } from "../../components/button.ts";
 import { uebungsClipDetail } from "../../components/clipstage.ts";
-import { suche } from "@fitness/core";
+import { steigerungErlaubt, suche } from "@fitness/core";
+import { profilZeilen } from "../profil/logik.ts";
 import { untertitel } from "./anzeige.ts";
 import { hinweisBereich } from "./hinweis.ts";
 import { beschreibungAbschnitt } from "./beschreibung.ts";
@@ -45,7 +47,7 @@ export function seiteUebungDetail(params: Record<string, string>): HTMLElement {
       wurzel.setAttribute("data-bereit", "1");
     },
     (err: unknown) => {
-      wurzel.replaceChildren(rueck(), h("p", { role: "alert" }, t("liste.fehler", { fehler: String(err) })));
+      wurzel.replaceChildren(rueck(), fehlerBlock(err));
       wurzel.setAttribute("data-bereit", "fehler");
     },
   );
@@ -87,9 +89,11 @@ function progression(inh: Inhalt, x: UiUebung): HTMLElement | null {
     if (!l.length) return null;
     return h("div", { class: "prog" }, h("h3", {}, t(key)), h("div", { class: "reihe" }, ...l.map((y) => h("a", { class: "chip prog-chip", href: `#/uebungen/${encodeURIComponent(y.id)}` }, y.kurzname || y.name))));
   };
-  const l = mk(x.progression.vorher, "detail.leichter"), s = mk(x.progression.nachher, "detail.schwerer");
+  // L1: bei Long Covid mit PEM ≠ „nein“ keine Steigerungsvorschläge (schwerere Varianten) – nur leichtere
+  const erlaubt = steigerungErlaubt(profilZeilen());
+  const l = mk(x.progression.vorher, "detail.leichter"), s = erlaubt ? mk(x.progression.nachher, "detail.schwerer") : null;
   if (!l && !s) return null;
-  return h("section", { class: "karte abschnitt", "data-abschnitt": "progression" }, h("h2", { class: "h-abschnitt" }, t("detail.progression")), l, s);
+  return h("section", { class: "karte abschnitt", "data-abschnitt": "progression" }, h("h2", { class: "h-abschnitt" }, t("detail.progression")), l, s, erlaubt ? null : h("p", { class: "caption", "data-info": "steigerung-aus" }, t("detail.steigerungAus")));
 }
 
 function baue(wurzel: HTMLElement, inh: Inhalt, texte: Beschreibungen, x: UiUebung, pose: Pose | null): void {

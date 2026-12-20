@@ -189,6 +189,8 @@ export class Store {
   readonly userSchema: number;
 
   private readonly tabellen = new Map<string, Map<string, Row>>();
+  /** Lazy Nebenindizes `tbl\0feld` → Wert → IDs (Zeilen mit Textfeld), werden bei jedem Ablegen nachgeführt. */
+  private readonly indizes = new Map<string, Map<string, Set<string>>>();
   private oplog: OplogEintrag[] = [];
   private seqZaehler = 0;
   private oplogSeq = 0;
@@ -223,7 +225,7 @@ export class Store {
     const z = await opt.adapter.laden();
     const s = new Store(opt, z.kv["hlc"]);
     for (const r of z.rows) {
-      s.tabelle(r.tbl).set(r.id, r);
+      s.ablegen(r);
       s.seqZaehler = Math.max(s.seqZaehler, r.seq);
       for (const h of Object.values(r.hlc)) if (istHlc(h)) s.uhr.beobachte(h);
     }
@@ -290,6 +292,69 @@ export class Store {
       if (p && !this.istSichtbar(e.tabelle, pid)) return false;
     }
     return true;
+  }
+
+  /** Legt eine Zeile ab und führt vorhandene Nebenindizes nach. */
+  private ablegen(r: Row): void {
+    const t = this.tabelle(r.tbl);
+    const alt = t.get(r.id);
+    t.set(r.id, r);
+    const praefix = `${r.tbl}\u0000`;
+    for (const [k, idx] of this.indizes) {
+      if (!k.startsWith(praefix)) continue;
+      const feld = k.slice(praefix.length);
+      const vAlt = alt?.data[feld];
+      const vNeu = r.data[feld];
+      if (vAlt === vNeu) continue;
+      if (typeof vAlt === "string") idx.get(vAlt)?.delete(r.id);
+      if (typeof vNeu === "string") {
+        let m = idx.get(vNeu);
+        if (!m) idx.set(vNeu, (m = new Set()));
+        m.add(r.id);
+      }
+    }
+  }
+
+  private index(tbl: string, feld: string): Map<string, Set<string>> {
+    const k = `${tbl}\u0000${feld}`;
+    let idx = this.indizes.get(k);
+    if (!idx) {
+      idx = new Map();
+      for (const r of this.tabellen.get(tbl)?.values() ?? []) {
+        const v = r.data[feld];
+        if (typeof v !== "string") continue;
+        let m = idx.get(v);
+        if (!m) idx.set(v, (m = new Set()));
+        m.add(r.id);
+      }
+      this.indizes.set(k, idx);
+    }
+    return idx;
+  }
+
+  /** Wie `alle(tbl).filter(z => z[feld] === wert)`, aber über einen Nebenindex (kein Vollscan). Reihenfolge: Einfügereihenfolge (nach Position: `nachPositionMit`). */
+  alleMit<T extends string>(tbl: T, feld: string, wert: string, opt: AbfrageOptionen = {}): Ansicht<T>[] {
+    const aus: Row[] = [];
+    for (const id of this.index(tbl, feld).get(wert) ?? []) {
+      const r = this.rohZeile(tbl, id);
+      if (!r) continue;
+      if (!opt.mitGeloeschten && istGeloescht(r)) continue;
+      if (opt.sichtbar && !this.istSichtbar(tbl, id)) continue;
+      aus.push(r);
+    }
+    return aus.map((r) => ansicht(r) as Ansicht<T>);
+  }
+
+  /** `alleMit`, nach Position sortiert (wie `nachPosition`). */
+  nachPositionMit<T extends string>(tbl: T, feld: string, wert: string, opt: AbfrageOptionen = {}): Ansicht<T>[] {
+    return this.alleMit(tbl, feld, wert, opt).sort(vergleichePosition as never);
+  }
+
+  /** `positionAmEnde` über den Nebenindex. */
+  positionAmEndeMit<T extends string>(tbl: T, feld: string, wert: string): string {
+    const liste = this.nachPositionMit(tbl, feld, wert);
+    const letzte = (liste[liste.length - 1] as { position?: unknown } | undefined)?.position;
+    return positionZwischen(typeof letzte === "string" ? letzte : null, null);
   }
 
   /** Positionsschlüssel hinter dem letzten passenden Eintrag (z. B. neue Übung am Ende einer Einheit). */
@@ -362,7 +427,7 @@ export class Store {
       const r = a.row;
       r.v = Math.max(r.v, this.userSchema);
       r.seq = ++this.seqZaehler;
-      this.tabelle(r.tbl).set(r.id, r);
+      this.ablegen(r);
       batch.rows.push(r);
       const eintrag: OplogEintrag = { seq: ++this.oplogSeq, change: { tbl: r.tbl, id: r.id, f: a.f, v: r.v }, erstellt: this.jetztFn() };
       this.oplog.push(eintrag);
@@ -384,6 +449,25 @@ export class Store {
     return this.oplog.length;
   }
 
+  /**
+   * Fasst den Oplog je Zeile zusammen (Feld-LWW, wie vor dem Senden) und begrenzt so sein Wachstum ohne Sync:
+   * höchstens ein Eintrag je Zeile. Die zusammengefassten Einträge erhalten neue `seq` (> alle alten), die alten werden
+   * über `oplogBis` entfernt. Ein parallel laufender Sync bestätigt nur bis zu seiner `bisSeq`; neue Einträge bleiben stehen
+   * und werden idempotent erneut gesendet. Gibt die Zahl eingesparter Einträge zurück.
+   */
+  verdichteOplog(): number {
+    const vorher = this.oplog.length;
+    if (vorher < 2) return 0;
+    const fasst = fasseZusammen(this.oplog.map((e) => e.change));
+    if (fasst.length >= vorher) return 0;
+    const bis = this.oplog[this.oplog.length - 1]!.seq;
+    const jetzt = this.jetztFn();
+    const neu: OplogEintrag[] = fasst.map((change) => ({ seq: ++this.oplogSeq, change, erstellt: jetzt }));
+    this.oplog = neu;
+    this.einreihen({ rows: [], oplogNeu: neu, oplogBis: bis });
+    return vorher - neu.length;
+  }
+
   /** Bestätigt gesendete Änderungen (erst nach erfolgreicher Serverantwort aufrufen). */
   bestaetigeOplog(bisSeq: number): void {
     this.oplog = this.oplog.filter((e) => e.seq > bisSeq);
@@ -394,9 +478,10 @@ export class Store {
    * Mischt Änderungen anderer Geräte/des Servers (Feld-LWW). Idempotent und reihenfolgeunabhängig.
    * Ungültige oder zu weit in der Zukunft liegende Änderungen werden abgelehnt (Uhr-Schutz, 24 h).
    */
-  wendeRemoteAn(changes: readonly unknown[], quelle: StoreEreignis["quelle"] = "sync"): RemoteErgebnis {
+  wendeRemoteAn(changes: readonly unknown[], quelle: StoreEreignis["quelle"] = "sync", alsLokal = false): RemoteErgebnis {
     const erg: RemoteErgebnis = { angewendet: 0, unveraendert: 0, abgelehnt: [], maxSeq: null };
     const geaendert = new Map<string, Row>();
+    const lokal: Change[] = [];
     const jetzt = this.uhr.zeit();
     changes.forEach((c, i) => {
       const grund = pruefeChangeForm(c, istHlc);
@@ -414,6 +499,7 @@ export class Store {
       if (n > 0) {
         geaendert.set(key, arbeit);
         erg.angewendet++;
+        if (alsLokal) lokal.push(ch);
       } else erg.unveraendert++;
     });
     if (geaendert.size > 0) {
@@ -421,9 +507,15 @@ export class Store {
       const liste: StoreEreignis["geaendert"] = [];
       for (const r of geaendert.values()) {
         r.seq = ++this.seqZaehler;
-        this.tabelle(r.tbl).set(r.id, r);
+        this.ablegen(r);
         batch.rows.push(r);
         liste.push({ tbl: r.tbl, id: r.id });
+      }
+      // Import: wie eine lokale Änderung in den Oplog, damit sie den Server erreicht (Merge dort idempotent).
+      for (const ch of lokal) {
+        const eintrag: OplogEintrag = { seq: ++this.oplogSeq, change: { tbl: ch.tbl, id: ch.id, f: ch.f, v: ch.v ?? this.userSchema }, erstellt: this.jetztFn() };
+        this.oplog.push(eintrag);
+        batch.oplogNeu.push(eintrag);
       }
       this.einreihen(batch);
       // A3.2 (WP7): Migration empfangener Altzeilen, bevor Abonnenten (UI) benachrichtigt werden.
@@ -478,7 +570,7 @@ export class Store {
     const n = Object.keys(f).length;
     if (n === 0) return 0;
     r.seq = ++this.seqZaehler;
-    this.tabelle(tbl).set(id, r);
+    this.ablegen(r);
     const eintrag: OplogEintrag = { seq: ++this.oplogSeq, change: { tbl, id, f, v: r.v }, erstellt: this.jetztFn() };
     this.oplog.push(eintrag);
     this.einreihen({ rows: [r], oplogNeu: [eintrag] });
@@ -522,9 +614,9 @@ export class Store {
     return aus;
   }
 
-  /** Import = Merge (Feld-LWW), nie Überschreiben. */
+  /** Import = Merge (Feld-LWW), nie Überschreiben. Geänderte Felder gehen zusätzlich in den Oplog (Sync zum Server). */
   importiere(rows: readonly Row[]): RemoteErgebnis {
-    return this.wendeRemoteAn(rows.map(rowToChange), "sync");
+    return this.wendeRemoteAn(rows.map(rowToChange), "sync", true);
   }
 
   /** Stand ohne lokale Zähler – zwei Replikate sind konvergiert, wenn ihre Snapshots gleich sind. */
@@ -539,7 +631,7 @@ export class Store {
     const r = kopiere(alt);
     r.v = this.userSchema;
     r.seq = ++this.seqZaehler;
-    this.tabelle(tbl).set(id, r);
+    this.ablegen(r);
     this.einreihen({ rows: [r], oplogNeu: [] });
     this.melde({ quelle: "migration", geaendert: [{ tbl, id }] });
   }

@@ -195,7 +195,7 @@
   },
   "liste": {
     "laedt": "Übungen werden geladen …",
-    "fehler": "Die Übungen konnten nicht geladen werden: {fehler}",
+    "fehler": "Übungsdaten fehlen. Bitte App neu starten.",
     "label": "Übungen",
     "ansicht": "Ansicht und Schnellfilter",
     "mitClips": "Mit Clips",
@@ -210,7 +210,9 @@
     "engineFehlt": "Die Beschwerden-Prüfung ist nicht verfügbar. Bitte App oder WebView aktualisieren. Bis dahin gilt jede Übung als „nicht geprüft“, nie als „passt“.",
     "unbekannteBeschwerde": "Eine gespeicherte Beschwerde kennt diese App-Version nicht mehr. Bitte neu erfassen. Bis dahin gilt jede Übung als „nicht geprüft“.",
     "beschwerdenPruefen": "Beschwerden prüfen",
-    "grund": "Grund: {grund}"
+    "grund": "Grund: {grund}",
+    "erneut": "Erneut versuchen",
+    "fehlerTechnik": "Technische Details"
   },
   "filter": {
     "titel": "Filter",
@@ -218,7 +220,7 @@
     "knopfN": "Filter ({n})",
     "fertig": "Fertig",
     "zuruecksetzen": "Alle Filter zurücksetzen",
-    "ergebnis": "{n} Übungen passen",
+    "ergebnis": "{n¦# Übung passt¦# Übungen passen}",
     "moeglich": "{n} von {m} Übungen damit möglich",
     "equipment": "Equipment und Ort",
     "wasIchHabe": "Was ich habe",
@@ -336,7 +338,8 @@
     "zumTraining": "Zum Training hinzufügen",
     "progression": "Leichter und schwerer",
     "leichter": "Leichtere Varianten",
-    "schwerer": "Schwerere Varianten"
+    "schwerer": "Schwerere Varianten",
+    "steigerungAus": "Steigerungsvorschläge sind aus, solange du bei Long Covid Belastungsintoleranz angegeben hast. Bleib lieber bei dem, was dir guttut."
   },
   "beschreibung": {
     "titel": "Beschreibung",
@@ -402,18 +405,31 @@
   "heute": {
     "fortsetzen": "Training fortsetzen",
     "laeuft": "Läuft gerade",
-    "laufInfo": "{n} Übungen · {f} Sätze fertig",
+    "laufInfo": "{n¦# Übung¦# Übungen} · {f¦# Satz¦# Sätze} fertig",
     "starten": "Training starten",
     "dran": "Heute dran",
-    "einheitInfo": "{n} Übungen · ca. {min} Min",
+    "einheitInfo": "{n¦# Übung¦# Übungen} · ca. {min} Min",
     "alsNaechstes": "Als Nächstes:",
-    "angepasst": "{n} Übungen mit Hinweis wegen Beschwerden. Details im Training.",
     "keinPlan": "Noch kein Plan hinterlegt. Wähle eine Vorlage oder lege einen eigenen Plan an. Du kannst auch frei trainieren.",
     "zuUebungen": "Plan wählen",
     "frei": "Freies Training",
     "trainiert": "trainiert",
-    "wochenInFolge": "{n} Wochen in Folge",
-    "streakInfo": "Ziel: {ziel} Einheiten pro Woche · diese Woche {n} von {ziel}"
+    "wochenInFolge": "{n¦# Woche¦# Wochen} in Folge",
+    "streakInfo": "Ziel: {ziel} Einheiten pro Woche · diese Woche {n} von {ziel}",
+    "stoppAendern": "Beschwerde ändern",
+    "stoppTrotzdem": "Trotzdem starten",
+    "stoppTitel": "Stopp-Hinweis vor dem Training",
+    "stoppHinweis": "Das ist keine Sperre, du entscheidest selbst. Der Hinweis gilt, bis du die Beschwerde änderst.",
+    "beschwerdenPruefen": "Beschwerden prüfen",
+    "nichtEmpfohlen": "{n} nicht empfohlen",
+    "mitVorsicht": "{n} mit Vorsicht",
+    "ungeprueft": "{n} ungeprüft",
+    "imPlanTauschen": "Im Plan tauschen",
+    "fastenTitel": "Fasten",
+    "fastenPausiert": "Das Fasten ist pausiert. Heute gilt ein normaler Esstag.",
+    "fastenGesperrt": "Fasten ist für dich nicht freigegeben.",
+    "fastenPruefen": "Das Fasten wartet auf deine Prüfung. Bis dahin gilt ein normaler Esstag.",
+    "fastenOeffnen": "Fasten öffnen"
   },
   "training": {
     "keins": "Es läuft gerade kein Training.",
@@ -468,7 +484,7 @@
     },
     "schmerzStopp": "{name} beenden",
     "warnEinleitung": "Abbrechen und ärztlich abklären, wenn …",
-    "weiter": "Weiter",
+    "weiter": "Zur nächsten Übung",
     "pause": "Pause",
     "pauseVorbei": "Pause vorbei",
     "pauseVorbeiNaechster": "Pause vorbei. {satz}",
@@ -502,8 +518,8 @@
     "scheiben": {
       "fehler": "Mit deinen Scheiben nicht ladbar.",
       "keine": "keine Scheiben",
-      "stange": "Stange {kg} kg",
-      "naechster": "nächstes ladbar: {kg} kg",
+      "stange": "Stange {kg}",
+      "naechster": "nächstes ladbar: {kg}",
       "jeSeite": "Je Seite",
       "einseitig": "Auf dem Gerät"
     },
@@ -522,7 +538,7 @@
     "schonDrin": "{name} ist schon im Training.",
     "freiGestartet": "Freies Training gestartet mit {name}.",
     "hinzugefuegt": "{name} zum Training hinzugefügt.",
-    "weiterKurz": "Weiter",
+    "weiterKurz": "Pause beenden",
     "hinweis": {
       "jeHand": "je Hand",
       "jeSeite": "je Seite",
@@ -531,7 +547,12 @@
     },
     "gruppeSupersatz": "Supersatz {g}",
     "gruppeZirkel": "Zirkel {g}",
-    "gruppeMit": "im Wechsel mit {namen}"
+    "gruppeMit": "im Wechsel mit {namen}",
+    "timerStart": "Timer starten",
+    "timerStopp": "Stopp und Zeit übernehmen",
+    "timerZiel": "Zielzeit erreicht",
+    "timerLabel": "Stoppuhr",
+    "schmerzGestrichen": "Die restlichen Sätze dieser Übung sind gestrichen."
   },
   "zf": {
     "titel": "Training beenden",
@@ -563,7 +584,6 @@
     "weiter": "Weiter",
     "unklar": "Weiß ich nicht",
     "aktualisiert": "Fragen aktualisiert.",
-    "offen": "Noch {n} Frage(n) offen. Beantworte alle, auch mit „Weiß ich nicht“.",
     "unklarHinweis": "Bei „Weiß ich nicht“ wertet die App vorsichtig. Frag bei Gelegenheit nach und passe die Antwort an.",
     "vorbelegt": "Aus deinem Text übernommen. Du kannst es ändern.",
     "vorher": "Bisher: {text}",
@@ -651,7 +671,8 @@
       "unklar": "Mit „Weiß ich nicht“ beantwortet (streng gewertet): {fragen}",
       "inhaltNeu": "Der Inhalt wurde aktualisiert. Bitte neu bewerten.",
       "zurProfil": "Zurück zum Profil"
-    }
+    },
+    "offen": "Noch {n¦# Frage¦# Fragen} offen. Beantworte alle, auch mit „Weiß ich nicht“."
   },
   "start": {
     "fortschritt": "Schritt {n} von {von}",
@@ -718,7 +739,7 @@
       "erfassen": "Beschwerde erfassen",
       "weitere": "Weitere Beschwerde erfassen",
       "keine": "Keine Beschwerden, los geht’s",
-      "fertig": "Fertig, zu „Heute“"
+      "fertig": "Weiter"
     },
     "vorlage": {
       "titel": "Plan-Vorlage wählen",
@@ -952,7 +973,7 @@
     "einheitNeu": "Einheit hinzufügen",
     "einheitNameLabel": "Name der Einheit",
     "einheitStandard": "Einheit {n}",
-    "einheitInfo": "{n} Übungen · ca. {min} Min",
+    "einheitInfo": "{n¦# Übung¦# Übungen} · ca. {min} Min",
     "einheitLeer": "Noch keine Übungen",
     "einheitLeerText": "Noch keine Übungen. Füge die erste hinzu.",
     "einheitHoch": "{name} nach oben",
@@ -1030,7 +1051,8 @@
     "uebernommen": "„{name}“ übernommen.",
     "uebernommenAktiv": "„{name}“ übernommen und als aktiver Plan gesetzt.",
     "vorlageHinweis": "Die Vorlage wird kopiert. Änderungen betreffen nur deinen Plan.",
-    "vorlageNichtGefunden": "Diese Vorlage gibt es nicht."
+    "vorlageNichtGefunden": "Diese Vorlage gibt es nicht.",
+    "vorlageNichtEmpfohlen": "Diese Vorlage enthält {n¦# Übung, die¦# Übungen, die} für deine Beschwerden nicht empfohlen {n¦ist¦sind}. Sie werden im Training markiert. Tausche sie im Plan gegen eine Alternative."
   },
   "einheit": {
     "wdh": "Wdh"
@@ -1116,14 +1138,14 @@
       "wartet": "Wartet auf nächsten Versuch",
       "zuletzt": "Zuletzt synchronisiert: {zeit}",
       "nieErfolg": "Noch nicht erfolgreich synchronisiert.",
-      "ausstehend": "{n} Änderung(en) warten auf das Senden.",
+      "ausstehend": "{n¦# Änderung wartet¦# Änderungen warten} auf das Senden.",
       "ausstehendKeine": "Alles gesendet.",
       "jetzt": "Jetzt synchronisieren",
       "laeuftKnopf": "Synchronisiere …",
       "fertig": "Synchronisiert.",
       "fertigFehler": "Synchronisierung nicht möglich.",
       "abgelehnt": "Nicht synchronisiert",
-      "abgelehntText": "Home Assistant hat {n} Änderung(en) nicht angenommen. Sie bleiben auf diesem Gerät gespeichert, werden aber nicht übertragen.",
+      "abgelehntText": "Home Assistant hat {n¦# Änderung¦# Änderungen} nicht angenommen. Sie bleiben auf diesem Gerät gespeichert, werden aber nicht übertragen.",
       "abgelehntErklaerung": "Meist liegt ein Wert außerhalb des erlaubten Bereichs oder die Daten sind veraltet. Ändere den Wert und speichere erneut, dann wird er gesendet.",
       "verwerfen": "Meldung ausblenden",
       "abgelehntEintrag": "{tabelle}: {grund}",
@@ -1143,7 +1165,7 @@
       "import": "Datei importieren",
       "importHinweis": "Zusammenführen statt Ersetzen: Du siehst vorher, was passiert. Je Feld gilt der neuere Stand, nichts wird stillschweigend überschrieben.",
       "vorschau": "Vorschau Import",
-      "vorschauKopf": "Datei vom {datum} mit {n} Einträgen",
+      "vorschauKopf": "Datei vom {datum} mit {n¦# Eintrag¦# Einträgen}",
       "vorschauNeu": "{n} neu",
       "vorschauAendert": "{n} mit anderem Stand (neuerer Wert gewinnt je Feld)",
       "vorschauGleich": "{n} unverändert",
@@ -1191,7 +1213,6 @@
       "heute": "Heute",
       "fasttag": "Fasttag",
       "esstag": "Esstag",
-      "serie": "Fasttage in Folge: {n}",
       "kalender": "Nächste 4 Wochen",
       "wd1": "Mo",
       "wd2": "Di",
@@ -1221,7 +1242,7 @@
       },
       "gate": {
         "titel": "Fasten-Check",
-        "text": "Ein paar Fragen zu deiner Sicherheit. Gespeichert wird nur das Ergebnis, nicht deine Antworten. Das ist keine Diagnose.",
+        "text": "Ein paar Fragen zu deiner Sicherheit. Geburtsjahr, Größe und Gewicht landen in deinem Profil. Deine Antworten zu den Gesundheitsfragen werden nicht gespeichert, nur das Ergebnis. Das ist keine Diagnose.",
         "ja": "Ja",
         "nein": "Nein",
         "keine": "Möchte ich nicht sagen",
@@ -1236,7 +1257,7 @@
         "bestaetigeArzt": "Ich habe Fastenart und Kalorienziel mit meiner Ärztin/meinem Arzt besprochen.",
         "bestaetigeDosis": "… und weiß, wie ich meine Medikamente an Fasttagen anpasse.",
         "aktivieren": "Fasten aktivieren",
-        "bestaetigungFehlt": "Bitte die Bestätigung(en) anhaken.",
+        "bestaetigungFehlt": "Bitte die Bestätigung anhaken.",
         "nichtAngeboten": "Fasten bieten wir in der App nicht an bei: Alter unter 18 Jahren, Schwangerschaft oder Stillzeit, Essstörung (jetzt oder früher, auch bei „möchte ich nicht sagen“), Untergewicht (BMI unter 18,5; ab 70 Jahren unter 22) und Typ-1-Diabetes.",
         "frage": {
           "schwangerschaft": "Bist du schwanger oder stillst du?",
@@ -1246,8 +1267,51 @@
           "medikamente_essen": "Nimmst du andere Medikamente, bei denen Essen eine Rolle spielt (z. B. SGLT2-Hemmer, GLP-1-Spritzen, Blutdruck- oder Entwässerungsmittel, Blutverdünner, Lithium, Mittel gegen Epilepsie)?",
           "erkrankung": "Hast du Typ-2-Diabetes, eine Nieren-, Leber- oder Herz-Kreislauf-Erkrankung, niedrigen Blutdruck mit Ohnmachten, Gicht, Gallensteine oder eine Krebserkrankung in Behandlung?",
           "op_gewichtsverlust": "Hattest du in den letzten 3 Monaten eine Operation oder schwere Krankheit, oder hast du ungewollt Gewicht verloren?"
-        }
+        },
+        "vorbelegt": "Aus deiner Beschwerde Diabetes vorbelegt. Prüfe die Antworten.",
+        "abweichung": "Das weicht von deiner Beschwerde Diabetes ab. Prüfe es noch einmal oder ändere die Beschwerde."
+      },
+      "fasttagMenge": "Fasttag: etwa ein Viertel deines Bedarfs, rund {kcal} kcal. Nicht null. Unter {min} kcal geht nicht.",
+      "woche": "Diese Woche: {n¦# Fasttag¦# Fasttage} geplant",
+      "konflikt": {
+        "titel": "Zwei Fasttage in Folge",
+        "text": "{a} und {b} wären beide Fasttage. Das ist nicht vorgesehen.",
+        "entfernen": "Ausnahme entfernen",
+        "entfernt": "Ausnahme entfernt."
       }
+    },
+    "training": {
+      "titel": "Training",
+      "anstrengung": "Anstrengung nach dem Satz",
+      "rir": "RIR",
+      "rpe": "RPE",
+      "aus": "Aus",
+      "anstrengungHinweis": "RIR: wie viele Wiederholungen du noch geschafft hättest. RPE: wie anstrengend der Satz war (6 bis 10).",
+      "wochenziel": "Wochenziel",
+      "proWoche": "Einheiten",
+      "wochenzielVorlage": "Wochenziel auf {n} gesetzt. Du kannst es in den Einstellungen ändern."
+    },
+    "hilfe": {
+      "titel": "Hilfe & Beratung",
+      "text": "Wenn Essen, Kalorien oder Gewicht dich stark beschäftigen: Hilfe und Beratung findest du beim BIÖG (essstoerungen.bioeg.de) oder bei deiner Hausarztpraxis."
     }
+  },
+  "speicher": {
+    "titel": "Nicht gespeichert",
+    "fehler": "Speichern fehlgeschlagen: Der Gerätespeicher ist voll oder gesperrt. Neue Daten gehen beim Schließen verloren. Exportiere jetzt deine Daten und schaffe Platz.",
+    "nurRam": "Der Speicher ließ sich nicht öffnen. Alles, was du jetzt einträgst, geht beim Schließen der App verloren. Exportiere deine Daten regelmäßig.",
+    "export": "Daten exportieren",
+    "satzNichtGespeichert": "Satz erledigt, aber nicht gespeichert"
+  },
+  "erh": {
+    "titel": "Erholung",
+    "info": "Grobe Schätzung aus deinen letzten Trainings, nur als Hinweis für die Planung.",
+    "allesErholt": "Alles erholt. Du kannst frei wählen.",
+    "stufe": {
+      "bereit": "bereit",
+      "teilweise": "teilweise erholt",
+      "muede": "müde"
+    },
+    "karteLabel": "Erholung je Muskel: {liste}"
   }
 }

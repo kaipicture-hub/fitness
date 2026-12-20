@@ -372,7 +372,7 @@ async function layout() {
     for (let i = 0; i < 12; i++) { const o = await p.evaluate(() => [...document.querySelectorAll("fieldset.ag")].filter((fs) => !fs.querySelector("[aria-checked='true']")).map((fs) => fs.querySelector("legend").textContent)); if (!o.length) break; await p.locator("fieldset.ag", { hasText: o[0].slice(0, 25) }).getByRole("radio").first().click(); }
     await klick(p, "Weiter"); await pruefe("ergebnis"); await shot(p, `55_ergebnis_${tag}`);
     await klick(p, "Beschwerde speichern"); await pruefe("start-liste");
-    await klick(p, "Fertig, zu „Heute“");
+    await klick(p, "Weiter");
     await hash(p, "/profil/beschwerden", "[data-seite='beschwerden'][data-bereit]"); await pruefe("verwalten"); await shot(p, `56_verwalten_${tag}`);
     await klick(p, "Beschwerde hinzufügen"); await klick(p, "Körperkarte öffnen"); await pruefe("karte"); await shot(p, `57_karte_${tag}`);
     ok(`Layout ${tag}: kein Überlauf, Tippflächen ≥ 44 px`, fehlerSeiten.length === 0, fehlerSeiten.join(" ; "));

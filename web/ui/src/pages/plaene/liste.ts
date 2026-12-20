@@ -7,7 +7,7 @@ import { beschwerdenSicht } from "../../lib/app.ts";
 import type { Inhalt } from "../../lib/inhalt.ts";
 import { button } from "../../components/button.ts";
 import { toast } from "../../components/toast.ts";
-import { starteAusPlan } from "../heute/heute.ts";
+import { startMitPruefung } from "../heute/heute.ts";
 import { aktiviere, bewerte, einheiten, eintraege, istAktiv, minutenSchaetzung, neuerPlan, plaene, type Zeile } from "./logik.ts";
 import { badgesVon, zaehle } from "./anzeige.ts";
 import { frageName } from "./eingabe.ts";
@@ -56,7 +56,7 @@ function zeichne(wurzel: HTMLElement, inh: Inhalt): void {
     onOk: (name) => { const id = neuerPlan(name); if (aktiverId() === null) aktiviere(id); navigiere(`/plaene/${encodeURIComponent(id)}`); },
   }));
   teile.push(h("section", { class: "abschnitt" }, h("h2", { class: "h-abschnitt" }, t("plaene.neu")), vorl, leer));
-  const frei = button({ label: t("heute.frei"), art: "sekundaer", icon: "plus", voll: true, onClick: () => { starteAusPlan(inh, null); navigiere("/uebungen"); } });
+  const frei = button({ label: t("heute.frei"), art: "sekundaer", icon: "plus", voll: true, onClick: () => startMitPruefung(inh, null, "/uebungen") });
   frei.setAttribute("data-aktion", "freies-training");
   teile.push(frei);
   wurzel.replaceChildren(...teile as HTMLElement[]);

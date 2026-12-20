@@ -1,5 +1,6 @@
 // Tab „Fortschritt“ (WP10e, IA F6): Übersicht · Kraft · Körper · Kalender. Eigene Diagramme (SVG), Beispieldaten nur im Store.
 import { h } from "../../lib/dom.ts";
+import { fehlerBlock } from "../../components/fehler.ts";
 import { t } from "../../lib/texte.ts";
 import { segment } from "../../components/segment.ts";
 import { leerZustand } from "../../components/leer.ts";
@@ -20,7 +21,7 @@ export function seiteFortschritt(): HTMLElement {
   wurzel.append(h("p", { class: "caption", role: "status" }, t("liste.laedt")));
   ladeInhalt().then(
     (inh) => baue(wurzel, inh),
-    (err: unknown) => wurzel.replaceChildren(h("p", { role: "alert" }, t("liste.fehler", { fehler: String(err) }))),
+    (err: unknown) => wurzel.replaceChildren(fehlerBlock(err)),
   );
   return wurzel;
 }

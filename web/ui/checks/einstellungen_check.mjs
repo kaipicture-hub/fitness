@@ -53,8 +53,8 @@ async function main() {
 
   // ---------- Seite hell: Abschnitte, Einheiten, Scheiben, Pausen, Coaching, Design
   let p = await seite();
-  const bereiche = ["einst-einheit", "einst-scheiben", "einst-pause", "einst-coaching", "einst-design", "einst-orte", "einst-sync", "einst-daten", "einst-fasten"];
-  ok("Alle 9 Abschnitte vorhanden", (await Promise.all(bereiche.map((b) => p.locator(`[data-bereich="${b}"]`).count()))).every((n) => n === 1));
+  const bereiche = ["einst-einheit", "einst-training", "einst-scheiben", "einst-pause", "einst-coaching", "einst-design", "einst-orte", "einst-sync", "einst-daten", "einst-fasten", "einst-hilfe"];
+  ok("Alle 11 Abschnitte vorhanden (inkl. Training, Hilfe & Beratung)", (await Promise.all(bereiche.map((b) => p.locator(`[data-bereich="${b}"]`).count()))).every((n) => n === 1));
   ok("390 px: kein Seitenüberlauf", !(await ueberlauf(p)));
   await shot(p, "01_einstellungen_oben_hell");
   await p.locator('[data-bereich="einst-einheit"] [role="radio"]').nth(1).click();
@@ -293,9 +293,9 @@ async function main() {
     await q.waitForSelector('dialog[open] [data-geschafft="1"]');
     await q.locator('dialog[open] [data-geschafft="1"]').click();
     await q.waitForTimeout(300);
-    ok("Fasttag geschafft: Eintrag ft-DATUM, Serie 1", await q.evaluate((h) => window.__fit.store.hole("fasten_tage", `ft-${h}`)?.geschafft === true, heute));
+    ok("Fasttag geschafft: Eintrag ft-DATUM", await q.evaluate((h) => window.__fit.store.hole("fasten_tage", `ft-${h}`)?.geschafft === true, heute));
     await neuLaden(q);
-    ok("Serie „Fasttage in Folge: 1“", /Fasttage in Folge: 1/.test(await T(q)));
+    ok("Kein Streak-Zähler „Fasttage in Folge“ (FACHGRUNDLAGEN §2/§7), stattdessen neutral „Diese Woche: n Fasttage geplant“", !/in Folge/.test(await T(q)) && /Diese Woche: \d Fasttag/.test(await T(q)));
     ok("Fasten-Karte 390 px ohne Überlauf", !(await ueberlauf(q)));
     // Pausieren / Fortsetzen
     await q.locator('[data-bereich="einst-fasten"] .btn:has-text("Pausieren")').click();

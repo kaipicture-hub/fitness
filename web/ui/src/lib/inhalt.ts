@@ -56,6 +56,8 @@ export interface Inhalt {
   /** `null`, wenn die Engine nicht laden konnte (alte WebView): dann ist jede Übung „ungeprüft“ (nie „ok“). */
   db: beschwerden.BeschwerdenDb | null;
   dbFehler: string | null;
+  /** Texte der Beschwerden-Inhaltsdaten (Warnzeichen u. a.) – schon geladen, kein erneuter Abruf nötig (UX Nr. 11) */
+  beschTexte: { warnzeichen_einleitung?: string; warnzeichen_allgemein?: string[]; physio_hinweis?: string };
   faktoren: Map<string, string>;
   version: string;
 }
@@ -95,6 +97,7 @@ export function ladeInhalt(): Promise<Inhalt> {
       such: suche.baueSuche(katalog, suchDaten, basis.muskelNamen),
       db,
       dbFehler,
+      beschTexte: (bQuelle as unknown as { texte?: Inhalt["beschTexte"] }).texte ?? {},
       faktoren: new Map(faktoren.faktoren.map((f) => [f.id, f.name])),
       version: basis.version,
     };

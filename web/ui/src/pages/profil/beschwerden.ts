@@ -1,5 +1,6 @@
 // Profil → Beschwerden verwalten: ansehen, ändern, neu bewerten, löschen, hinzufügen (WP10b). Der Erfassen-Ablauf ist derselbe wie im Onboarding.
 import { h } from "../../lib/dom.ts";
+import { fehlerBlock } from "../../components/fehler.ts";
 import { ersetzeKinder } from "./auswahl.ts";
 import { t } from "../../lib/texte.ts";
 import { navigiere } from "../../lib/router.ts";
@@ -29,7 +30,7 @@ function zeileKarte(inh: Inhalt, z: ProfilZeile, aktion: (art: "aendern" | "neu-
   const kopf = h("div", { class: "bz-kopf" }, h("h3", { class: "bz-name" }, c?.name_kurz ?? c?.name ?? z.condition_id), c && c.seitenbezogen ? h("span", { class: "bz-seite" }, seitenText(z.seite) || t("beschw.seite.beide")) : null);
   const karte = h("article", { class: "karte bz", "data-cond": z.condition_id, "data-id": z.id }, kopf);
   if (!c) {
-    karte.append(banner({ art: "caution", text: t("hinweis.unbekannt") }));
+    karte.append(banner({ art: "caution", text: t("liste.unbekannteBeschwerde") }));
   } else {
     const u = unklarFragen(inh, z);
     if (u.length) karte.append(h("p", { class: "caption bz-unklar" }, t("beschw.verwalten.unklar", { fragen: u.join(" · ") })));
@@ -117,7 +118,7 @@ export function seiteBeschwerden(): HTMLElement {
       wurzel.setAttribute("data-bereit", "1");
     },
     (err: unknown) => {
-      ersetzeKinder(wurzel, h("p", { role: "alert" }, t("liste.fehler", { fehler: String(err) })));
+      ersetzeKinder(wurzel, fehlerBlock(err));
       wurzel.setAttribute("data-bereit", "fehler");
     },
   );

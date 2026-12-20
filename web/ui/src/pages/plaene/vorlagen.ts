@@ -6,6 +6,8 @@ import { navigiere } from "../../lib/router.ts";
 import { beschwerdenSicht } from "../../lib/app.ts";
 import type { Inhalt } from "../../lib/inhalt.ts";
 import { button } from "../../components/button.ts";
+import { banner } from "../../components/banner.ts";
+import { einstellung, setzeEinstellung } from "../profil/einstellungen.ts";
 import { toast } from "../../components/toast.ts";
 import { aktiviere, aktiverPlanId, bewerte, ladeVorlagen, uebernehmeVorlage, zielText, type Vorlage, type Zeile } from "./logik.ts";
 import { badgesVon, gruppenMarke, zaehle, zurueck } from "./anzeige.ts";
@@ -14,7 +16,7 @@ import { plaeneSeite } from "./seite.ts";
 const ORT: Record<string, TextKey> = { zuhause: "plaene.ortZuhause", gym: "plaene.ortGym", unterwegs: "plaene.ortUnterwegs" };
 const LEVEL: Record<string, TextKey> = { anfaenger: "plaene.levelAnfaenger", fortgeschritten: "plaene.levelFortgeschritten", profi: "plaene.levelProfi" };
 
-const alleEintraege = (v: Vorlage): Zeile[] => v.einheiten.flatMap((e) => e.eintraege.map((en) => ({ uebung_id: en.uebung_id })));
+export const alleEintraege = (v: Vorlage): Zeile[] => v.einheiten.flatMap((e) => e.eintraege.map((en) => ({ uebung_id: en.uebung_id })));
 
 export function seiteVorlagen(): HTMLElement {
   return plaeneSeite("vorlagen", async (wurzel, inh) => {
@@ -52,11 +54,14 @@ function baueVorschau(inh: Inhalt, v: Vorlage): HTMLElement[] {
     v.equipment.length ? h("p", { class: "caption" }, t("plaene.braucht", { geraete: v.equipment.map((id) => inh.eqById.get(id)?.kurzname ?? inh.eqById.get(id)?.name ?? id).join(", ") })) : h("p", { class: "caption" }, t("plaene.keinGeraet")),
     h("div", { class: "reihe" }, ...badgesVon(z, sicht.aktiv)));
   if (z.fehlt > 0) kopf.append(h("p", { class: "caption" }, t("plaene.fehltHinweis")));
+  // UX Nr. 6: Vorlage mit „nicht empfohlenen“ Übungen nie ohne Warnung übernehmen
+  if (sicht.aktiv && z.nicht > 0) { const w = banner({ art: "danger", text: t("plaene.vorlageNichtEmpfohlen", { n: z.nicht }) }); w.setAttribute("data-info", "vorlage-warnung"); kopf.append(w); }
   const uebernehmen = button({ label: t("plaene.uebernehmen"), art: "primaer", voll: true, icon: "plus", onClick: () => {
-    const id = uebernehmeVorlage(v, inh, false);
     const erster = aktiverPlanId() === null;
+    const id = uebernehmeVorlage(v, inh, false);
     if (erster) aktiviere(id);
     toast({ text: t(erster ? "plaene.uebernommenAktiv" : "plaene.uebernommen", { name: v.name }) });
+    if (erster && v.tage_pro_woche >= 1 && v.tage_pro_woche <= 7 && einstellung<number>("wochenziel") !== v.tage_pro_woche) { setzeEinstellung("wochenziel", v.tage_pro_woche); toast({ text: t("einst.training.wochenzielVorlage", { n: v.tage_pro_woche }) }); }
     navigiere(`/plaene/${encodeURIComponent(id)}`);
   } });
   uebernehmen.setAttribute("data-aktion", "vorlage-uebernehmen");

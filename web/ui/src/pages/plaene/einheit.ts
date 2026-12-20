@@ -10,7 +10,7 @@ import { stepper } from "../../components/stepper.ts";
 import { toast } from "../../components/toast.ts";
 import { oeffneSheet } from "../../components/sheet.ts";
 import { statusBadge, untertitel } from "../uebungen/anzeige.ts";
-import { starteAusPlan } from "../heute/heute.ts";
+import { startMitPruefung } from "../heute/heute.ts";
 import {
   bewerte, benenneEinheit, einheiten, eintraege, entferneEintrag, fuegeEintragHinzu, loeseAusGruppe, minutenSchaetzung, plan, setzeZiele, verbindeMitVorherigem, verschiebeEintrag, zielArt, zielText, zieleVon,
   type EintragInfo, type GruppenTyp, type Zeile, type Ziele,
@@ -40,7 +40,7 @@ function baue(inh: Inhalt, p: Zeile, e: Zeile): HTMLElement[] {
     h("h2", { class: "plan-name", "data-feld": "einheit-name" }, e["name"]),
     h("p", { class: "caption" }, liste.length ? t("plaene.einheitInfo", { n: liste.length, min: minutenSchaetzung(liste) }) : t("plaene.einheitLeer")),
     h("div", { class: "reihe" },
-      (() => { const b = button({ label: t("plaene.trainingStarten"), art: "akzent", icon: "play", deaktiviert: liste.length === 0, hinweis: t("plaene.startLeer"), onClick: () => starteAusPlan(inh, { plan: p, einheit: e, eintraege: liste }) }); (b.matches("button") ? b : b.querySelector("button")!).setAttribute("data-aktion", "einheit-starten"); return b; })(),
+      (() => { const b = button({ label: t("plaene.trainingStarten"), art: "akzent", icon: "play", deaktiviert: liste.length === 0, hinweis: t("plaene.startLeer"), onClick: () => startMitPruefung(inh, { plan: p, einheit: e, eintraege: liste }) }); (b.matches("button") ? b : b.querySelector("button")!).setAttribute("data-aktion", "einheit-starten"); return b; })(),
       button({ label: t("plaene.umbenennen"), art: "ghost", onClick: () => frageName({ titel: t("plaene.einheitUmbenennen", { name: e["name"] }), label: t("plaene.einheitNameLabel"), wert: e["name"], speichern: t("aktion.speichern"), onOk: (n) => benenneEinheit(e["id"], n) }) })));
   const ul = h("ol", { class: "eintraege-liste", "aria-label": t("plaene.uebungen") });
   infos.forEach((i, k) => ul.append(zeile(inh, sicht, p, e, liste, i, k)));

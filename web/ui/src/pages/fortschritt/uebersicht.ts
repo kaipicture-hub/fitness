@@ -6,6 +6,7 @@ import { icon } from "../../lib/icons.ts";
 import { t } from "../../lib/texte.ts";
 import type { Inhalt } from "../../lib/inhalt.ts";
 import { parseKartenSvg } from "../../components/muskelkarte.ts";
+import { erholungKarte } from "../../components/erholung.ts";
 import { streakDaten } from "../training/logik.ts";
 import { datumDe, REIHENFOLGE } from "../uebungen/verlauf.ts";
 import { profilVon } from "../uebungen/verlauf.ts";
@@ -24,6 +25,9 @@ export function uebersicht(inh: Inhalt, zuKraft: (uebungId: string | null) => vo
   const ziel = streak.diese_woche.ziel;
   const schnitt = ws.reduce((a, w) => a + w.trainings, 0) / WOCHEN;
   const jetzt = ws[ws.length - 1]!;
+  // Ø erst ab 4 Wochen Daten (UX Nr. 30): bei einem neuen Konto wirkt „Ø 0,1 pro Woche“ nur entmutigend
+  const ersteWoche = ws.findIndex((w) => w.trainings > 0);
+  const schnittText = ersteWoche >= 0 && ws.length - ersteWoche >= 4 ? t("fp.ue.dieseSchnitt", { n: dezi(schnitt) }) : "";
 
   const kachel = (cls: string, titel: string, wert: string, unter: string): HTMLElement =>
     h("div", { class: `fp-kachel ${cls}` }, h("dt", {}, titel), h("dd", { class: "fp-kachel-wert" }, wert), h("dd", { class: "caption" }, unter));
@@ -35,7 +39,7 @@ export function uebersicht(inh: Inhalt, zuKraft: (uebungId: string | null) => vo
       h(
         "dl",
         { class: "fp-kacheln" },
-        kachel("fp-k-trainings", t("fp.ue.trainings"), t("fp.ue.dieseWert", { n: streak.diese_woche.anzahl, ziel }), t("fp.ue.dieseSchnitt", { n: dezi(schnitt) })),
+        kachel("fp-k-trainings", t("fp.ue.trainings"), t("fp.ue.dieseWert", { n: streak.diese_woche.anzahl, ziel }), schnittText),
         kachel("fp-k-serie", t("fp.ue.serie"), streak.aktuell > 0 ? t("fp.ue.serieWert", { n: streak.aktuell }) : t("fp.ue.serieNull"), t("fp.ue.serieLang", { n: streak.laengste })),
         kachel("fp-k-volumen", t("fp.ue.volumen"), t("fp.ue.volumenWert", { n: jetzt.saetze }), t("fp.ue.volumenKg", { n: Math.round(jetzt.volumenKg).toLocaleString("de-DE") })),
       ),
@@ -95,7 +99,7 @@ export function uebersicht(inh: Inhalt, zuKraft: (uebungId: string | null) => vo
     prKarte.append(alle);
   }
 
-  wurzel.append(muskelKarte(inh), prKarte);
+  wurzel.append(erholungKarte(inh), muskelKarte(inh), prKarte);
   return wurzel;
 }
 

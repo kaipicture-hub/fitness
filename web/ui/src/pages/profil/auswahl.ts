@@ -9,11 +9,13 @@ export interface AuswahlOption {
   hinweis?: string;
   /** „Weiß ich nicht“ – optisch abgesetzt */
   unklar?: boolean;
+  /** zusätzliche Elemente unter dem Text (z. B. Status-Chips) */
+  extra?: HTMLElement[];
 }
 
-export function auswahlGruppe(o: { legende: string; hilfe?: string; optionen: AuswahlOption[]; wert: string | null; spalten?: 1 | 2; schluessel?: string; onWaehl: (id: string) => void }): HTMLElement {
+export function auswahlGruppe(o: { legende: string; hilfe?: string; optionen: AuswahlOption[]; wert: string | null; spalten?: 1 | 2; schluessel?: string; /** Legende nur für Screenreader (wenn eine Überschrift dasselbe sagt) */ legendeVersteckt?: boolean; onWaehl: (id: string) => void }): HTMLElement {
   const gid = neueId("ag");
-  const legende = h("legend", { class: "ag-legende", id: `${gid}-l` }, o.legende);
+  const legende = h("legend", { class: `ag-legende${o.legendeVersteckt ? " sr-only" : ""}`, id: `${gid}-l` }, o.legende);
   const hilfeEl = o.hilfe ? h("p", { class: "caption ag-hilfe", id: `${gid}-h` }, o.hilfe) : null;
   const liste = h("div", { class: `ag-liste${o.spalten === 2 ? " ag-2" : ""}`, role: "radiogroup", "aria-labelledby": `${gid}-l`, "aria-describedby": hilfeEl ? `${gid}-h` : null });
   const knoepfe: HTMLButtonElement[] = [];
@@ -24,7 +26,7 @@ export function auswahlGruppe(o: { legende: string; hilfe?: string; optionen: Au
       "button",
       { type: "button", class: `ag-opt${an ? " ag-an" : ""}${opt.unklar ? " ag-unklar" : ""}`, role: "radio", "aria-checked": String(an), tabindex: an || (!hatWahl && i === 0) ? 0 : -1, "data-opt": opt.id, "data-fokus": o.schluessel ? `${o.schluessel}:${opt.id}` : null },
       h("span", { class: "ag-punkt", "aria-hidden": "true" }, an ? icon("haken", 16) : null),
-      h("span", { class: "ag-text" }, opt.text, opt.hinweis ? h("span", { class: "caption ag-zusatz" }, opt.hinweis) : null),
+      h("span", { class: "ag-text" }, opt.text, opt.hinweis ? h("span", { class: "caption ag-zusatz" }, opt.hinweis) : null, ...(opt.extra ? [h("span", { class: "reihe ag-extra" }, ...opt.extra)] : [])),
     );
     b.addEventListener("click", () => o.onWaehl(opt.id));
     b.addEventListener("keydown", (e) => {

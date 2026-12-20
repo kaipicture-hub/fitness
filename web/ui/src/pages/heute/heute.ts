@@ -3,6 +3,7 @@
 import { addiereTage, dauerText, gewichtText, wochenStart } from "@fitness/core";
 import { ladePose, muskelnVon } from "@fitness/render";
 import { h } from "../../lib/dom.ts";
+import { fehlerBlock } from "../../components/fehler.ts";
 import { icon } from "../../lib/icons.ts";
 import { t } from "../../lib/texte.ts";
 import { navigiere } from "../../lib/router.ts";
@@ -11,8 +12,13 @@ import { ladeInhalt, type Inhalt } from "../../lib/inhalt.ts";
 import { button } from "../../components/button.ts";
 import { leerZustand } from "../../components/leer.ts";
 import { clipKarteA } from "../../components/clipstage.ts";
-import { aktivesWorkout, einstellung, fuegeUebungHinzu, heuteDatum, starteWorkout, streakDaten, workoutUebungen, saetzeVon, type PlanSatz } from "../training/logik.ts";
+import { aktivesWorkout, waermeHistorieVor, einstellung, fuegeUebungHinzu, heuteDatum, starteWorkout, streakDaten, workoutUebungen, saetzeVon, type PlanSatz } from "../training/logik.ts";
 import { uhr } from "../training/aktiv.ts";
+import { erholungKlein } from "../../components/erholung.ts";
+import { banner } from "../../components/banner.ts";
+import { konfliktBanner } from "../einstellungen/fasten.ts";
+import { fastenHeuteKarte } from "./fastenkarte.ts";
+import { mitStoppPruefung, stoppBanner } from "./stopp.ts";
 
 type Zeile = Record<string, any>;
 // App-Start ohne Adresse (Launcher/Neustart nach Kill) → laufendes Training direkt wieder öffnen; ausdrückliches Öffnen von „Heute“ bleibt unberührt.
@@ -40,6 +46,11 @@ export function starteAusPlan(inh: Inhalt, n: Naechste | null): void {
   navigiere("/training");
 }
 
+/** Trainingsstart mit Stopp-Bestätigung (UX Nr. 1): bei aktiven Stopp-Hinweisen erst ein Sheet, danach `starteAusPlan`. `danach`: Zielroute (freies Training). */
+export function startMitPruefung(inh: Inhalt, n: Naechste | null, danach?: string): void {
+  mitStoppPruefung(inh, () => { starteAusPlan(inh, n); if (danach) navigiere(danach); });
+}
+
 export function seiteHeute(): HTMLElement {
   const wurzel = h("div", { class: "seite seite-heute", "data-seite": "heute" });
   wurzel.append(h("p", { class: "caption", role: "status" }, t("liste.laedt")));
@@ -52,7 +63,7 @@ export function seiteHeute(): HTMLElement {
   }
   ladeInhalt().then(
     (inh) => baue(wurzel, inh),
-    (err: unknown) => wurzel.replaceChildren(h("p", { role: "alert" }, t("liste.fehler", { fehler: String(err) }))),
+    (err: unknown) => wurzel.replaceChildren(fehlerBlock(err)),
   );
   return wurzel;
 }
@@ -64,6 +75,13 @@ function baue(wurzel: HTMLElement, inh: Inhalt): void {
   const lauf = aktivesWorkout();
   const n = naechsteEinheit();
   const teile: HTMLElement[] = [h("p", { class: "caption heute-datum" }, datumLang())];
+  // Sicherheit zuerst: Stopp-Hinweise bleiben sichtbar (Nr. 1), unbekannte Beschwerde (A4.3, Nr. 22)
+  teile.push(...stoppBanner(inh));
+  if (beschwerdenSicht(inh).unbekannte.length > 0) {
+    const b = banner({ art: "caution", text: t("liste.unbekannteBeschwerde"), aktionen: [{ label: t("heute.beschwerdenPruefen"), onClick: () => navigiere("/profil/beschwerden") }] });
+    b.setAttribute("data-karte", "unbekannt-hinweis");
+    teile.push(b);
+  }
 
   if (lauf) {
     const uebungen = workoutUebungen(lauf["id"]);
@@ -80,8 +98,11 @@ function baue(wurzel: HTMLElement, inh: Inhalt): void {
     const x0 = erste ? inh.byId.get(erste["uebung_id"]) : undefined;
     const ps = (erste?.["saetze"] as PlanSatz[] | undefined)?.find((s) => s.typ === "arbeit");
     const info = x0 ? [x0.kurzname || x0.name, `${(erste!["saetze"] as unknown[]).filter((s) => (s as PlanSatz).typ !== "aufwaerm").length} × ${ps?.ziel.wdh_max ?? ps?.ziel.wdh_min ?? "–"}`, ps?.ziel.gewicht_kg ? gewichtText(ps.ziel.gewicht_kg, einstellung<"kg" | "lb">("einheit")) : ""].filter(Boolean).join(" · ") : "";
-    const angepasst = sicht.aktiv ? n.eintraege.filter((e) => { const s = sicht.status(e["uebung_id"]); return s === "vorsicht" || s === "ausblenden" || s === "unbewertet"; }).length : 0;
-    const start = button({ label: t("heute.starten"), art: "akzent", icon: "play", voll: true, onClick: () => starteAusPlan(inh, n) });
+    const stat = (e: Zeile): string => sicht.status(e["uebung_id"]);
+    const zAus = sicht.aktiv ? n.eintraege.filter((e) => stat(e) === "ausblenden").length : 0;
+    const zVor = sicht.aktiv ? n.eintraege.filter((e) => stat(e) === "vorsicht").length : 0;
+    const zUn = sicht.aktiv ? n.eintraege.filter((e) => stat(e) === "unbewertet").length : 0;
+    const start = button({ label: t("heute.starten"), art: "akzent", icon: "play", voll: true, onClick: () => startMitPruefung(inh, n) });
     start.setAttribute("data-aktion", "training-starten");
     const karte = h("section", { class: "karte heute-karte", "data-karte": "heute-dran" },
       h("span", { class: "heute-marke" }, t("heute.dran")),
@@ -91,7 +112,12 @@ function baue(wurzel: HTMLElement, inh: Inhalt): void {
     const clipPlatz = h("div", { class: "heute-clip" });
     karte.append(clipPlatz);
     if (x0) ladePose(x0.id).then((pose) => { if (pose) clipPlatz.append(clipKarteA({ daten: { id: x0.id, name: x0.name, pose, muskeln: muskelnVon(inh.basis, x0.id) } })); }, () => undefined);
-    if (angepasst) karte.append(h("p", { class: "heute-hinweis", role: "note" }, icon("vorsicht", 20), t("heute.angepasst", { n: angepasst })));
+    if (zAus + zVor + zUn > 0) {
+      const teileText = [zAus ? t("heute.nichtEmpfohlen", { n: zAus }) : "", zVor ? t("heute.mitVorsicht", { n: zVor }) : "", zUn ? t("heute.ungeprueft", { n: zUn }) : ""].filter(Boolean).join(" · ");
+      const tausch = h("a", { class: "heute-tauschen", href: `#/plaene/${encodeURIComponent(n.plan["id"])}/${encodeURIComponent(n.einheit["id"])}`, "data-aktion": "im-plan-tauschen" }, t("heute.imPlanTauschen"));
+      const hin = h("p", { class: "heute-hinweis", role: "note", "data-feld": "angepasst", "data-aus": String(zAus), "data-vorsicht": String(zVor) }, icon(zAus ? "verboten" : "vorsicht", 20), h("span", {}, teileText, " "), tausch);
+      karte.append(hin);
+    }
     karte.append(start);
     teile.push(karte);
   } else {
@@ -99,10 +125,13 @@ function baue(wurzel: HTMLElement, inh: Inhalt): void {
   }
 
   if (!lauf) {
-    const frei = button({ label: t("heute.frei"), art: "sekundaer", icon: "plus", voll: true, onClick: () => { starteAusPlan(inh, null); navigiere("/uebungen"); } });
+    const frei = button({ label: t("heute.frei"), art: "sekundaer", icon: "plus", voll: true, onClick: () => startMitPruefung(inh, null, "/uebungen") });
     frei.setAttribute("data-aktion", "freies-training");
     teile.push(frei);
   }
+
+  const fk = fastenHeuteKarte();
+  if (fk) teile.push(...konfliktBanner(() => baue(wurzel, inh)), fk);
 
   // Wochen-Streak (Core `wochenStreak`): beendete Trainings, Ziel aus Einstellung
   const { streak, tage } = streakDaten();
@@ -116,7 +145,14 @@ function baue(wurzel: HTMLElement, inh: Inhalt): void {
     h("div", { class: "streak-kopf" }, h("strong", { class: "streak-zahl" }, t("heute.wochenInFolge", { n: streak.aktuell })), h("p", { class: "caption" }, t("heute.streakInfo", { ziel: streak.diese_woche.ziel, n: streak.diese_woche.anzahl }))),
     h("ul", { class: "streak-woche" }, ...punkte)));
 
+  teile.push(erholungKlein(inh));
   wurzel.replaceChildren(...teile);
   wurzel.setAttribute("data-bereit", "1");
+  if (!wurzel.hasAttribute("data-abo")) {
+    wurzel.setAttribute("data-abo", "1");
+    // Nach Sync/Import neu zeichnen (Fasten-Konflikte, Stopp-Hinweise, Beschwerden)
+    const ab = appStore().abonniere((e) => { if (!wurzel.isConnected) { ab(); return; } if (e.quelle !== "lokal") baue(wurzel, inh); });
+  }
+  waermeHistorieVor();
   void dauerText;
 }

@@ -1,7 +1,7 @@
 // Fasten-Karte (WP10f, ADF wie v0.3 + Gate). Regeln und Sperren kommen ausschließlich aus dem Core (training/fasten.ts, fastengate.ts, A6.1/A6.2);
 // hier steht keine eigene Fachlogik. Texte: FACHGRUNDLAGEN.md §5/§7 (data/nutrition), über texte.de.json.
 import {
-  GATE_FRAGEN, addiereTage, bewerteFastenGate, bmiVon, erstelleGate, fastenSerie, gateFreigabe, isoWochentag, pruefeAusnahme, pruefeAusnahmeEntfernen,
+  GATE_FRAGEN, addiereTage, bewerteFastenGate, bmiVon, erstelleGate, gateFreigabe, isoWochentag, pruefeAusnahme, pruefeAusnahmeEntfernen,
   pruefeFastenPlan, pruefeGateImVerlauf, tagestyp,
   type FastenAusnahmeEin, type FastenPlanEin, type GateAntwort, type GateBestaetigung, type GateEin, type GateFrage,
 } from "@fitness/core";
@@ -13,33 +13,26 @@ import { button } from "../../components/button.ts";
 import { oeffneSheet, type SheetHandle } from "../../components/sheet.ts";
 import { toast } from "../../components/toast.ts";
 import { auswahlGruppe } from "../profil/auswahl.ts";
-import { profilZeilen } from "../profil/logik.ts";
+import { antwortenOhneMarker, profilZeilen, unklarAusProfil } from "../profil/logik.ts";
 import { einstellung, setzeEinstellung } from "../profil/einstellungen.ts";
 import { heuteDatum } from "../training/logik.ts";
+import { FASTTAG_KCAL, alsPlan, ausnahmen, aktuellerFastenPlan, entferneKonfliktAusnahme, fastenKonfliktListe, letztesGewicht, profilWerte, sperreAktuell } from "./fastenlogik.ts";
 
 type Zeile = Record<string, any>;
 
 const klick = <E extends HTMLElement>(el: E, f: () => void): E => { el.addEventListener("click", f); return el; };
 
-// ------------------------------------------------------------------ Daten
-const planZeilen = (): Zeile[] => (appStore().alle("fasten_plaene", { sichtbar: true }) as Zeile[]).filter((p) => p["typ"] === "adf").sort((a, b) => (a["gueltig_ab"] < b["gueltig_ab"] ? 1 : -1));
-export const aktuellerFastenPlan = (): Zeile | undefined => planZeilen()[0];
-const ausnahmen = (): FastenAusnahmeEin[] => (appStore().alle("fasten_ausnahmen", { sichtbar: true }) as Zeile[]).map((a) => ({ datum: a["datum"], typ: a["typ"] }));
+// ------------------------------------------------------------------ Daten (fastenlogik.ts)
 const fastenTage = (): { datum: string; geschafft: boolean | null }[] => (appStore().alle("fasten_tage", { sichtbar: true }) as Zeile[]).map((a) => ({ datum: a["datum"], geschafft: a["geschafft"] ?? null }));
-const alsPlan = (p: Zeile | undefined): FastenPlanEin | null => (p ? ({ typ: p["typ"], gueltig_ab: p["gueltig_ab"], gueltig_bis: p["gueltig_bis"] ?? null, adf: p["adf"] ?? null, gate: p["gate"] ?? null } as FastenPlanEin) : null);
+void fastenTage;
 
-function letztesGewicht(): number | null {
-  const l = (appStore().alle("koerperwerte", { sichtbar: true }) as Zeile[]).filter((k) => typeof k["gewicht_kg"] === "number").sort((a, b) => (a["datum"] < b["datum"] ? 1 : -1))[0];
-  return l ? l["gewicht_kg"] : null;
-}
-function profilWerte(heute: string): { alter: number | null; bmi: number | null; beschwerden: string[] } {
-  const gj = einstellung<number | null>("geburtsjahr");
-  const gr = einstellung<number | null>("koerpergroesse_cm");
-  const kg = letztesGewicht();
-  const alter = typeof gj === "number" ? Number(heute.slice(0, 4)) - gj : null;
-  const bmi = typeof gr === "number" && typeof kg === "number" ? bmiVon(kg, gr) : null;
-  return { alter, bmi, beschwerden: profilZeilen().filter((z) => z.aktiv !== false).map((z) => z.condition_id) };
-}
+/** Fasttage der laufenden Woche (Mo–So) laut Plan und Ausnahmen – neutrale Anzeige, kein Zähler „in Folge“. */
+const wochenFasttage = (plan: FastenPlanEin, aus: FastenAusnahmeEin[], heute: string): number => {
+  const montag = addiereTage(heute, -(isoWochentag(heute) - 1));
+  let n = 0;
+  for (let i = 0; i < 7; i++) if (tagestyp(addiereTage(montag, i), plan, aus) === "fasttag") n++;
+  return n;
+};
 
 const datumLang = (d: string): string => new Date(`${d}T12:00:00`).toLocaleDateString("de-DE", { weekday: "long", day: "numeric", month: "long" });
 const fehlerText = (f: string, konflikt?: string): string => t(`einst.fasten.fehler.${f}` as TextKey, { datum: konflikt ? datumLang(konflikt) : "" });
@@ -49,6 +42,18 @@ function oeffneGate(beiFertig: () => void): void {
   const heute = heuteDatum();
   const pw = profilWerte(heute);
   const antworten: Partial<Record<GateFrage, GateAntwort>> = {};
+  // D1 (Opus-Auflage Diabetes): Gate-Fragen aus der Beschwerde vorbelegen. Typ 1 → diabetes_typ1 = ja; Typ 1 oder Unterzucker-Medikamente
+  // ja/unklar → diabetes_unterzucker = ja. Bei „weiß ich nicht“ zum Typ wird nichts vorbelegt (nie „nein“).
+  const vorbelegt = new Set<GateFrage>();
+  const diab = profilZeilen().find((z) => z.aktiv !== false && z.condition_id === "diabetes");
+  if (diab) {
+    const a = antwortenOhneMarker(diab.antworten), unklar = unklarAusProfil(diab.antworten);
+    const typ1 = a["typ"] === "typ1" && !unklar.has("typ");
+    const unter = a["unterzucker"] === "ja" || unklar.has("unterzucker");
+    if (typ1) { antworten.diabetes_typ1 = "ja"; vorbelegt.add("diabetes_typ1"); }
+    if (typ1 || unter) { antworten.diabetes_unterzucker = "ja"; vorbelegt.add("diabetes_unterzucker"); }
+  }
+  const abweichung = h("p", { class: "feld-fehler", role: "status", "data-info": "gate-abweichung" });
   const wurzel = h("div", { class: "einst-gate", "data-bereich": "fasten-gate" });
   let sheet: SheetHandle | null = null;
   const num = (id: string, label: string, wert: number | null, min: number, max: number, step = "1"): { zeile: HTMLElement; wert: () => number | null } => {
@@ -65,12 +70,13 @@ function oeffneGate(beiFertig: () => void): void {
     const fragen = GATE_FRAGEN.map((f) => auswahlGruppe({
       legende: t(`einst.fasten.gate.frage.${f}` as TextKey), wert: antworten[f] ?? null, schluessel: `gate-${f}`,
       optionen: [{ id: "ja", text: t("einst.fasten.gate.ja") }, { id: "nein", text: t("einst.fasten.gate.nein") }, { id: "keine_angabe", text: t("einst.fasten.gate.keine"), unklar: true }],
-      onWaehl: (id) => { antworten[f] = id as GateAntwort; },
+      onWaehl: (id) => { antworten[f] = id as GateAntwort; abweichung.textContent = [...vorbelegt].some((q) => antworten[q] !== "ja") ? t("einst.fasten.gate.abweichung") : ""; },
     }));
     wurzel.replaceChildren(
       h("p", {}, t("einst.fasten.gate.text")),
       h("p", { class: "caption" }, t("einst.fasten.gate.nichtAngeboten")),
       h("h3", {}, t("einst.fasten.gate.angaben")), gj.zeile, gr.zeile, gw.zeile,
+      ...(vorbelegt.size ? [h("p", { class: "caption", "data-info": "gate-vorbelegt" }, t("einst.fasten.gate.vorbelegt"))] : []), abweichung,
       ...fragen, fehler,
       button({ label: t("einst.fasten.gate.auswerten"), art: "primaer", voll: true, onClick: auswerten }),
     );
@@ -160,8 +166,9 @@ function oeffneTag(datum: string, beiFertig: () => void): void {
     klick(h("button", { type: "button", class: "einst-wahl", "aria-pressed": String(gedrueckt), "data-tag": wert }, label), () => setzeTyp(wert));
   const tageEintrag = (appStore().alle("fasten_tage", { sichtbar: true }) as Zeile[]).find((x) => x["datum"] === datum);
   const geschafft = (wert: boolean): void => { appStore().setze("fasten_tage", `ft-${datum}`, { datum, geschafft: wert } as never); toast({ text: t("einst.fasten.geschafftEintrag") }); zu(); };
-  const inhalt: Node[] = [
+  const inhalt: (Node | null)[] = [
     h("p", { class: "einst-tagtyp" }, `${t("einst.fasten.tagTyp")}: `, h("b", {}, typ === "fasttag" ? t("einst.fasten.fasttag") : t("einst.fasten.esstag"))),
+    typ === "fasttag" ? h("p", { class: "caption", "data-info": "fasttag-menge" }, t("einst.fasten.fasttagMenge", { kcal: FASTTAG_KCAL.standard, min: FASTTAG_KCAL.minimum })) : null,
     h("div", { class: "einst-wahlen", role: "group", "aria-label": t("einst.fasten.tagTyp") }, knopf(t("einst.fasten.tagPlan"), "plan", !eigene), knopf(t("einst.fasten.tagFasten"), "fasten", eigene?.typ === "fasten"), knopf(t("einst.fasten.tagEssen"), "essen", eigene?.typ === "essen")),
     meld,
   ];
@@ -170,7 +177,21 @@ function oeffneTag(datum: string, beiFertig: () => void): void {
       klick(h("button", { type: "button", class: "einst-wahl", "aria-pressed": String(tageEintrag?.["geschafft"] === true), "data-geschafft": "1" }, t("einst.fasten.geschafftJa")), () => geschafft(true)),
       klick(h("button", { type: "button", class: "einst-wahl", "aria-pressed": String(tageEintrag?.["geschafft"] === false), "data-geschafft": "0" }, t("einst.fasten.geschafftNein")), () => geschafft(false))));
   }
-  sheet = oeffneSheet({ titel: datumLang(datum), inhalt, beiZu: beiFertig });
+  sheet = oeffneSheet({ titel: datumLang(datum), inhalt: inhalt.filter((n): n is Node => n !== null), beiZu: beiFertig });
+}
+
+// ------------------------------------------------------------------ Konflikte nach Sync (A6.2)
+const datumKurz = (d: string): string => new Date(`${d}T12:00:00`).toLocaleDateString("de-DE", { weekday: "short", day: "numeric", month: "numeric" });
+/** Banner je Konflikt: zwei Fasttage in Folge (z. B. nach dem Abgleich zweier Geräte), mit „Ausnahme entfernen“. */
+export function konfliktBanner(neu: () => void): HTMLElement[] {
+  return fastenKonfliktListe().map((k) => {
+    const b = banner({
+      art: "caution", titel: t("einst.fasten.konflikt.titel"), text: t("einst.fasten.konflikt.text", { a: datumKurz(k.datum), b: datumKurz(k.folgetag) }),
+      aktionen: k.ausnahme ? [{ label: t("einst.fasten.konflikt.entfernen"), onClick: () => { if (entferneKonfliktAusnahme(k)) { toast({ text: t("einst.fasten.konflikt.entfernt") }); neu(); } } }] : [],
+    });
+    b.setAttribute("data-konflikt", k.datum);
+    return b;
+  });
 }
 
 // ------------------------------------------------------------------ Karte
@@ -186,12 +207,11 @@ export function fastenKarte(): HTMLElement {
       wurzel.replaceChildren(...kinder);
       return;
     }
-    // Verlaufsprüfung (A6.2): neue harte Sperre → automatisch pausieren, neutrale Meldung ohne Zahl.
+    // Verlaufsprüfung (A6.2) läuft zentral nach jeder Änderung (fastenlogik.ts/Wächter); hier nur Anzeige.
     const gate = planZ["gate"] as GateEin | undefined;
     const pw = profilWerte(heute);
     const verlauf = pruefeGateImVerlauf(gate, { ...pw, heute });
-    let autoPausiert = false;
-    if (verlauf.pausieren && gate) { s.aendere("fasten_plaene", planZ["id"], { gate: { ...gate, pausiert_seit: heute } } as never); planZ = aktuellerFastenPlan()!; autoPausiert = true; }
+    const autoPausiert = !!gate?.pausiert_seit && sperreAktuell(heute);
     const plan = alsPlan(planZ)!;
     const frei = gateFreigabe(plan.gate, heute);
     const ende = button({ label: t("einst.fasten.beenden"), art: "ghost", onClick: () => { if (confirm(t("einst.fasten.beendenFrage"))) { s.loesche("fasten_plaene", planZ!["id"]); toast({ text: t("einst.fasten.beendet") }); zeichne(); } } });
@@ -200,8 +220,8 @@ export function fastenKarte(): HTMLElement {
     if (frei === "gesperrt") {
       kinder.push(banner({ art: "info", titel: t("einst.fasten.gesperrt"), text: t("einst.fasten.gesperrtText") }), recheck, ende);
     } else if (frei === "pausiert") {
-      kinder.push(banner({ art: "info", text: autoPausiert || verlauf.pausieren ? t("einst.fasten.pausiertAuto") : t("einst.fasten.pausiert", { datum: datumLang(plan.gate?.pausiert_seit ?? heute) }) }));
-      if (!verlauf.pausieren) kinder.push(button({ label: t("einst.fasten.fortsetzen"), art: "primaer", onClick: () => { const g = { ...(plan.gate as GateEin) }; delete g.pausiert_seit; s.aendere("fasten_plaene", planZ!["id"], { gate: g } as never); zeichne(); } }));
+      kinder.push(banner({ art: "info", text: autoPausiert ? t("einst.fasten.pausiertAuto") : t("einst.fasten.pausiert", { datum: datumLang(plan.gate?.pausiert_seit ?? heute) }) }));
+      if (!autoPausiert) kinder.push(button({ label: t("einst.fasten.fortsetzen"), art: "primaer", onClick: () => { const g = { ...(plan.gate as GateEin) }; delete g.pausiert_seit; s.aendere("fasten_plaene", planZ!["id"], { gate: g } as never); zeichne(); } }));
       kinder.push(recheck, ende);
     } else if (frei === "aerztlich_offen" || frei === "abgelaufen" || frei === "offen") {
       kinder.push(banner({ art: "caution", text: t(frei === "abgelaufen" ? "einst.fasten.abgelaufen" : "einst.fasten.aerztlichOffen") }), recheck, ende);
@@ -210,6 +230,7 @@ export function fastenKarte(): HTMLElement {
       const aus = ausnahmen();
       if (verlauf.neuPruefen) kinder.push(banner({ art: "caution", text: t("einst.fasten.neuPruefen"), aktionen: [{ label: t("einst.fasten.checkNeu"), onClick: () => oeffneGate(zeichne) }] }));
       kinder.push(banner({ art: frei === "frei" ? "success" : "caution", text: t(frei === "frei" ? "einst.fasten.checkOk" : "einst.fasten.checkArzt") }));
+      kinder.push(...konfliktBanner(zeichne));
       // Plan: erster Fasttag
       const inp = h("input", { class: "feld-text", id: "fa-start", type: "date", value: plan.adf?.start_datum ?? heute }) as HTMLInputElement;
       const meld = h("p", { class: "feld-fehler", role: "alert" });
@@ -232,7 +253,7 @@ export function fastenKarte(): HTMLElement {
       );
       // Heute + Serie
       const heuteTyp = tagestyp(heute, plan, aus);
-      kinder.push(h("p", { class: "einst-heute", "data-info": "fasten-heute" }, `${t("einst.fasten.heute")}: `, h("b", {}, heuteTyp === "fasttag" ? t("einst.fasten.fasttag") : t("einst.fasten.esstag"))), h("p", { class: "caption", "data-info": "fasten-serie" }, t("einst.fasten.serie", { n: fastenSerie(plan, aus, fastenTage(), heute) })));
+      kinder.push(h("p", { class: "einst-heute", "data-info": "fasten-heute" }, `${t("einst.fasten.heute")}: `, h("b", {}, heuteTyp === "fasttag" ? t("einst.fasten.fasttag") : t("einst.fasten.esstag"))), h("p", { class: "caption", "data-info": "fasten-woche" }, t("einst.fasten.woche", { n: wochenFasttage(plan, aus, heute) })), h("p", { class: "caption", "data-info": "fasttag-menge" }, t("einst.fasten.fasttagMenge", { kcal: FASTTAG_KCAL.standard, min: FASTTAG_KCAL.minimum })));
       // 4 Wochen ab Montag der laufenden Woche
       const montag = addiereTage(heute, -(isoWochentag(heute) - 1));
       const kopf = h("div", { class: "einst-woche einst-woche-kopf", "aria-hidden": "true" }, ...[1, 2, 3, 4, 5, 6, 7].map((i) => h("span", {}, t(`einst.fasten.wd${i}` as TextKey))));

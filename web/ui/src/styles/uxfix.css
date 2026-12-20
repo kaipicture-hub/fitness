@@ -1,0 +1,40 @@
+/* UX-Fix (Opus-Abnahme WP10): Tippflächen, große Schrift, Segment-Umbruch, Timer, Fehlerzustand */
+
+/* Nr. 24: Tippflächen mindestens 44 px (Kalendertage, Chips) */
+.chip { min-height: 44px; }
+.einst-woche { gap: 2px; }
+
+/* Nr. 23: Bei 200 % Schrift nehmen Kopf und Tab-Leiste nicht mehr als ~30 % ein: Skalierung der Chrome-Texte begrenzt (≈ 1,3), keine Silbentrennung */
+.topbar h1 { hyphens: manual; overflow-wrap: anywhere; font-size: min(var(--font-title-size), 31px); line-height: 1.2; }
+.topbar { min-height: calc(var(--size-top-bar) + var(--inset-top)); }
+.tab { hyphens: manual; overflow-wrap: normal; white-space: nowrap; font-size: min(var(--font-label-size), 15.6px); line-height: 1.2; padding-top: var(--space-8); padding-bottom: var(--space-4); }
+.tab .icon { flex: none; width: 24px; height: 24px; }
+.tabs { min-height: var(--size-bottom-nav); }
+
+/* Nr. 25: Schmerz-Segment auf eigener Zeile, kein Umbruch mitten im Wort */
+.tr-schmerz { flex-direction: column; align-items: stretch; }
+.tr-schmerz .segment { flex: none; width: 100%; }
+.tr-schmerz .segment-opt, .segment-opt { word-break: keep-all; overflow-wrap: normal; hyphens: manual; }
+
+/* Nr. 12: Stoppuhr für Zeitübungen */
+.tr-timer { display: flex; align-items: center; gap: var(--space-12); flex-wrap: wrap; padding-top: var(--space-8); }
+.tr-timer-wert { font-size: 1.5rem; font-variant-numeric: tabular-nums; }
+
+/* Nr. 21: Fehlerzustand */
+.fehler-block { display: flex; flex-direction: column; gap: var(--space-12); align-items: flex-start; padding: var(--space-16) 0; }
+.fehler-technik { color: var(--color-text-2); }
+.fehler-technik summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; }
+
+/* Nr. 6: Hinweiszeile auf Heute */
+.heute-hinweis { display: flex; flex-wrap: wrap; gap: var(--space-8); align-items: center; }
+.heute-tauschen { min-height: 44px; display: inline-flex; align-items: center; text-decoration: underline; color: var(--color-text); }
+.ag-extra { gap: var(--space-4); margin-top: var(--space-4); }
+
+/* Erholungskarte (wie die Muskelkarte im Fortschritt) */
+.erh-karte-bild { margin: 0; display: flex; flex-direction: column; gap: var(--space-4); align-items: center; }
+.erh-karte-bild .muskel-bild { width: min(100%, 15rem); }
+.erh-svg { width: 100%; height: auto; display: block; }
+.erh-karte-bild .muskel-seiten { width: min(100%, 15rem); display: flex; justify-content: space-around; }
+
+/* lange Wörter/Adressen (z. B. essstoerungen.bioeg.de) brechen bei großer Schrift statt zu überlaufen */
+.karte p, .banner-text { overflow-wrap: anywhere; }

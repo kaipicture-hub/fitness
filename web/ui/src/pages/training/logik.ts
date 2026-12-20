@@ -80,34 +80,98 @@ export const heuteDatum = (): string => {
 };
 
 export function aktivesWorkout(): Zeile | undefined {
-  return (appStore().alle("workouts", { sichtbar: true }) as Zeile[]).filter((w) => w["status"] === "aktiv").sort((a, b) => b["gestartet_am"] - a["gestartet_am"])[0];
+  return (appStore().alleMit("workouts", "status", "aktiv", { sichtbar: true }) as Zeile[]).sort((a, b) => b["gestartet_am"] - a["gestartet_am"])[0];
 }
-export const workoutUebungen = (wid: string): Zeile[] => appStore().nachPosition("workout_uebungen", (z) => (z as Zeile)["workout_id"] === wid, { sichtbar: true }) as Zeile[];
-export const saetzeVon = (wuId: string): Zeile[] => appStore().nachPosition("saetze", (z) => (z as Zeile)["workout_uebung_id"] === wuId, { sichtbar: true }) as Zeile[];
+export const workoutUebungen = (wid: string): Zeile[] => appStore().nachPositionMit("workout_uebungen", "workout_id", wid, { sichtbar: true }) as Zeile[];
+export const saetzeVon = (wuId: string): Zeile[] => appStore().nachPositionMit("saetze", "workout_uebung_id", wuId, { sichtbar: true }) as Zeile[];
 
-/** Erledigte Arbeits-/Drop-Sätze der Übung aus allen nicht verworfenen Trainings (mit Datum), optional ohne einen Satz. */
-function historie(uebungId: string, ohneSatz?: string): RekordSatz[] {
+// ------------------------------------------------------------------ Historie-Index (UX Nr. 5)
+// Früher wurden Vorwerte und Rekorde bei jedem Zeichnen aus dem ganzen Satzbestand berechnet (10 Jahre = 31 000 Sätze ≈ 0,8 s).
+// Jetzt: ein Index je Übung über die BEENDETEN Trainings, einmal aufgebaut und nur bei Änderungen an beendeten Trainings
+// verworfen. Laufende Trainings (klein) werden bei jeder Abfrage frisch dazugenommen.
+interface UebungsHistorie {
+  /** erledigte Sätze aus beendeten Trainings (sortiert, mit Datum) */
+  saetze: RekordSatz[];
+  /** je Training (neueste zuerst): Startzeit + erledigte Nicht-Aufwärmsätze in Positionsfolge – „Vorher“ */
+  trainings: { gestartet: number; workoutId: string; saetze: Zeile[] }[];
+  /** PR-Stand nach allen beendeten Sätzen (einmal berechnet, danach nur die laufenden Sätze nachgezogen) */
+  pr?: { rekorde: Rekorde; map: Map<string, string[]> };
+}
+let histIndex: Map<string, UebungsHistorie> | null = null;
+let histAbo = false;
+
+function baueHistIndex(): Map<string, UebungsHistorie> {
   const s = appStore();
-  const wus = new Set((s.alle("workout_uebungen", { sichtbar: true }) as Zeile[]).filter((w) => w["uebung_id"] === uebungId).map((w) => w["id"] as string));
-  const wos = new Map((s.alle("workouts", { sichtbar: true }) as Zeile[]).filter((w) => w["status"] !== "verworfen").map((w) => [w["id"] as string, w]));
-  const aus: RekordSatz[] = [];
-  for (const z of s.alle("saetze", { sichtbar: true }) as Zeile[]) {
-    if (!wus.has(z["workout_uebung_id"]) || z["erledigt"] !== true || z["id"] === ohneSatz) continue;
-    const w = wos.get(z["workout_id"]);
-    if (w) aus.push({ ...z, id: z["id"], datum: w["datum"], erledigt_am: z["erledigt_am"], koerpergewicht_kg: w["koerpergewicht_kg"] } as RekordSatz);
+  const roh = new Map<string, { saetze: RekordSatz[]; trainings: UebungsHistorie["trainings"] }>();
+  for (const w of s.alleMit("workouts", "status", "beendet", { sichtbar: true }) as Zeile[]) {
+    for (const wu of s.alleMit("workout_uebungen", "workout_id", w["id"]) as Zeile[]) {
+      let e = roh.get(wu["uebung_id"]);
+      if (!e) roh.set(wu["uebung_id"], (e = { saetze: [], trainings: [] }));
+      const erledigt = (s.nachPositionMit("saetze", "workout_uebung_id", wu["id"]) as Zeile[]).filter((z) => z["erledigt"] === true);
+      for (const z of erledigt) e.saetze.push({ ...z, id: z["id"], datum: w["datum"], erledigt_am: z["erledigt_am"], koerpergewicht_kg: w["koerpergewicht_kg"] } as RekordSatz);
+      e.trainings.push({ gestartet: w["gestartet_am"] as number, workoutId: w["id"], saetze: erledigt.filter((z) => z["satz_typ"] !== "aufwaerm") });
+    }
   }
-  return sortiereSaetze(aus);
+  const aus = new Map<string, UebungsHistorie>();
+  for (const [k, e] of roh) aus.set(k, { saetze: sortiereSaetze(e.saetze), trainings: e.trainings.sort((a, b) => b.gestartet - a.gestartet) });
+  return aus;
+}
+
+function histAbonnieren(): void {
+  if (histAbo) return;
+  histAbo = true;
+  const s = appStore();
+  s.abonniere((e) => {
+    if (histIndex === null) return;
+    // Fremdänderungen (Sync/Import/Migration) → neu aufbauen; lokale nur, wenn ein BEENDETES Training betroffen ist
+    if (e.quelle !== "lokal") { histIndex = null; return; }
+    for (const g of e.geaendert) {
+      if (g.tbl !== "workouts" && g.tbl !== "workout_uebungen" && g.tbl !== "saetze") continue;
+      const r = s.rohZeile(g.tbl, g.id);
+      const w = g.tbl === "workouts" ? r : s.rohZeile("workouts", String(r?.data["workout_id"] ?? ""));
+      if (!w || w.data["status"] !== "aktiv") { histIndex = null; return; }
+    }
+  });
+}
+
+function historieIndex(): Map<string, UebungsHistorie> {
+  histAbonnieren();
+  return (histIndex ??= baueHistIndex());
+}
+/** Index im Leerlauf vorwärmen (z. B. auf „Heute“), damit „Training starten“ nicht den ersten Aufbau trägt. */
+export function waermeHistorieVor(): void {
+  const f = (): void => { try { historieIndex(); } catch { /* egal */ } };
+  const ric = (window as unknown as { requestIdleCallback?: (f: () => void) => void }).requestIdleCallback;
+  if (ric) ric(f); else window.setTimeout(f, 50);
+}
+
+/** Sätze der Übung aus laufenden Trainings (Status „aktiv“), optional ohne einen Satz. */
+function laufendeSaetze(uebungId: string, ohneSatz?: string): RekordSatz[] {
+  const s = appStore();
+  const aus: RekordSatz[] = [];
+  for (const w of s.alleMit("workouts", "status", "aktiv", { sichtbar: true }) as Zeile[]) {
+    for (const wu of s.alleMit("workout_uebungen", "workout_id", w["id"]) as Zeile[]) {
+      if (wu["uebung_id"] !== uebungId) continue;
+      for (const z of s.alleMit("saetze", "workout_uebung_id", wu["id"]) as Zeile[]) {
+        if (z["erledigt"] !== true || z["id"] === ohneSatz) continue;
+        aus.push({ ...z, id: z["id"], datum: w["datum"], erledigt_am: z["erledigt_am"], koerpergewicht_kg: w["koerpergewicht_kg"] } as RekordSatz);
+      }
+    }
+  }
+  return aus;
+}
+
+/** Erledigte Sätze der Übung aus allen nicht verworfenen Trainings (mit Datum), optional ohne einen Satz. */
+function historie(uebungId: string, ohneSatz?: string): RekordSatz[] {
+  const alt = historieIndex().get(uebungId)?.saetze ?? [];
+  const lauf = laufendeSaetze(uebungId, ohneSatz);
+  return lauf.length ? sortiereSaetze([...alt, ...lauf]) : alt;
 }
 
 /** Satz der letzten früheren Einheit an gleicher Stelle („Vorher“). */
 export function vorherSaetze(uebungId: string, aktuellesWorkout: string): Zeile[] {
-  const s = appStore();
-  const wos = new Map((s.alle("workouts", { sichtbar: true }) as Zeile[]).filter((w) => w["status"] === "beendet" && w["id"] !== aktuellesWorkout).map((w) => [w["id"] as string, w]));
-  const wus = (s.alle("workout_uebungen", { sichtbar: true }) as Zeile[]).filter((w) => w["uebung_id"] === uebungId && wos.has(w["workout_id"]));
-  wus.sort((a, b) => (wos.get(b["workout_id"])!["gestartet_am"] as number) - (wos.get(a["workout_id"])!["gestartet_am"] as number));
-  const letzte = wus[0];
-  if (!letzte) return [];
-  return saetzeVon(letzte["id"]).filter((z) => z["erledigt"] === true && z["satz_typ"] !== "aufwaerm");
+  const t = historieIndex().get(uebungId)?.trainings.find((z) => z.workoutId !== aktuellesWorkout);
+  return t ? t.saetze : [];
 }
 
 // ------------------------------------------------------------------ Schreiben
@@ -133,7 +197,7 @@ export function legeSatzAn(wid: string, wuId: string, x: UiUebung, typ: "aufwaer
   const davor = vorhandene.filter((z) => z["satz_typ"] !== "aufwaerm").at(-1) ?? vorhandene.at(-1);
   const felder: Record<string, unknown> = {
     workout_uebung_id: wuId, workout_id: wid, satz_typ: typ, tracking: x.tracking,
-    position: s.positionAmEnde("saetze", (z) => (z as Zeile)["workout_uebung_id"] === wuId),
+    position: s.positionAmEndeMit("saetze", "workout_uebung_id", wuId),
     erledigt: false, ...startwerte(x, wid, ziel, vorher, davor),
   };
   if (x.gewicht_eingabe) felder["gewicht_modus"] = x.gewicht_eingabe;
@@ -157,7 +221,7 @@ export function fuegeUebungHinzu(inh: Inhalt, wid: string, uebungId: string, pla
   const bestehend = workoutUebungen(wid).find((w) => w["uebung_id"] === uebungId);
   if (bestehend) return bestehend["id"];
   const f: Record<string, unknown> = {
-    workout_id: wid, uebung_id: uebungId, position: s.positionAmEnde("workout_uebungen", (z) => (z as Zeile)["workout_id"] === wid),
+    workout_id: wid, uebung_id: uebungId, position: s.positionAmEndeMit("workout_uebungen", "workout_id", wid),
     ...(plan?.eintragId ? { plan_eintrag_id: plan.eintragId } : {}), ...(plan?.pause_s !== undefined ? { pause_s: plan.pause_s } : {}), ...(plan?.block ? { block: plan.block } : {}),
   };
   const einst = uebungsEinst(uebungId);
@@ -207,9 +271,31 @@ export function oeffneSatz(satzId: string): void {
   appStore().aendere("saetze", satzId, { erledigt: false } as never);
 }
 
-/** PR-Sätze (Satz-ID → Arten) der Übung über die gesamte Historie – für Badges im aktiven Training. */
+/** PR-Sätze (Satz-ID → Arten) der Übung über die gesamte Historie – für Badges im aktiven Training. Inkrementell: der Stand der beendeten Trainings wird gecacht. */
 export function prKarte(x: UiUebung): Map<string, string[]> {
-  return prSaetze(profilVon(x), historie(x.id)) as Map<string, string[]>;
+  const profil = profilVon(x);
+  const e = historieIndex().get(x.id);
+  if (!e) return prSaetze(profil, laufendeSaetze(x.id)) as Map<string, string[]>;
+  if (!e.pr) {
+    let rekorde: Rekorde = {} as Rekorde;
+    const map = new Map<string, string[]>();
+    for (const a of e.saetze) {
+      const u = pruefeRekorde(profil, rekorde, a);
+      rekorde = u.rekorde;
+      if (u.treffer.length) map.set(a.id as string, u.treffer.map((tr) => tr.art));
+    }
+    e.pr = { rekorde, map };
+  }
+  const lauf = laufendeSaetze(x.id);
+  if (lauf.length === 0) return e.pr.map;
+  const map = new Map(e.pr.map);
+  let rekorde = e.pr.rekorde;
+  for (const a of sortiereSaetze(lauf)) {
+    const u = pruefeRekorde(profil, rekorde, a);
+    rekorde = u.rekorde;
+    if (u.treffer.length) map.set(a.id as string, u.treffer.map((tr) => tr.art));
+  }
+  return map;
 }
 
 // ------------------------------------------------------------------ Beenden

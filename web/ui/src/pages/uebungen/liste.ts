@@ -1,6 +1,7 @@
 // Übungen: Suche (mit Tippfehler-Toleranz), Filter, kompakte Liste B (virtualisiert) oder Clip-Karten.
 import { ladePose } from "@fitness/render";
 import { h } from "../../lib/dom.ts";
+import { fehlerBlock } from "../../components/fehler.ts";
 import { icon } from "../../lib/icons.ts";
 import { t } from "../../lib/texte.ts";
 import { navigiere } from "../../lib/router.ts";
@@ -31,7 +32,7 @@ export function seiteUebungen(): HTMLElement {
   ladeInhalt().then(
     (inh) => baue(wurzel, inh),
     (err: unknown) => {
-      wurzel.replaceChildren(h("p", { role: "alert" }, t("liste.fehler", { fehler: String(err) })));
+      wurzel.replaceChildren(fehlerBlock(err));
       wurzel.setAttribute("data-bereit", "fehler");
     },
   );

@@ -20,7 +20,8 @@ import { oeffneSheet } from "../../components/sheet.ts";
 import { einstellung, setzeEinstellung } from "../profil/einstellungen.ts";
 import { oeffneGeraete } from "../uebungen/filter.ts";
 import { fastenKarte } from "./fasten.ts";
-import { baueExport, dateinameExport, pruefeImport, wendeImportAn, type ImportVorschau } from "./logik.ts";
+import { ladeExportHerunter } from "../../lib/exportdatei.ts";
+import { pruefeImport, wendeImportAn, type ImportVorschau } from "./logik.ts";
 
 const klick = <E extends HTMLElement>(el: E, f: () => void): E => { el.addEventListener("click", f); return el; };
 const karte = (id: string, titel: string, ...kinder: (Node | null)[]): HTMLElement =>
@@ -40,6 +41,19 @@ function einheitKarte(): HTMLElement {
   return karte("einheit", t("einst.einheit.titel"),
     segment<"kg" | "lb">({ label: t("einst.einheit.label"), wert: einstellung<"kg" | "lb">("einheit"), optionen: [{ wert: "kg", label: t("einst.einheit.kg") }, { wert: "lb", label: t("einst.einheit.lb") }], onChange: (w) => setzeEinstellung("einheit", w) }),
     h("p", { class: "caption" }, t("einst.einheit.hinweis")));
+}
+
+/** Training: Anstrengungsskala (Entscheidung 5B) und Wochenziel (Streak). */
+function trainingKarte(): HTMLElement {
+  return karte("training", t("einst.training.titel"),
+    segment<"rir" | "rpe" | "aus">({ label: t("einst.training.anstrengung"), wert: einstellung<"rir" | "rpe" | "aus">("anstrengung"), optionen: [{ wert: "rir", label: t("einst.training.rir") }, { wert: "rpe", label: t("einst.training.rpe") }, { wert: "aus", label: t("einst.training.aus") }], onChange: (w) => setzeEinstellung("anstrengung", w) }),
+    h("p", { class: "caption" }, t("einst.training.anstrengungHinweis")),
+    stepper({ label: t("einst.training.wochenziel"), wert: einstellung<number>("wochenziel"), einheit: t("einst.training.proWoche"), schritt: 1, min: 1, max: 7, dezimalen: 0, onChange: (v) => setzeEinstellung("wochenziel", v) }));
+}
+
+/** Hilfe & Beratung (FACHGRUNDLAGEN §7): immer erreichbar, nicht nur bei gesperrtem Fasten-Gate. */
+function hilfeKarte(): HTMLElement {
+  return karte("hilfe", t("einst.hilfe.titel"), h("p", {}, t("einst.hilfe.text")));
 }
 
 function scheibenKarte(): HTMLElement {
@@ -204,15 +218,8 @@ function datenKarte(): HTMLElement {
   });
   const exp = button({
     label: t("einst.daten.export"), art: "sekundaer", onClick: () => {
-      const e = baueExport(appStore());
-      const blob = new Blob([JSON.stringify(e)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = h("a", { href: url, download: t("einst.daten.exportDatei", { datum: dateinameExport() }) });
-      document.body.append(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-      ergebnis.textContent = t("einst.daten.exportFertig", { n: e.zeilen.length });
+      const n = ladeExportHerunter();
+      ergebnis.textContent = t("einst.daten.exportFertig", { n });
     },
   });
   exp.setAttribute("data-aktion", "export");
@@ -224,5 +231,5 @@ function datenKarte(): HTMLElement {
 export function seiteEinstellungen(): HTMLElement {
   return h("div", { class: "seite", "data-seite": "einstellungen" },
     h("a", { class: "einst-zurueck", href: "#/profil" }, t("einst.zurueck")),
-    einheitKarte(), scheibenKarte(), pausenKarte(), coachingKarte(), designKarte(), orteKarte(), syncKarte(), datenKarte(), fastenKarte());
+    einheitKarte(), trainingKarte(), scheibenKarte(), pausenKarte(), coachingKarte(), designKarte(), orteKarte(), syncKarte(), datenKarte(), fastenKarte(), hilfeKarte());
 }

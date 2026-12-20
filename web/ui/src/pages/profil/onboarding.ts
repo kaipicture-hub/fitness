@@ -2,6 +2,7 @@
 // unter Profil änderbar. Gespeichert wird schrittweise (Abbruch verliert nichts), `onboarding_fertig` erst am Ende oder beim Überspringen.
 import { suche } from "@fitness/core";
 import { h } from "../../lib/dom.ts";
+import { fehlerBlock } from "../../components/fehler.ts";
 import { t } from "../../lib/texte.ts";
 import { navigiere } from "../../lib/router.ts";
 import { sage } from "../../lib/announce.ts";
@@ -13,7 +14,11 @@ import { button } from "../../components/button.ts";
 import { ersetzeKinder, auswahlGruppe } from "./auswahl.ts";
 import { beschwerdeErfassen } from "./erfassen.ts";
 import { profilZeilen } from "./logik.ts";
-import { aktiverPlanId, aktiviere, ladeVorlagen, uebernehmeVorlage, type Vorlage as PlanVorlage } from "../plaene/logik.ts";
+import { aktiverPlanId, aktiviere, bewerte, ladeVorlagen, uebernehmeVorlage, type Vorlage as PlanVorlage } from "../plaene/logik.ts";
+import { badgesVon, zaehle } from "../plaene/anzeige.ts";
+import { alleEintraege } from "../plaene/vorlagen.ts";
+import { beschwerdenSicht } from "../../lib/app.ts";
+import { banner } from "../../components/banner.ts";
 import {
   LEVEL, ORT_ARTEN, ZIELE, einrichtungFertig, einstellung, ortDerArt, setzeEinstellung, setzeStandardort, speichereOrt, vorlage, type Level, type Vorlage, type Ziel,
 } from "./einstellungen.ts";
@@ -43,7 +48,7 @@ export function seiteOnboarding(): HTMLElement {
       wurzel.setAttribute("data-bereit", "1");
     },
     (err: unknown) => {
-      ersetzeKinder(wurzel, h("p", { role: "alert" }, t("liste.fehler", { fehler: String(err) })));
+      ersetzeKinder(wurzel, fehlerBlock(err));
       wurzel.setAttribute("data-bereit", "fehler");
     },
   );
@@ -79,11 +84,15 @@ function baue(wurzel: HTMLElement, inh: Inhalt): void {
   const z = startZustand(inh);
   const ende = (): void => {
     setzeEinstellung("onboarding_fertig", true);
+    try { sessionStorage.removeItem("fit.start.schritt"); } catch { /* egal */ }
     sage(t("start.fertig"));
     navigiere(bereitsFertig ? "/profil" : "/heute");
   };
-  const gehe = (n: number): void => {
+  const gehe = (n: number, ausVerlauf = false): void => {
     z.schritt = n;
+    // Systemzurück geht einen Schritt zurück statt die App zu verlassen (UX Nr. 20)
+    if (!ausVerlauf) history.pushState({ start: n }, "");
+    try { sessionStorage.setItem("fit.start.schritt", String(n)); } catch { /* egal */ }
     zeige();
     document.querySelector<HTMLElement>("main.inhalt")?.scrollTo({ top: 0 });
     wurzel.querySelector<HTMLElement>("h2")?.focus({ preventScroll: true });
@@ -210,7 +219,7 @@ function baue(wurzel: HTMLElement, inh: Inhalt): void {
         );
       }
       const det = h("details", { class: "erf-details karte start-gruppe", "data-gruppe": g }, summary, chips);
-      if (liste.length <= 8) det.setAttribute("open", "");
+      det.setAttribute("open", ""); // alle Gruppen gleich behandeln (UX Nr. 32)
       gruppen.append(det);
     }
     const inhalt: Node[] = [];
@@ -228,7 +237,7 @@ function baue(wurzel: HTMLElement, inh: Inhalt): void {
   // ---- 4 Level
   const schrittLevel = (): void => {
     const g = auswahlGruppe({
-      legende: t("start.level.titel"),
+      legende: t("start.level.titel"), legendeVersteckt: true,
       optionen: LEVEL.map((l) => ({ id: l, text: t(`start.level.${l}` as never), hinweis: t(`start.level.${l}Hilfe` as never) })),
       wert: z.level,
       schluessel: "level",
@@ -288,14 +297,21 @@ function baue(wurzel: HTMLElement, inh: Inhalt): void {
     const ort = z.standard ?? [...z.orte][0] ?? null;
     const punkte = (v: PlanVorlage): number => (ort && v.ort === ort ? 2 : 0) + (v.level === z.level ? 1 : 0);
     const liste = (vorlagen ?? []).slice().sort((a, b) => punkte(b) - punkte(a)).slice(0, 5);
+    const sicht = beschwerdenSicht(inh);
+    const gewaehlt = liste.find((v) => v.id === z.vorlageId);
+    const nicht = gewaehlt && sicht.aktiv ? zaehle(bewerte(inh, sicht, alleEintraege(gewaehlt), false)).nicht : 0;
+    // UX Nr. 6: Warnung, bevor eine Vorlage mit „nicht empfohlenen“ Übungen übernommen wird
+    const warnung = nicht > 0 ? banner({ art: "danger", text: t("plaene.vorlageNichtEmpfohlen", { n: nicht }) }) : null;
+    warnung?.setAttribute("data-info", "vorlage-warnung");
     const inhalt: Node[] = vorlagen === null
       ? [h("p", { class: "caption", role: "status" }, t("liste.laedt"))]
       : [auswahlGruppe({
         legende: t("start.vorlage.titel"),
-        optionen: [...liste.map((v) => ({ id: v.id, text: v.name, hinweis: v.kurz })), { id: "", text: t("start.vorlage.keineWahl"), unklar: true }],
+        legendeVersteckt: true,
+        optionen: [...liste.map((v) => ({ id: v.id, text: v.name, hinweis: v.kurz, extra: badgesVon(zaehle(bewerte(inh, sicht, alleEintraege(v), false)), sicht.aktiv) })), { id: "", text: t("start.vorlage.keineWahl"), unklar: true }],
         wert: z.vorlageId ?? "", schluessel: "vorlage",
         onWaehl: (id) => { z.vorlageId = id || null; schrittVorlage(); wurzel.querySelector<HTMLElement>(`[data-fokus="vorlage:${id}"]`)?.focus({ preventScroll: true }); },
-      }), h("p", { class: "caption" }, t("start.vorlage.mehr"))];
+      }), ...(warnung ? [warnung] : []), h("p", { class: "caption" }, t("start.vorlage.mehr"))];
     rahmen(t("start.vorlage.titel"), t("start.vorlage.hilfe"), inhalt, () => {
       const v = vorlagen?.find((q) => q.id === z.vorlageId);
       if (!v) return;
@@ -313,5 +329,16 @@ function zeige(): void {
     else if (z.schritt === 5) schrittBeschwerden();
     else schrittVorlage();
   }
+  // Schritt nach Neuladen wiederherstellen (nur diese Sitzung) und Systemzurück je Schritt (UX Nr. 20)
+  const gemerkt = Number(sessionStorage.getItem("fit.start.schritt") ?? 1);
+  if (!bereitsFertig && gemerkt >= 1 && gemerkt <= SCHRITTE) z.schritt = gemerkt;
+  history.replaceState({ start: z.schritt }, "");
+  const beiPop = (e: PopStateEvent): void => {
+    if (!wurzel.isConnected) { window.removeEventListener("popstate", beiPop); return; }
+    const n = (e.state as { start?: number } | null)?.start;
+    if (typeof n === "number" && n >= 1 && n <= SCHRITTE) gehe(n, true);
+    else if (location.hash === "#/start") gehe(1, true);
+  };
+  window.addEventListener("popstate", beiPop);
   zeige();
 }

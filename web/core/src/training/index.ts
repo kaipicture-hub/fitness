@@ -12,3 +12,4 @@ export * from "./streak.ts";
 export * from "./pause.ts";
 export * from "./fasten.ts";
 export * from "./fastengate.ts";
+export * from "./steigerung.ts";
