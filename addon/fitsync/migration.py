@@ -242,9 +242,16 @@ class Abbild:
     # Übungen
     def _uebungen(self, ex, sets_je_ex, items_je_ex):
         ue = {}
+        unbenutzt = 0
         for oid in sorted(ex, key=lambda x: (isinstance(x, str), x)):
             e = ex[oid]
             kat, methode = self.zuordner.finde(e)
+            if (not kat and not e.get("custom") and not e.get("_verwaist") and not e.get("favorite") and not text(e.get("notes"))
+                    and not sets_je_ex.get(oid) and not items_je_ex.get(oid)):
+                # v0.3 legte beim Start automatisch den wger-Import (Hunderte Übungen) und 43 kuratierte an: nie benutzte,
+                # unveränderte Vorgabe-Übungen ohne Katalog-Entsprechung tragen keine Nutzerdaten -> keine eigene Übung
+                unbenutzt += 1
+                continue
             if kat:
                 nid, art = kat, "katalog"
                 notiz = text(e.get("notes"))
@@ -258,6 +265,9 @@ class Abbild:
             ue[oid] = nid
             self.bericht["uebungen"].append({"alt_id": oid, "alt_name": text(e.get("name")), "neu_id": nid, "art": art,
                                             "methode": methode, "verwaist": bool(e.get("_verwaist"))})
+        if unbenutzt:
+            self.bericht["nicht_uebernommen"].append(
+                "%d nie benutzte Vorgabe-Übungen aus v0.3 (wger-Import/kuratiert) ohne Entsprechung im neuen Katalog" % unbenutzt)
         return ue
 
     def _eigene(self, nid, e, nutzung):

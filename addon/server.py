@@ -206,6 +206,8 @@ def starte_dienste(env, speicher, daten_dir, optionen, hintergrund=True):
             print("Migration v0.3 -> v1:", b.get("status"), flush=True)
         except migration.MigrationFehler as e:  # nie abstürzen: das Add-on startet leer weiter, die alte DB bleibt unberührt
             print("Migration v0.3 abgebrochen, nichts verändert:", e, flush=True)
+        except Exception as e:  # noqa: BLE001 – unerwartete Altdaten: kein Neustart-Kreislauf; migriere() hat schon zurückgerollt
+            print("Migration v0.3 abgebrochen (interner Fehler %s), nichts verändert" % type(e).__name__, flush=True)
     if not hintergrund:
         return sicherungen
     sicherungen.starte_thread()
@@ -218,6 +220,7 @@ def starte_dienste(env, speicher, daten_dir, optionen, hintergrund=True):
 def main():
     from fitsync.zugriff import lese_optionen
     env = os.environ
+    os.umask(0o077)  # DB, WAL, Marke, Sicherungen, Protokoll und Kopie der Alt-DB nur für den Add-on-Prozess
     optionen = lese_optionen(env)
     port = int(env.get("FITNESS_PORT", "8099"))
     require = env.get("FITNESS_REQUIRE_INGRESS", "1") != "0"

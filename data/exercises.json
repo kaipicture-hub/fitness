@@ -2113,6 +2113,7 @@
    "griff": 1,
    "fuss-belastung": 1,
    "schulter-horizontal-adduktion": 1,
+   "gewicht-ueber-kopf": 2,
    "intensitaet": 2
   },
   "belastung_geprueft": true,
@@ -2532,6 +2533,7 @@
    "griff": 1,
    "fuss-belastung": 1,
    "schulter-horizontal-adduktion": 2,
+   "gewicht-ueber-kopf": 2,
    "intensitaet": 2
   },
   "belastung_geprueft": true,
@@ -14523,7 +14525,7 @@
    "wirbelsaeule-axial": 1,
    "griff": 1,
    "fuss-belastung": 2,
-   "gewicht-ueber-kopf": 1,
+   "gewicht-ueber-kopf": 2,
    "intensitaet": 2
   },
   "belastung_geprueft": true,
@@ -16588,7 +16590,7 @@
    "griff": 1,
    "wirbelsaeule-axial": 1,
    "fuss-belastung": 2,
-   "gewicht-ueber-kopf": 1,
+   "gewicht-ueber-kopf": 2,
    "intensitaet": 1
   },
   "belastung_geprueft": true,

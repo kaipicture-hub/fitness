@@ -227,6 +227,10 @@ class Zeilenspeicher:
             if not {"rows", "meta"} <= tabellen:
                 raise Abgelehnt(400, "sicherung_form", "Datei ist keine Sicherung dieses Add-ons")
             with self._lock:
+                # Geräteschlüssel sind Zugangsdaten, keine Nutzdaten: der aktuelle Stand (inkl. Widerrufe) bleibt erhalten,
+                # sonst würde eine ältere Sicherung widerrufene Schlüssel wieder gültig machen
+                schluessel = self._db.execute(
+                    "SELECT id,name,hash,geraet_id,erstellt,zuletzt,widerrufen FROM geraeteschluessel").fetchall()
                 q.backup(self._db)
                 self._db.executescript(
                     """
@@ -240,6 +244,15 @@ class Zeilenspeicher:
                       erstellt INTEGER NOT NULL, zuletzt INTEGER, widerrufen INTEGER);
                     """
                 )
+                self._db.execute("BEGIN IMMEDIATE")
+                try:
+                    self._db.execute("DELETE FROM geraeteschluessel")
+                    self._db.executemany("INSERT INTO geraeteschluessel(id,name,hash,geraet_id,erstellt,zuletzt,widerrufen) "
+                                         "VALUES(?,?,?,?,?,?,?)", schluessel)
+                    self._db.execute("COMMIT")
+                except Exception:
+                    self._db.execute("ROLLBACK")
+                    raise
                 hoechste = self._db.execute("SELECT MAX(seq) FROM rows").fetchone()[0] or 0
                 self._setze_meta("seq", str(max(hoechste, int(self._meta("seq") or 0))))
                 self._setze_meta("epoch", secrets.token_hex(8))

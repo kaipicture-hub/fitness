@@ -120,6 +120,24 @@ class MigrationTest(unittest.TestCase):
     def zeile(self, sp, tbl, filt):
         return [r for r in sp.daten_von(tbl) if filt(r)]
 
+    def test_unbenutzte_vorgaben_keine_eigenen_uebungen(self):
+        """Kais Fall (Opus WP12): v0.3 nie benutzt, aber Katalog + automatischer wger-Import in `exercises`."""
+        pfad = os.path.join(self.d, "unbenutzt.db")
+        alt_db.leer(pfad)
+        c = sqlite3.connect(pfad)
+        c.executemany("INSERT INTO exercises(id,wger_id,name,custom) VALUES(?,?,?,0)",
+                      [(i, 500000 + i, "Wger-Fremdübung %d" % i) for i in range(1, 301)]
+                      + [(400, None, "Kniebeuge zur Bank (Box Squat, hohe Bank)"), (401, None, "Liegestütz")])
+        c.execute("INSERT INTO settings(key,value) VALUES('wger_import_version','2')")
+        c.commit()
+        c.close()
+        abb, b = migration.plane(pfad, tabellen())
+        self.assertEqual([k for k in abb.zeilen], [])  # nichts anzulegen
+        self.assertTrue(any(n.startswith("301 nie benutzte") for n in b["nicht_uebernommen"]), b["nicht_uebernommen"])
+        sp, si = self.neu()
+        self.assertEqual(migration.migriere(pfad, sp, si)["status"], "migriert")
+        self.assertEqual(sp.zaehle_zeilen(), 0)
+
     def test_trockenlauf_schreibt_nichts_und_aendert_alte_db_nicht(self):
         vorher = sha(self.alt)
         ziel = os.path.join(self.d, "nicht_anlegen.db")
@@ -137,7 +155,8 @@ class MigrationTest(unittest.TestCase):
         self.assertEqual((m[3]["neu_id"], m[3]["methode"]), ("liegestuetz", "wger_id"))  # nur wger_id
         self.assertEqual((m[7]["neu_id"], m[7]["methode"]), ("face-pull", "name"))  # nur Name
         self.assertEqual(m[6]["neu_id"], "ergometer")
-        for i in (4, 5, 8, 9, 77):  # eigene: Erfindung, bewusst ohne Entsprechung, überlang, ohne Treffer, gelöscht
+        self.assertEqual((m[5]["neu_id"], m[5]["methode"]), ("ab-roller-kniend", "kuratiert"))  # Opus-Korrektur
+        for i in (4, 8, 9, 77):  # eigene: Erfindung, überlang, ohne Treffer, gelöscht
             self.assertTrue(m[i]["neu_id"].startswith("own-"), i)
         self.assertTrue(m[77]["verwaist"])
         self.assertEqual(sum(1 for u in b["uebungen"] if u["art"] == "katalog") + sum(1 for u in b["uebungen"] if u["art"] == "eigen"),
@@ -338,6 +357,17 @@ class SicherungTest(unittest.TestCase):
             rows.append({"tbl": "plaene", "id": migration.uid("t", str(self.n)), "data": {"name": "%s %d ä" % (name, self.n)},
                          "hlc": {"name": hlc(self.uhr.ms + self.n)}, "v": None})
         self.sp.importiere({"format": 1, "rows": rows})
+
+    def test_restore_behaelt_aktuelle_geraeteschluessel(self):
+        """Opus WP12: eine ältere Sicherung darf widerrufene Schlüssel nicht wieder gültig machen."""
+        alt = self.sp.neuer_geraeteschluessel("Handy")
+        name = self.si.erstelle("manuell")
+        self.assertTrue(self.sp.widerrufe_geraeteschluessel(alt["id"]))
+        neu = self.sp.neuer_geraeteschluessel("Tablet")
+        self.zeit[0] += 5
+        self.si.stelle_wieder_her(name)
+        self.assertIsNone(self.sp.pruefe_geraeteschluessel(alt["key"]))
+        self.assertIsNotNone(self.sp.pruefe_geraeteschluessel(neu["key"]))
 
     def test_rotation_sieben_taegliche(self):
         self.schreibe()

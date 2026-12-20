@@ -1947,7 +1947,8 @@
    "ellbogen": 1,
    "griff": 1,
    "fuss-belastung": 1,
-   "schulter-horizontal-adduktion": 1
+   "schulter-horizontal-adduktion": 1,
+   "gewicht-ueber-kopf": 2
   },
   "anpassungen": [],
   "wger_id": 537,
@@ -2337,7 +2338,8 @@
    "ellbogen": 1,
    "griff": 1,
    "fuss-belastung": 1,
-   "schulter-horizontal-adduktion": 2
+   "schulter-horizontal-adduktion": 2,
+   "gewicht-ueber-kopf": 2
   },
   "anpassungen": [],
   "wger_id": 308,

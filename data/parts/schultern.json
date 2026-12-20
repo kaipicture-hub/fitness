@@ -2895,7 +2895,7 @@
    "wirbelsaeule-axial": 1,
    "griff": 1,
    "fuss-belastung": 2,
-   "gewicht-ueber-kopf": 1
+   "gewicht-ueber-kopf": 2
   },
   "anpassungen": [],
   "wger_id": null,
@@ -4796,7 +4796,7 @@
    "griff": 1,
    "wirbelsaeule-axial": 1,
    "fuss-belastung": 2,
-   "gewicht-ueber-kopf": 1
+   "gewicht-ueber-kopf": 2
   },
   "anpassungen": [],
   "wger_id": null,

@@ -1,5 +1,5 @@
 {
- "_hinweis": "v0.3-kuratierter Name -> Katalog-ID; null = bewusst keine Entsprechung, wird als eigene Übung (own-) übernommen. Prüfung durch Opus offen.",
+ "_hinweis": "v0.3-kuratierter Name -> Katalog-ID; null = bewusst keine Entsprechung, wird als eigene Übung (own-) übernommen, sofern benutzt. Opus-Prüfung 20.12.2026: Ab Wheel -> ab-roller-kniend korrigiert, übrige bestätigt.",
  "zuordnung": {
   "Unterarmstütz (Plank)": "plank",
   "Seitstütz (Side Plank)": "seitstuetz",
@@ -8,7 +8,7 @@
   "Crunch": "crunch",
   "Reverse Crunch (Beckenheben liegend)": "crunch-reverse",
   "Pallof Press (Anti-Rotation)": "pallof-press",
-  "Bauchroller kniend (Ab Wheel Rollout)": null,
+  "Bauchroller kniend (Ab Wheel Rollout)": "ab-roller-kniend",
   "Liegestütz": "liegestuetz",
   "Kurzhantel-Bankdrücken": "kh-bankdruecken",
   "Kurzhantel-Schrägbankdrücken": "kh-schraegbankdruecken",
