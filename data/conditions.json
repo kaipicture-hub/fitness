@@ -22367,7 +22367,7 @@
      "vorsicht_ab": 2,
      "ausblenden_ab": 3
     },
-    "rueckenlage": {
+    "gewicht-ueber-kopf": {
      "vorsicht_ab": 2,
      "ausblenden_ab": 3
     },
@@ -22409,7 +22409,7 @@
        "vorsicht_ab": 3,
        "ausblenden_ab": null
       },
-      "rueckenlage": {
+      "gewicht-ueber-kopf": {
        "vorsicht_ab": 3,
        "ausblenden_ab": null
       },
@@ -22444,7 +22444,7 @@
        "vorsicht_ab": 2,
        "ausblenden_ab": 3
       },
-      "rueckenlage": {
+      "gewicht-ueber-kopf": {
        "vorsicht_ab": 2,
        "ausblenden_ab": 3
       },
@@ -22496,7 +22496,7 @@
        "ausblenden_ab": null
       },
       "rueckenlage": {
-       "vorsicht_ab": 2,
+       "vorsicht_ab": 3,
        "ausblenden_ab": null
       },
       "stoss": {
@@ -22518,7 +22518,7 @@
       ]
      },
      "grenzen": {
-      "rueckenlage": {
+      "gewicht-ueber-kopf": {
        "vorsicht_ab": 2,
        "ausblenden_ab": 3
       },
@@ -22559,12 +22559,12 @@
      "ausblenden": "Sturzrisiko ist zu hoch – nimm eine Variante im Sitzen oder Liegen."
     },
     "schulter-ueberkopf": {
-     "vorsicht": "Gewicht oder Körpergewicht über dem Kopf nur mit Sicherung (Spotter, Sicherheitsböcke) und mit Begleitung.",
+     "vorsicht": "Hängen, Handstand oder Gewicht über dem Kopf nur mit Sicherung und Begleitung.",
      "ausblenden": "Übungen über dem Kopf ohne Sicherung sind für dich aktuell nicht empfohlen."
     },
     "rueckenlage": {
-     "vorsicht": "In Rückenlage: Gewichte über Gesicht oder Brust nur mit Spotter, Sicherheitsablage oder an der Maschine, nie allein. Ohne Zusatzgewicht betrifft dich das nicht.",
-     "ausblenden": "Freie Gewichte über Gesicht oder Brust sind ohne Begleitung nicht empfohlen – nimm eine Maschine oder das Kabel."
+     "vorsicht": "Nach Stürzen im Anfall: lange Rückenlage mit Last auf dem Rumpf nur mit Begleitung und weicher Unterlage.",
+     "ausblenden": "Rückenlage mit schwerer Last ist ohne Begleitung aktuell nicht empfohlen."
     },
     "kopf-tief": {
      "vorsicht": "Kopf unter Herzhöhe: kurz halten und langsam aufrichten.",
@@ -22589,6 +22589,10 @@
     "wirbelsaeule-axial": {
      "vorsicht": "Last auf der Wirbelsäule: Gewicht reduzieren, Rumpf anspannen.",
      "ausblenden": "Schwere Last auf der Wirbelsäule ist aktuell nicht empfohlen."
+    },
+    "gewicht-ueber-kopf": {
+     "vorsicht": "Gewichte über Gesicht, Hals oder Kopf (Bankdrücken, Schulterdrücken, French Press) nur mit Spotter oder Sicherheitsablage, nie allein. Ohne Zusatzgewicht betrifft dich das nicht.",
+     "ausblenden": "Freie Gewichte über Gesicht oder Kopf sind ohne Begleitung nicht empfohlen – nimm eine Maschine, die Multipresse mit Sicherung oder das Kabel."
     }
    },
    "empfohlen": [

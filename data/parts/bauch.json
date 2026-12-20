@@ -992,7 +992,8 @@
    "bauchdruck": 2,
    "boden-lagewechsel": 1,
    "pressatmung": 1,
-   "griff": 1
+   "griff": 1,
+   "gewicht-ueber-kopf": 2
   },
   "anpassungen": [],
   "wger_id": 1648,
@@ -5037,7 +5038,8 @@
    "griff": 2,
    "handgelenk-streckung": 1,
    "pressatmung": 1,
-   "bauchdruck": 1
+   "bauchdruck": 1,
+   "gewicht-ueber-kopf": 2
   },
   "anpassungen": [],
   "wger_id": null,

@@ -805,7 +805,8 @@
    "griff": 1,
    "pressatmung": 1,
    "rueckenlage": 2,
-   "wirbelsaeule-streckung": 1
+   "wirbelsaeule-streckung": 1,
+   "gewicht-ueber-kopf": 1
   },
   "anpassungen": [],
   "wger_id": null,
@@ -879,7 +880,8 @@
    "griff": 1,
    "pressatmung": 2,
    "rueckenlage": 3,
-   "wirbelsaeule-streckung": 2
+   "wirbelsaeule-streckung": 2,
+   "gewicht-ueber-kopf": 1
   },
   "anpassungen": [],
   "wger_id": null,
@@ -1253,7 +1255,8 @@
    "griff": 1,
    "pressatmung": 2,
    "rueckenlage": 3,
-   "wirbelsaeule-streckung": 2
+   "wirbelsaeule-streckung": 2,
+   "gewicht-ueber-kopf": 1
   },
   "anpassungen": [],
   "wger_id": 294,
@@ -1330,7 +1333,8 @@
    "griff": 1,
    "pressatmung": 1,
    "rueckenlage": 2,
-   "wirbelsaeule-streckung": 1
+   "wirbelsaeule-streckung": 1,
+   "gewicht-ueber-kopf": 1
   },
   "anpassungen": [],
   "wger_id": 1642,
@@ -2593,7 +2597,8 @@
    "schulter-ueberkopf": 3,
    "wirbelsaeule-axial": 2,
    "wirbelsaeule-beugung": 1,
-   "wirbelsaeule-streckung": 1
+   "wirbelsaeule-streckung": 1,
+   "gewicht-ueber-kopf": 2
   },
   "anpassungen": [],
   "wger_id": null,

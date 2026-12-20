@@ -10,7 +10,7 @@ ALIAS = {
     "sha": "schulter-horizontal-adduktion", "sir": "schulter-innenrotation-last", "hgs": "handgelenk-streckung",
     "el": "ellbogen", "gr": "griff", "na": "nacken", "pa": "pressatmung", "bd": "bauchdruck",
     "ina": "intensitaet", "kt": "kopf-tief", "bs": "balance-sturz", "rl": "rueckenlage", "bla": "bauchlage",
-    "asz": "arm-stuetz", "bol": "boden-lagewechsel", "sl": "seitlage",
+    "asz": "arm-stuetz", "bol": "boden-lagewechsel", "sl": "seitlage", "guk": "gewicht-ueber-kopf",
 }
 
 

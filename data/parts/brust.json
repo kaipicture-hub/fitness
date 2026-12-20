@@ -1773,7 +1773,8 @@
    "ellbogen": 1,
    "griff": 1,
    "fuss-belastung": 1,
-   "schulter-horizontal-adduktion": 1
+   "schulter-horizontal-adduktion": 1,
+   "gewicht-ueber-kopf": 2
   },
   "anpassungen": [
    {
@@ -1865,7 +1866,8 @@
    "ellbogen": 1,
    "griff": 1,
    "fuss-belastung": 1,
-   "schulter-horizontal-adduktion": 1
+   "schulter-horizontal-adduktion": 1,
+   "gewicht-ueber-kopf": 2
   },
   "anpassungen": [],
   "wger_id": null,
@@ -2024,7 +2026,8 @@
    "ellbogen": 1,
    "griff": 1,
    "fuss-belastung": 1,
-   "schulter-horizontal-adduktion": 1
+   "schulter-horizontal-adduktion": 1,
+   "gewicht-ueber-kopf": 2
   },
   "anpassungen": [],
   "wger_id": null,
@@ -2098,7 +2101,8 @@
    "griff": 1,
    "fuss-belastung": 1,
    "boden-lagewechsel": 1,
-   "schulter-horizontal-adduktion": 1
+   "schulter-horizontal-adduktion": 1,
+   "gewicht-ueber-kopf": 2
   },
   "anpassungen": [],
   "wger_id": 1084,
@@ -2174,7 +2178,8 @@
    "ellbogen": 1,
    "griff": 1,
    "fuss-belastung": 1,
-   "schulter-horizontal-adduktion": 1
+   "schulter-horizontal-adduktion": 1,
+   "gewicht-ueber-kopf": 2
   },
   "anpassungen": [],
   "wger_id": 1353,
@@ -2249,7 +2254,8 @@
    "ellbogen": 1,
    "griff": 1,
    "fuss-belastung": 1,
-   "schulter-horizontal-adduktion": 2
+   "schulter-horizontal-adduktion": 2,
+   "gewicht-ueber-kopf": 2
   },
   "anpassungen": [
    {
@@ -2403,7 +2409,8 @@
    "griff": 1,
    "fuss-belastung": 1,
    "boden-lagewechsel": 1,
-   "schulter-horizontal-adduktion": 2
+   "schulter-horizontal-adduktion": 2,
+   "gewicht-ueber-kopf": 2
   },
   "anpassungen": [],
   "wger_id": null,
@@ -2481,7 +2488,8 @@
    "griff": 1,
    "wirbelsaeule-streckung": 1,
    "pressatmung": 1,
-   "fuss-belastung": 1
+   "fuss-belastung": 1,
+   "gewicht-ueber-kopf": 2
   },
   "anpassungen": [
    {
@@ -2565,7 +2573,8 @@
    "fuss-belastung": 1,
    "boden-lagewechsel": 1,
    "handgelenk-streckung": 1,
-   "schulter-horizontal-adduktion": 1
+   "schulter-horizontal-adduktion": 1,
+   "gewicht-ueber-kopf": 2
   },
   "anpassungen": [],
   "wger_id": null,
@@ -2792,7 +2801,8 @@
    "griff": 1,
    "fuss-belastung": 1,
    "bauchdruck": 1,
-   "schulter-horizontal-adduktion": 1
+   "schulter-horizontal-adduktion": 1,
+   "gewicht-ueber-kopf": 3
   },
   "anpassungen": [
    {
@@ -2895,7 +2905,8 @@
    "griff": 1,
    "fuss-belastung": 1,
    "bauchdruck": 1,
-   "schulter-horizontal-adduktion": 1
+   "schulter-horizontal-adduktion": 1,
+   "gewicht-ueber-kopf": 3
   },
   "anpassungen": [],
   "wger_id": 445,
@@ -2978,7 +2989,8 @@
    "griff": 1,
    "fuss-belastung": 1,
    "bauchdruck": 1,
-   "schulter-horizontal-adduktion": 1
+   "schulter-horizontal-adduktion": 1,
+   "gewicht-ueber-kopf": 3
   },
   "anpassungen": [],
   "wger_id": 538,
@@ -3057,7 +3069,8 @@
    "griff": 1,
    "fuss-belastung": 1,
    "bauchdruck": 1,
-   "schulter-horizontal-adduktion": 1
+   "schulter-horizontal-adduktion": 1,
+   "gewicht-ueber-kopf": 3
   },
   "anpassungen": [],
   "wger_id": 185,
@@ -3135,7 +3148,8 @@
    "fuss-belastung": 1,
    "bauchdruck": 1,
    "boden-lagewechsel": 1,
-   "schulter-horizontal-adduktion": 1
+   "schulter-horizontal-adduktion": 1,
+   "gewicht-ueber-kopf": 3
   },
   "anpassungen": [],
   "wger_id": null,

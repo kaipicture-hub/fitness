@@ -31,7 +31,7 @@ Top-Level: `schema_version` ("1.2"), `beschreibung`, `texte`, `regionen`, `lexik
 5. `rueckfragen[].antwort_aus_text[]`: `{muster (Regex auf normalisiertem Text), option}` – Vorbelegung aus dem Freitext
    ("vor 8 Wochen" -> `6w-3m`). Vorbelegte Antworten sind nur Vorschläge, die Nutzerin bestätigt.
 6. `rueckfragen[].hilfe`, `zeige_wenn` (Frage nur bei bestimmter Vorantwort), Option mit `unklar: true` ("Weiß ich nicht").
-7. `empfohlen[]`: `{uebung, text, max_status, nicht_wenn}`.
+7. `empfohlen[]`: `{uebung, text, max_status, nicht_wenn}`. `nicht_wenn` ist UND-verknüpft: die Begrenzung entfällt nur, wenn ALLE genannten Bedingungen zutreffen (nicht schon bei einer). Eine Empfehlung deckelt auch ausblendende Regeln; jede Empfehlung deshalb gegen alle Stopp-Zustände ihrer Beschwerde prüfen.
 8. `lexikon.negationen_nach`, `fuzzy.ausnahmen` (Wörter, die nie unscharf getroffen werden, z. B. "kruecken"),
    `fuzzy.kompositum_ausnahmen` ("druecken" in "Bankdrücken" ist kein "Rücken").
 9. Validierung im Build: Faktor- und Übungs-IDs existieren, Optionen/Regex gültig, Warnzeichen >= 3, `info` enthält
@@ -46,7 +46,7 @@ Top-Level: `schema_version` ("1.2"), `beschreibung`, `texte`, `regionen`, `lexik
 3. Ergebnis je Übung = schlechtester Faktor: `wert >= ausblenden_ab` -> ausblenden; `>= vorsicht_ab` -> Vorsicht;
    `>= hinweis_ab` -> ok mit Hinweis. Mehrere Beschwerden: schlechtester Status.
 4. Anpassung (`anpassungen` der Übung): senkt sie den Status, bleibt "Vorsicht + So geht's" (nie "ok").
-5. `empfohlen` begrenzt den Status nach oben (`max_status`), nur der letzte Eintrag je Übung zählt; trifft `nicht_wenn`, entfällt die Begrenzung.
+5. `empfohlen` begrenzt den Status nach oben (`max_status`), nur der letzte Eintrag je Übung zählt; trifft `nicht_wenn` zu (alle Bedingungen, UND), entfällt die Begrenzung; die Begrenzung gilt auch über ausblendende Regeln hinweg.
    `sperre` wird danach angewendet und gewinnt.
 6. Unbeantwortete sichtbare Frage -> `standard` (konservativ). Versteckte Frage (`zeige_wenn` nicht erfüllt) -> keine Antwort,
    Regeln darauf greifen nicht.

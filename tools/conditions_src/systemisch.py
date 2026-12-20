@@ -190,8 +190,9 @@ MIGRAENE = C(
 
 # ----------------------------------------------------------------------------------------------------------------
 EPI_TEXT = _h("bs", "sue", "rl", "kt", "st", "ina", "fs", "bol", "wax",
-              sue=("Gewicht oder Körpergewicht über dem Kopf nur mit Sicherung (Spotter, Sicherheitsböcke) und mit Begleitung.", "Übungen über dem Kopf ohne Sicherung sind für dich aktuell nicht empfohlen."),
-              rl=("In Rückenlage: Gewichte über Gesicht oder Brust nur mit Spotter, Sicherheitsablage oder an der Maschine, nie allein. Ohne Zusatzgewicht betrifft dich das nicht.", "Freie Gewichte über Gesicht oder Brust sind ohne Begleitung nicht empfohlen – nimm eine Maschine oder das Kabel."),
+              guk=("Gewichte über Gesicht, Hals oder Kopf (Bankdrücken, Schulterdrücken, French Press) nur mit Spotter oder Sicherheitsablage, nie allein. Ohne Zusatzgewicht betrifft dich das nicht.", "Freie Gewichte über Gesicht oder Kopf sind ohne Begleitung nicht empfohlen – nimm eine Maschine, die Multipresse mit Sicherung oder das Kabel."),
+              sue=("Hängen, Handstand oder Gewicht über dem Kopf nur mit Sicherung und Begleitung.", "Übungen über dem Kopf ohne Sicherung sind für dich aktuell nicht empfohlen."),
+              rl=("Nach Stürzen im Anfall: lange Rückenlage mit Last auf dem Rumpf nur mit Begleitung und weicher Unterlage.", "Rückenlage mit schwerer Last ist ohne Begleitung aktuell nicht empfohlen."),
               bs=("Standfest üben: neben Wand, Gerät oder Stuhl und in Reichweite von Hilfe.", "Sturzrisiko ist zu hoch – nimm eine Variante im Sitzen oder Liegen."),
               ina=("Gleichmäßig atmen, nicht hecheln; Pausen einplanen und genug trinken.", "Sehr intensive Belastung und Intervalle sind aktuell nicht empfohlen."))
 
@@ -211,13 +212,13 @@ EPILEPSIE = C(
           hilfe="Gewichte über Gesicht oder Kopf und Hängen sind allein riskant: ein Anfall dabei kann schwer verletzen."),
         Q("vorwarnung", "Spürst du einen Anfall vorher (Aura, Vorgefühl)?", ["ja|Ja, ich merke es vorher", "nein|Nein, er kommt ohne Vorwarnung", "unklar|Weiß ich nicht|u"], "unklar"),
     ],
-    basis=G(bs=(2, 3), sue=(2, 3), rl=(2, 3), kt=(3, None), st=(3, None), ina=(3, None)),
+    basis=G(bs=(2, 3), sue=(2, 3), guk=(2, 3), kt=(3, None), st=(3, None), ina=(3, None)),
     regeln=[
-        R("sicher", {"anfall": ["ueber-1j"], "art": ["ohne", "sturz"], "begleitung": ["begleitet"]}, G(bs=(3, None), sue=(3, None), rl=(3, None), kt=(3, None), st=(3, None), ina=(3, None)), modus="ersetzen"),
-        R("frisch", {"anfall": ["unter-3m", "unklar"]}, G(bs=(1, 2), sue=(2, 3), rl=(2, 3), kt=(2, 3), st=(2, 3), fs=(2, 3), bol=(3, None), ina=(3, None), wax=(3, None)),
+        R("sicher", {"anfall": ["ueber-1j"], "art": ["ohne", "sturz"], "begleitung": ["begleitet"]}, G(bs=(3, None), sue=(3, None), guk=(3, None), kt=(3, None), st=(3, None), ina=(3, None)), modus="ersetzen"),
+        R("frisch", {"anfall": ["unter-3m", "unklar"]}, G(bs=(1, 2), sue=(2, 3), guk=(2, 3), kt=(2, 3), st=(2, 3), fs=(2, 3), bol=(3, None), ina=(3, None), wax=(3, None)),
           banner=("warnung", "Nach einem Anfall in den letzten Monaten: Besprich Training und Sportarten mit deiner Neurologin. Trainiere nicht allein, nur standfest und geführt (Maschinen, Kabel). Kein Schwimmen, Klettern oder Hängen ohne Aufsicht.")),
-        R("sturzanfaelle", {"art": ["sturz", "unklar"]}, G(bs=(2, 3), sue=(2, None), rl=(2, None), st=(3, None), kt=(3, None))),
-        R("allein", {"begleitung": ["allein", "unklar"]}, G(rl=(2, 3), sue=(2, 3), bs=(2, 3), fs=(3, None)),
+        R("sturzanfaelle", {"art": ["sturz", "unklar"]}, G(bs=(2, 3), sue=(2, None), rl=(3, None), st=(3, None), kt=(3, None))),
+        R("allein", {"begleitung": ["allein", "unklar"]}, G(guk=(2, 3), sue=(2, 3), bs=(2, 3), fs=(3, None)),
           banner=("warnung", "Allein: keine freien Gewichte über Gesicht oder Kopf, kein Hängen und keine Übungen mit Sturzgefahr. Nimm Maschinen oder Kabel, oder trainiere mit Begleitung oder Spotter.")),
         R("vorwarnung", {"vorwarnung": ["ja"]}, banner=("info", "Wenn du einen Anfall vorher spürst: Übung sofort beenden, Gewicht sicher ablegen, hinsetzen oder hinlegen und Hilfe holen.")),
     ],

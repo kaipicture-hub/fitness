@@ -386,7 +386,8 @@
     "intensitaet": 2,
     "rueckenlage": 2,
     "schulter-endstellung": 1,
-    "schulter-horizontal-adduktion": 1
+    "schulter-horizontal-adduktion": 1,
+    "gewicht-ueber-kopf": 2
    },
    "referenzprofil": {
     "rueckenlage": 2,
@@ -648,7 +649,8 @@
    },
    "anker": {
     "pressatmung": 2,
-    "rueckenlage": 3
+    "rueckenlage": 3,
+    "gewicht-ueber-kopf": 3
    },
    "familie": "bankdruecken",
    "muster": "druecken-horizontal",
@@ -2530,6 +2532,9 @@
    "mindestwerte": {
     "schulter-ueberkopf": 3
    },
+   "anker": {
+    "gewicht-ueber-kopf": 2
+   },
    "familie": "schulterdruecken",
    "muster": "druecken-vertikal",
    "bewegung": [
@@ -2666,7 +2671,8 @@
    },
    "anker": {
     "wirbelsaeule-axial": 3,
-    "schulter-ueberkopf": 3
+    "schulter-ueberkopf": 3,
+    "gewicht-ueber-kopf": 3
    },
    "referenzprofil": {
     "schulter-ueberkopf": 3,
@@ -4715,6 +4721,9 @@
   },
   "sz-french-press": {
    "mindestwerte": {},
+   "anker": {
+    "gewicht-ueber-kopf": 3
+   },
    "familie": "trizepsstrecken-liegend",
    "muster": "isolation",
    "bewegung": [
@@ -6579,7 +6588,8 @@
    "typ": "reha",
    "equipment": [
     [
-     "koerpergewicht"
+     "stuhl",
+     "hantelbank"
     ]
    ],
    "kategorie": "bauch"
@@ -9118,6 +9128,9 @@
   },
   "lh-hip-thrust": {
    "mindestwerte": {},
+   "anker": {
+    "gewicht-ueber-kopf": 1
+   },
    "familie": "hip-thrust",
    "muster": "hueftbeuge",
    "bewegung": [
@@ -9684,6 +9697,11 @@
    "equipment": [
     [
      "miniband"
+    ],
+    [
+     "stuhl",
+     "hantelbank",
+     "step-box"
     ]
    ],
    "kategorie": "gesaess"
@@ -10621,6 +10639,9 @@
   },
   "kb-snatch": {
    "mindestwerte": {},
+   "anker": {
+    "gewicht-ueber-kopf": 2
+   },
    "familie": "reissen",
    "muster": "hueftbeuge",
    "bewegung": [
@@ -10770,7 +10791,8 @@
   "wall-balls": {
    "mindestwerte": {},
    "anker": {
-    "schulter-endstellung": 2
+    "schulter-endstellung": 2,
+    "gewicht-ueber-kopf": 1
    },
    "familie": "thruster",
    "muster": "kniebeuge",
@@ -12063,7 +12085,9 @@
    "typ": "dehnen",
    "equipment": [
     [
-     "koerpergewicht"
+     "stuhl",
+     "hantelbank",
+     "step-box"
     ]
    ],
    "kategorie": "mobilitaet"
@@ -12805,6 +12829,11 @@
    "equipment": [
     [
      "massageball"
+    ],
+    [
+     "stuhl",
+     "hantelbank",
+     "step-box"
     ]
    ],
    "kategorie": "mobilitaet"

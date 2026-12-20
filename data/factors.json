@@ -1196,6 +1196,37 @@
      "copenhagen-plank"
     ]
    }
+  },
+  {
+   "id": "gewicht-ueber-kopf",
+   "name": "Gewicht über Gesicht/Kopf",
+   "region": [
+    "allgemein"
+   ],
+   "beschreibung": "Freies Gewicht bewegt sich über Gesicht, Hals oder Kopf; bei einem Sturz, Anfall oder Kontrollverlust kann es auf Kopf oder Hals fallen. Anpassungen (Schrägbank, sitzend, Neutralgriff, Schulterblattebene) senken den Wert nicht. Maschine, Multipresse mit Sicherung, Kabel und Körpergewicht = 0.",
+   "stufen": {
+    "1": "leichtes Gerät (Medizinball, Scheibe) über Kopf oder Last auf der Hüfte im Liegen (Glute Bridge/Hip Thrust mit Gewicht)",
+    "2": "Kurzhantel oder Kettlebell über Gesicht oder Kopf (Kurzhantel-Bankdrücken, Kurzhantel-Schulterdrücken, Kettlebell-Snatch)",
+    "3": "Langhantel/SZ-Stange über Gesicht oder Hals in Rückenlage oder Langhantel über Kopf (Langhantel-Bankdrücken, French Press, Langhantel-Schulterdrücken)"
+   },
+   "standard_hinweis": "Gewicht über Gesicht oder Kopf – nur mit Spotter oder Sicherung.",
+   "status": "neu",
+   "anker_ids": {
+    "1": [
+     "wall-balls",
+     "lh-hip-thrust"
+    ],
+    "2": [
+     "kh-bankdruecken",
+     "kh-schulterdruecken",
+     "kb-snatch"
+    ],
+    "3": [
+     "lh-bankdruecken",
+     "lh-schulterdruecken",
+     "sz-french-press"
+    ]
+   }
   }
  ],
  "referenzprofile": {

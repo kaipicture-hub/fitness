@@ -8716,7 +8716,8 @@
   "belastung": {
    "rueckenlage": 2,
    "boden-lagewechsel": 1,
-   "fuss-belastung": 1
+   "fuss-belastung": 1,
+   "gewicht-ueber-kopf": 1
   },
   "anpassungen": [],
   "wger_id": null,

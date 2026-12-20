@@ -997,7 +997,8 @@
    "wirbelsaeule-axial": 1,
    "wirbelsaeule-streckung": 1,
    "griff": 1,
-   "fuss-belastung": 2
+   "fuss-belastung": 2,
+   "gewicht-ueber-kopf": 2
   },
   "anpassungen": [
    {
@@ -1074,7 +1075,8 @@
    "wirbelsaeule-axial": 1,
    "wirbelsaeule-streckung": 1,
    "griff": 1,
-   "fuss-belastung": 2
+   "fuss-belastung": 2,
+   "gewicht-ueber-kopf": 2
   },
   "anpassungen": [],
   "wger_id": null,
@@ -1143,7 +1145,8 @@
    "wirbelsaeule-axial": 1,
    "wirbelsaeule-streckung": 1,
    "griff": 1,
-   "fuss-belastung": 2
+   "fuss-belastung": 2,
+   "gewicht-ueber-kopf": 2
   },
   "anpassungen": [],
   "wger_id": null,
@@ -1212,7 +1215,8 @@
    "wirbelsaeule-axial": 1,
    "wirbelsaeule-streckung": 1,
    "griff": 1,
-   "fuss-belastung": 2
+   "fuss-belastung": 2,
+   "gewicht-ueber-kopf": 3
   },
   "anpassungen": [],
   "wger_id": 1519,
@@ -1422,7 +1426,8 @@
    "ellbogen": 2,
    "schulter-ueberkopf": 2,
    "griff": 1,
-   "fuss-belastung": 1
+   "fuss-belastung": 1,
+   "gewicht-ueber-kopf": 2
   },
   "anpassungen": [],
   "wger_id": 245,
@@ -1494,7 +1499,8 @@
    "ellbogen": 3,
    "schulter-ueberkopf": 2,
    "griff": 1,
-   "fuss-belastung": 1
+   "fuss-belastung": 1,
+   "gewicht-ueber-kopf": 3
   },
   "anpassungen": [],
   "wger_id": 246,
@@ -1565,7 +1571,8 @@
    "ellbogen": 3,
    "schulter-ueberkopf": 2,
    "griff": 1,
-   "fuss-belastung": 1
+   "fuss-belastung": 1,
+   "gewicht-ueber-kopf": 3
   },
   "anpassungen": [],
   "wger_id": null,
@@ -1636,7 +1643,8 @@
    "ellbogen": 3,
    "schulter-ueberkopf": 1,
    "griff": 1,
-   "fuss-belastung": 1
+   "fuss-belastung": 1,
+   "gewicht-ueber-kopf": 2
   },
   "anpassungen": [],
   "wger_id": 1824,
@@ -1715,7 +1723,8 @@
    "pressatmung": 2,
    "griff": 1,
    "fuss-belastung": 1,
-   "bauchdruck": 1
+   "bauchdruck": 1,
+   "gewicht-ueber-kopf": 3
   },
   "anpassungen": [],
   "wger_id": null,
@@ -1866,7 +1875,8 @@
    "ellbogen": 2,
    "griff": 1,
    "fuss-belastung": 1,
-   "schulter-horizontal-adduktion": 1
+   "schulter-horizontal-adduktion": 1,
+   "gewicht-ueber-kopf": 2
   },
   "anpassungen": [],
   "wger_id": 1228,
@@ -1947,7 +1957,8 @@
    "griff": 1,
    "fuss-belastung": 1,
    "bauchdruck": 1,
-   "schulter-horizontal-adduktion": 1
+   "schulter-horizontal-adduktion": 1,
+   "gewicht-ueber-kopf": 3
   },
   "anpassungen": [],
   "wger_id": 76,

@@ -1927,6 +1927,7 @@
    "griff": 1,
    "fuss-belastung": 1,
    "schulter-horizontal-adduktion": 1,
+   "gewicht-ueber-kopf": 2,
    "intensitaet": 2
   },
   "belastung_geprueft": true,
@@ -2025,6 +2026,7 @@
    "griff": 1,
    "fuss-belastung": 1,
    "schulter-horizontal-adduktion": 1,
+   "gewicht-ueber-kopf": 2,
    "intensitaet": 2
   },
   "belastung_geprueft": true,
@@ -2195,6 +2197,7 @@
    "griff": 1,
    "fuss-belastung": 1,
    "schulter-horizontal-adduktion": 1,
+   "gewicht-ueber-kopf": 2,
    "intensitaet": 2
   },
   "belastung_geprueft": true,
@@ -2275,6 +2278,7 @@
    "fuss-belastung": 1,
    "boden-lagewechsel": 1,
    "schulter-horizontal-adduktion": 1,
+   "gewicht-ueber-kopf": 2,
    "intensitaet": 2
   },
   "belastung_geprueft": true,
@@ -2357,6 +2361,7 @@
    "griff": 1,
    "fuss-belastung": 1,
    "schulter-horizontal-adduktion": 1,
+   "gewicht-ueber-kopf": 2,
    "intensitaet": 2
   },
   "belastung_geprueft": true,
@@ -2438,6 +2443,7 @@
    "griff": 1,
    "fuss-belastung": 1,
    "schulter-horizontal-adduktion": 2,
+   "gewicht-ueber-kopf": 2,
    "intensitaet": 2
   },
   "belastung_geprueft": true,
@@ -2604,6 +2610,7 @@
    "fuss-belastung": 1,
    "boden-lagewechsel": 1,
    "schulter-horizontal-adduktion": 2,
+   "gewicht-ueber-kopf": 2,
    "intensitaet": 2
   },
   "belastung_geprueft": true,
@@ -2688,6 +2695,7 @@
    "wirbelsaeule-streckung": 1,
    "pressatmung": 1,
    "fuss-belastung": 1,
+   "gewicht-ueber-kopf": 2,
    "intensitaet": 2
   },
   "belastung_geprueft": true,
@@ -2778,6 +2786,7 @@
    "boden-lagewechsel": 1,
    "handgelenk-streckung": 1,
    "schulter-horizontal-adduktion": 1,
+   "gewicht-ueber-kopf": 2,
    "intensitaet": 2
   },
   "belastung_geprueft": true,
@@ -3025,6 +3034,7 @@
    "fuss-belastung": 1,
    "bauchdruck": 1,
    "schulter-horizontal-adduktion": 1,
+   "gewicht-ueber-kopf": 3,
    "intensitaet": 2
   },
   "belastung_geprueft": true,
@@ -3134,6 +3144,7 @@
    "fuss-belastung": 1,
    "bauchdruck": 1,
    "schulter-horizontal-adduktion": 1,
+   "gewicht-ueber-kopf": 3,
    "intensitaet": 2
   },
   "belastung_geprueft": true,
@@ -3223,6 +3234,7 @@
    "fuss-belastung": 1,
    "bauchdruck": 1,
    "schulter-horizontal-adduktion": 1,
+   "gewicht-ueber-kopf": 3,
    "intensitaet": 2
   },
   "belastung_geprueft": true,
@@ -3307,6 +3319,7 @@
    "fuss-belastung": 1,
    "bauchdruck": 1,
    "schulter-horizontal-adduktion": 1,
+   "gewicht-ueber-kopf": 3,
    "intensitaet": 2
   },
   "belastung_geprueft": true,
@@ -3391,6 +3404,7 @@
    "bauchdruck": 1,
    "boden-lagewechsel": 1,
    "schulter-horizontal-adduktion": 1,
+   "gewicht-ueber-kopf": 3,
    "intensitaet": 2
   },
   "belastung_geprueft": true,
@@ -11475,6 +11489,7 @@
    "wirbelsaeule-axial": 1,
    "wirbelsaeule-streckung": 1,
    "fuss-belastung": 1,
+   "gewicht-ueber-kopf": 2,
    "intensitaet": 2
   },
   "belastung_geprueft": true,
@@ -11567,6 +11582,7 @@
    "wirbelsaeule-streckung": 2,
    "balance-sturz": 1,
    "fuss-belastung": 2,
+   "gewicht-ueber-kopf": 2,
    "intensitaet": 2
   },
   "belastung_geprueft": true,
@@ -11669,6 +11685,7 @@
    "wirbelsaeule-streckung": 2,
    "balance-sturz": 1,
    "fuss-belastung": 2,
+   "gewicht-ueber-kopf": 2,
    "intensitaet": 2
   },
   "belastung_geprueft": true,
@@ -11764,6 +11781,7 @@
    "wirbelsaeule-streckung": 2,
    "balance-sturz": 1,
    "fuss-belastung": 2,
+   "gewicht-ueber-kopf": 2,
    "intensitaet": 2
   },
   "belastung_geprueft": true,
@@ -11860,6 +11878,7 @@
    "wirbelsaeule-streckung": 2,
    "balance-sturz": 1,
    "fuss-belastung": 2,
+   "gewicht-ueber-kopf": 2,
    "intensitaet": 2
   },
   "belastung_geprueft": true,
@@ -11955,6 +11974,7 @@
    "wirbelsaeule-streckung": 1,
    "balance-sturz": 2,
    "fuss-belastung": 2,
+   "gewicht-ueber-kopf": 2,
    "intensitaet": 2
   },
   "belastung_geprueft": true,
@@ -12044,6 +12064,7 @@
    "balance-sturz": 1,
    "bauchdruck": 2,
    "fuss-belastung": 3,
+   "gewicht-ueber-kopf": 3,
    "intensitaet": 2
   },
   "belastung_geprueft": true,
@@ -12150,6 +12171,7 @@
    "nacken": 1,
    "bauchdruck": 2,
    "fuss-belastung": 1,
+   "gewicht-ueber-kopf": 3,
    "intensitaet": 2
   },
   "belastung_geprueft": true,
@@ -12237,6 +12259,7 @@
    "bauchdruck": 2,
    "balance-sturz": 1,
    "boden-lagewechsel": 1,
+   "gewicht-ueber-kopf": 3,
    "intensitaet": 2
   },
   "belastung_geprueft": true,
@@ -12572,6 +12595,7 @@
    "bauchdruck": 1,
    "fuss-belastung": 2,
    "balance-sturz": 1,
+   "gewicht-ueber-kopf": 2,
    "intensitaet": 2
   },
   "belastung_geprueft": true,
@@ -12665,6 +12689,7 @@
    "fuss-belastung": 2,
    "balance-sturz": 1,
    "boden-lagewechsel": 1,
+   "gewicht-ueber-kopf": 2,
    "intensitaet": 2
   },
   "belastung_geprueft": true,
@@ -12765,6 +12790,7 @@
    "knie-last": 2,
    "stoss": 1,
    "sprunggelenk-streckung": 1,
+   "gewicht-ueber-kopf": 3,
    "intensitaet": 2
   },
   "belastung_geprueft": true,
@@ -12862,6 +12888,7 @@
    "knie-last": 1,
    "stoss": 1,
    "sprunggelenk-streckung": 1,
+   "gewicht-ueber-kopf": 2,
    "intensitaet": 2
   },
   "belastung_geprueft": true,
@@ -12950,6 +12977,7 @@
    "knie-last": 1,
    "stoss": 1,
    "sprunggelenk-streckung": 1,
+   "gewicht-ueber-kopf": 2,
    "intensitaet": 2
   },
   "belastung_geprueft": true,
@@ -14495,6 +14523,7 @@
    "wirbelsaeule-axial": 1,
    "griff": 1,
    "fuss-belastung": 2,
+   "gewicht-ueber-kopf": 1,
    "intensitaet": 2
   },
   "belastung_geprueft": true,
@@ -15682,6 +15711,7 @@
    "griff": 1,
    "nacken": 1,
    "fuss-belastung": 1,
+   "gewicht-ueber-kopf": 1,
    "intensitaet": 1
   },
   "belastung_geprueft": true,
@@ -16558,6 +16588,7 @@
    "griff": 1,
    "wirbelsaeule-axial": 1,
    "fuss-belastung": 2,
+   "gewicht-ueber-kopf": 1,
    "intensitaet": 1
   },
   "belastung_geprueft": true,
@@ -16796,6 +16827,7 @@
    "griff": 1,
    "wirbelsaeule-axial": 1,
    "fuss-belastung": 2,
+   "gewicht-ueber-kopf": 2,
    "intensitaet": 2
   },
   "belastung_geprueft": true,
@@ -17422,6 +17454,7 @@
    "rueckenlage": 2,
    "griff": 1,
    "fuss-belastung": 1,
+   "gewicht-ueber-kopf": 2,
    "intensitaet": 1
   },
   "belastung_geprueft": true,
@@ -20935,6 +20968,7 @@
    "wirbelsaeule-streckung": 1,
    "griff": 1,
    "fuss-belastung": 2,
+   "gewicht-ueber-kopf": 2,
    "intensitaet": 1
   },
   "belastung_geprueft": true,
@@ -21018,6 +21052,7 @@
    "wirbelsaeule-streckung": 1,
    "griff": 1,
    "fuss-belastung": 2,
+   "gewicht-ueber-kopf": 2,
    "intensitaet": 1
   },
   "belastung_geprueft": true,
@@ -21093,6 +21128,7 @@
    "wirbelsaeule-streckung": 1,
    "griff": 1,
    "fuss-belastung": 2,
+   "gewicht-ueber-kopf": 2,
    "intensitaet": 1
   },
   "belastung_geprueft": true,
@@ -21168,6 +21204,7 @@
    "wirbelsaeule-streckung": 1,
    "griff": 1,
    "fuss-belastung": 2,
+   "gewicht-ueber-kopf": 3,
    "intensitaet": 1
   },
   "belastung_geprueft": true,
@@ -21397,6 +21434,7 @@
    "schulter-ueberkopf": 2,
    "griff": 1,
    "fuss-belastung": 1,
+   "gewicht-ueber-kopf": 2,
    "intensitaet": 1
   },
   "belastung_geprueft": true,
@@ -21475,6 +21513,7 @@
    "schulter-ueberkopf": 2,
    "griff": 1,
    "fuss-belastung": 1,
+   "gewicht-ueber-kopf": 3,
    "intensitaet": 1
   },
   "belastung_geprueft": true,
@@ -21552,6 +21591,7 @@
    "schulter-ueberkopf": 2,
    "griff": 1,
    "fuss-belastung": 1,
+   "gewicht-ueber-kopf": 3,
    "intensitaet": 1
   },
   "belastung_geprueft": true,
@@ -21629,6 +21669,7 @@
    "schulter-ueberkopf": 1,
    "griff": 1,
    "fuss-belastung": 1,
+   "gewicht-ueber-kopf": 2,
    "intensitaet": 1
   },
   "belastung_geprueft": true,
@@ -21714,6 +21755,7 @@
    "griff": 1,
    "fuss-belastung": 1,
    "bauchdruck": 1,
+   "gewicht-ueber-kopf": 3,
    "intensitaet": 2
   },
   "belastung_geprueft": true,
@@ -21878,6 +21920,7 @@
    "griff": 1,
    "fuss-belastung": 1,
    "schulter-horizontal-adduktion": 1,
+   "gewicht-ueber-kopf": 2,
    "intensitaet": 2
   },
   "belastung_geprueft": true,
@@ -21965,6 +22008,7 @@
    "fuss-belastung": 1,
    "bauchdruck": 1,
    "schulter-horizontal-adduktion": 1,
+   "gewicht-ueber-kopf": 3,
    "intensitaet": 2
   },
   "belastung_geprueft": true,
@@ -25157,6 +25201,7 @@
    "boden-lagewechsel": 1,
    "pressatmung": 1,
    "griff": 1,
+   "gewicht-ueber-kopf": 2,
    "intensitaet": 1
   },
   "belastung_geprueft": true,
@@ -29537,6 +29582,7 @@
    "handgelenk-streckung": 1,
    "pressatmung": 1,
    "bauchdruck": 1,
+   "gewicht-ueber-kopf": 2,
    "intensitaet": 2
   },
   "belastung_geprueft": true,
@@ -39499,6 +39545,7 @@
    "rueckenlage": 2,
    "boden-lagewechsel": 1,
    "fuss-belastung": 1,
+   "gewicht-ueber-kopf": 1,
    "intensitaet": 1
   },
   "belastung_geprueft": true,
@@ -40991,6 +41038,7 @@
    "pressatmung": 1,
    "rueckenlage": 2,
    "wirbelsaeule-streckung": 1,
+   "gewicht-ueber-kopf": 1,
    "intensitaet": 2
   },
   "belastung_geprueft": true,
@@ -41071,6 +41119,7 @@
    "pressatmung": 2,
    "rueckenlage": 3,
    "wirbelsaeule-streckung": 2,
+   "gewicht-ueber-kopf": 1,
    "intensitaet": 2
   },
   "belastung_geprueft": true,
@@ -41479,6 +41528,7 @@
    "pressatmung": 2,
    "rueckenlage": 3,
    "wirbelsaeule-streckung": 2,
+   "gewicht-ueber-kopf": 1,
    "intensitaet": 2
   },
   "belastung_geprueft": true,
@@ -41562,6 +41612,7 @@
    "pressatmung": 1,
    "rueckenlage": 2,
    "wirbelsaeule-streckung": 1,
+   "gewicht-ueber-kopf": 1,
    "intensitaet": 2
   },
   "belastung_geprueft": true,
@@ -42930,6 +42981,7 @@
    "wirbelsaeule-axial": 2,
    "wirbelsaeule-beugung": 1,
    "wirbelsaeule-streckung": 1,
+   "gewicht-ueber-kopf": 2,
    "intensitaet": 3
   },
   "belastung_geprueft": true,
@@ -46777,6 +46829,7 @@
    "zehen-streckung": 2,
    "bauchlage": 1,
    "knie-last": 2,
+   "gewicht-ueber-kopf": 2,
    "intensitaet": 3
   },
   "belastung_geprueft": true,
@@ -46873,6 +46926,7 @@
    "zehen-streckung": 2,
    "bauchlage": 1,
    "knie-last": 2,
+   "gewicht-ueber-kopf": 2,
    "intensitaet": 3
   },
   "belastung_geprueft": true,
@@ -47761,6 +47815,7 @@
    "sprunggelenk-beugung": 1,
    "stoss": 1,
    "knie-last": 1,
+   "gewicht-ueber-kopf": 2,
    "intensitaet": 2
   },
   "belastung_geprueft": true,
@@ -47860,6 +47915,7 @@
    "fuss-belastung": 3,
    "pressatmung": 1,
    "bauchdruck": 1,
+   "gewicht-ueber-kopf": 2,
    "intensitaet": 2
   },
   "belastung_geprueft": true,
@@ -48040,6 +48096,7 @@
    "balance-sturz": 1,
    "schulter-ueberkopf": 3,
    "wirbelsaeule-streckung": 1,
+   "gewicht-ueber-kopf": 2,
    "intensitaet": 2
   },
   "belastung_geprueft": true,
@@ -48216,6 +48273,7 @@
    "knie-beugung-tief": 1,
    "schulter-ueberkopf": 3,
    "wirbelsaeule-streckung": 1,
+   "gewicht-ueber-kopf": 2,
    "intensitaet": 2
   },
   "belastung_geprueft": true,
@@ -48482,6 +48540,7 @@
    "fuss-belastung": 3,
    "balance-sturz": 1,
    "bauchdruck": 1,
+   "gewicht-ueber-kopf": 2,
    "intensitaet": 3
   },
   "belastung_geprueft": true,
@@ -48570,6 +48629,7 @@
    "fuss-belastung": 3,
    "balance-sturz": 1,
    "bauchdruck": 1,
+   "gewicht-ueber-kopf": 2,
    "intensitaet": 3
   },
   "belastung_geprueft": true,
@@ -48671,6 +48731,7 @@
    "bauchdruck": 2,
    "knie-last": 2,
    "stoss": 1,
+   "gewicht-ueber-kopf": 3,
    "intensitaet": 3
   },
   "belastung_geprueft": true,
@@ -48845,6 +48906,7 @@
    "bauchdruck": 2,
    "balance-sturz": 1,
    "fuss-belastung": 3,
+   "gewicht-ueber-kopf": 2,
    "intensitaet": 3
   },
   "belastung_geprueft": true,
@@ -48943,6 +49005,7 @@
    "bauchdruck": 2,
    "balance-sturz": 1,
    "fuss-belastung": 3,
+   "gewicht-ueber-kopf": 2,
    "intensitaet": 3
   },
   "belastung_geprueft": true,
@@ -49037,6 +49100,7 @@
    "bauchdruck": 2,
    "balance-sturz": 1,
    "fuss-belastung": 3,
+   "gewicht-ueber-kopf": 3,
    "intensitaet": 3
   },
   "belastung_geprueft": true,
@@ -49128,6 +49192,7 @@
    "bauchdruck": 2,
    "balance-sturz": 1,
    "fuss-belastung": 3,
+   "gewicht-ueber-kopf": 2,
    "intensitaet": 3
   },
   "belastung_geprueft": true,
@@ -49226,6 +49291,7 @@
    "bauchdruck": 1,
    "balance-sturz": 1,
    "fuss-belastung": 3,
+   "gewicht-ueber-kopf": 1,
    "intensitaet": 3
   },
   "belastung_geprueft": true,
@@ -49315,6 +49381,7 @@
    "bauchdruck": 2,
    "balance-sturz": 1,
    "fuss-belastung": 3,
+   "gewicht-ueber-kopf": 1,
    "intensitaet": 3
   },
   "belastung_geprueft": true,

@@ -72,7 +72,8 @@
    "bauchdruck": 1,
    "wirbelsaeule-axial": 1,
    "wirbelsaeule-streckung": 1,
-   "fuss-belastung": 1
+   "fuss-belastung": 1,
+   "gewicht-ueber-kopf": 2
   },
   "anpassungen": [
    {
@@ -158,7 +159,8 @@
    "wirbelsaeule-axial": 2,
    "wirbelsaeule-streckung": 2,
    "balance-sturz": 1,
-   "fuss-belastung": 2
+   "fuss-belastung": 2,
+   "gewicht-ueber-kopf": 2
   },
   "anpassungen": [
    {
@@ -254,7 +256,8 @@
    "wirbelsaeule-axial": 2,
    "wirbelsaeule-streckung": 2,
    "balance-sturz": 1,
-   "fuss-belastung": 2
+   "fuss-belastung": 2,
+   "gewicht-ueber-kopf": 2
   },
   "anpassungen": [
    {
@@ -343,7 +346,8 @@
    "wirbelsaeule-axial": 2,
    "wirbelsaeule-streckung": 2,
    "balance-sturz": 1,
-   "fuss-belastung": 2
+   "fuss-belastung": 2,
+   "gewicht-ueber-kopf": 2
   },
   "anpassungen": [
    {
@@ -433,7 +437,8 @@
    "wirbelsaeule-axial": 2,
    "wirbelsaeule-streckung": 2,
    "balance-sturz": 1,
-   "fuss-belastung": 2
+   "fuss-belastung": 2,
+   "gewicht-ueber-kopf": 2
   },
   "anpassungen": [
    {
@@ -522,7 +527,8 @@
    "wirbelsaeule-axial": 1,
    "wirbelsaeule-streckung": 1,
    "balance-sturz": 2,
-   "fuss-belastung": 2
+   "fuss-belastung": 2,
+   "gewicht-ueber-kopf": 2
   },
   "anpassungen": [],
   "wger_id": null,
@@ -605,7 +611,8 @@
    "nacken": 1,
    "balance-sturz": 1,
    "bauchdruck": 2,
-   "fuss-belastung": 3
+   "fuss-belastung": 3,
+   "gewicht-ueber-kopf": 3
   },
   "anpassungen": [
    {
@@ -705,7 +712,8 @@
    "ellbogen": 1,
    "nacken": 1,
    "bauchdruck": 2,
-   "fuss-belastung": 1
+   "fuss-belastung": 1,
+   "gewicht-ueber-kopf": 3
   },
   "anpassungen": [],
   "wger_id": null,
@@ -786,7 +794,8 @@
    "nacken": 1,
    "bauchdruck": 2,
    "balance-sturz": 1,
-   "boden-lagewechsel": 1
+   "boden-lagewechsel": 1,
+   "gewicht-ueber-kopf": 3
   },
   "anpassungen": [],
   "wger_id": null,
@@ -1099,7 +1108,8 @@
    "pressatmung": 1,
    "bauchdruck": 1,
    "fuss-belastung": 2,
-   "balance-sturz": 1
+   "balance-sturz": 1,
+   "gewicht-ueber-kopf": 2
   },
   "anpassungen": [],
   "wger_id": 346,
@@ -1187,7 +1197,8 @@
    "sprunggelenk-beugung": 1,
    "fuss-belastung": 2,
    "balance-sturz": 1,
-   "boden-lagewechsel": 1
+   "boden-lagewechsel": 1,
+   "gewicht-ueber-kopf": 2
   },
   "anpassungen": [
    {
@@ -1281,7 +1292,8 @@
    "fuss-belastung": 3,
    "knie-last": 2,
    "stoss": 1,
-   "sprunggelenk-streckung": 1
+   "sprunggelenk-streckung": 1,
+   "gewicht-ueber-kopf": 3
   },
   "anpassungen": [
    {
@@ -1372,7 +1384,8 @@
    "fuss-belastung": 3,
    "knie-last": 1,
    "stoss": 1,
-   "sprunggelenk-streckung": 1
+   "sprunggelenk-streckung": 1,
+   "gewicht-ueber-kopf": 2
   },
   "anpassungen": [],
   "wger_id": null,
@@ -1454,7 +1467,8 @@
    "fuss-belastung": 3,
    "knie-last": 1,
    "stoss": 1,
-   "sprunggelenk-streckung": 1
+   "sprunggelenk-streckung": 1,
+   "gewicht-ueber-kopf": 2
   },
   "anpassungen": [],
   "wger_id": null,
@@ -2880,7 +2894,8 @@
    "schulter-ueberkopf": 3,
    "wirbelsaeule-axial": 1,
    "griff": 1,
-   "fuss-belastung": 2
+   "fuss-belastung": 2,
+   "gewicht-ueber-kopf": 1
   },
   "anpassungen": [],
   "wger_id": null,
@@ -3973,7 +3988,8 @@
    "bauchlage": 3,
    "griff": 1,
    "nacken": 1,
-   "fuss-belastung": 1
+   "fuss-belastung": 1,
+   "gewicht-ueber-kopf": 1
   },
   "anpassungen": [],
   "wger_id": 1879,
@@ -4779,7 +4795,8 @@
    "schulter-endstellung": 2,
    "griff": 1,
    "wirbelsaeule-axial": 1,
-   "fuss-belastung": 2
+   "fuss-belastung": 2,
+   "gewicht-ueber-kopf": 1
   },
   "anpassungen": [],
   "wger_id": null,
@@ -4998,7 +5015,8 @@
    "nacken": 1,
    "griff": 1,
    "wirbelsaeule-axial": 1,
-   "fuss-belastung": 2
+   "fuss-belastung": 2,
+   "gewicht-ueber-kopf": 2
   },
   "anpassungen": [],
   "wger_id": null,
@@ -5573,7 +5591,8 @@
   "belastung": {
    "rueckenlage": 2,
    "griff": 1,
-   "fuss-belastung": 1
+   "fuss-belastung": 1,
+   "gewicht-ueber-kopf": 2
   },
   "anpassungen": [],
   "wger_id": null,
