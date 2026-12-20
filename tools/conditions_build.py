@@ -12,10 +12,10 @@ DATA = os.path.join(ROOT, "data")
 sys.path.insert(0, HERE)
 
 from conditions_engine import norm  # noqa: E402
-from conditions_src import basis, knie, huefte, fuss, ruecken, schulter, arm, herz, sonst  # noqa: E402
+from conditions_src import basis, knie, huefte, fuss, ruecken, schulter, arm, herz, sonst, systemisch  # noqa: E402
 
 SCHEMA_VERSION = "1.3"
-ALLE_MODULE = [knie.KNIE, huefte.HUEFTE, fuss.FUSS, ruecken.RUECKEN, schulter.SCHULTER, arm.ARM, herz.HERZ, sonst.SONST]
+ALLE_MODULE = [knie.KNIE, huefte.HUEFTE, fuss.FUSS, ruecken.RUECKEN, schulter.SCHULTER, arm.ARM, herz.HERZ, sonst.SONST, systemisch.SYSTEMISCH]
 
 GENERISCH = {"knie": "knie-sonstiges", "huefte": "huefte-sonstiges", "sprunggelenk": "fuss-sonstiges", "fuss": "fuss-sonstiges", "wirbelsaeule": "rueckenschmerzen-unspezifisch",
              "nacken": "bandscheibenvorfall-hws", "schulter": "schulter-sonstiges", "ellbogen": "tennis-golferarm", "handgelenk": "handgelenk", "hand": "handgelenk",

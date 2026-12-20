@@ -428,6 +428,8 @@ def ersatz(out, B, z):
             bev = voll["treffer"][min(len(voll["treffer"]) - 1, 1 + i % 5)]["id"]
         else:
             bev = ids[(i * 131 + 17) % len(ids)]
+        if i == ERSATZ_BEVORZUGT - 1:
+            bev = f["uebung"]       # Grund „gleiche-uebung“ bleibt unabhängig von der Beschwerdenzahl im Golden vertreten
         hotel = (i % 9 == 4)
         ueberschreibe = None   # synthetische Status-Überschreibungen (None = Eintrag entfernen -> „unbewertet“)
         if i % 11 == 3:

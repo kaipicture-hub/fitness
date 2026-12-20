@@ -247,6 +247,65 @@ t("Kniescheibe springt raus", ["patellofemoral-schmerz"])
 
 
 # Bewertung je Seite: (Beschreibung, aktiv [(id, antworten, seite)], Übung, {links: Status, rechts: Status} oder {"status": ...})
+# --- Neue Beschwerden (Diabetes, Rheuma, Migräne, Epilepsie, Thrombose/Krampfadern, Skoliose, Bechterew, Long Covid, Fibromyalgie) ---------
+ALLE_NEU = ["diabetes", "rheuma", "migraene", "epilepsie", "thrombose-venen", "skoliose", "morbus-bechterew", "long-covid", "fibromyalgie"]
+
+
+def neu(cid, formulierungen, **kw):
+    """Je Formulierung: Pflicht-Treffer cid; die anderen acht neuen Beschwerden dürfen nicht miterkannt werden (keine Fehlzuordnung)."""
+    for f in formulierungen:
+        t(f, [cid], [x for x in ALLE_NEU if x != cid], **kw)
+
+
+neu("diabetes", ["Diabetes", "Diabetes Typ 2", "ich habe Typ 1 Diabetes", "Zucker", "bin zuckerkrank", "ich hab Zucker", "diabetis", "Diabetis typ2", "ich spritze Insulin", "Blutzucker schwankt stark", "Unterzucker beim Sport", "Diabetiker"])
+t("Diabetes Typ 1", ["diabetes"], vor={"typ": "typ1"})
+t("Typ 2 Diabetes, nehme Metformin", ["diabetes"], vor={"typ": "typ2"})
+t("ich spritze Insulin", ["diabetes"], vor={"unterzucker": "ja"})
+neu("rheuma", ["Rheuma", "rheumatoide Arthritis", "rheumatoide arthrits", "Rheumaschub", "ich hab Rheuma", "chronische Polyarthritis", "Psoriasis Arthritis", "rheuma schub gerade", "reuma"])
+t("Rheuma, ich bin im Schub", ["rheuma"], vor={"schub": "ja"})
+t("Rheuma, nehme Methotrexat", ["rheuma"], vor={"medikamente": "ja"})
+neu("migraene", ["Migräne", "Migraene", "migrene", "Migräne mit Aura", "Migräneattacke", "ich hab Migräne", "Kopfschmerzen beim Training", "Belastungskopfschmerz", "Migräne, nehme Propranolol"])
+neu("epilepsie", ["Epilepsie", "epilepsi", "Epileptiker", "Krampfanfall", "ich hatte einen Krampfanfall", "Anfallsleiden", "ich nehme Antiepileptika", "epilepsie seit der Kindheit", "epelepsie"])
+t("Epilepsie, seit 3 Jahren anfallsfrei", ["epilepsie"], vor={"anfall": "ueber-1j"})
+neu("thrombose-venen", ["Thrombose", "Krampfadern", "krampfadren", "Krampfader am Bein", "Beinvenenthrombose", "thrombosse", "Varikose", "hatte eine Thrombose", "ich nehme Blutverdünner", "Lungenembolie", "Besenreiser und Venenschwäche"])
+t("hatte vor 2 Monaten eine Thrombose", ["thrombose-venen"], vor={"zustand": "nach", "zeit": "unter-3m"})
+t("Krampfadern", ["thrombose-venen"], vor={"zustand": "krampfadern"})
+t("Krampfadern", [], ["knie-sonstiges", "huefte-sonstiges", "fuss-sonstiges", "rueckenschmerzen-unspezifisch"])
+neu("skoliose", ["Skoliose", "skolliose", "Skoliose LWS", "Wirbelsäulenverkrümmung", "ich hab einen schiefen Rücken", "S-Skoliose", "Skoliose Korsett", "skoliose rechts", "Rippenbuckel"])
+t("Skoliose, Wirbelsäule versteift worden", ["skoliose"], vor={"versorgung": "op"})
+neu("morbus-bechterew", ["Morbus Bechterew", "Bechterew", "bechtrew", "morbus bechterev", "Spondylitis ankylosans", "axiale Spondyloarthritis", "HLA-B27 positiv", "ich hab Bechterew"])
+t("Bechterew im Schub", ["morbus-bechterew"], vor={"schub": "ja"})
+neu("long-covid", ["Long Covid", "longcovid", "post-covid", "Post Covid Syndrom", "nach Corona erschöpft", "PEM", "ME CFS", "Belastungsintoleranz", "ich hab long covid", "long cvid"])
+neu("fibromyalgie", ["Fibromyalgie", "fibromyalgi", "fibromyalgia", "Fibro", "ich hab Schmerzen am ganzen Körper", "Ganzkörperschmerzen", "Weichteilrheuma", "fibromyalgie schub"])
+# Abgrenzung: bestehende Beschwerden bleiben bestehen, neue werden nicht fälschlich erkannt
+t("Arthrose", [], ALLE_NEU)
+t("Kniearthrose", ["knie-arthrose"], ALLE_NEU)
+t("Hüftarthrose", ["huefte-arthrose"], ALLE_NEU)
+t("Arthrose und Rheuma", ["rheuma"], ["diabetes", "morbus-bechterew", "fibromyalgie"])
+t("Wadenkrampf", [], ALLE_NEU)
+t("Krampf in der Wade", [], ALLE_NEU)
+t("Muskelkrampf", [], ALLE_NEU)
+t("ohne Zucker", [], ALLE_NEU)
+t("kein Zucker", [], ALLE_NEU)
+t("kein Diabetes", [], ALLE_NEU)
+t("keine Migräne", [], ALLE_NEU)
+t("kein Rheuma", [], ALLE_NEU)
+t("keine Thrombose", [], ALLE_NEU)
+t("Kopfschmerzen", [], ["migraene"] )
+t("Schmerzen im Rücken", ["rueckenschmerzen-unspezifisch"], ALLE_NEU)
+t("Bandscheibenvorfall L5", ["bandscheibenvorfall-lws"], ALLE_NEU)
+t("Osteoporose", ["osteoporose"], ALLE_NEU)
+t("Asthma", ["asthma"], ALLE_NEU)
+t("Herzrasen", ["herz-kreislauf-sonstiges"], ALLE_NEU)
+t("Bluthochdruck", ["bluthochdruck"], ALLE_NEU)
+t("Marcumar", ["herz-kreislauf-sonstiges"])
+t("Schwindel", ["schwindel-gleichgewicht"], ALLE_NEU)
+t("Übergewicht", ["uebergewicht"], ALLE_NEU)
+t("Schwangerschaft", ["schwangerschaft"], ALLE_NEU)
+t("Sehnenscheidenentzündung", ["handgelenk"], ALLE_NEU)
+t("Diabetes und Bluthochdruck", ["diabetes", "bluthochdruck"], ["rheuma", "migraene"])
+t("Epilepsie, Migräne und Skoliose", ["epilepsie", "migraene", "skoliose"], ["diabetes", "rheuma"])
+
 B = [
     ("Sprunggelenk rechts: Einbeinstand rechts gesperrt, links frei", [("sprunggelenk-fraktur", {"zeit": "ueber-1j", "belastung": "voll", "beugung": "etwas", "zehenstand": "beidbeinig", "stabil": "wackelig", "schmerz": "nein"}, "rechts")],
      "wadenheben-einbeinig", {"rechts": "ausblenden", "links": "ok", "status": "ok"}),

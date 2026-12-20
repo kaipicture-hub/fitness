@@ -982,5 +982,313 @@
    "anstrengung": "oft",
    "spray": "keins"
   }
+ },
+ "diabetes": {
+  "typisch": {
+   "typ": "typ2",
+   "unterzucker": "nein",
+   "einstellung": "gut",
+   "augen-nieren": "nein",
+   "fuesse": "nein"
+  },
+  "mild": {
+   "typ": "typ2",
+   "unterzucker": "nein",
+   "einstellung": "gut",
+   "augen-nieren": "nein",
+   "fuesse": "nein"
+  },
+  "typ1": {
+   "typ": "typ1",
+   "einstellung": "gut",
+   "augen-nieren": "nein",
+   "fuesse": "nein"
+  },
+  "mittel": {
+   "typ": "typ2",
+   "unterzucker": "ja",
+   "einstellung": "schwankend",
+   "augen-nieren": "ja",
+   "fuesse": "nerven"
+  },
+  "fuss-wunde": {
+   "typ": "typ2",
+   "unterzucker": "nein",
+   "einstellung": "gut",
+   "augen-nieren": "nein",
+   "fuesse": "wunde"
+  },
+  "streng": {
+   "typ": "typ1",
+   "einstellung": "schlecht",
+   "augen-nieren": "ja",
+   "fuesse": "nerven"
+  }
+ },
+ "rheuma": {
+  "typisch": {
+   "schub": "nein",
+   "gelenke": "kleine",
+   "hws": "nein",
+   "medikamente": "ja"
+  },
+  "mild": {
+   "schub": "nein",
+   "gelenke": "grosse",
+   "hws": "nein",
+   "medikamente": "nein"
+  },
+  "mittel": {
+   "schub": "unklar",
+   "gelenke": "viele",
+   "hws": "nein",
+   "medikamente": "ja"
+  },
+  "schub": {
+   "schub": "ja",
+   "gelenke": "kleine",
+   "hws": "nein",
+   "medikamente": "ja"
+  },
+  "streng": {
+   "schub": "ja",
+   "gelenke": "viele",
+   "hws": "ja",
+   "medikamente": "ja"
+  }
+ },
+ "migraene": {
+  "typisch": {
+   "akut": "nein",
+   "haeufigkeit": "monatlich",
+   "ausloeser": "nein",
+   "aura": "nein",
+   "betablocker": "nein"
+  },
+  "mild": {
+   "akut": "nein",
+   "haeufigkeit": "selten",
+   "ausloeser": "nein",
+   "aura": "nein",
+   "betablocker": "nein"
+  },
+  "mittel": {
+   "akut": "nein",
+   "haeufigkeit": "haeufig",
+   "ausloeser": "manchmal",
+   "aura": "ja",
+   "betablocker": "ja"
+  },
+  "attacke": {
+   "akut": "ja",
+   "haeufigkeit": "monatlich",
+   "ausloeser": "manchmal",
+   "aura": "nein",
+   "betablocker": "nein"
+  },
+  "streng": {
+   "akut": "ja",
+   "haeufigkeit": "haeufig",
+   "ausloeser": "oft",
+   "aura": "ja",
+   "betablocker": "ja"
+  }
+ },
+ "epilepsie": {
+  "typisch": {
+   "anfall": "ueber-1j",
+   "art": "ohne",
+   "begleitung": "begleitet",
+   "vorwarnung": "nein"
+  },
+  "mild": {
+   "anfall": "ueber-1j",
+   "art": "ohne",
+   "begleitung": "begleitet",
+   "vorwarnung": "ja"
+  },
+  "sturz-begleitet": {
+   "anfall": "ueber-1j",
+   "art": "sturz",
+   "begleitung": "begleitet",
+   "vorwarnung": "nein"
+  },
+  "allein": {
+   "anfall": "ueber-1j",
+   "art": "sturz",
+   "begleitung": "allein",
+   "vorwarnung": "nein"
+  },
+  "mittel": {
+   "anfall": "3-12m",
+   "art": "sturz",
+   "begleitung": "begleitet",
+   "vorwarnung": "nein"
+  },
+  "streng": {
+   "anfall": "unter-3m",
+   "art": "sturz",
+   "begleitung": "allein",
+   "vorwarnung": "nein"
+  }
+ },
+ "thrombose-venen": {
+  "typisch": {
+   "zustand": "krampfadern",
+   "blutverduenner": "nein"
+  },
+  "mild": {
+   "zustand": "krampfadern",
+   "blutverduenner": "nein"
+  },
+  "nach-lange": {
+   "zustand": "nach",
+   "zeit": "ueber-6m",
+   "freigabe": "ja",
+   "blutverduenner": "ja"
+  },
+  "mittel": {
+   "zustand": "nach",
+   "zeit": "3-6m",
+   "freigabe": "ja",
+   "blutverduenner": "ja"
+  },
+  "nach-frisch": {
+   "zustand": "nach",
+   "zeit": "unter-3m",
+   "freigabe": "ja",
+   "blutverduenner": "ja"
+  },
+  "streng": {
+   "zustand": "akut",
+   "blutverduenner": "ja"
+  }
+ },
+ "skoliose": {
+  "typisch": {
+   "kurve": "lws",
+   "ausmass": "leicht",
+   "versorgung": "nein",
+   "schmerz": "nein"
+  },
+  "mild": {
+   "kurve": "bws",
+   "ausmass": "leicht",
+   "versorgung": "nein",
+   "schmerz": "nein"
+  },
+  "mittel": {
+   "kurve": "s",
+   "ausmass": "mittel",
+   "versorgung": "korsett",
+   "schmerz": "belastung"
+  },
+  "op-lange": {
+   "kurve": "s",
+   "ausmass": "stark",
+   "versorgung": "op",
+   "op-zeit": "ueber-1j",
+   "schmerz": "nein"
+  },
+  "op-frisch": {
+   "kurve": "s",
+   "ausmass": "stark",
+   "versorgung": "op",
+   "op-zeit": "unter-6m",
+   "schmerz": "nein"
+  },
+  "streng": {
+   "kurve": "s",
+   "ausmass": "stark",
+   "versorgung": "op",
+   "op-zeit": "unter-6m",
+   "schmerz": "oft"
+  }
+ },
+ "morbus-bechterew": {
+  "typisch": {
+   "schub": "nein",
+   "versteifung": "gering",
+   "hueften": "nein"
+  },
+  "mild": {
+   "schub": "nein",
+   "versteifung": "gering",
+   "hueften": "nein"
+  },
+  "mittel": {
+   "schub": "nein",
+   "versteifung": "maessig",
+   "hueften": "ja"
+  },
+  "schub": {
+   "schub": "ja",
+   "versteifung": "maessig",
+   "hueften": "nein"
+  },
+  "streng": {
+   "schub": "ja",
+   "versteifung": "stark",
+   "hueften": "ja"
+  }
+ },
+ "long-covid": {
+  "typisch": {
+   "pem": "nein",
+   "alltag": "gut",
+   "herz": "nein",
+   "kreislauf": "nein"
+  },
+  "mild": {
+   "pem": "nein",
+   "alltag": "gut",
+   "herz": "abgeklaert",
+   "kreislauf": "nein"
+  },
+  "mittel": {
+   "pem": "manchmal",
+   "alltag": "eingeschraenkt",
+   "herz": "abgeklaert",
+   "kreislauf": "ja"
+  },
+  "pem": {
+   "pem": "oft",
+   "alltag": "eingeschraenkt",
+   "herz": "nein",
+   "kreislauf": "nein"
+  },
+  "streng": {
+   "pem": "oft",
+   "alltag": "stark",
+   "herz": "offen",
+   "kreislauf": "ja"
+  }
+ },
+ "fibromyalgie": {
+  "typisch": {
+   "schub": "nein",
+   "belastung": "nein",
+   "schlaf": "gut"
+  },
+  "mild": {
+   "schub": "nein",
+   "belastung": "nein",
+   "schlaf": "gut"
+  },
+  "mittel": {
+   "schub": "nein",
+   "belastung": "manchmal",
+   "schlaf": "schlecht"
+  },
+  "schub": {
+   "schub": "ja",
+   "belastung": "manchmal",
+   "schlaf": "schlecht"
+  },
+  "streng": {
+   "schub": "ja",
+   "belastung": "oft",
+   "schlaf": "schlecht"
+  }
  }
 }

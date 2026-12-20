@@ -633,7 +633,8 @@
     "zuruecken",
     "abdruecken",
     "ausdruecken",
-    "herzkrankh"
+    "herzkrankh",
+    "weichteilrheuma"
    ]
   }
  },
@@ -20669,6 +20670,4661 @@
     },
     {
      "eingabe": "Rückenschmerzen",
+     "erwartet": false
+    }
+   ]
+  },
+  {
+   "id": "diabetes",
+   "name": "Diabetes (Typ 1 oder Typ 2)",
+   "name_kurz": "Diabetes",
+   "kategorie": "erkrankung",
+   "region": [
+    "allgemein"
+   ],
+   "seitenbezogen": false,
+   "erkennung": {
+    "phrasen": [
+     "diabetes",
+     "diabetes mellitus",
+     "diabetes typ 1",
+     "diabetes typ 2",
+     "diabetes typ i",
+     "diabetes typ ii",
+     "typ 1 diabetes",
+     "typ 2 diabetes",
+     "typ 1 diabetiker",
+     "typ 2 diabetiker",
+     "diabetiker",
+     "diabetikerin",
+     "zucker",
+     "zuckerkrank",
+     "zuckerkrankheit",
+     "zucker krank",
+     "zuckerkranker",
+     "zuckerkranke",
+     "blutzucker erhoeht",
+     "hoher blutzucker",
+     "blutzucker zu hoch",
+     "blutzuckerprobleme",
+     "blutzucker schwankt",
+     "blutzuckerschwankungen",
+     "insulinpflichtig",
+     "insulinpumpe",
+     "insulin spritzen",
+     "spritze insulin",
+     "altersdiabetes",
+     "alterszucker",
+     "jugenddiabetes",
+     "gestationsdiabetes",
+     "schwangerschaftsdiabetes",
+     "praediabetes",
+     "insulinresistenz",
+     "unterzucker",
+     "unterzuckerung",
+     "unterzuckert",
+     "hypoglykaemie",
+     "hyperglykaemie",
+     "hba1c",
+     "langzeitzucker",
+     "dm1",
+     "dm2",
+     "metformin",
+     "freestyle libre",
+     "blutzuckermessgeraet",
+     "glukosesensor"
+    ],
+    "umgangssprache": [
+     "ich hab zucker",
+     "hab zucker",
+     "habe zucker",
+     "ich bin zuckerkrank",
+     "ich bin diabetiker",
+     "meine zuckerwerte sind hoch",
+     "zucker ist zu hoch",
+     "blutzucker spinnt",
+     "blutzucker schwankt stark",
+     "ich spritze insulin",
+     "ich muss insulin spritzen",
+     "bin unterzuckert",
+     "unterzucker beim sport",
+     "ich nehme metformin",
+     "zuckerwerte schlecht",
+     "hab es mit dem zucker"
+    ],
+    "nicht_verwechseln_mit": [
+     "uebergewicht",
+     "bluthochdruck"
+    ]
+   },
+   "rueckfragen": [
+    {
+     "id": "typ",
+     "frage": "Welche Form von Diabetes hast du?",
+     "typ": "einfach",
+     "optionen": [
+      {
+       "id": "typ2",
+       "text": "Typ 2"
+      },
+      {
+       "id": "typ1",
+       "text": "Typ 1"
+      },
+      {
+       "id": "unklar",
+       "text": "Weiß ich nicht / andere Form",
+       "unklar": true
+      }
+     ],
+     "standard": "unklar",
+     "hilfe": "Typ 1 (meist Insulin von Anfang an) und Typ 2 werden unterschiedlich behandelt. Bei Typ 1 gilt zusätzlich: kein Intervallfasten in der App.",
+     "antwort_aus_text": [
+      {
+       "muster": "typ ?(1|eins|i)\\b|insulinpflichtig|jugenddiabetes|juveniler? diabetes|\\bdm ?1\\b",
+       "option": "typ1"
+      },
+      {
+       "muster": "typ ?(2|zwei|ii)\\b|altersdiabetes|alterszucker|\\bdm ?2\\b|metformin",
+       "option": "typ2"
+      }
+     ]
+    },
+    {
+     "id": "unterzucker",
+     "frage": "Nimmst du Insulin oder Tabletten, die Unterzucker auslösen können?",
+     "typ": "einfach",
+     "optionen": [
+      {
+       "id": "nein",
+       "text": "Nein (z. B. nur Ernährung, Metformin, SGLT2-Hemmer, GLP-1-Spritze)"
+      },
+      {
+       "id": "ja",
+       "text": "Ja"
+      },
+      {
+       "id": "unklar",
+       "text": "Weiß ich nicht",
+       "unklar": true
+      }
+     ],
+     "standard": "unklar",
+     "hilfe": "Gemeint sind Insulin, Sulfonylharnstoffe (z. B. Glibenclamid, Glimepirid) und Glinide. Sie können beim Sport den Zucker zu stark senken. Metformin allein tut das normalerweise nicht.",
+     "zeige_wenn": {
+      "typ": [
+       "typ2",
+       "unklar"
+      ]
+     },
+     "antwort_aus_text": [
+      {
+       "muster": "insulin|glibenclamid|glimepirid|gliclazid|glinid|repaglinid|nateglinid|sulfonylharnstoff",
+       "option": "ja"
+      }
+     ]
+    },
+    {
+     "id": "einstellung",
+     "frage": "Wie gut ist dein Zucker eingestellt (Langzeitwert, Ärztin)?",
+     "typ": "einfach",
+     "optionen": [
+      {
+       "id": "gut",
+       "text": "Gut, stabile Werte"
+      },
+      {
+       "id": "schwankend",
+       "text": "Schwankt oft"
+      },
+      {
+       "id": "schlecht",
+       "text": "Schlecht (oft sehr hoch oder oft Unterzucker)"
+      },
+      {
+       "id": "unklar",
+       "text": "Weiß ich nicht",
+       "unklar": true
+      }
+     ],
+     "standard": "unklar",
+     "antwort_aus_text": [
+      {
+       "muster": "(?<!nicht )(?<!schlecht )gut eingestellt|stabile werte",
+       "option": "gut"
+      },
+      {
+       "muster": "schwankt|schwankungen",
+       "option": "schwankend"
+      },
+      {
+       "muster": "schlecht eingestellt|nicht gut eingestellt|entgleist",
+       "option": "schlecht"
+      }
+     ]
+    },
+    {
+     "id": "augen-nieren",
+     "frage": "Wurden Augenschäden (Netzhaut) oder Nierenschäden durch Diabetes festgestellt?",
+     "typ": "einfach",
+     "optionen": [
+      {
+       "id": "nein",
+       "text": "Nein"
+      },
+      {
+       "id": "ja",
+       "text": "Ja"
+      },
+      {
+       "id": "unklar",
+       "text": "Weiß ich nicht",
+       "unklar": true
+      }
+     ],
+     "standard": "unklar",
+     "hilfe": "Bei Netzhaut- oder Nierenschäden sind Pressen, Kopf-tief-Lagen und Erschütterungen heikel."
+    },
+    {
+     "id": "fuesse",
+     "frage": "Wie steht es um deine Füße?",
+     "typ": "einfach",
+     "optionen": [
+      {
+       "id": "nein",
+       "text": "Alles in Ordnung"
+      },
+      {
+       "id": "nerven",
+       "text": "Taubheit oder Nervenschäden (Neuropathie), keine offene Stelle"
+      },
+      {
+       "id": "wunde",
+       "text": "Offene Stelle, Wunde oder Druckstelle am Fuß"
+      },
+      {
+       "id": "unklar",
+       "text": "Weiß ich nicht",
+       "unklar": true
+      }
+     ],
+     "standard": "unklar",
+     "hilfe": "Bei Gefühlsstörung im Fuß bemerkst du Druckstellen und Blasen nicht. Offene Stellen brauchen zuerst ärztliche Versorgung."
+    }
+   ],
+   "basis_grenzen": {
+    "intensitaet": {
+     "vorsicht_ab": 3,
+     "ausblenden_ab": null
+    },
+    "balance-sturz": {
+     "vorsicht_ab": 3,
+     "ausblenden_ab": null
+    }
+   },
+   "regeln": [
+    {
+     "id": "hypo-typ1",
+     "wenn": {
+      "typ": [
+       "typ1"
+      ]
+     },
+     "grenzen": {
+      "intensitaet": {
+       "vorsicht_ab": 3,
+       "ausblenden_ab": null
+      },
+      "balance-sturz": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      }
+     },
+     "hinweis_global": {
+      "stufe": "info",
+      "text": "Typ 1: Miss deinen Zucker vor und nach dem Training und halte schnelle Kohlenhydrate (Traubenzucker, Saft) bereit. Unterzucker kann auch Stunden später auftreten. Intervallfasten ist bei Typ 1 in der App gesperrt."
+     }
+    },
+    {
+     "id": "hypo-typ-unklar",
+     "wenn": {
+      "typ": [
+       "unklar"
+      ]
+     },
+     "grenzen": {
+      "intensitaet": {
+       "vorsicht_ab": 3,
+       "ausblenden_ab": null
+      },
+      "balance-sturz": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      }
+     }
+    },
+    {
+     "id": "hypo-med",
+     "wenn": {
+      "unterzucker": [
+       "ja",
+       "unklar"
+      ]
+     },
+     "grenzen": {
+      "intensitaet": {
+       "vorsicht_ab": 3,
+       "ausblenden_ab": null
+      },
+      "balance-sturz": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      }
+     },
+     "hinweis_global": {
+      "stufe": "info",
+      "text": "Mit Insulin oder Unterzucker-Tabletten: Zucker vor und nach dem Training messen, schnelle Kohlenhydrate bereithalten, Dosis nach Plan deiner Ärztin anpassen. Fasten nur nach ärztlicher Rücksprache."
+     }
+    },
+    {
+     "id": "schwankend",
+     "wenn": {
+      "einstellung": [
+       "schwankend",
+       "unklar"
+      ]
+     },
+     "grenzen": {
+      "intensitaet": {
+       "vorsicht_ab": 3,
+       "ausblenden_ab": null
+      }
+     }
+    },
+    {
+     "id": "schlecht",
+     "wenn": {
+      "einstellung": [
+       "schlecht"
+      ]
+     },
+     "grenzen": {
+      "intensitaet": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      },
+      "balance-sturz": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      }
+     },
+     "hinweis_global": {
+      "stufe": "warnung",
+      "text": "Bei schlecht eingestelltem Zucker bitte zuerst mit deiner Ärztin die Therapie klären. Bis dahin zeigt die App nur moderate Übungen. Training nicht bei Zucker über etwa 250 mg/dl (13,9 mmol/l) mit Ketonen oder Unwohlsein."
+     }
+    },
+    {
+     "id": "augen-nieren",
+     "wenn": {
+      "augen-nieren": [
+       "ja",
+       "unklar"
+      ]
+     },
+     "grenzen": {
+      "pressatmung": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      },
+      "kopf-tief": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      },
+      "stoss": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      },
+      "intensitaet": {
+       "vorsicht_ab": 3,
+       "ausblenden_ab": null
+      }
+     },
+     "hinweis_global": {
+      "stufe": "warnung",
+      "text": "Bei Netzhaut- oder Nierenschäden: kein Pressen, keine schweren Lasten, keine Kopf-tief-Lagen und keine Erschütterungen. Sprich die Grenzen mit Augen- und Nierenarzt ab."
+     }
+    },
+    {
+     "id": "fuesse-nerven",
+     "wenn": {
+      "fuesse": [
+       "nerven",
+       "unklar"
+      ]
+     },
+     "grenzen": {
+      "stoss": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      },
+      "fuss-stabilitaet": {
+       "vorsicht_ab": 3,
+       "ausblenden_ab": null
+      },
+      "balance-sturz": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      }
+     },
+     "hinweis_global": {
+      "stufe": "info",
+      "text": "Bei Gefühlsstörung im Fuß: feste, gut sitzende Schuhe, vor und nach dem Training die Füße ansehen (Blasen, Rötung, Druckstellen)."
+     }
+    },
+    {
+     "id": "fuesse-wunde",
+     "wenn": {
+      "fuesse": [
+       "wunde"
+      ]
+     },
+     "grenzen": {
+      "fuss-belastung": {
+       "vorsicht_ab": 1,
+       "ausblenden_ab": 2
+      },
+      "stoss": {
+       "vorsicht_ab": null,
+       "ausblenden_ab": 1
+      },
+      "fuss-stabilitaet": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      },
+      "knien": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      }
+     },
+     "hinweis_global": {
+      "stufe": "stopp",
+      "text": "Bei einer offenen Stelle am Fuß bitte zuerst ärztlich versorgen lassen. Bis dahin zeigen wir nur Übungen, bei denen der Fuß nicht belastet wird."
+     }
+    }
+   ],
+   "hinweistexte": {
+    "intensitaet": {
+     "vorsicht": "Moderat bleiben – du solltest noch sprechen können.",
+     "ausblenden": "Sehr intensive Belastung und Intervalle sind aktuell nicht empfohlen."
+    },
+    "balance-sturz": {
+     "vorsicht": "Gleichgewicht gefordert: neben Wand oder Stuhl üben.",
+     "ausblenden": "Sturzrisiko aktuell zu hoch."
+    },
+    "pressatmung": {
+     "vorsicht": "Gleichmäßig weiteratmen, nicht pressen; Gewicht so wählen, dass es ohne Pressen geht.",
+     "ausblenden": "Schwere Lasten mit Pressatmung sind aktuell nicht empfohlen."
+    },
+    "kopf-tief": {
+     "vorsicht": "Kopf unter Herzhöhe: kurz halten und langsam aufrichten.",
+     "ausblenden": "Längere Kopf-tief-Positionen sind aktuell nicht empfohlen."
+    },
+    "stoss": {
+     "vorsicht": "Enthält Sprünge oder Landungen: weich landen, wenige Wiederholungen, Beckenboden anspannen.",
+     "ausblenden": "Stöße und Sprünge sind aktuell nicht empfohlen."
+    },
+    "fuss-stabilitaet": {
+     "vorsicht": "Einbeinig: nahe an Wand oder Stuhl üben, Halt nutzen.",
+     "ausblenden": "Freier Einbeinstand ist aktuell zu unsicher."
+    },
+    "fuss-belastung": {
+     "vorsicht": "Belastet das Bein: kurz halten, auf Schwellung achten.",
+     "ausblenden": "Belastung des Beins ist aktuell nicht empfohlen."
+    },
+    "knien": {
+     "vorsicht": "Kniend: dickes Polster unterlegen.",
+     "ausblenden": "Knien ist aktuell nicht empfohlen – Variante im Stand oder Liegen wählen."
+    }
+   },
+   "empfohlen": [
+    {
+     "uebung": "gehen",
+     "text": "Zügiges Gehen und Radfahren senken den Zucker – nach dem Essen besonders gut.",
+     "max_status": "ok",
+     "nicht_wenn": {
+      "fuesse": [
+       "wunde"
+      ]
+     }
+    },
+    {
+     "uebung": "ergometer",
+     "text": "Gut dosierbare Ausdauer, schont die Füße.",
+     "max_status": "ok"
+    },
+    {
+     "uebung": "sitz-steh",
+     "text": "Beinkraft verbessert die Zuckeraufnahme der Muskeln.",
+     "max_status": "ok"
+    },
+    {
+     "uebung": "glute-bridge",
+     "text": "Krafttraining 2–3-mal pro Woche verbessert die Zuckerwerte langfristig.",
+     "max_status": "ok",
+     "nicht_wenn": {
+      "fuesse": [
+       "wunde"
+      ]
+     }
+    }
+   ],
+   "warnzeichen": [
+    "Zittern, Schwitzen, Heißhunger, Herzklopfen, Kopfschmerz, Verwirrtheit oder Sehstörungen auftreten (möglicher Unterzucker: sofort etwa 15–20 g schnelle Kohlenhydrate, nach 15 Minuten messen; bei Bewusstseinsstörung Notruf 112)",
+    "dein Zucker vor oder nach dem Training sehr hoch ist (etwa über 250 mg/dl bzw. 13,9 mmol/l mit Ketonen) oder Übelkeit, Bauchschmerz oder fruchtiger Atem auftreten",
+    "Brustschmerz, Atemnot oder Schwindel mit Ohnmachtsgefühl auftreten",
+    "eine Blase, Wunde oder Druckstelle am Fuß entsteht, die nicht abheilt"
+   ],
+   "info": "Bewegung ist ein wichtiger Teil der Diabetes-Behandlung. Kritisch sind Unterzucker unter Insulin oder bestimmten Tabletten, sehr hohe Zuckerwerte mit Ketonen, Pressen bei Augen- oder Nierenschäden und Fußverletzungen bei Gefühlsstörung. Besprich Dosis und Training mit deiner Ärztin. Trainingshinweis, keine Diagnose – bei Schmerzen oder Unsicherheit sprich bitte mit deiner Physiotherapie oder Ärztin.",
+   "testfaelle": [
+    {
+     "eingabe": "Diabetes Typ 2",
+     "erwartet": true
+    },
+    {
+     "eingabe": "zuckerkrank",
+     "erwartet": true
+    },
+    {
+     "eingabe": "Typ 1 Diabetes",
+     "erwartet": true
+    },
+    {
+     "eingabe": "diabetis",
+     "erwartet": true
+    },
+    {
+     "eingabe": "Zucker",
+     "erwartet": true
+    },
+    {
+     "eingabe": "ich spritze insulin",
+     "erwartet": true
+    },
+    {
+     "eingabe": "kein Diabetes",
+     "erwartet": false
+    },
+    {
+     "eingabe": "ohne Zucker",
+     "erwartet": false
+    },
+    {
+     "eingabe": "Kniearthrose",
+     "erwartet": false
+    },
+    {
+     "eingabe": "Bluthochdruck",
+     "erwartet": false
+    }
+   ]
+  },
+  {
+   "id": "rheuma",
+   "name": "Rheuma / rheumatoide Arthritis",
+   "name_kurz": "Rheuma",
+   "kategorie": "erkrankung",
+   "region": [
+    "allgemein"
+   ],
+   "seitenbezogen": false,
+   "erkennung": {
+    "phrasen": [
+     "rheuma",
+     "rheumatoide arthritis",
+     "rheumatoid",
+     "rheumatische arthritis",
+     "chronische polyarthritis",
+     "polyarthritis",
+     "rheumatismus",
+     "rheumatiker",
+     "rheumatikerin",
+     "rheumatisch",
+     "rheumatische erkrankung",
+     "rheumatischer formenkreis",
+     "gelenkrheuma",
+     "entzuendliches rheuma",
+     "arthritis",
+     "psoriasisarthritis",
+     "psoriasis arthritis",
+     "arthritis psoriatica",
+     "juvenile idiopathische arthritis",
+     "jia",
+     "rheumaschub",
+     "rheuma schub",
+     "rheumaknoten",
+     "entzuendliche gelenkerkrankung",
+     "gelenkentzuendung",
+     "autoimmune gelenkerkrankung",
+     "methotrexat",
+     "mtx",
+     "biologika",
+     "basistherapie rheuma",
+     "adalimumab",
+     "etanercept",
+     "rheumatologe",
+     "rheumatologin"
+    ],
+    "umgangssprache": [
+     "ich hab rheuma",
+     "hab rheuma",
+     "habe rheuma",
+     "meine gelenke sind entzuendet",
+     "gelenke sind geschwollen und warm",
+     "morgens sind meine gelenke steif",
+     "ich bin im schub",
+     "rheuma schub gerade",
+     "meine haende sind ganz steif",
+     "ich nehme methotrexat",
+     "autoimmun gelenke"
+    ],
+    "nicht_verwechseln_mit": [
+     "knie-arthrose",
+     "huefte-arthrose",
+     "karpaltunnel"
+    ]
+   },
+   "rueckfragen": [
+    {
+     "id": "schub",
+     "frage": "Hast du gerade einen Schub (warme, geschwollene, stark schmerzende Gelenke)?",
+     "typ": "einfach",
+     "optionen": [
+      {
+       "id": "nein",
+       "text": "Nein, aktuell ruhig"
+      },
+      {
+       "id": "ja",
+       "text": "Ja, aktuell Schub"
+      },
+      {
+       "id": "unklar",
+       "text": "Weiß ich nicht",
+       "unklar": true
+      }
+     ],
+     "standard": "unklar",
+     "hilfe": "Im Schub brauchen entzündete Gelenke Schonung und sanfte Beweglichkeit statt Krafttraining.",
+     "antwort_aus_text": [
+      {
+       "muster": "(?<!kein )(?<!keinen )(?<!ohne )(?<!nach dem )(?<!nach einem )\\bschub\\b|gelenke (sind )?(heiss|geschwollen|warm)|aktive entzuendung",
+       "option": "ja"
+      },
+      {
+       "muster": "schubfrei|remission|(kein|keinen|ohne) schub|rheuma (ist )?ruhig",
+       "option": "nein"
+      }
+     ]
+    },
+    {
+     "id": "gelenke",
+     "frage": "Welche Gelenke sind meist betroffen?",
+     "typ": "einfach",
+     "optionen": [
+      {
+       "id": "kleine",
+       "text": "Hände, Finger, Füße, Zehen"
+      },
+      {
+       "id": "grosse",
+       "text": "Knie, Hüfte, Schulter, Ellbogen"
+      },
+      {
+       "id": "viele",
+       "text": "Mehrere oder viele Gelenke"
+      },
+      {
+       "id": "unklar",
+       "text": "Weiß ich nicht",
+       "unklar": true
+      }
+     ],
+     "standard": "unklar",
+     "antwort_aus_text": [
+      {
+       "muster": "haende|finger|zehen|handgelenk",
+       "option": "kleine"
+      },
+      {
+       "muster": "knie|huefte|schulter|ellbogen|ellenbogen",
+       "option": "grosse"
+      }
+     ]
+    },
+    {
+     "id": "hws",
+     "frage": "Ist die obere Halswirbelsäule laut Ärztin betroffen oder instabil?",
+     "typ": "einfach",
+     "optionen": [
+      {
+       "id": "nein",
+       "text": "Nein"
+      },
+      {
+       "id": "ja",
+       "text": "Ja"
+      },
+      {
+       "id": "unklar",
+       "text": "Weiß ich nicht",
+       "unklar": true
+      }
+     ],
+     "standard": "unklar",
+     "hilfe": "Bei langem Rheuma kann die obere Halswirbelsäule betroffen sein. Dann sind Nackenlast und Kopf-Beugen unter Last heikel."
+    },
+    {
+     "id": "medikamente",
+     "frage": "Nimmst du Cortison, Basistherapie (z. B. Methotrexat) oder Biologika?",
+     "typ": "einfach",
+     "optionen": [
+      {
+       "id": "nein",
+       "text": "Nein"
+      },
+      {
+       "id": "ja",
+       "text": "Ja"
+      },
+      {
+       "id": "unklar",
+       "text": "Weiß ich nicht",
+       "unklar": true
+      }
+     ],
+     "standard": "unklar",
+     "antwort_aus_text": [
+      {
+       "muster": "cortison|kortison|prednison|methotrexat|\\bmtx\\b|biologika|adalimumab|etanercept|tocilizumab|rituximab|jak ?hemmer|basistherapie|leflunomid|sulfasalazin",
+       "option": "ja"
+      }
+     ]
+    }
+   ],
+   "basis_grenzen": {
+    "stoss": {
+     "vorsicht_ab": 3,
+     "ausblenden_ab": null
+    },
+    "pressatmung": {
+     "vorsicht_ab": 3,
+     "ausblenden_ab": null
+    }
+   },
+   "regeln": [
+    {
+     "id": "schub-ja",
+     "wenn": {
+      "schub": [
+       "ja"
+      ]
+     },
+     "grenzen": {
+      "intensitaet": {
+       "vorsicht_ab": null,
+       "ausblenden_ab": 2
+      },
+      "stoss": {
+       "vorsicht_ab": null,
+       "ausblenden_ab": 1
+      },
+      "pressatmung": {
+       "vorsicht_ab": null,
+       "ausblenden_ab": 2
+      },
+      "griff": {
+       "vorsicht_ab": null,
+       "ausblenden_ab": 2
+      },
+      "handgelenk-streckung": {
+       "vorsicht_ab": null,
+       "ausblenden_ab": 2
+      },
+      "arm-stuetz": {
+       "vorsicht_ab": null,
+       "ausblenden_ab": 2
+      },
+      "knie-last": {
+       "vorsicht_ab": null,
+       "ausblenden_ab": 2
+      },
+      "schulter-ueberkopf": {
+       "vorsicht_ab": null,
+       "ausblenden_ab": 2
+      }
+     },
+     "hinweis_global": {
+      "stufe": "stopp",
+      "text": "Im akuten Schub bitte kein Krafttraining für entzündete Gelenke. Wir zeigen nur sanfte Beweglichkeit. Sprich Schub und Belastung mit deiner Rheumatologin ab."
+     }
+    },
+    {
+     "id": "schub-unklar",
+     "wenn": {
+      "schub": [
+       "unklar"
+      ]
+     },
+     "grenzen": {
+      "intensitaet": {
+       "vorsicht_ab": 3,
+       "ausblenden_ab": null
+      },
+      "stoss": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      },
+      "pressatmung": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      },
+      "griff": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      },
+      "handgelenk-streckung": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      },
+      "arm-stuetz": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      },
+      "knie-last": {
+       "vorsicht_ab": 3,
+       "ausblenden_ab": null
+      }
+     },
+     "hinweis_global": {
+      "stufe": "warnung",
+      "text": "Wenn Gelenke gerade warm, geschwollen oder deutlich schmerzhafter sind als sonst, ist das ein Schub: dann nur sanfte Übungen. Ändere die Antwort bei Bedarf."
+     }
+    },
+    {
+     "id": "kleine-gelenke",
+     "wenn": {
+      "gelenke": [
+       "kleine",
+       "viele",
+       "unklar"
+      ]
+     },
+     "grenzen": {
+      "handgelenk-streckung": {
+       "vorsicht_ab": 3,
+       "ausblenden_ab": null
+      },
+      "griff": {
+       "vorsicht_ab": 3,
+       "ausblenden_ab": null
+      },
+      "arm-stuetz": {
+       "vorsicht_ab": 3,
+       "ausblenden_ab": null
+      }
+     }
+    },
+    {
+     "id": "grosse-gelenke",
+     "wenn": {
+      "gelenke": [
+       "grosse",
+       "viele",
+       "unklar"
+      ]
+     },
+     "grenzen": {
+      "knie-last": {
+       "vorsicht_ab": 3,
+       "ausblenden_ab": null
+      },
+      "hueft-beugung-tief": {
+       "vorsicht_ab": 3,
+       "ausblenden_ab": null
+      },
+      "schulter-ueberkopf": {
+       "vorsicht_ab": 3,
+       "ausblenden_ab": null
+      }
+     }
+    },
+    {
+     "id": "hws",
+     "wenn": {
+      "hws": [
+       "ja",
+       "unklar"
+      ]
+     },
+     "grenzen": {
+      "nacken": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      },
+      "kopf-tief": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      },
+      "wirbelsaeule-beugung": {
+       "vorsicht_ab": 3,
+       "ausblenden_ab": null
+      }
+     },
+     "hinweis_global": {
+      "stufe": "warnung",
+      "text": "Bei Beteiligung der oberen Halswirbelsäule: keine Last auf Nacken oder Kopf, Kopf nicht kräftig beugen oder überstrecken. Es gelten die Vorgaben deiner Rheumatologin."
+     }
+    },
+    {
+     "id": "medikamente",
+     "wenn": {
+      "medikamente": [
+       "ja",
+       "unklar"
+      ]
+     },
+     "grenzen": {
+      "stoss": {
+       "vorsicht_ab": 3,
+       "ausblenden_ab": null
+      }
+     },
+     "hinweis_global": {
+      "stufe": "info",
+      "text": "Unter Cortison oder Basistherapie können Knochen und Sehnen empfindlicher sein und Infekte schwerer verlaufen. Steigere langsam und pausiere bei Fieber oder Infekt."
+     }
+    }
+   ],
+   "hinweistexte": {
+    "intensitaet": {
+     "vorsicht": "Moderat bleiben – du solltest noch sprechen können.",
+     "ausblenden": "Sehr intensive Belastung und Intervalle sind aktuell nicht empfohlen."
+    },
+    "stoss": {
+     "vorsicht": "Enthält Sprünge oder Landungen: weich landen, wenige Wiederholungen, Beckenboden anspannen.",
+     "ausblenden": "Stöße und Sprünge sind aktuell nicht empfohlen."
+    },
+    "pressatmung": {
+     "vorsicht": "Gleichmäßig weiteratmen, nicht pressen; Gewicht so wählen, dass es ohne Pressen geht.",
+     "ausblenden": "Schwere Lasten mit Pressatmung sind aktuell nicht empfohlen."
+    },
+    "griff": {
+     "vorsicht": "Griff entlasten: Zughilfen oder Griffverstärker nutzen, leichtere Gewichte.",
+     "ausblenden": "Starke Griffbelastung ist aktuell nicht empfohlen."
+    },
+    "handgelenk-streckung": {
+     "vorsicht": "Handgelenke schonen: Fäuste, Griffe oder Unterarmstütz nutzen.",
+     "ausblenden": "Stütz auf den Händen ist aktuell nicht empfohlen."
+    },
+    "arm-stuetz": {
+     "vorsicht": "Stütz auf den Armen: erhöht oder auf den Knien beginnen.",
+     "ausblenden": "Stütz auf den Armen ist aktuell zu viel."
+    },
+    "knie-last": {
+     "vorsicht": "Hoher Druck aufs Knie: Gewicht konservativ wählen, langsam und kontrolliert.",
+     "ausblenden": "Zu viel Druck auf den Knien – nimm die Alternative."
+    },
+    "schulter-ueberkopf": {
+     "vorsicht": "Arme über Kopf: nur mit leichter Last und kontrolliert.",
+     "ausblenden": "Arme über Kopf mit Last sind aktuell nicht empfohlen."
+    },
+    "hueft-beugung-tief": {
+     "vorsicht": "Hüfte nicht tiefer als 90° beugen: Stuhl oder Box als Tiefenbegrenzer, Rücken gerade.",
+     "ausblenden": "Zu tiefe Hüftbeugung – nimm die Alternative."
+    },
+    "nacken": {
+     "vorsicht": "Kopf in Verlängerung der Wirbelsäule halten, Blick nach vorn.",
+     "ausblenden": "Last oder Überstreckung im Nacken ist aktuell nicht empfohlen."
+    },
+    "kopf-tief": {
+     "vorsicht": "Kopf unter Herzhöhe: kurz halten und langsam aufrichten.",
+     "ausblenden": "Längere Kopf-tief-Positionen sind aktuell nicht empfohlen."
+    },
+    "wirbelsaeule-beugung": {
+     "vorsicht": "Rücken neutral halten, Bauch nicht nach vorn wölben, Gewicht moderat.",
+     "ausblenden": "Rumpfbeugen gegen Widerstand sind aktuell nicht empfohlen."
+    }
+   },
+   "empfohlen": [
+    {
+     "uebung": "ergometer",
+     "text": "Radfahren ist gelenkschonend und gut dosierbar.",
+     "max_status": "ok",
+     "nicht_wenn": {
+      "schub": [
+       "ja"
+      ]
+     }
+    },
+    {
+     "uebung": "gehen",
+     "text": "Gehen hält die Gelenke beweglich und die Ausdauer in Schwung.",
+     "max_status": "ok",
+     "nicht_wenn": {
+      "schub": [
+       "ja"
+      ]
+     }
+    },
+    {
+     "uebung": "armkreisen",
+     "text": "Sanfte Beweglichkeit hält die Gelenke geschmeidig – im Schub nur schmerzarm.",
+     "max_status": "ok"
+    },
+    {
+     "uebung": "zwerchfellatmung",
+     "text": "Ruhige Atemübung zur Entspannung.",
+     "max_status": "ok"
+    }
+   ],
+   "warnzeichen": [
+    "ein Gelenk plötzlich stark anschwillt, heiß oder rot wird oder Fieber dazukommt (ärztlich abklären, nicht weitertrainieren)",
+    "Schmerz oder Schwellung nach dem Training deutlich länger als etwa zwei Stunden stärker ist als sonst",
+    "neue Taubheit, Schwäche oder Kribbeln in Armen oder Beinen oder starke Nackenschmerzen mit Ausstrahlung auftreten",
+    "Fieber, Husten oder ein Infekt auftritt (besonders unter Basistherapie oder Cortison)"
+   ],
+   "info": "Regelmäßige Bewegung hält Gelenke beweglich, stärkt die Muskeln und tut beim Rheuma gut – im Schub allerdings nur sanft. Kritisch sind Training auf entzündete Gelenke, Stöße und starke Dauerbelastung kleiner Gelenke. Sprich Belastung und Schub mit deiner Rheumatologin ab. Trainingshinweis, keine Diagnose – bei Schmerzen oder Unsicherheit sprich bitte mit deiner Physiotherapie oder Ärztin.",
+   "testfaelle": [
+    {
+     "eingabe": "Rheuma",
+     "erwartet": true
+    },
+    {
+     "eingabe": "rheumatoide Arthritis",
+     "erwartet": true
+    },
+    {
+     "eingabe": "rheumatoide arthrits",
+     "erwartet": true
+    },
+    {
+     "eingabe": "ich bin im Schub",
+     "erwartet": true
+    },
+    {
+     "eingabe": "Rheumaschub",
+     "erwartet": true
+    },
+    {
+     "eingabe": "chronische Polyarthritis",
+     "erwartet": true
+    },
+    {
+     "eingabe": "Psoriasis Arthritis",
+     "erwartet": true
+    },
+    {
+     "eingabe": "Arthrose",
+     "erwartet": false
+    },
+    {
+     "eingabe": "kein Rheuma",
+     "erwartet": false
+    },
+    {
+     "eingabe": "Kniearthrose",
+     "erwartet": false
+    }
+   ]
+  },
+  {
+   "id": "migraene",
+   "name": "Migräne",
+   "name_kurz": "Migräne",
+   "kategorie": "erkrankung",
+   "region": [
+    "allgemein"
+   ],
+   "seitenbezogen": false,
+   "erkennung": {
+    "phrasen": [
+     "migraene",
+     "migraeneanfall",
+     "migraeneattacke",
+     "migraeneattacken",
+     "migraeneanfaelle",
+     "migraenekopfschmerz",
+     "migraene mit aura",
+     "migraene aura",
+     "chronische migraene",
+     "menstruationsmigraene",
+     "augenmigraene",
+     "kopfschmerzattacke",
+     "kopfschmerzattacken",
+     "belastungskopfschmerz",
+     "belastungskopfschmerzen",
+     "sportkopfschmerz",
+     "triptan",
+     "triptane",
+     "sumatriptan",
+     "rizatriptan",
+     "visuelle aura",
+     "cluster kopfschmerz",
+     "clusterkopfschmerz",
+     "spannungskopfschmerz",
+     "kopfschmerzen oft"
+    ],
+    "umgangssprache": [
+     "ich hab migraene",
+     "hab migraene",
+     "habe migraene",
+     "migraene beim sport",
+     "kopfschmerzen beim training",
+     "ich hab oft starke kopfschmerzen",
+     "mir wird bei anstrengung der kopf schwer",
+     "flimmern vor den augen und kopfschmerz",
+     "bei anstrengung bekomme ich kopfschmerzen",
+     "starke kopfschmerzen mit uebelkeit",
+     "lichtempfindlich und kopfschmerzen"
+    ],
+    "nicht_verwechseln_mit": [
+     "schwindel-gleichgewicht"
+    ]
+   },
+   "rueckfragen": [
+    {
+     "id": "akut",
+     "frage": "Hast du gerade eine Migräne-Attacke oder starke Kopfschmerzen?",
+     "typ": "einfach",
+     "optionen": [
+      {
+       "id": "nein",
+       "text": "Nein"
+      },
+      {
+       "id": "ja",
+       "text": "Ja, gerade jetzt"
+      }
+     ],
+     "standard": "nein",
+     "hilfe": "Bei einer akuten Attacke ist heute Ruhe dran. Sobald sie vorbei ist, kannst du die Antwort wieder auf „Nein“ setzen."
+    },
+    {
+     "id": "haeufigkeit",
+     "frage": "Wie oft hast du Migräne-Attacken?",
+     "typ": "einfach",
+     "optionen": [
+      {
+       "id": "selten",
+       "text": "Selten (weniger als einmal im Monat)"
+      },
+      {
+       "id": "monatlich",
+       "text": "Mehrmals im Monat"
+      },
+      {
+       "id": "haeufig",
+       "text": "Fast wöchentlich oder öfter"
+      },
+      {
+       "id": "unklar",
+       "text": "Weiß ich nicht",
+       "unklar": true
+      }
+     ],
+     "standard": "unklar"
+    },
+    {
+     "id": "ausloeser",
+     "frage": "Löst Anstrengung bei dir Kopfschmerzen oder Migräne aus?",
+     "typ": "einfach",
+     "optionen": [
+      {
+       "id": "nein",
+       "text": "Nein"
+      },
+      {
+       "id": "manchmal",
+       "text": "Manchmal (z. B. bei Pressen oder Hitze)"
+      },
+      {
+       "id": "oft",
+       "text": "Oft oder immer"
+      },
+      {
+       "id": "unklar",
+       "text": "Weiß ich nicht",
+       "unklar": true
+      }
+     ],
+     "standard": "unklar",
+     "antwort_aus_text": [
+      {
+       "muster": "bei (anstrengung|belastung|sport|training)\\w* .{0,30}(kopfschmerz|migraene)|belastungskopfschmerz|sportkopfschmerz|kopfschmerz\\w* (bei|nach) (anstrengung|belastung|sport|training)",
+       "option": "manchmal"
+      }
+     ]
+    },
+    {
+     "id": "aura",
+     "frage": "Hast du Migräne mit Aura (Flimmern, Gefühls- oder Sprachstörungen vor dem Kopfschmerz)?",
+     "typ": "einfach",
+     "optionen": [
+      {
+       "id": "nein",
+       "text": "Nein"
+      },
+      {
+       "id": "ja",
+       "text": "Ja"
+      },
+      {
+       "id": "unklar",
+       "text": "Weiß ich nicht",
+       "unklar": true
+      }
+     ],
+     "standard": "unklar",
+     "antwort_aus_text": [
+      {
+       "muster": "\\baura\\b|flimmern|flimmerskotom",
+       "option": "ja"
+      }
+     ]
+    },
+    {
+     "id": "betablocker",
+     "frage": "Nimmst du Betablocker zur Vorbeugung?",
+     "typ": "einfach",
+     "optionen": [
+      {
+       "id": "ja",
+       "text": "Ja"
+      },
+      {
+       "id": "nein",
+       "text": "Nein"
+      },
+      {
+       "id": "unklar",
+       "text": "Weiß ich nicht",
+       "unklar": true
+      }
+     ],
+     "standard": "unklar",
+     "antwort_aus_text": [
+      {
+       "muster": "betablocker|propranolol|metoprolol|bisoprolol",
+       "option": "ja"
+      }
+     ]
+    }
+   ],
+   "basis_grenzen": {
+    "pressatmung": {
+     "vorsicht_ab": 3,
+     "ausblenden_ab": null
+    },
+    "intensitaet": {
+     "vorsicht_ab": 3,
+     "ausblenden_ab": null
+    }
+   },
+   "regeln": [
+    {
+     "id": "akut-ja",
+     "wenn": {
+      "akut": [
+       "ja"
+      ]
+     },
+     "grenzen": {
+      "intensitaet": {
+       "vorsicht_ab": null,
+       "ausblenden_ab": 2
+      },
+      "pressatmung": {
+       "vorsicht_ab": null,
+       "ausblenden_ab": 1
+      },
+      "kopf-tief": {
+       "vorsicht_ab": null,
+       "ausblenden_ab": 1
+      },
+      "bauchdruck": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      },
+      "nacken": {
+       "vorsicht_ab": null,
+       "ausblenden_ab": 2
+      },
+      "stoss": {
+       "vorsicht_ab": null,
+       "ausblenden_ab": 1
+      }
+     },
+     "hinweis_global": {
+      "stufe": "stopp",
+      "text": "Bei einer akuten Migräne-Attacke heute nicht trainieren: ruhen, Reize meiden, trinken, Medikament nach dem Plan deiner Ärztin. Wir zeigen nur sehr sanfte Übungen."
+     }
+    },
+    {
+     "id": "ausloeser-manchmal",
+     "wenn": {
+      "ausloeser": [
+       "manchmal",
+       "unklar"
+      ]
+     },
+     "grenzen": {
+      "pressatmung": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      },
+      "intensitaet": {
+       "vorsicht_ab": 3,
+       "ausblenden_ab": null
+      },
+      "kopf-tief": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      },
+      "nacken": {
+       "vorsicht_ab": 3,
+       "ausblenden_ab": null
+      }
+     }
+    },
+    {
+     "id": "ausloeser-oft",
+     "wenn": {
+      "ausloeser": [
+       "oft"
+      ]
+     },
+     "grenzen": {
+      "pressatmung": {
+       "vorsicht_ab": 1,
+       "ausblenden_ab": 3
+      },
+      "intensitaet": {
+       "vorsicht_ab": 3,
+       "ausblenden_ab": 3
+      },
+      "kopf-tief": {
+       "vorsicht_ab": 1,
+       "ausblenden_ab": 2
+      },
+      "nacken": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      },
+      "bauchdruck": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      }
+     },
+     "hinweis_global": {
+      "stufe": "warnung",
+      "text": "Wenn Anstrengung regelmäßig Kopfschmerzen auslöst, bitte ärztlich abklären lassen. Bis dahin: langsam aufwärmen, nicht pressen, ausreichend trinken, Intensität niedrig halten."
+     }
+    },
+    {
+     "id": "haeufig",
+     "wenn": {
+      "haeufigkeit": [
+       "haeufig",
+       "unklar"
+      ]
+     },
+     "grenzen": {
+      "intensitaet": {
+       "vorsicht_ab": 3,
+       "ausblenden_ab": null
+      }
+     },
+     "hinweis_global": {
+      "stufe": "info",
+      "text": "Bei häufigen Attacken lohnt sich ein Kopfschmerztagebuch und eine Therapie-Anpassung mit deiner Ärztin. Regelmäßiges, moderates Ausdauertraining kann die Häufigkeit senken."
+     }
+    },
+    {
+     "id": "aura",
+     "wenn": {
+      "aura": [
+       "ja",
+       "unklar"
+      ]
+     },
+     "hinweis_global": {
+      "stufe": "info",
+      "text": "Bei Migräne mit Aura: Training sofort beenden, wenn eine Aura beginnt, und hinlegen. Neue oder ungewohnte Ausfälle (Lähmung, Sprachstörung) sind ein Notfall."
+     }
+    },
+    {
+     "id": "betablocker",
+     "wenn": {
+      "betablocker": [
+       "ja"
+      ]
+     },
+     "hinweis_global": {
+      "stufe": "info",
+      "text": "Mit Betablockern steigt dein Puls weniger. Richte die Intensität nach deinem Anstrengungsgefühl (z. B. „kann noch sprechen“), nicht nach Pulszonen."
+     }
+    }
+   ],
+   "hinweistexte": {
+    "pressatmung": {
+     "vorsicht": "Gleichmäßig weiteratmen, nicht pressen; Gewicht so wählen, dass es ohne Pressen geht.",
+     "ausblenden": "Schwere Lasten mit Pressatmung sind aktuell nicht empfohlen."
+    },
+    "intensitaet": {
+     "vorsicht": "Moderat bleiben – du solltest noch sprechen können.",
+     "ausblenden": "Sehr intensive Belastung und Intervalle sind aktuell nicht empfohlen."
+    },
+    "kopf-tief": {
+     "vorsicht": "Kopf unter Herzhöhe: kurz halten und langsam aufrichten.",
+     "ausblenden": "Längere Kopf-tief-Positionen sind aktuell nicht empfohlen."
+    },
+    "nacken": {
+     "vorsicht": "Kopf in Verlängerung der Wirbelsäule halten, Blick nach vorn.",
+     "ausblenden": "Last oder Überstreckung im Nacken ist aktuell nicht empfohlen."
+    },
+    "bauchdruck": {
+     "vorsicht": "Druck im Bauchraum: gleichmäßig ausatmen bei Anstrengung, nicht pressen, Bauch nicht nach vorn wölben.",
+     "ausblenden": "Starker Druck im Bauchraum ist aktuell nicht empfohlen."
+    },
+    "stoss": {
+     "vorsicht": "Enthält Sprünge oder Landungen: weich landen, wenige Wiederholungen, Beckenboden anspannen.",
+     "ausblenden": "Stöße und Sprünge sind aktuell nicht empfohlen."
+    }
+   },
+   "empfohlen": [
+    {
+     "uebung": "gehen",
+     "text": "Gleichmäßiges, moderates Gehen kann die Häufigkeit senken.",
+     "max_status": "ok",
+     "nicht_wenn": {
+      "akut": [
+       "ja"
+      ]
+     }
+    },
+    {
+     "uebung": "ergometer",
+     "text": "Gut dosierbare Ausdauer ohne Pressen.",
+     "max_status": "ok",
+     "nicht_wenn": {
+      "akut": [
+       "ja"
+      ]
+     }
+    },
+    {
+     "uebung": "zwerchfellatmung",
+     "text": "Ruhige Bauchatmung hilft beim Entspannen.",
+     "max_status": "ok"
+    },
+    {
+     "uebung": "nacken-dehnung",
+     "text": "Sanfte Nackenlockerung bei Verspannung – nicht ziehen.",
+     "nicht_wenn": {
+      "akut": [
+       "ja"
+      ]
+     }
+    }
+   ],
+   "warnzeichen": [
+    "plötzlich ein sehr starker, nie gekannter Kopfschmerz auftritt (Notruf 112)",
+    "Sprachstörung, Lähmung, Taubheit, Sehverlust oder Verwirrung auftreten – besonders wenn neu oder anders als deine übliche Aura (Notruf 112)",
+    "Kopfschmerz mit Fieber, steifem Nacken oder Erbrechen auftritt, oder nach einem Sturz oder Stoß gegen den Kopf",
+    "bei Anstrengung ein neuer, heftiger Kopfschmerz auftritt oder eine Aura beginnt (Übung beenden, hinlegen, trinken)"
+   ],
+   "info": "Bei Migräne ist regelmäßiges, moderates Ausdauertraining ausdrücklich erwünscht. Kritisch sind Pressatmung, plötzliche hohe Intensität, Kopf-tief-Lagen, Hitze und zu wenig Trinken. Neue oder ungewohnte Kopfschmerzen bitte ärztlich abklären lassen. Trainingshinweis, keine Diagnose – bei Schmerzen oder Unsicherheit sprich bitte mit deiner Physiotherapie oder Ärztin.",
+   "testfaelle": [
+    {
+     "eingabe": "Migräne",
+     "erwartet": true
+    },
+    {
+     "eingabe": "migräne attacke",
+     "erwartet": true
+    },
+    {
+     "eingabe": "migrene",
+     "erwartet": true
+    },
+    {
+     "eingabe": "Migräne mit Aura",
+     "erwartet": true
+    },
+    {
+     "eingabe": "Kopfschmerzen beim Training",
+     "erwartet": true
+    },
+    {
+     "eingabe": "belastungskopfschmerz",
+     "erwartet": true
+    },
+    {
+     "eingabe": "keine Migräne",
+     "erwartet": false
+    },
+    {
+     "eingabe": "Rückenschmerzen",
+     "erwartet": false
+    },
+    {
+     "eingabe": "Schwindel",
+     "erwartet": false
+    }
+   ]
+  },
+  {
+   "id": "epilepsie",
+   "name": "Epilepsie",
+   "name_kurz": "Epilepsie",
+   "kategorie": "erkrankung",
+   "region": [
+    "allgemein"
+   ],
+   "seitenbezogen": false,
+   "erkennung": {
+    "phrasen": [
+     "epilepsie",
+     "epileptiker",
+     "epileptikerin",
+     "epileptisch",
+     "epileptischer anfall",
+     "epileptische anfaelle",
+     "epilepsie anfall",
+     "krampfanfall",
+     "krampfanfaelle",
+     "grand mal",
+     "petit mal",
+     "absencen",
+     "absence epilepsie",
+     "fokale anfaelle",
+     "anfallsleiden",
+     "anfallserkrankung",
+     "zerebrale anfaelle",
+     "cerebrale anfaelle",
+     "antiepileptika",
+     "antikonvulsiva",
+     "lamotrigin",
+     "levetiracetam",
+     "valproat",
+     "carbamazepin",
+     "keppra",
+     "anfallsfrei",
+     "epilepsie seit"
+    ],
+    "umgangssprache": [
+     "ich hab epilepsie",
+     "hab epilepsie",
+     "habe epilepsie",
+     "ich bin epileptiker",
+     "ich hatte einen krampfanfall",
+     "ich hatte krampfanfaelle",
+     "ich nehme antiepileptika",
+     "ich hab anfaelle",
+     "ich kippe manchmal um und zucke",
+     "ich hatte schon mal einen anfall",
+     "ich bin seit jahren anfallsfrei",
+     "mein anfallsleiden"
+    ],
+    "nicht_verwechseln_mit": [
+     "schwindel-gleichgewicht",
+     "migraene"
+    ]
+   },
+   "rueckfragen": [
+    {
+     "id": "anfall",
+     "frage": "Wann hattest du deinen letzten Anfall?",
+     "typ": "einfach",
+     "optionen": [
+      {
+       "id": "ueber-1j",
+       "text": "Vor mehr als einem Jahr (anfallsfrei)"
+      },
+      {
+       "id": "3-12m",
+       "text": "Vor 3 bis 12 Monaten"
+      },
+      {
+       "id": "unter-3m",
+       "text": "Vor weniger als 3 Monaten"
+      },
+      {
+       "id": "unklar",
+       "text": "Weiß ich nicht",
+       "unklar": true
+      }
+     ],
+     "standard": "unklar",
+     "hilfe": "Anfallsfreiheit entscheidet, wie viel Sicherung du brauchst. Die Freigabe fürs Training und für Sportarten kommt von deiner Neurologin.",
+     "antwort_aus_text": [
+      {
+       "muster": "anfallsfrei|seit (\\d+|zwei|drei|vier|fuenf|sechs|sieben|acht|neun|zehn) jahren? (keinen? |kein )?anfall",
+       "option": "ueber-1j"
+      },
+      {
+       "muster": "(vor|seit) (\\d+|zwei|drei|vier|fuenf|sechs) (tag|tagen|woche|wochen)\\b",
+       "option": "unter-3m"
+      }
+     ]
+    },
+    {
+     "id": "art",
+     "frage": "Wie verlaufen deine Anfälle?",
+     "typ": "einfach",
+     "optionen": [
+      {
+       "id": "ohne",
+       "text": "Ohne Sturz (klares Bewusstsein, nur ein Körperteil betroffen)"
+      },
+      {
+       "id": "sturz",
+       "text": "Mit Bewusstseinsverlust, Sturz oder Zuckungen am ganzen Körper"
+      },
+      {
+       "id": "unklar",
+       "text": "Weiß ich nicht",
+       "unklar": true
+      }
+     ],
+     "standard": "unklar"
+    },
+    {
+     "id": "begleitung",
+     "frage": "Trainierst du meistens allein?",
+     "typ": "einfach",
+     "optionen": [
+      {
+       "id": "begleitet",
+       "text": "Nein, jemand ist dabei und kann sichern"
+      },
+      {
+       "id": "allein",
+       "text": "Ja, meist allein"
+      },
+      {
+       "id": "unklar",
+       "text": "Weiß ich nicht",
+       "unklar": true
+      }
+     ],
+     "standard": "unklar",
+     "hilfe": "Gewichte über Gesicht oder Kopf und Hängen sind allein riskant: ein Anfall dabei kann schwer verletzen."
+    },
+    {
+     "id": "vorwarnung",
+     "frage": "Spürst du einen Anfall vorher (Aura, Vorgefühl)?",
+     "typ": "einfach",
+     "optionen": [
+      {
+       "id": "ja",
+       "text": "Ja, ich merke es vorher"
+      },
+      {
+       "id": "nein",
+       "text": "Nein, er kommt ohne Vorwarnung"
+      },
+      {
+       "id": "unklar",
+       "text": "Weiß ich nicht",
+       "unklar": true
+      }
+     ],
+     "standard": "unklar"
+    }
+   ],
+   "basis_grenzen": {
+    "balance-sturz": {
+     "vorsicht_ab": 2,
+     "ausblenden_ab": 3
+    },
+    "schulter-ueberkopf": {
+     "vorsicht_ab": 2,
+     "ausblenden_ab": 3
+    },
+    "rueckenlage": {
+     "vorsicht_ab": 2,
+     "ausblenden_ab": 3
+    },
+    "kopf-tief": {
+     "vorsicht_ab": 3,
+     "ausblenden_ab": null
+    },
+    "stoss": {
+     "vorsicht_ab": 3,
+     "ausblenden_ab": null
+    },
+    "intensitaet": {
+     "vorsicht_ab": 3,
+     "ausblenden_ab": null
+    }
+   },
+   "regeln": [
+    {
+     "id": "sicher",
+     "wenn": {
+      "anfall": [
+       "ueber-1j"
+      ],
+      "art": [
+       "ohne",
+       "sturz"
+      ],
+      "begleitung": [
+       "begleitet"
+      ]
+     },
+     "modus": "ersetzen",
+     "grenzen": {
+      "balance-sturz": {
+       "vorsicht_ab": 3,
+       "ausblenden_ab": null
+      },
+      "schulter-ueberkopf": {
+       "vorsicht_ab": 3,
+       "ausblenden_ab": null
+      },
+      "rueckenlage": {
+       "vorsicht_ab": 3,
+       "ausblenden_ab": null
+      },
+      "kopf-tief": {
+       "vorsicht_ab": 3,
+       "ausblenden_ab": null
+      },
+      "stoss": {
+       "vorsicht_ab": 3,
+       "ausblenden_ab": null
+      },
+      "intensitaet": {
+       "vorsicht_ab": 3,
+       "ausblenden_ab": null
+      }
+     }
+    },
+    {
+     "id": "frisch",
+     "wenn": {
+      "anfall": [
+       "unter-3m",
+       "unklar"
+      ]
+     },
+     "grenzen": {
+      "balance-sturz": {
+       "vorsicht_ab": 1,
+       "ausblenden_ab": 2
+      },
+      "schulter-ueberkopf": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      },
+      "rueckenlage": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      },
+      "kopf-tief": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      },
+      "stoss": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      },
+      "fuss-stabilitaet": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      },
+      "boden-lagewechsel": {
+       "vorsicht_ab": 3,
+       "ausblenden_ab": null
+      },
+      "intensitaet": {
+       "vorsicht_ab": 3,
+       "ausblenden_ab": null
+      },
+      "wirbelsaeule-axial": {
+       "vorsicht_ab": 3,
+       "ausblenden_ab": null
+      }
+     },
+     "hinweis_global": {
+      "stufe": "warnung",
+      "text": "Nach einem Anfall in den letzten Monaten: Besprich Training und Sportarten mit deiner Neurologin. Trainiere nicht allein, nur standfest und geführt (Maschinen, Kabel). Kein Schwimmen, Klettern oder Hängen ohne Aufsicht."
+     }
+    },
+    {
+     "id": "sturzanfaelle",
+     "wenn": {
+      "art": [
+       "sturz",
+       "unklar"
+      ]
+     },
+     "grenzen": {
+      "balance-sturz": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      },
+      "schulter-ueberkopf": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": null
+      },
+      "rueckenlage": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": null
+      },
+      "stoss": {
+       "vorsicht_ab": 3,
+       "ausblenden_ab": null
+      },
+      "kopf-tief": {
+       "vorsicht_ab": 3,
+       "ausblenden_ab": null
+      }
+     }
+    },
+    {
+     "id": "allein",
+     "wenn": {
+      "begleitung": [
+       "allein",
+       "unklar"
+      ]
+     },
+     "grenzen": {
+      "rueckenlage": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      },
+      "schulter-ueberkopf": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      },
+      "balance-sturz": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      },
+      "fuss-stabilitaet": {
+       "vorsicht_ab": 3,
+       "ausblenden_ab": null
+      }
+     },
+     "hinweis_global": {
+      "stufe": "warnung",
+      "text": "Allein: keine freien Gewichte über Gesicht oder Kopf, kein Hängen und keine Übungen mit Sturzgefahr. Nimm Maschinen oder Kabel, oder trainiere mit Begleitung oder Spotter."
+     }
+    },
+    {
+     "id": "vorwarnung",
+     "wenn": {
+      "vorwarnung": [
+       "ja"
+      ]
+     },
+     "hinweis_global": {
+      "stufe": "info",
+      "text": "Wenn du einen Anfall vorher spürst: Übung sofort beenden, Gewicht sicher ablegen, hinsetzen oder hinlegen und Hilfe holen."
+     }
+    }
+   ],
+   "hinweistexte": {
+    "balance-sturz": {
+     "vorsicht": "Standfest üben: neben Wand, Gerät oder Stuhl und in Reichweite von Hilfe.",
+     "ausblenden": "Sturzrisiko ist zu hoch – nimm eine Variante im Sitzen oder Liegen."
+    },
+    "schulter-ueberkopf": {
+     "vorsicht": "Gewicht oder Körpergewicht über dem Kopf nur mit Sicherung (Spotter, Sicherheitsböcke) und mit Begleitung.",
+     "ausblenden": "Übungen über dem Kopf ohne Sicherung sind für dich aktuell nicht empfohlen."
+    },
+    "rueckenlage": {
+     "vorsicht": "Gewichte über dem Gesicht nur mit Spotter oder an der Maschine, nie allein.",
+     "ausblenden": "Freie Gewichte über dem Gesicht sind ohne Begleitung nicht empfohlen – nimm eine Maschine oder das Kabel."
+    },
+    "kopf-tief": {
+     "vorsicht": "Kopf unter Herzhöhe: kurz halten und langsam aufrichten.",
+     "ausblenden": "Längere Kopf-tief-Positionen sind aktuell nicht empfohlen."
+    },
+    "stoss": {
+     "vorsicht": "Enthält Sprünge oder Landungen: weich landen, wenige Wiederholungen, Beckenboden anspannen.",
+     "ausblenden": "Stöße und Sprünge sind aktuell nicht empfohlen."
+    },
+    "intensitaet": {
+     "vorsicht": "Gleichmäßig atmen, nicht hecheln; Pausen einplanen und genug trinken.",
+     "ausblenden": "Sehr intensive Belastung und Intervalle sind aktuell nicht empfohlen."
+    },
+    "fuss-stabilitaet": {
+     "vorsicht": "Einbeinig: nahe an Wand oder Stuhl üben, Halt nutzen.",
+     "ausblenden": "Freier Einbeinstand ist aktuell zu unsicher."
+    },
+    "boden-lagewechsel": {
+     "vorsicht": "Hinlegen und Aufstehen vom Boden: langsam, mit Stuhl oder Wand als Hilfe.",
+     "ausblenden": "Schnelle Wechsel zwischen Boden und Stand sind aktuell nicht empfohlen."
+    },
+    "wirbelsaeule-axial": {
+     "vorsicht": "Last auf der Wirbelsäule: Gewicht reduzieren, Rumpf anspannen.",
+     "ausblenden": "Schwere Last auf der Wirbelsäule ist aktuell nicht empfohlen."
+    }
+   },
+   "empfohlen": [
+    {
+     "uebung": "gehen",
+     "text": "Gehen ist sturzarm und gut dosierbar.",
+     "max_status": "ok"
+    },
+    {
+     "uebung": "ergometer",
+     "text": "Radfahren auf dem Ergometer ist sturzsicher.",
+     "max_status": "ok"
+    },
+    {
+     "uebung": "sitz-steh",
+     "text": "Beinkraft mit Stuhl als Sicherung.",
+     "max_status": "ok"
+    },
+    {
+     "uebung": "zwerchfellatmung",
+     "text": "Ruhige Atemübung zur Entspannung.",
+     "max_status": "ok"
+    }
+   ],
+   "warnzeichen": [
+    "ein Anfall beginnt, du eine Aura, Zuckungen, einen Blackout oder plötzliche Verwirrung spürst (Übung sofort beenden, Gewicht sicher ablegen, hinlegen, Hilfe holen)",
+    "ein Anfall länger als 5 Minuten dauert, mehrere Anfälle hintereinander auftreten oder du dich dabei verletzt hast (Notruf 112)",
+    "du bei der Übung stürzt oder dir schwarz vor Augen wird",
+    "Schlafmangel, Fieber oder ausgelassene Medikamente vorliegen – dann lieber pausieren"
+   ],
+   "info": "Mit Epilepsie ist regelmäßige Bewegung ausdrücklich erwünscht. Kritisch sind Sturzrisiko und Gewichte über Gesicht oder Kopf ohne Sicherung, Hängen, Schwimmen allein sowie Erschöpfung, Schlafmangel und starkes Hecheln. Sprich Sportarten und Training mit deiner Neurologin ab. Trainingshinweis, keine Diagnose – bei Schmerzen oder Unsicherheit sprich bitte mit deiner Physiotherapie oder Ärztin.",
+   "testfaelle": [
+    {
+     "eingabe": "Epilepsie",
+     "erwartet": true
+    },
+    {
+     "eingabe": "epilepsi",
+     "erwartet": true
+    },
+    {
+     "eingabe": "Krampfanfall",
+     "erwartet": true
+    },
+    {
+     "eingabe": "ich bin Epileptiker",
+     "erwartet": true
+    },
+    {
+     "eingabe": "hab Epilepsie seit Jahren",
+     "erwartet": true
+    },
+    {
+     "eingabe": "antiepileptika",
+     "erwartet": true
+    },
+    {
+     "eingabe": "Anfallsleiden",
+     "erwartet": true
+    },
+    {
+     "eingabe": "kein Epilepsie",
+     "erwartet": false
+    },
+    {
+     "eingabe": "Krampf in der Wade",
+     "erwartet": false
+    },
+    {
+     "eingabe": "Migräne",
+     "erwartet": false
+    }
+   ]
+  },
+  {
+   "id": "thrombose-venen",
+   "name": "Thrombose / Krampfadern",
+   "name_kurz": "Thrombose / Venen",
+   "kategorie": "erkrankung",
+   "region": [
+    "bein",
+    "herz-kreislauf"
+   ],
+   "seitenbezogen": false,
+   "erkennung": {
+    "phrasen": [
+     "thrombose",
+     "beinvenenthrombose",
+     "venenthrombose",
+     "tiefe beinvenenthrombose",
+     "tvt",
+     "armvenenthrombose",
+     "phlebothrombose",
+     "thrombophlebitis",
+     "oberflaechliche venenentzuendung",
+     "venenentzuendung",
+     "thrombosen",
+     "thrombose gehabt",
+     "lungenembolie",
+     "embolie",
+     "krampfadern",
+     "krampfader",
+     "krampfaderleiden",
+     "varikose",
+     "varizen",
+     "besenreiser",
+     "venenschwaeche",
+     "venenleiden",
+     "venenerkrankung",
+     "chronisch venoese insuffizienz",
+     "cvi",
+     "posttrombotisches syndrom",
+     "offenes bein",
+     "ulcus cruris",
+     "kompressionsstruempfe",
+     "stuetzstruempfe",
+     "blutverduenner",
+     "blutverduennung",
+     "antikoagulation",
+     "xarelto",
+     "eliquis",
+     "heparin",
+     "falithrom",
+     "rivaroxaban",
+     "apixaban",
+     "thromboseneigung",
+     "thrombophilie",
+     "faktor v leiden"
+    ],
+    "umgangssprache": [
+     "ich hatte eine thrombose",
+     "hatte mal eine thrombose",
+     "hab krampfadern",
+     "habe krampfadern",
+     "mein bein ist dick und warm",
+     "bein ist geschwollen und tut weh",
+     "ich nehme blutverduenner",
+     "ich muss kompressionsstruempfe tragen",
+     "ich hatte eine lungenembolie",
+     "venen sind kaputt",
+     "schwere beine und krampfadern",
+     "dicke beine mit venenproblemen"
+    ],
+    "nicht_verwechseln_mit": [
+     "herz-kreislauf-sonstiges",
+     "uebergewicht"
+    ]
+   },
+   "rueckfragen": [
+    {
+     "id": "zustand",
+     "frage": "Was trifft zu?",
+     "typ": "einfach",
+     "optionen": [
+      {
+       "id": "krampfadern",
+       "text": "Krampfadern oder Venenschwäche, keine Thrombose"
+      },
+      {
+       "id": "nach",
+       "text": "Thrombose oder Lungenembolie in der Vergangenheit"
+      },
+      {
+       "id": "akut",
+       "text": "Akut: neue einseitige Schwellung, Schmerz oder Wärme (Verdacht)"
+      },
+      {
+       "id": "unklar",
+       "text": "Weiß ich nicht",
+       "unklar": true
+      }
+     ],
+     "standard": "unklar",
+     "hilfe": "Bei Verdacht auf eine frische Thrombose bitte sofort ärztlich abklären lassen, nicht weitertrainieren und die Beine nicht massieren.",
+     "antwort_aus_text": [
+      {
+       "muster": "\\bhatte\\b.{0,30}\\b(thrombose|lungenembolie|embolie)|nach (einer |der )?(thrombose|lungenembolie)|thrombose (gehabt|vor)|tiefe beinvenenthrombose|posttrombotisch",
+       "option": "nach"
+      },
+      {
+       "muster": "krampfader|varikose|varizen|besenreiser|venenschwaeche",
+       "option": "krampfadern"
+      }
+     ]
+    },
+    {
+     "id": "zeit",
+     "frage": "Wie lange ist die Thrombose bzw. Embolie her?",
+     "typ": "einfach",
+     "optionen": [
+      {
+       "id": "unter-3m",
+       "text": "Weniger als 3 Monate"
+      },
+      {
+       "id": "3-6m",
+       "text": "3 bis 6 Monate"
+      },
+      {
+       "id": "ueber-6m",
+       "text": "Mehr als 6 Monate"
+      },
+      {
+       "id": "unklar",
+       "text": "Weiß ich nicht",
+       "unklar": true
+      }
+     ],
+     "standard": "unklar",
+     "zeige_wenn": {
+      "zustand": [
+       "nach",
+       "unklar"
+      ]
+     },
+     "antwort_aus_text": [
+      {
+       "muster": "(vor|seit) (\\d+|ein\\w*|zwei|drei|vier|fuenf|sechs|sieben|acht|zehn|zwoelf) (tag|tagen|woche|wochen)\\b|(vor|seit) (1|2|ein\\w*|zwei) monaten?",
+       "option": "unter-3m"
+      },
+      {
+       "muster": "(vor|seit) (3|4|5|6|drei|vier|fuenf|sechs) monaten?",
+       "option": "3-6m"
+      },
+      {
+       "muster": "(vor|seit) (\\d+|zwei|drei|vier|fuenf|sechs|sieben|acht|neun|zehn|mehreren|vielen) jahren?|letztes jahr|(vor|seit) ([7-9]|1\\d|sieben|acht|neun|zehn|elf|zwoelf) monaten?",
+       "option": "ueber-6m"
+      }
+     ]
+    },
+    {
+     "id": "freigabe",
+     "frage": "Hat deine Ärztin das Training nach der Thrombose freigegeben?",
+     "typ": "einfach",
+     "optionen": [
+      {
+       "id": "ja",
+       "text": "Ja, mit Vorgaben"
+      },
+      {
+       "id": "nein",
+       "text": "Nein, noch nicht"
+      },
+      {
+       "id": "unklar",
+       "text": "Weiß ich nicht",
+       "unklar": true
+      }
+     ],
+     "standard": "unklar",
+     "zeige_wenn": {
+      "zustand": [
+       "nach",
+       "unklar"
+      ]
+     }
+    },
+    {
+     "id": "blutverduenner",
+     "frage": "Nimmst du Blutverdünner (z. B. Marcumar, Xarelto, Eliquis, Heparin)?",
+     "typ": "einfach",
+     "optionen": [
+      {
+       "id": "nein",
+       "text": "Nein"
+      },
+      {
+       "id": "ja",
+       "text": "Ja"
+      },
+      {
+       "id": "unklar",
+       "text": "Weiß ich nicht",
+       "unklar": true
+      }
+     ],
+     "standard": "unklar",
+     "hilfe": "Unter Blutverdünnern bluten Verletzungen stärker. Stürze und Stöße (besonders gegen den Kopf) sind riskant.",
+     "antwort_aus_text": [
+      {
+       "muster": "blutverduenner|marcumar|falithrom|phenprocoumon|xarelto|rivaroxaban|eliquis|apixaban|lixiana|edoxaban|pradaxa|dabigatran|heparin|antikoagulation",
+       "option": "ja"
+      }
+     ]
+    }
+   ],
+   "basis_grenzen": {
+    "pressatmung": {
+     "vorsicht_ab": 3,
+     "ausblenden_ab": null
+    }
+   },
+   "regeln": [
+    {
+     "id": "krampfadern",
+     "wenn": {
+      "zustand": [
+       "krampfadern"
+      ]
+     },
+     "grenzen": {
+      "pressatmung": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": null
+      },
+      "bauchdruck": {
+       "vorsicht_ab": 3,
+       "ausblenden_ab": null
+      }
+     },
+     "hinweis_global": {
+      "stufe": "info",
+      "text": "Bei Krampfadern hilft Bewegung der Wadenmuskeln (Gehen, Radfahren, Wadenheben). Vermeide langes Stillstehen, starkes Pressen und große Hitze. Kompressionsstrümpfe nach Rat deiner Ärztin."
+     }
+    },
+    {
+     "id": "akut",
+     "wenn": {
+      "zustand": [
+       "akut"
+      ]
+     },
+     "grenzen": {
+      "intensitaet": {
+       "vorsicht_ab": null,
+       "ausblenden_ab": 2
+      },
+      "pressatmung": {
+       "vorsicht_ab": null,
+       "ausblenden_ab": 1
+      },
+      "stoss": {
+       "vorsicht_ab": null,
+       "ausblenden_ab": 1
+      },
+      "fuss-belastung": {
+       "vorsicht_ab": null,
+       "ausblenden_ab": 1
+      },
+      "kopf-tief": {
+       "vorsicht_ab": null,
+       "ausblenden_ab": 1
+      },
+      "bauchdruck": {
+       "vorsicht_ab": null,
+       "ausblenden_ab": 2
+      }
+     },
+     "hinweis_global": {
+      "stufe": "stopp",
+      "text": "Bei Verdacht auf eine akute Thrombose bitte sofort ärztlich abklären lassen und nicht weitertrainieren. Bei plötzlicher Atemnot oder Brustschmerz: Notruf 112."
+     }
+    },
+    {
+     "id": "nach-unklar",
+     "wenn": {
+      "zustand": [
+       "unklar"
+      ]
+     },
+     "grenzen": {
+      "pressatmung": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      },
+      "stoss": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      },
+      "balance-sturz": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      },
+      "intensitaet": {
+       "vorsicht_ab": 3,
+       "ausblenden_ab": null
+      }
+     }
+    },
+    {
+     "id": "nach-frisch",
+     "wenn": {
+      "zeit": [
+       "unter-3m",
+       "unklar"
+      ]
+     },
+     "grenzen": {
+      "pressatmung": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      },
+      "stoss": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      },
+      "balance-sturz": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      },
+      "bauchdruck": {
+       "vorsicht_ab": 3,
+       "ausblenden_ab": null
+      },
+      "intensitaet": {
+       "vorsicht_ab": 3,
+       "ausblenden_ab": null
+      }
+     },
+     "hinweis_global": {
+      "stufe": "warnung",
+      "text": "In den ersten Monaten nach einer Thrombose gilt der Plan deiner Ärztin (Blutverdünnung, Kompression). Steigere langsam und vermeide Pressen und Stöße."
+     }
+    },
+    {
+     "id": "nach-mittel",
+     "wenn": {
+      "zeit": [
+       "3-6m"
+      ]
+     },
+     "grenzen": {
+      "pressatmung": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": null
+      },
+      "stoss": {
+       "vorsicht_ab": 3,
+       "ausblenden_ab": null
+      },
+      "balance-sturz": {
+       "vorsicht_ab": 3,
+       "ausblenden_ab": null
+      }
+     }
+    },
+    {
+     "id": "nach-lange",
+     "wenn": {
+      "zeit": [
+       "ueber-6m"
+      ]
+     },
+     "grenzen": {
+      "pressatmung": {
+       "vorsicht_ab": 3,
+       "ausblenden_ab": null
+      }
+     }
+    },
+    {
+     "id": "freigabe-nein",
+     "wenn": {
+      "freigabe": [
+       "nein"
+      ]
+     },
+     "grenzen": {
+      "intensitaet": {
+       "vorsicht_ab": null,
+       "ausblenden_ab": 2
+      },
+      "pressatmung": {
+       "vorsicht_ab": null,
+       "ausblenden_ab": 1
+      },
+      "stoss": {
+       "vorsicht_ab": null,
+       "ausblenden_ab": 1
+      },
+      "balance-sturz": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      }
+     },
+     "hinweis_global": {
+      "stufe": "stopp",
+      "text": "Nach einer Thrombose bitte erst ärztlich klären, wie viel Training erlaubt ist. Bis dahin zeigen wir nur sehr sanfte Bewegung."
+     }
+    },
+    {
+     "id": "freigabe-unklar",
+     "wenn": {
+      "freigabe": [
+       "unklar"
+      ]
+     },
+     "hinweis_global": {
+      "stufe": "warnung",
+      "text": "Ohne ärztliche Freigabe bleibt die App nach einer Thrombose vorsichtig. Frag deine Ärztin nach deiner Belastungsgrenze."
+     }
+    },
+    {
+     "id": "blutverduenner",
+     "wenn": {
+      "blutverduenner": [
+       "ja",
+       "unklar"
+      ]
+     },
+     "grenzen": {
+      "balance-sturz": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      },
+      "stoss": {
+       "vorsicht_ab": 3,
+       "ausblenden_ab": null
+      },
+      "kopf-tief": {
+       "vorsicht_ab": 3,
+       "ausblenden_ab": null
+      }
+     },
+     "hinweis_global": {
+      "stufe": "info",
+      "text": "Unter Blutverdünnern: Sturz- und Stoßrisiko meiden. Blutergüsse, Nasenbluten oder Blut im Urin oder Stuhl bitte ärztlich abklären."
+     }
+    }
+   ],
+   "hinweistexte": {
+    "pressatmung": {
+     "vorsicht": "Gleichmäßig weiteratmen, nicht pressen – Pressen erhöht den Druck in den Beinvenen.",
+     "ausblenden": "Schwere Lasten mit Pressatmung sind aktuell nicht empfohlen."
+    },
+    "bauchdruck": {
+     "vorsicht": "Druck im Bauchraum: gleichmäßig ausatmen, nicht pressen.",
+     "ausblenden": "Starker Druck im Bauchraum ist aktuell nicht empfohlen."
+    },
+    "intensitaet": {
+     "vorsicht": "Moderat bleiben – du solltest noch sprechen können.",
+     "ausblenden": "Sehr intensive Belastung und Intervalle sind aktuell nicht empfohlen."
+    },
+    "stoss": {
+     "vorsicht": "Enthält Sprünge oder Landungen: weich landen, wenige Wiederholungen, Beckenboden anspannen.",
+     "ausblenden": "Stöße und Sprünge sind aktuell nicht empfohlen."
+    },
+    "fuss-belastung": {
+     "vorsicht": "Belastet das Bein: auf Schwellung und Schmerz achten.",
+     "ausblenden": "Belastung des Beins ist aktuell nicht empfohlen."
+    },
+    "kopf-tief": {
+     "vorsicht": "Kopf unter Herzhöhe: kurz halten und langsam aufrichten.",
+     "ausblenden": "Längere Kopf-tief-Positionen sind aktuell nicht empfohlen."
+    },
+    "balance-sturz": {
+     "vorsicht": "Gleichgewicht gefordert: neben Wand oder Stuhl üben.",
+     "ausblenden": "Sturzrisiko aktuell zu hoch."
+    },
+    "knie-last": {
+     "vorsicht": "Hoher Druck aufs Knie: Gewicht konservativ wählen, langsam und kontrolliert.",
+     "ausblenden": "Zu viel Druck auf den Knien – nimm die Alternative."
+    }
+   },
+   "empfohlen": [
+    {
+     "uebung": "gehen",
+     "text": "Gehen aktiviert die Wadenpumpe und fördert den Blutrückstrom.",
+     "max_status": "ok",
+     "nicht_wenn": {
+      "zustand": [
+       "akut"
+      ]
+     }
+    },
+    {
+     "uebung": "ergometer",
+     "text": "Radfahren ist gelenkschonend und aktiviert die Wadenpumpe.",
+     "max_status": "ok",
+     "nicht_wenn": {
+      "zustand": [
+       "akut"
+      ]
+     }
+    },
+    {
+     "uebung": "wadenheben",
+     "text": "Die Wadenpumpe fördert den Rückfluss des Blutes.",
+     "nicht_wenn": {
+      "zustand": [
+       "akut"
+      ]
+     }
+    },
+    {
+     "uebung": "zwerchfellatmung",
+     "text": "Tiefe Bauchatmung unterstützt den Blutrückstrom aus den Beinen.",
+     "max_status": "ok"
+    }
+   ],
+   "warnzeichen": [
+    "ein Bein oder Arm einseitig anschwillt, schmerzt, warm oder verfärbt ist (Verdacht auf Thrombose: nicht weitertrainieren, ärztlich abklären)",
+    "plötzliche Atemnot, Brustschmerz beim Einatmen, Husten mit Blut oder Herzrasen auftreten (Notruf 112 – Verdacht auf Lungenembolie)",
+    "eine Krampfader hart, rot und schmerzhaft wird oder ein offenes Bein oder eine Wunde entsteht",
+    "unter Blutverdünnern starke Blutergüsse, anhaltendes Nasenbluten oder Blut im Urin oder Stuhl auftreten"
+   ],
+   "info": "Mit Krampfadern oder nach einer Thrombose ist Bewegung wichtig, besonders Wadenarbeit. Kritisch sind eine akute Thrombose (dann zuerst Arzt), Pressen, Stöße und Sturzrisiko unter Blutverdünnern. Halte dich an die Vorgaben deiner Ärztin zu Kompression und Blutverdünnung. Trainingshinweis, keine Diagnose – bei Schmerzen oder Unsicherheit sprich bitte mit deiner Physiotherapie oder Ärztin.",
+   "testfaelle": [
+    {
+     "eingabe": "Thrombose",
+     "erwartet": true
+    },
+    {
+     "eingabe": "Krampfadern",
+     "erwartet": true
+    },
+    {
+     "eingabe": "krampfadern am bein",
+     "erwartet": true
+    },
+    {
+     "eingabe": "hatte eine Beinvenenthrombose",
+     "erwartet": true
+    },
+    {
+     "eingabe": "thrombosse",
+     "erwartet": true
+    },
+    {
+     "eingabe": "krampfadren",
+     "erwartet": true
+    },
+    {
+     "eingabe": "ich nehme Blutverdünner",
+     "erwartet": true
+    },
+    {
+     "eingabe": "Lungenembolie",
+     "erwartet": true
+    },
+    {
+     "eingabe": "Krampf in der Wade",
+     "erwartet": false
+    },
+    {
+     "eingabe": "Wadenkrampf",
+     "erwartet": false
+    },
+    {
+     "eingabe": "keine Thrombose",
+     "erwartet": false
+    },
+    {
+     "eingabe": "Kniearthrose",
+     "erwartet": false
+    }
+   ]
+  },
+  {
+   "id": "skoliose",
+   "name": "Skoliose (Wirbelsäulenverkrümmung)",
+   "name_kurz": "Skoliose",
+   "kategorie": "erkrankung",
+   "region": [
+    "wirbelsaeule"
+   ],
+   "seitenbezogen": false,
+   "erkennung": {
+    "phrasen": [
+     "skoliose",
+     "skoliosen",
+     "wirbelsaeulenverkruemmung",
+     "wirbelsaeulenverkruemmungen",
+     "seitliche wirbelsaeulenverkruemmung",
+     "verkruemmte wirbelsaeule",
+     "krumme wirbelsaeule",
+     "schiefe wirbelsaeule",
+     "schiefer ruecken",
+     "seitliche verkruemmung",
+     "ruecken verkruemmt",
+     "idiopathische skoliose",
+     "adoleszentenskoliose",
+     "degenerative skoliose",
+     "lumbalskoliose",
+     "thorakalskoliose",
+     "s skoliose",
+     "c skoliose",
+     "cobb winkel",
+     "rippenbuckel",
+     "korsettversorgung",
+     "skoliosekorsett",
+     "schroth",
+     "schroth methode",
+     "spondylodese",
+     "wirbelsaeulenversteifung",
+     "versteifung der wirbelsaeule"
+    ],
+    "umgangssprache": [
+     "ich hab skoliose",
+     "hab skoliose",
+     "habe skoliose",
+     "meine wirbelsaeule ist schief",
+     "mein ruecken ist schief",
+     "ich hab einen schiefen ruecken",
+     "ich trage ein korsett wegen skoliose",
+     "ein schulterblatt steht hoeher",
+     "meine wirbelsaeule ist seitlich verkruemmt",
+     "wirbelsaeule versteift worden",
+     "ich hab eine krumme wirbelsaeule"
+    ],
+    "nicht_verwechseln_mit": [
+     "rueckenschmerzen-unspezifisch",
+     "morbus-bechterew"
+    ]
+   },
+   "rueckfragen": [
+    {
+     "id": "kurve",
+     "frage": "Wo liegt deine Hauptkrümmung?",
+     "typ": "einfach",
+     "optionen": [
+      {
+       "id": "bws",
+       "text": "Brustwirbelsäule (oberer, mittlerer Rücken)"
+      },
+      {
+       "id": "lws",
+       "text": "Lendenwirbelsäule (unterer Rücken)"
+      },
+      {
+       "id": "s",
+       "text": "S-Form (mehrere Krümmungen)"
+      },
+      {
+       "id": "unklar",
+       "text": "Weiß ich nicht",
+       "unklar": true
+      }
+     ],
+     "standard": "unklar",
+     "antwort_aus_text": [
+      {
+       "muster": "brustwirbel|\\bbws\\b|thorakal",
+       "option": "bws"
+      },
+      {
+       "muster": "lendenwirbel|\\blws\\b|lumbal",
+       "option": "lws"
+      },
+      {
+       "muster": "s ?skoliose|s ?form|doppelt",
+       "option": "s"
+      }
+     ]
+    },
+    {
+     "id": "ausmass",
+     "frage": "Wie stark ist die Krümmung (Cobb-Winkel laut Arzt)?",
+     "typ": "einfach",
+     "optionen": [
+      {
+       "id": "leicht",
+       "text": "Leicht (unter etwa 25°)"
+      },
+      {
+       "id": "mittel",
+       "text": "Mittel (etwa 25° bis 45°)"
+      },
+      {
+       "id": "stark",
+       "text": "Stark (über etwa 45°)"
+      },
+      {
+       "id": "unklar",
+       "text": "Weiß ich nicht",
+       "unklar": true
+      }
+     ],
+     "standard": "unklar",
+     "hilfe": "Bei „Weiß ich nicht“ gilt zur Sicherheit „Stark“. Den Winkel steht im Befund deiner Orthopädin."
+    },
+    {
+     "id": "versorgung",
+     "frage": "Hast du ein Korsett oder wurde die Wirbelsäule operativ versteift?",
+     "typ": "einfach",
+     "optionen": [
+      {
+       "id": "nein",
+       "text": "Weder noch"
+      },
+      {
+       "id": "korsett",
+       "text": "Korsett (aktuell oder im Wachstum)"
+      },
+      {
+       "id": "op",
+       "text": "Versteifungs-OP (Spondylodese)"
+      },
+      {
+       "id": "unklar",
+       "text": "Weiß ich nicht",
+       "unklar": true
+      }
+     ],
+     "standard": "unklar",
+     "antwort_aus_text": [
+      {
+       "muster": "korsett",
+       "option": "korsett"
+      },
+      {
+       "muster": "spondylodese|versteifungs ?op|versteift worden|wirbelsaeulenversteifung|wirbelsaeule versteift",
+       "option": "op"
+      }
+     ]
+    },
+    {
+     "id": "op-zeit",
+     "frage": "Wann war die Versteifungs-OP?",
+     "typ": "einfach",
+     "optionen": [
+      {
+       "id": "unter-6m",
+       "text": "Vor weniger als 6 Monaten"
+      },
+      {
+       "id": "6-12m",
+       "text": "Vor 6 bis 12 Monaten"
+      },
+      {
+       "id": "ueber-1j",
+       "text": "Vor mehr als einem Jahr"
+      },
+      {
+       "id": "unklar",
+       "text": "Weiß ich nicht",
+       "unklar": true
+      }
+     ],
+     "standard": "unklar",
+     "zeige_wenn": {
+      "versorgung": [
+       "op",
+       "unklar"
+      ]
+     },
+     "antwort_aus_text": [
+      {
+       "muster": "(vor|seit) (\\d+|ein\\w*|zwei|drei|vier|fuenf) (tag|tagen|woche|wochen)\\b|(vor|seit) ([1-5]|ein\\w*|zwei|drei|vier|fuenf) monaten?",
+       "option": "unter-6m"
+      },
+      {
+       "muster": "(vor|seit) ([6-9]|1[0-2]|sechs|sieben|acht|neun|zehn|elf|zwoelf) monaten?",
+       "option": "6-12m"
+      },
+      {
+       "muster": "(vor|seit) (\\d+|zwei|drei|vier|fuenf|sechs|sieben|acht|neun|zehn|mehreren|vielen) jahren?|letztes jahr",
+       "option": "ueber-1j"
+      }
+     ]
+    },
+    {
+     "id": "schmerz",
+     "frage": "Hast du Rückenschmerzen oder Ausstrahlung ins Bein?",
+     "typ": "einfach",
+     "optionen": [
+      {
+       "id": "nein",
+       "text": "Kaum"
+      },
+      {
+       "id": "belastung",
+       "text": "Bei Belastung"
+      },
+      {
+       "id": "oft",
+       "text": "Oft oder dauerhaft, auch in Ruhe"
+      },
+      {
+       "id": "unklar",
+       "text": "Weiß ich nicht",
+       "unklar": true
+      }
+     ],
+     "standard": "unklar"
+    }
+   ],
+   "basis_grenzen": {
+    "wirbelsaeule-axial": {
+     "vorsicht_ab": 3,
+     "ausblenden_ab": null
+    },
+    "wirbelsaeule-beugung": {
+     "vorsicht_ab": 3,
+     "ausblenden_ab": null
+    },
+    "wirbelsaeule-rotation": {
+     "vorsicht_ab": 3,
+     "ausblenden_ab": null
+    },
+    "wirbelsaeule-streckung": {
+     "vorsicht_ab": 3,
+     "ausblenden_ab": null
+    }
+   },
+   "regeln": [
+    {
+     "id": "leicht",
+     "wenn": {
+      "ausmass": [
+       "leicht"
+      ]
+     },
+     "modus": "ersetzen",
+     "grenzen": {
+      "wirbelsaeule-axial": {
+       "vorsicht_ab": 3,
+       "ausblenden_ab": null
+      },
+      "wirbelsaeule-beugung": {
+       "vorsicht_ab": 3,
+       "ausblenden_ab": null
+      },
+      "wirbelsaeule-rotation": {
+       "vorsicht_ab": 3,
+       "ausblenden_ab": null
+      }
+     }
+    },
+    {
+     "id": "mittel",
+     "wenn": {
+      "ausmass": [
+       "mittel"
+      ]
+     },
+     "grenzen": {
+      "wirbelsaeule-axial": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": null
+      },
+      "wirbelsaeule-beugung": {
+       "vorsicht_ab": 3,
+       "ausblenden_ab": null
+      },
+      "wirbelsaeule-rotation": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      },
+      "wirbelsaeule-streckung": {
+       "vorsicht_ab": 3,
+       "ausblenden_ab": null
+      }
+     }
+    },
+    {
+     "id": "stark",
+     "wenn": {
+      "ausmass": [
+       "stark",
+       "unklar"
+      ]
+     },
+     "grenzen": {
+      "wirbelsaeule-axial": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      },
+      "wirbelsaeule-beugung": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      },
+      "wirbelsaeule-rotation": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      },
+      "wirbelsaeule-streckung": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      },
+      "stoss": {
+       "vorsicht_ab": 3,
+       "ausblenden_ab": null
+      }
+     },
+     "hinweis_global": {
+      "stufe": "info",
+      "text": "Bei stärkerer Krümmung: Übungen beidseitig gleich ausführen, Rumpf aktiv stabilisieren, keine schwere Last auf der Wirbelsäule. Besprich Grenzen und Übungen (z. B. Schroth) mit deiner Physiotherapie."
+     }
+    },
+    {
+     "id": "korsett",
+     "wenn": {
+      "versorgung": [
+       "korsett"
+      ]
+     },
+     "hinweis_global": {
+      "stufe": "info",
+      "text": "Mit Korsett gelten die Tragezeiten und Vorgaben deiner Orthopädie. Frag, welche Übungen mit und ohne Korsett gedacht sind."
+     }
+    },
+    {
+     "id": "op-unter-6m",
+     "wenn": {
+      "op-zeit": [
+       "unter-6m"
+      ]
+     },
+     "grenzen": {
+      "wirbelsaeule-axial": {
+       "vorsicht_ab": null,
+       "ausblenden_ab": 1
+      },
+      "wirbelsaeule-beugung": {
+       "vorsicht_ab": null,
+       "ausblenden_ab": 1
+      },
+      "wirbelsaeule-rotation": {
+       "vorsicht_ab": null,
+       "ausblenden_ab": 1
+      },
+      "wirbelsaeule-streckung": {
+       "vorsicht_ab": null,
+       "ausblenden_ab": 1
+      },
+      "stoss": {
+       "vorsicht_ab": null,
+       "ausblenden_ab": 1
+      },
+      "intensitaet": {
+       "vorsicht_ab": null,
+       "ausblenden_ab": 2
+      },
+      "pressatmung": {
+       "vorsicht_ab": null,
+       "ausblenden_ab": 2
+      },
+      "bauchdruck": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      }
+     },
+     "hinweis_global": {
+      "stufe": "stopp",
+      "text": "Nach einer Wirbelsäulen-Versteifung gelten die Vorgaben deiner Klinik. Training erst nach Freigabe. Bis dahin zeigen wir nur sanfte Bewegung."
+     }
+    },
+    {
+     "id": "op-6-12m",
+     "wenn": {
+      "op-zeit": [
+       "6-12m",
+       "unklar"
+      ]
+     },
+     "grenzen": {
+      "wirbelsaeule-axial": {
+       "vorsicht_ab": 1,
+       "ausblenden_ab": 2
+      },
+      "wirbelsaeule-beugung": {
+       "vorsicht_ab": 1,
+       "ausblenden_ab": 2
+      },
+      "wirbelsaeule-rotation": {
+       "vorsicht_ab": 1,
+       "ausblenden_ab": 2
+      },
+      "wirbelsaeule-streckung": {
+       "vorsicht_ab": 1,
+       "ausblenden_ab": 2
+      },
+      "stoss": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      },
+      "pressatmung": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      },
+      "intensitaet": {
+       "vorsicht_ab": 3,
+       "ausblenden_ab": null
+      }
+     },
+     "hinweis_global": {
+      "stufe": "warnung",
+      "text": "Nach einer Versteifung braucht der Knochen etwa ein Jahr, bis er fest verwachsen ist. Es gelten die Vorgaben deiner Operateurin."
+     }
+    },
+    {
+     "id": "op-lange",
+     "wenn": {
+      "op-zeit": [
+       "ueber-1j"
+      ]
+     },
+     "grenzen": {
+      "wirbelsaeule-axial": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      },
+      "wirbelsaeule-beugung": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      },
+      "wirbelsaeule-rotation": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      },
+      "wirbelsaeule-streckung": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      },
+      "stoss": {
+       "vorsicht_ab": 3,
+       "ausblenden_ab": null
+      }
+     }
+    },
+    {
+     "id": "schmerz-belastung",
+     "wenn": {
+      "schmerz": [
+       "belastung",
+       "unklar"
+      ]
+     },
+     "grenzen": {
+      "wirbelsaeule-axial": {
+       "vorsicht_ab": 3,
+       "ausblenden_ab": null
+      },
+      "wirbelsaeule-beugung": {
+       "vorsicht_ab": 3,
+       "ausblenden_ab": null
+      }
+     }
+    },
+    {
+     "id": "schmerz-oft",
+     "wenn": {
+      "schmerz": [
+       "oft"
+      ]
+     },
+     "grenzen": {
+      "wirbelsaeule-axial": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      },
+      "wirbelsaeule-beugung": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      },
+      "wirbelsaeule-rotation": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      },
+      "stoss": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      }
+     },
+     "hinweis_global": {
+      "stufe": "warnung",
+      "text": "Dauerhafte Rückenschmerzen oder Ausstrahlung bitte ärztlich abklären lassen. Bis dahin nur moderate Übungen ohne schwere Last."
+     }
+    }
+   ],
+   "hinweistexte": {
+    "wirbelsaeule-axial": {
+     "vorsicht": "Last auf der Wirbelsäule: Gewicht reduzieren, Rumpf anspannen.",
+     "ausblenden": "Schwere Last auf der Wirbelsäule ist aktuell nicht empfohlen."
+    },
+    "wirbelsaeule-beugung": {
+     "vorsicht": "Rücken neutral halten, Bauch nicht nach vorn wölben, Gewicht moderat.",
+     "ausblenden": "Rumpfbeugen gegen Widerstand sind aktuell nicht empfohlen."
+    },
+    "wirbelsaeule-rotation": {
+     "vorsicht": "Drehung langsam und ohne Zusatzgewicht.",
+     "ausblenden": "Schwere oder schnelle Rumpfdrehungen sind aktuell nicht empfohlen."
+    },
+    "wirbelsaeule-streckung": {
+     "vorsicht": "Nicht ins Hohlkreuz drücken, Bewegung nur bis zur bequemen Endstellung.",
+     "ausblenden": "Überstreckung im Rücken ist aktuell nicht empfohlen."
+    },
+    "stoss": {
+     "vorsicht": "Enthält Sprünge oder Landungen: weich landen, wenige Wiederholungen, Beckenboden anspannen.",
+     "ausblenden": "Stöße und Sprünge sind aktuell nicht empfohlen."
+    },
+    "pressatmung": {
+     "vorsicht": "Gleichmäßig weiteratmen, nicht pressen; Gewicht so wählen, dass es ohne Pressen geht.",
+     "ausblenden": "Schwere Lasten mit Pressatmung sind aktuell nicht empfohlen."
+    },
+    "intensitaet": {
+     "vorsicht": "Moderat bleiben – du solltest noch sprechen können.",
+     "ausblenden": "Sehr intensive Belastung und Intervalle sind aktuell nicht empfohlen."
+    },
+    "bauchdruck": {
+     "vorsicht": "Druck im Bauchraum: gleichmäßig ausatmen bei Anstrengung, nicht pressen, Bauch nicht nach vorn wölben.",
+     "ausblenden": "Starker Druck im Bauchraum ist aktuell nicht empfohlen."
+    }
+   },
+   "empfohlen": [
+    {
+     "uebung": "bird-dog",
+     "text": "Stabilisiert den Rumpf ohne Last auf der Wirbelsäule – beide Seiten gleich oft.",
+     "max_status": "ok"
+    },
+    {
+     "uebung": "dead-bug",
+     "text": "Rumpfstabilisation in Rückenlage, ruhig und kontrolliert.",
+     "max_status": "ok"
+    },
+    {
+     "uebung": "katze-kuh",
+     "text": "Sanfte Beweglichkeit der Wirbelsäule.",
+     "max_status": "ok"
+    },
+    {
+     "uebung": "zwerchfellatmung",
+     "text": "Atemübung, die auch den Brustkorb weitet.",
+     "max_status": "ok"
+    },
+    {
+     "uebung": "gehen",
+     "text": "Gehen hält Rücken und Kreislauf in Bewegung.",
+     "max_status": "ok"
+    }
+   ],
+   "warnzeichen": [
+    "neue, starke oder nächtliche Rückenschmerzen auftreten",
+    "Taubheit, Kribbeln oder Schwäche in Armen oder Beinen auftritt oder die Blasen- oder Darmfunktion gestört ist (Notfall, ärztlich abklären)",
+    "Atemnot schon bei leichter Belastung auftritt",
+    "sich die Schiefstellung sichtbar schnell verändert oder nach einer Operation die Wunde schmerzt, rot ist oder Fieber auftritt"
+   ],
+   "info": "Bei Skoliose sind Rumpfkraft, Haltung und Ausdauer ausdrücklich erwünscht. Kritisch sind schwere Last auf der Wirbelsäule, extreme Beugung oder Drehung unter Last und – nach einer Versteifung – alles vor der Freigabe. Die App wertet nicht seitenweise; achte selbst auf gleichmäßige Ausführung links und rechts und frag deine Physiotherapie. Trainingshinweis, keine Diagnose – bei Schmerzen oder Unsicherheit sprich bitte mit deiner Physiotherapie oder Ärztin.",
+   "testfaelle": [
+    {
+     "eingabe": "Skoliose",
+     "erwartet": true
+    },
+    {
+     "eingabe": "skolliose",
+     "erwartet": true
+    },
+    {
+     "eingabe": "skoliose lws",
+     "erwartet": true
+    },
+    {
+     "eingabe": "Wirbelsäulenverkrümmung",
+     "erwartet": true
+    },
+    {
+     "eingabe": "ich hab einen schiefen Rücken",
+     "erwartet": true
+    },
+    {
+     "eingabe": "S-Skoliose",
+     "erwartet": true
+    },
+    {
+     "eingabe": "Skoliose-Korsett",
+     "erwartet": true
+    },
+    {
+     "eingabe": "kein Skoliose",
+     "erwartet": false
+    },
+    {
+     "eingabe": "Rückenschmerzen",
+     "erwartet": false
+    },
+    {
+     "eingabe": "Bandscheibenvorfall",
+     "erwartet": false
+    }
+   ]
+  },
+  {
+   "id": "morbus-bechterew",
+   "name": "Morbus Bechterew (Spondyloarthritis)",
+   "name_kurz": "Morbus Bechterew",
+   "kategorie": "erkrankung",
+   "region": [
+    "wirbelsaeule"
+   ],
+   "seitenbezogen": false,
+   "erkennung": {
+    "phrasen": [
+     "morbus bechterew",
+     "bechterew",
+     "m bechterew",
+     "bechterew krankheit",
+     "bechterew erkrankung",
+     "bechterewkrankheit",
+     "spondylitis ankylosans",
+     "ankylosierende spondylitis",
+     "ankylosing spondylitis",
+     "spondyloarthritis",
+     "axiale spondyloarthritis",
+     "axspa",
+     "nicht radiologische axiale spondyloarthritis",
+     "entzuendlicher rueckenschmerz",
+     "bambusstab",
+     "bambusstabwirbelsaeule",
+     "iliosakralgelenksentzuendung",
+     "sakroiliitis",
+     "hla b27",
+     "hlab27",
+     "hla b 27",
+     "rheuma wirbelsaeule"
+    ],
+    "umgangssprache": [
+     "ich hab bechterew",
+     "hab bechterew",
+     "habe bechterew",
+     "meine wirbelsaeule versteift",
+     "mein ruecken wird steif",
+     "ruecken morgens steif besser bei bewegung",
+     "nachts ruecken schmerzen und morgens steif",
+     "hla b27 positiv",
+     "ich hab morbus bechterew",
+     "mein ruecken versteift sich"
+    ],
+    "nicht_verwechseln_mit": [
+     "rheuma",
+     "skoliose",
+     "rueckenschmerzen-unspezifisch"
+    ]
+   },
+   "rueckfragen": [
+    {
+     "id": "schub",
+     "frage": "Hast du gerade einen Schub (mehr Rückenschmerz und Steifheit nachts, morgens)?",
+     "typ": "einfach",
+     "optionen": [
+      {
+       "id": "nein",
+       "text": "Nein, aktuell ruhig"
+      },
+      {
+       "id": "ja",
+       "text": "Ja, aktuell Schub"
+      },
+      {
+       "id": "unklar",
+       "text": "Weiß ich nicht",
+       "unklar": true
+      }
+     ],
+     "standard": "unklar",
+     "hilfe": "Im Schub sind sanfte Beweglichkeit und Atmung richtig, aber keine Kraft- und Stoßbelastung.",
+     "antwort_aus_text": [
+      {
+       "muster": "(?<!kein )(?<!keinen )(?<!ohne )\\bschub\\b",
+       "option": "ja"
+      },
+      {
+       "muster": "schubfrei|remission|(kein|keinen|ohne) schub",
+       "option": "nein"
+      }
+     ]
+    },
+    {
+     "id": "versteifung",
+     "frage": "Wie beweglich ist deine Wirbelsäule?",
+     "typ": "einfach",
+     "optionen": [
+      {
+       "id": "gering",
+       "text": "Gut beweglich, kaum Einschränkung"
+      },
+      {
+       "id": "maessig",
+       "text": "Eingeschränkt (Vorbeugen oder Drehen deutlich schwerer)"
+      },
+      {
+       "id": "stark",
+       "text": "Stark versteift oder deutlich nach vorn gebeugte Haltung"
+      },
+      {
+       "id": "unklar",
+       "text": "Weiß ich nicht",
+       "unklar": true
+      }
+     ],
+     "standard": "unklar",
+     "hilfe": "Eine stark versteifte Wirbelsäule kann schon bei kleinen Stößen oder Stürzen brechen.",
+     "antwort_aus_text": [
+      {
+       "muster": "komplett versteift|stark versteift|bambusstab",
+       "option": "stark"
+      }
+     ]
+    },
+    {
+     "id": "hueften",
+     "frage": "Sind deine Hüftgelenke betroffen (Leisten- oder Hüftschmerz, Einschränkung)?",
+     "typ": "einfach",
+     "optionen": [
+      {
+       "id": "nein",
+       "text": "Nein"
+      },
+      {
+       "id": "ja",
+       "text": "Ja"
+      },
+      {
+       "id": "unklar",
+       "text": "Weiß ich nicht",
+       "unklar": true
+      }
+     ],
+     "standard": "unklar",
+     "antwort_aus_text": [
+      {
+       "muster": "huefte|hueften|leiste|coxitis",
+       "option": "ja"
+      }
+     ]
+    }
+   ],
+   "basis_grenzen": {
+    "stoss": {
+     "vorsicht_ab": 3,
+     "ausblenden_ab": null
+    },
+    "balance-sturz": {
+     "vorsicht_ab": 3,
+     "ausblenden_ab": null
+    }
+   },
+   "regeln": [
+    {
+     "id": "schub-ja",
+     "wenn": {
+      "schub": [
+       "ja"
+      ]
+     },
+     "grenzen": {
+      "intensitaet": {
+       "vorsicht_ab": null,
+       "ausblenden_ab": 2
+      },
+      "stoss": {
+       "vorsicht_ab": null,
+       "ausblenden_ab": 1
+      },
+      "wirbelsaeule-axial": {
+       "vorsicht_ab": null,
+       "ausblenden_ab": 2
+      },
+      "wirbelsaeule-beugung": {
+       "vorsicht_ab": null,
+       "ausblenden_ab": 2
+      },
+      "wirbelsaeule-rotation": {
+       "vorsicht_ab": null,
+       "ausblenden_ab": 2
+      },
+      "wirbelsaeule-streckung": {
+       "vorsicht_ab": null,
+       "ausblenden_ab": 2
+      },
+      "pressatmung": {
+       "vorsicht_ab": null,
+       "ausblenden_ab": 2
+      },
+      "balance-sturz": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      }
+     },
+     "hinweis_global": {
+      "stufe": "stopp",
+      "text": "Im akuten Schub bitte kein Krafttraining und keine Stöße. Wir zeigen nur sanfte Beweglichkeit und Atmung. Sprich Schub und Belastung mit deiner Rheumatologin ab."
+     }
+    },
+    {
+     "id": "schub-unklar",
+     "wenn": {
+      "schub": [
+       "unklar"
+      ]
+     },
+     "grenzen": {
+      "intensitaet": {
+       "vorsicht_ab": 3,
+       "ausblenden_ab": null
+      },
+      "stoss": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      },
+      "wirbelsaeule-axial": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": null
+      },
+      "wirbelsaeule-beugung": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": null
+      },
+      "wirbelsaeule-rotation": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": null
+      },
+      "wirbelsaeule-streckung": {
+       "vorsicht_ab": 3,
+       "ausblenden_ab": null
+      },
+      "pressatmung": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      }
+     },
+     "hinweis_global": {
+      "stufe": "warnung",
+      "text": "Wenn dein Rücken gerade deutlich schmerzhafter und steifer ist als sonst, ist das ein Schub: dann nur sanfte Übungen. Ändere die Antwort bei Bedarf."
+     }
+    },
+    {
+     "id": "mittel",
+     "wenn": {
+      "versteifung": [
+       "maessig"
+      ]
+     },
+     "grenzen": {
+      "wirbelsaeule-axial": {
+       "vorsicht_ab": 3,
+       "ausblenden_ab": null
+      },
+      "wirbelsaeule-beugung": {
+       "vorsicht_ab": 3,
+       "ausblenden_ab": null
+      },
+      "wirbelsaeule-rotation": {
+       "vorsicht_ab": 3,
+       "ausblenden_ab": null
+      },
+      "stoss": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      },
+      "balance-sturz": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      },
+      "nacken": {
+       "vorsicht_ab": 3,
+       "ausblenden_ab": null
+      }
+     }
+    },
+    {
+     "id": "stark",
+     "wenn": {
+      "versteifung": [
+       "stark",
+       "unklar"
+      ]
+     },
+     "grenzen": {
+      "wirbelsaeule-axial": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      },
+      "wirbelsaeule-beugung": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      },
+      "wirbelsaeule-rotation": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      },
+      "wirbelsaeule-streckung": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      },
+      "stoss": {
+       "vorsicht_ab": 1,
+       "ausblenden_ab": 2
+      },
+      "balance-sturz": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      },
+      "nacken": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      },
+      "boden-lagewechsel": {
+       "vorsicht_ab": 3,
+       "ausblenden_ab": null
+      },
+      "kopf-tief": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      }
+     },
+     "hinweis_global": {
+      "stufe": "warnung",
+      "text": "Eine versteifte Wirbelsäule bricht leichter, auch bei kleinen Stößen oder Stürzen. Keine Sprünge, kein Kampfsport, keine Übungen mit Sturzrisiko. Beweglichkeit nie erzwingen."
+     }
+    },
+    {
+     "id": "hueften",
+     "wenn": {
+      "hueften": [
+       "ja",
+       "unklar"
+      ]
+     },
+     "grenzen": {
+      "hueft-beugung-tief": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      },
+      "hueft-innenrotation": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      },
+      "hueft-aussenrotation": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      },
+      "stoss": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      },
+      "knie-last": {
+       "vorsicht_ab": 3,
+       "ausblenden_ab": null
+      }
+     }
+    }
+   ],
+   "hinweistexte": {
+    "intensitaet": {
+     "vorsicht": "Moderat bleiben – du solltest noch sprechen können.",
+     "ausblenden": "Sehr intensive Belastung und Intervalle sind aktuell nicht empfohlen."
+    },
+    "stoss": {
+     "vorsicht": "Enthält Sprünge oder Landungen: weich landen, wenige Wiederholungen, Beckenboden anspannen.",
+     "ausblenden": "Stöße und Sprünge sind aktuell nicht empfohlen."
+    },
+    "wirbelsaeule-axial": {
+     "vorsicht": "Last auf der Wirbelsäule: Gewicht reduzieren, Rumpf anspannen.",
+     "ausblenden": "Schwere Last auf der Wirbelsäule ist aktuell nicht empfohlen."
+    },
+    "wirbelsaeule-beugung": {
+     "vorsicht": "Rücken neutral halten, Bauch nicht nach vorn wölben, Gewicht moderat.",
+     "ausblenden": "Rumpfbeugen gegen Widerstand sind aktuell nicht empfohlen."
+    },
+    "wirbelsaeule-rotation": {
+     "vorsicht": "Drehung langsam und ohne Zusatzgewicht.",
+     "ausblenden": "Schwere oder schnelle Rumpfdrehungen sind aktuell nicht empfohlen."
+    },
+    "wirbelsaeule-streckung": {
+     "vorsicht": "Nicht ins Hohlkreuz drücken, Bewegung nur bis zur bequemen Endstellung.",
+     "ausblenden": "Überstreckung im Rücken ist aktuell nicht empfohlen."
+    },
+    "pressatmung": {
+     "vorsicht": "Gleichmäßig weiteratmen, nicht pressen; Gewicht so wählen, dass es ohne Pressen geht.",
+     "ausblenden": "Schwere Lasten mit Pressatmung sind aktuell nicht empfohlen."
+    },
+    "balance-sturz": {
+     "vorsicht": "Gleichgewicht gefordert: neben Wand oder Stuhl üben.",
+     "ausblenden": "Sturzrisiko aktuell zu hoch."
+    },
+    "nacken": {
+     "vorsicht": "Kopf in Verlängerung der Wirbelsäule halten, Blick nach vorn.",
+     "ausblenden": "Last oder Überstreckung im Nacken ist aktuell nicht empfohlen."
+    },
+    "boden-lagewechsel": {
+     "vorsicht": "Hinlegen und Aufstehen vom Boden: langsam, mit Stuhl oder Wand als Hilfe.",
+     "ausblenden": "Schnelle Wechsel zwischen Boden und Stand sind aktuell nicht empfohlen."
+    },
+    "kopf-tief": {
+     "vorsicht": "Kopf unter Herzhöhe: kurz halten und langsam aufrichten.",
+     "ausblenden": "Längere Kopf-tief-Positionen sind aktuell nicht empfohlen."
+    },
+    "hueft-beugung-tief": {
+     "vorsicht": "Hüfte nicht tiefer als 90° beugen: Stuhl oder Box als Tiefenbegrenzer, Rücken gerade.",
+     "ausblenden": "Zu tiefe Hüftbeugung – nimm die Alternative."
+    },
+    "hueft-innenrotation": {
+     "vorsicht": "Hüfte nur in einem schmerzfreien Bereich eindrehen.",
+     "ausblenden": "Starkes Eindrehen der Hüfte ist aktuell nicht empfohlen."
+    },
+    "hueft-aussenrotation": {
+     "vorsicht": "Hüfte nur in einem schmerzfreien Bereich ausdrehen.",
+     "ausblenden": "Starkes Ausdrehen der Hüfte ist aktuell nicht empfohlen."
+    },
+    "knie-last": {
+     "vorsicht": "Hoher Druck aufs Knie: Gewicht konservativ wählen, langsam und kontrolliert.",
+     "ausblenden": "Zu viel Druck auf den Knien – nimm die Alternative."
+    }
+   },
+   "empfohlen": [
+    {
+     "uebung": "zwerchfellatmung",
+     "text": "Atemübung hält den Brustkorb beweglich.",
+     "max_status": "ok"
+    },
+    {
+     "uebung": "katze-kuh",
+     "text": "Sanfte Beweglichkeit der Wirbelsäule – täglich.",
+     "max_status": "ok"
+    },
+    {
+     "uebung": "open-book",
+     "text": "Sanfte Drehung des Brustkorbs in Seitlage.",
+     "max_status": "ok"
+    },
+    {
+     "uebung": "gehen",
+     "text": "Gehen hält Ausdauer und Haltung in Schwung.",
+     "max_status": "ok",
+     "nicht_wenn": {
+      "schub": [
+       "ja"
+      ]
+     }
+    },
+    {
+     "uebung": "kobra",
+     "text": "Sanfte Streckung gegen die Beugehaltung – nur schmerzfrei.",
+     "nicht_wenn": {
+      "versteifung": [
+       "stark",
+       "unklar"
+      ]
+     }
+    }
+   ],
+   "warnzeichen": [
+    "nach einem Sturz oder Stoß plötzlich starker Rückenschmerz auftritt, auch bei kleinem Anlass (Wirbelbruch möglich, ärztlich abklären)",
+    "Taubheit, Schwäche in den Beinen oder Störungen von Blase oder Darm auftreten (Notfall)",
+    "ein Auge rot, schmerzhaft und lichtempfindlich wird (Augenentzündung, zeitnah Augenarzt)",
+    "starke Brustschmerzen oder Atemnot auftreten"
+   ],
+   "info": "Bei Morbus Bechterew ist tägliche Bewegung ein Kern der Behandlung: Beweglichkeit, Haltung, Atmung und Ausdauer. Kritisch sind der akute Schub, Stöße und Sturzrisiko bei versteifter Wirbelsäule sowie Zwang in die Endstellung. Sprich Training und Schub mit deiner Rheumatologin und Physiotherapie ab. Trainingshinweis, keine Diagnose – bei Schmerzen oder Unsicherheit sprich bitte mit deiner Physiotherapie oder Ärztin.",
+   "testfaelle": [
+    {
+     "eingabe": "Morbus Bechterew",
+     "erwartet": true
+    },
+    {
+     "eingabe": "bechterew",
+     "erwartet": true
+    },
+    {
+     "eingabe": "bechtrew",
+     "erwartet": true
+    },
+    {
+     "eingabe": "morbus bechterev",
+     "erwartet": true
+    },
+    {
+     "eingabe": "Spondylitis ankylosans",
+     "erwartet": true
+    },
+    {
+     "eingabe": "axiale Spondyloarthritis",
+     "erwartet": true
+    },
+    {
+     "eingabe": "HLA-B27 positiv",
+     "erwartet": true
+    },
+    {
+     "eingabe": "kein Bechterew",
+     "erwartet": false
+    },
+    {
+     "eingabe": "Rückenschmerzen",
+     "erwartet": false
+    },
+    {
+     "eingabe": "Skoliose",
+     "erwartet": false
+    },
+    {
+     "eingabe": "Rheuma",
+     "erwartet": false
+    }
+   ]
+  },
+  {
+   "id": "long-covid",
+   "name": "Long Covid / Post-Covid",
+   "name_kurz": "Long Covid",
+   "kategorie": "zustand",
+   "region": [
+    "allgemein"
+   ],
+   "seitenbezogen": false,
+   "erkennung": {
+    "phrasen": [
+     "long covid",
+     "longcovid",
+     "post covid",
+     "postcovid",
+     "post covid syndrom",
+     "postcovid syndrom",
+     "long covid syndrom",
+     "pasc",
+     "post acute covid",
+     "postakutes covid syndrom",
+     "nach covid erschoepft",
+     "nach corona erschoepft",
+     "seit corona erschoepft",
+     "seit covid erschoepft",
+     "nach corona muede",
+     "nach covid muede",
+     "nach covid nicht fit",
+     "nach corona nicht fit",
+     "coronafolgen",
+     "covidfolgen",
+     "folgen von covid",
+     "folgen von corona",
+     "corona spaetfolgen",
+     "covid spaetfolgen",
+     "post exertionelle malaise",
+     "post exertional malaise",
+     "pem",
+     "belastungsintoleranz",
+     "me cfs",
+     "mecfs",
+     "chronisches fatigue syndrom",
+     "chronic fatigue",
+     "fatigue syndrom",
+     "postvirales syndrom",
+     "postvirale erschoepfung",
+     "pots",
+     "pots syndrom"
+    ],
+    "umgangssprache": [
+     "nach corona nicht mehr belastbar",
+     "nach covid nicht mehr belastbar",
+     "ich hab long covid",
+     "hab long covid",
+     "habe long covid",
+     "seit corona bin ich nicht mehr belastbar",
+     "nach corona nicht mehr fit",
+     "nach covid geht nichts mehr",
+     "ich bin seit covid staendig erschoepft",
+     "nach dem sport bin ich tagelang platt",
+     "nach anstrengung geht es mir tage schlecht",
+     "ich crashe nach belastung",
+     "nach dem training crash",
+     "seit corona kaum belastbar",
+     "seit covid immer muede und kurzatmig"
+    ],
+    "nicht_verwechseln_mit": [
+     "herz-kreislauf-sonstiges",
+     "asthma",
+     "schwindel-gleichgewicht"
+    ]
+   },
+   "rueckfragen": [
+    {
+     "id": "pem",
+     "frage": "Geht es dir nach Anstrengung deutlich schlechter, oft erst 1–2 Tage später (Crash)?",
+     "typ": "einfach",
+     "optionen": [
+      {
+       "id": "nein",
+       "text": "Nein, ich erhole mich nach kurzer Zeit"
+      },
+      {
+       "id": "manchmal",
+       "text": "Manchmal, die Verschlechterung hält einige Tage an"
+      },
+      {
+       "id": "oft",
+       "text": "Ja, regelmäßig oder stark (Crash über Tage oder Wochen)"
+      },
+      {
+       "id": "unklar",
+       "text": "Weiß ich nicht",
+       "unklar": true
+      }
+     ],
+     "standard": "unklar",
+     "hilfe": "Dieses Muster heißt Post-Exertional Malaise (PEM). Dann zählt Pacing: unterhalb der eigenen Grenze bleiben, nie bis zur Erschöpfung, nicht steigern nach Plan.",
+     "antwort_aus_text": [
+      {
+       "muster": "(?<!kein )(?<!keine )(post ?exerti\\w+|\\bpem\\b|crash\\w*|nach (dem )?(sport|training|anstrengung|belastung)\\w* (tage|tagelang|wochen)\\w* (platt|schlecht|erschoepft|im bett))",
+       "option": "oft"
+      }
+     ]
+    },
+    {
+     "id": "alltag",
+     "frage": "Wie belastbar bist du im Alltag?",
+     "typ": "einfach",
+     "optionen": [
+      {
+       "id": "gut",
+       "text": "Fast normal (Alltag und Arbeit gut machbar)"
+      },
+      {
+       "id": "eingeschraenkt",
+       "text": "Eingeschränkt (Alltag anstrengend, Pausen nötig)"
+      },
+      {
+       "id": "stark",
+       "text": "Stark eingeschränkt (oft bettlägerig oder nur kurze Wege)"
+      },
+      {
+       "id": "unklar",
+       "text": "Weiß ich nicht",
+       "unklar": true
+      }
+     ],
+     "standard": "unklar"
+    },
+    {
+     "id": "herz",
+     "frage": "Hattest du nach Covid Herz- oder Lungenbeschwerden (Herzrasen, Brustschmerz, Atemnot)?",
+     "typ": "einfach",
+     "optionen": [
+      {
+       "id": "nein",
+       "text": "Nein"
+      },
+      {
+       "id": "abgeklaert",
+       "text": "Ja, ärztlich abgeklärt und für Training freigegeben"
+      },
+      {
+       "id": "offen",
+       "text": "Ja, noch nicht abgeklärt"
+      },
+      {
+       "id": "unklar",
+       "text": "Weiß ich nicht",
+       "unklar": true
+      }
+     ],
+     "standard": "unklar",
+     "hilfe": "Nach einer Herzmuskelentzündung ist Training erst nach ärztlicher Freigabe erlaubt."
+    },
+    {
+     "id": "kreislauf",
+     "frage": "Wird dir beim Aufstehen schwindelig oder rast dein Herz (Kreislauf, POTS)?",
+     "typ": "einfach",
+     "optionen": [
+      {
+       "id": "nein",
+       "text": "Nein"
+      },
+      {
+       "id": "ja",
+       "text": "Ja"
+      },
+      {
+       "id": "unklar",
+       "text": "Weiß ich nicht",
+       "unklar": true
+      }
+     ],
+     "standard": "unklar",
+     "antwort_aus_text": [
+      {
+       "muster": "\\bpots\\b|beim aufstehen (schwindel|schwarz|herzrasen)|kreislauf",
+       "option": "ja"
+      }
+     ]
+    }
+   ],
+   "basis_grenzen": {
+    "intensitaet": {
+     "vorsicht_ab": 3,
+     "ausblenden_ab": null
+    },
+    "pressatmung": {
+     "vorsicht_ab": 3,
+     "ausblenden_ab": null
+    }
+   },
+   "regeln": [
+    {
+     "id": "pem-oft",
+     "wenn": {
+      "pem": [
+       "oft"
+      ]
+     },
+     "grenzen": {
+      "intensitaet": {
+       "vorsicht_ab": null,
+       "ausblenden_ab": 2
+      },
+      "pressatmung": {
+       "vorsicht_ab": null,
+       "ausblenden_ab": 1
+      },
+      "stoss": {
+       "vorsicht_ab": null,
+       "ausblenden_ab": 1
+      },
+      "boden-lagewechsel": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      },
+      "wirbelsaeule-axial": {
+       "vorsicht_ab": null,
+       "ausblenden_ab": 2
+      },
+      "kopf-tief": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      }
+     },
+     "hinweis_global": {
+      "stufe": "stopp",
+      "text": "Bei Crash nach Anstrengung zählt Pacing: nur sehr sanfte, kurze Aktivität deutlich unter deiner Grenze, nie bis zur Erschöpfung, keine Steigerung nach Plan. Bei ersten Crash-Zeichen sofort stoppen und ruhen. Sprich das Vorgehen mit deiner Ärztin ab."
+     }
+    },
+    {
+     "id": "pem-manchmal",
+     "wenn": {
+      "pem": [
+       "manchmal",
+       "unklar"
+      ]
+     },
+     "grenzen": {
+      "intensitaet": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      },
+      "pressatmung": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      },
+      "stoss": {
+       "vorsicht_ab": 1,
+       "ausblenden_ab": 2
+      },
+      "boden-lagewechsel": {
+       "vorsicht_ab": 3,
+       "ausblenden_ab": null
+      },
+      "kopf-tief": {
+       "vorsicht_ab": 3,
+       "ausblenden_ab": null
+      }
+     },
+     "hinweis_global": {
+      "stufe": "warnung",
+      "text": "Wenn Anstrengung dich zurückwirft, bleib deutlich unter deiner Grenze, mach kurze Einheiten mit langen Pausen und steigere nur, wenn du danach stabil bleibst. Bei Crash-Zeichen sofort aufhören."
+     }
+    },
+    {
+     "id": "alltag-eingeschraenkt",
+     "wenn": {
+      "alltag": [
+       "eingeschraenkt",
+       "unklar"
+      ]
+     },
+     "grenzen": {
+      "intensitaet": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      },
+      "pressatmung": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      },
+      "stoss": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      }
+     }
+    },
+    {
+     "id": "alltag-stark",
+     "wenn": {
+      "alltag": [
+       "stark"
+      ]
+     },
+     "grenzen": {
+      "intensitaet": {
+       "vorsicht_ab": null,
+       "ausblenden_ab": 2
+      },
+      "pressatmung": {
+       "vorsicht_ab": null,
+       "ausblenden_ab": 1
+      },
+      "stoss": {
+       "vorsicht_ab": null,
+       "ausblenden_ab": 1
+      },
+      "boden-lagewechsel": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      },
+      "wirbelsaeule-axial": {
+       "vorsicht_ab": null,
+       "ausblenden_ab": 2
+      }
+     },
+     "hinweis_global": {
+      "stufe": "stopp",
+      "text": "Bei stark eingeschränkter Belastbarkeit sind nur sehr sanfte Übungen im Liegen oder Sitzen sinnvoll. Besprich das Vorgehen mit deiner Ärztin oder einer Post-Covid-Ambulanz."
+     }
+    },
+    {
+     "id": "herz-offen",
+     "wenn": {
+      "herz": [
+       "offen"
+      ]
+     },
+     "grenzen": {
+      "intensitaet": {
+       "vorsicht_ab": null,
+       "ausblenden_ab": 2
+      },
+      "pressatmung": {
+       "vorsicht_ab": null,
+       "ausblenden_ab": 1
+      },
+      "kopf-tief": {
+       "vorsicht_ab": null,
+       "ausblenden_ab": 1
+      },
+      "bauchdruck": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      },
+      "stoss": {
+       "vorsicht_ab": null,
+       "ausblenden_ab": 1
+      }
+     },
+     "hinweis_global": {
+      "stufe": "stopp",
+      "text": "Bei Herzrasen, Brustschmerz oder Atemnot nach Covid bitte erst ärztlich abklären (Herz und Lunge), bevor du trainierst. Bis dahin nur sehr sanfte Bewegung."
+     }
+    },
+    {
+     "id": "herz-unklar",
+     "wenn": {
+      "herz": [
+       "unklar"
+      ]
+     },
+     "grenzen": {
+      "intensitaet": {
+       "vorsicht_ab": 3,
+       "ausblenden_ab": null
+      },
+      "pressatmung": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      },
+      "kopf-tief": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      }
+     },
+     "hinweis_global": {
+      "stufe": "warnung",
+      "text": "Ohne ärztliche Abklärung von Herz und Lunge bleibt die App nach Covid vorsichtig. Frag deine Ärztin nach deiner Belastungsgrenze."
+     }
+    },
+    {
+     "id": "kreislauf",
+     "wenn": {
+      "kreislauf": [
+       "ja",
+       "unklar"
+      ]
+     },
+     "grenzen": {
+      "kopf-tief": {
+       "vorsicht_ab": 1,
+       "ausblenden_ab": 2
+      },
+      "boden-lagewechsel": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      },
+      "balance-sturz": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      },
+      "intensitaet": {
+       "vorsicht_ab": 3,
+       "ausblenden_ab": null
+      }
+     }
+    }
+   ],
+   "hinweistexte": {
+    "intensitaet": {
+     "vorsicht": "Moderat bleiben – du solltest noch sprechen können.",
+     "ausblenden": "Sehr intensive Belastung und Intervalle sind aktuell nicht empfohlen."
+    },
+    "pressatmung": {
+     "vorsicht": "Gleichmäßig weiteratmen, nicht pressen; Gewicht so wählen, dass es ohne Pressen geht.",
+     "ausblenden": "Schwere Lasten mit Pressatmung sind aktuell nicht empfohlen."
+    },
+    "stoss": {
+     "vorsicht": "Enthält Sprünge oder Landungen: weich landen, wenige Wiederholungen, Beckenboden anspannen.",
+     "ausblenden": "Stöße und Sprünge sind aktuell nicht empfohlen."
+    },
+    "boden-lagewechsel": {
+     "vorsicht": "Hinlegen und Aufstehen vom Boden: langsam, mit Stuhl oder Wand als Hilfe.",
+     "ausblenden": "Schnelle Wechsel zwischen Boden und Stand sind aktuell nicht empfohlen."
+    },
+    "kopf-tief": {
+     "vorsicht": "Kopf unter Herzhöhe: kurz halten und langsam aufrichten.",
+     "ausblenden": "Längere Kopf-tief-Positionen sind aktuell nicht empfohlen."
+    },
+    "wirbelsaeule-axial": {
+     "vorsicht": "Last auf der Wirbelsäule: Gewicht reduzieren, Rumpf anspannen.",
+     "ausblenden": "Schwere Last auf der Wirbelsäule ist aktuell nicht empfohlen."
+    },
+    "bauchdruck": {
+     "vorsicht": "Druck im Bauchraum: gleichmäßig ausatmen bei Anstrengung, nicht pressen, Bauch nicht nach vorn wölben.",
+     "ausblenden": "Starker Druck im Bauchraum ist aktuell nicht empfohlen."
+    },
+    "balance-sturz": {
+     "vorsicht": "Gleichgewicht gefordert: neben Wand oder Stuhl üben.",
+     "ausblenden": "Sturzrisiko aktuell zu hoch."
+    }
+   },
+   "empfohlen": [
+    {
+     "uebung": "zwerchfellatmung",
+     "text": "Ruhige Bauchatmung im Liegen – kurz und entspannt.",
+     "max_status": "ok"
+    },
+    {
+     "uebung": "katze-kuh",
+     "text": "Sanfte Bewegung ohne Anstrengung.",
+     "max_status": "ok"
+    },
+    {
+     "uebung": "gehen",
+     "text": "Kurze, langsame Spaziergänge im Pacing-Bereich – lieber öfter und kürzer.",
+     "nicht_wenn": {
+      "pem": [
+       "oft"
+      ],
+      "alltag": [
+       "stark"
+      ],
+      "herz": [
+       "offen"
+      ]
+     }
+    },
+    {
+     "uebung": "ergometer",
+     "text": "Sehr leichter Widerstand, kurz und nur unter deiner Grenze.",
+     "nicht_wenn": {
+      "pem": [
+       "oft"
+      ],
+      "alltag": [
+       "stark"
+      ],
+      "herz": [
+       "offen"
+      ]
+     }
+    }
+   ],
+   "warnzeichen": [
+    "du dich während oder nach der Übung deutlich schlechter fühlst: ungewöhnliche Erschöpfung, Gliederschmerz, Grippegefühl, Konzentrations- oder Schlafprobleme, Herzrasen (Crash-Zeichen: sofort aufhören, ruhen, nächste Einheiten pausieren)",
+    "Brustschmerz, Atemnot in Ruhe, Herzstolpern oder Ohnmacht auftreten (bei anhaltenden Beschwerden Notruf 112)",
+    "Schwindel, Schwarzwerden vor den Augen oder starkes Herzrasen beim Aufstehen auftreten",
+    "die Beschwerden über Tage zunehmen statt abzunehmen"
+   ],
+   "info": "Bei Long Covid mit Belastungsintoleranz (PEM) ist Steigern bis zur Erschöpfung schädlich. Es zählt Pacing: unter der eigenen Grenze bleiben, kurze Einheiten, lange Pausen, bei ersten Crash-Zeichen stoppen. Besprich das Vorgehen mit deiner Ärztin oder einer Post-Covid-Ambulanz. Trainingshinweis, keine Diagnose – bei Schmerzen oder Unsicherheit sprich bitte mit deiner Physiotherapie oder Ärztin.",
+   "testfaelle": [
+    {
+     "eingabe": "Long Covid",
+     "erwartet": true
+    },
+    {
+     "eingabe": "longcovid",
+     "erwartet": true
+    },
+    {
+     "eingabe": "post-covid",
+     "erwartet": true
+    },
+    {
+     "eingabe": "Post Covid Syndrom",
+     "erwartet": true
+    },
+    {
+     "eingabe": "nach Corona nicht mehr belastbar",
+     "erwartet": true
+    },
+    {
+     "eingabe": "nach corona erschöpft",
+     "erwartet": true
+    },
+    {
+     "eingabe": "PEM",
+     "erwartet": true
+    },
+    {
+     "eingabe": "ME CFS",
+     "erwartet": true
+    },
+    {
+     "eingabe": "Belastungsintoleranz",
+     "erwartet": true
+    },
+    {
+     "eingabe": "kein Long Covid",
+     "erwartet": false
+    },
+    {
+     "eingabe": "Asthma",
+     "erwartet": false
+    },
+    {
+     "eingabe": "Herzprobleme",
+     "erwartet": false
+    }
+   ]
+  },
+  {
+   "id": "fibromyalgie",
+   "name": "Fibromyalgie",
+   "name_kurz": "Fibromyalgie",
+   "kategorie": "erkrankung",
+   "region": [
+    "allgemein"
+   ],
+   "seitenbezogen": false,
+   "erkennung": {
+    "phrasen": [
+     "fibromyalgie",
+     "fibromyalgiesyndrom",
+     "fibromyalgie syndrom",
+     "fibromyalgia",
+     "fibro",
+     "fibro syndrom",
+     "fms",
+     "weichteilrheuma",
+     "ganzkoerperschmerz",
+     "ganzkoerperschmerzen",
+     "schmerz am ganzen koerper",
+     "schmerzen am ganzen koerper",
+     "chronische ganzkoerperschmerzen",
+     "chronisches schmerzsyndrom",
+     "generalisiertes schmerzsyndrom",
+     "tender points",
+     "schmerzen ueberall",
+     "fibromyalgie schub",
+     "fibromyalgie flare"
+    ],
+    "umgangssprache": [
+     "ich hab fibro",
+     "hab fibro",
+     "habe fibromyalgie",
+     "hab fibromyalgie",
+     "mir tut alles weh",
+     "alles tut mir weh",
+     "ich hab schmerzen am ganzen koerper",
+     "ich hab ueberall schmerzen und bin staendig muede",
+     "mein ganzer koerper schmerzt",
+     "dauerschmerz im ganzen koerper",
+     "schmerzen im ganzen koerper und erschoepft"
+    ],
+    "nicht_verwechseln_mit": [
+     "rheuma",
+     "long-covid"
+    ]
+   },
+   "rueckfragen": [
+    {
+     "id": "schub",
+     "frage": "Hast du gerade einen starken Schub (Schmerz und Erschöpfung deutlich mehr als sonst)?",
+     "typ": "einfach",
+     "optionen": [
+      {
+       "id": "nein",
+       "text": "Nein, aktuell wie üblich"
+      },
+      {
+       "id": "ja",
+       "text": "Ja, aktuell starker Schub"
+      },
+      {
+       "id": "unklar",
+       "text": "Weiß ich nicht",
+       "unklar": true
+      }
+     ],
+     "standard": "unklar",
+     "hilfe": "Im Schub sind sanfte Bewegung und Entspannung richtig, kein Krafttraining und keine Steigerung.",
+     "antwort_aus_text": [
+      {
+       "muster": "(?<!kein )(?<!keinen )(?<!ohne )(\\bschub\\b|\\bflare\\b)",
+       "option": "ja"
+      },
+      {
+       "muster": "(kein|keinen|ohne) (schub|flare)|schubfrei",
+       "option": "nein"
+      }
+     ]
+    },
+    {
+     "id": "belastung",
+     "frage": "Wird es nach dem Training schlimmer (Schmerz, Erschöpfung, auch erst am nächsten Tag)?",
+     "typ": "einfach",
+     "optionen": [
+      {
+       "id": "nein",
+       "text": "Nein"
+      },
+      {
+       "id": "manchmal",
+       "text": "Manchmal (ein bis zwei Tage)"
+      },
+      {
+       "id": "oft",
+       "text": "Oft oder stark (länger als zwei Tage)"
+      },
+      {
+       "id": "unklar",
+       "text": "Weiß ich nicht",
+       "unklar": true
+      }
+     ],
+     "standard": "unklar",
+     "antwort_aus_text": [
+      {
+       "muster": "nach (dem )?(sport|training|belastung|anstrengung)\\w* (tage|tagelang|zwei tage|2 tage)\\w* (schlecht|schlechter|platt|erschoepft)",
+       "option": "oft"
+      }
+     ]
+    },
+    {
+     "id": "schlaf",
+     "frage": "Wie ist dein Schlaf und deine Erholung?",
+     "typ": "einfach",
+     "optionen": [
+      {
+       "id": "gut",
+       "text": "Ausreichend erholsam"
+      },
+      {
+       "id": "schlecht",
+       "text": "Schlecht oder nicht erholsam"
+      },
+      {
+       "id": "unklar",
+       "text": "Weiß ich nicht",
+       "unklar": true
+      }
+     ],
+     "standard": "unklar"
+    }
+   ],
+   "basis_grenzen": {
+    "intensitaet": {
+     "vorsicht_ab": 3,
+     "ausblenden_ab": null
+    },
+    "stoss": {
+     "vorsicht_ab": 3,
+     "ausblenden_ab": null
+    }
+   },
+   "regeln": [
+    {
+     "id": "schub-ja",
+     "wenn": {
+      "schub": [
+       "ja"
+      ]
+     },
+     "grenzen": {
+      "intensitaet": {
+       "vorsicht_ab": null,
+       "ausblenden_ab": 2
+      },
+      "stoss": {
+       "vorsicht_ab": null,
+       "ausblenden_ab": 1
+      },
+      "pressatmung": {
+       "vorsicht_ab": null,
+       "ausblenden_ab": 2
+      },
+      "wirbelsaeule-axial": {
+       "vorsicht_ab": null,
+       "ausblenden_ab": 2
+      },
+      "wirbelsaeule-beugung": {
+       "vorsicht_ab": null,
+       "ausblenden_ab": 2
+      },
+      "griff": {
+       "vorsicht_ab": null,
+       "ausblenden_ab": 2
+      },
+      "schulter-ueberkopf": {
+       "vorsicht_ab": null,
+       "ausblenden_ab": 2
+      }
+     },
+     "hinweis_global": {
+      "stufe": "stopp",
+      "text": "Im starken Schub bitte kein Krafttraining und nichts Anstrengendes. Wir zeigen nur sanfte Bewegung und Entspannung. Steigere erst wieder, wenn die Schmerzen auf dein übliches Maß zurückgehen."
+     }
+    },
+    {
+     "id": "schub-unklar",
+     "wenn": {
+      "schub": [
+       "unklar"
+      ]
+     },
+     "grenzen": {
+      "intensitaet": {
+       "vorsicht_ab": 3,
+       "ausblenden_ab": 3
+      },
+      "stoss": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      },
+      "pressatmung": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      },
+      "wirbelsaeule-axial": {
+       "vorsicht_ab": 3,
+       "ausblenden_ab": null
+      },
+      "wirbelsaeule-beugung": {
+       "vorsicht_ab": 3,
+       "ausblenden_ab": null
+      }
+     }
+    },
+    {
+     "id": "belastung-manchmal",
+     "wenn": {
+      "belastung": [
+       "manchmal",
+       "unklar"
+      ]
+     },
+     "grenzen": {
+      "intensitaet": {
+       "vorsicht_ab": 3,
+       "ausblenden_ab": 3
+      },
+      "stoss": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      },
+      "pressatmung": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      },
+      "wirbelsaeule-axial": {
+       "vorsicht_ab": 3,
+       "ausblenden_ab": null
+      }
+     },
+     "hinweis_global": {
+      "stufe": "info",
+      "text": "Beginne niedrig und steigere sehr langsam („start low, go slow“). Wenn es dir danach länger als zwei Tage schlechter geht, war es zu viel: nächstes Mal Umfang halbieren."
+     }
+    },
+    {
+     "id": "belastung-oft",
+     "wenn": {
+      "belastung": [
+       "oft"
+      ]
+     },
+     "grenzen": {
+      "intensitaet": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      },
+      "stoss": {
+       "vorsicht_ab": 1,
+       "ausblenden_ab": 2
+      },
+      "pressatmung": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      },
+      "wirbelsaeule-axial": {
+       "vorsicht_ab": 2,
+       "ausblenden_ab": 3
+      },
+      "wirbelsaeule-beugung": {
+       "vorsicht_ab": 3,
+       "ausblenden_ab": null
+      }
+     },
+     "hinweis_global": {
+      "stufe": "warnung",
+      "text": "Wenn Training dich regelmäßig länger zurückwirft, brauchst du kürzere, sanftere Einheiten mit mehr Pausen. Besprich das mit deiner Ärztin oder Schmerztherapie."
+     }
+    },
+    {
+     "id": "schlaf",
+     "wenn": {
+      "schlaf": [
+       "schlecht",
+       "unklar"
+      ]
+     },
+     "grenzen": {
+      "intensitaet": {
+       "vorsicht_ab": 3,
+       "ausblenden_ab": null
+      }
+     }
+    }
+   ],
+   "hinweistexte": {
+    "intensitaet": {
+     "vorsicht": "Moderat bleiben – du solltest noch sprechen können.",
+     "ausblenden": "Sehr intensive Belastung und Intervalle sind aktuell nicht empfohlen."
+    },
+    "stoss": {
+     "vorsicht": "Enthält Sprünge oder Landungen: weich landen, wenige Wiederholungen, Beckenboden anspannen.",
+     "ausblenden": "Stöße und Sprünge sind aktuell nicht empfohlen."
+    },
+    "pressatmung": {
+     "vorsicht": "Gleichmäßig weiteratmen, nicht pressen; Gewicht so wählen, dass es ohne Pressen geht.",
+     "ausblenden": "Schwere Lasten mit Pressatmung sind aktuell nicht empfohlen."
+    },
+    "wirbelsaeule-axial": {
+     "vorsicht": "Last auf der Wirbelsäule: Gewicht reduzieren, Rumpf anspannen.",
+     "ausblenden": "Schwere Last auf der Wirbelsäule ist aktuell nicht empfohlen."
+    },
+    "wirbelsaeule-beugung": {
+     "vorsicht": "Rücken neutral halten, Bauch nicht nach vorn wölben, Gewicht moderat.",
+     "ausblenden": "Rumpfbeugen gegen Widerstand sind aktuell nicht empfohlen."
+    },
+    "griff": {
+     "vorsicht": "Griff entlasten: Zughilfen oder Griffverstärker nutzen, leichtere Gewichte.",
+     "ausblenden": "Starke Griffbelastung ist aktuell nicht empfohlen."
+    },
+    "schulter-ueberkopf": {
+     "vorsicht": "Arme über Kopf: nur mit leichter Last und kontrolliert.",
+     "ausblenden": "Arme über Kopf mit Last sind aktuell nicht empfohlen."
+    }
+   },
+   "empfohlen": [
+    {
+     "uebung": "gehen",
+     "text": "Regelmäßiges, lockeres Gehen ist die am besten belegte Bewegung bei Fibromyalgie – langsam steigern.",
+     "max_status": "ok",
+     "nicht_wenn": {
+      "schub": [
+       "ja"
+      ]
+     }
+    },
+    {
+     "uebung": "ergometer",
+     "text": "Radfahren mit niedrigem Widerstand ist gut dosierbar.",
+     "max_status": "ok",
+     "nicht_wenn": {
+      "schub": [
+       "ja"
+      ]
+     }
+    },
+    {
+     "uebung": "schwimmen-brust",
+     "text": "Bewegung im warmen Wasser wird oft gut vertragen.",
+     "max_status": "ok",
+     "nicht_wenn": {
+      "schub": [
+       "ja"
+      ]
+     }
+    },
+    {
+     "uebung": "katze-kuh",
+     "text": "Sanfte Beweglichkeit lockert Verspannungen.",
+     "max_status": "ok"
+    },
+    {
+     "uebung": "zwerchfellatmung",
+     "text": "Ruhige Atemübung zur Entspannung.",
+     "max_status": "ok"
+    }
+   ],
+   "warnzeichen": [
+    "Schmerzen deutlich stärker als gewohnt oder neu und auf eine Stelle beschränkt auftreten",
+    "Fieber, ungewollter Gewichtsverlust oder ein geschwollenes, gerötetes Gelenk dazukommen",
+    "Brustschmerz, Atemnot oder Ohnmachtsgefühl auftreten",
+    "Schmerz oder Erschöpfung nach dem Training länger als zwei Tage deutlich stärker sind (nächstes Mal Umfang halbieren)",
+    "neue Taubheit, Kribbeln oder Lähmungsgefühl auftritt"
+   ],
+   "info": "Regelmäßige, sanft gesteigerte Bewegung gehört zur wichtigsten Behandlung bei Fibromyalgie: Ausdauer, leichtes Krafttraining, Wassergymnastik. Kritisch sind zu schnelles Steigern, Intervalle und schwere Lasten, die Schübe auslösen. Besprich dein Training mit deiner Ärztin. Trainingshinweis, keine Diagnose – bei Schmerzen oder Unsicherheit sprich bitte mit deiner Physiotherapie oder Ärztin.",
+   "testfaelle": [
+    {
+     "eingabe": "Fibromyalgie",
+     "erwartet": true
+    },
+    {
+     "eingabe": "fibromyalgi",
+     "erwartet": true
+    },
+    {
+     "eingabe": "fibromyalgia",
+     "erwartet": true
+    },
+    {
+     "eingabe": "Fibro",
+     "erwartet": true
+    },
+    {
+     "eingabe": "ich hab Schmerzen am ganzen Körper",
+     "erwartet": true
+    },
+    {
+     "eingabe": "Ganzkörperschmerzen",
+     "erwartet": true
+    },
+    {
+     "eingabe": "Weichteilrheuma",
+     "erwartet": true
+    },
+    {
+     "eingabe": "keine Fibromyalgie",
+     "erwartet": false
+    },
+    {
+     "eingabe": "Rückenschmerzen",
+     "erwartet": false
+    },
+    {
+     "eingabe": "Rheuma",
      "erwartet": false
     }
    ]
