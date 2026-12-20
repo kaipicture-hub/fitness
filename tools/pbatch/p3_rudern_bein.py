@@ -8,7 +8,7 @@ which = sys.argv[1] if len(sys.argv) > 1 else "beide"
 SY = 46.0
 PADX = float(os.environ.get("PADX", 21))
 SEAT = {"type": "maschinensitz", "ohne_lehne": True, "pivot": [-8, SY], "sitz_laenge": 36, "w": 38,
-        "brustpolster": [PADX, 106, 30, 36]}
+        "brustpolster": [PADX, 106, 30, 24]   # S7-Fix: schmaler (Arme laufen seitlich vorbei)}
 LEV = {"type": "hebelarm", "pivot": [78, 100], "pivot_z": 34, "to": "grip_l", "griff": "d"}
 CONT = [{"point": "seat", "on": {"y": SY}}, {"point": "chest", "at": [PADX, None, None]},
         {"point": "heel_l", "at": [34, 0, None]}, {"point": "ball_l", "on": "floor"}]
@@ -41,7 +41,7 @@ if which in ("rudern", "beide"):
                                "free": ["root", "neck", "leg", "shoulder", "shoulder_plane", "elbow", "scap"]}}},
      {"id": "schultern-hoch", "titel": "Schultern hochgezogen", "text": "Schultern nach unten ziehen, Nacken lang.",
       "marker": {"point": "shoulder_top_l", "r": 9, "views": ["ruecken"], "kf": ["hinten"]},
-      "keyframes": {"hinten": {"pose": {"scap_elev_l": 6, "neck": 38}}}}]
+      "keyframes": {"hinten": {"pose": {"scap_elev_l": 6, "neck": 16}}}}]
     write(d); check("ruder-maschine", os.environ.get("OK") == "1")
 # ---------------------------------------------------------------- beinstrecker
 if which in ("bein", "beide"):
@@ -83,7 +83,7 @@ if which in ("bein", "beide"):
                                "free": ["root", "neck", "leg", "shoulder", "shoulder_plane", "elbow", "scap"]}}},
      {"id": "schultern-hoch", "titel": "Schultern hochgezogen", "text": "Schultern nach unten ziehen, Nacken lang.",
       "marker": {"point": "shoulder_top_l", "r": 9, "views": ["ruecken"], "kf": ["hinten"]},
-      "keyframes": {"hinten": {"pose": {"scap_elev_l": 6, "neck": 38}}}}]
+      "keyframes": {"hinten": {"pose": {"scap_elev_l": 6, "neck": 16}}}}]
     write(d); check("ruder-maschine", os.environ.get("OK") == "1")
 # ---------------------------------------------------------------- beinstrecker
 if which in ("bein", "beide"):

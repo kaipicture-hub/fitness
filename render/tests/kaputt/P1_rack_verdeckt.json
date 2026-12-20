@@ -12,7 +12,8 @@
       "id": "front",
       "cam": "front",
       "pitch": 60,
-      "titel": "Front (Fußende)"
+      "titel": "Front (Kopfende)",
+      "yaw": 180
     }
   ],
   "props": [
@@ -37,15 +38,15 @@
       "hook_y": 111,
       "safety_y": 44,
       "height": 150,
-      "zp": 58,
+      "zp": 62,
       "layer": "auto"
     },
     {
       "type": "langhantel",
       "from": "grip_r",
       "to": "grip_l",
-      "scheibe_z": 62,
-      "extend": 36
+      "scheibe_z": 66,
+      "extend": 40
     }
   ],
   "keyframes": [
@@ -451,14 +452,14 @@
           "hook_y": 111,
           "safety_y": 44,
           "height": 150,
-          "zp": 58
+          "zp": 62
         },
         {
           "type": "langhantel",
           "from": "grip_r",
           "to": "grip_l",
-          "scheibe_z": 62,
-          "extend": 36
+          "scheibe_z": 66,
+          "extend": 40
         },
         {
           "type": "box",
@@ -567,14 +568,14 @@
           "hook_y": 124,
           "safety_y": 44,
           "height": 160,
-          "zp": 58
+          "zp": 62
         },
         {
           "type": "langhantel",
           "from": "grip_r",
           "to": "grip_l",
-          "scheibe_z": 62,
-          "extend": 36
+          "scheibe_z": 66,
+          "extend": 40
         }
       ],
       "keyframes": {

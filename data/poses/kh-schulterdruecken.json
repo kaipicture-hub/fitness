@@ -300,7 +300,8 @@
             "hip_l": 62,
             "shoulder_l": 138,
             "shoulder_plane_l": 21,
-            "shoulder_rot_l": -3
+            "shoulder_rot_l": -3,
+            "neck": 8.0
           },
           "fix": [
             {
@@ -346,7 +347,6 @@
           ],
           "free": [
             "root",
-            "neck",
             "leg",
             "arm"
           ]

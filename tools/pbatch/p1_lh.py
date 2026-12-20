@@ -7,8 +7,8 @@ d = json.load(open(os.path.join(ROOT, "data", "poses", "kh-bankdruecken.json")))
 d["id"] = "lh-bankdruecken"
 for k in ("_meta", "_status"):
     d.pop(k, None)
-RACK = {"type": "rack", "x": -29.5, "hook_y": 111, "safety_y": 44, "height": 150, "zp": 58}
-BAR = {"type": "langhantel", "from": "grip_r", "to": "grip_l", "scheibe_z": 62, "extend": 36}
+RACK = {"type": "rack", "x": -29.5, "hook_y": 111, "safety_y": 44, "height": 150, "zp": 62}
+BAR = {"type": "langhantel", "from": "grip_r", "to": "grip_l", "scheibe_z": 66, "extend": 40}
 d["props"] = [{"type": "floor", "cx": 0, "w": 230, "d": 140},
               {"type": "bench", "x": [-78, 34], "height": 43, "w": 30}, RACK, BAR]
 oben, unten = d["keyframes"]

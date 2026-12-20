@@ -35,7 +35,7 @@
         21.0,
         106,
         30,
-        36
+        24.0
       ]
     },
     {
@@ -307,8 +307,8 @@
       "keyframes": {
         "hinten": {
           "pose": {
-            "scap_elev_l": 6,
-            "neck": 38
+            "scap_elev_l": 6.0,
+            "neck": 16.0
           }
         }
       }

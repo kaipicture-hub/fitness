@@ -222,7 +222,7 @@
         },
         "unten": {
           "pose": {
-            "hip_l": -22,
+            "hip_l": -19.0,
             "spine": -14,
             "shoulder_plane_l": 100
           },

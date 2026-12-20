@@ -12,7 +12,8 @@
       "id": "front",
       "cam": "front",
       "pitch": 60,
-      "titel": "Front (Fußende)"
+      "titel": "Front (Kopfende)",
+      "yaw": 180
     }
   ],
   "props": [

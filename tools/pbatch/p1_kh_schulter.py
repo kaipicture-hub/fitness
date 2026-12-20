@@ -46,9 +46,9 @@ if os.environ.get("NOFEHLER") != "1":
     d["fehler"] = [
      {"id": "hohlkreuz", "titel": "Hohlkreuz", "text": "Bauch und Gesäß anspannen, Rippen zum Becken – der Rücken bleibt an der Lehne.",
       "marker": {"point": "waist", "r": 13, "views": ["seite"], "kf": ["unten"]},
-      "keyframes": {"oben": {"pose": {"trunk": HK_TRUNK, "spine": HK_SPINE, "hip_l": 62, "shoulder_l": 138, "shoulder_plane_l": 21, "shoulder_rot_l": -3},   # Opus-Gate 2: Ruecklage bleibt ueber die ganze Wdh. (kein Vor-/Zurueckrutschen je Wdh.)
+      "keyframes": {"oben": {"pose": {"trunk": HK_TRUNK, "spine": HK_SPINE, "hip_l": 62, "shoulder_l": 138, "shoulder_plane_l": 21, "shoulder_rot_l": -3, "neck": 8},   # S7-Fix: Nacken fest (Kinn gesenkt), sonst Kopf 3,5 cm in der Lehne; Opus-Gate 2: Ruecklage bleibt ueber die ganze Wdh. (kein Vor-/Zurueckrutschen je Wdh.)
                              "fix": [f for f in d["keyframes"][0]["fix"] if f.get("point") not in ("upper_back", "head_back", "seat")] + [{"point": "seat", "on": {"y": 43.0}}] + HK_LEHNE,
-                             "free": ["root", "neck", "leg", "arm"]},
+                             "free": ["root", "leg", "arm"]},
                     "unten": {"pose": {"trunk": HK_TRUNK, "spine": HK_SPINE, "hip_l": 62, "shoulder_rot_l": -30}, "fix": [f for f in d["keyframes"][1]["fix"] if f.get("point") not in ("upper_back", "head_back", "seat", "ball_l")] + [{"point": "seat", "on": {"y": 43.0}}, {"point": "ball_l", "at": "keep"}] + HK_LEHNE,
                               "free": ["root", "neck", "leg", "arm"]}}},
      {"id": "ellbogen-weit", "titel": "Ellbogen weit zur Seite", "text": "Ellbogen leicht vor den Körper führen, Unterarme bleiben senkrecht.",
