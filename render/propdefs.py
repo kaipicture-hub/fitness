@@ -75,7 +75,7 @@ def schraegbank(pr):
     # Rahmen: Standfuesse + Stuetzstrebe der Lehne
     out.append(_box([px + sl - 3, (py - th) / 2, 0], [6, py - th, w - 8], "equip_dark", layer=ly))
     ex, ey = px + d[0] * bl * 0.8, py + d[1] * bl * 0.8 - th
-    out.append(_box([ex - 2, ey / 2, 0], [6, max(ey, 1), w - 8], "equip_dark", layer=ly))
+    out.append(_box([ex - 4, ey / 2, 0], [6, max(ey, 1), w - 8], "equip_dark", layer=ly))   # S7: Strebe 2 cm weiter hinter die Lehne (steckte bei steiler Lehne im Ruecken)
     out.append(_box([(ex + px + sl) / 2, 2, 0], [px + sl - ex + 10, 4, 8], "equip_dark", layer=ly))
     return out
 
@@ -136,7 +136,9 @@ def maschinensitz(pr):
     out.append(_box([px + 6, 3, 0], [pr.get("sitz_laenge", 34) + 44, 6, w - 6], "equip_dark", layer=ly))   # Grundplatte
     if pr.get("kopf"):
         t = pr.get("lehne_laenge", 92) + 2
-        out.append(_box([px - math.cos(a) * t + math.sin(a) * 4, py + math.sin(a) * t + math.cos(a) * 4, 0], [9, 12, 22],
+        # S7 (Opus-Gate 2, 09.12.): Kopfstuetze lag mit +4 cm Normalversatz (Vorderflaeche 8,5 cm vor der Lehne) IM Kopf; jetzt buendig
+        # hinter der Lehnenflaeche (Vorderflaeche 0), so wie die Fixpunkte head_back sie belegen.
+        out.append(_box([px - math.cos(a) * t - math.sin(a) * 4.5, py + math.sin(a) * t - math.cos(a) * 4.5, 0], [9, 12, 22],
                         "equip", rot=-pr["winkel"] + 90, layer=ly))
     gr = pr.get("griffe")      # Seitengriffe am Sitz: {"x", "y", "z" (Betrag, je Seite gespiegelt), "laenge" (Griffachse = x)}
     if gr:
@@ -223,7 +225,7 @@ def assist_maschine(pr):
     br = pr.get("breite", 60)
     out.append({"type": "cyl", "at": [pr.get("griff_x", 8), gy, 0], "axis": [0, 0, 1], "r": 1.6, "length": br + 16, "color": "equip", "layer": "under"})
     for sg in (1, -1):
-        out.append(_box([pr.get("griff_x", 8), gy / 2 + 10, sg * (br / 2 + 10)], [5, gy - 20, 5], "equip_dark", layer="under"))
+        out.append(_box([pr.get("griff_x", 8), gy / 2 + 10, sg * (br / 2 + 16)], [5, gy - 20, 5], "equip_dark", layer="under"))   # S7: Pfosten 6 cm weiter aussen (Ellbogen der Schwung-Spur lag im Pfosten)
     return out
 
 

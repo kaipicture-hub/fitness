@@ -1,0 +1,35 @@
+"""waden-dehnung-wand: 23 Warnungen 'Loeser weicht von Vorgaben ab' beheben (Opus-Gate 2 / S6S7-Batch, 20.12.2026).
+Ursache 1 (Basis + fuss-aussen, 12 Warnungen): Die Haende sind bei z +-17 an der Wand fixiert, die Schultern liegen bei z +-17;
+  die Arme zeigen damit gerade nach vorn (shoulder_plane ~ -6..-2).  Die Vorgabe shoulder_plane 20 (Arme leicht vor dem Koerper
+  zusammen) ist geometrisch unerreichbar -> Vorgabe 0 (Arm in der Schulterebene geradeaus).
+Ursache 2 (Fehlerspur ferse-hebt, 11 Warnungen): ball_r bei x -18, ankle_r -50 (Anschlag -55) ist mit gestrecktem Hinterbein
+  (knee_r 2), festen Haenden und festem Vorderfuss nicht erreichbar; der Loeser verbog Schulter/Huefte/Knie/Sprunggelenk um 20-56 Grad.
+  Jetzt Fixpunkt ball_r + Vorgabe ankle_r = Loeserwert (Ferse ~6 cm hoch, Norm 5-12) und die uebrigen Vorgaben der Spur auf die Loeserwerte (erreichbare Pose)."""
+import sys, os, json, copy
+sys.path.insert(0, os.path.dirname(__file__))
+from lib import *
+
+p = os.path.join(ROOT, "data", "poses", "waden-dehnung-wand.json")
+d = json.load(open(p, encoding="utf-8"))
+SP = 0
+for k in d["keyframes"]:
+    k["pose"]["shoulder_plane_l"] = SP
+    k["pose"]["shoulder_plane_r"] = SP
+for f in d["fehler"]:
+    for k in f["keyframes"].values():
+        k["pose"]["shoulder_plane_l"] = SP
+        k["pose"]["shoulder_plane_r"] = SP
+        if f["id"] == "ferse-hebt":
+            k["pose"]["ankle_r"] = -20
+            for q in k["fix"]:
+                if q["point"] == "ball_r":
+                    q["at"] = [-18.0, 0.6, -12]
+fe = [f for f in d["fehler"] if f["id"] == "ferse-hebt"][0]
+for _ in range(2):      # Vorgaben der Fehlerspur auf die Loeserwerte (Fixpunkte bestimmen die Pose)
+    tr = P.Exercise(d).variants["fehler:ferse-hebt"]
+    for k, kf in zip(tr.kfs, fe["keyframes"]):
+        full = tr.model.full(k["params"])
+        for q in ["shoulder_l", "shoulder_r", "hip_l", "knee_l", "ankle_l", "knee_r", "ankle_r", "trunk"]:
+            fe["keyframes"][kf]["pose"][q] = round(full[q])
+write(d)
+check("waden-dehnung-wand", True)

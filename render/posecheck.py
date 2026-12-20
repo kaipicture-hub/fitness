@@ -625,6 +625,87 @@ def _check_trapbar(ex, errs):
                     errs.append(f"[{lbl}/{k['name']}] Hand haelt die Trap-Bar nicht am Griff (z {abs(g[2]):.0f} statt {zg:.0f}; A1, trapbar)")
 
 
+# --------------------------------------------------------------------------
+# Opus-Gate 2 (09.12.2026), Stopp-Regel: Klassen, die die Sichtpruefung fand und --check nicht meldete.
+# Ursache U6: keine Durchdringungspruefung Koerper gegen Requisit (Kontakte sind nur Punkte auf Linien).
+# --------------------------------------------------------------------------
+S6_PUNKTE = ("upper_back", "head_back", "waist", "head_top")
+S6_TOL = 3.0                  # cm hinter der Polsterflaeche (Haut im Polster; Polster gibt ~3 cm nach)
+S6_RUNDUNG = 0.05             # Rundung der Fixpunkt-Ausgabe (Grenzfall -3,0 zaehlt nicht)
+S7_POLSTER_TYPEN = ("schraegbank", "maschinensitz", "scottbank", "hyperextensionbank", "hackmaschine", "mat", "box", "bench")
+S7_FAKTOR = 0.75              # Kapselradius = Haut-/Weichteilhuelle; fuer die Durchdringung zaehlt 75 % (Gewebe ist nachgiebig,
+                              # die Kapsel ueberschaetzt die Rumpfdicke: Rueckenpunkt auf der Polsterflaeche liegt Achse+~9 cm)
+S7_TOL_WEICH = 3.0            # cm: Polster (Sitz, Lehne, Kopfstuetze, Armpolster) gibt bis ~3 cm nach (Schaumstoff 5-8 cm Dicke)
+S7_TOL_HART = 1.5             # cm: Rahmen, Stapel, Pfosten, Platten, Wand - kein Nachgeben, nur Rundung/Gelenkpunkt-Toleranz
+
+
+def _s7_volumes(tr):
+    """(prim, weich) fuer alle ruhenden Requisit-Volumina (box/cyl): ohne gehaltene/am Koerper haengende Teile, ohne Griffstangen (r < 3)."""
+    out = []
+    for pr in tr.props:
+        for q in P.expand_props([pr]):
+            if q["type"] not in ("box", "cyl") or G.is_held(q) or q.get("attach"):
+                continue
+            if q["type"] == "cyl" and q.get("r", 0) < 3:
+                continue
+            weich = pr["type"] in S7_POLSTER_TYPEN and q["type"] == "box" and min(q["size"]) <= 12 \
+                and q.get("color") in (None, "equip_light", "equip") and (pr["type"] != "box" or q.get("color") in (None, "equip_light"))
+            out.append((q, weich))
+    return out
+
+
+def _check_s6_s7(ex, errs):
+    """S6 Koerper hinter Lehne: upper_back/head_back/head_top/waist innerhalb der Lehnenlaenge hoechstens 3 cm hinter der
+    Polsterflaeche (schraegbank/maschinensitz mit winkel, nicht ohne_lehne) - in jedem Keyframe und Uebergangs-Zwischenschritt.
+    S7 Koerperteil im Geraet: Kapseln (ohne Haende, Radius x 0,75) gegen box/cyl-Requisite; weiche Polster <= 3 cm, harte Teile <= 1,5 cm."""
+    for lbl, tr in ex.tracks():
+        sams = [(k["name"], k["params"]) for k in tr.kfs]
+        for t in tr.trans:
+            sams += [(f"{t['von']}->{t['nach']} ({j}/{P.N_SAMPLES})", s) for j, s in enumerate(t["samples"][1:-1], 1)]
+        lehnen = [p for p in tr.props if p.get("type") in ("schraegbank", "maschinensitz") and "winkel" in p and not p.get("ohne_lehne")]
+        vols = _s7_volumes(tr)
+        worst6, worst7 = {}, {}
+        for where, params in sams:
+            S = tr.model.fk(params)
+            for sb in lehnen:
+                a = math.radians(sb["winkel"])
+                px, py = sb["pivot"]
+                L = sb.get("lehne_laenge", 95)
+                ux, uy = -math.cos(a), math.sin(a)
+                for n in S6_PUNKTE:
+                    try:
+                        x, y, _z = P.point(S, n)
+                    except Exception:
+                        continue
+                    t_ = (x - px) * ux + (y - py) * uy
+                    if t_ < 0 or t_ > L:
+                        continue
+                    dist = (x - px) * uy - (y - py) * ux          # > 0 vor der Lehne (Sitzseite)
+                    if dist < -S6_TOL - S6_RUNDUNG and dist < worst6.get(n, (0, ""))[0]:
+                        worst6[n] = (dist, where)
+            if not vols:
+                continue
+            for seg, (a0, b0, r) in capsules(S).items():
+                if P.base_name(seg) == "hand":     # Haende greifen Griffe/Stangen/Pfosten per Definition (Kontakt, A1)
+                    continue
+                re_ = r * S7_FAKTOR
+                for i in range(5):
+                    q = tuple(a0[m] + (b0[m] - a0[m]) * i / 4 for m in range(3))
+                    for vi, (pr, weich) in enumerate(vols):
+                        pen = re_ - G.sdist(S, pr, q)
+                        tol = S7_TOL_WEICH if weich else S7_TOL_HART
+                        if pen > tol:
+                            key = (P.base_name(seg), pr["type"], vi)
+                            if pen - tol > worst7.get(key, (0, "", 0))[0]:
+                                worst7[key] = (pen - tol, where, pen, weich)
+        for n, (dist, where) in worst6.items():
+            errs.append(f"[{lbl}/{where}] {n} liegt {abs(dist):.1f} cm hinter der Lehnenflaeche (max. {S6_TOL:g} cm) - "
+                        f"Koerper steckt hinter der Lehne (S6)")
+        for (seg, ty, vi), (_ex, where, pen, weich) in worst7.items():
+            errs.append(f"[{lbl}/{where}] Koerperteil {seg} steckt {pen:.1f} cm im Geraet ({ty}#{vi}, "
+                        f"{'weiches Polster, max. ' + format(S7_TOL_WEICH, 'g') if weich else 'harter Teil, max. ' + format(S7_TOL_HART, 'g')} cm) (S7)")
+
+
 def _check_pilot_opus(data, meta, ex, nm_raw, errs):
     """Opus Pilot P1-P7 (08.12.2026), Stopp-Regel: Klassen, die die Sichtpruefung fand und --check nicht meldete.
     S1 starre Stange: Griffabstand grip_l-grip_r je Spur konstant (Haende rutschen nicht auf der Stange).
@@ -684,6 +765,7 @@ def check_r5(data, meta, ex, nm, views, errs, warns, lines):
     _check_p56_props(ex, errs)
     _check_trapbar(ex, errs)
     _check_pilot_opus(data, meta, ex, nm_raw, errs)
+    _check_s6_s7(ex, errs)
 
     # ---- A1 Kontakte, A7 Bodenkontakt, Eindringen ---------------------------------------------------------
     for lbl, tr in ex.tracks():

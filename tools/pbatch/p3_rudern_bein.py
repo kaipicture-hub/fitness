@@ -59,7 +59,7 @@ if which in ("bein", "beide"):
                    {"id": "front", "cam": "front", "pitch": 8, "titel": "Front"}],
          "props": [FLOOR, SEAT2, LEV2],
          "keyframes": [
-            {"name": "gebeugt", "pose": {"root": [0, 57], "trunk": -8, "hip_l": 84, "hip_abd_l": 4, "knee_l": 90, "ankle_l": 0, "neck": -3,
+            {"name": "gebeugt", "pose": {"root": [0, 57], "trunk": -8, "hip_l": 84, "hip_abd_l": 4, "knee_l": 90, "ankle_l": 0, "neck": -1,
                                          "shoulder_l": -10, "elbow_l": 55},
              "fix": C2 + [HAND], "free": ["root", "trunk", "neck", "leg", "arm"], "hold": 0.15},
             {"name": "gestreckt", "pose": {"knee_l": 8}, "fix": C2 + [{"point": "grip_l", "at": "keep"}], "hold": 0.4}],
@@ -101,7 +101,7 @@ if which in ("bein", "beide"):
                    {"id": "front", "cam": "front", "pitch": 8, "titel": "Front"}],
          "props": [FLOOR, SEAT2, LEV2],
          "keyframes": [
-            {"name": "gebeugt", "pose": {"root": [0, 57], "trunk": -8, "hip_l": 84, "hip_abd_l": 4, "knee_l": 90, "ankle_l": 0, "neck": -3,
+            {"name": "gebeugt", "pose": {"root": [0, 57], "trunk": -8, "hip_l": 84, "hip_abd_l": 4, "knee_l": 90, "ankle_l": 0, "neck": -1,
                                          "shoulder_l": -10, "elbow_l": 55},
              "fix": C2 + [HAND], "free": ["root", "trunk", "neck", "leg", "arm"], "hold": 0.15},
             {"name": "gestreckt", "pose": {"knee_l": 8}, "fix": C2 + [{"point": "grip_l", "at": "keep"}], "hold": 0.4}],

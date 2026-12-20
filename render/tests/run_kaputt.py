@@ -296,6 +296,9 @@ def p5_band_schwebt(d):       # P5 band/Matte: Matte 60 cm verschoben -> Sitz/Fe
 def palt(i):   # Stand Pilot vor der Nachbesserung (render/tests/pilot_alt/), Mangel von der Opus-Sichtpruefung gefunden
     return lambda: load_json(os.path.join(HERE, "pilot_alt", i + ".json"))
 
+def galt(name):   # Opus-Gate 2 (09.12.2026): Kaputtfaelle liegen fest in render/tests/kaputt/<name>.json (Stand vor der Nachbesserung)
+    return lambda: load_json(os.path.join(HERE, "kaputt", name + ".json"))
+
 def s2_fehler_aendert_geraet(d):   # S2: Bewegungsfehler mit veraenderter Bank (nur Breite, sonst unauffaellig)
     pr = copy.deepcopy(d["props"])
     for p in pr:
@@ -371,6 +374,9 @@ FAELLE = [
     ("S4_ellbogen_ueber_griff_klimmzug", palt("klimmzug"), None, ["Unterarm hängt unter dem Griff"]),
     ("S5_schulterdruecken_v_oben", palt("kh-schulterdruecken"), None, ["Hanteln über den Schultern, kein V"]),
     ("P7_wand_verschoben", "waden-dehnung-wand", p7_wand_verschoben, ["liegt nicht auf Boden/Requisit"]),
+    ("S6_schulterdruecken_hohlkreuz_durch_lehne", galt("S6_schulterdruecken_hohlkreuz_durch_lehne"), None, ["hinter der Lehnenflaeche", "(S6)"]),
+    ("S6_beinstrecker_schwung_kopf_in_stuetze", galt("S6_beinstrecker_schwung_kopf_in_stuetze"), None, ["hinter der Lehnenflaeche", "(S6)"]),
+    ("S7_assist_knie_im_stapel", galt("S7_assist_knie_im_stapel"), None, ["im Geraet", "(S7)"]),
     ("B1_beinpresse_stand_r4", alt("beinpresse"), None, ["Füße auf der Platte sichtbar", "von Requisit"]),
     ("B2_liegestuetz_erhoeht_stand_r4", alt("liegestuetz"), None, ["Kontakt palm_l liegt nicht auf Boden/Requisit"]),
 ]
