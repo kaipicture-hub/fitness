@@ -2810,6 +2810,32 @@
    }
   },
   {
+   "name": "Beschwerde diabetes -> aerztlich",
+   "eingabe": {
+    "alter": 40,
+    "bmi": 25,
+    "antworten": {
+     "schwangerschaft": "nein",
+     "essstoerung": "nein",
+     "diabetes_typ1": "nein",
+     "diabetes_unterzucker": "nein",
+     "medikamente_essen": "nein",
+     "erkrankung": "nein",
+     "op_gewichtsverlust": "nein"
+    },
+    "beschwerden": [
+     "diabetes"
+    ]
+   },
+   "erwartet": {
+    "ergebnis": "aerztlich",
+    "bestaetigungen": [
+     "aerztlich"
+    ],
+    "fehlt": []
+   }
+  },
+  {
    "name": "Beschwerde ohne Arztbezug -> frei",
    "eingabe": {
     "alter": 40,
@@ -3133,6 +3159,27 @@
     "bmi": 24,
     "beschwerden": [
      "khk"
+    ],
+    "heute": "2026-12-01"
+   },
+   "erwartet": {
+    "pausieren": false,
+    "neuPruefen": true
+   }
+  },
+  {
+   "name": "frei, diabetes eingetragen -> neu pruefen",
+   "gate": {
+    "version": 2,
+    "geprueft_am": "2026-11-01",
+    "ergebnis": "frei",
+    "naechste_pruefung": "2027-11-01"
+   },
+   "profil": {
+    "alter": 40,
+    "bmi": 24,
+    "beschwerden": [
+     "diabetes"
     ],
     "heute": "2026-12-01"
    },

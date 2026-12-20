@@ -6,7 +6,8 @@
  *  - `gesperrt` (hart, kein Umgehen): unter 18 Jahre; Schwangerschaft/Stillzeit „ja“; Essstörung „ja“ oder „möchte ich nicht sagen“;
  *    Typ-1-Diabetes „ja“; BMI < 18,5, ab 70 Jahren BMI < 22.
  *  - `aerztlich`: ab 65 Jahren; jede andere Frage mit „ja“ oder „möchte ich nicht sagen“ (auch Schwangerschaft/Typ 1 bei „möchte ich nicht
- *    sagen“); Beschwerden khk, bluthochdruck, herz-kreislauf-sonstiges, osteoporose, schwindel-gleichgewicht.
+ *    sagen“); Beschwerden khk, bluthochdruck, herz-kreislauf-sonstiges, osteoporose, schwindel-gleichgewicht, diabetes (Opus 20.12.2026:
+ *    jede Diabetes-Form nur mit Arzt; Typ-1-Sperre und Dosis-Bestätigung hängen an den Gate-Fragen; Vorbelegung aus der Beschwerde ist UI-Auflage).
  *    Nur wirksam mit Bestätigung (`bestaetigt_am`); bei Unterzucker-Risiko zusätzlich die Dosis-Bestätigung.
  *  - `frei` sonst. `unvollstaendig`: Alter/BMI oder eine Antwort fehlt und es steht keine harte Sperre fest.
  * Freigabe `gateFreigabe` (A6.1): Ein Fastenplan wirkt nur bei `frei` oder `aerztlich` mit `bestaetigt_am`; ohne Gate, mit leerem Ergebnis,
@@ -37,7 +38,7 @@ export interface GateBewertung {
 }
 
 export const GATE_VERSION = 2;
-const AERZTLICH_BESCHWERDEN = ["khk", "bluthochdruck", "herz-kreislauf-sonstiges", "osteoporose", "schwindel-gleichgewicht"];
+const AERZTLICH_BESCHWERDEN = ["khk", "bluthochdruck", "herz-kreislauf-sonstiges", "osteoporose", "schwindel-gleichgewicht", "diabetes"];
 
 export function bmiVon(gewicht_kg: number, groesse_cm: number): number | null {
   if (!(gewicht_kg > 0) || !(groesse_cm > 0)) return null;

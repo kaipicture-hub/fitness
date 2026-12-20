@@ -13,7 +13,7 @@ def rnd(x, s=0.1):
 
 # ---------- Fasten-Gate (A6.1, FACHGRUNDLAGEN §7) ----------
 FRAGEN = ["schwangerschaft", "essstoerung", "diabetes_typ1", "diabetes_unterzucker", "medikamente_essen", "erkrankung", "op_gewichtsverlust"]
-ARZT_BESCHW = ["khk", "bluthochdruck", "herz-kreislauf-sonstiges", "osteoporose", "schwindel-gleichgewicht"]
+ARZT_BESCHW = ["khk", "bluthochdruck", "herz-kreislauf-sonstiges", "osteoporose", "schwindel-gleichgewicht", "diabetes"]
 
 def sperre_profil(alter, bmi):
     if alter is not None and alter < 18: return True
@@ -334,6 +334,7 @@ addv("70 J, BMI 21 -> pausieren", GATE_FREI, {"alter": 70, "bmi": 21, "heute": "
 addv("Schwangerschaft eingetragen -> pausieren", GATE_FREI, {"alter": 30, "bmi": 24, "beschwerden": ["schwangerschaft"], "heute": "2026-12-01"})
 addv("frei, jetzt 65 -> neu pruefen", GATE_FREI, {"alter": 65, "bmi": 24, "heute": "2026-12-01"})
 addv("frei, khk eingetragen -> neu pruefen", GATE_FREI, {"alter": 40, "bmi": 24, "beschwerden": ["khk"], "heute": "2026-12-01"})
+addv("frei, diabetes eingetragen -> neu pruefen", GATE_FREI, {"alter": 40, "bmi": 24, "beschwerden": ["diabetes"], "heute": "2026-12-01"})
 addv("aerztlich, khk -> nichts", {"ergebnis": "aerztlich", "bestaetigt_am": "2026-11-01"}, {"alter": 40, "bmi": 24, "beschwerden": ["khk"], "heute": "2026-12-01"})
 addv("12 Monate um -> neu pruefen", {"ergebnis": "frei", "naechste_pruefung": "2026-11-30"}, {"alter": 40, "bmi": 24, "heute": "2026-12-01"})
 addv("schon pausiert -> nichts", {"ergebnis": "frei", "pausiert_seit": "2026-11-01"}, {"alter": 40, "bmi": 10, "heute": "2026-12-01"})

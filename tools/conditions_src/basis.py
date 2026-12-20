@@ -57,7 +57,7 @@ LEXIKON = {
         "beide": ["beidseitig", "beide", "beiden", "beidseits", "beidseitige", "doppelseitig"],
     },
     "trenner": [",", ";", ".", "\n", "/", "+", " und ", " sowie ", " plus ", " aber ", " dazu ", " ausserdem ", " zusaetzlich "],
-    "fuzzy": {"min_laenge_1_fehler": 5, "min_laenge_2_fehler": 9, "kompositum_min_laenge": 4, "ausnahmen": ["kruecken", "senkung", "prolaps"], "kompositum_ausnahmen": ["druecken", "zuruecken", "abdruecken", "ausdruecken", "herzkrankh", "weichteilrheuma"]},
+    "fuzzy": {"min_laenge_1_fehler": 5, "min_laenge_2_fehler": 9, "kompositum_min_laenge": 4, "ausnahmen": ["kruecken", "senkung", "prolaps", "fibro"], "kompositum_ausnahmen": ["druecken", "zuruecken", "abdruecken", "ausdruecken", "herzkrankh", "weichteilrheuma", "praediabetes"]},
 }
 
 TEXTE = {

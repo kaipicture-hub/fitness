@@ -626,7 +626,8 @@
    "ausnahmen": [
     "kruecken",
     "senkung",
-    "prolaps"
+    "prolaps",
+    "fibro"
    ],
    "kompositum_ausnahmen": [
     "druecken",
@@ -634,7 +635,8 @@
     "abdruecken",
     "ausdruecken",
     "herzkrankh",
-    "weichteilrheuma"
+    "weichteilrheuma",
+    "praediabetes"
    ]
   }
  },
@@ -20718,8 +20720,6 @@
      "jugenddiabetes",
      "gestationsdiabetes",
      "schwangerschaftsdiabetes",
-     "praediabetes",
-     "insulinresistenz",
      "unterzucker",
      "unterzuckerung",
      "unterzuckert",
@@ -20942,7 +20942,7 @@
      },
      "hinweis_global": {
       "stufe": "info",
-      "text": "Typ 1: Miss deinen Zucker vor und nach dem Training und halte schnelle Kohlenhydrate (Traubenzucker, Saft) bereit. Unterzucker kann auch Stunden später auftreten. Intervallfasten ist bei Typ 1 in der App gesperrt."
+      "text": "Typ 1: Miss deinen Zucker vor und nach dem Training und halte schnelle Kohlenhydrate (Traubenzucker, Saft) bereit. Liegt der Wert vor dem Training unter etwa 100 mg/dl (5,6 mmol/l), erst Kohlenhydrate essen – deine Zielwerte legt deine Ärztin fest. Unterzucker kann auch Stunden später auftreten. Intervallfasten ist bei Typ 1 in der App nicht vorgesehen."
      }
     },
     {
@@ -20983,7 +20983,7 @@
      },
      "hinweis_global": {
       "stufe": "info",
-      "text": "Mit Insulin oder Unterzucker-Tabletten: Zucker vor und nach dem Training messen, schnelle Kohlenhydrate bereithalten, Dosis nach Plan deiner Ärztin anpassen. Fasten nur nach ärztlicher Rücksprache."
+      "text": "Mit Insulin oder Unterzucker-Tabletten: Zucker vor und nach dem Training messen, schnelle Kohlenhydrate bereithalten; unter etwa 100 mg/dl (5,6 mmol/l) vor dem Training erst Kohlenhydrate essen. Dosis nur nach Plan deiner Ärztin anpassen. Fasten nur nach ärztlicher Rücksprache."
      }
     },
     {
@@ -21108,7 +21108,7 @@
      },
      "hinweis_global": {
       "stufe": "stopp",
-      "text": "Bei einer offenen Stelle am Fuß bitte zuerst ärztlich versorgen lassen. Bis dahin zeigen wir nur Übungen, bei denen der Fuß nicht belastet wird."
+      "text": "Bei einer offenen Stelle am Fuß bitte zuerst ärztlich versorgen lassen. Bis dahin zeigen wir nur Übungen ohne oder mit sehr geringer Fußbelastung – nichts darf auf die Stelle drücken."
      }
     }
    ],
@@ -21138,8 +21138,8 @@
      "ausblenden": "Freier Einbeinstand ist aktuell zu unsicher."
     },
     "fuss-belastung": {
-     "vorsicht": "Belastet das Bein: kurz halten, auf Schwellung achten.",
-     "ausblenden": "Belastung des Beins ist aktuell nicht empfohlen."
+     "vorsicht": "Fuß kaum belasten: Nichts darf auf eine Wunde oder Druckstelle drücken (Schuh, Pedal, Boden).",
+     "ausblenden": "Belastung des Fußes ist mit einer offenen Stelle nicht empfohlen."
     },
     "knien": {
      "vorsicht": "Kniend: dickes Polster unterlegen.",
@@ -21160,12 +21160,22 @@
     {
      "uebung": "ergometer",
      "text": "Gut dosierbare Ausdauer, schont die Füße.",
-     "max_status": "ok"
+     "max_status": "ok",
+     "nicht_wenn": {
+      "fuesse": [
+       "wunde"
+      ]
+     }
     },
     {
      "uebung": "sitz-steh",
      "text": "Beinkraft verbessert die Zuckeraufnahme der Muskeln.",
-     "max_status": "ok"
+     "max_status": "ok",
+     "nicht_wenn": {
+      "fuesse": [
+       "wunde"
+      ]
+     }
     },
     {
      "uebung": "glute-bridge",
@@ -21216,6 +21226,10 @@
     },
     {
      "eingabe": "ohne Zucker",
+     "erwartet": false
+    },
+    {
+     "eingabe": "Prädiabetes",
      "erwartet": false
     },
     {
@@ -21739,7 +21753,7 @@
   },
   {
    "id": "migraene",
-   "name": "Migräne",
+   "name": "Migräne / Kopfschmerz bei Anstrengung",
    "name_kurz": "Migräne",
    "kategorie": "erkrankung",
    "region": [
@@ -21769,9 +21783,6 @@
      "sumatriptan",
      "rizatriptan",
      "visuelle aura",
-     "cluster kopfschmerz",
-     "clusterkopfschmerz",
-     "spannungskopfschmerz",
      "kopfschmerzen oft"
     ],
     "umgangssprache": [
@@ -22143,7 +22154,7 @@
     "Kopfschmerz mit Fieber, steifem Nacken oder Erbrechen auftritt, oder nach einem Sturz oder Stoß gegen den Kopf",
     "bei Anstrengung ein neuer, heftiger Kopfschmerz auftritt oder eine Aura beginnt (Übung beenden, hinlegen, trinken)"
    ],
-   "info": "Bei Migräne ist regelmäßiges, moderates Ausdauertraining ausdrücklich erwünscht. Kritisch sind Pressatmung, plötzliche hohe Intensität, Kopf-tief-Lagen, Hitze und zu wenig Trinken. Neue oder ungewohnte Kopfschmerzen bitte ärztlich abklären lassen. Trainingshinweis, keine Diagnose – bei Schmerzen oder Unsicherheit sprich bitte mit deiner Physiotherapie oder Ärztin.",
+   "info": "Bei Migräne ist regelmäßiges, moderates Ausdauertraining ausdrücklich erwünscht. Kritisch sind Pressatmung, plötzliche hohe Intensität, Kopf-tief-Lagen, Hitze und zu wenig Trinken. Neue oder ungewohnte Kopfschmerzen – auch erstmals bei Anstrengung auftretende – bitte ärztlich abklären lassen. Trainingshinweis, keine Diagnose – bei Schmerzen oder Unsicherheit sprich bitte mit deiner Physiotherapie oder Ärztin.",
    "testfaelle": [
     {
      "eingabe": "Migräne",
@@ -22171,6 +22182,10 @@
     },
     {
      "eingabe": "keine Migräne",
+     "erwartet": false
+    },
+    {
+     "eingabe": "Spannungskopfschmerz",
      "erwartet": false
     },
     {
@@ -22548,8 +22563,8 @@
      "ausblenden": "Übungen über dem Kopf ohne Sicherung sind für dich aktuell nicht empfohlen."
     },
     "rueckenlage": {
-     "vorsicht": "Gewichte über dem Gesicht nur mit Spotter oder an der Maschine, nie allein.",
-     "ausblenden": "Freie Gewichte über dem Gesicht sind ohne Begleitung nicht empfohlen – nimm eine Maschine oder das Kabel."
+     "vorsicht": "In Rückenlage: Gewichte über Gesicht oder Brust nur mit Spotter, Sicherheitsablage oder an der Maschine, nie allein. Ohne Zusatzgewicht betrifft dich das nicht.",
+     "ausblenden": "Freie Gewichte über Gesicht oder Brust sind ohne Begleitung nicht empfohlen – nimm eine Maschine oder das Kabel."
     },
     "kopf-tief": {
      "vorsicht": "Kopf unter Herzhöhe: kurz halten und langsam aufrichten.",
@@ -23141,8 +23156,7 @@
     },
     {
      "uebung": "ergometer",
-     "text": "Radfahren ist gelenkschonend und aktiviert die Wadenpumpe.",
-     "max_status": "ok",
+     "text": "Radfahren ist gelenkschonend und aktiviert die Wadenpumpe – locker, ohne Pressen.",
      "nicht_wenn": {
       "zustand": [
        "akut"
@@ -23256,10 +23270,7 @@
      "korsettversorgung",
      "skoliosekorsett",
      "schroth",
-     "schroth methode",
-     "spondylodese",
-     "wirbelsaeulenversteifung",
-     "versteifung der wirbelsaeule"
+     "schroth methode"
     ],
     "umgangssprache": [
      "ich hab skoliose",
@@ -23271,7 +23282,6 @@
      "ich trage ein korsett wegen skoliose",
      "ein schulterblatt steht hoeher",
      "meine wirbelsaeule ist seitlich verkruemmt",
-     "wirbelsaeule versteift worden",
      "ich hab eine krumme wirbelsaeule"
     ],
     "nicht_verwechseln_mit": [
@@ -23343,7 +23353,7 @@
       }
      ],
      "standard": "unklar",
-     "hilfe": "Bei „Weiß ich nicht“ gilt zur Sicherheit „Stark“. Den Winkel steht im Befund deiner Orthopädin."
+     "hilfe": "Bei „Weiß ich nicht“ gilt zur Sicherheit „Stark“. Der Winkel steht im Befund deiner Orthopädin."
     },
     {
      "id": "versorgung",
@@ -23773,17 +23783,34 @@
     {
      "uebung": "bird-dog",
      "text": "Stabilisiert den Rumpf ohne Last auf der Wirbelsäule – beide Seiten gleich oft.",
-     "max_status": "ok"
+     "max_status": "ok",
+     "nicht_wenn": {
+      "op-zeit": [
+       "unter-6m"
+      ]
+     }
     },
     {
      "uebung": "dead-bug",
      "text": "Rumpfstabilisation in Rückenlage, ruhig und kontrolliert.",
-     "max_status": "ok"
+     "max_status": "ok",
+     "nicht_wenn": {
+      "op-zeit": [
+       "unter-6m"
+      ]
+     }
     },
     {
      "uebung": "katze-kuh",
      "text": "Sanfte Beweglichkeit der Wirbelsäule.",
-     "max_status": "ok"
+     "max_status": "ok",
+     "nicht_wenn": {
+      "op-zeit": [
+       "unter-6m",
+       "6-12m",
+       "unklar"
+      ]
+     }
     },
     {
      "uebung": "zwerchfellatmung",
@@ -24362,7 +24389,7 @@
   },
   {
    "id": "long-covid",
-   "name": "Long Covid / Post-Covid",
+   "name": "Long Covid / Post-Covid / ME/CFS",
    "name_kurz": "Long Covid",
    "kategorie": "zustand",
    "region": [
@@ -24492,7 +24519,7 @@
     },
     {
      "id": "herz",
-     "frage": "Hattest du nach Covid Herz- oder Lungenbeschwerden (Herzrasen, Brustschmerz, Atemnot)?",
+     "frage": "Hast du seither Herz- oder Lungenbeschwerden (Herzrasen, Brustschmerz, Atemnot)?",
      "typ": "einfach",
      "optionen": [
       {
@@ -24716,7 +24743,7 @@
      },
      "hinweis_global": {
       "stufe": "stopp",
-      "text": "Bei Herzrasen, Brustschmerz oder Atemnot nach Covid bitte erst ärztlich abklären (Herz und Lunge), bevor du trainierst. Bis dahin nur sehr sanfte Bewegung."
+      "text": "Bei Herzrasen, Brustschmerz oder Atemnot nach Covid oder einer anderen Infektion bitte erst ärztlich abklären (Herz und Lunge), bevor du trainierst. Bis dahin nur sehr sanfte Bewegung."
      }
     },
     {
@@ -24742,7 +24769,7 @@
      },
      "hinweis_global": {
       "stufe": "warnung",
-      "text": "Ohne ärztliche Abklärung von Herz und Lunge bleibt die App nach Covid vorsichtig. Frag deine Ärztin nach deiner Belastungsgrenze."
+      "text": "Ohne ärztliche Abklärung von Herz und Lunge bleibt die App vorsichtig. Frag deine Ärztin nach deiner Belastungsgrenze."
      }
     },
     {
@@ -24820,29 +24847,12 @@
     },
     {
      "uebung": "gehen",
-     "text": "Kurze, langsame Spaziergänge im Pacing-Bereich – lieber öfter und kürzer.",
-     "nicht_wenn": {
-      "pem": [
-       "oft"
-      ],
-      "alltag": [
-       "stark"
-      ],
-      "herz": [
-       "offen"
-      ]
-     }
+     "text": "Kurze, langsame Spaziergänge im Pacing-Bereich – lieber öfter und kürzer."
     },
     {
      "uebung": "ergometer",
      "text": "Sehr leichter Widerstand, kurz und nur unter deiner Grenze.",
      "nicht_wenn": {
-      "pem": [
-       "oft"
-      ],
-      "alltag": [
-       "stark"
-      ],
       "herz": [
        "offen"
       ]
@@ -24855,7 +24865,7 @@
     "Schwindel, Schwarzwerden vor den Augen oder starkes Herzrasen beim Aufstehen auftreten",
     "die Beschwerden über Tage zunehmen statt abzunehmen"
    ],
-   "info": "Bei Long Covid mit Belastungsintoleranz (PEM) ist Steigern bis zur Erschöpfung schädlich. Es zählt Pacing: unter der eigenen Grenze bleiben, kurze Einheiten, lange Pausen, bei ersten Crash-Zeichen stoppen. Besprich das Vorgehen mit deiner Ärztin oder einer Post-Covid-Ambulanz. Trainingshinweis, keine Diagnose – bei Schmerzen oder Unsicherheit sprich bitte mit deiner Physiotherapie oder Ärztin.",
+   "info": "Bei Long Covid oder ME/CFS mit Belastungsintoleranz (PEM) ist Steigern bis zur Erschöpfung schädlich. Es zählt Pacing: unter der eigenen Grenze bleiben, kurze Einheiten, lange Pausen, bei ersten Crash-Zeichen stoppen. Besprich das Vorgehen mit deiner Ärztin oder einer Post-Covid-Ambulanz. Trainingshinweis, keine Diagnose – bei Schmerzen oder Unsicherheit sprich bitte mit deiner Physiotherapie oder Ärztin.",
    "testfaelle": [
     {
      "eingabe": "Long Covid",
@@ -24931,7 +24941,6 @@
      "schmerz am ganzen koerper",
      "schmerzen am ganzen koerper",
      "chronische ganzkoerperschmerzen",
-     "chronisches schmerzsyndrom",
      "generalisiertes schmerzsyndrom",
      "tender points",
      "schmerzen ueberall",
@@ -24943,8 +24952,6 @@
      "hab fibro",
      "habe fibromyalgie",
      "hab fibromyalgie",
-     "mir tut alles weh",
-     "alles tut mir weh",
      "ich hab schmerzen am ganzen koerper",
      "ich hab ueberall schmerzen und bin staendig muede",
      "mein ganzer koerper schmerzt",
@@ -25317,6 +25324,14 @@
     },
     {
      "eingabe": "keine Fibromyalgie",
+     "erwartet": false
+    },
+    {
+     "eingabe": "Fibrom an der Haut",
+     "erwartet": false
+    },
+    {
+     "eingabe": "Muskelkater, mir tut alles weh",
      "erwartet": false
     },
     {
