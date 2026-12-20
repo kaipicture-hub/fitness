@@ -4,7 +4,7 @@
   "regeln": [
    "Datumswerte YYYY-MM-DD (Kalendertage, keine Zeitzone). ISO-Wochentag 1 = Montag.",
    "Rundung 'runde(x, s)': floor(x / s + 0.5 + 1e-9) * s, also halb nach oben (NICHT Python-round/Bankers).",
-   "tagestyp: Gate gesperrt / pausiert_seit -> esstag; Ausnahme; gueltig_ab/bis; adf: n=Tage seit start; fasttag wenn (n+v) % rhythmus == 0 (v=1 bei startet_mit 'essen'; rhythmus >= 2, Standard 2); fiveTwo: ISO-Wochentag in wochentage.",
+   "tagestyp: Gate nicht erfuellt (A6.1: fehlt/leer, gesperrt, aerztlich ohne bestaetigt_am, pausiert_seit <= Datum, Datum > naechste_pruefung) -> esstag; Ausnahme; gueltig_ab/bis; adf: n=Tage seit start; fasttag wenn (n+v) % rhythmus == 0 (v=1 bei startet_mit 'essen'; rhythmus >= 2, Standard 2); fiveTwo: ISO-Wochentag in wochentage.",
    "e1rm: ganze Wdh 1..10, Last > 0; Wdh 1 -> Last; Epley L*(1+r/30); Brzycki L*36/(37-r); sonst null.",
    "effektive_last: siehe core/src/training/last.ts Kopfkommentar; null = nicht bestimmbar.",
    "wochen_streak: Woche Mo-So; Ziel = Trainings je Woche; laufende offene Woche bricht nicht; ausgesetzt = beliebiger Tag der Woche."
@@ -17,6 +17,12 @@
     "typ": "adf",
     "adf": {
      "start_datum": "2026-12-01"
+    },
+    "gate": {
+     "version": 2,
+     "geprueft_am": "2026-11-01",
+     "ergebnis": "frei",
+     "naechste_pruefung": "2027-11-01"
     }
    },
    "ausnahmen": [],
@@ -29,6 +35,12 @@
     "typ": "adf",
     "adf": {
      "start_datum": "2026-12-01"
+    },
+    "gate": {
+     "version": 2,
+     "geprueft_am": "2026-11-01",
+     "ergebnis": "frei",
+     "naechste_pruefung": "2027-11-01"
     }
    },
    "ausnahmen": [],
@@ -41,6 +53,12 @@
     "typ": "adf",
     "adf": {
      "start_datum": "2026-12-01"
+    },
+    "gate": {
+     "version": 2,
+     "geprueft_am": "2026-11-01",
+     "ergebnis": "frei",
+     "naechste_pruefung": "2027-11-01"
     }
    },
    "ausnahmen": [],
@@ -53,6 +71,12 @@
     "typ": "adf",
     "adf": {
      "start_datum": "2026-12-01"
+    },
+    "gate": {
+     "version": 2,
+     "geprueft_am": "2026-11-01",
+     "ergebnis": "frei",
+     "naechste_pruefung": "2027-11-01"
     }
    },
    "ausnahmen": [],
@@ -65,6 +89,12 @@
     "typ": "adf",
     "adf": {
      "start_datum": "2026-12-01"
+    },
+    "gate": {
+     "version": 2,
+     "geprueft_am": "2026-11-01",
+     "ergebnis": "frei",
+     "naechste_pruefung": "2027-11-01"
     }
    },
    "ausnahmen": [],
@@ -77,6 +107,12 @@
     "typ": "adf",
     "adf": {
      "start_datum": "2026-12-01"
+    },
+    "gate": {
+     "version": 2,
+     "geprueft_am": "2026-11-01",
+     "ergebnis": "frei",
+     "naechste_pruefung": "2027-11-01"
     }
    },
    "ausnahmen": [],
@@ -89,6 +125,12 @@
     "typ": "adf",
     "adf": {
      "start_datum": "2026-12-01"
+    },
+    "gate": {
+     "version": 2,
+     "geprueft_am": "2026-11-01",
+     "ergebnis": "frei",
+     "naechste_pruefung": "2027-11-01"
     }
    },
    "ausnahmen": [],
@@ -101,6 +143,12 @@
     "typ": "adf",
     "adf": {
      "start_datum": "2026-12-01"
+    },
+    "gate": {
+     "version": 2,
+     "geprueft_am": "2026-11-01",
+     "ergebnis": "frei",
+     "naechste_pruefung": "2027-11-01"
     }
    },
    "ausnahmen": [],
@@ -113,6 +161,12 @@
     "typ": "adf",
     "adf": {
      "start_datum": "2026-12-01"
+    },
+    "gate": {
+     "version": 2,
+     "geprueft_am": "2026-11-01",
+     "ergebnis": "frei",
+     "naechste_pruefung": "2027-11-01"
     }
    },
    "ausnahmen": [],
@@ -125,6 +179,12 @@
     "typ": "adf",
     "adf": {
      "start_datum": "2026-12-01"
+    },
+    "gate": {
+     "version": 2,
+     "geprueft_am": "2026-11-01",
+     "ergebnis": "frei",
+     "naechste_pruefung": "2027-11-01"
     }
    },
    "ausnahmen": [],
@@ -137,6 +197,12 @@
     "typ": "adf",
     "adf": {
      "start_datum": "2026-12-01"
+    },
+    "gate": {
+     "version": 2,
+     "geprueft_am": "2026-11-01",
+     "ergebnis": "frei",
+     "naechste_pruefung": "2027-11-01"
     }
    },
    "ausnahmen": [],
@@ -150,6 +216,12 @@
     "adf": {
      "start_datum": "2026-12-01",
      "startet_mit": "essen"
+    },
+    "gate": {
+     "version": 2,
+     "geprueft_am": "2026-11-01",
+     "ergebnis": "frei",
+     "naechste_pruefung": "2027-11-01"
     }
    },
    "ausnahmen": [],
@@ -163,6 +235,12 @@
     "adf": {
      "start_datum": "2026-12-01",
      "startet_mit": "essen"
+    },
+    "gate": {
+     "version": 2,
+     "geprueft_am": "2026-11-01",
+     "ergebnis": "frei",
+     "naechste_pruefung": "2027-11-01"
     }
    },
    "ausnahmen": [],
@@ -176,6 +254,12 @@
     "adf": {
      "start_datum": "2026-12-01",
      "startet_mit": "essen"
+    },
+    "gate": {
+     "version": 2,
+     "geprueft_am": "2026-11-01",
+     "ergebnis": "frei",
+     "naechste_pruefung": "2027-11-01"
     }
    },
    "ausnahmen": [],
@@ -189,6 +273,12 @@
     "adf": {
      "start_datum": "2026-12-01",
      "startet_mit": "essen"
+    },
+    "gate": {
+     "version": 2,
+     "geprueft_am": "2026-11-01",
+     "ergebnis": "frei",
+     "naechste_pruefung": "2027-11-01"
     }
    },
    "ausnahmen": [],
@@ -202,6 +292,12 @@
     "adf": {
      "start_datum": "2026-12-01",
      "startet_mit": "essen"
+    },
+    "gate": {
+     "version": 2,
+     "geprueft_am": "2026-11-01",
+     "ergebnis": "frei",
+     "naechste_pruefung": "2027-11-01"
     }
    },
    "ausnahmen": [],
@@ -215,6 +311,12 @@
     "adf": {
      "start_datum": "2026-12-01",
      "startet_mit": "essen"
+    },
+    "gate": {
+     "version": 2,
+     "geprueft_am": "2026-11-01",
+     "ergebnis": "frei",
+     "naechste_pruefung": "2027-11-01"
     }
    },
    "ausnahmen": [],
@@ -228,6 +330,12 @@
     "adf": {
      "start_datum": "2026-12-01",
      "startet_mit": "essen"
+    },
+    "gate": {
+     "version": 2,
+     "geprueft_am": "2026-11-01",
+     "ergebnis": "frei",
+     "naechste_pruefung": "2027-11-01"
     }
    },
    "ausnahmen": [],
@@ -240,11 +348,17 @@
     "typ": "adf",
     "adf": {
      "start_datum": "2028-02-27"
+    },
+    "gate": {
+     "version": 2,
+     "geprueft_am": "2026-11-01",
+     "ergebnis": "frei",
+     "naechste_pruefung": "2027-11-01"
     }
    },
    "ausnahmen": [],
    "datum": "2028-02-29",
-   "erwartet": "fasttag"
+   "erwartet": "esstag"
   },
   {
    "name": "adf Jahreswechsel",
@@ -252,6 +366,12 @@
     "typ": "adf",
     "adf": {
      "start_datum": "2026-12-30"
+    },
+    "gate": {
+     "version": 2,
+     "geprueft_am": "2026-11-01",
+     "ergebnis": "frei",
+     "naechste_pruefung": "2027-11-01"
     }
    },
    "ausnahmen": [],
@@ -265,6 +385,12 @@
     "adf": {
      "start_datum": "2026-12-01",
      "rhythmus": 3
+    },
+    "gate": {
+     "version": 2,
+     "geprueft_am": "2026-11-01",
+     "ergebnis": "frei",
+     "naechste_pruefung": "2027-11-01"
     }
    },
    "ausnahmen": [],
@@ -278,6 +404,12 @@
     "adf": {
      "start_datum": "2026-12-01",
      "rhythmus": 3
+    },
+    "gate": {
+     "version": 2,
+     "geprueft_am": "2026-11-01",
+     "ergebnis": "frei",
+     "naechste_pruefung": "2027-11-01"
     }
    },
    "ausnahmen": [],
@@ -291,6 +423,12 @@
     "adf": {
      "start_datum": "2026-12-01",
      "rhythmus": 1
+    },
+    "gate": {
+     "version": 2,
+     "geprueft_am": "2026-11-01",
+     "ergebnis": "frei",
+     "naechste_pruefung": "2027-11-01"
     }
    },
    "ausnahmen": [],
@@ -303,6 +441,12 @@
     "typ": "adf",
     "adf": {
      "start_datum": "2026-12-01"
+    },
+    "gate": {
+     "version": 2,
+     "geprueft_am": "2026-11-01",
+     "ergebnis": "frei",
+     "naechste_pruefung": "2027-11-01"
     }
    },
    "ausnahmen": [
@@ -320,6 +464,12 @@
     "typ": "adf",
     "adf": {
      "start_datum": "2026-12-01"
+    },
+    "gate": {
+     "version": 2,
+     "geprueft_am": "2026-11-01",
+     "ergebnis": "frei",
+     "naechste_pruefung": "2027-11-01"
     }
    },
    "ausnahmen": [
@@ -337,6 +487,12 @@
     "typ": "adf",
     "adf": {
      "start_datum": "2026-12-01"
+    },
+    "gate": {
+     "version": 2,
+     "geprueft_am": "2026-11-01",
+     "ergebnis": "frei",
+     "naechste_pruefung": "2027-11-01"
     }
    },
    "ausnahmen": [
@@ -355,6 +511,12 @@
     "adf": {
      "start_datum": "2026-12-01"
     },
+    "gate": {
+     "version": 2,
+     "geprueft_am": "2026-11-01",
+     "ergebnis": "frei",
+     "naechste_pruefung": "2027-11-01"
+    },
     "gueltig_bis": "2026-12-10"
    },
    "ausnahmen": [],
@@ -367,6 +529,12 @@
     "typ": "adf",
     "adf": {
      "start_datum": "2026-12-01"
+    },
+    "gate": {
+     "version": 2,
+     "geprueft_am": "2026-11-01",
+     "ergebnis": "frei",
+     "naechste_pruefung": "2027-11-01"
     },
     "gueltig_ab": "2026-12-05"
    },
@@ -442,6 +610,115 @@
    "erwartet": "esstag"
   },
   {
+   "name": "A6.1 adf ohne Gate -> esstag",
+   "plan": {
+    "typ": "adf",
+    "adf": {
+     "start_datum": "2026-12-01"
+    },
+    "gate": null
+   },
+   "ausnahmen": [],
+   "datum": "2026-12-01",
+   "erwartet": "esstag"
+  },
+  {
+   "name": "A6.1 adf ohne Gate, Ausnahme fasten -> esstag",
+   "plan": {
+    "typ": "adf",
+    "adf": {
+     "start_datum": "2026-12-01"
+    },
+    "gate": null
+   },
+   "ausnahmen": [
+    {
+     "datum": "2026-12-02",
+     "typ": "fasten"
+    }
+   ],
+   "datum": "2026-12-02",
+   "erwartet": "esstag"
+  },
+  {
+   "name": "A6.1 adf Gate ohne Ergebnis -> esstag",
+   "plan": {
+    "typ": "adf",
+    "adf": {
+     "start_datum": "2026-12-01"
+    },
+    "gate": {
+     "version": 2
+    }
+   },
+   "ausnahmen": [],
+   "datum": "2026-12-01",
+   "erwartet": "esstag"
+  },
+  {
+   "name": "A6.1 adf aerztlich ohne Bestaetigung -> esstag",
+   "plan": {
+    "typ": "adf",
+    "adf": {
+     "start_datum": "2026-12-01"
+    },
+    "gate": {
+     "ergebnis": "aerztlich"
+    }
+   },
+   "ausnahmen": [],
+   "datum": "2026-12-01",
+   "erwartet": "esstag"
+  },
+  {
+   "name": "A6.1 adf aerztlich bestaetigt -> fasttag",
+   "plan": {
+    "typ": "adf",
+    "adf": {
+     "start_datum": "2026-12-01"
+    },
+    "gate": {
+     "ergebnis": "aerztlich",
+     "bestaetigt_am": "2026-11-02"
+    }
+   },
+   "ausnahmen": [],
+   "datum": "2026-12-01",
+   "erwartet": "fasttag"
+  },
+  {
+   "name": "A6.1 adf Gate abgelaufen (naechste_pruefung 2026-11-30) -> esstag",
+   "plan": {
+    "typ": "adf",
+    "adf": {
+     "start_datum": "2026-12-01"
+    },
+    "gate": {
+     "ergebnis": "frei",
+     "naechste_pruefung": "2026-11-30"
+    }
+   },
+   "ausnahmen": [],
+   "datum": "2026-12-01",
+   "erwartet": "esstag"
+  },
+  {
+   "name": "A6.1 adf Gate am Stichtag der naechsten Pruefung noch gueltig",
+   "plan": {
+    "typ": "adf",
+    "adf": {
+     "start_datum": "2026-12-01"
+    },
+    "gate": {
+     "ergebnis": "frei",
+     "naechste_pruefung": "2026-12-01"
+    }
+   },
+   "ausnahmen": [],
+   "datum": "2026-12-01",
+   "erwartet": "fasttag"
+  },
+  {
    "name": "5:2 Mo+Do 2026-12-07",
    "plan": {
     "typ": "fiveTwo",
@@ -450,6 +727,12 @@
       1,
       4
      ]
+    },
+    "gate": {
+     "version": 2,
+     "geprueft_am": "2026-11-01",
+     "ergebnis": "frei",
+     "naechste_pruefung": "2027-11-01"
     }
    },
    "ausnahmen": [],
@@ -465,6 +748,12 @@
       1,
       4
      ]
+    },
+    "gate": {
+     "version": 2,
+     "geprueft_am": "2026-11-01",
+     "ergebnis": "frei",
+     "naechste_pruefung": "2027-11-01"
     }
    },
    "ausnahmen": [],
@@ -480,6 +769,12 @@
       1,
       4
      ]
+    },
+    "gate": {
+     "version": 2,
+     "geprueft_am": "2026-11-01",
+     "ergebnis": "frei",
+     "naechste_pruefung": "2027-11-01"
     }
    },
    "ausnahmen": [],
@@ -495,6 +790,12 @@
       1,
       4
      ]
+    },
+    "gate": {
+     "version": 2,
+     "geprueft_am": "2026-11-01",
+     "ergebnis": "frei",
+     "naechste_pruefung": "2027-11-01"
     }
    },
    "ausnahmen": [],
@@ -510,6 +811,12 @@
       1,
       4
      ]
+    },
+    "gate": {
+     "version": 2,
+     "geprueft_am": "2026-11-01",
+     "ergebnis": "frei",
+     "naechste_pruefung": "2027-11-01"
     }
    },
    "ausnahmen": [],
@@ -525,6 +832,12 @@
       1,
       4
      ]
+    },
+    "gate": {
+     "version": 2,
+     "geprueft_am": "2026-11-01",
+     "ergebnis": "frei",
+     "naechste_pruefung": "2027-11-01"
     }
    },
    "ausnahmen": [
@@ -590,6 +903,12 @@
     "typ": "adf",
     "adf": {
      "start_datum": "2026-12-01"
+    },
+    "gate": {
+     "version": 2,
+     "geprueft_am": "2026-11-01",
+     "ergebnis": "frei",
+     "naechste_pruefung": "2027-11-01"
     }
    },
    "ausnahmen": [],
@@ -609,6 +928,12 @@
     "typ": "adf",
     "adf": {
      "start_datum": "2026-12-01"
+    },
+    "gate": {
+     "version": 2,
+     "geprueft_am": "2026-11-01",
+     "ergebnis": "frei",
+     "naechste_pruefung": "2027-11-01"
     }
    },
    "ausnahmen": [],
@@ -628,6 +953,12 @@
     "typ": "adf",
     "adf": {
      "start_datum": "2026-12-01"
+    },
+    "gate": {
+     "version": 2,
+     "geprueft_am": "2026-11-01",
+     "ergebnis": "frei",
+     "naechste_pruefung": "2027-11-01"
     }
    },
    "ausnahmen": [],
@@ -645,6 +976,12 @@
     "typ": "adf",
     "adf": {
      "start_datum": "2026-12-01"
+    },
+    "gate": {
+     "version": 2,
+     "geprueft_am": "2026-11-01",
+     "ergebnis": "frei",
+     "naechste_pruefung": "2027-11-01"
     }
    },
    "ausnahmen": [],
@@ -662,6 +999,12 @@
     "typ": "adf",
     "adf": {
      "start_datum": "2026-12-01"
+    },
+    "gate": {
+     "version": 2,
+     "geprueft_am": "2026-11-01",
+     "ergebnis": "frei",
+     "naechste_pruefung": "2027-11-01"
     }
    },
    "ausnahmen": [
@@ -686,6 +1029,12 @@
     "typ": "adf",
     "adf": {
      "start_datum": "2026-12-01"
+    },
+    "gate": {
+     "version": 2,
+     "geprueft_am": "2026-11-01",
+     "ergebnis": "frei",
+     "naechste_pruefung": "2027-11-01"
     }
    },
    "ausnahmen": [],
@@ -705,6 +1054,12 @@
     "typ": "adf",
     "adf": {
      "start_datum": "2026-12-01"
+    },
+    "gate": {
+     "version": 2,
+     "geprueft_am": "2026-11-01",
+     "ergebnis": "frei",
+     "naechste_pruefung": "2027-11-01"
     }
    },
    "ausnahmen": [
@@ -732,6 +1087,12 @@
       1,
       4
      ]
+    },
+    "gate": {
+     "version": 2,
+     "geprueft_am": "2026-11-01",
+     "ergebnis": "frei",
+     "naechste_pruefung": "2027-11-01"
     }
    },
    "ausnahmen": [],
@@ -754,6 +1115,12 @@
       1,
       4
      ]
+    },
+    "gate": {
+     "version": 2,
+     "geprueft_am": "2026-11-01",
+     "ergebnis": "frei",
+     "naechste_pruefung": "2027-11-01"
     }
    },
    "ausnahmen": [],
@@ -774,6 +1141,12 @@
       1,
       4
      ]
+    },
+    "gate": {
+     "version": 2,
+     "geprueft_am": "2026-11-01",
+     "ergebnis": "frei",
+     "naechste_pruefung": "2027-11-01"
     }
    },
    "ausnahmen": [],
@@ -853,8 +1226,7 @@
    },
    "erwartet": {
     "ok": false,
-    "fehler": "aufeinanderfolgende_fasttage",
-    "konflikt_datum": "2026-12-10"
+    "fehler": "gate_offen"
    }
   },
   {
@@ -868,7 +1240,8 @@
     "typ": "fasten"
    },
    "erwartet": {
-    "ok": true
+    "ok": false,
+    "fehler": "gate_offen"
    }
   }
  ],
@@ -1815,6 +2188,1036 @@
    "erwartet": {
     "aktuell": 1,
     "laengste": 1
+   }
+  }
+ ],
+ "gate_bewertung": [
+  {
+   "name": "alles nein, 40 J, BMI 24 -> frei",
+   "eingabe": {
+    "alter": 40,
+    "bmi": 24,
+    "antworten": {
+     "schwangerschaft": "nein",
+     "essstoerung": "nein",
+     "diabetes_typ1": "nein",
+     "diabetes_unterzucker": "nein",
+     "medikamente_essen": "nein",
+     "erkrankung": "nein",
+     "op_gewichtsverlust": "nein"
+    }
+   },
+   "erwartet": {
+    "ergebnis": "frei",
+    "bestaetigungen": [],
+    "fehlt": []
+   }
+  },
+  {
+   "name": "unter 18 -> gesperrt",
+   "eingabe": {
+    "alter": 17,
+    "bmi": 22,
+    "antworten": {
+     "schwangerschaft": "nein",
+     "essstoerung": "nein",
+     "diabetes_typ1": "nein",
+     "diabetes_unterzucker": "nein",
+     "medikamente_essen": "nein",
+     "erkrankung": "nein",
+     "op_gewichtsverlust": "nein"
+    }
+   },
+   "erwartet": {
+    "ergebnis": "gesperrt",
+    "bestaetigungen": [],
+    "fehlt": []
+   }
+  },
+  {
+   "name": "18 J -> frei",
+   "eingabe": {
+    "alter": 18,
+    "bmi": 22,
+    "antworten": {
+     "schwangerschaft": "nein",
+     "essstoerung": "nein",
+     "diabetes_typ1": "nein",
+     "diabetes_unterzucker": "nein",
+     "medikamente_essen": "nein",
+     "erkrankung": "nein",
+     "op_gewichtsverlust": "nein"
+    }
+   },
+   "erwartet": {
+    "ergebnis": "frei",
+    "bestaetigungen": [],
+    "fehlt": []
+   }
+  },
+  {
+   "name": "Schwangerschaft ja -> gesperrt",
+   "eingabe": {
+    "alter": 30,
+    "bmi": 22,
+    "antworten": {
+     "schwangerschaft": "ja",
+     "essstoerung": "nein",
+     "diabetes_typ1": "nein",
+     "diabetes_unterzucker": "nein",
+     "medikamente_essen": "nein",
+     "erkrankung": "nein",
+     "op_gewichtsverlust": "nein"
+    }
+   },
+   "erwartet": {
+    "ergebnis": "gesperrt",
+    "bestaetigungen": [],
+    "fehlt": []
+   }
+  },
+  {
+   "name": "Schwangerschaft k.A. -> aerztlich",
+   "eingabe": {
+    "alter": 30,
+    "bmi": 22,
+    "antworten": {
+     "schwangerschaft": "keine_angabe",
+     "essstoerung": "nein",
+     "diabetes_typ1": "nein",
+     "diabetes_unterzucker": "nein",
+     "medikamente_essen": "nein",
+     "erkrankung": "nein",
+     "op_gewichtsverlust": "nein"
+    }
+   },
+   "erwartet": {
+    "ergebnis": "aerztlich",
+    "bestaetigungen": [
+     "aerztlich"
+    ],
+    "fehlt": []
+   }
+  },
+  {
+   "name": "Beschwerde schwangerschaft -> gesperrt",
+   "eingabe": {
+    "alter": 30,
+    "bmi": 22,
+    "antworten": {
+     "schwangerschaft": "nein",
+     "essstoerung": "nein",
+     "diabetes_typ1": "nein",
+     "diabetes_unterzucker": "nein",
+     "medikamente_essen": "nein",
+     "erkrankung": "nein",
+     "op_gewichtsverlust": "nein"
+    },
+    "beschwerden": [
+     "schwangerschaft"
+    ]
+   },
+   "erwartet": {
+    "ergebnis": "gesperrt",
+    "bestaetigungen": [],
+    "fehlt": []
+   }
+  },
+  {
+   "name": "Essstoerung ja -> gesperrt",
+   "eingabe": {
+    "alter": 30,
+    "bmi": 22,
+    "antworten": {
+     "schwangerschaft": "nein",
+     "essstoerung": "ja",
+     "diabetes_typ1": "nein",
+     "diabetes_unterzucker": "nein",
+     "medikamente_essen": "nein",
+     "erkrankung": "nein",
+     "op_gewichtsverlust": "nein"
+    }
+   },
+   "erwartet": {
+    "ergebnis": "gesperrt",
+    "bestaetigungen": [],
+    "fehlt": []
+   }
+  },
+  {
+   "name": "Essstoerung k.A. -> gesperrt",
+   "eingabe": {
+    "alter": 30,
+    "bmi": 22,
+    "antworten": {
+     "schwangerschaft": "nein",
+     "essstoerung": "keine_angabe",
+     "diabetes_typ1": "nein",
+     "diabetes_unterzucker": "nein",
+     "medikamente_essen": "nein",
+     "erkrankung": "nein",
+     "op_gewichtsverlust": "nein"
+    }
+   },
+   "erwartet": {
+    "ergebnis": "gesperrt",
+    "bestaetigungen": [],
+    "fehlt": []
+   }
+  },
+  {
+   "name": "Typ 1 ja -> gesperrt",
+   "eingabe": {
+    "alter": 30,
+    "bmi": 22,
+    "antworten": {
+     "schwangerschaft": "nein",
+     "essstoerung": "nein",
+     "diabetes_typ1": "ja",
+     "diabetes_unterzucker": "nein",
+     "medikamente_essen": "nein",
+     "erkrankung": "nein",
+     "op_gewichtsverlust": "nein"
+    }
+   },
+   "erwartet": {
+    "ergebnis": "gesperrt",
+    "bestaetigungen": [],
+    "fehlt": []
+   }
+  },
+  {
+   "name": "Typ 1 k.A. -> aerztlich",
+   "eingabe": {
+    "alter": 30,
+    "bmi": 22,
+    "antworten": {
+     "schwangerschaft": "nein",
+     "essstoerung": "nein",
+     "diabetes_typ1": "keine_angabe",
+     "diabetes_unterzucker": "nein",
+     "medikamente_essen": "nein",
+     "erkrankung": "nein",
+     "op_gewichtsverlust": "nein"
+    }
+   },
+   "erwartet": {
+    "ergebnis": "aerztlich",
+    "bestaetigungen": [
+     "aerztlich"
+    ],
+    "fehlt": []
+   }
+  },
+  {
+   "name": "BMI 18,4 -> gesperrt",
+   "eingabe": {
+    "alter": 30,
+    "bmi": 18.4,
+    "antworten": {
+     "schwangerschaft": "nein",
+     "essstoerung": "nein",
+     "diabetes_typ1": "nein",
+     "diabetes_unterzucker": "nein",
+     "medikamente_essen": "nein",
+     "erkrankung": "nein",
+     "op_gewichtsverlust": "nein"
+    }
+   },
+   "erwartet": {
+    "ergebnis": "gesperrt",
+    "bestaetigungen": [],
+    "fehlt": []
+   }
+  },
+  {
+   "name": "BMI 18,5 -> frei",
+   "eingabe": {
+    "alter": 30,
+    "bmi": 18.5,
+    "antworten": {
+     "schwangerschaft": "nein",
+     "essstoerung": "nein",
+     "diabetes_typ1": "nein",
+     "diabetes_unterzucker": "nein",
+     "medikamente_essen": "nein",
+     "erkrankung": "nein",
+     "op_gewichtsverlust": "nein"
+    }
+   },
+   "erwartet": {
+    "ergebnis": "frei",
+    "bestaetigungen": [],
+    "fehlt": []
+   }
+  },
+  {
+   "name": "69 J, BMI 21 -> frei? nein: ab 65 aerztlich",
+   "eingabe": {
+    "alter": 69,
+    "bmi": 21,
+    "antworten": {
+     "schwangerschaft": "nein",
+     "essstoerung": "nein",
+     "diabetes_typ1": "nein",
+     "diabetes_unterzucker": "nein",
+     "medikamente_essen": "nein",
+     "erkrankung": "nein",
+     "op_gewichtsverlust": "nein"
+    }
+   },
+   "erwartet": {
+    "ergebnis": "aerztlich",
+    "bestaetigungen": [
+     "aerztlich"
+    ],
+    "fehlt": []
+   }
+  },
+  {
+   "name": "70 J, BMI 21,9 -> gesperrt",
+   "eingabe": {
+    "alter": 70,
+    "bmi": 21.9,
+    "antworten": {
+     "schwangerschaft": "nein",
+     "essstoerung": "nein",
+     "diabetes_typ1": "nein",
+     "diabetes_unterzucker": "nein",
+     "medikamente_essen": "nein",
+     "erkrankung": "nein",
+     "op_gewichtsverlust": "nein"
+    }
+   },
+   "erwartet": {
+    "ergebnis": "gesperrt",
+    "bestaetigungen": [],
+    "fehlt": []
+   }
+  },
+  {
+   "name": "70 J, BMI 22 -> aerztlich",
+   "eingabe": {
+    "alter": 70,
+    "bmi": 22,
+    "antworten": {
+     "schwangerschaft": "nein",
+     "essstoerung": "nein",
+     "diabetes_typ1": "nein",
+     "diabetes_unterzucker": "nein",
+     "medikamente_essen": "nein",
+     "erkrankung": "nein",
+     "op_gewichtsverlust": "nein"
+    }
+   },
+   "erwartet": {
+    "ergebnis": "aerztlich",
+    "bestaetigungen": [
+     "aerztlich"
+    ],
+    "fehlt": []
+   }
+  },
+  {
+   "name": "64 J -> frei",
+   "eingabe": {
+    "alter": 64,
+    "bmi": 25,
+    "antworten": {
+     "schwangerschaft": "nein",
+     "essstoerung": "nein",
+     "diabetes_typ1": "nein",
+     "diabetes_unterzucker": "nein",
+     "medikamente_essen": "nein",
+     "erkrankung": "nein",
+     "op_gewichtsverlust": "nein"
+    }
+   },
+   "erwartet": {
+    "ergebnis": "frei",
+    "bestaetigungen": [],
+    "fehlt": []
+   }
+  },
+  {
+   "name": "65 J -> aerztlich",
+   "eingabe": {
+    "alter": 65,
+    "bmi": 25,
+    "antworten": {
+     "schwangerschaft": "nein",
+     "essstoerung": "nein",
+     "diabetes_typ1": "nein",
+     "diabetes_unterzucker": "nein",
+     "medikamente_essen": "nein",
+     "erkrankung": "nein",
+     "op_gewichtsverlust": "nein"
+    }
+   },
+   "erwartet": {
+    "ergebnis": "aerztlich",
+    "bestaetigungen": [
+     "aerztlich"
+    ],
+    "fehlt": []
+   }
+  },
+  {
+   "name": "Typ 2/Unterzucker-Medikamente ja -> aerztlich + Dosis",
+   "eingabe": {
+    "alter": 40,
+    "bmi": 28,
+    "antworten": {
+     "schwangerschaft": "nein",
+     "essstoerung": "nein",
+     "diabetes_typ1": "nein",
+     "diabetes_unterzucker": "ja",
+     "medikamente_essen": "nein",
+     "erkrankung": "nein",
+     "op_gewichtsverlust": "nein"
+    }
+   },
+   "erwartet": {
+    "ergebnis": "aerztlich",
+    "bestaetigungen": [
+     "aerztlich",
+     "dosis"
+    ],
+    "fehlt": []
+   }
+  },
+  {
+   "name": "Unterzucker k.A. -> aerztlich + Dosis",
+   "eingabe": {
+    "alter": 40,
+    "bmi": 28,
+    "antworten": {
+     "schwangerschaft": "nein",
+     "essstoerung": "nein",
+     "diabetes_typ1": "nein",
+     "diabetes_unterzucker": "keine_angabe",
+     "medikamente_essen": "nein",
+     "erkrankung": "nein",
+     "op_gewichtsverlust": "nein"
+    }
+   },
+   "erwartet": {
+    "ergebnis": "aerztlich",
+    "bestaetigungen": [
+     "aerztlich",
+     "dosis"
+    ],
+    "fehlt": []
+   }
+  },
+  {
+   "name": "Medikamente mit Essensbezug ja -> aerztlich",
+   "eingabe": {
+    "alter": 40,
+    "bmi": 28,
+    "antworten": {
+     "schwangerschaft": "nein",
+     "essstoerung": "nein",
+     "diabetes_typ1": "nein",
+     "diabetes_unterzucker": "nein",
+     "medikamente_essen": "ja",
+     "erkrankung": "nein",
+     "op_gewichtsverlust": "nein"
+    }
+   },
+   "erwartet": {
+    "ergebnis": "aerztlich",
+    "bestaetigungen": [
+     "aerztlich"
+    ],
+    "fehlt": []
+   }
+  },
+  {
+   "name": "Erkrankung ja -> aerztlich",
+   "eingabe": {
+    "alter": 40,
+    "bmi": 28,
+    "antworten": {
+     "schwangerschaft": "nein",
+     "essstoerung": "nein",
+     "diabetes_typ1": "nein",
+     "diabetes_unterzucker": "nein",
+     "medikamente_essen": "nein",
+     "erkrankung": "ja",
+     "op_gewichtsverlust": "nein"
+    }
+   },
+   "erwartet": {
+    "ergebnis": "aerztlich",
+    "bestaetigungen": [
+     "aerztlich"
+    ],
+    "fehlt": []
+   }
+  },
+  {
+   "name": "OP/Gewichtsverlust ja -> aerztlich",
+   "eingabe": {
+    "alter": 40,
+    "bmi": 28,
+    "antworten": {
+     "schwangerschaft": "nein",
+     "essstoerung": "nein",
+     "diabetes_typ1": "nein",
+     "diabetes_unterzucker": "nein",
+     "medikamente_essen": "nein",
+     "erkrankung": "nein",
+     "op_gewichtsverlust": "ja"
+    }
+   },
+   "erwartet": {
+    "ergebnis": "aerztlich",
+    "bestaetigungen": [
+     "aerztlich"
+    ],
+    "fehlt": []
+   }
+  },
+  {
+   "name": "Beschwerde khk -> aerztlich",
+   "eingabe": {
+    "alter": 40,
+    "bmi": 25,
+    "antworten": {
+     "schwangerschaft": "nein",
+     "essstoerung": "nein",
+     "diabetes_typ1": "nein",
+     "diabetes_unterzucker": "nein",
+     "medikamente_essen": "nein",
+     "erkrankung": "nein",
+     "op_gewichtsverlust": "nein"
+    },
+    "beschwerden": [
+     "khk"
+    ]
+   },
+   "erwartet": {
+    "ergebnis": "aerztlich",
+    "bestaetigungen": [
+     "aerztlich"
+    ],
+    "fehlt": []
+   }
+  },
+  {
+   "name": "Beschwerde bluthochdruck -> aerztlich",
+   "eingabe": {
+    "alter": 40,
+    "bmi": 25,
+    "antworten": {
+     "schwangerschaft": "nein",
+     "essstoerung": "nein",
+     "diabetes_typ1": "nein",
+     "diabetes_unterzucker": "nein",
+     "medikamente_essen": "nein",
+     "erkrankung": "nein",
+     "op_gewichtsverlust": "nein"
+    },
+    "beschwerden": [
+     "bluthochdruck"
+    ]
+   },
+   "erwartet": {
+    "ergebnis": "aerztlich",
+    "bestaetigungen": [
+     "aerztlich"
+    ],
+    "fehlt": []
+   }
+  },
+  {
+   "name": "Beschwerde herz-kreislauf-sonstiges -> aerztlich",
+   "eingabe": {
+    "alter": 40,
+    "bmi": 25,
+    "antworten": {
+     "schwangerschaft": "nein",
+     "essstoerung": "nein",
+     "diabetes_typ1": "nein",
+     "diabetes_unterzucker": "nein",
+     "medikamente_essen": "nein",
+     "erkrankung": "nein",
+     "op_gewichtsverlust": "nein"
+    },
+    "beschwerden": [
+     "herz-kreislauf-sonstiges"
+    ]
+   },
+   "erwartet": {
+    "ergebnis": "aerztlich",
+    "bestaetigungen": [
+     "aerztlich"
+    ],
+    "fehlt": []
+   }
+  },
+  {
+   "name": "Beschwerde osteoporose -> aerztlich",
+   "eingabe": {
+    "alter": 40,
+    "bmi": 25,
+    "antworten": {
+     "schwangerschaft": "nein",
+     "essstoerung": "nein",
+     "diabetes_typ1": "nein",
+     "diabetes_unterzucker": "nein",
+     "medikamente_essen": "nein",
+     "erkrankung": "nein",
+     "op_gewichtsverlust": "nein"
+    },
+    "beschwerden": [
+     "osteoporose"
+    ]
+   },
+   "erwartet": {
+    "ergebnis": "aerztlich",
+    "bestaetigungen": [
+     "aerztlich"
+    ],
+    "fehlt": []
+   }
+  },
+  {
+   "name": "Beschwerde schwindel-gleichgewicht -> aerztlich",
+   "eingabe": {
+    "alter": 40,
+    "bmi": 25,
+    "antworten": {
+     "schwangerschaft": "nein",
+     "essstoerung": "nein",
+     "diabetes_typ1": "nein",
+     "diabetes_unterzucker": "nein",
+     "medikamente_essen": "nein",
+     "erkrankung": "nein",
+     "op_gewichtsverlust": "nein"
+    },
+    "beschwerden": [
+     "schwindel-gleichgewicht"
+    ]
+   },
+   "erwartet": {
+    "ergebnis": "aerztlich",
+    "bestaetigungen": [
+     "aerztlich"
+    ],
+    "fehlt": []
+   }
+  },
+  {
+   "name": "Beschwerde ohne Arztbezug -> frei",
+   "eingabe": {
+    "alter": 40,
+    "bmi": 25,
+    "antworten": {
+     "schwangerschaft": "nein",
+     "essstoerung": "nein",
+     "diabetes_typ1": "nein",
+     "diabetes_unterzucker": "nein",
+     "medikamente_essen": "nein",
+     "erkrankung": "nein",
+     "op_gewichtsverlust": "nein"
+    },
+    "beschwerden": [
+     "uebergewicht"
+    ]
+   },
+   "erwartet": {
+    "ergebnis": "frei",
+    "bestaetigungen": [],
+    "fehlt": []
+   }
+  },
+  {
+   "name": "Alter fehlt -> unvollstaendig",
+   "eingabe": {
+    "alter": null,
+    "bmi": 25,
+    "antworten": {
+     "schwangerschaft": "nein",
+     "essstoerung": "nein",
+     "diabetes_typ1": "nein",
+     "diabetes_unterzucker": "nein",
+     "medikamente_essen": "nein",
+     "erkrankung": "nein",
+     "op_gewichtsverlust": "nein"
+    }
+   },
+   "erwartet": {
+    "ergebnis": "unvollstaendig",
+    "bestaetigungen": [],
+    "fehlt": [
+     "alter"
+    ]
+   }
+  },
+  {
+   "name": "BMI fehlt -> unvollstaendig",
+   "eingabe": {
+    "alter": 40,
+    "bmi": null,
+    "antworten": {
+     "schwangerschaft": "nein",
+     "essstoerung": "nein",
+     "diabetes_typ1": "nein",
+     "diabetes_unterzucker": "nein",
+     "medikamente_essen": "nein",
+     "erkrankung": "nein",
+     "op_gewichtsverlust": "nein"
+    }
+   },
+   "erwartet": {
+    "ergebnis": "unvollstaendig",
+    "bestaetigungen": [],
+    "fehlt": [
+     "bmi"
+    ]
+   }
+  },
+  {
+   "name": "Antwort fehlt -> unvollstaendig",
+   "eingabe": {
+    "alter": 40,
+    "bmi": 25,
+    "antworten": {
+     "schwangerschaft": "nein",
+     "essstoerung": "nein",
+     "diabetes_typ1": "nein",
+     "diabetes_unterzucker": "nein",
+     "medikamente_essen": "nein",
+     "erkrankung": "nein"
+    }
+   },
+   "erwartet": {
+    "ergebnis": "unvollstaendig",
+    "bestaetigungen": [],
+    "fehlt": [
+     "op_gewichtsverlust"
+    ]
+   }
+  },
+  {
+   "name": "Alter fehlt, aber Essstoerung ja -> gesperrt",
+   "eingabe": {
+    "alter": null,
+    "bmi": null,
+    "antworten": {
+     "essstoerung": "ja"
+    }
+   },
+   "erwartet": {
+    "ergebnis": "gesperrt",
+    "bestaetigungen": [],
+    "fehlt": []
+   }
+  }
+ ],
+ "gate_freigabe": [
+  {
+   "name": "kein Gate",
+   "gate": null,
+   "datum": "2026-12-01",
+   "erwartet": "offen"
+  },
+  {
+   "name": "leer",
+   "gate": {},
+   "datum": "2026-12-01",
+   "erwartet": "offen"
+  },
+  {
+   "name": "frei",
+   "gate": {
+    "version": 2,
+    "geprueft_am": "2026-11-01",
+    "ergebnis": "frei",
+    "naechste_pruefung": "2027-11-01"
+   },
+   "datum": "2026-12-01",
+   "erwartet": "frei"
+  },
+  {
+   "name": "gesperrt",
+   "gate": {
+    "ergebnis": "gesperrt"
+   },
+   "datum": "2026-12-01",
+   "erwartet": "gesperrt"
+  },
+  {
+   "name": "aerztlich offen",
+   "gate": {
+    "ergebnis": "aerztlich"
+   },
+   "datum": "2026-12-01",
+   "erwartet": "aerztlich_offen"
+  },
+  {
+   "name": "aerztlich bestaetigt",
+   "gate": {
+    "ergebnis": "aerztlich",
+    "bestaetigt_am": "2026-11-01"
+   },
+   "datum": "2026-12-01",
+   "erwartet": "aerztlich_bestaetigt"
+  },
+  {
+   "name": "pausiert ab Stichtag",
+   "gate": {
+    "ergebnis": "frei",
+    "pausiert_seit": "2026-12-01"
+   },
+   "datum": "2026-12-01",
+   "erwartet": "pausiert"
+  },
+  {
+   "name": "pausiert ab morgen",
+   "gate": {
+    "ergebnis": "frei",
+    "pausiert_seit": "2026-12-02"
+   },
+   "datum": "2026-12-01",
+   "erwartet": "frei"
+  },
+  {
+   "name": "abgelaufen",
+   "gate": {
+    "ergebnis": "frei",
+    "naechste_pruefung": "2026-11-30"
+   },
+   "datum": "2026-12-01",
+   "erwartet": "abgelaufen"
+  }
+ ],
+ "gate_monate": [
+  {
+   "datum": "2026-12-09",
+   "n": 12,
+   "erwartet": "2027-12-09"
+  },
+  {
+   "datum": "2028-02-29",
+   "n": 12,
+   "erwartet": "2029-02-28"
+  },
+  {
+   "datum": "2026-01-31",
+   "n": 1,
+   "erwartet": "2026-02-28"
+  },
+  {
+   "datum": "2026-12-31",
+   "n": 2,
+   "erwartet": "2027-02-28"
+  },
+  {
+   "datum": "2026-03-15",
+   "n": -3,
+   "erwartet": "2025-12-15"
+  },
+  {
+   "datum": "2026-12-09",
+   "n": 0,
+   "erwartet": "2026-12-09"
+  }
+ ],
+ "gate_verlauf": [
+  {
+   "name": "frei, alles unveraendert",
+   "gate": {
+    "version": 2,
+    "geprueft_am": "2026-11-01",
+    "ergebnis": "frei",
+    "naechste_pruefung": "2027-11-01"
+   },
+   "profil": {
+    "alter": 40,
+    "bmi": 24,
+    "heute": "2026-12-01"
+   },
+   "erwartet": {
+    "pausieren": false,
+    "neuPruefen": false
+   }
+  },
+  {
+   "name": "BMI faellt unter 18,5 -> pausieren",
+   "gate": {
+    "version": 2,
+    "geprueft_am": "2026-11-01",
+    "ergebnis": "frei",
+    "naechste_pruefung": "2027-11-01"
+   },
+   "profil": {
+    "alter": 40,
+    "bmi": 18.4,
+    "heute": "2026-12-01"
+   },
+   "erwartet": {
+    "pausieren": true,
+    "neuPruefen": false
+   }
+  },
+  {
+   "name": "70 J, BMI 21 -> pausieren",
+   "gate": {
+    "version": 2,
+    "geprueft_am": "2026-11-01",
+    "ergebnis": "frei",
+    "naechste_pruefung": "2027-11-01"
+   },
+   "profil": {
+    "alter": 70,
+    "bmi": 21,
+    "heute": "2026-12-01"
+   },
+   "erwartet": {
+    "pausieren": true,
+    "neuPruefen": false
+   }
+  },
+  {
+   "name": "Schwangerschaft eingetragen -> pausieren",
+   "gate": {
+    "version": 2,
+    "geprueft_am": "2026-11-01",
+    "ergebnis": "frei",
+    "naechste_pruefung": "2027-11-01"
+   },
+   "profil": {
+    "alter": 30,
+    "bmi": 24,
+    "beschwerden": [
+     "schwangerschaft"
+    ],
+    "heute": "2026-12-01"
+   },
+   "erwartet": {
+    "pausieren": true,
+    "neuPruefen": false
+   }
+  },
+  {
+   "name": "frei, jetzt 65 -> neu pruefen",
+   "gate": {
+    "version": 2,
+    "geprueft_am": "2026-11-01",
+    "ergebnis": "frei",
+    "naechste_pruefung": "2027-11-01"
+   },
+   "profil": {
+    "alter": 65,
+    "bmi": 24,
+    "heute": "2026-12-01"
+   },
+   "erwartet": {
+    "pausieren": false,
+    "neuPruefen": true
+   }
+  },
+  {
+   "name": "frei, khk eingetragen -> neu pruefen",
+   "gate": {
+    "version": 2,
+    "geprueft_am": "2026-11-01",
+    "ergebnis": "frei",
+    "naechste_pruefung": "2027-11-01"
+   },
+   "profil": {
+    "alter": 40,
+    "bmi": 24,
+    "beschwerden": [
+     "khk"
+    ],
+    "heute": "2026-12-01"
+   },
+   "erwartet": {
+    "pausieren": false,
+    "neuPruefen": true
+   }
+  },
+  {
+   "name": "aerztlich, khk -> nichts",
+   "gate": {
+    "ergebnis": "aerztlich",
+    "bestaetigt_am": "2026-11-01"
+   },
+   "profil": {
+    "alter": 40,
+    "bmi": 24,
+    "beschwerden": [
+     "khk"
+    ],
+    "heute": "2026-12-01"
+   },
+   "erwartet": {
+    "pausieren": false,
+    "neuPruefen": false
+   }
+  },
+  {
+   "name": "12 Monate um -> neu pruefen",
+   "gate": {
+    "ergebnis": "frei",
+    "naechste_pruefung": "2026-11-30"
+   },
+   "profil": {
+    "alter": 40,
+    "bmi": 24,
+    "heute": "2026-12-01"
+   },
+   "erwartet": {
+    "pausieren": false,
+    "neuPruefen": true
+   }
+  },
+  {
+   "name": "schon pausiert -> nichts",
+   "gate": {
+    "ergebnis": "frei",
+    "pausiert_seit": "2026-11-01"
+   },
+   "profil": {
+    "alter": 40,
+    "bmi": 10,
+    "heute": "2026-12-01"
+   },
+   "erwartet": {
+    "pausieren": false,
+    "neuPruefen": false
+   }
+  },
+  {
+   "name": "gesperrt -> nichts",
+   "gate": {
+    "ergebnis": "gesperrt"
+   },
+   "profil": {
+    "alter": 40,
+    "bmi": 10,
+    "heute": "2026-12-01"
+   },
+   "erwartet": {
+    "pausieren": false,
+    "neuPruefen": false
+   }
+  },
+  {
+   "name": "kein Gate -> nichts",
+   "gate": null,
+   "profil": {
+    "alter": 40,
+    "bmi": 10,
+    "heute": "2026-12-01"
+   },
+   "erwartet": {
+    "pausieren": false,
+    "neuPruefen": false
    }
   }
  ]

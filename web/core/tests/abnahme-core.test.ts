@@ -17,6 +17,8 @@ import {
 } from "../src/training/index.ts";
 import type { FastenPlanEin } from "../src/training/index.ts";
 import type { Json } from "../src/util/json.ts";
+/** A6.1: Fasttage nur mit erfülltem Gate. */
+const GATE_OK = { version: 2, geprueft_am: "2026-01-01", ergebnis: "frei", naechste_pruefung: "2099-01-01" } as const;
 
 const T0 = 1_800_000_000_000;
 const neu = (g = "a"): Store => Store.erzeuge({ geraetId: g, jetzt: () => T0 });
@@ -131,7 +133,7 @@ describe("Abnahme WP6: Last einseitig, Fasten vollständig", () => {
     expect(effektiveLast({ tracking: "gewicht_wdh", gewicht_eingabe: "pro-hand", unilateral: true }, { gewicht_kg: 20, wdh: 8 }).last_kg).toBe(40);
     expect(effektiveLast({ tracking: "gewicht_wdh", gewicht_eingabe: "gesamt", unilateral: true }, { gewicht_kg: 20, wdh: 8 }).last_kg).toBe(20);
   });
-  const adf: FastenPlanEin = { typ: "adf", gueltig_ab: "2027-01-01", adf: { start_datum: "2027-01-04" } }; // Fasttage 04., 06., 08. …
+  const adf: FastenPlanEin = { typ: "adf", gate: GATE_OK, gueltig_ab: "2027-01-01", adf: { start_datum: "2027-01-04" } }; // Fasttage 04., 06., 08. …
   it("Ausnahme entfernen darf keine zwei Fasttage hintereinander erzeugen", () => {
     const aus = [{ datum: "2027-01-06", typ: "essen" as const }, { datum: "2027-01-08", typ: "essen" as const }];
     expect(pruefeAusnahme(adf, aus, { datum: "2027-01-07", typ: "fasten" }).ok).toBe(true);
@@ -143,12 +145,12 @@ describe("Abnahme WP6: Last einseitig, Fasten vollständig", () => {
     expect(tagestyp("2027-01-06", adf, beide)).toBe("esstag");
   });
   it("Planprüfung: 5:2 benachbart, Rhythmus, Konflikte mit Ausnahmen", () => {
-    expect(pruefeFastenPlan({ typ: "fiveTwo", fiveTwo: { wochentage: [1, 2] } }, [], "2027-01-01").fehler).toContain("wochentage_benachbart");
-    expect(pruefeFastenPlan({ typ: "fiveTwo", fiveTwo: { wochentage: [7, 1] } }, [], "2027-01-01").fehler).toContain("wochentage_benachbart");
-    expect(pruefeFastenPlan({ typ: "fiveTwo", fiveTwo: { wochentage: [1, 4] } }, [], "2027-01-01").ok).toBe(true);
-    expect(pruefeFastenPlan({ typ: "adf", adf: { start_datum: "2027-01-01", rhythmus: 1 } }, [], "2027-01-01").fehler).toContain("rhythmus_ungueltig");
+    expect(pruefeFastenPlan({ typ: "fiveTwo", gate: GATE_OK, fiveTwo: { wochentage: [1, 2] } }, [], "2027-01-01").fehler).toContain("wochentage_benachbart");
+    expect(pruefeFastenPlan({ typ: "fiveTwo", gate: GATE_OK, fiveTwo: { wochentage: [7, 1] } }, [], "2027-01-01").fehler).toContain("wochentage_benachbart");
+    expect(pruefeFastenPlan({ typ: "fiveTwo", gate: GATE_OK, fiveTwo: { wochentage: [1, 4] } }, [], "2027-01-01").ok).toBe(true);
+    expect(pruefeFastenPlan({ typ: "adf", gate: GATE_OK, adf: { start_datum: "2027-01-01", rhythmus: 1 } }, [], "2027-01-01").fehler).toContain("rhythmus_ungueltig");
     // bestehende fasten-Ausnahme am Dienstag + neuer 5:2-Plan Montag/Donnerstag → Konflikt
-    const p: FastenPlanEin = { typ: "fiveTwo", fiveTwo: { wochentage: [1, 4] } };
+    const p: FastenPlanEin = { typ: "fiveTwo", gate: GATE_OK, fiveTwo: { wochentage: [1, 4] } };
     const r = pruefeFastenPlan(p, [{ datum: "2027-01-05", typ: "fasten" }], "2027-01-01");
     expect(r.ok).toBe(false);
     expect(r.konflikte).toEqual(fastenKonflikte(p, [{ datum: "2027-01-05", typ: "fasten" }], "2027-01-01", "2028-01-02"));
@@ -162,10 +164,10 @@ describe("Abnahme WP6: Last einseitig, Fasten vollständig", () => {
     expect(esstagZiel({ bedarf_kcal: 2000, modus: "abnehmen", abnehmen_gesperrt: true }).fehler).toBe("abnehmen_gesperrt");
   });
   it("Wochen-Ø unter Grundumsatz → Hinweis (Beispiel FACHGRUNDLAGEN: ADF 500/1962, GU 1402)", () => {
-    const h = wochenHinweise({ typ: "adf", adf: { start_datum: "2027-01-01" } }, 1962, 500, 1402, "w");
+    const h = wochenHinweise({ typ: "adf", gate: GATE_OK, adf: { start_datum: "2027-01-01" } }, 1962, 500, 1402, "w");
     expect(h.durchschnitt_kcal).toBe(1231);
     expect(h.unter_grundumsatz).toBe(true);
     expect(h.esstag_unter_schwelle).toBe(false);
-    expect(wochenHinweise({ typ: "adf", adf: { start_datum: "2027-01-01" } }, 1350, 500, 1402, "w").esstag_unter_schwelle).toBe(true);
+    expect(wochenHinweise({ typ: "adf", gate: GATE_OK, adf: { start_datum: "2027-01-01" } }, 1350, 500, 1402, "w").esstag_unter_schwelle).toBe(true);
   });
 });

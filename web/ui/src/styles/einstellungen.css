@@ -1,0 +1,29 @@
+/* Einstellungen (WP10f). Nur Tokens, keine festen Farben. */
+.einst-zurueck { display: inline-flex; align-items: center; min-height: var(--size-touch-min); color: var(--color-text); font-weight: var(--font-label-weight); }
+.einst-liste { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-8); }
+.einst-zeile { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-8); padding: var(--space-8) 0; border-top: 1px solid var(--color-border); }
+.einst-zeile p { margin: 0; }
+.einst-reihe { display: flex; flex-wrap: wrap; gap: var(--space-8); align-items: center; }
+.einst-datei { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
+.einst-datei:focus-visible + *, .einst-reihe label.btn:focus-within { outline: 2px solid var(--color-focus, var(--color-ink)); outline-offset: 2px; }
+.einst-feld { display: flex; flex-direction: column; gap: var(--space-4); margin-block: var(--space-8); }
+.einst-feld .caption { margin: 0; }
+.einst-pausen { display: flex; flex-direction: column; gap: var(--space-12); margin-top: var(--space-8); }
+.einst-details summary { min-height: var(--size-touch-min); display: flex; align-items: center; font-weight: var(--font-label-weight); cursor: pointer; }
+.einst-sync { display: flex; flex-direction: column; gap: var(--space-8); }
+.einst-gate { display: flex; flex-direction: column; gap: var(--space-12); }
+.einst-haken-zeile { display: flex; gap: var(--space-12); align-items: flex-start; min-height: var(--size-touch-min); }
+.einst-haken { width: 28px; height: 28px; flex: none; accent-color: var(--color-ink); }
+.einst-wahlen { display: flex; flex-wrap: wrap; gap: var(--space-8); }
+.einst-wahl { min-height: var(--size-touch-min); padding: 0 var(--space-16); border-radius: var(--radius-pill); border: 1px solid var(--color-border-strong); background: var(--color-surface); color: var(--color-text); font: inherit; font-weight: 600; touch-action: manipulation; }
+.einst-wahl[aria-pressed="true"] { background: var(--color-ink); color: var(--color-on-ink); border-color: var(--color-ink); }
+/* Fasten-Kalender: 4 Wochen × 7 Tage, Fasttag mit Buchstabe F (nie nur Farbe) */
+.einst-kalender { display: flex; flex-direction: column; gap: var(--space-4); }
+.einst-woche { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--space-4); }
+.einst-woche-kopf span { text-align: center; font-size: var(--font-caption-size); color: var(--color-text-2); }
+.einst-tag { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: var(--size-touch-min); min-width: 0; padding: var(--space-4) 0; border-radius: var(--radius-xs); border: 1px solid var(--color-border); background: var(--color-surface); color: var(--color-text); font: inherit; touch-action: manipulation; }
+.einst-tag.fast { background: var(--color-ink); color: var(--color-on-ink); border-color: var(--color-ink); }
+.einst-tag.heute { outline: 2px solid var(--color-ink); outline-offset: 1px; }
+.einst-tag.eigen .einst-tag-nr::after { content: "*"; }
+.einst-tag-nr { font-weight: 600; }
+.einst-tag-typ { font-size: var(--font-caption-size); line-height: 1; }

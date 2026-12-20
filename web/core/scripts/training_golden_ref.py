@@ -11,11 +11,52 @@ def rnd(x, s=0.1):
     n = math.floor(x / s + 0.5 + 1e-9)
     return round(n * s, 6)
 
-# ---------- Fasten (Port von planned_type aus ha-addons/fitness/app/server.py + SCHEMA.md) ----------
+# ---------- Fasten-Gate (A6.1, FACHGRUNDLAGEN §7) ----------
+FRAGEN = ["schwangerschaft", "essstoerung", "diabetes_typ1", "diabetes_unterzucker", "medikamente_essen", "erkrankung", "op_gewichtsverlust"]
+ARZT_BESCHW = ["khk", "bluthochdruck", "herz-kreislauf-sonstiges", "osteoporose", "schwindel-gleichgewicht"]
+
+def sperre_profil(alter, bmi):
+    if alter is not None and alter < 18: return True
+    return bmi is not None and (bmi < 18.5 or (alter is not None and alter >= 70 and bmi < 22))
+
+def gate_bewerte(e):
+    a = e.get("antworten", {}); b = e.get("beschwerden", []); alter = e.get("alter"); bmi = e.get("bmi")
+    if (sperre_profil(alter, bmi) or a.get("schwangerschaft") == "ja" or "schwangerschaft" in b
+            or a.get("essstoerung") in ("ja", "keine_angabe") or a.get("diabetes_typ1") == "ja"):
+        return {"ergebnis": "gesperrt", "bestaetigungen": [], "fehlt": []}
+    fehlt = (["alter"] if alter is None else []) + (["bmi"] if bmi is None else []) + [f for f in FRAGEN if f not in a]
+    if fehlt: return {"ergebnis": "unvollstaendig", "bestaetigungen": [], "fehlt": fehlt}
+    unsicher = lambda x: x in ("ja", "keine_angabe")
+    arzt = alter >= 65 or any(unsicher(a[f]) for f in FRAGEN) or any(x in ARZT_BESCHW for x in b)
+    if not arzt: return {"ergebnis": "frei", "bestaetigungen": [], "fehlt": []}
+    return {"ergebnis": "aerztlich", "bestaetigungen": ["aerztlich", "dosis"] if unsicher(a["diabetes_unterzucker"]) else ["aerztlich"], "fehlt": []}
+
+def freigabe(g, d):
+    if not g or not g.get("ergebnis"): return "offen"
+    if g["ergebnis"] == "gesperrt": return "gesperrt"
+    if g.get("pausiert_seit") and g["pausiert_seit"] <= d: return "pausiert"
+    if g.get("naechste_pruefung") and d > g["naechste_pruefung"]: return "abgelaufen"
+    if g["ergebnis"] == "aerztlich": return "aerztlich_bestaetigt" if g.get("bestaetigt_am") else "aerztlich_offen"
+    return "frei"
+
+def add_monate(d, n):
+    y, m, t = int(d[:4]), int(d[5:7]) - 1, int(d[8:10]); m += n; y += m // 12; m %= 12
+    import calendar
+    return "%04d-%02d-%02d" % (y, m + 1, min(t, calendar.monthrange(y, m + 1)[1]))
+
+def verlauf(g, p):
+    if not g or not g.get("ergebnis") or g["ergebnis"] == "gesperrt" or (g.get("pausiert_seit") and g["pausiert_seit"] <= p["heute"]):
+        return {"pausieren": False, "neuPruefen": False}
+    b = p.get("beschwerden", []); alter = p.get("alter")
+    paus = sperre_profil(alter, p.get("bmi")) or "schwangerschaft" in b
+    abl = bool(g.get("naechste_pruefung")) and p["heute"] > g["naechste_pruefung"]
+    arzt = (alter is not None and alter >= 65) or any(x in ARZT_BESCHW for x in b)
+    return {"pausieren": paus, "neuPruefen": (not paus) and (abl or (g["ergebnis"] == "frei" and arzt))}
+
+# ---------- Fasten (Port von planned_type aus ha-addons/fitness/app/server.py + SCHEMA.md; A6.1: nur mit erfülltem Gate) ----------
 def tagestyp(d, plan, ausn):
     if not plan: return "esstag"
-    g = plan.get("gate") or {}
-    if g.get("ergebnis") == "gesperrt" or (g.get("pausiert_seit") and g["pausiert_seit"] <= d): return "esstag"
+    if freigabe(plan.get("gate"), d) not in ("frei", "aerztlich_bestaetigt"): return "esstag"
     for a in ausn:
         if a["datum"] == d: return "fasttag" if a["typ"] == "fasten" else "esstag"
     if plan.get("gueltig_ab") and d < plan["gueltig_ab"]: return "esstag"
@@ -35,8 +76,8 @@ def nxt(d, k): return (date.fromisoformat(d) + timedelta(days=k)).isoformat()
 def pruefe(plan, ausn, neu):
     if neu["typ"] == "essen": return {"ok": True}
     if not plan or plan["typ"] in ("kein", "tre"): return {"ok": False, "fehler": "kein_fastenplan"}
-    g = plan.get("gate") or {}
-    if g.get("ergebnis") == "gesperrt" or (g.get("pausiert_seit") and g["pausiert_seit"] <= neu["datum"]): return {"ok": False, "fehler": "gesperrt"}
+    fr = freigabe(plan.get("gate"), neu["datum"])
+    if fr not in ("frei", "aerztlich_bestaetigt"): return {"ok": False, "fehler": "gesperrt" if fr in ("gesperrt", "pausiert") else "gate_offen"}
     liste = [a for a in ausn if a["datum"] != neu["datum"]] + [neu]
     for n in (nxt(neu["datum"], -1), nxt(neu["datum"], 1)):
         if tagestyp(n, plan, liste) == "fasttag": return {"ok": False, "fehler": "aufeinanderfolgende_fasttage", "konflikt_datum": n}
@@ -58,13 +99,14 @@ def fzl(e):
     if k >= e["esstag_kcal"]: return {"ok": False, "fehler": "fasttag_nicht_unter_esstag", "kcal": k, "angehoben": ang, "begrenzt": begr}
     return {"ok": True, "kcal": k, "angehoben": ang, "begrenzt": begr}
 
-ADF = lambda s, **kw: {"typ": "adf", "adf": {"start_datum": s, **kw}}
+GATE_FREI = {"version": 2, "geprueft_am": "2026-11-01", "ergebnis": "frei", "naechste_pruefung": "2027-11-01"}
+ADF = lambda s, **kw: {"typ": "adf", "adf": {"start_datum": s, **kw}, "gate": GATE_FREI}
 out = {"_meta": {
   "beschreibung": "Gemeinsame Tabellenfälle der Trainings-/Fasten-Logik (WP6). TS: web/core/tests/training-golden.test.ts. Python-Seite (Add-on) muss dieselben Ergebnisse liefern.",
   "regeln": [
     "Datumswerte YYYY-MM-DD (Kalendertage, keine Zeitzone). ISO-Wochentag 1 = Montag.",
     "Rundung 'runde(x, s)': floor(x / s + 0.5 + 1e-9) * s, also halb nach oben (NICHT Python-round/Bankers).",
-    "tagestyp: Gate gesperrt / pausiert_seit -> esstag; Ausnahme; gueltig_ab/bis; adf: n=Tage seit start; fasttag wenn (n+v) % rhythmus == 0 (v=1 bei startet_mit 'essen'; rhythmus >= 2, Standard 2); fiveTwo: ISO-Wochentag in wochentage.",
+    "tagestyp: Gate nicht erfuellt (A6.1: fehlt/leer, gesperrt, aerztlich ohne bestaetigt_am, pausiert_seit <= Datum, Datum > naechste_pruefung) -> esstag; Ausnahme; gueltig_ab/bis; adf: n=Tage seit start; fasttag wenn (n+v) % rhythmus == 0 (v=1 bei startet_mit 'essen'; rhythmus >= 2, Standard 2); fiveTwo: ISO-Wochentag in wochentage.",
     "e1rm: ganze Wdh 1..10, Last > 0; Wdh 1 -> Last; Epley L*(1+r/30); Brzycki L*36/(37-r); sonst null.",
     "effektive_last: siehe core/src/training/last.ts Kopfkommentar; null = nicht bestimmbar.",
     "wochen_streak: Woche Mo-So; Ziel = Trainings je Woche; laufende offene Woche bricht nicht; ausgesetzt = beliebiger Tag der Woche."]}}
@@ -90,7 +132,14 @@ add("adf gate gesperrt", {**p, "gate": {"ergebnis": "gesperrt"}}, [{"datum": "20
 add("adf gate frei", {**p, "gate": {"ergebnis": "frei"}}, [], "2026-12-01")
 add("adf pausiert ab 2026-12-05, Tag davor", {**p, "gate": {"ergebnis": "frei", "pausiert_seit": "2026-12-05"}}, [], "2026-12-03")
 add("adf pausiert ab 2026-12-05, Tag danach", {**p, "gate": {"ergebnis": "frei", "pausiert_seit": "2026-12-05"}}, [], "2026-12-07")
-f52 = {"typ": "fiveTwo", "fiveTwo": {"wochentage": [1, 4]}}
+add("A6.1 adf ohne Gate -> esstag", {**p, "gate": None}, [], "2026-12-01")
+add("A6.1 adf ohne Gate, Ausnahme fasten -> esstag", {**p, "gate": None}, [{"datum": "2026-12-02", "typ": "fasten"}], "2026-12-02")
+add("A6.1 adf Gate ohne Ergebnis -> esstag", {**p, "gate": {"version": 2}}, [], "2026-12-01")
+add("A6.1 adf aerztlich ohne Bestaetigung -> esstag", {**p, "gate": {"ergebnis": "aerztlich"}}, [], "2026-12-01")
+add("A6.1 adf aerztlich bestaetigt -> fasttag", {**p, "gate": {"ergebnis": "aerztlich", "bestaetigt_am": "2026-11-02"}}, [], "2026-12-01")
+add("A6.1 adf Gate abgelaufen (naechste_pruefung 2026-11-30) -> esstag", {**p, "gate": {"ergebnis": "frei", "naechste_pruefung": "2026-11-30"}}, [], "2026-12-01")
+add("A6.1 adf Gate am Stichtag der naechsten Pruefung noch gueltig", {**p, "gate": {"ergebnis": "frei", "naechste_pruefung": "2026-12-01"}}, [], "2026-12-01")
+f52 = {"typ": "fiveTwo", "fiveTwo": {"wochentage": [1, 4]}, "gate": GATE_FREI}
 for d in ["2026-12-07", "2026-12-08", "2026-12-10", "2026-12-13", "2026-12-14"]: add(f"5:2 Mo+Do {d}", f52, [], d)
 add("5:2 ausnahme essen am Montag", f52, [{"datum": "2026-12-07", "typ": "essen"}], "2026-12-07")
 for t in ("kein", "tre", "custom"): add(f"plan {t}", {"typ": t}, [], "2026-12-08")
@@ -231,6 +280,66 @@ addw("laengste Serie frueher, aktuell 1", ["2026-10-05","2026-10-12","2026-10-19
 addw("Jahreswechsel 2026/27 (KW53)", ["2026-12-29","2027-01-05","2027-01-12"], "2027-01-13", 1)
 addw("Ziel 1, nur laufende Woche", ["2026-12-08"], "2026-12-09", 1)
 out["wochen_streak"] = ws
+
+# gate_bewertung (A6.1, FACHGRUNDLAGEN §7)
+NEIN = {f: "nein" for f in FRAGEN}
+gb = []
+def addg(name, e): gb.append({"name": name, "eingabe": e, "erwartet": gate_bewerte(e)})
+addg("alles nein, 40 J, BMI 24 -> frei", {"alter": 40, "bmi": 24, "antworten": NEIN})
+addg("unter 18 -> gesperrt", {"alter": 17, "bmi": 22, "antworten": NEIN})
+addg("18 J -> frei", {"alter": 18, "bmi": 22, "antworten": NEIN})
+addg("Schwangerschaft ja -> gesperrt", {"alter": 30, "bmi": 22, "antworten": {**NEIN, "schwangerschaft": "ja"}})
+addg("Schwangerschaft k.A. -> aerztlich", {"alter": 30, "bmi": 22, "antworten": {**NEIN, "schwangerschaft": "keine_angabe"}})
+addg("Beschwerde schwangerschaft -> gesperrt", {"alter": 30, "bmi": 22, "antworten": NEIN, "beschwerden": ["schwangerschaft"]})
+addg("Essstoerung ja -> gesperrt", {"alter": 30, "bmi": 22, "antworten": {**NEIN, "essstoerung": "ja"}})
+addg("Essstoerung k.A. -> gesperrt", {"alter": 30, "bmi": 22, "antworten": {**NEIN, "essstoerung": "keine_angabe"}})
+addg("Typ 1 ja -> gesperrt", {"alter": 30, "bmi": 22, "antworten": {**NEIN, "diabetes_typ1": "ja"}})
+addg("Typ 1 k.A. -> aerztlich", {"alter": 30, "bmi": 22, "antworten": {**NEIN, "diabetes_typ1": "keine_angabe"}})
+addg("BMI 18,4 -> gesperrt", {"alter": 30, "bmi": 18.4, "antworten": NEIN})
+addg("BMI 18,5 -> frei", {"alter": 30, "bmi": 18.5, "antworten": NEIN})
+addg("69 J, BMI 21 -> frei? nein: ab 65 aerztlich", {"alter": 69, "bmi": 21, "antworten": NEIN})
+addg("70 J, BMI 21,9 -> gesperrt", {"alter": 70, "bmi": 21.9, "antworten": NEIN})
+addg("70 J, BMI 22 -> aerztlich", {"alter": 70, "bmi": 22, "antworten": NEIN})
+addg("64 J -> frei", {"alter": 64, "bmi": 25, "antworten": NEIN})
+addg("65 J -> aerztlich", {"alter": 65, "bmi": 25, "antworten": NEIN})
+addg("Typ 2/Unterzucker-Medikamente ja -> aerztlich + Dosis", {"alter": 40, "bmi": 28, "antworten": {**NEIN, "diabetes_unterzucker": "ja"}})
+addg("Unterzucker k.A. -> aerztlich + Dosis", {"alter": 40, "bmi": 28, "antworten": {**NEIN, "diabetes_unterzucker": "keine_angabe"}})
+addg("Medikamente mit Essensbezug ja -> aerztlich", {"alter": 40, "bmi": 28, "antworten": {**NEIN, "medikamente_essen": "ja"}})
+addg("Erkrankung ja -> aerztlich", {"alter": 40, "bmi": 28, "antworten": {**NEIN, "erkrankung": "ja"}})
+addg("OP/Gewichtsverlust ja -> aerztlich", {"alter": 40, "bmi": 28, "antworten": {**NEIN, "op_gewichtsverlust": "ja"}})
+for b in ARZT_BESCHW: addg("Beschwerde " + b + " -> aerztlich", {"alter": 40, "bmi": 25, "antworten": NEIN, "beschwerden": [b]})
+addg("Beschwerde ohne Arztbezug -> frei", {"alter": 40, "bmi": 25, "antworten": NEIN, "beschwerden": ["uebergewicht"]})
+addg("Alter fehlt -> unvollstaendig", {"alter": None, "bmi": 25, "antworten": NEIN})
+addg("BMI fehlt -> unvollstaendig", {"alter": 40, "bmi": None, "antworten": NEIN})
+addg("Antwort fehlt -> unvollstaendig", {"alter": 40, "bmi": 25, "antworten": {k: "nein" for k in FRAGEN[:-1]}})
+addg("Alter fehlt, aber Essstoerung ja -> gesperrt", {"alter": None, "bmi": None, "antworten": {"essstoerung": "ja"}})
+out["gate_bewertung"] = gb
+
+out["gate_freigabe"] = [{"name": n, "gate": g, "datum": d, "erwartet": freigabe(g, d)} for n, g, d in [
+  ("kein Gate", None, "2026-12-01"), ("leer", {}, "2026-12-01"), ("frei", GATE_FREI, "2026-12-01"),
+  ("gesperrt", {"ergebnis": "gesperrt"}, "2026-12-01"), ("aerztlich offen", {"ergebnis": "aerztlich"}, "2026-12-01"),
+  ("aerztlich bestaetigt", {"ergebnis": "aerztlich", "bestaetigt_am": "2026-11-01"}, "2026-12-01"),
+  ("pausiert ab Stichtag", {"ergebnis": "frei", "pausiert_seit": "2026-12-01"}, "2026-12-01"),
+  ("pausiert ab morgen", {"ergebnis": "frei", "pausiert_seit": "2026-12-02"}, "2026-12-01"),
+  ("abgelaufen", {"ergebnis": "frei", "naechste_pruefung": "2026-11-30"}, "2026-12-01"),
+]]
+
+out["gate_monate"] = [{"datum": d, "n": n, "erwartet": add_monate(d, n)} for d, n in [("2026-12-09", 12), ("2028-02-29", 12), ("2026-01-31", 1), ("2026-12-31", 2), ("2026-03-15", -3), ("2026-12-09", 0)]]
+
+vl = []
+def addv(name, g, pr): vl.append({"name": name, "gate": g, "profil": pr, "erwartet": verlauf(g, pr)})
+addv("frei, alles unveraendert", GATE_FREI, {"alter": 40, "bmi": 24, "heute": "2026-12-01"})
+addv("BMI faellt unter 18,5 -> pausieren", GATE_FREI, {"alter": 40, "bmi": 18.4, "heute": "2026-12-01"})
+addv("70 J, BMI 21 -> pausieren", GATE_FREI, {"alter": 70, "bmi": 21, "heute": "2026-12-01"})
+addv("Schwangerschaft eingetragen -> pausieren", GATE_FREI, {"alter": 30, "bmi": 24, "beschwerden": ["schwangerschaft"], "heute": "2026-12-01"})
+addv("frei, jetzt 65 -> neu pruefen", GATE_FREI, {"alter": 65, "bmi": 24, "heute": "2026-12-01"})
+addv("frei, khk eingetragen -> neu pruefen", GATE_FREI, {"alter": 40, "bmi": 24, "beschwerden": ["khk"], "heute": "2026-12-01"})
+addv("aerztlich, khk -> nichts", {"ergebnis": "aerztlich", "bestaetigt_am": "2026-11-01"}, {"alter": 40, "bmi": 24, "beschwerden": ["khk"], "heute": "2026-12-01"})
+addv("12 Monate um -> neu pruefen", {"ergebnis": "frei", "naechste_pruefung": "2026-11-30"}, {"alter": 40, "bmi": 24, "heute": "2026-12-01"})
+addv("schon pausiert -> nichts", {"ergebnis": "frei", "pausiert_seit": "2026-11-01"}, {"alter": 40, "bmi": 10, "heute": "2026-12-01"})
+addv("gesperrt -> nichts", {"ergebnis": "gesperrt"}, {"alter": 40, "bmi": 10, "heute": "2026-12-01"})
+addv("kein Gate -> nichts", None, {"alter": 40, "bmi": 10, "heute": "2026-12-01"})
+out["gate_verlauf"] = vl
 import os
 ziel = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tests", "fixtures", "training_golden.json")
 with open(ziel, "w", encoding="utf-8") as f:

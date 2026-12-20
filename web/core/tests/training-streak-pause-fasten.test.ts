@@ -4,6 +4,8 @@ import {
   tagestyp, tagNummer, wochenStart, wochenStreak,
 } from "../src/training/index.ts";
 import type { FastenPlanEin, PauseQuellen } from "../src/training/index.ts";
+/** A6.1: Fasttage nur mit erfülltem Gate. */
+const GATE_OK = { version: 2, geprueft_am: "2026-01-01", ergebnis: "frei", naechste_pruefung: "2099-01-01" } as const;
 
 describe("Datumsrechnung", () => {
   it("ISO-Wochentag", () => {
@@ -65,7 +67,7 @@ describe("Pausentimer", () => {
 });
 
 describe("Fasten zusätzlich", () => {
-  const adf: FastenPlanEin = { typ: "adf", adf: { start_datum: "2026-12-01" } };
+  const adf: FastenPlanEin = { typ: "adf", gate: GATE_OK, adf: { start_datum: "2026-12-01" } };
   it("zwei Geräte setzen kollidierende Ausnahmen -> fastenKonflikte findet sie", () => {
     const ausn = [{ datum: "2026-12-04", typ: "fasten" as const }];
     expect(fastenKonflikte(adf, ausn, "2026-12-01", "2026-12-10")).toEqual(["2026-12-03", "2026-12-04"]);
@@ -73,15 +75,15 @@ describe("Fasten zusätzlich", () => {
   });
   it("ADF ohne Ausnahmen erzeugt nie zwei Fasttage hintereinander (365 Tage, Rhythmen 2–7)", () => {
     for (const r of [2, 3, 4, 5, 6, 7, 1, 0]) {
-      expect(fastenKonflikte({ typ: "adf", adf: { start_datum: "2026-01-01", rhythmus: r } }, [], "2026-01-01", "2026-12-31")).toEqual([]);
+      expect(fastenKonflikte({ typ: "adf", gate: GATE_OK, adf: { start_datum: "2026-01-01", rhythmus: r } }, [], "2026-01-01", "2026-12-31")).toEqual([]);
     }
   });
   it("5:2 mit Mo+Do hat keine Konflikte; Mo+Di hätte welche (Validierung der Planauswahl liegt bei der UI)", () => {
-    expect(fastenKonflikte({ typ: "fiveTwo", fiveTwo: { wochentage: [1, 4] } }, [], "2026-12-01", "2026-12-31")).toEqual([]);
-    expect(fastenKonflikte({ typ: "fiveTwo", fiveTwo: { wochentage: [1, 2] } }, [], "2026-12-07", "2026-12-13")).toEqual(["2026-12-07"]);
+    expect(fastenKonflikte({ typ: "fiveTwo", gate: GATE_OK, fiveTwo: { wochentage: [1, 4] } }, [], "2026-12-01", "2026-12-31")).toEqual([]);
+    expect(fastenKonflikte({ typ: "fiveTwo", gate: GATE_OK, fiveTwo: { wochentage: [1, 2] } }, [], "2026-12-07", "2026-12-13")).toEqual(["2026-12-07"]);
   });
   it("Sonntag+Montag (Wochenwechsel) sind Konflikt", () => {
-    expect(fastenKonflikte({ typ: "fiveTwo", fiveTwo: { wochentage: [7, 1] } }, [], "2026-12-06", "2026-12-14")).toEqual(["2026-12-06", "2026-12-13"]);
+    expect(fastenKonflikte({ typ: "fiveTwo", gate: GATE_OK, fiveTwo: { wochentage: [7, 1] } }, [], "2026-12-06", "2026-12-14")).toEqual(["2026-12-06", "2026-12-13"]);
   });
   it("Ausnahmen-Prüfung liefert Konflikttag", () => {
     expect(pruefeAusnahme(adf, [], { datum: "2026-12-04", typ: "fasten" })).toEqual({ ok: false, fehler: "aufeinanderfolgende_fasttage", konflikt_datum: "2026-12-03" });
@@ -89,10 +91,10 @@ describe("Fasten zusätzlich", () => {
   });
   it("Wochen-Ø (ADF 500/1962 -> 1231, FACHGRUNDLAGEN-Beispiel)", () => {
     expect(durchschnittKcal(adf, 1962, 500)).toBe(1231);
-    expect(durchschnittKcal({ typ: "fiveTwo", fiveTwo: { wochentage: [1, 4] } }, 2100, 500)).toBe(1643);
+    expect(durchschnittKcal({ typ: "fiveTwo", gate: GATE_OK, fiveTwo: { wochentage: [1, 4] } }, 2100, 500)).toBe(1643);
     expect(durchschnittKcal({ typ: "tre" }, 2100, 500)).toBe(2100);
     expect(durchschnittKcal(null, 2100, 500)).toBe(2100);
-    expect(durchschnittKcal({ typ: "adf", adf: { start_datum: "2026-12-01", rhythmus: 3 } }, 2100, 500)).toBe(1567);
+    expect(durchschnittKcal({ typ: "adf", gate: GATE_OK, adf: { start_datum: "2026-12-01", rhythmus: 3 } }, 2100, 500)).toBe(1567);
   });
   it("Fastenserie wie Add-on v0.3", () => {
     // Fasttage: 12-01, 12-03, 12-05, 12-07, 12-09

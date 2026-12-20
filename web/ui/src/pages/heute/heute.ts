@@ -1,6 +1,6 @@
 // Tab „Heute“ (WP10c, IA F2): Karte A „Heute dran“ (nächste Einheit des aktiven Plans), Wochen-Streak, Start.
 // Ohne Plan: Leerzustand mit Link auf Übungen (Pläne kommt mit WP10d) und „Freies Training“.
-import { addiereTage, dauerText, wochenStart } from "@fitness/core";
+import { addiereTage, dauerText, gewichtText, wochenStart } from "@fitness/core";
 import { ladePose, muskelnVon } from "@fitness/render";
 import { h } from "../../lib/dom.ts";
 import { icon } from "../../lib/icons.ts";
@@ -11,7 +11,7 @@ import { ladeInhalt, type Inhalt } from "../../lib/inhalt.ts";
 import { button } from "../../components/button.ts";
 import { leerZustand } from "../../components/leer.ts";
 import { clipKarteA } from "../../components/clipstage.ts";
-import { aktivesWorkout, fuegeUebungHinzu, heuteDatum, starteWorkout, streakDaten, workoutUebungen, saetzeVon, type PlanSatz } from "../training/logik.ts";
+import { aktivesWorkout, einstellung, fuegeUebungHinzu, heuteDatum, starteWorkout, streakDaten, workoutUebungen, saetzeVon, type PlanSatz } from "../training/logik.ts";
 import { uhr } from "../training/aktiv.ts";
 
 type Zeile = Record<string, any>;
@@ -79,7 +79,7 @@ function baue(wurzel: HTMLElement, inh: Inhalt): void {
     const erste = n.eintraege[0];
     const x0 = erste ? inh.byId.get(erste["uebung_id"]) : undefined;
     const ps = (erste?.["saetze"] as PlanSatz[] | undefined)?.find((s) => s.typ === "arbeit");
-    const info = x0 ? [x0.kurzname || x0.name, `${(erste!["saetze"] as unknown[]).filter((s) => (s as PlanSatz).typ !== "aufwaerm").length} × ${ps?.ziel.wdh_max ?? ps?.ziel.wdh_min ?? "–"}`, ps?.ziel.gewicht_kg ? `${ps.ziel.gewicht_kg} kg`.replace(".", ",") : ""].filter(Boolean).join(" · ") : "";
+    const info = x0 ? [x0.kurzname || x0.name, `${(erste!["saetze"] as unknown[]).filter((s) => (s as PlanSatz).typ !== "aufwaerm").length} × ${ps?.ziel.wdh_max ?? ps?.ziel.wdh_min ?? "–"}`, ps?.ziel.gewicht_kg ? gewichtText(ps.ziel.gewicht_kg, einstellung<"kg" | "lb">("einheit")) : ""].filter(Boolean).join(" · ") : "";
     const angepasst = sicht.aktiv ? n.eintraege.filter((e) => { const s = sicht.status(e["uebung_id"]); return s === "vorsicht" || s === "ausblenden" || s === "unbewertet"; }).length : 0;
     const start = button({ label: t("heute.starten"), art: "akzent", icon: "play", voll: true, onClick: () => starteAusPlan(inh, n) });
     start.setAttribute("data-aktion", "training-starten");

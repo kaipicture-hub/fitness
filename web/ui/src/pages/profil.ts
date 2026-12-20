@@ -56,6 +56,8 @@ export function seiteProfil(): HTMLElement {
   return h(
     "div",
     { class: "seite", "data-seite": "profil" },
+    h("section", { class: "karte abschnitt", "aria-labelledby": "pe-titel", "data-bereich": "profil-einstellungen" }, h("h2", { id: "pe-titel" }, t("einst.profilLink.titel")), h("p", {}, t("einst.profilLink.text")),
+      button({ label: t("einst.profilLink.oeffnen"), art: "sekundaer", onClick: () => navigiere("/einstellungen") })),
     beschwerdenKarte(),
     einrichtungKarte(),
     h(

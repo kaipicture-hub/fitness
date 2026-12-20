@@ -1,7 +1,7 @@
 // Aktives Training (WP10c, IA F3): Fokus-Modus mit einer Übung, Satztabelle für alle Tracking-Typen, Pausentimer,
 // PR-Toast, Schmerz-Frage, Beschwerden-Hinweis. Zustand liegt im Store; Neuladen/App-Kill stellt es wieder her.
 import { gruppenMarke, gruppeVon, gruppenWort } from "./gruppe.ts";
-import { anzeigeSatz, anstrengungText, dauerText, gewichtText, scheibenFuerSatz, suche, zahlDe, type TrackingTyp, type PrTreffer } from "@fitness/core";
+import { anzeigeSatz, anstrengungText, anzeigeZuKg, dauerText, gewichtText, kgZuAnzeige, scheibenFuerSatz, suche, zahlDe, type TrackingTyp, type PrTreffer } from "@fitness/core";
 import { inhaltsBasis, ladePose, muskelnVon } from "@fitness/render";
 import { h } from "../../lib/dom.ts";
 import { icon } from "../../lib/icons.ts";
@@ -23,7 +23,7 @@ import { formatZahl } from "../../lib/zahl.ts";
 import { profilVon } from "../uebungen/verlauf.ts";
 import { gruende, statusWort } from "../uebungen/anzeige.ts";
 import {
-  FELDER, aendereSatz, aktivesWorkout, einstellung, feldDef, fuegeUebungHinzu, legeSatzAn, oeffneSatz, prKarte, saetzeVon, scheibenKonfig,
+  FELDER, aendereSatz, aktivesWorkout, einstellung, feldDef, lbSchritt, fuegeUebungHinzu, legeSatzAn, oeffneSatz, prKarte, saetzeVon, scheibenKonfig,
   schliesseSatz, vorherSaetze, workoutUebungen, type Feld,
 } from "./logik.ts";
 import { aendereUm, beendePause, beiPause, pauseZustand, restS, starteAuto, timerAdapter } from "./pause.ts";
@@ -206,13 +206,20 @@ function baue(wurzel: HTMLElement, inh: Inhalt): void {
   const felderFuer = (x: UiUebung, z: Zeile): HTMLElement => {
     const tr = x.tracking as TrackingTyp;
     const box = h("div", { class: "tr-felder" });
+    const gitter = h("div", { class: "tr-gitter" });
+    box.append(gitter);
     for (const f of FELDER[tr]) {
       const d = feldDef(x, tr, f as Feld);
       const label = t(`training.feld.${f}` as TextKey);
-      const wert = typeof z[f] === "number" ? (z[f] as number) : 0;
+      const kg = typeof z[f] === "number" ? (z[f] as number) : 0;
+      // kg ↔ lb: gespeichert wird immer kg; der Stepper rechnet nur die Anzeige um (nur Gewichtsfelder).
+      const lb = einheit === "lb" && d.einheit === "kg";
+      const wert = lb ? kgZuAnzeige(kg, "lb") : kg;
       const st = stepper({
-        label, wert: einheit === "lb" && d.einheit === "kg" ? wert : wert, einheit: d.einheit, schritt: d.schritt, min: d.min, max: d.max, dezimalen: d.dez,
-        onChange: (v) => {
+        label, wert, einheit: lb ? "lb" : d.einheit, schritt: lb ? lbSchritt(d.schritt) : d.schritt,
+        min: lb ? kgZuAnzeige(d.min, "lb") : d.min, max: lb ? kgZuAnzeige(d.max, "lb") : d.max, dezimalen: lb ? 1 : d.dez,
+        onChange: (anz) => {
+          const v = lb ? anzeigeZuKg(anz, "lb") : anz;
           aendereSatz(z["id"], { [f]: v });
           zeichneFuss();
           const sp = box.querySelector('[data-feld="scheiben"]');
@@ -221,9 +228,9 @@ function baue(wurzel: HTMLElement, inh: Inhalt): void {
           if (sp && pl2) sp.textContent = scheibenText(pl2);
         },
       });
-      const kopfZ = h("div", { class: "tr-feld-kopf" }, h("span", { class: "tr-feld-label" }, label), d.einheit === "s" ? h("span", { class: "caption", "data-dauer": f }, dauerText(wert)) : null);
+      const kopfZ = h("div", { class: "tr-feld-kopf" }, h("span", { class: "tr-feld-label" }, label), d.einheit === "s" ? h("span", { class: "caption", "data-dauer": f }, dauerText(kg)) : null);
       st.addEventListener("wert", (e) => { const sp = kopfZ.querySelector("[data-dauer]"); if (sp) sp.textContent = dauerText((e as CustomEvent<number>).detail); });
-      box.append(h("div", { class: "tr-feld", "data-feld": f }, kopfZ, st));
+      gitter.append(h("div", { class: "tr-feld", "data-feld": f }, kopfZ, st));
     }
     // Plate-Calculator: nur bei Scheiben-Übungen (Core `scheibenFuerSatz`, Einstellungen scheiben_kg/stange_kg)
     const pl = typeof z["gewicht_kg"] === "number" ? scheibenFuerSatz(profilVon(x), z["gewicht_kg"], scheibenKonfig(), { modus: z["gewicht_modus"] ?? x.gewicht_eingabe, einstellung: uebungsEinst(x.id) }) : null;

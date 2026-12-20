@@ -66,6 +66,18 @@
 .tr-feld-kopf { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-8); }
 .tr-feld-label { font-weight: 600; font-size: var(--font-label-size); }
 .tr-felder .stepper { width: 100%; }
+/* Design-Entscheidung: die zwei Eingabefelder eines Satzes stehen nebeneinander (Wert oben, −/+ darunter, Knöpfe bleiben 56 px);
+   bei schmaler Spalte (z. B. 200 % Schrift) stehen sie untereinander. */
+.tr-felder { container-type: inline-size; }
+.tr-gitter { display: flex; flex-direction: column; gap: var(--space-12); }
+@container (min-width: 18rem) {
+  .tr-gitter { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-12); }
+  .tr-gitter > .tr-feld:only-child { grid-column: 1 / -1; }
+  .tr-gitter .stepper { grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; }
+  .tr-gitter .stepper-wert { grid-column: 1 / -1; grid-row: 1; border-inline: 0; border-bottom: 1px solid var(--color-border); }
+  .tr-gitter .stepper > .stepper-knopf:first-child { grid-column: 1; grid-row: 2; }
+  .tr-gitter .stepper > .stepper-knopf:last-child { grid-column: 2; grid-row: 2; border-left: 1px solid var(--color-border); }
+}
 .tr-scheiben { margin: 0; padding: var(--space-8); background: var(--color-surface); border-radius: var(--radius-xs); }
 .tr-vorher-ziel { margin: var(--space-8) 0 0; }
 .tr-extra { display: flex; flex-wrap: wrap; gap: var(--space-8); align-items: center; padding: var(--space-4) 0 0 2.5rem; }

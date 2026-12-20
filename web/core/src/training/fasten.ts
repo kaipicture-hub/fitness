@@ -4,7 +4,7 @@
  * Python-Seite (Add-on): `tests/fixtures/training_golden.json`.
  *
  * `tagestyp(datum)`, Reihenfolge:
- *  1. Gate `gesperrt` oder Plan pausiert (`gate.pausiert_seit` ≤ Datum) → immer `esstag` (auch gegen Ausnahmen).
+ *  1. Gate nicht erfüllt (A6.1: fehlt/leer, `gesperrt`, `aerztlich` ohne Bestätigung, pausiert, nach `naechste_pruefung`) → immer `esstag` (auch gegen Ausnahmen).
  *  2. Ausnahme für den Tag (`essen` / `fasten`) gewinnt.
  *  3. Plan `kein`, `tre`, `custom` → `esstag` (TRE ändert den Tagestyp nicht). Außerhalb `gueltig_ab`…`gueltig_bis` → `esstag`.
  *  4. `adf`: Tage seit `start_datum` = n ≥ 0; Fasttag, wenn (n + v) mod rhythmus = 0, v = 1 bei `startet_mit: "essen"`, sonst 0.
@@ -14,6 +14,7 @@
  * Sicherheitsregel: nie zwei Fasttage hintereinander; Ausnahmen, die das erzeugen, lehnt `pruefeAusnahme` ab.
  */
 import { addiereTage, isoWochentag, tagNummer } from "./streak.ts";
+import { gateFreigabe } from "./fastengate.ts";
 
 export type Tagestyp = "esstag" | "fasttag";
 export type AusnahmeTyp = "essen" | "fasten";
@@ -24,7 +25,7 @@ export interface FastenPlanEin {
   gueltig_bis?: string | null;
   adf?: { start_datum: string; rhythmus?: number | null; startet_mit?: "fasttag" | "essen" | null } | null;
   fiveTwo?: { wochentage: readonly number[] } | null;
-  gate?: { ergebnis?: "frei" | "gesperrt" | "aerztlich" | null; pausiert_seit?: string | null } | null;
+  gate?: { ergebnis?: "frei" | "gesperrt" | "aerztlich" | null; bestaetigt_am?: string | null; pausiert_seit?: string | null; naechste_pruefung?: string | null } | null;
 }
 
 export const FASTEN_MIN_KCAL = 400;
@@ -32,10 +33,11 @@ export const FASTEN_MAX_KCAL_FIX = 800;
 export const FASTEN_STANDARD_KCAL = 500;
 export const FASTEN_PROZENT = { min: 15, max: 35, standard: 25 } as const;
 
+/** A6.1: Fasttage nur mit erfülltem Gate (`frei`, oder `aerztlich` mit Bestätigung). Ohne Gate/leeres Ergebnis/pausiert/abgelaufen: Esstag. */
 function plangeschuetzt(datum: string, plan: FastenPlanEin | null | undefined): boolean {
-  const g = plan?.gate;
-  if (!g) return false;
-  return g.ergebnis === "gesperrt" || (!!g.pausiert_seit && g.pausiert_seit <= datum);
+  if (!plan) return false;
+  const f = gateFreigabe(plan.gate, datum);
+  return f !== "frei" && f !== "aerztlich_bestaetigt";
 }
 
 export function tagestyp(datum: string, plan: FastenPlanEin | null | undefined, ausnahmen: readonly FastenAusnahmeEin[] = []): Tagestyp {
@@ -56,7 +58,7 @@ export function tagestyp(datum: string, plan: FastenPlanEin | null | undefined, 
   return "esstag";
 }
 
-export type AusnahmeFehler = "gesperrt" | "kein_fastenplan" | "aufeinanderfolgende_fasttage" | "datum_ungueltig";
+export type AusnahmeFehler = "gesperrt" | "gate_offen" | "kein_fastenplan" | "aufeinanderfolgende_fasttage" | "datum_ungueltig";
 export interface AusnahmePruefung { ok: boolean; fehler?: AusnahmeFehler; /** Der Nachbartag, mit dem es kollidiert. */ konflikt_datum?: string }
 
 /** Darf diese Ausnahme neu gesetzt/geändert werden? (`essen` ist immer zulässig, außer das Gate sperrt gar nicht – dann ist es wirkungslos, aber harmlos.) */
@@ -64,7 +66,10 @@ export function pruefeAusnahme(plan: FastenPlanEin | null | undefined, ausnahmen
   try { tagNummer(neu.datum); } catch { return { ok: false, fehler: "datum_ungueltig" }; }
   if (neu.typ === "essen") return { ok: true };
   if (!plan || plan.typ === "kein" || plan.typ === "tre") return { ok: false, fehler: "kein_fastenplan" };
-  if (plangeschuetzt(neu.datum, plan)) return { ok: false, fehler: "gesperrt" };
+  if (plangeschuetzt(neu.datum, plan)) {
+    const f = gateFreigabe(plan.gate, neu.datum);
+    return { ok: false, fehler: f === "gesperrt" || f === "pausiert" ? "gesperrt" : "gate_offen" };
+  }
   const liste = [...ausnahmen.filter((x) => x.datum !== neu.datum), neu];
   for (const nachbar of [addiereTage(neu.datum, -1), addiereTage(neu.datum, 1)]) {
     if (tagestyp(nachbar, plan, liste) === "fasttag") return { ok: false, fehler: "aufeinanderfolgende_fasttage", konflikt_datum: nachbar };

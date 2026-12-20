@@ -20,8 +20,9 @@ export function naechsteRueckfrage(c: Beschwerde, antworten?: Antworten | null):
 }
 
 /** Ist die gewählte Option „Weiß ich nicht“? Sie wirkt über die Regeln des Inhalts (`wenn` enthält meist „unklar“), NICHT
- *  über `standard`. Achtung: `standard` (gilt für unbeantwortete Fragen) ist im Inhalt oft eine mittlere, nicht die
- *  strengste Option – die UI darf sicherheitsrelevante Fragen daher nicht stillschweigend überspringen lassen. */
+ *  über `standard`. `standard` gilt für unbeantwortete Fragen (A4.2): bei Herz-, Schwangerschafts- und OP-Fragen die
+ *  strengste Option ohne Stopp-Zustand bzw. „Weiß ich nicht“, sonst nicht zwingend die strengste – die UI lässt
+ *  sicherheitsrelevante Fragen daher nicht stillschweigend unbeantwortet. */
 export function istUnklar(frage: Rueckfrage, optionId: string): boolean {
   return frage.optionen.some((o) => o.id === optionId && o.unklar === true);
 }

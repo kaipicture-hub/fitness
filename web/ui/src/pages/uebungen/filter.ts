@@ -218,14 +218,15 @@ export function oeffneFilter(inh: Inhalt, sicht: Sicht, beiAenderung: () => void
 }
 
 /** Geräte je Ort: Haushaltsstandard einzeln abwählbar, weitere Geräte zuwählbar. Live-Zähler „N von M“. */
-function oeffneGeraete(inh: Inhalt, beiAenderung: () => void): void {
+/** `ort` Standard: der Ort des Übungsfilters (WP10f nutzt dasselbe Sheet in den Einstellungen für einen bestimmten Ort). */
+export function oeffneGeraete(inh: Inhalt, beiAenderung: () => void, ort: OrtArt | null = filter.ort): void {
   const zaehler = h("p", { class: "filter-zaehler", "aria-live": "polite" });
   const aktualisiere = (): void => {
-    const set = moeglich(inh, filter);
+    const set = moeglich(inh, { ...filter, ort });
     zaehler.textContent = t("filter.moeglich", { n: set.size, m: inh.katalog.filter((x) => !x.entfernt).length });
     beiAenderung();
   };
-  const habe = habeVon(inh, aktuellerOrt(filter.ort));
+  const habe = habeVon(inh, aktuellerOrt(ort));
   const gruppen = new Map<string, typeof inh.equipment>();
   for (const e of inh.equipment) {
     const g = e.gruppe;
@@ -237,7 +238,7 @@ function oeffneGeraete(inh: Inhalt, beiAenderung: () => void): void {
     const r = h("div", { class: "reihe" });
     for (const e of liste) {
       const eq = inh.eqById.get(e.id);
-      r.append(chip({ label: eq?.kurzname ?? eq?.name ?? e.id, ausgewaehlt: habe.has(e.id), onChange: (an) => { schalteGeraet(inh, filter.ort, e.id, an); aktualisiere(); } }));
+      r.append(chip({ label: eq?.kurzname ?? eq?.name ?? e.id, ausgewaehlt: habe.has(e.id), onChange: (an) => { schalteGeraet(inh, ort, e.id, an); aktualisiere(); } }));
     }
     return r;
   };

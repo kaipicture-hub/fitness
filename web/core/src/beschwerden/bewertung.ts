@@ -36,7 +36,7 @@ export function gueltigeAntwort(fr: Pick<Rueckfrage, "optionen">, wert: unknown)
   return typeof wert === "string" && wert !== "" && fr.optionen.some((o) => o.id === wert) ? wert : null;
 }
 
-/** Antworten je Frage in Reihenfolge. Sichtbare Frage: gegebene Antwort, sonst `standard` (konservativ, sonst letzte Option).
+/** Antworten je Frage in Reihenfolge. Sichtbare Frage: gegebene Antwort, sonst `standard` (Inhaltsregel A4.2: bei Herz-, Schwangerschafts- und OP-Fragen die strengste Option ohne Stopp-Zustand bzw. „unklar“ = „Weiß ich nicht“; sonst letzte Option).
  *  Versteckte Frage (zeige_wenn nicht erfüllt): `null` -> Regeln auf dieser Frage greifen nicht. */
 export function antwortenKomplett(c: Beschwerde, ant?: Antworten | null): Record<string, string | null> {
   const out: Record<string, string | null> = {};

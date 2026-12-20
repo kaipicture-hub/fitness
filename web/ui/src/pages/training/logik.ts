@@ -51,6 +51,13 @@ export function scheibenKonfig(): Scheibenkonfig {
   return { stange_kg: einstellung<number>("stange_kg"), scheiben: liste };
 }
 
+/** Schritt in lb zu einem kg-Schritt: 2,5 kg → 5 lb, 1,25 kg → 2,5 lb, sonst auf 0,5 lb gerundet. */
+export function lbSchritt(kg: number): number {
+  if (kg >= 2.5) return 5 * Math.round(kg / 2.5);
+  if (kg >= 1.25) return 2.5;
+  return Math.max(0.5, Math.round(kg * 2.2046226218 * 2) / 2);
+}
+
 export function feldDef(x: UiUebung, tracking: TrackingTyp, feld: Feld): FeldDef {
   const einst = uebungsEinst(x.id);
   const schiene = x.gewicht_eingabe === "stange+scheiben" || x.gewicht_eingabe === "scheiben-einseitig";

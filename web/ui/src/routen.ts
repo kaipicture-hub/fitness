@@ -11,6 +11,7 @@ import { seiteHeute } from "./pages/heute/heute.ts";
 import { seiteTraining } from "./pages/training/aktiv.ts";
 import { seiteProfil } from "./pages/profil.ts";
 import { seiteBeschwerden } from "./pages/profil/beschwerden.ts";
+import { seiteEinstellungen } from "./pages/einstellungen/einstellungen.ts";
 import { seiteOnboarding } from "./pages/profil/onboarding.ts";
 import { seiteUnbekannt } from "./pages/unbekannt.ts";
 import { seiteGalerie } from "./pages/galerie.ts";
@@ -31,6 +32,7 @@ export const routen: Route[] = [
   { pfad: "/fortschritt", titel: "seite.fortschritt.titel", tab: "fortschritt", render: seiteFortschritt },
   { pfad: "/profil", titel: "seite.profil.titel", render: seiteProfil },
   { pfad: "/profil/beschwerden", titel: "seite.beschwerden.titel", render: seiteBeschwerden },
+  { pfad: "/einstellungen", titel: "einst.titel", render: seiteEinstellungen },
   { pfad: "/start", titel: "seite.start.titel", render: seiteOnboarding },
 ];
 

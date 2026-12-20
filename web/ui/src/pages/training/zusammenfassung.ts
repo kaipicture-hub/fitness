@@ -8,13 +8,14 @@ import type { Inhalt } from "../../lib/inhalt.ts";
 import { button } from "../../components/button.ts";
 import { oeffneSheet } from "../../components/sheet.ts";
 import { toast } from "../../components/toast.ts";
-import { beendeWorkout, fasseZusammen } from "./logik.ts";
+import { kgZuAnzeige } from "@fitness/core";
+import { beendeWorkout, einstellung, fasseZusammen } from "./logik.ts";
 
 export async function zeigeZusammenfassung(inh: Inhalt, wid: string, nachSpeichern: () => void): Promise<void> {
   const z = fasseZusammen(inh, wid);
   const leer = z.saetze === 0 && z.uebungen === 0;
   const kennzahlen = h("dl", { class: "zf-zahlen", "data-feld": "zusammenfassung" },
-    kz(t("zf.dauer"), dauerText(z.dauerS)), kz(t("zf.saetze"), String(z.saetze)), kz(t("zf.volumen"), `${z.volumenKg.toLocaleString("de-DE")} kg`), kz(t("zf.uebungen"), String(z.uebungen)));
+    kz(t("zf.dauer"), dauerText(z.dauerS)), kz(t("zf.saetze"), String(z.saetze)), kz(t("zf.volumen"), (() => { const e = einstellung<"kg" | "lb">("einheit"); return `${Math.round(kgZuAnzeige(z.volumenKg, e)).toLocaleString("de-DE")} ${e}`; })()), kz(t("zf.uebungen"), String(z.uebungen)));
   const inhalt: Node[] = [];
   if (leer) {
     inhalt.push(h("p", {}, t("zf.leer")));

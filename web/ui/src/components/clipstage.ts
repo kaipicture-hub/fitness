@@ -39,7 +39,8 @@ const MAX_SEKUNDEN = 60;
 const SVG_NS = "http://www.w3.org/2000/svg";
 
 // ------------------------------------------------------------------ Hilfen
-const ansichtKurz = (v: AnsichtDef): string => v.kurz ?? v.titel.split(" ")[0] ?? v.id;
+/** Kurzname der Ansicht: `kurz`, sonst der Klammerzusatz („Front (Kopfende)“ → „Kopfende“), sonst das erste Wort des Titels. */
+export const ansichtKurz = (v: AnsichtDef): string => v.kurz ?? /\(([^)]+)\)/.exec(v.titel)?.[1]?.trim() ?? v.titel.split(" ")[0] ?? v.id;
 const ansichtTitel = (v: AnsichtDef): string => (v.titel.length > 12 ? ansichtKurz(v) : v.titel);
 const ansichtenText = (pose: Pose): string => (pose.views.length > 1 ? t("clip.und", { a: pose.views[0]?.titel ?? "", b: pose.views[1]?.titel ?? "" }) : (pose.views[0]?.titel ?? ""));
 

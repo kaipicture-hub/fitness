@@ -1,7 +1,7 @@
 /** Gemeinsame Tabellenfälle mit der Python-Seite (Add-on): fixtures/training_golden.json. */
 import golden from "./fixtures/training_golden.json" with { type: "json" };
 import { describe, expect, it } from "./harness.ts";
-import { e1rm, effektiveLast, fasttagProteinZiel, fasttagZiel, pruefeAusnahme, tagestyp, wochenStreak } from "../src/training/index.ts";
+import { addiereMonate, bewerteFastenGate, e1rm, effektiveLast, fasttagProteinZiel, fasttagZiel, gateFreigabe, pruefeAusnahme, pruefeGateImVerlauf, tagestyp, wochenStreak } from "../src/training/index.ts";
 
 type Fall<E> = { name: string; erwartet: E } & Record<string, unknown>;
 const G = golden as unknown as Record<string, Fall<unknown>[]>;
@@ -58,6 +58,29 @@ describe("Golden: Wochen-Streak", () => {
     it(f["name"], () => {
       const s = wochenStreak(f["daten"] as string[], f["heute"] as string, f["wochenziel"] as number, f["ausgesetzt"] as string[]);
       expect({ aktuell: s.aktuell, laengste: s.laengste }).toEqual(f.erwartet);
+    });
+  }
+});
+
+describe("Golden: Fasten-Gate (A6.1)", () => {
+  for (const f of faelle<Record<string, unknown>>("gate_bewertung")) {
+    it(f["name"], () => {
+      expect(bewerteFastenGate(f["eingabe"] as never)).toEqual(f.erwartet);
+    });
+  }
+  for (const f of faelle<string>("gate_freigabe")) {
+    it(`Freigabe: ${f["name"]}`, () => {
+      expect(gateFreigabe(f["gate"] as never, f["datum"] as string)).toBe(f.erwartet);
+    });
+  }
+  for (const f of faelle<string>("gate_monate")) {
+    it(`Monate: ${f["datum"]} + ${f["n"]}`, () => {
+      expect(addiereMonate(f["datum"] as string, f["n"] as number)).toBe(f.erwartet);
+    });
+  }
+  for (const f of faelle<Record<string, unknown>>("gate_verlauf")) {
+    it(`Verlauf: ${f["name"]}`, () => {
+      expect(pruefeGateImVerlauf(f["gate"] as never, f["profil"] as never)).toEqual(f.erwartet);
     });
   }
 });
