@@ -22,13 +22,12 @@ export async function oeffneAppStore(adapter: PersistenceAdapter, geraetId = "we
 
 /** Oplog ohne Sync begrenzen (Verdichten je Zeile) und nach einem Schreibfehler die Erholung erkennen. */
 const OPLOG_SCHWELLE = 400;
-let oplogNachVerdichten = 0;
 function ueberwacheSpeicher(s: Store): void {
   s.abonniere(() => {
-    if (s.oplogLaenge > Math.max(OPLOG_SCHWELLE, oplogNachVerdichten * 2)) {
-      s.verdichteOplog();
-      oplogNachVerdichten = s.oplogLaenge;
-    }
+    // Erst bei spürbar vielen Doppelten (≥ 25 % der Zeilen, mindestens 400): sonst würde bei großem Bestand nach jedem
+    // Neustart die erste Änderung den ganzen Oplog neu schreiben.
+    const zeilen = s.zeilenZahl;
+    if (s.oplogLaenge > zeilen + Math.max(OPLOG_SCHWELLE, zeilen >> 2)) s.verdichteOplog();
     if (speicherStatus() === "fehler") s.flush().then(() => setzeSpeicherStatus("ok"), () => undefined);
   });
 }

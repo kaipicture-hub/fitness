@@ -21,6 +21,8 @@ import { einstellung, setzeEinstellung } from "../profil/einstellungen.ts";
 import { oeffneGeraete } from "../uebungen/filter.ts";
 import { fastenKarte } from "./fasten.ts";
 import { ladeExportHerunter } from "../../lib/exportdatei.ts";
+import { detectPlatform } from "@fitness/platform";
+import { speicherSchaetzung } from "../../lib/speicherstatus.ts";
 import { huellenKarte } from "./haZugang.ts";
 import { pruefeImport, wendeImportAn, type ImportVorschau } from "./logik.ts";
 
@@ -224,8 +226,15 @@ function datenKarte(): HTMLElement {
     },
   });
   exp.setAttribute("data-aktion", "export");
+  const platz = h("p", { class: "caption", "data-info": "speicherplatz", hidden: true });
+  if (!detectPlatform().huelle) void speicherSchaetzung().then((s) => {
+    if (!s) return;
+    const mb = (n: number): string => (n / 1048576).toLocaleString("de-DE", { maximumFractionDigits: 1 });
+    platz.textContent = `${t("einst.daten.speicher", { belegt: mb(s.belegt), grenze: mb(s.grenze) })} ${t(s.dauerhaft ? "einst.daten.dauerhaft" : "einst.daten.nichtDauerhaft")}`;
+    platz.hidden = false;
+  });
   return karte("daten", t("einst.daten.titel"), h("p", { class: "caption" }, t("einst.daten.hinweis")),
-    h("div", { class: "einst-reihe" }, exp, h("label", { class: "btn btn-sekundaer", for: "einst-import" }, t("einst.daten.import")), datei), ergebnis);
+    h("div", { class: "einst-reihe" }, exp, h("label", { class: "btn btn-sekundaer", for: "einst-import" }, t("einst.daten.import")), datei), ergebnis, platz);
 }
 
 // ------------------------------------------------------------------ Seite

@@ -1,11 +1,25 @@
-// Dauerhafter Speicher des Stores im Browser/Add-on: localStorage, in Shards geteilt und synchron geschrieben (ein Prozess-Kill nach
-// „Satz fertig“ verliert nichts). Gedacht für die Web-/Add-on-Variante und die Entwicklung; die Android-Hülle bringt SQLite über
-// denselben `PersistenceAdapter` (WP11, Core-Port) und ersetzt diese Datei dort.
+// Dauerhafter Speicher des Stores im Browser/Add-on: IndexedDB (platform/web-persistenz.ts). Die frühere localStorage-Ablage
+// darunter bleibt nur als Ausweichweg für Browser ohne nutzbare IndexedDB (dann gilt deren Größengrenze).
 import type { CommitBatch, GespeicherterZustand, InboxEintrag, OplogEintrag, PersistenceAdapter, Row } from "@fitness/core";
+import { LS_ALT as ALT_SCHLUESSEL, LS_CACHE as CACHE_PRAEFIX, LS_MERKER, LS_PRAEFIX as P, oeffneWebPersistenz } from "@fitness/platform";
 
-const ALT_SCHLUESSEL = "fit.store.v1"; // frühere Ablage: ein JSON-Dokument (wird beim ersten Start übernommen)
-const P = "fit.s2.";
-const CACHE_PRAEFIX = "fit.cache.v1.";
+/**
+ * IndexedDB (mit Übernahme aus localStorage). Ist IndexedDB nicht nutzbar und wurde sie noch nie verwendet, bleibt es bei
+ * localStorage. Wurde sie schon verwendet, wirft die Funktion: lieber das Banner als ein zweiter, leerer Datenbestand.
+ */
+export async function oeffneWebSpeicher(): Promise<PersistenceAdapter> {
+  let adapter: PersistenceAdapter;
+  try {
+    adapter = await oeffneWebPersistenz();
+  } catch (e) {
+    if (localStorage.getItem(LS_MERKER)) throw e;
+    return createWebSpeicher();
+  }
+  // Schutz vor Räumung durch den Browser anfragen (ohne zu warten; Ablehnung ändert nichts am Speichern)
+  void navigator.storage?.persist?.().catch(() => false);
+  return adapter;
+}
+
 const ZEILEN_SHARDS = 64; // Zeilen nach Hash von Tabelle/ID verteilt: ein Commit schreibt nur die berührten Shards (UX Nr. 5: kein Vollschreiben bei 31 000 Sätzen)
 const OPLOG_BLOCK = 128; // Oplog in Blöcken zu je 128 Sequenznummern
 

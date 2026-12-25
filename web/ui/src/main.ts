@@ -1,7 +1,7 @@
 import { baueShell } from "./shell.ts";
 import { themeInit } from "./lib/theme.ts";
 import { appStore, oeffneAppStore } from "./lib/app.ts";
-import { createWebSpeicher } from "./lib/speicher.ts";
+import { oeffneWebSpeicher } from "./lib/speicher.ts";
 import { detectPlatform } from "@fitness/platform";
 import { oeffneHuellenStore, verbindeHuelle } from "./lib/huelle.ts";
 import { einrichtungFertig } from "./pages/profil/einstellungen.ts";
@@ -15,13 +15,13 @@ import { t } from "./lib/texte.ts";
 themeInit();
 
 async function start(): Promise<void> {
-  // Web/Add-on: Store dauerhaft in localStorage (Training übersteht Neuladen). Android-Hülle: SQLite über die Brücke (lib/huelle.ts).
+  // Web/Add-on: Store dauerhaft in IndexedDB (Training übersteht Neuladen). Android-Hülle: SQLite über die Brücke (lib/huelle.ts).
   const huelle = detectPlatform().huelle;
   if (huelle) {
     await oeffneHuellenStore(huelle);
   } else {
     try {
-      await oeffneAppStore(createWebSpeicher());
+      await oeffneAppStore(await oeffneWebSpeicher());
     } catch {
       // Speicher gesperrt: Arbeitsspeicher-Store (appStore()) – sichtbar melden (Banner in der Shell), nie still weiterlaufen
       setzeSpeicherStatus("nurRam");

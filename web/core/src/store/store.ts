@@ -200,6 +200,8 @@ export class Store {
   private readonly neueIdFn: () => string;
   private readonly warteschlange: CommitBatch[] = [];
   private kette: Promise<void> = Promise.resolve();
+  /** Schon abgegebene Commits (nur bei `ueberlappend`), gleiche Reihenfolge wie der Anfang der Warteschlange; Wert = Fehler oder null. */
+  private unterwegs: Promise<Error | null>[] = [];
   private inbox: InboxEintrag[] = [];
   private readonly beiFehler: ((e: Error) => void) | undefined;
   private letzterFehlerWert: Error | null = null;
@@ -445,6 +447,13 @@ export class Store {
     return { changes: fasseZusammen(teil.map((e) => e.change)), bisSeq: teil.length ? teil[teil.length - 1]!.seq : 0 };
   }
 
+  /** Alle Zeilen im Speicher (auch gelöschte): so groß ist ein vollständig verdichteter Oplog höchstens. */
+  get zeilenZahl(): number {
+    let n = 0;
+    for (const t of this.tabellen.values()) n += t.size;
+    return n;
+  }
+
   get oplogLaenge(): number {
     return this.oplog.length;
   }
@@ -667,14 +676,34 @@ export class Store {
 
   private async leere(): Promise<void> {
     while (this.warteschlange.length > 0) {
-      try {
-        await this.adapter!.commit(this.warteschlange[0]!);
-        this.warteschlange.shift();
-        this.letzterFehlerWert = null;
-      } catch (e) {
-        this.letzterFehlerWert = e instanceof Error ? e : new Error(String(e));
-        throw this.letzterFehlerWert;
+      this.gibAb();
+      const fehler = await this.unterwegs[0]!;
+      if (fehler) {
+        // Ab dem fehlgeschlagenen Commit alles in der Schlange behalten und später in Reihenfolge wiederholen (sonst
+        // überschriebe die Wiederholung neuere Zeilen mit älteren). Erst alle laufenden abwarten.
+        for (let i = 0; i < this.unterwegs.length; i++) await this.unterwegs[i];
+        this.unterwegs = [];
+        this.letzterFehlerWert = fehler;
+        throw fehler;
       }
+      this.unterwegs.shift();
+      this.warteschlange.shift();
+      this.letzterFehlerWert = null;
+    }
+  }
+
+  /** Übergibt wartende Commits an den Adapter: einen nach dem anderen oder – wenn er das zulässt – alle sofort. */
+  private gibAb(): void {
+    const bis = this.adapter!.ueberlappend ? this.warteschlange.length : Math.min(1, this.warteschlange.length);
+    while (this.unterwegs.length < bis) {
+      const batch = this.warteschlange[this.unterwegs.length]!;
+      let lauf: Promise<void>;
+      try {
+        lauf = this.adapter!.commit(batch);
+      } catch (e) {
+        lauf = Promise.reject(e);
+      }
+      this.unterwegs.push(lauf.then(() => null, (e: unknown) => (e instanceof Error ? e : new Error(String(e)))));
     }
   }
 
@@ -683,6 +712,7 @@ export class Store {
     const h = this.uhr.letzte;
     batch.kv = { ...(batch.kv ?? {}), ...(h ? { hlc: h } : {}) };
     this.warteschlange.push(batch);
+    if (this.adapter.ueberlappend) this.gibAb();
     this.flush().catch((e: unknown) => this.beiFehler?.(e instanceof Error ? e : new Error(String(e))));
   }
 

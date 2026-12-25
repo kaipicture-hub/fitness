@@ -69,26 +69,23 @@ const shot = (p, n, voll = false) => p.screenshot({ path: join(shots, `${n}.png`
 const T = (p) => p.evaluate(() => document.querySelector("main.inhalt").innerText);
 const ueberlauf = (p) => p.evaluate(() => { const m = document.querySelector("main.inhalt"); return m.scrollWidth > m.clientWidth + 1 || document.documentElement.scrollWidth > window.innerWidth + 1; });
 
-/** opt: dunkel, zoom (200 % Schrift), keinSpeicher (Schreiben nach localStorage wird verworfen = unbegrenzter Speicher), voll (Schreiben wirft = Speicher voll) */
+/** opt: dunkel, zoom (200 % Schrift), voll (Schreiben nach IndexedDB wirft = Speicher voll) */
 async function seite(o = {}) {
-  const { dunkel = false, zoom = false, hash = "#/heute", warte = ".seite", keinSpeicher = false, voll = false, onb = true, init = null } = o;
+  const { dunkel = false, zoom = false, hash = "#/heute", warte = ".seite", voll = false, onb = true, init = null } = o;
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true, locale: "de-DE", colorScheme: dunkel ? "dark" : "light", acceptDownloads: true });
   const page = await ctx.newPage(); page.fehler = [];
-  await page.addInitScript(([d, z, k, v]) => {
+  await page.addInitScript(([d, z, v]) => {
     if (!sessionStorage.getItem("init")) { sessionStorage.setItem("init", "1"); localStorage.setItem("fit.darstellung", d ? "dunkel" : "hell"); }
     if (z) document.addEventListener("DOMContentLoaded", () => { document.documentElement.style.fontSize = "200%"; });
-    const set = Storage.prototype.setItem;
-    window.__schreib = { n: 0, bytes: 0 };
-    Storage.prototype.setItem = function (key, wert) {
-      if (String(key).startsWith("fit.s2.")) {
-        window.__schreib.n++; window.__schreib.bytes += String(wert).length;
-        if (window.__voll) throw new DOMException("quota", "QuotaExceededError");
-        if (k) return;
-      }
-      return set.call(this, key, wert);
+    const put = IDBObjectStore.prototype.put;
+    IDBObjectStore.prototype.put = function (...a) {
+      if (window.__voll && this.name !== "cache") throw new DOMException("quota", "QuotaExceededError");
+      window.__schreib.n++; window.__schreib.bytes += JSON.stringify(a[0]).length;
+      return put.apply(this, a);
     };
+    window.__schreib = { n: 0, bytes: 0 };
     window.__voll = v;
-  }, [dunkel, zoom, keinSpeicher, voll]);
+  }, [dunkel, zoom, voll]);
   page.on("console", (m) => { if (m.type() === "error" || m.type() === "warning") page.fehler.push(m.text()); });
   page.on("pageerror", (e) => page.fehler.push(String(e)));
   page.ctx = ctx;
@@ -115,9 +112,9 @@ const messeBereit = (p, sel) => p.evaluate((sel) => new Promise((res) => { const
 
 async function main() {
   // ---------------------------------------------------------------------------
-  // ===== Nr. 5 Leistung mit 10-Jahres-Daten (Schreiben nach localStorage verworfen = Speicher unbegrenzt gedacht)
+  // ===== Nr. 5 Leistung mit 10-Jahres-Daten (echtes Schreiben nach IndexedDB)
   {
-    const p = await seite({ hash: "#/heute", keinSpeicher: true });
+    const p = await seite({ hash: "#/heute" });
     const seedMs = await p.evaluate(SEED, { wochen: 520, lang: true, gewichtAlle: 2 }).then(() => 0);
     const n = await p.evaluate(() => window.__fit.store.alle("saetze").length);
     ok("Leistung: 10-Jahres-Bestand angelegt (> 30 000 Sätze)", n > 30000, `${n} Sätze`);
@@ -133,7 +130,7 @@ async function main() {
     ok("Leistung: „Satz fertig“ im Mittel < 100 ms", ms.reduce((a, b) => a + b) / ms.length < 100, `${ms.join(" / ")} ms`);
     const vor = await p.evaluate(() => [...document.querySelectorAll('[data-feld="vorher"]')].map((e) => e.textContent).join("|"));
     ok("Vorwerte aus der Historie vorhanden („Vorher“ nicht leer)", /\d/.test(vor), vor);
-    ok("Leistung: Schreiblast je Commit klein (Shards statt Vollschreiben)", await p.evaluate(() => window.__schreib.bytes / Math.max(1, window.__schreib.n) < 400000), JSON.stringify(await p.evaluate(() => window.__schreib)));
+    ok("Leistung: Schreiblast je Commit klein (nur geänderte Zeilen)", await p.evaluate(() => window.__schreib.bytes / Math.max(1, window.__schreib.n) < 5000), JSON.stringify(await p.evaluate(() => window.__schreib)));
     await ende(p, "leistung");
   }
 
@@ -226,7 +223,7 @@ async function main() {
     const r = await p.evaluate(() => { const s = window.__fit.store; const id = s.einfuegen("koerperwerte", { datum: "2026-01-01", gewicht_kg: 80, quelle: "manuell" }); let max = 0; for (let i = 0; i < 1500; i++) { s.aendere("koerperwerte", id, { gewicht_kg: 70 + (i % 50) / 10 }); max = Math.max(max, s.oplogLaenge); } return { max, ende: s.oplogLaenge }; });
     ok("Oplog ohne Sync bleibt begrenzt (1500 Änderungen → < 800 Einträge)", r.max < 800, JSON.stringify(r));
     await p.reload(); await p.waitForSelector(".seite");
-    ok("Nach Neuladen sind die Daten da (Shards)", await p.evaluate(() => window.__fit.store.alle("koerperwerte").length === 1));
+    ok("Nach Neuladen sind die Daten da (IndexedDB)", await p.evaluate(() => window.__fit.store.alle("koerperwerte").length === 1));
     await ende(p, "oplog");
   }
 

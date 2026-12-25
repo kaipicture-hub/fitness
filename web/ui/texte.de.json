@@ -1177,6 +1177,9 @@
     },
     "daten": {
       "titel": "Daten sichern",
+      "speicher": "Auf diesem Gerät belegt: {belegt} MB (Schätzung des Browsers, Grenze {grenze} MB).",
+      "dauerhaft": "Vor automatischem Löschen geschützt.",
+      "nichtDauerhaft": "Der Browser kann die Daten bei Platzmangel löschen – bitte ab und zu exportieren.",
       "hinweis": "Exportiert alle deine Daten (Training, Pläne, Körperwerte, Beschwerden, Fasten) als JSON-Datei. Die Datei bleibt bei dir.",
       "export": "Daten exportieren",
       "exportFertig": "Export gespeichert: {n} Einträge.",

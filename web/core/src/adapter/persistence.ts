@@ -36,6 +36,11 @@ export interface CommitBatch {
 }
 
 export interface PersistenceAdapter {
+  /**
+   * true: `commit` darf erneut aufgerufen werden, bevor der vorige fertig ist; geschrieben wird in Aufrufreihenfolge (IndexedDB).
+   * Der Store gibt dann jede Änderung sofort ab, statt auf den vorigen Commit zu warten (nichts hängt beim Neuladen in der Schlange).
+   */
+  readonly ueberlappend?: boolean;
   laden(): Promise<GespeicherterZustand>;
   commit(batch: CommitBatch): Promise<void>;
   /** Ableitungs-Cache (datenmodell.md §5), jederzeit neu berechenbar, nie synchronisiert. */

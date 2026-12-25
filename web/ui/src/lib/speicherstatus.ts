@@ -15,3 +15,14 @@ export function beiSpeicherStatus(f: () => void): () => void {
   hoerer.add(f);
   return () => hoerer.delete(f);
 }
+
+/** Belegung laut Browser (IndexedDB u. a. Speicher dieses Ursprungs, Schätzwert) und ob er vor Räumung geschützt ist. */
+export async function speicherSchaetzung(): Promise<{ belegt: number; grenze: number; dauerhaft: boolean } | null> {
+  try {
+    const s = await navigator.storage.estimate();
+    if (s.usage === undefined || !s.quota) return null;
+    return { belegt: s.usage, grenze: s.quota, dauerhaft: (await navigator.storage.persisted?.()) ?? false };
+  } catch {
+    return null;
+  }
+}

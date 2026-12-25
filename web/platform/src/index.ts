@@ -12,6 +12,7 @@ export { createAndroidNetz, createAndroidPersistenz } from "./android-persistenz
 export type { BrueckenEreignisse, BrueckenMethoden, GeraetInfo, HaStatus, HuelleInfo, PausenParameter } from "./bruecke-typen.ts";
 export { createFakeAdapter } from "./fake.ts";
 export { createWebAdapter } from "./web.ts";
+export { IDB_NAME, LS_ALT, LS_CACHE, LS_MERKER, LS_PRAEFIX, oeffneWebPersistenz } from "./web-persistenz.ts";
 export { createAndroidPausenTimer, createFakePausenTimer, createWebPausenTimer } from "./pausentimer.ts";
 export type { Endsignal, HaptikArt, PausenInfo, PausenTimerAdapter } from "./pausentimer.ts";
 
