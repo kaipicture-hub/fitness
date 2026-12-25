@@ -175,8 +175,13 @@ class MainActivity : FragmentActivity(), UiDienste {
             .addPathHandler("/assets/", WebViewAssetLoader.AssetsPathHandler(this))
             .build()
         return object : WebViewClient() {
-            override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? =
-                if (AppConfig.istErlaubteUrl(request.url.toString())) loader.shouldInterceptRequest(request.url) else null
+            // Kein Netz aus der WebView: alles außerhalb des Asset-Origins wird hier beantwortet (403) statt geladen –
+            // zusätzlich zur CSP, falls diese im Bundle einmal fehlt oder gelockert wird. data:/blob: laufen nicht hier durch.
+            override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? {
+                val url = request.url
+                if (AppConfig.istErlaubteUrl(url.toString())) return loader.shouldInterceptRequest(url) ?: leereAntwort(404, "Not Found")
+                return if (url.scheme == "data" || url.scheme == "blob") null else leereAntwort(403, "Forbidden")
+            }
 
             // Jede Navigation außerhalb des Asset-Origins wird blockiert; externe Links öffnen nur über `extern.oeffne` (Allowlist).
             override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean =
@@ -189,6 +194,9 @@ class MainActivity : FragmentActivity(), UiDienste {
             }
         }
     }
+
+    private fun leereAntwort(status: Int, grund: String): WebResourceResponse =
+        WebResourceResponse("text/plain", "utf-8", status, grund, emptyMap(), java.io.ByteArrayInputStream(ByteArray(0)))
 
     private fun zeigeText(text: String) {
         wurzel.addView(TextView(this).apply { this.text = text; gravity = Gravity.CENTER; textSize = 18f; setPadding(48, 48, 48, 48) })
@@ -372,7 +380,9 @@ class MainActivity : FragmentActivity(), UiDienste {
         if (uri == null || inhalt == null) { beendeAnfrage("""{"ok":false}"""); return }
         io.execute {
             try {
-                contentResolver.openOutputStream(uri, "wt")?.use { it.write(inhalt.toByteArray(Charsets.UTF_8)) } ?: throw java.io.IOException()
+                // "wt" kürzt bestehende Dateien; manche Dokumentanbieter kennen nur "w" (neu angelegte Datei ist ohnehin leer).
+                val aus = try { contentResolver.openOutputStream(uri, "wt") } catch (_: Exception) { contentResolver.openOutputStream(uri, "w") }
+                aus?.use { it.write(inhalt.toByteArray(Charsets.UTF_8)) } ?: throw java.io.IOException()
                 beendeAnfrage("""{"ok":true}""")
             } catch (_: Exception) {
                 beendeAnfrage(null, "Datei konnte nicht geschrieben werden")

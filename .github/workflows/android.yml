@@ -42,9 +42,14 @@ jobs:
         run: ./gradlew --no-daemon assembleDebug assembleRelease testDebugUnitTest lintDebug
       - name: Release ist nicht debugbar
         run: |
+          set -euo pipefail
           apk=$(ls android/app/build/outputs/apk/release/*.apk | head -1)
           aapt=$(ls "$ANDROID_HOME"/build-tools/*/aapt2 | sort -V | tail -1)
-          if "$aapt" dump xmltree --file AndroidManifest.xml "$apk" | grep -E 'debuggable.*=(true|\(type 0x12\)0xffffffff)'; then exit 1; fi
+          test -n "$apk" && test -x "$aapt"
+          # Erst den Dump erzeugen (Fehler bricht ab), dann prüfen – sonst würde ein fehlgeschlagener Dump still „bestehen“.
+          "$aapt" dump xmltree --file AndroidManifest.xml "$apk" > "$RUNNER_TEMP/manifest.txt"
+          grep -q 'package' "$RUNNER_TEMP/manifest.txt"
+          if grep -E 'debuggable.*=(true|\(type 0x12\)0xffffffff)' "$RUNNER_TEMP/manifest.txt"; then echo "Release-APK ist debugbar"; exit 1; fi
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: apk

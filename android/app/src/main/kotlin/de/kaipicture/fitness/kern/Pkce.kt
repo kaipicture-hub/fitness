@@ -41,7 +41,7 @@ object Pkce {
     fun tokenFormularWiderruf(refreshToken: String): String = "action=revoke&token=" + enc(refreshToken)
 
     /** Ergebnis der Rückleitung: `code` oder ein Fehlertext (nie der Code/State im Text). */
-    class Rueckleitung(val code: String?, val fehler: String?)
+    class Rueckleitung(val code: String?, val fehler: String?, val stateOk: Boolean = false)
 
     /**
      * Prüft die Rückleitung `<schema>://<host>?code=…&state=…`. Schema/Host müssen exakt stimmen und der State muss dem
@@ -52,10 +52,10 @@ object Pkce {
         if (u.scheme != erwartetSchema || u.host != erwartetHost) return Rueckleitung(null, "ungültige Rückleitung")
         val q = abfrage(u.rawQuery)
         if (q["state"] == null || !gleich(q["state"]!!, erwarteterState)) return Rueckleitung(null, "State stimmt nicht")
-        if (q["error"] != null) return Rueckleitung(null, "Anmeldung abgebrochen")
+        if (q["error"] != null) return Rueckleitung(null, "Anmeldung abgebrochen", stateOk = true)
         val code = q["code"]
-        if (code.isNullOrEmpty() || code.length > 2048) return Rueckleitung(null, "kein Code")
-        return Rueckleitung(code, null)
+        if (code.isNullOrEmpty() || code.length > 2048) return Rueckleitung(null, "kein Code", stateOk = true)
+        return Rueckleitung(code, null, stateOk = true)
     }
 
     internal fun abfrage(raw: String?): Map<String, String> {

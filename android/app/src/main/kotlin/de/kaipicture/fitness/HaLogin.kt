@@ -20,12 +20,14 @@ object HaLogin {
     /** Wird mit der Rückleitung aufgerufen (Arbeits-Thread). Meldet das Ergebnis als Ereignis `ha.login`. */
     fun abschliessen(c: Context, rueckleitung: Uri) {
         val tokens = Dienste.tokens(c)
-        val versuch = tokens.nimmLoginVersuch()
+        val versuch = tokens.liesLoginVersuch()
         if (versuch == null) {
             Ereignisse.melde("ha.login", """{"ok":false,"fehler":"Kein Anmeldeversuch offen"}""")
             return
         }
         val r = Pkce.pruefeRueckleitung(rueckleitung.toString(), AppConfig.REDIRECT_SCHEMA, AppConfig.REDIRECT_HOST, versuch.state)
+        // Fremde Rückleitung (falscher State, z. B. von einer anderen App gesendet) verbraucht den offenen Versuch nicht.
+        if (r.stateOk) tokens.verwerfeLoginVersuch()
         if (r.code == null) {
             Ereignisse.melde("ha.login", """{"ok":false,"fehler":${de.kaipicture.fitness.kern.Json.quote(r.fehler ?: "Anmeldung fehlgeschlagen")}}""")
             return

@@ -140,7 +140,10 @@ class PkceTest {
 
     @Test fun rueckleitung() {
         val ok = Pkce.pruefeRueckleitung("fitapp://auth-callback?code=abc%2B1&state=S1", "fitapp", "auth-callback", "S1")
-        assertEquals("abc+1", ok.code); assertNull(ok.fehler)
+        assertEquals("abc+1", ok.code); assertNull(ok.fehler); assertTrue(ok.stateOk)
+        // falscher State (z. B. fremde App) darf den offenen Versuch nicht verbrauchen
+        assertFalse(Pkce.pruefeRueckleitung("fitapp://auth-callback?code=abc&state=X", "fitapp", "auth-callback", "S1").stateOk)
+        assertTrue(Pkce.pruefeRueckleitung("fitapp://auth-callback?error=access_denied&state=S1", "fitapp", "auth-callback", "S1").stateOk)
         assertNull(Pkce.pruefeRueckleitung("fitapp://auth-callback?code=abc&state=X", "fitapp", "auth-callback", "S1").code)
         assertNull(Pkce.pruefeRueckleitung("fitapp://auth-callback?code=abc", "fitapp", "auth-callback", "S1").code)
         assertNull(Pkce.pruefeRueckleitung("fitapp://anderer?code=abc&state=S1", "fitapp", "auth-callback", "S1").code)
@@ -155,6 +158,7 @@ class HaUrlTest {
         assertEquals("https://ha.example.invalid", HaUrl.normalisiere(" ha.example.invalid/ "))
         assertEquals("https://ha.example.invalid:8123", HaUrl.normalisiere("https://ha.example.invalid:8123"))
         assertEquals("https://x.invalid/ha", HaUrl.normalisiere("https://x.invalid/ha/"))
+        assertEquals("https://[fd00::1]:8123", HaUrl.normalisiere("https://[fd00::1]:8123"))
     }
 
     @Test fun lehntUnsicheresAb() {
@@ -172,7 +176,8 @@ class HaUrlTest {
     @Test fun slugsUndPfade() {
         assertTrue(HaUrl.istFitnessSlug("a1b2c3d4_fitness")); assertFalse(HaUrl.istFitnessSlug("a1b2c3d4_other")); assertFalse(HaUrl.istFitnessSlug("../x_fitness"))
         assertTrue(HaUrl.apiPfadGueltig("/api/v1/sync")); assertTrue(HaUrl.apiPfadGueltig("/api/v1/content/file?pfad=a&sha=b"))
-        listOf("/api/v2/x", "api/v1/x", "/api/v1/../x", "//api/v1/x", "/api/v1/a b", "/api/v1/a#b", "/api/v1/a\\b").forEach { assertFalse(it, HaUrl.apiPfadGueltig(it)) }
+        listOf("/api/v2/x", "api/v1/x", "/api/v1/../x", "//api/v1/x", "/api/v1/a b", "/api/v1/a#b", "/api/v1/a\\b",
+            "/api/v1/%2e%2e/x", "/api/v1/%2E./x", "/api/v1/a%2fb", "/api/v1/a%5Cb", "/api/v1/%252e%252e/x").forEach { assertFalse(it, HaUrl.apiPfadGueltig(it)) }
     }
 }
 
@@ -226,10 +231,10 @@ class FakeSpeicher : LokalerSpeicher {
     var abschluesse = 0
     override fun kvLies(k: String) = kv[k]
     override fun oplog(limit: Int) = oplog.take(limit)
-    override fun seiteAbschliessen(oplogBis: Long?, inboxPayload: String?, kv: Map<String, String>) {
+    override fun seiteAbschliessen(oplogBis: Long?, inboxPayloads: List<String>, kv: Map<String, String>) {
         abschluesse++
         if (oplogBis != null) oplog.removeAll { it.seq <= oplogBis }
-        if (inboxPayload != null) inbox.add(inboxPayload)
+        inbox.addAll(inboxPayloads)
         this.kv.putAll(kv)
     }
 }
@@ -337,6 +342,18 @@ class SyncWorkerTest {
 }
 
 class HaWsTest {
+    @Test fun grosseSeiteWirdInInboxTeileZerlegt() {
+        val changes = (1..50).map { linkedMapOf("tbl" to "x", "id" to "i$it", "f" to linkedMapOf("t" to "a".repeat(100))) }
+        val teile = SyncWorkerLogik.inboxTeile(changes, 1000)
+        assertTrue(teile.size > 1)
+        assertTrue(teile.all { it.length <= 1000 + 20 })
+        val zurueck = teile.flatMap { Json.parseObjekt(it)["changes"] as List<*> }
+        assertEquals(changes.map { it["id"] }, zurueck.map { (it as Map<*, *>)["id"] })
+        assertEquals(emptyList<String>(), SyncWorkerLogik.inboxTeile(emptyList<Any>()))
+        // eine einzelne Riesen-Änderung bleibt ein (eigener) Teil
+        assertEquals(1, SyncWorkerLogik.inboxTeile(listOf(linkedMapOf("tbl" to "x", "id" to "y", "f" to "b".repeat(5000))), 1000).size)
+    }
+
     private class FakeKanal(eingang: List<String>) : WsKanal {
         val ein = ArrayDeque(eingang)
         val aus = ArrayList<String>()

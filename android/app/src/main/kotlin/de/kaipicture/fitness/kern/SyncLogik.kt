@@ -19,10 +19,10 @@ interface LokalerSpeicher {
     fun oplog(limit: Int): List<OplogZeile>
 
     /**
-     * Eine Transaktion: Oplog bis `oplogBis` löschen, `inboxPayload` anhängen (falls nicht null), `kv` schreiben.
+     * Eine Transaktion: Oplog bis `oplogBis` löschen, `inboxPayloads` der Reihe nach anhängen, `kv` schreiben.
      * Reihenfolge-Pflicht (sync.md): Daten und Cursor gemeinsam – nie der Cursor ohne die Inbox.
      */
-    fun seiteAbschliessen(oplogBis: Long?, inboxPayload: String?, kv: Map<String, String>)
+    fun seiteAbschliessen(oplogBis: Long?, inboxPayloads: List<String>, kv: Map<String, String>)
 }
 
 sealed class SyncErgebnis {
@@ -65,7 +65,7 @@ class SyncWorkerLogik(
                 val f = registriere(geraetId, userSchema)
                 if (f != null) return f
                 zustand["registriert"] = true
-                speicher.seiteAbschliessen(null, null, mapOf(KV_ZUSTAND to Json.write(zustand)))
+                speicher.seiteAbschliessen(null, emptyList(), mapOf(KV_ZUSTAND to Json.write(zustand)))
             }
             var seite = 0
             while (seite < maxSeiten) {
@@ -97,7 +97,7 @@ class SyncWorkerLogik(
                 val oplogBis = if (ops.isNotEmpty() && abgelehnt == 0) ops.last().seq else null
                 speicher.seiteAbschliessen(
                     oplogBis,
-                    if (changes.isEmpty()) null else Json.write(mapOf("changes" to changes)),
+                    inboxTeile(changes),
                     mapOf(KV_ZUSTAND to Json.write(zustand), KV_CURSOR to neuerCursor.toString()),
                 )
                 cursor = neuerCursor
@@ -149,6 +149,33 @@ class SyncWorkerLogik(
     }
 
     companion object {
+        /**
+         * Obergrenze je Inbox-Zeile (Zeichen). Android-CursorWindow fasst je Zeile höchstens ~2 MB (UTF-8); eine Seite mit
+         * 2000 Änderungen kann größer sein und wäre dann beim Laden nicht mehr lesbar. Deshalb wird jede Seite in Teile zerlegt.
+         */
+        const val MAX_INBOX_ZEICHEN = 400_000
+
+        /** `changes` → ein oder mehrere `{"changes":[…]}` (Reihenfolge bleibt; eine einzelne Riesen-Änderung bildet einen eigenen Teil). */
+        fun inboxTeile(changes: List<*>, maxZeichen: Int = MAX_INBOX_ZEICHEN): List<String> {
+            val teile = ArrayList<String>()
+            val sb = StringBuilder()
+            var n = 0
+            fun abschliessen() {
+                if (n > 0) teile.add("{\"changes\":[$sb]}")
+                sb.setLength(0)
+                n = 0
+            }
+            for (c in changes) {
+                val j = Json.write(c)
+                if (n > 0 && sb.length + 1 + j.length > maxZeichen) abschliessen()
+                if (n > 0) sb.append(',')
+                sb.append(j)
+                n++
+            }
+            abschliessen()
+            return teile
+        }
+
         const val KV_GERAET = "device_id"
         const val KV_SCHEMA = "user_schema"
         const val KV_CURSOR = "sync_cursor"

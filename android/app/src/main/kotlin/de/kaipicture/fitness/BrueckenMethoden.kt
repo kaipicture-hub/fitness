@@ -71,7 +71,7 @@ object BrueckenMethoden {
             var id = speicher.kvLies("device_id")
             if (id.isNullOrBlank()) {
                 id = "android-" + UUID.randomUUID()
-                speicher.seiteAbschliessen(null, null, mapOf("device_id" to id))
+                speicher.seiteAbschliessen(null, emptyList(), mapOf("device_id" to id))
             }
             Json.write(linkedMapOf("id" to id, "name" to Build.MODEL.take(40), "plattform" to "android", "appVersion" to BuildConfig.VERSION_NAME, "sdk" to Build.VERSION.SDK_INT))
         }

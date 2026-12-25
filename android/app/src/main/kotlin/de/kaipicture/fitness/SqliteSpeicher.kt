@@ -58,6 +58,7 @@ class SqliteSpeicher private constructor(context: Context) : SQLiteOpenHelper(co
                     .append(",\"hlc\":").append(c.getString(4))
                     .append(",\"v\":").append(c.getLong(5))
                     .append(",\"seq\":").append(c.getLong(6)).append('}')
+                if (sb.length >= MAX_SEITE_ZEICHEN) { n = limit; break }
             }
         }
         return Seite(sb.append(']').toString(), if (n >= limit) letzte else null)
@@ -72,6 +73,7 @@ class SqliteSpeicher private constructor(context: Context) : SQLiteOpenHelper(co
                 if (n++ > 0) sb.append(',')
                 letzte = c.getLong(0)
                 sb.append("{\"seq\":").append(letzte).append(",\"change\":").append(c.getString(1)).append(",\"erstellt\":").append(c.getLong(2)).append('}')
+                if (sb.length >= MAX_SEITE_ZEICHEN) { n = limit; break }
             }
         }
         return Seite(sb.append(']').toString(), if (n >= limit) letzte else null)
@@ -81,14 +83,35 @@ class SqliteSpeicher private constructor(context: Context) : SQLiteOpenHelper(co
         val sb = StringBuilder("[")
         var n = 0
         var letzte = nach
-        readableDatabase.rawQuery("SELECT seq, payload FROM inbox WHERE seq > ? ORDER BY seq LIMIT ?", arrayOf(nach.toString(), limit.toString())).use { c ->
+        var voll = false
+        // Große Payloads (> GROSS_ZEICHEN) nicht über das CursorWindow (~2 MB je Zeile) lesen, sondern stückweise per substr.
+        readableDatabase.rawQuery(
+            "SELECT seq, CASE WHEN length(payload) > $GROSS_ZEICHEN THEN NULL ELSE payload END, length(payload) FROM inbox WHERE seq > ? ORDER BY seq LIMIT ?",
+            arrayOf(nach.toString(), limit.toString()),
+        ).use { c ->
             while (c.moveToNext()) {
                 if (n++ > 0) sb.append(',')
                 letzte = c.getLong(0)
-                sb.append("{\"seq\":").append(letzte).append(",\"payload\":").append(Json.quote(c.getString(1))).append('}')
+                val payload = if (c.isNull(1)) langerText("inbox", "payload", letzte, c.getLong(2)) else c.getString(1)
+                sb.append("{\"seq\":").append(letzte).append(",\"payload\":").append(Json.quote(payload)).append('}')
+                if (sb.length >= MAX_SEITE_ZEICHEN) { voll = true; break }
             }
         }
-        return Seite(sb.append(']').toString(), if (n >= limit) letzte else null)
+        return Seite(sb.append(']').toString(), if (n >= limit || voll) letzte else null)
+    }
+
+    /** Liest einen TEXT-Wert in Stücken (substr zählt Zeichen), damit keine einzelne Cursor-Zeile das CursorWindow sprengt. */
+    private fun langerText(tabelle: String, spalte: String, seq: Long, laenge: Long): String {
+        val sb = StringBuilder(laenge.coerceAtMost(Int.MAX_VALUE.toLong()).toInt())
+        var ab = 1L
+        while (ab <= laenge) {
+            readableDatabase.rawQuery("SELECT substr($spalte, ?, $GROSS_ZEICHEN) FROM $tabelle WHERE seq = ?", arrayOf(ab.toString(), seq.toString())).use { c ->
+                if (!c.moveToFirst() || c.isNull(0)) throw IllegalStateException("Eintrag verschwunden")
+                sb.append(c.getString(0))
+            }
+            ab += GROSS_ZEICHEN
+        }
+        return sb.toString()
     }
 
     fun kvAlle(): String {
@@ -173,11 +196,13 @@ class SqliteSpeicher private constructor(context: Context) : SQLiteOpenHelper(co
 
     // ---- Cache (nur lokal, jederzeit neu berechenbar) -----------------------------------------------------------------
 
-    fun cacheLesen(k: String): String? {
+    fun cacheLesen(k: String): String? = try {
         readableDatabase.rawQuery("SELECT v, quelle_hash FROM cache WHERE k = ?", arrayOf(k)).use { c ->
-            if (!c.moveToFirst()) return null
-            return Json.write(linkedMapOf("wert" to c.getString(0), "quelleHash" to (if (c.isNull(1)) null else c.getString(1))))
+            if (!c.moveToFirst()) null
+            else Json.write(linkedMapOf("wert" to c.getString(0), "quelleHash" to (if (c.isNull(1)) null else c.getString(1))))
         }
+    } catch (_: android.database.sqlite.SQLiteBlobTooBigException) {
+        null // Wert größer als ein CursorWindow: wie ein Fehltreffer behandeln (Cache ist jederzeit neu berechenbar)
     }
 
     fun cacheSchreiben(k: String, wert: String, quelleHash: String?) {
@@ -202,12 +227,12 @@ class SqliteSpeicher private constructor(context: Context) : SQLiteOpenHelper(co
         return l
     }
 
-    override fun seiteAbschliessen(oplogBis: Long?, inboxPayload: String?, kv: Map<String, String>) {
+    override fun seiteAbschliessen(oplogBis: Long?, inboxPayloads: List<String>, kv: Map<String, String>) {
         val db = writableDatabase
         db.beginTransaction()
         try {
             if (oplogBis != null) db.execSQL("DELETE FROM oplog WHERE seq <= ?", arrayOf<Any>(oplogBis))
-            if (inboxPayload != null) db.execSQL("INSERT INTO inbox (payload) VALUES (?)", arrayOf<Any>(inboxPayload))
+            for (payload in inboxPayloads) db.execSQL("INSERT INTO inbox (payload) VALUES (?)", arrayOf<Any>(payload))
             for ((k, v) in kv) db.execSQL("INSERT OR REPLACE INTO kv (k, v) VALUES (?, ?)", arrayOf<Any>(k, v))
             db.setTransactionSuccessful()
         } finally {
@@ -218,6 +243,10 @@ class SqliteSpeicher private constructor(context: Context) : SQLiteOpenHelper(co
     companion object {
         const val DB_NAME = "fitness.db"
         const val DB_VERSION = 1
+        /** Ab dieser Länge (Zeichen) wird ein Inbox-Payload stückweise gelesen (≤ ~1 MB UTF-8 je Stück, CursorWindow ~2 MB). */
+        private const val GROSS_ZEICHEN = 250_000
+        /** Obergrenze einer Seite über die Brücke (Zeichen); danach geht es mit `weiter` in der nächsten Seite weiter. */
+        private const val MAX_SEITE_ZEICHEN = 8_000_000
         private val TABELLE = Regex("^[a-z][a-z0-9_]{0,63}$")
         @Volatile private var instanz: SqliteSpeicher? = null
 

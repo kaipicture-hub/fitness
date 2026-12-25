@@ -19,7 +19,8 @@ object HaUrl {
         if (u.port != -1 && (u.port < 1 || u.port > 65535)) throw RpcFehler("Adresse ungültig")
         val pfad = (u.rawPath ?: "").trimEnd('/')
         if (pfad.contains("//") || pfad.contains("..")) throw RpcFehler("Adresse ungültig")
-        return "https://" + (if (host.contains(':')) "[$host]" else host) + (if (u.port != -1) ":${u.port}" else "") + pfad
+        // java.net.URI liefert IPv6-Hosts bereits in Klammern ("[fd00::1]").
+        return "https://" + (if (host.contains(':') && !host.startsWith("[")) "[$host]" else host) + (if (u.port != -1) ":${u.port}" else "") + pfad
     }
 
     fun wsUrl(haBasis: String): String = "wss://" + haBasis.removePrefix("https://") + "/api/websocket"
@@ -36,10 +37,16 @@ object HaUrl {
         return haBasis.trimEnd('/') + pfad
     }
 
-    /** API-Pfad der Add-on-API prüfen (nur `/api/v1/...`, keine Umleitung auf andere Hosts oder Pfade). */
-    fun apiPfadGueltig(pfad: String): Boolean =
-        pfad.length <= 512 && pfad.startsWith("/api/v1/") && !pfad.contains("..") && !pfad.contains("//") && !pfad.contains('\\') &&
-            pfad.none { it < ' ' || it == ' ' || it == '#' }
+    /**
+     * API-Pfad der Add-on-API prüfen (nur `/api/v1/...`, keine Umleitung auf andere Hosts oder Pfade).
+     * Prozentkodierte Punkte/Schrägstriche sind verboten: OkHttp löst `%2e%2e` als `..` auf (Ausbruch aus `/api/v1/`).
+     */
+    fun apiPfadGueltig(pfad: String): Boolean {
+        if (pfad.length > 512 || !pfad.startsWith("/api/v1/")) return false
+        if (pfad.contains("..") || pfad.contains("//") || pfad.contains('\\') || pfad.any { it <= ' ' || it == '#' }) return false
+        val weg = pfad.substringBefore('?').lowercase()
+        return !(weg.contains("%2e") || weg.contains("%2f") || weg.contains("%5c") || weg.contains("%25"))
+    }
 
     /** Hosts, die `extern.oeffne` im Custom Tab öffnen darf: HA-Host des Nutzers und die Release-Seite. */
     fun hostVon(url: String): String? = try { URI(url).host } catch (_: Exception) { null }

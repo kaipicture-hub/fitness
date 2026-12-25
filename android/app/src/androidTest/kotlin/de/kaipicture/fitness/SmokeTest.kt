@@ -74,8 +74,19 @@ class SmokeTest {
         val rows = Json.parse(s.seiteRows(0, 5000).itemsJson) as List<*>
         assertEquals(1, rows.count { (it as Map<*, *>)["tbl"] == "smoke" })
         assertEquals(1, s.oplog(10_000).count { it.seq == 900001L })
-        s.seiteAbschliessen(900001L, null, emptyMap())
+        s.seiteAbschliessen(900001L, emptyList(), emptyMap())
         assertEquals(0, s.oplog(10_000).count { it.seq == 900001L })
+    }
+
+    /** Inbox-Zeile größer als ein CursorWindow (~2 MB) muss lesbar bleiben (stückweises Lesen). */
+    @Test fun grosserInboxEintragBleibtLesbar() {
+        val s = Dienste.speicher(ctx)
+        val gross = """{"changes":[{"tbl":"smoke","id":"g","f":{"t":["${"ä".repeat(1_200_000)}","h"]}}]}"""
+        s.seiteAbschliessen(null, listOf(gross), emptyMap())
+        val items = Json.parse(s.seiteInbox(0, 5000).itemsJson) as List<*>
+        val eintrag = items.map { it as Map<*, *> }.last()
+        assertEquals(gross, eintrag["payload"])
+        s.commit(Params(Json.parseObjekt("""{"rows":[],"oplogNeu":[],"inboxBis":${eintrag["seq"]}}""")))
     }
 
     @Test fun keystoreRundlauf() {

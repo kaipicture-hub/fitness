@@ -3,7 +3,7 @@
 [versions]
 agp = "8.13.0"            # TODO(in CI prüfen): AGP 8.13 braucht Gradle >= 8.13 (Wrapper: 8.14.3), JDK 17+
 kotlin = "2.2.20"         # TODO(in CI prüfen): zu AGP passende Kotlin-Version
-coreKtx = "1.16.1"        # TODO(in CI prüfen)
+coreKtx = "1.17.0"        # Opus-Review: 1.16.1 gibt es nach unserem Stand nicht (1.16.0 → 1.17.0); 1.17 verlangt compileSdk 36 (gesetzt)
 activityKtx = "1.10.1"    # TODO(in CI prüfen)
 fragmentKtx = "1.8.6"     # TODO(in CI prüfen): FragmentActivity für BiometricPrompt
 webkit = "1.14.0"         # TODO(in CI prüfen): androidx.webkit (WebViewAssetLoader, WebMessageListener)

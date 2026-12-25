@@ -103,14 +103,21 @@ class TokenSpeicher(context: Context, private val krypto: TokenKrypto = TokenKry
 
     class LoginVersuch(val haUrl: String, val verifier: String, val state: String)
 
-    /** Liefert den offenen Versuch (max. 10 min alt) und löscht ihn (einmal verwendbar). */
-    fun nimmLoginVersuch(): LoginVersuch? {
+    /** Liefert den offenen Versuch (max. 10 min alt), ohne ihn zu löschen; abgelaufene/kaputte Versuche werden verworfen. */
+    fun liesLoginVersuch(): LoginVersuch? {
         val url = prefs.getString("versuch_url", null)
         val v = geheim("versuch_verifier")
         val s = geheim("versuch_state")
         val alt = System.currentTimeMillis() - prefs.getLong("versuch_zeit", 0L)
-        prefs.edit().remove("versuch_url").remove("versuch_verifier").remove("versuch_state").remove("versuch_zeit").commit()
-        if (url == null || v == null || s == null || alt > 10 * 60_000L || alt < 0) return null
+        if (url == null || v == null || s == null || alt > 10 * 60_000L || alt < 0) {
+            verwerfeLoginVersuch()
+            return null
+        }
         return LoginVersuch(url, v, s)
+    }
+
+    /** Einmal verwendbar: nach passender Rückleitung (oder Ablauf) löschen. */
+    fun verwerfeLoginVersuch() {
+        prefs.edit().remove("versuch_url").remove("versuch_verifier").remove("versuch_state").remove("versuch_zeit").commit()
     }
 }
