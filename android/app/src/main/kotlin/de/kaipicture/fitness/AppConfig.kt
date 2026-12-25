@@ -18,13 +18,14 @@ object AppConfig {
      * Home Assistant bekommt immer nur [REDIRECT_URI]; die client_id-Seite nennt bewusst kein Custom-Scheme.
      */
     const val CLIENT_ID = "https://kaipicture-hub.github.io/fitness/"
-    const val REDIRECT_URI = "${CLIENT_ID}auth-callback"
+    /** Mit Schrägstrich: GitHub Pages würde `/auth-callback` sonst per 301 auf den Ordner umleiten (Code zweimal im Log). */
+    const val REDIRECT_URI = "${CLIENT_ID}auth-callback/"
 
     /**
-     * Von der App angenommene Rückleitungen: App-Link (GitHub Pages ergänzt ggf. den Schrägstrich) und der Knopf der
+     * Von der App angenommene Rückleitungen: App-Link (mit und ohne Schrägstrich) und der Knopf der
      * Ausweichseite (`intent://` mit `package=`, erreicht nur diese App). Alle gleich im Manifest.
      */
-    val RUECKLEITUNGEN = listOf(REDIRECT_URI, "$REDIRECT_URI/", "fitapp://auth-callback")
+    val RUECKLEITUNGEN = listOf(REDIRECT_URI, REDIRECT_URI.removeSuffix("/"), "fitapp://auth-callback")
 
     /** Mindest-WebView (architektur.md §5.5). */
     const val MIN_WEBVIEW_HAUPTVERSION = 120

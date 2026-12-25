@@ -1,6 +1,6 @@
 # Release bei Tag v1.2.3 oder v1.2.3-rc1 (umsetzungsplan.md §3).
-# Secrets (Repo oder Umgebung `release`): ANDROID_KEYSTORE_B64, ANDROID_KEYSTORE_PASS, ANDROID_KEY_ALIAS, ANDROID_KEY_PASS,
-# HA_ADDONS_TOKEN (optional), FITNESS_PRIVAT_PATTERNS (optional).
+# Secrets in der Umgebung `release` (nur Jobs `apk` und `ha-addons` sehen sie): ANDROID_KEYSTORE_B64, ANDROID_KEYSTORE_PASS,
+# ANDROID_KEY_ALIAS, ANDROID_KEY_PASS, HA_ADDONS_TOKEN (optional). Repo-Secret: FITNESS_PRIVAT_PATTERNS (optional, nur an CI).
 name: Release
 
 on:
@@ -41,13 +41,15 @@ jobs:
     name: CI (Gate)
     needs: [version]
     uses: ./.github/workflows/ci.yml
-    secrets: inherit
+    secrets:
+      FITNESS_PRIVAT_PATTERNS: ${{ secrets.FITNESS_PRIVAT_PATTERNS }}
 
   apk:
     name: APK bauen und signieren
     runs-on: ubuntu-latest
     needs: [version, ci]
     environment: release
+    timeout-minutes: 40
     outputs:
       signiert: ${{ steps.key.outputs.signiert }}
     steps:
@@ -111,7 +113,8 @@ jobs:
           mkdir release
           if [ "$SIGNIERT" = true ]; then
             signer=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
-            "$signer" verify --print-certs "$apk" | tee "$RUNNER_TEMP/cert.txt"
+            # Ausgabe nur in eine Datei: Das Log ist öffentlich, der Zertifikats-Name (DN) soll dort nicht stehen.
+            "$signer" verify --print-certs "$apk" > "$RUNNER_TEMP/cert.txt"
             fp=$(grep -i 'certificate SHA-256 digest' "$RUNNER_TEMP/cert.txt" | head -1 | awk '{print $NF}' | tr 'a-f' 'A-F' | sed 's/../&:/g; s/:$//')
             [[ "$fp" =~ ^([0-9A-F]{2}:){31}[0-9A-F]{2}$ ]] || { echo "::error::Fingerabdruck nicht lesbar"; exit 1; }
             { echo "### Fingerabdruck (SHA-256) für assetlinks.json"; echo '```'; echo "$fp"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
@@ -125,7 +128,7 @@ jobs:
           (cd release && sha256sum *.apk > SHA256SUMS)
       - name: Keystore löschen
         if: always()
-        run: rm -f "$RUNNER_TEMP/release.jks"
+        run: rm -f "$RUNNER_TEMP/release.jks" "$RUNNER_TEMP/cert.txt"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: release-apk
@@ -136,6 +139,7 @@ jobs:
     name: Add-on-Images nach GHCR
     runs-on: ubuntu-latest
     needs: [version, ci]
+    timeout-minutes: 60
     permissions:
       contents: read
       packages: write

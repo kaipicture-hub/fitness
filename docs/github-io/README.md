@@ -19,6 +19,10 @@ Nach dem Erzeugen des Keystores (nur der Fingerabdruck ist öffentlich, die `.jk
 Die Zeile `SHA256:` (32 Paare wie `AB:CD:…`) in `.well-known/assetlinks.json` anstelle der Nullen einsetzen.
 Alternativ steht er nach dem ersten signierten Release in der Zusammenfassung des Laufs „Release“.
 
+**Reihenfolge:** Die Datei muss mit dem echten Fingerabdruck online sein, *bevor* die App installiert wird. Android prüft
+den Link bei der Installation (und bei Updates); war die Datei da noch falsch, erst nach dem nächsten Update erneut
+(oder per `adb shell pm verify-app-links --re-verify de.kaipicture.fitness`).
+
 ## Prüfen, ob Android den Link verifiziert hat
 
 - Handy: Einstellungen → Apps → Fitness → Standardmäßig öffnen: `kaipicture-hub.github.io` muss als

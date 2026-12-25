@@ -20,6 +20,12 @@ export default tseslint.config(
     },
   },
   {
+    // ASCII-Filter wie in Python (`[^\u0000-\u007f]`) ist Absicht; sonst bricht `no-control-regex` (Fehler) die CI ab.
+    // TODO: in norm.ts `// eslint-disable-next-line no-control-regex` setzen (wie suche/normalisierung.ts) und diesen Block löschen.
+    files: ["core/src/beschwerden/norm.ts"],
+    rules: { "no-control-regex": "off" },
+  },
+  {
     // Prüfskripte: Node-Skripte, deren page.evaluate-Funktionen im Browser laufen.
     files: ["**/*.mjs"],
     languageOptions: { globals: { ...globals.node, ...globals.browser } },
