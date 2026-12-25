@@ -12,6 +12,26 @@ from lib import *
 p = os.path.join(ROOT, "data", "poses", "waden-dehnung-wand.json")
 d = json.load(open(p, encoding="utf-8"))
 SP = 0
+# S8 (Opus-Nachpruefung 25.12.2026): 'grip' an der Wand mit wrist 0 steckte die Finger 12 cm durch die Wand.
+# Flache Hand: Kontakt palm an der Wandflaeche (x 70), Handgelenk gestreckt (Finger nach oben).
+WRIST = 88            # Loeser kommt bei festem palm auf ~88; Vorgabe = Loeserwert (A3: flache Hand 60..95)
+# Startwerte der Fehlerspur ferse-hebt fest, damit ein erneuter Lauf dasselbe Ergebnis liefert (die Schleife unten
+# uebernimmt Loeserwerte und wuerde sonst bei jedem Lauf weiterwandern).
+FH = {"halten": 72, "halten2": 71}
+for f in d["fehler"]:
+    if f["id"] == "ferse-hebt":
+        for n, k in f["keyframes"].items():
+            k["pose"].update({"ankle_r": -20, "shoulder_l": FH[n], "shoulder_r": FH[n], "hip_l": 21, "knee_l": 12,
+                              "ankle_l": -7, "knee_r": 3, "trunk": 3, "hip_rot_r": 0})
+d["hands"] = {"both": "flat"}
+tracks = [k for k in d["keyframes"]] + [k for f in d["fehler"] for k in f["keyframes"].values()]
+for k in tracks:
+    for q in k.get("fix", []):
+        if q["point"] in ("grip_l", "grip_r"):
+            q["point"] = "palm" + q["point"][-2:]
+    for sd in "lr":
+        if f"wrist_{sd}" in k["pose"] or k in d["keyframes"]:
+            k["pose"][f"wrist_{sd}"] = WRIST
 for k in d["keyframes"]:
     k["pose"]["shoulder_plane_l"] = SP
     k["pose"]["shoulder_plane_r"] = SP
@@ -23,7 +43,7 @@ for f in d["fehler"]:
             k["pose"]["ankle_r"] = -20
             for q in k["fix"]:
                 if q["point"] == "ball_r":
-                    q["at"] = [-18.0, 0.6, -12]
+                    q["at"] = [-18.0, 1.1, -12]
 fe = [f for f in d["fehler"] if f["id"] == "ferse-hebt"][0]
 for _ in range(2):      # Vorgaben der Fehlerspur auf die Loeserwerte (Fixpunkte bestimmen die Pose)
     tr = P.Exercise(d).variants["fehler:ferse-hebt"]

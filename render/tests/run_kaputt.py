@@ -377,6 +377,7 @@ FAELLE = [
     ("S6_schulterdruecken_hohlkreuz_durch_lehne", galt("S6_schulterdruecken_hohlkreuz_durch_lehne"), None, ["hinter der Lehnenflaeche", "(S6)"]),
     ("S6_beinstrecker_schwung_kopf_in_stuetze", galt("S6_beinstrecker_schwung_kopf_in_stuetze"), None, ["hinter der Lehnenflaeche", "(S6)"]),
     ("S7_assist_knie_im_stapel", galt("S7_assist_knie_im_stapel"), None, ["im Geraet", "(S7)"]),
+    ("S8_waden_finger_in_wand", galt("S8_waden_finger_in_wand"), None, ["ohne Griff steckt", "(S8)"]),
     ("B1_beinpresse_stand_r4", alt("beinpresse"), None, ["Füße auf der Platte sichtbar", "von Requisit"]),
     ("B2_liegestuetz_erhoeht_stand_r4", alt("liegestuetz"), None, ["Kontakt palm_l liegt nicht auf Boden/Requisit"]),
 ]

@@ -1,0 +1,465 @@
+{
+  "id": "brustdehnung-tuer",
+  "version": 2,
+  "mirror": false,
+  "asymmetrisch": true,
+  "isometric": true,
+  "views": [
+    {
+      "id": "front",
+      "cam": "front",
+      "pitch": 4,
+      "titel": "Front"
+    },
+    {
+      "id": "seite",
+      "cam": "side",
+      "yaw": 12,
+      "titel": "Seite"
+    }
+  ],
+  "hands": {
+    "both": "flat"
+  },
+  "props": [
+    {
+      "type": "floor",
+      "cx": 0,
+      "w": 230,
+      "d": 140
+    },
+    {
+      "type": "wand_tuerrahmen",
+      "x": -4.4,
+      "variante": "tuer",
+      "zb": 45
+    }
+  ],
+  "keyframes": [
+    {
+      "name": "halten",
+      "pose": {
+        "root": [
+          0.0,
+          90.89
+        ],
+        "trunk": -3,
+        "spine": -4,
+        "neck": 0,
+        "hip_l": 20,
+        "knee_l": 24,
+        "ankle_l": 6,
+        "hip_r": -16.5,
+        "knee_r": 4,
+        "ankle_r": 18,
+        "shoulder_l": 90,
+        "shoulder_plane_l": 101,
+        "elbow_l": 90,
+        "shoulder_rot_l": -78,
+        "wrist_l": 0,
+        "shoulder_r": 90,
+        "shoulder_plane_r": 101,
+        "elbow_r": 90,
+        "shoulder_rot_r": -78,
+        "wrist_r": 0
+      },
+      "fix": [
+        {
+          "point": "elbow_l",
+          "at": [
+            -13.3,
+            137.1,
+            46.5
+          ]
+        },
+        {
+          "point": "elbow_r",
+          "at": [
+            -13.3,
+            137.1,
+            -46.5
+          ]
+        },
+        {
+          "point": "palm_l",
+          "at": [
+            -4.9,
+            170.6,
+            52.6
+          ]
+        },
+        {
+          "point": "palm_r",
+          "at": [
+            -4.9,
+            170.6,
+            -52.6
+          ]
+        },
+        {
+          "point": "heel_l",
+          "at": [
+            13.7,
+            0,
+            13.9
+          ]
+        },
+        {
+          "point": "ball_l",
+          "at": [
+            28.7,
+            0,
+            14.1
+          ]
+        },
+        {
+          "point": "heel_r",
+          "at": [
+            -25.9,
+            0,
+            -14.1
+          ]
+        },
+        {
+          "point": "ball_r",
+          "at": [
+            -10.9,
+            0,
+            -14.0
+          ]
+        }
+      ],
+      "free": [
+        "root",
+        "leg",
+        "arm"
+      ],
+      "hold": 1.0
+    },
+    {
+      "name": "halten2",
+      "pose": {
+        "root": [
+          0.0,
+          90.89
+        ],
+        "trunk": -3,
+        "spine": -4,
+        "neck": 0,
+        "hip_l": 20,
+        "knee_l": 24,
+        "ankle_l": 6,
+        "hip_r": -16.5,
+        "knee_r": 4,
+        "ankle_r": 18,
+        "shoulder_l": 90,
+        "shoulder_plane_l": 101,
+        "elbow_l": 90,
+        "shoulder_rot_l": -78,
+        "wrist_l": 0,
+        "shoulder_r": 90,
+        "shoulder_plane_r": 101,
+        "elbow_r": 90,
+        "shoulder_rot_r": -78,
+        "wrist_r": 0
+      },
+      "fix": [
+        {
+          "point": "elbow_l",
+          "at": [
+            -13.3,
+            137.1,
+            46.5
+          ]
+        },
+        {
+          "point": "elbow_r",
+          "at": [
+            -13.3,
+            137.1,
+            -46.5
+          ]
+        },
+        {
+          "point": "palm_l",
+          "at": [
+            -4.9,
+            170.6,
+            52.6
+          ]
+        },
+        {
+          "point": "palm_r",
+          "at": [
+            -4.9,
+            170.6,
+            -52.6
+          ]
+        },
+        {
+          "point": "heel_l",
+          "at": [
+            13.7,
+            0,
+            13.9
+          ]
+        },
+        {
+          "point": "ball_l",
+          "at": [
+            28.7,
+            0,
+            14.1
+          ]
+        },
+        {
+          "point": "heel_r",
+          "at": [
+            -25.9,
+            0,
+            -14.1
+          ]
+        },
+        {
+          "point": "ball_r",
+          "at": [
+            -10.9,
+            0,
+            -14.0
+          ]
+        }
+      ],
+      "free": [
+        "root",
+        "leg",
+        "arm"
+      ],
+      "hold": 1.0
+    }
+  ],
+  "tempo": [
+    {
+      "dauer": 0,
+      "typ": "halten"
+    },
+    {
+      "dauer": 0,
+      "typ": "halten"
+    }
+  ],
+  "end_keyframe": "halten",
+  "phasen": {
+    "halten": {
+      "titel": "Halten",
+      "sr": "Unterarme am Türrahmen, Ellbogen auf Schulterhöhe, ein Fuß vor, Rumpf aufrecht, Brust öffnet."
+    },
+    "halten2": {
+      "titel": "Halten",
+      "sr": "Position halten, ruhig atmen."
+    }
+  },
+  "cues": [
+    {
+      "phase": "halten",
+      "offset": 0,
+      "text": "Schultern unten lassen.",
+      "wdh": "erste"
+    }
+  ],
+  "pfeile": [],
+  "fehler": [
+    {
+      "id": "schulter-hoch",
+      "titel": "Schultern hochgezogen",
+      "text": "Schultern weg von den Ohren.",
+      "marker": {
+        "point": "shoulder_l",
+        "r": 11,
+        "views": [
+          "front"
+        ],
+        "kf": [
+          "halten",
+          "halten2"
+        ]
+      },
+      "keyframes": {
+        "halten": {
+          "pose": {
+            "scap_elev_l": 6,
+            "scap_elev_r": 6
+          },
+          "fix": [
+            {
+              "point": "elbow_l",
+              "at": [
+                -13.3,
+                143.1,
+                46.5
+              ]
+            },
+            {
+              "point": "elbow_r",
+              "at": [
+                -13.3,
+                143.1,
+                -46.5
+              ]
+            },
+            {
+              "point": "palm_l",
+              "at": [
+                -4.9,
+                176.6,
+                52.6
+              ]
+            },
+            {
+              "point": "palm_r",
+              "at": [
+                -4.9,
+                176.6,
+                -52.6
+              ]
+            },
+            {
+              "point": "heel_l",
+              "at": [
+                13.7,
+                0,
+                13.9
+              ]
+            },
+            {
+              "point": "ball_l",
+              "at": [
+                28.7,
+                0,
+                14.1
+              ]
+            },
+            {
+              "point": "heel_r",
+              "at": [
+                -25.9,
+                0,
+                -14.1
+              ]
+            },
+            {
+              "point": "ball_r",
+              "at": [
+                -10.9,
+                0,
+                -14.0
+              ]
+            }
+          ]
+        },
+        "halten2": {
+          "pose": {
+            "scap_elev_l": 6,
+            "scap_elev_r": 6
+          },
+          "fix": [
+            {
+              "point": "elbow_l",
+              "at": [
+                -13.3,
+                143.1,
+                46.5
+              ]
+            },
+            {
+              "point": "elbow_r",
+              "at": [
+                -13.3,
+                143.1,
+                -46.5
+              ]
+            },
+            {
+              "point": "palm_l",
+              "at": [
+                -4.9,
+                176.6,
+                52.6
+              ]
+            },
+            {
+              "point": "palm_r",
+              "at": [
+                -4.9,
+                176.6,
+                -52.6
+              ]
+            },
+            {
+              "point": "heel_l",
+              "at": [
+                13.7,
+                0,
+                13.9
+              ]
+            },
+            {
+              "point": "ball_l",
+              "at": [
+                28.7,
+                0,
+                14.1
+              ]
+            },
+            {
+              "point": "heel_r",
+              "at": [
+                -25.9,
+                0,
+                -14.1
+              ]
+            },
+            {
+              "point": "ball_r",
+              "at": [
+                -10.9,
+                0,
+                -14.0
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "hohlkreuz",
+      "titel": "Hohlkreuz",
+      "text": "Bauch fest, Rippen nicht nach vorn schieben.",
+      "marker": {
+        "point": "low_back",
+        "r": 12,
+        "views": [
+          "seite"
+        ],
+        "kf": [
+          "halten",
+          "halten2"
+        ]
+      },
+      "keyframes": {
+        "halten": {
+          "pose": {
+            "spine": -18,
+            "trunk": -3
+          }
+        },
+        "halten2": {
+          "pose": {
+            "spine": -18,
+            "trunk": -3
+          }
+        }
+      }
+    }
+  ],
+  "ansichten_begruendung": "Front zeigt das Hauptkriterium (Unterarme am Rahmen, Ellbogen auf Schulterhoehe), Seite Rumpf und Dehnung."
+}

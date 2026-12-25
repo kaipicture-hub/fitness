@@ -57,12 +57,12 @@
         "shoulder_plane_r": 0,
         "elbow_l": 15,
         "elbow_r": 15,
-        "wrist_l": 0,
-        "wrist_r": 0
+        "wrist_l": 88,
+        "wrist_r": 88
       },
       "fix": [
         {
-          "point": "grip_l",
+          "point": "palm_l",
           "at": [
             70.0,
             125.0,
@@ -70,7 +70,7 @@
           ]
         },
         {
-          "point": "grip_r",
+          "point": "palm_r",
           "at": [
             70.0,
             125.0,
@@ -135,12 +135,12 @@
         "shoulder_plane_r": 0,
         "elbow_l": 15,
         "elbow_r": 15,
-        "wrist_l": 0,
-        "wrist_r": 0
+        "wrist_l": 88,
+        "wrist_r": 88
       },
       "fix": [
         {
-          "point": "grip_l",
+          "point": "palm_l",
           "at": [
             70.0,
             125.0,
@@ -148,7 +148,7 @@
           ]
         },
         {
-          "point": "grip_r",
+          "point": "palm_r",
           "at": [
             70.0,
             125.0,
@@ -240,7 +240,7 @@
         "halten": {
           "fix": [
             {
-              "point": "grip_l",
+              "point": "palm_l",
               "at": [
                 70.0,
                 125.0,
@@ -248,7 +248,7 @@
               ]
             },
             {
-              "point": "grip_r",
+              "point": "palm_r",
               "at": [
                 70.0,
                 125.0,
@@ -271,29 +271,29 @@
               "point": "ball_r",
               "at": [
                 -18.0,
-                0.6,
+                1.1,
                 -12
               ]
             }
           ],
           "pose": {
-            "ankle_r": 5,
+            "ankle_r": 0,
             "hip_rot_r": 0,
             "shoulder_plane_l": 0,
             "shoulder_plane_r": 0,
-            "shoulder_l": 72,
-            "shoulder_r": 72,
-            "hip_l": 21,
-            "knee_l": 12,
-            "ankle_l": -7,
-            "knee_r": 3,
-            "trunk": 3
+            "shoulder_l": 64,
+            "shoulder_r": 64,
+            "hip_l": 19,
+            "knee_l": 7,
+            "ankle_l": -8,
+            "knee_r": 4,
+            "trunk": 4
           }
         },
         "halten2": {
           "fix": [
             {
-              "point": "grip_l",
+              "point": "palm_l",
               "at": [
                 70.0,
                 125.0,
@@ -301,7 +301,7 @@
               ]
             },
             {
-              "point": "grip_r",
+              "point": "palm_r",
               "at": [
                 70.0,
                 125.0,
@@ -324,23 +324,23 @@
               "point": "ball_r",
               "at": [
                 -18.0,
-                0.6,
+                1.1,
                 -12
               ]
             }
           ],
           "pose": {
-            "ankle_r": 5,
+            "ankle_r": 0,
             "hip_rot_r": 0,
             "shoulder_plane_l": 0,
             "shoulder_plane_r": 0,
-            "shoulder_l": 71,
-            "shoulder_r": 71,
-            "hip_l": 21,
-            "knee_l": 12,
+            "shoulder_l": 64,
+            "shoulder_r": 64,
+            "hip_l": 18,
+            "knee_l": 7,
             "ankle_l": -7,
-            "knee_r": 3,
-            "trunk": 3
+            "knee_r": 5,
+            "trunk": 4
           }
         }
       }
@@ -377,5 +377,8 @@
         }
       }
     }
-  ]
+  ],
+  "hands": {
+    "both": "flat"
+  }
 }

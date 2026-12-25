@@ -371,8 +371,8 @@ def check(data, meta=None):
                 sl = math.dist(P.point(SA, pn), P.point(SB, pn))
                 base = pn[:-2] if pn[-2:] in ("_l", "_r") else pn
                 side = pn[-1] if pn[-2:] in ("_l", "_r") else "l"
-                ablegend = base in REST_BASES and not (_handstuetz(SA, A["fix"], side, data.get("hands", {}))
-                                                       or _handstuetz(SB, B["fix"], side, data.get("hands", {})))
+                ablegend = base in REST_BASES and not (_handstuetz(SA, A["fix"], side, data.get("hands", {}), tr.props)
+                                                       or _handstuetz(SB, B["fix"], side, data.get("hands", {}), tr.props))
                 lim = SLIDE_REST if ablegend else SLIDE_LOAD
                 if sl > lim + 1e-6:
                     errs.append(f"[{lbl}] Kontakt {pn} gleitet {sl:.1f} cm ({t['von']}->{t['nach']}); erlaubt "
@@ -508,8 +508,23 @@ def _held_grips(prims):
     return out
 
 
-def _handstuetz(S, fix, side, hands):
-    """Flache Hand stuetzt: palm-Weltkontakt und Unterarm eher senkrecht (< 50 Grad) und keine Faust."""
+def _wand_normale(S, pt, props):
+    """Waagerechte Normale der senkrechten Flaeche (Wand, Pfosten ab 8 cm), auf der der Punkt liegt, sonst None."""
+    for pr, _weich in _s7_volumes_props(props):
+        if pr["type"] != "box" or abs(G.sdist(S, pr, pt)) > CONTACT_TOL or sorted(pr["size"])[1] < 8:
+            continue
+        e = 0.1
+        g = [G.sdist(S, pr, tuple(pt[m] + (e if m == i else 0) for m in range(3)))
+             - G.sdist(S, pr, tuple(pt[m] - (e if m == i else 0) for m in range(3))) for i in range(3)]
+        n = math.sqrt(sum(x * x for x in g))
+        if n > 1e-9 and abs(g[1]) / n < 0.3:
+            return tuple(x / n for x in g)
+    return None
+
+
+def _handstuetz(S, fix, side, hands, props=()):
+    """Flache Hand stuetzt: palm-Weltkontakt, keine Faust, und Unterarm hoechstens 50 Grad gegen die Flaechennormale
+    (Boden/Bank: Lot; Wand: waagerechte Normale der Wandflaeche)."""
     if (hands.get(f"{side}") or hands.get("both")) == "fist":
         return False
     wc = _world_contacts(fix)
@@ -517,7 +532,9 @@ def _handstuetz(S, fix, side, hands):
         return False
     o, R = S[f"farm_{side}"]
     ax = P.seg_axis(f"farm_{side}", R)
-    return math.degrees(math.acos(min(1, abs(ax[1])))) < 50
+    nrm = _wand_normale(S, P.point(S, f"palm_{side}"), props)
+    cos = abs(sum(a * b for a, b in zip(ax, nrm))) if nrm else abs(ax[1])
+    return math.degrees(math.acos(min(1, cos))) < 50
 
 
 def _norm_requests(entry, q, lo, hi):
@@ -636,13 +653,19 @@ S7_POLSTER_TYPEN = ("schraegbank", "maschinensitz", "scottbank", "hyperextension
 S7_FAKTOR = 0.75              # Kapselradius = Haut-/Weichteilhuelle; fuer die Durchdringung zaehlt 75 % (Gewebe ist nachgiebig,
                               # die Kapsel ueberschaetzt die Rumpfdicke: Rueckenpunkt auf der Polsterflaeche liegt Achse+~9 cm)
 S7_TOL_WEICH = 3.0            # cm: Polster (Sitz, Lehne, Kopfstuetze, Armpolster) gibt bis ~3 cm nach (Schaumstoff 5-8 cm Dicke)
+S8_TOL = 1.5                  # cm: Hand ohne Griff im harten Teil (Polster: wie S7 weich)
+S8_GRIFF_R, S8_GRIFF_KANTE = 5.0, 6.0
 S7_TOL_HART = 1.5             # cm: Rahmen, Stapel, Pfosten, Platten, Wand - kein Nachgeben, nur Rundung/Gelenkpunkt-Toleranz
 
 
 def _s7_volumes(tr):
+    return _s7_volumes_props(tr.props)
+
+
+def _s7_volumes_props(props):
     """(prim, weich) fuer alle ruhenden Requisit-Volumina (box/cyl): ohne gehaltene/am Koerper haengende Teile, ohne Griffstangen (r < 3)."""
     out = []
-    for pr in tr.props:
+    for pr in props:
         for q in P.expand_props([pr]):
             if q["type"] not in ("box", "cyl") or G.is_held(q) or q.get("attach"):
                 continue
@@ -706,6 +729,44 @@ def _check_s6_s7(ex, errs):
                         f"{'weiches Polster, max. ' + format(S7_TOL_WEICH, 'g') if weich else 'harter Teil, max. ' + format(S7_TOL_HART, 'g')} cm) (S7)")
 
 
+def _greifbar(pr):
+    """Griff/Stange/Holm: Zylinder r <= 5 oder stabfoermiger Quader (zwei kleinste Kanten <= 6 cm)."""
+    if pr["type"] == "cyl":
+        return pr.get("r", 0) <= S8_GRIFF_R
+    return sorted(pr["size"])[1] <= S8_GRIFF_KANTE
+
+
+def _check_s8(ex, errs):
+    """S8 Hand ohne Griff in einer Flaeche (Boden, Matte, Wand, Bank, Polster): Handsegment wrist->fingertip hoechstens
+    1,5 cm unter der Oberflaeche (Polster 3 cm wie S7), in jedem Keyframe und Uebergangs-Zwischenschritt.  Ausgenommen sind nur Griffe/Stangen
+    (_greifbar) an Haenden mit grip-Kontakt oder gehaltenem Requisit; ein 'grip'-Fixpunkt an einer Flaeche zaehlt nicht."""
+    for lbl, tr in ex.tracks():
+        sams = [(k["name"], k["params"], k["fix"]) for k in tr.kfs]
+        for t in tr.trans:
+            sams += [(f"{t['von']}->{t['nach']} ({j}/{P.N_SAMPLES})", s, tr.kf(t["von"])["fix"])
+                     for j, s in enumerate(t["samples"][1:-1], 1)]
+        vols = _s7_volumes(tr)
+        boden = any(p.get("type") in ("floor", "mat") for p in tr.props)
+        held = _held_grips(tr.props)
+        worst = {}
+        for where, params, fix in sams:
+            S = tr.model.fk(params)
+            for sd in ("l", "r"):
+                wr, ft = P.point(S, f"wrist_{sd}"), P.point(S, f"fingertip_{sd}")
+                greift = f"grip_{sd}" in held or any(str(f.get("point", "")).startswith("grip_") for f in fix)
+                for i in range(9):
+                    q = tuple(wr[m] + (ft[m] - wr[m]) * i / 8 for m in range(3))
+                    hits = [(("Boden", 0), -q[1], S8_TOL)] if boden else []
+                    hits += [((pr["type"], vi), -G.sdist(S, pr, q), S7_TOL_WEICH if weich else S8_TOL)
+                             for vi, (pr, weich) in enumerate(vols) if not (greift and _greifbar(pr))]
+                    for key, pen, tol in hits:
+                        if pen > tol and pen > worst.get((sd,) + key, (0,))[0]:
+                            worst[(sd,) + key] = (pen, where, tol)
+        for (sd, ty, vi), (pen, where, tol) in worst.items():
+            errs.append(f"[{lbl}/{where}] Hand {sd} ohne Griff steckt {pen:.1f} cm in der Flaeche ({ty}#{vi}, "
+                        f"max. {tol:g} cm) (S8)")
+
+
 def _check_pilot_opus(data, meta, ex, nm_raw, errs):
     """Opus Pilot P1-P7 (08.12.2026), Stopp-Regel: Klassen, die die Sichtpruefung fand und --check nicht meldete.
     S1 starre Stange: Griffabstand grip_l-grip_r je Spur konstant (Haende rutschen nicht auf der Stange).
@@ -766,6 +827,7 @@ def check_r5(data, meta, ex, nm, views, errs, warns, lines):
     _check_trapbar(ex, errs)
     _check_pilot_opus(data, meta, ex, nm_raw, errs)
     _check_s6_s7(ex, errs)
+    _check_s8(ex, errs)
 
     # ---- A1 Kontakte, A7 Bodenkontakt, Eindringen ---------------------------------------------------------
     for lbl, tr in ex.tracks():
@@ -827,8 +889,8 @@ def check_r5(data, meta, ex, nm, views, errs, warns, lines):
             for sd in ("l", "r"):
                 if sd == "r" and tr.model.mirror and not any(q.endswith("_r") for q in tr.model.explicit_r):
                     continue
-                hs_k = _handstuetz(S, k["fix"], sd, hands)
-                hs_t = hs_k and _handstuetz(tr.model.fk(kb["params"]), kb["fix"], sd, hands)
+                hs_k = _handstuetz(S, k["fix"], sd, hands, tr.props)
+                hs_t = hs_k and _handstuetz(tr.model.fk(kb["params"]), kb["fix"], sd, hands, tr.props)
                 for base, (lo, hi) in PHYS.items():
                     q = base if base == "neck" else f"{base}_{sd}"
                     if base == "neck" and sd == "r":
