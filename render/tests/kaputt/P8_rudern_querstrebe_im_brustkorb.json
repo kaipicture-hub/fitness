@@ -1,0 +1,269 @@
+{
+  "id": "umgekehrtes-rudern",
+  "version": 2,
+  "views": [
+    {
+      "id": "seite",
+      "cam": "side",
+      "yaw": 12,
+      "titel": "Seite"
+    },
+    {
+      "id": "ruecken",
+      "cam": "back",
+      "pitch": 18,
+      "titel": "Rücken"
+    }
+  ],
+  "props": [
+    {
+      "type": "floor",
+      "cx": 70,
+      "w": 260,
+      "d": 130
+    },
+    {
+      "type": "pullbar",
+      "x": 70.0,
+      "y": 111.0,
+      "zb": 54
+    }
+  ],
+  "keyframes": [
+    {
+      "name": "unten",
+      "pose": {
+        "hip_l": 0,
+        "knee_l": 3,
+        "ankle_l": 8,
+        "neck": 0,
+        "spine": 0,
+        "wrist_l": 0,
+        "hip_abd_l": 0,
+        "scap_elev_l": 0,
+        "root": [
+          70,
+          30
+        ],
+        "trunk": -70,
+        "shoulder_l": 65,
+        "shoulder_plane_l": 15,
+        "shoulder_rot_l": 0,
+        "elbow_l": 8,
+        "scap_pro_l": 2
+      },
+      "fix": [
+        {
+          "point": "grip_l",
+          "at": [
+            70.0,
+            111.0,
+            26.0
+          ]
+        },
+        {
+          "point": "heel_l",
+          "at": [
+            128.0,
+            0,
+            null
+          ]
+        }
+      ],
+      "free": [
+        "root",
+        "trunk",
+        "shoulder",
+        "shoulder_plane",
+        "shoulder_rot"
+      ],
+      "hold": 0.3
+    },
+    {
+      "name": "oben",
+      "pose": {
+        "hip_l": 0,
+        "knee_l": 3,
+        "ankle_l": 8,
+        "neck": 0,
+        "spine": 0,
+        "wrist_l": 0,
+        "hip_abd_l": 0,
+        "scap_elev_l": 0,
+        "trunk": -35.5,
+        "shoulder_l": -48,
+        "shoulder_plane_l": -29,
+        "shoulder_rot_l": -6,
+        "elbow_l": 130,
+        "scap_pro_l": -3
+      },
+      "fix": [
+        {
+          "point": "grip_l",
+          "at": "keep"
+        },
+        {
+          "point": "heel_l",
+          "at": "keep"
+        },
+        {
+          "point": "elbow_l",
+          "at": [
+            43.5,
+            null,
+            30.5
+          ]
+        }
+      ],
+      "free": [
+        "root",
+        "trunk",
+        "shoulder",
+        "shoulder_plane",
+        "shoulder_rot",
+        "elbow"
+      ],
+      "hold": 0.4
+    }
+  ],
+  "tempo": [
+    {
+      "dauer": 1.0,
+      "typ": "konzentrisch"
+    },
+    {
+      "dauer": 2.2,
+      "typ": "exzentrisch"
+    }
+  ],
+  "end_keyframe": "oben",
+  "phasen": {
+    "unten": {
+      "titel": "Unten",
+      "sr": "Im Schräghang unter der Stange, Körper eine Linie, Fersen am Boden, Arme fast gestreckt."
+    },
+    "oben": {
+      "titel": "Oben",
+      "sr": "Brust an der Stange, Ellbogen nach hinten unten, Schulterblätter zusammen, Körper bleibt eine Linie."
+    }
+  },
+  "cues": [
+    {
+      "phase": "unten",
+      "offset": 0,
+      "text": "Körper in einer Linie.",
+      "wdh": "erste"
+    },
+    {
+      "phase": "oben",
+      "offset": -0.4,
+      "text": "Brust zur Stange.",
+      "wdh": "erste"
+    }
+  ],
+  "pfeile": [
+    {
+      "point": "chest",
+      "von": "unten",
+      "nach": "oben",
+      "offset": [
+        0,
+        10,
+        0
+      ],
+      "views": [
+        "seite"
+      ]
+    }
+  ],
+  "fehler": [
+    {
+      "id": "huefte-haengt",
+      "titel": "Hüfte hängt durch",
+      "text": "Po anspannen, Körper bleibt eine Linie.",
+      "marker": {
+        "point": "root",
+        "r": 13,
+        "views": [
+          "seite"
+        ],
+        "kf": [
+          "oben"
+        ]
+      },
+      "keyframes": {
+        "oben": {
+          "pose": {
+            "hip_l": 26,
+            "trunk": -20,
+            "shoulder_l": -43,
+            "shoulder_plane_l": -42
+          },
+          "fix": [
+            {
+              "point": "grip_l",
+              "at": "keep"
+            },
+            {
+              "point": "heel_l",
+              "at": "keep"
+            },
+            {
+              "point": "elbow_l",
+              "at": [
+                43.5,
+                null,
+                30.5
+              ]
+            }
+          ],
+          "free": [
+            "root",
+            "trunk",
+            "shoulder",
+            "shoulder_plane",
+            "shoulder_rot",
+            "elbow"
+          ]
+        }
+      }
+    },
+    {
+      "id": "halber-weg",
+      "titel": "Nur halber Weg",
+      "text": "Zieh die Brust bis an die Stange.",
+      "marker": {
+        "point": "chest",
+        "r": 13,
+        "views": [
+          "seite"
+        ],
+        "kf": [
+          "oben"
+        ]
+      },
+      "keyframes": {
+        "oben": {
+          "pose": {
+            "trunk": -55,
+            "shoulder_l": 42,
+            "shoulder_plane_l": -7,
+            "shoulder_rot_l": -18,
+            "elbow_l": 36,
+            "scap_pro_l": 0
+          },
+          "fix": [
+            {
+              "point": "grip_l",
+              "at": "keep"
+            },
+            {
+              "point": "heel_l",
+              "at": "keep"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

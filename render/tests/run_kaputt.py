@@ -256,6 +256,23 @@ def p4_hackmaschine_verschoben(d):   # P4 hackmaschine: Schlitten 60 cm verschob
             p["pivot"] = [p["pivot"][0] + 60, p["pivot"][1]]
     return d
 
+def p8_rudern_stange_hoch(d):    # P8 umgekehrtes-rudern: feste Stange 25 cm zu hoch -> Haende greifen ins Leere (A1)
+    for p in d["props"]:
+        if p["type"] in ("cyl", "box"):
+            p["at"] = [p["at"][0], p["at"][1] + 25, p["at"][2]]
+    return d
+
+def p8_rudern_querstrebe(d):     # P8: Requisit pullbar statt freier Stange -> Querstrebe auf Stangenhoehe steckt im Brustkorb (S7)
+    bar = next(p for p in d["props"] if p["type"] == "cyl")
+    d["props"] = [d["props"][0], {"type": "pullbar", "x": bar["at"][0], "y": bar["at"][1], "zb": 54}]
+    return d
+
+def p4_hack_platte_steil(d):     # P4 hackenschmidt: Fussplatte 50 statt 20 Grad (alter Versuch) -> Fuesse ohne Auflage (A1)
+    for p in d["props"]:
+        if p["type"] == "hackmaschine":
+            p["platte"] = dict(p["platte"], tilt=50)
+    return d
+
 def p3_maschinensitz_verschoben(d):   # P3 maschinensitz: Sitz/Lehne 60 cm zu weit vorn -> Gesaess und Ruecken ohne Auflage (A1)
     for p in d["props"]:
         if p["type"] == "maschinensitz":
@@ -363,6 +380,10 @@ FAELLE = [
     ("P3_maschinensitz_verschoben", "brustpresse-maschine", p3_maschinensitz_verschoben, ["liegt nicht auf Boden/Requisit"]),
     ("P3_beinstrecker_griffe_verschoben", "beinstrecker", p3_beinstrecker_griffe_verschoben, ["Kontakt grip_l liegt nicht auf Boden/Requisit"]),
     ("P3_hebelarm_am_ellbogen", "brustpresse-maschine", p3_hebelarm_am_ellbogen, ["Hebelarm endet an 'elbow_l'"]),
+    ("P8_rudern_stange_hoch", "umgekehrtes-rudern", p8_rudern_stange_hoch, ["liegt nicht auf Boden/Requisit"]),
+    ("P8_rudern_querstrebe_im_brustkorb", "umgekehrtes-rudern", p8_rudern_querstrebe, ["(S7)"]),
+    ("P4_hackmaschine_verschoben", "hackenschmidt", p4_hackmaschine_verschoben, ["liegt nicht auf Boden/Requisit"]),
+    ("P4_hack_platte_steil", "hackenschmidt", p4_hack_platte_steil, ["liegt nicht auf Boden/Requisit", "Normwert verfehlt"]),
     ("P5_band_am_ellbogen", "band-rudern-sitzend", p5_band_am_ellbogen, ["Band haengt an 'elbow_l'"]),
     ("P5_band_matte_verschoben", "band-rudern-sitzend", p5_band_schwebt, ["liegt nicht auf Boden/Requisit"]),
     ("S1_stange_griff_rutscht_lh", palt("lh-bankdruecken"), None, ["Griffabstand an der starren Stange"]),
