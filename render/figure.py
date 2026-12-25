@@ -19,7 +19,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from svgutil import (PRIMARY, SECONDARY, CONTOUR, EQUIP, smooth_path, fmt,  # noqa: E402
-                     load_json, PROJECT)
+                     load_json, PROJECT, STRETCH, STRETCH_FAR)
 
 # --------------------------------------------------------------------------
 # Stil
@@ -1132,7 +1132,10 @@ class Renderer:
         self.style = style            # muscle | silhouette | stick
         self.ex = ex
         self.fig = ex.fig
-        self.mus = muscles or ex.data.get("muscles") or {"primary": [], "secondary": []}
+        from musclemap import zeichen_muskeln
+        # Dehnung: mitgedehnte Nebenmuskeln (muscles.json `gedehnt`) wie gedehnte Hauptmuskeln gruen schraffiert
+        self.mus = zeichen_muskeln(muscles or ex.data.get("muscles") or {"primary": [], "secondary": []})
+        self.dehnung = self.mus.get("art") == "dehnung"
         self.prefix = prefix or ("f" + "".join(c for c in ex.id if c.isalnum())[:18])
         self.prop_els = []
         for pr in ex.props:
@@ -1190,6 +1193,8 @@ class Renderer:
     # ---- Bausteine ---------------------------------------------------------
     def _colors(self, mid, far):
         if mid in self.mus.get("primary", []):
+            if self.dehnung:
+                return f"url(#{self.prefix}dehn{'f' if far else ''})", "p"
             return PRIMARY_FAR if far else PRIMARY, "p"
         if mid in self.mus.get("secondary", []):
             return SECONDARY_FAR if far else SECONDARY, "s"
@@ -1374,6 +1379,10 @@ class Renderer:
         else:
             body = floor + body
         style = f"<style>{''.join(css)}</style>" if css else ""
+        if self.dehnung and self.style != "silhouette" and self.mus.get("primary"):
+            from musclemap import dehn_pattern
+            f = dehn_pattern(f"{self.prefix}dehnf").replace(f'fill="{STRETCH}"', f'fill="{STRETCH_FAR}"')
+            style += f"<defs>{dehn_pattern(f'{self.prefix}dehn')}{f}</defs>"
         t = f"<title>{title}</title>" if title else ""
         w_attr = f'width="{size[0]}" height="{size[1]}" ' if size else ""
         return (f'<svg xmlns="http://www.w3.org/2000/svg" {w_attr}viewBox="{fmt(vx)} {fmt(vy)} {fmt(vw)} {fmt(vh)}">'

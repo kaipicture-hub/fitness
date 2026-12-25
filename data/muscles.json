@@ -7205,7 +7205,9 @@
   "art": "dehnung",
   "geaendert": true,
   "grund": "Dehnung: hintere Schulter und oberer Rücken",
-  "gedehnt": []
+  "gedehnt": [
+   "bauch-seitlich"
+  ]
  },
  "bws-streckung-rolle": {
   "primary": [
@@ -7391,10 +7393,9 @@
   "secondary": [
    "wadenbeinmuskeln"
   ],
-  "art": "dehnung",
+  "art": "kraft",
   "geaendert": true,
-  "grund": "Fußkreisen: Wadenbeinmuskeln bewegen den Fuß nach außen",
-  "gedehnt": []
+  "grund": "Fußkreisen: Wadenbeinmuskeln bewegen den Fuß nach außen"
  },
  "fuss-alphabet": {
   "primary": [
@@ -7529,10 +7530,9 @@
    "adduktoren",
    "hueftrotatoren"
   ],
-  "art": "dehnung",
+  "art": "kraft",
   "geaendert": true,
-  "grund": "Hüftaußenrotation: Hüftrotatoren arbeiten mit",
-  "gedehnt": []
+  "grund": "Hüftaußenrotation: Hüftrotatoren arbeiten mit"
  },
  "hueftkreisen": {
   "primary": [
@@ -7542,9 +7542,8 @@
    "gesaess-seite",
    "unterer-ruecken"
   ],
-  "art": "dehnung",
-  "geaendert": false,
-  "gedehnt": []
+  "art": "kraft",
+  "geaendert": false
  },
  "knie-zur-brust": {
   "primary": [
@@ -7634,10 +7633,10 @@
  },
  "inchworm": {
   "primary": [
-   "beinbeuger",
-   "schulter-vorne"
+   "beinbeuger"
   ],
   "secondary": [
+   "schulter-vorne",
    "bauch-gerade",
    "trizeps"
   ],
@@ -7720,9 +7719,7 @@
   ],
   "art": "dehnung",
   "geaendert": false,
-  "gedehnt": [
-   "saegemuskel"
-  ]
+  "gedehnt": []
  },
  "schulter-querzug": {
   "primary": [
@@ -7806,9 +7803,8 @@
   "secondary": [
    "oberer-ruecken"
   ],
-  "art": "dehnung",
-  "geaendert": false,
-  "gedehnt": []
+  "art": "kraft",
+  "geaendert": false
  },
  "armkreisen": {
   "primary": [
@@ -7817,7 +7813,7 @@
    "schulter-hinten"
   ],
   "secondary": [],
-  "art": "dehnung",
+  "art": "kraft",
   "geaendert": false
  },
  "wand-engel": {
@@ -7828,9 +7824,8 @@
   "secondary": [
    "nacken-trapez"
   ],
-  "art": "dehnung",
-  "geaendert": false,
-  "gedehnt": []
+  "art": "kraft",
+  "geaendert": false
  },
  "codman-pendel": {
   "primary": [

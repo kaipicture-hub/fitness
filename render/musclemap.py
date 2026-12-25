@@ -333,6 +333,22 @@ def _base(stroke_w):
             f'<g fill="{BODY_BASE}">{head}{d}</g>')
 
 
+def zeichen_muskeln(muscles):
+    """Zeichensicht wie web/render/src/muskeln.ts zeichenMuskeln(): bei art = dehnung zaehlen mitgedehnte Nebenmuskeln
+    (`gedehnt` aus muscles.json) wie gedehnte Hauptmuskeln (gruen schraffiert); blau bleiben nur arbeitende/stabilisierende."""
+    m = dict(muscles or {})
+    if m.get("art") != "dehnung":
+        return m
+    gd = set(m.get("gedehnt") or [])
+    sec = list(m.get("secondary", []) or [])
+    mit = [x for x in sec if x in gd]
+    if not mit:
+        return m
+    m["primary"] = list(m.get("primary", []) or []) + [x for x in mit if x not in (m.get("primary") or [])]
+    m["secondary"] = [x for x in sec if x not in mit]
+    return m
+
+
 def _fill(mid, primary, secondary, art):
     if mid in primary:
         return f"url(#{DEHN_MUSTER_ID})" if art == "dehnung" else PRIMARY
@@ -379,12 +395,13 @@ def _views_with(ids):
 def render_musclemap(muscles, compact=False, labels=False, stroke_width=None, size=None, title=None,
                      legend=False, legend_color="#374151", legend_pos="bottom", legend_size=17, short=False,
                      base_only=False):
-    """muscles: {"primary": [...], "secondary": [...]} -> SVG-String.
+    """muscles: {"primary": [...], "secondary": [...], "art": ..., "gedehnt": [...]} -> SVG-String.
 
     compact=False: Vorder- + Rueckansicht nebeneinander.
     compact=True : nur die Ansicht mit den Hauptmuskeln (bei Gleichstand beide)
                    und dickere Konturen -> fuer 64-px-Thumbnails.
     """
+    muscles = zeichen_muskeln(muscles)
     primary = set(muscles.get("primary", []) or [])
     secondary = set(muscles.get("secondary", []) or []) - primary
     art = muscles.get("art")
@@ -492,7 +509,7 @@ def muscles_for_exercise(ex_id):
         if entry:
             return {"primary": entry.get("primary") or entry.get("hauptmuskeln", []),
                     "secondary": entry.get("secondary") or entry.get("nebenmuskeln", []),
-                    "art": entry.get("art")}
+                    "art": entry.get("art"), "gedehnt": entry.get("gedehnt", [])}
     pe = os.path.join(PROJECT, "data", "exercises.json")
     if os.path.exists(pe):
         data = load_json(pe)
@@ -514,11 +531,12 @@ def main():
     ap.add_argument("--exercise")
     ap.add_argument("--compact", action="store_true")
     ap.add_argument("--art", choices=["kraft", "dehnung", "cardio", "stabilisation"])
+    ap.add_argument("--gedehnt", nargs="*", default=[], help="mitgedehnte Nebenmuskeln (nur mit --art dehnung)")
     ap.add_argument("--labels", action="store_true")
     ap.add_argument("-o", "--out")
     a = ap.parse_args()
     mus = muscles_for_exercise(a.exercise) if a.exercise else {"primary": a.primary, "secondary": a.secondary,
-                                                                 "art": a.art}
+                                                                 "art": a.art, "gedehnt": a.gedehnt}
     svg = render_musclemap(mus, compact=a.compact, labels=a.labels)
     if a.out:
         with open(a.out, "w", encoding="utf-8") as f:

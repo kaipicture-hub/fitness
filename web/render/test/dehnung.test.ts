@@ -43,6 +43,10 @@ test("Fachliche Stichproben: mitgedehnt schraffiert, arbeitend blau", () => {
     ["herabschauender-hund", "schulter-vorne", false],
     ["inchworm", "trizeps", false],
     ["hueft-cars", "gesaess-seite", false],
+    ["inchworm", "schulter-vorne", false],
+    ["froschdehnung", "gesaess", true],
+    ["thread-the-needle", "bauch-seitlich", true],
+    ["lat-dehnung-stehend", "saegemuskel", false],
   ];
   for (const [id, muskel, schraffiert] of soll) {
     const z = zeichenMuskeln(muskeln[id]!);
@@ -54,4 +58,12 @@ test("Fachliche Stichproben: mitgedehnt schraffiert, arbeitend blau", () => {
 test("Kraftübung: Zeichensicht unverändert (gedehnt wird ignoriert)", () => {
   const m: Muskeln = { primary: ["a"], secondary: ["b"], gedehnt: ["b"], art: "kraft" };
   assert.equal(zeichenMuskeln(m), m);
+});
+
+test("Aktive Mobilisation (CARs, Kreisen, Wand-Engel): Muskeln arbeiten, keine Dehnungsschraffur", () => {
+  for (const id of ["schulter-cars", "hueft-cars", "armkreisen", "hueftkreisen", "fusskreisen", "wand-engel"]) {
+    const m = muskeln[id]!;
+    assert.notEqual(m.art, "dehnung", id);
+    assert.ok(alleEintraege(muskelModell(m, {})).every((e) => !e.schraffur), id);
+  }
 });

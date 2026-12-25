@@ -53804,7 +53804,9 @@
     "schulter-hinten",
     "bauch-seitlich"
    ],
-   "gedehnt": []
+   "gedehnt": [
+    "bauch-seitlich"
+   ]
   },
   "muskel_rolle": "dehnung",
   "koerpergewicht_anteil": null,
@@ -55068,10 +55070,9 @@
     "schienbein",
     "waden"
    ],
-   "secondary": [],
-   "gedehnt": []
+   "secondary": []
   },
-  "muskel_rolle": "dehnung",
+  "muskel_rolle": "training",
   "koerpergewicht_anteil": null,
   "gewicht_eingabe": null,
   "stangengewicht_kg": null,
@@ -55910,10 +55911,9 @@
    "secondary": [
     "gesaess-seite",
     "adduktoren"
-   ],
-   "gedehnt": []
+   ]
   },
-  "muskel_rolle": "dehnung",
+  "muskel_rolle": "training",
   "koerpergewicht_anteil": null,
   "gewicht_eingabe": null,
   "stangengewicht_kg": null,
@@ -55993,10 +55993,9 @@
    "secondary": [
     "gesaess-seite",
     "unterer-ruecken"
-   ],
-   "gedehnt": []
+   ]
   },
-  "muskel_rolle": "dehnung",
+  "muskel_rolle": "training",
   "koerpergewicht_anteil": null,
   "gewicht_eingabe": null,
   "stangengewicht_kg": null,
@@ -56692,10 +56691,10 @@
   "aufsatz": null,
   "muscles_hint": {
    "primary": [
-    "beinbeuger",
-    "schulter-vorne"
+    "beinbeuger"
    ],
    "secondary": [
+    "schulter-vorne",
     "bauch-gerade",
     "trizeps"
    ],
@@ -57258,9 +57257,7 @@
    "secondary": [
     "saegemuskel"
    ],
-   "gedehnt": [
-    "saegemuskel"
-   ]
+   "gedehnt": []
   },
   "muskel_rolle": "dehnung",
   "koerpergewicht_anteil": null,
@@ -57799,10 +57796,9 @@
    ],
    "secondary": [
     "oberer-ruecken"
-   ],
-   "gedehnt": []
+   ]
   },
-  "muskel_rolle": "dehnung",
+  "muskel_rolle": "training",
   "koerpergewicht_anteil": null,
   "gewicht_eingabe": null,
   "stangengewicht_kg": null,
@@ -57877,7 +57873,7 @@
    ],
    "secondary": []
   },
-  "muskel_rolle": "dehnung",
+  "muskel_rolle": "training",
   "koerpergewicht_anteil": null,
   "gewicht_eingabe": null,
   "stangengewicht_kg": null,
@@ -57949,10 +57945,9 @@
    ],
    "secondary": [
     "nacken-trapez"
-   ],
-   "gedehnt": []
+   ]
   },
-  "muskel_rolle": "dehnung",
+  "muskel_rolle": "training",
   "koerpergewicht_anteil": null,
   "gewicht_eingabe": null,
   "stangengewicht_kg": null,
