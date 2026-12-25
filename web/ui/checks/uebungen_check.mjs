@@ -305,8 +305,8 @@ async function layoutTests() {
     await detail(p, "liegestuetz");
     ok(`Detail${zoom ? " bei 200 % Schrift" : ""}: kein Überlauf`, !(await ueberlauf(p)));
     if (!zoom) {
-      const kl = await p.evaluate(() => [...document.querySelectorAll("main .btn, main a.zurueck, main .chip, main summary")].filter((e) => e.offsetParent).map((e) => { const r = e.getBoundingClientRect(); return [e.textContent.trim().slice(0, 20), r.height]; }).filter(([, h]) => h < 40));
-      ok("Detail: Bedienelemente ≥ 40 px hoch (Tippfläche ≥ 44 px)", kl.length === 0, JSON.stringify(kl));
+      const kl = await p.evaluate(() => [...document.querySelectorAll("main .btn, main a.zurueck, main .chip, main summary")].filter((e) => e.offsetParent).map((e) => { const r = e.getBoundingClientRect(); return [e.textContent.trim().slice(0, 20), r.height]; }).filter(([, h]) => h < 44));
+      ok("Detail: Bedienelemente ≥ 44 px hoch", kl.length === 0, JSON.stringify(kl));
     }
     await p.ctx.close();
   }

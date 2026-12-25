@@ -35,7 +35,7 @@ const store = (p, fn, arg) => p.evaluate(`(${fn})(window.__fit.store, ${JSON.str
 const plaene = (p) => store(p, (s) => s.alle("plaene", { sichtbar: true }).map((x) => ({ id: x.id, name: x.name, aktiv: x.aktiv, quelle: x.quelle })));
 const einh = (p, pid) => store(p, (s, pid) => s.nachPosition("plan_einheiten", (z) => z.plan_id === pid, { sichtbar: true }).map((x) => ({ id: x.id, name: x.name })), pid);
 const eintr = (p, eid) => store(p, (s, eid) => s.nachPosition("plan_eintraege", (z) => z.einheit_id === eid, { sichtbar: true }).map((x) => ({ id: x.id, u: x.uebung_id, n: x.saetze.length, block: x.block ?? null, saetze: x.saetze })), eid);
-const klein = (p, sel) => p.evaluate((sel) => [...document.querySelectorAll(sel)].filter((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && (r.width < 40 || r.height < 40); }).map((e) => (e.className || e.tagName) + ":" + Math.round(e.getBoundingClientRect().width) + "x" + Math.round(e.getBoundingClientRect().height)), sel);
+const klein = (p, sel) => p.evaluate((sel) => [...document.querySelectorAll(sel)].filter((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && (r.width < 44 || r.height < 44); }).map((e) => (e.className || e.tagName) + ":" + Math.round(e.getBoundingClientRect().width) + "x" + Math.round(e.getBoundingClientRect().height)), sel);
 
 async function main() {
   let p = await seite();
@@ -241,7 +241,7 @@ async function main() {
   await p.waitForFunction(() => location.hash === "#/plaene"); await p.waitForTimeout(300);
   ok("Plan löschen (Rückfrage) entfernt ihn aus der Liste", (await plaene(p)).length === 1);
   const k1 = await klein(p, ".seite-plaene button, .seite-plaene a.btn, .seite-plaene .icon-knopf");
-  ok("Touch-Ziele der Pläne-Seite ≥ 40 px", k1.length === 0, k1.slice(0, 4).join(" "));
+  ok("Touch-Ziele der Pläne-Seite ≥ 44 px", k1.length === 0, k1.slice(0, 4).join(" "));
   allFehler.push(...p.fehler); await p.close();
 
   // ---------- Dunkel + 200 % Schrift: alle Plan-Seiten
@@ -262,7 +262,7 @@ async function main() {
     await gehe(p, `#/plaene/${pid2}/${e0.id}`); await p.waitForTimeout(300);
     await shot(p, `34_einheit_${name}`); ok(`Einheit (${name}): kein Seitenüberlauf`, !(await ueberlauf(p)));
     const kl = await klein(p, ".seite-plaene button, .seite-plaene a.btn, .seite-plaene .icon-knopf, .seite-plaene .ziel-knopf");
-    ok(`Einheit (${name}): Touch-Ziele ≥ 40 px`, kl.length === 0, kl.slice(0, 4).join(" "));
+    ok(`Einheit (${name}): Touch-Ziele ≥ 44 px`, kl.length === 0, kl.slice(0, 4).join(" "));
     await p.locator('[data-aktion="uebung-hinzu"]').click(); await p.waitForSelector("dialog[open] .picker-zeile"); await shot(p, `35_picker_${name}`);
     ok(`Picker (${name}): kein Überlauf im Sheet`, await p.evaluate(() => { const d = document.querySelector("dialog[open]"); return d.scrollWidth <= d.clientWidth + 1; }));
     await p.keyboard.press("Escape");

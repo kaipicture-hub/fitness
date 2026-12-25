@@ -2,6 +2,7 @@
 import sys, os, copy, json, math
 sys.path.insert(0, os.path.dirname(__file__))
 from lib import *
+from p6_flachbank_kopfende import fussende
 
 d = json.load(open(os.path.join(ROOT, "data", "poses", "kh-bankdruecken.json")))
 d["id"] = "kh-schraegbankdruecken"
@@ -18,6 +19,7 @@ SB = {"type": "schraegbank", "winkel": 30, "pivot": list(PIV), "w": 30, "lehne_l
 d["props"] = [{"type": "floor", "cx": 0, "w": 230, "d": 140}, SB,
               {"type": "dumbbell", "attach": "grip_l", "axis": [0, 0, 1]},
               {"type": "dumbbell", "attach": "grip_r", "axis": [0, 0, 1]}]
+fussende(d)  # Quelle kh-bankdruecken zeigt Kopfende (p6); Schraegbank bleibt Fussende
 d["views"][1]["pitch"] = 58
 oben, unten = d["keyframes"]
 def contacts(kf_fix, line):

@@ -383,8 +383,8 @@ async function main() {
     await q.evaluate(() => { const s = window.__fit.store; s.einfuegen("orte", { name: "Zuhause", art: "zuhause", equipment: [], standard_abgewaehlt: [], ist_standard: true }); s.einfuegen("fasten_plaene", { typ: "adf", gueltig_ab: "2026-01-01", adf: { start_datum: "2026-12-01", rhythmus: 2 }, gate: { version: 2, geprueft_am: "2026-12-01", ergebnis: "frei", naechste_pruefung: "2027-12-01" } }); });
     await neuLaden(q);
     ok(`${tag}: kein Seitenüberlauf`, !(await ueberlauf(q)));
-    const klein = await q.evaluate(() => [...document.querySelectorAll("main.inhalt button, main.inhalt .btn, main.inhalt [role=radio], main.inhalt [role=switch], main.inhalt input:not(.einst-datei)")].filter((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && (r.height < 40 || r.width < 40) && !e.closest("[hidden]"); }).map((e) => e.className + ":" + Math.round(e.getBoundingClientRect().width) + "x" + Math.round(e.getBoundingClientRect().height)));
-    ok(`${tag}: Touchflächen ≥ 40 px`, klein.length === 0, klein.slice(0, 4).join(", "));
+    const klein = await q.evaluate(() => [...document.querySelectorAll("main.inhalt button, main.inhalt .btn, main.inhalt [role=radio], main.inhalt [role=switch], main.inhalt input:not(.einst-datei)")].filter((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && (r.height < 44 || r.width < 44) && !e.closest("[hidden]"); }).map((e) => e.className + ":" + Math.round(e.getBoundingClientRect().width) + "x" + Math.round(e.getBoundingClientRect().height)));
+    ok(`${tag}: Touchflächen ≥ 44 px`, klein.length === 0, klein.slice(0, 4).join(", "));
     await shot(q, `19_einstellungen_${tag}_oben`);
     await q.locator('[data-bereich="einst-fasten"]').scrollIntoViewIfNeeded();
     await shot(q, `20_einstellungen_${tag}_fasten`);

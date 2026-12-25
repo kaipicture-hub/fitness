@@ -14,8 +14,8 @@ export function appStore(): Store {
   return _store;
 }
 /** Öffnet den Store mit dauerhaftem Speicher (WP10c: Wiederherstellung nach App-Kill). Vor jeder Nutzung von `appStore()` aufrufen. */
-export async function oeffneAppStore(adapter: PersistenceAdapter): Promise<Store> {
-  _store = await Store.oeffne({ geraetId: "web-ui", adapter, beiPersistenzFehler: () => setzeSpeicherStatus("fehler") });
+export async function oeffneAppStore(adapter: PersistenceAdapter, geraetId = "web-ui"): Promise<Store> {
+  _store = await Store.oeffne({ geraetId, adapter, beiPersistenzFehler: () => setzeSpeicherStatus("fehler") });
   ueberwacheSpeicher(_store);
   return _store;
 }

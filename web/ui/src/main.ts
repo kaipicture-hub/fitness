@@ -3,6 +3,7 @@ import { themeInit } from "./lib/theme.ts";
 import { appStore, oeffneAppStore } from "./lib/app.ts";
 import { createWebSpeicher } from "./lib/speicher.ts";
 import { detectPlatform } from "@fitness/platform";
+import { oeffneHuellenStore, verbindeHuelle } from "./lib/huelle.ts";
 import { einrichtungFertig } from "./pages/profil/einstellungen.ts";
 import { installiereTestSync } from "./lib/sync.ts";
 import { setzeSpeicherStatus } from "./lib/speicherstatus.ts";
@@ -14,8 +15,11 @@ import { t } from "./lib/texte.ts";
 themeInit();
 
 async function start(): Promise<void> {
-  // Web/Add-on: Store dauerhaft in localStorage (Training übersteht Neuladen). Die Android-Hülle liefert in WP11 SQLite.
-  if (detectPlatform().name !== "android") {
+  // Web/Add-on: Store dauerhaft in localStorage (Training übersteht Neuladen). Android-Hülle: SQLite über die Brücke (lib/huelle.ts).
+  const huelle = detectPlatform().huelle;
+  if (huelle) {
+    await oeffneHuellenStore(huelle);
+  } else {
     try {
       await oeffneAppStore(createWebSpeicher());
     } catch {
@@ -27,6 +31,7 @@ async function start(): Promise<void> {
   if ((location.hash === "" || location.hash === "#" || location.hash === "#/") && !einrichtungFertig()) history.replaceState(null, "", "#/start");
   const app = document.getElementById("app");
   if (app) baueShell(app);
+  if (huelle) verbindeHuelle(huelle);
   // A6.2 / FACHGRUNDLAGEN §5: Fasten-Verlaufsprüfung nach jedem Gewichtseintrag, Profil-/Beschwerdeänderung und Sync-Eingang (nicht nur beim Öffnen der Einstellungen)
   starteFastenWaechter(appStore(), () => toast({ text: t("einst.fasten.pausiertAuto") }));
 

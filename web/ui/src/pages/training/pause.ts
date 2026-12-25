@@ -34,7 +34,10 @@ function schreibe(): void {
   } catch { /* Speicher gesperrt: Timer läuft nur im Arbeitsspeicher */ }
 }
 const melde = (): void => hoerer.forEach((f) => f());
-const info = (z: PauseZustand): PausenInfo => ({ dauerS: z.dauerS, endeMs: z.endeMs, ...(z.uebung ? { uebung: z.uebung } : {}), ...(z.naechster ? { naechster: z.naechster } : {}) });
+const info = (z: PauseZustand): PausenInfo => ({
+  dauerS: z.dauerS, endeMs: z.endeMs, ...(z.uebung ? { uebung: z.uebung } : {}), ...(z.naechster ? { naechster: z.naechster } : {}),
+  signal: { ton: einstellung<boolean>("ton"), vibration: einstellung<boolean>("vibration") }, sperrbildschirmDetails: einstellung<boolean>("sperrbildschirm_details"),
+});
 
 export const pauseZustand = (): PauseZustand | null => zustand;
 export const restS = (z: PauseZustand | null = zustand): number => (z ? Math.max(0, Math.ceil((z.endeMs - Date.now()) / 1000)) : 0);
@@ -48,6 +51,8 @@ function ticke(): void {
   if (Date.now() >= zustand.endeMs && !zustand.signalisiert) {
     zustand.signalisiert = true;
     schreibe();
+    // Android: lag die App im Hintergrund, hat die Hülle das Ende schon gemeldet – nicht nachträglich erneut signalisieren.
+    if (detectPlatform().name === "android" && Date.now() - zustand.endeMs > 3000) { melde(); return; }
     timerAdapter().signal({ ton: einstellung<boolean>("ton"), vibration: einstellung<boolean>("vibration") });
     const text = zustand.naechster ? t("training.pauseVorbeiNaechster", { satz: zustand.naechster }) : t("training.pauseVorbei");
     sage(text);
@@ -93,3 +98,14 @@ export function stelleWiederHer(): void {
   laufen();
 }
 stelleWiederHer();
+
+// Android: Aktionen der Timer-Benachrichtigung (±15 s, „Weiter“) in die Oberfläche übernehmen.
+const huelle = detectPlatform().huelle;
+huelle?.beiEreignis("timer.geaendert", ({ endeMs }) => {
+  if (!zustand) return;
+  zustand = { ...zustand, endeMs, dauerS: Math.max(zustand.dauerS, Math.ceil((endeMs - Date.now()) / 1000)), signalisiert: false };
+  schreibe();
+  laufen();
+  melde();
+});
+huelle?.beiEreignis("timer.aktion", ({ aktion }) => { if (aktion === "weiter") beendePause(); });

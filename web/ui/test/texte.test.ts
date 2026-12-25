@@ -19,7 +19,10 @@ test("alle Schlüssel in texte.de.json werden verwendet (keine toten Texte)", ()
     if (quelle.includes(`"${k}"`) || quelle.includes(`'${k}'`)) return false;
     // dynamische Schlüssel (`seite.${tab}.leer`, `banner.${art}`): Präfix + Suffix prüfen
     const teile = k.split(".");
-    return !teile.some((_, i) => quelle.includes("`" + teile.slice(0, i).join(".") + ".${"));
+    if (teile.some((_, i) => quelle.includes("`" + teile.slice(0, i).join(".") + ".${"))) return false;
+    // Zähl-Schlüssel (`einst.fasten.wd${i}` → wd1…wd7): Stamm ohne Ziffern + `${`
+    const stamm = k.replace(/\d+$/, "");
+    return !(stamm !== k && quelle.includes("`" + stamm + "${"));
   });
   assert.deepEqual(ungenutzt, []);
 });

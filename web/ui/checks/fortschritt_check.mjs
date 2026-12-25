@@ -43,7 +43,7 @@ const ueberlauf = (p) => p.evaluate(() => { const m = document.querySelector("ma
 const breiter = (p) => p.evaluate(() => { const m = document.querySelector("main.inhalt"); const w = m.getBoundingClientRect().right + 1; return [...m.querySelectorAll("*")].filter((e) => e.getBoundingClientRect().right > w && e.getBoundingClientRect().width > 0).slice(0, 4).map((e) => `${e.tagName}.${(e.getAttribute("class") ?? "").toString().slice(0, 30)} r=${Math.round(e.getBoundingClientRect().right)} w=${Math.round(e.getBoundingClientRect().width)}`); });
 const shot = async (p, n) => { await p.waitForFunction(() => document.querySelectorAll(".toast").length === 0, null, { timeout: 8000 }).catch(() => {}); return p.screenshot({ path: join(shots, `${n}.png`) }); };
 const T = (p) => p.evaluate(() => document.querySelector("main.inhalt").innerText);
-const kleineZiele = (p) => p.evaluate(() => [...document.querySelectorAll("main.inhalt button, main.inhalt a, main.inhalt select, main.inhalt input, main.inhalt summary")].filter((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && (r.height < 40 || r.width < 40) && getComputedStyle(e).display !== "inline"; }).map((e) => `${e.tagName}.${e.className}:${Math.round(e.getBoundingClientRect().width)}x${Math.round(e.getBoundingClientRect().height)}`));
+const kleineZiele = (p) => p.evaluate(() => [...document.querySelectorAll("main.inhalt button, main.inhalt a, main.inhalt select, main.inhalt input, main.inhalt summary")].filter((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && (r.height < 44 || r.width < 44) && getComputedStyle(e).display !== "inline"; }).map((e) => `${e.tagName}.${e.className}:${Math.round(e.getBoundingClientRect().width)}x${Math.round(e.getBoundingClientRect().height)}`));
 const svgKontrast = (p) => p.evaluate(() => {
   const parse = (c) => { const m = c.match(/rgba?\(([^)]+)\)/); if (!m) return null; const [r, g, b, a = 1] = m[1].split(/[ ,/]+/).filter(Boolean).map(Number); return { r, g, b, a }; };
   const lum = ({ r, g, b }) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
@@ -173,7 +173,7 @@ async function main() {
   // Vorherige volle Woche: bekannte Satzzahlen (3 Trainings × 3 Arbeitssätze je Übung)
   await p.click('[data-aktion="woche-zurueck"]'); await p.waitForTimeout(200);
   const muskelText = await p.locator('[data-liste="muskeln"]').innerText();
-  const zeile = (id) => p.locator(`[data-muskel="${id}"]`).innerText();
+  const zeile = (id) => p.locator(`[data-liste="muskeln"] [data-muskel="${id}"]`).innerText();
   const brust = await zeile("brust");
   ok("Muskelvolumen Vorwoche: Brust 9 Sätze (3 × 3 Bankdrücken, Haupt)", /\b9 Sätze/.test(brust) && /Haupt/.test(brust), brust.replace(/\n/g, " "));
   const trizeps = await zeile("trizeps");
@@ -293,7 +293,7 @@ async function main() {
   for (const b of ["Übersicht", "Kraft", "Körper", "Kalender"]) { await bereich(p, b); ok(`Layout ${b}: kein Überlauf`, !(await ueberlauf(p))); }
   const klein = [];
   for (const b of ["Übersicht", "Kraft", "Körper", "Kalender"]) { await bereich(p, b); klein.push(...(await kleineZiele(p))); }
-  ok("Touch-Ziele ≥ 40 px (alle Bereiche)", klein.length === 0, klein.slice(0, 6).join("; "));
+  ok("Touch-Ziele ≥ 44 px (alle Bereiche)", klein.length === 0, klein.slice(0, 6).join("; "));
   const kont = [];
   for (const b of ["Übersicht", "Kraft", "Körper", "Kalender"]) { await bereich(p, b); const r = await svgKontrast(p); kont.push(...r.probleme); }
   ok("SVG-Kontrast (Text ≥ 4,5, Grafik ≥ 3) hell", kont.length === 0, kont.slice(0, 5).join("; "));

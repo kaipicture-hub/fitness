@@ -2,6 +2,7 @@
 import sys, os, copy, json, math
 sys.path.insert(0, os.path.dirname(__file__))
 from lib import *
+from p6_flachbank_kopfende import kopfende
 
 d = json.load(open(os.path.join(ROOT, "data", "poses", "kh-bankdruecken.json")))
 d["id"] = "lh-bankdruecken"
@@ -75,5 +76,6 @@ d["anpassungen"].append({"id": "schraeg-30", "titel": "Schrägbank ca. 30°",
     "marke": {"point": "head_back", "kf": "unten", "views": ["seite"]},
     "props": [d["props"][0], SB, rack2, BAR],
     "keyframes": {"oben": inc_oben, "unten": inc_unten}})
+kopfende(d)  # Flachbank: Ansicht 2 vom Kopfende (p6), unabhaengig vom Stand der Quelle
 write(d)
 check("lh-bankdruecken")

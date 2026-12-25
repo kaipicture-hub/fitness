@@ -47,8 +47,12 @@ export function startRouter(o: RouterOptionen): () => void {
       sage(t("a11y.seiteGeladen", { titel: t(treffer.route.titel) }));
     };
     const vt = (document as Document & { startViewTransition?: (cb: () => void) => unknown }).startViewTransition;
-    if (typeof vt === "function" && !bewegungReduziert() && aktuell !== "") vt.call(document, ersetzen);
-    else ersetzen();
+    if (typeof vt === "function" && !bewegungReduziert() && aktuell !== "") {
+      // Schneller Doppelwechsel überspringt die laufende Transition: deren Promises lehnen mit AbortError ab (der DOM-Wechsel
+      // läuft trotzdem). Abfangen, sonst „Uncaught (in promise)“ in der Konsole.
+      const tr = vt.call(document, ersetzen) as { ready?: Promise<unknown>; finished?: Promise<unknown>; updateCallbackDone?: Promise<unknown> } | undefined;
+      for (const pr of [tr?.ready, tr?.finished, tr?.updateCallbackDone]) pr?.catch(() => undefined);
+    } else ersetzen();
   };
 
   window.addEventListener("hashchange", zeigen);

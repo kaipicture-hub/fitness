@@ -27,3 +27,9 @@
 .einst-tag.eigen .einst-tag-nr::after { content: "*"; }
 .einst-tag-nr { font-weight: 600; }
 .einst-tag-typ { font-size: var(--font-caption-size); line-height: 1; }
+
+/* Android-Hülle: Zugang zu Home Assistant (haZugang.ts) */
+.einst-ha { display: grid; gap: 12px; justify-items: start; }
+.einst-ha > div, .einst-ha > details { display: grid; gap: 8px; justify-self: stretch; }
+.einst-ha summary { min-height: 44px; display: list-item; align-content: center; }
+.einst-ha .feld-text { width: 100%; }

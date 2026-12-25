@@ -204,8 +204,8 @@ async function main() {
     await p.click('[data-aktion="satz-fertig"]'); await p.waitForTimeout(300);
     await shot(p, `22_pause_${name}`);
     ok(`Training+Pause (${name}): kein Seitenüberlauf, Fuß sichtbar`, !(await ueberlauf(p)) && (await p.locator('[data-aktion="satz-fertig"]').isVisible()));
-    const klein = await p.evaluate(() => [...document.querySelectorAll(".seite-training button, .seite-training a")].filter((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && (r.width < 40 || r.height < 40) && !e.classList.contains("tr-seg"); }).map((e) => e.className + ":" + Math.round(e.getBoundingClientRect().width) + "x" + Math.round(e.getBoundingClientRect().height)));
-    ok(`Training (${name}): Touch-Ziele ≥ 40 px`, klein.length === 0, klein.slice(0, 4).join(" "));
+    const klein = await p.evaluate(() => [...document.querySelectorAll(".seite-training button, .seite-training a")].filter((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && (r.width < 44 || r.height < 44) && !e.classList.contains("tr-seg"); }).map((e) => e.className + ":" + Math.round(e.getBoundingClientRect().width) + "x" + Math.round(e.getBoundingClientRect().height)));
+    ok(`Training (${name}): Touch-Ziele ≥ 44 px`, klein.length === 0, klein.slice(0, 4).join(" "));
     if (name === "reduziert") {
       await p.goto(`${BASE}#/heute`); await warteHeute(p);
       ok("Reduzierte Bewegung: keine laufende Animation auf Heute", (await p.locator(".heute-clip .clip-karte .clip-koerper").first().isVisible().catch(() => false)) === false);
