@@ -22,13 +22,12 @@ class AppConfigTest {
     }
 }
 
-class BridgeTest {
-    @Test fun pingAntwortetMitId() =
-        assertEquals("""{"id":7,"result":"android 1.2.3"}""", Bridge.verarbeite("""{"id":7,"method":"ping","params":{}}""", "1.2.3"))
+class AppConfigWeiteresTest {
+    @Test fun webViewHauptversion() {
+        assertEquals(120, AppConfig.webViewHauptversion("120.0.6099.43"))
+        assertEquals(null, AppConfig.webViewHauptversion(null))
+        assertEquals(null, AppConfig.webViewHauptversion("abc"))
+    }
 
-    @Test fun unbekannteMethodeIstFehler() =
-        assertEquals("""{"id":3,"error":"unbekannte Methode"}""", Bridge.verarbeite("""{"id":3,"method":"rm","params":{}}""", "x"))
-
-    @Test fun muellWirdAbgelehnt() =
-        assertEquals("""{"id":0,"error":"ungueltige Anfrage"}""", Bridge.verarbeite(null, "x"))
+    @Test fun rueckleitungPasstZumManifest() = assertEquals("fitapp://auth-callback", AppConfig.REDIRECT_URI)
 }

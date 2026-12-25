@@ -1,3 +1,5 @@
 <resources>
     <color name="ic_launcher_background">#1F2937</color>
+    <!-- Fensterhintergrund vor dem ersten Frame und hinter den Systemleisten; die Oberfläche setzt per Brücke den echten Wert. -->
+    <color name="fitness_hintergrund">#FFFFFF</color>
 </resources>

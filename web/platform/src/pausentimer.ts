@@ -16,6 +16,10 @@ export interface PausenInfo {
   uebung?: string;
   /** Nächster Satz („Satz 3 · 60 kg × 8“), für Benachrichtigung und Ansage. */
   naechster?: string;
+  /** Android: Endsignal, wenn die App nicht vorne ist (Standard: Ton und Vibration an). */
+  signal?: Endsignal;
+  /** Android: false = Übungsname nicht auf dem Sperrbildschirm (Einstellung `sperrbildschirm_details`). Standard false. */
+  sperrbildschirmDetails?: boolean;
 }
 
 export interface Endsignal {

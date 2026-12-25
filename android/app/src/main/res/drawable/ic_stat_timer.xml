@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Einfarbiges Symbol für die Statusleiste (Stoppuhr). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M9,1h6v2H9z M12,5a8,8 0,1 0,0 16a8,8 0,0 0,0 -16z M13,9v5h-2V9z" />
+</vector>

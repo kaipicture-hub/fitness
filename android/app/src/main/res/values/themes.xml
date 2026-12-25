@@ -1,4 +1,10 @@
 <resources>
-    <!-- Platzhalter-Theme; Tokens/Hell-Dunkel kommen mit WP8/WP11. -->
-    <style name="Theme.Fitness" parent="android:Theme.Material.Light.NoActionBar" />
+    <!-- Hell/Dunkel folgt dem System; die Oberfläche (data-theme) kann per Brücke „huelle.thema“ Leisten und Hintergrund nachziehen. -->
+    <style name="Theme.Fitness" parent="android:Theme.DeviceDefault.DayNight">
+        <item name="android:windowActionBar">false</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowBackground">@color/fitness_hintergrund</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
 </resources>

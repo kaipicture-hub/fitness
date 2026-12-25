@@ -1,3 +1,20 @@
 <resources>
     <string name="app_name">Fitness</string>
+    <string name="kanal_pause_name">Pausentimer</string>
+    <string name="kanal_pause_beschreibung">Laufende Pause zwischen Sätzen</string>
+    <string name="kanal_ende_name">Pause vorbei</string>
+    <string name="kanal_ende_beschreibung">Hinweis, wenn die Pause zu Ende ist</string>
+    <string name="timer_titel">Pause</string>
+    <string name="timer_titel_privat">Pause läuft</string>
+    <string name="timer_ende_titel">Pause vorbei</string>
+    <string name="timer_aktion_plus">+15 s</string>
+    <string name="timer_aktion_minus">−15 s</string>
+    <string name="timer_aktion_fertig">Weiter</string>
+    <string name="sperre_titel">App entsperren</string>
+    <string name="sperre_untertitel">Gesundheitsdaten sind geschützt</string>
+    <string name="sperre_abbrechen">Abbrechen</string>
+    <string name="sperre_knopf">Entsperren</string>
+    <string name="sperre_beenden">Beenden</string>
+    <string name="webview_zu_alt">Bitte „Android System WebView“ aktualisieren (Version 120 oder neuer).</string>
+    <string name="webview_abgestuerzt">Die Anzeige wurde neu gestartet.</string>
 </resources>

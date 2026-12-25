@@ -1,0 +1,14 @@
+{
+  "$comment": "Vertrag der JSON-RPC-Brücke Kotlin <-> TypeScript (android/app .../kern/Rpc.kt, web/platform/src/android.ts). Beide Seiten lesen diese Datei in ihren Tests. Hüllenversion im Test: 1.2.3.",
+  "huellenVersion": "1.2.3",
+  "faelle": [
+    { "name": "ping", "anfrage": "{\"id\":7,\"method\":\"ping\",\"params\":{}}", "antwort": "{\"id\":7,\"result\":\"android 1.2.3\"}" },
+    { "name": "ping ohne params", "anfrage": "{\"id\":8,\"method\":\"ping\"}", "antwort": "{\"id\":8,\"result\":\"android 1.2.3\"}" },
+    { "name": "unbekannte Methode", "anfrage": "{\"id\":3,\"method\":\"rm\",\"params\":{}}", "antwort": "{\"id\":3,\"error\":\"unbekannte Methode\"}" },
+    { "name": "Methodenname mit Sonderzeichen", "anfrage": "{\"id\":4,\"method\":\"ping; drop\",\"params\":{}}", "antwort": "{\"id\":0,\"error\":\"ungültige Anfrage\"}" },
+    { "name": "id fehlt", "anfrage": "{\"method\":\"ping\"}", "antwort": "{\"id\":0,\"error\":\"ungültige Anfrage\"}" },
+    { "name": "id als Text", "anfrage": "{\"id\":\"7\",\"method\":\"ping\"}", "antwort": "{\"id\":0,\"error\":\"ungültige Anfrage\"}" },
+    { "name": "params kein Objekt", "anfrage": "{\"id\":9,\"method\":\"ping\",\"params\":[1]}", "antwort": "{\"id\":0,\"error\":\"ungültige Anfrage\"}" },
+    { "name": "kein JSON", "anfrage": "ping", "antwort": "{\"id\":0,\"error\":\"ungültige Anfrage\"}" }
+  ]
+}
