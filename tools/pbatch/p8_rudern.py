@@ -35,7 +35,7 @@ d = {"id": "umgekehrtes-rudern", "version": 2,
      "pfeile": [{"point": "chest", "von": "unten", "nach": "oben", "offset": [0, 10, 0], "views": ["seite"]}],
      "fehler": [
         {"id": "huefte-haengt", "titel": "Hüfte hängt durch", "text": "Po anspannen, Körper bleibt eine Linie.",
-         "marker": {"point": "root", "r": 13, "views": ["seite"], "kf": ["oben"]},
+         "marker": {"point": "root", "r": 10, "views": ["seite"], "kf": ["oben"]},
          "keyframes": {"oben": {"pose": {"hip_l": 26, "trunk": -20, "shoulder_l": -43, "shoulder_plane_l": -42}, "fix": KEEP + [ELB],
                                 "free": ["root", "trunk", "shoulder", "shoulder_plane", "shoulder_rot", "elbow"]}}},
         {"id": "halber-weg", "titel": "Nur halber Weg", "text": "Zieh die Brust bis an die Stange.",

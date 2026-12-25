@@ -6814,13 +6814,14 @@
     },
     {
      "kf": "umkehr",
-     "messung": "dx",
-     "text": "Ellbogen hinter der Schulterlinie",
-     "min": -14,
+     "messung": "abstand_linie",
+     "text": "Ellbogen hinter der Rumpflinie (cm, Seitenebene)",
+     "min": -30,
      "max": -3,
      "punkt": "elbow_l",
-     "bezug": "shoulder_l",
-     "kommentar": "Vollständiger Zug."
+     "a": "root",
+     "b": "shoulder_l",
+     "kommentar": "Vollständiger Zug. | Opus-Gate 5 2026-12-25: Messfehler dx (Welt-x) -> abstand_linie zur Rumpflinie root–shoulder_l (negativ = hinter/unter dem Rumpf, Rückenlage Kopf bei −x). Welt-dx hing an der Körperneigung und erzwang Stange 111 cm / Rumpf oben 56°."
     },
     {
      "kf": "umkehr",
@@ -6973,7 +6974,8 @@
     "requisiten": [
      {
       "typ": "rack",
-      "zweck": "Multipresse/Rack: feste Stange auf Hüft-/Bauchhöhe (y 85-105), hält grips; Stange 'bar' zwischen grip_r und grip_l"
+      "zweck": "Multipresse/Rack: feste Stange auf Hüft-/Bauchhöhe (y 85-105), hält grips; Stange 'bar' zwischen grip_r und grip_l",
+      "opus_gate_5": "2026-12-25 Stange (Eichpose): y 111 angenommen, Bereich fuer die Stange 85-112. Bei Fersen am Boden, Start-Rumpf > 30° (sonst Liegeuebungs-Pitchregel) und Brust an der Stange oben ergibt sich die Stangenhoehe aus der Koerpergeometrie; BY 103 bei gleicher Ferse: Brust 13 cm ueber der Stange. Stange aus Primitiven (cyl + 2 Pfosten), nicht 'pullbar' (Querstrebe S7). Unten zeigen die Arme zwangslaeufig fusswaerts (Fersen = Drehpunkt; Sehne Brust unten -> Brust oben steht senkrecht auf dem Koerper), kein Mangel."
      },
      {
       "typ": "box (Tisch)",
@@ -6997,7 +6999,7 @@
     ],
     "ease": null
    },
-   "_status": "vorläufig – Eichung an erster Pose (Opus 2026-12-07)"
+   "_status": "freigegeben Opus 2026-12-25 (Opus-Gate 5, geeicht an umgekehrtes-rudern, Gerät Stange; tisch-rudern und trx-rudern brauchen je eine eigene Eichpose (Gerät))"
   },
   "tuerrahmen-rudern": {
    "pruefungen": [
@@ -14188,7 +14190,8 @@
       "fussplatte": "geneigt 15-25° (tilt ~20)",
       "w_z": "Plattform mind. 60",
       "zweck": "Rücken/Schultern am Schlitten (A1: upper_back/pelvis_back auf Polster), Füße auf der Plattform (heel/ball)",
-      "opus_gate_4": "2026-12-25 Rig statt Norm: Lehne 60-70° und Platte 25-50° (P4-Versuch tilt 50) erzwingen Hüfte 17, Knie 66, Sprunggelenk 35 (Anschlag). FK-Lehrbuchpose (trunk -45, Oberschenkel +5° über waagerecht, Knie 100, Platte 20) erfüllt alle Normen: Hüfte 50, Sprunggelenk 25. Fußplatte so weit vorn, dass pelvis_back unten ~49 cm hinter und ~39 cm über der Ferse liegt (P4-Versuch: Ferse ~26 cm zu weit hinten; mit pivot [8,22], winkel 50 -> platte.p ~[38,6])."
+      "opus_gate_4": "2026-12-25 Rig statt Norm: Lehne 60-70° und Platte 25-50° (P4-Versuch tilt 50) erzwingen Hüfte 17, Knie 66, Sprunggelenk 35 (Anschlag). FK-Lehrbuchpose (trunk -45, Oberschenkel +5° über waagerecht, Knie 100, Platte 20) erfüllt alle Normen: Hüfte 50, Sprunggelenk 25. Fußplatte so weit vorn, dass pelvis_back unten ~49 cm hinter und ~39 cm über der Ferse liegt (P4-Versuch: Ferse ~26 cm zu weit hinten; mit pivot [8,22], winkel 50 -> platte.p ~[38,6]).",
+      "opus_gate_5": "2026-12-25 Eichpose angenommen: pivot [8,28], platte.p [38,12] (Rig gemeinsam +6 cm, Plattenkante sonst unter Boden), lehne_laenge 142 (Kopf an der Lehne), w 50, Handgriffe als cyl an grip_* (Arme sonst im Schulterpolster). Unten Knie 106 (Norm 85-118)."
      }
     ],
     "isometrisch": false,
@@ -14201,7 +14204,7 @@
     "ease": null,
     "rig_vorgabe_opus": "Opus 2026-12-08: Lehne winkel 50 (trunk -40), Fußplatte tilt 15-20 (nicht 50), Füße weit vorn: Sprunggelenk unten ca. 39 cm vor und 39 cm unter der Hüfte (Schlittenweg ~30 cm). Für Platte p [12, 6]: pivot ca. [-13, 22] statt [8, 22]. Hüfte unten ~55, Knie 100, Sprunggelenk ~20-25."
    },
-   "_status": "vorläufig – Eichung an erster Pose (Opus 2026-12-07)"
+   "_status": "freigegeben Opus 2026-12-25 (Opus-Gate 5, geeicht an hackenschmidt)"
   },
   "wandsitz": {
    "pruefungen": [
