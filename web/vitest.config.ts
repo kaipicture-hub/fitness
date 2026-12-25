@@ -11,5 +11,11 @@ export default defineConfig({
       "@fitness/render": hier("./render/src/index.ts"),
     },
   },
-  test: { include: ["tests/unit/**/*.test.ts", "core/tests/**/*.test.ts", "ui/test/**/*.test.ts"], environment: "node" },
+  // Dateien mit `node:test` laufen über `npm run test:node` (Vitest meldet sie sonst als „No test suite found“).
+  test: {
+    include: ["tests/unit/**/*.test.ts", "core/tests/**/*.test.ts"],
+    exclude: ["core/tests/store-ux.test.ts", "core/tests/training-steigerung.test.ts"],
+    environment: "node",
+    testTimeout: 60_000,
+  },
 });

@@ -36,7 +36,7 @@ export interface ErfassenOptionen {
 }
 
 const ART: Record<Stufe, BannerArt> = { stopp: "danger", warnung: "caution", info: "info" };
-const texteQuelle = (inh: Inhalt): Record<string, unknown> => ((inh.db?.quelle as unknown as { texte?: Record<string, unknown> }).texte ?? {}) as Record<string, unknown>;
+const texteQuelle = (inh: Inhalt): Record<string, unknown> => ((inh.db?.quelle as unknown as { texte?: Record<string, unknown> } | undefined)?.texte ?? {}) as Record<string, unknown>;
 const textAus = (inh: Inhalt, k: string): string => (typeof texteQuelle(inh)[k] === "string" ? (texteQuelle(inh)[k] as string) : "");
 
 export function beschwerdeErfassen(o: ErfassenOptionen): HTMLElement {

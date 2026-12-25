@@ -8,5 +8,7 @@ python3 tools/addon_migration_index.py --pruefen
 rm -rf addon/static addon/content
 cp -r web/dist addon/static
 cp -r dist/content addon/content
+# Die Oberfläche lädt Inhalte relativ zur Seite ("content/…"), also zusätzlich neben index.html ablegen.
+cp -r dist/content addon/static/content
 cp schema/tables.json addon/tables.json
 echo "addon/ bereit: static ($(find addon/static -type f | wc -l) Dateien), content, tables.json"

@@ -47,7 +47,12 @@ export function pruefeStruktur(): string[] {
 
   const w = ladeGolden<Waechter[]>("waechter.json");
   const zaehl = (art: string): number => w.filter((x) => x.art === art).length;
-  if (zaehl("waechter") !== 207 || zaehl("seiten_waechter") !== 48) p.push(`Wächter ${zaehl("waechter")}/${zaehl("seiten_waechter")} statt 207/48`);
+  // Sollzahlen aus meta.json (wachsen mit den Inhalten), dazu Untergrenzen gegen versehentliches Schrumpfen.
+  const soll_ = (name: string, unten: number, ist: number): void => {
+    if (ist !== z[name] || ist < unten) p.push(`${name}: ${ist} statt ${String(z[name])} (mindestens ${unten})`);
+  };
+  soll_("waechter", 207, zaehl("waechter"));
+  soll_("seiten_waechter", 48, zaehl("seiten_waechter"));
   for (const x of w) {
     const [op, ziel] = x.soll.split(" ") as [string, string];
     const a = RANG[x.ist] ?? -1;
@@ -57,8 +62,8 @@ export function pruefeStruktur(): string[] {
   }
 
   const e = ladeGolden<Erkennung[]>("erkennung.json");
-  if (e.filter((x) => x.quelle === "freitext").length !== 184) p.push("Freitexte != 184");
-  if (e.filter((x) => x.quelle === "testfall").length !== 312) p.push("Testfälle != 312");
+  soll_("erkennung_freitext", 184, e.filter((x) => x.quelle === "freitext").length);
+  soll_("erkennung_testfaelle", 312, e.filter((x) => x.quelle === "testfall").length);
   for (const x of e) {
     const ids = new Set(x.ergebnis.treffer.map((t) => t.id));
     const ex = x.erwartung;

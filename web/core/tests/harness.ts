@@ -38,7 +38,7 @@ if (imVitest) {
 } else {
   // @ts-ignore – nur ohne installierte Node-Typen nötig
   const nt = (await import("node:test")) as { describe: Suite; it: Suite };
-  // @ts-ignore
+  // @ts-ignore – nur ohne installierte Node-Typen nötig
   const assertMod = (await import("node:assert/strict")) as { default: Record<string, (...a: unknown[]) => void> };
   const a = assertMod.default;
   describe = nt.describe;

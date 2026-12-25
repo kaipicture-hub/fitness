@@ -47,6 +47,14 @@
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:host="auth-callback" android:scheme="fitapp" />
             </intent-filter>
+            <!-- Auflage A1 (vorbereitet): verifizierter App-Link, gilt erst mit echtem Fingerabdruck in assetlinks.json.
+                 Werte wie HaLogin.APP_LINK_*; MainActivity wertet ihn noch nicht aus (Custom-Scheme oben ist aktiv). -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="kaipicture-hub.github.io" android:path="/fitness/auth-callback" />
+            </intent-filter>
         </activity>
 
         <service

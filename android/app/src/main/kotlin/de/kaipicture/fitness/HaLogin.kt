@@ -8,6 +8,11 @@ import java.io.IOException
 
 /** Anmeldung bei Home Assistant: Start (Custom Tab, PKCE) und Abschluss über die Rückleitung `fitapp://auth-callback`. */
 object HaLogin {
+    // Auflage A1, noch nicht aktiv: verifizierter App-Link als redirect_uri (Manifest + docs/pages). Zum Umschalten müssen
+    // `starte`/`abschliessen` und die Prüfung in MainActivity.behandleIntent diese Werte statt AppConfig.REDIRECT_* nutzen.
+    const val APP_LINK_HOST = "kaipicture-hub.github.io"
+    const val APP_LINK_URI = "https://$APP_LINK_HOST/fitness/auth-callback"
+
     /** Bereitet den Login vor und liefert die Adresse für den Custom Tab. */
     fun starte(c: Context, haEingabe: String): String {
         val ha = HaUrl.normalisiere(haEingabe)

@@ -52,7 +52,12 @@ def main():
     d = bauen()
     text = json.dumps(d, ensure_ascii=False, indent=0, sort_keys=True) + "\n"
     if "--pruefen" in sys.argv:
-        ok = os.path.isfile(AUS) and open(AUS, encoding="utf-8").read() == text
+        # content_version trägt das Baudatum und wird von der Migration nicht ausgewertet: nicht vergleichen.
+        alt = json.load(open(AUS, encoding="utf-8")) if os.path.isfile(AUS) else {}
+        neu = json.loads(text)
+        alt.pop("content_version", None)
+        neu.pop("content_version", None)
+        ok = alt == neu
         print("migration_index.json aktuell" if ok else "migration_index.json VERALTET (Skript neu ausführen)")
         sys.exit(0 if ok else 1)
     open(AUS, "w", encoding="utf-8").write(text)
