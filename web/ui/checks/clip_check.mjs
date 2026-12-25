@@ -227,8 +227,8 @@ async function muskelkarte() {
   // Dehnung
   await gehe(p, "/dev/clip/quadrizeps-dehnung-stehend");
   const dz = await p.evaluate(() => { const k = document.querySelector(".muskelkarte"); const svg = k.querySelector("svg"); const pat = svg.querySelector("pattern"); const fills = [...svg.querySelectorAll("[data-m]")].map((e) => e.getAttribute("fill")); const doc = [...document.querySelectorAll("pattern")].map((x) => x.id); return { patId: pat?.id, fillsMuster: fills.filter((f) => f && f.startsWith("url(#ffDehnung")).length, fillsVoll43: fills.filter((f) => f === "#43A047").length, rot: fills.filter((f) => f === "#E53935").length, blau: fills.filter((f) => f === "#1E88E5").length, idsUnique: new Set(doc).size === doc.length, gruppen: [...k.querySelectorAll(".muskel-gruppe")].map((x) => x.textContent), punkt: [...k.querySelectorAll('[data-rolle="gedehnt"] .muskel-punkt')].map((x) => getComputedStyle(x).backgroundImage.includes("repeating-linear-gradient")), blauPunkt: [...k.querySelectorAll('[data-rolle="beteiligt"] .muskel-punkt')].map((x) => getComputedStyle(x).backgroundColor) }; });
-  ok("Dehnung: Karte füllt gedehnte Muskeln nur mit Schraffur-Muster (nie Volltonfarbe #43A047)", dz.fillsMuster >= 1 && dz.fillsVoll43 === 0 && dz.rot === 0 && dz.blau >= 1, JSON.stringify({ muster: dz.fillsMuster, blau: dz.blau }));
-  ok("Dehnung: Legende (Gruppen Gedehnt/Beteiligt) mit schraffiertem Farbpunkt", dz.gruppen.join() === "Gedehnt,Beteiligt" && dz.punkt.length >= 1 && dz.punkt.every(Boolean), dz.gruppen.join());
+  ok("Dehnung: Karte füllt gedehnte Muskeln nur mit Schraffur-Muster (nie Volltonfarbe #43A047)", dz.fillsMuster >= 1 && dz.fillsVoll43 === 0 && dz.rot === 0 && dz.blau === 0, JSON.stringify({ muster: dz.fillsMuster, blau: dz.blau }));
+  ok("Dehnung: Legende (Gruppe Gedehnt, auch mitgedehnte Nebenmuskeln) mit schraffiertem Farbpunkt", dz.gruppen.join() === "Gedehnt" && dz.punkt.length >= 2 && dz.punkt.length >= 1 && dz.punkt.every(Boolean), dz.gruppen.join());
   const aufl = async () => p.evaluate(() => { const refs = new Set([...document.querySelectorAll("[fill^='url(#']")].map((e) => /url\(#([^)]+)\)/.exec(e.getAttribute("fill"))[1])); const bad = []; refs.forEach((id) => { let el = document.getElementById(id); for (let n = el; n; n = n.parentElement) if (getComputedStyle(n).display === "none") { bad.push(id); break; } if (!el) bad.push(id + "?"); }); return { n: refs.size, bad }; });
   const a1 = await aufl(); ok("Schraffur-Muster werden aufgelöst (erstes Element je ID nicht in display:none)", a1.n >= 1 && a1.bad.length === 0, `${a1.n} Muster, ${a1.bad.join()}`);
   await p.click(".clip-kopf .segment-opt:nth-child(3)"); await p.waitForTimeout(150);
@@ -236,6 +236,10 @@ async function muskelkarte() {
   const sicht = await p.evaluate(() => { const f = [...document.querySelectorAll(".clip-feld")].find((x) => !x.hidden); return f.querySelectorAll(".ff-mp").length; });
   ok("… Schraffur der sichtbaren Ansicht ist gezeichnet", sicht >= 1, `${sicht} Muskelflächen`);
   await p.screenshot({ path: join(shots, "10_dehnung_ansicht2.png") });
+  // Dehnung mit arbeitendem Nebenmuskel: der bleibt blau unter „Beteiligt“
+  await gehe(p, "/dev/clip/herabschauender-hund");
+  const mix = await p.evaluate(() => { const k = document.querySelector(".muskelkarte"); return { blau: [...k.querySelectorAll("svg [data-m]")].filter((e) => e.getAttribute("fill") === "#1E88E5").length, gruppen: [...k.querySelectorAll(".muskel-gruppe")].map((x) => x.textContent) }; });
+  ok("Dehnung: arbeitende Nebenmuskeln bleiben blau unter „Beteiligt“", mix.blau >= 1 && mix.gruppen.join() === "Gedehnt,Beteiligt", JSON.stringify(mix));
   // Kraft + tiefe Flächen
   await gehe(p, "/dev/clip/liegestuetz");
   const kz = await p.evaluate(() => { const svg = document.querySelector(".muskelkarte svg"); const tief = [...svg.querySelectorAll("[data-tief]")]; return { tiefSichtbar: tief.filter((e) => e.getAttribute("visibility") === "visible").length, tiefGesamt: tief.length, rot: [...svg.querySelectorAll("[data-m]")].filter((e) => e.getAttribute("fill") === "#E53935").length, blau: [...svg.querySelectorAll("[data-m]")].filter((e) => e.getAttribute("fill") === "#1E88E5").length, seiten: [...document.querySelectorAll(".muskel-seiten span")].map((x) => x.textContent), alt: svg.getAttribute("aria-label") }; });

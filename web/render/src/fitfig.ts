@@ -3,6 +3,7 @@
  * Der Import hat nur Seiteneffekt (hängt `FitFig` an `window`); hier stehen Typen und eine typisierte Hülle.
  */
 import "../../../render/runtime/fitfig.js";
+import { zeichenMuskeln } from "./muskeln.ts";
 
 // ------------------------------------------------------------------ Datentypen der Posen-Dateien (Inhaltspaket posen/<id>.json)
 export interface AnsichtDef {
@@ -65,6 +66,8 @@ export interface Muskeln {
   primary: string[];
   secondary: string[];
   art?: "kraft" | "dehnung" | "stabilisation" | "cardio";
+  /** Nur Dehnung: Nebenmuskeln, die mitgedehnt werden (Teilmenge von secondary) */
+  gedehnt?: string[];
 }
 export interface FitFigAssets {
   sprites: Record<string, unknown>;
@@ -156,7 +159,7 @@ export function fitfigAssets(): FitFigAssets {
 }
 
 export function erzeugePlayer(pose: Pose, svgs: SVGSVGElement[], opts: PlayerOptionen): Player {
-  return new (fitfig().Player)(pose, svgs, opts);
+  return new (fitfig().Player)(pose, svgs, opts.muscles ? { ...opts, muscles: zeichenMuskeln(opts.muscles) } : opts);
 }
 
 // ------------------------------------------------------------------ Phasenstreifen („Bewegung reduzieren“)

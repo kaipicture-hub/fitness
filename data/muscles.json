@@ -7088,7 +7088,11 @@
    "bauch-gerade"
   ],
   "art": "dehnung",
-  "geaendert": false
+  "geaendert": false,
+  "gedehnt": [
+   "oberer-ruecken",
+   "bauch-gerade"
+  ]
  },
  "kindhaltung": {
   "primary": [
@@ -7099,7 +7103,10 @@
    "gesaess"
   ],
   "art": "dehnung",
-  "geaendert": false
+  "geaendert": false,
+  "gedehnt": [
+   "gesaess"
+  ]
  },
  "kobra": {
   "primary": [
@@ -7109,7 +7116,10 @@
    "hueftbeuger"
   ],
   "art": "dehnung",
-  "geaendert": false
+  "geaendert": false,
+  "gedehnt": [
+   "hueftbeuger"
+  ]
  },
  "sphinx": {
   "primary": [
@@ -7119,7 +7129,10 @@
    "hueftbeuger"
   ],
   "art": "dehnung",
-  "geaendert": false
+  "geaendert": false,
+  "gedehnt": [
+   "hueftbeuger"
+  ]
  },
  "heraufschauender-hund": {
   "primary": [
@@ -7131,7 +7144,10 @@
    "unterer-ruecken"
   ],
   "art": "dehnung",
-  "geaendert": false
+  "geaendert": false,
+  "gedehnt": [
+   "brust"
+  ]
  },
  "herabschauender-hund": {
   "primary": [
@@ -7143,7 +7159,10 @@
    "schulter-vorne"
   ],
   "art": "dehnung",
-  "geaendert": false
+  "geaendert": false,
+  "gedehnt": [
+   "latissimus"
+  ]
  },
  "sonnengruss": {
   "primary": [
@@ -7156,7 +7175,11 @@
    "bauch-gerade"
   ],
   "art": "dehnung",
-  "geaendert": false
+  "geaendert": false,
+  "gedehnt": [
+   "brust",
+   "bauch-gerade"
+  ]
  },
  "open-book": {
   "primary": [
@@ -7168,7 +7191,8 @@
   ],
   "art": "dehnung",
   "geaendert": true,
-  "grund": "Dehnung: gedehnt werden Brust und seitliche Rumpfmuskeln"
+  "grund": "Dehnung: gedehnt werden Brust und seitliche Rumpfmuskeln",
+  "gedehnt": []
  },
  "thread-the-needle": {
   "primary": [
@@ -7180,7 +7204,8 @@
   ],
   "art": "dehnung",
   "geaendert": true,
-  "grund": "Dehnung: hintere Schulter und oberer Rücken"
+  "grund": "Dehnung: hintere Schulter und oberer Rücken",
+  "gedehnt": []
  },
  "bws-streckung-rolle": {
   "primary": [
@@ -7191,7 +7216,11 @@
    "bauch-gerade"
   ],
   "art": "dehnung",
-  "geaendert": false
+  "geaendert": false,
+  "gedehnt": [
+   "brust",
+   "bauch-gerade"
+  ]
  },
  "weltbeste-dehnung": {
   "primary": [
@@ -7204,7 +7233,11 @@
    "gesaess"
   ],
   "art": "dehnung",
-  "geaendert": false
+  "geaendert": false,
+  "gedehnt": [
+   "adduktoren",
+   "gesaess"
+  ]
  },
  "ausfallschritt-rotation": {
   "primary": [
@@ -7216,7 +7249,8 @@
    "gesaess"
   ],
   "art": "dehnung",
-  "geaendert": false
+  "geaendert": false,
+  "gedehnt": []
  },
  "skorpion": {
   "primary": [
@@ -7228,7 +7262,10 @@
    "unterer-ruecken"
   ],
   "art": "dehnung",
-  "geaendert": false
+  "geaendert": false,
+  "gedehnt": [
+   "brust"
+  ]
  },
  "hueftbeuger-dehnung-kniend": {
   "primary": [
@@ -7238,7 +7275,10 @@
    "quadrizeps"
   ],
   "art": "dehnung",
-  "geaendert": false
+  "geaendert": false,
+  "gedehnt": [
+   "quadrizeps"
+  ]
  },
  "hueftbeuger-dehnung-stehend": {
   "primary": [
@@ -7248,7 +7288,10 @@
    "quadrizeps"
   ],
   "art": "dehnung",
-  "geaendert": false
+  "geaendert": false,
+  "gedehnt": [
+   "quadrizeps"
+  ]
  },
  "couch-stretch": {
   "primary": [
@@ -7267,7 +7310,10 @@
    "hueftbeuger"
   ],
   "art": "dehnung",
-  "geaendert": false
+  "geaendert": false,
+  "gedehnt": [
+   "hueftbeuger"
+  ]
  },
  "beinbeuger-dehnung-band": {
   "primary": [
@@ -7277,7 +7323,10 @@
    "waden"
   ],
   "art": "dehnung",
-  "geaendert": false
+  "geaendert": false,
+  "gedehnt": [
+   "waden"
+  ]
  },
  "beinbeuger-dehnung-stehend": {
   "primary": [
@@ -7287,7 +7336,10 @@
    "waden"
   ],
   "art": "dehnung",
-  "geaendert": false
+  "geaendert": false,
+  "gedehnt": [
+   "waden"
+  ]
  },
  "vorbeuge-sitzend": {
   "primary": [
@@ -7298,7 +7350,11 @@
    "waden"
   ],
   "art": "dehnung",
-  "geaendert": false
+  "geaendert": false,
+  "gedehnt": [
+   "unterer-ruecken",
+   "waden"
+  ]
  },
  "waden-dehnung-wand": {
   "primary": [
@@ -7324,7 +7380,8 @@
    "schienbein"
   ],
   "art": "dehnung",
-  "geaendert": false
+  "geaendert": false,
+  "gedehnt": []
  },
  "fusskreisen": {
   "primary": [
@@ -7336,7 +7393,8 @@
   ],
   "art": "dehnung",
   "geaendert": true,
-  "grund": "Fußkreisen: Wadenbeinmuskeln bewegen den Fuß nach außen"
+  "grund": "Fußkreisen: Wadenbeinmuskeln bewegen den Fuß nach außen",
+  "gedehnt": []
  },
  "fuss-alphabet": {
   "primary": [
@@ -7358,7 +7416,10 @@
   ],
   "art": "dehnung",
   "geaendert": true,
-  "grund": "Dehnung der tiefen Hüftrotatoren (Piriformis) neben dem Gesäß; Familie gesaess-dehnung einheitlich"
+  "grund": "Dehnung der tiefen Hüftrotatoren (Piriformis) neben dem Gesäß; Familie gesaess-dehnung einheitlich",
+  "gedehnt": [
+   "gesaess-seite"
+  ]
  },
  "gesaess-dehnung-sitzend": {
   "primary": [
@@ -7370,7 +7431,10 @@
   ],
   "art": "dehnung",
   "geaendert": true,
-  "grund": "Dehnung der tiefen Hüftrotatoren (Piriformis) neben dem Gesäß; Familie gesaess-dehnung einheitlich"
+  "grund": "Dehnung der tiefen Hüftrotatoren (Piriformis) neben dem Gesäß; Familie gesaess-dehnung einheitlich",
+  "gedehnt": [
+   "gesaess-seite"
+  ]
  },
  "taube": {
   "primary": [
@@ -7382,7 +7446,10 @@
   ],
   "art": "dehnung",
   "geaendert": true,
-  "grund": "Dehnung der tiefen Hüftrotatoren (Piriformis) neben dem Gesäß; Familie gesaess-dehnung einheitlich"
+  "grund": "Dehnung der tiefen Hüftrotatoren (Piriformis) neben dem Gesäß; Familie gesaess-dehnung einheitlich",
+  "gedehnt": [
+   "gesaess-seite"
+  ]
  },
  "schmetterling": {
   "primary": [
@@ -7400,7 +7467,10 @@
    "gesaess"
   ],
   "art": "dehnung",
-  "geaendert": false
+  "geaendert": false,
+  "gedehnt": [
+   "gesaess"
+  ]
  },
  "adduktoren-dehnung-seitlich": {
   "primary": [
@@ -7410,7 +7480,10 @@
    "beinbeuger"
   ],
   "art": "dehnung",
-  "geaendert": false
+  "geaendert": false,
+  "gedehnt": [
+   "beinbeuger"
+  ]
  },
  "tiefe-hocke": {
   "primary": [
@@ -7422,7 +7495,11 @@
    "unterer-ruecken"
   ],
   "art": "dehnung",
-  "geaendert": false
+  "geaendert": false,
+  "gedehnt": [
+   "waden",
+   "unterer-ruecken"
+  ]
  },
  "90-90-hueftwechsel": {
   "primary": [
@@ -7436,7 +7513,11 @@
   ],
   "art": "dehnung",
   "geaendert": true,
-  "grund": "Hüftwechsel: Außen-/Innenrotation, Hüftrotatoren und Gesäß werden gedehnt"
+  "grund": "Hüftwechsel: Außen-/Innenrotation, Hüftrotatoren und Gesäß werden gedehnt",
+  "gedehnt": [
+   "gesaess-seite",
+   "adduktoren"
+  ]
  },
  "hueft-cars": {
   "primary": [
@@ -7450,7 +7531,8 @@
   ],
   "art": "dehnung",
   "geaendert": true,
-  "grund": "Hüftaußenrotation: Hüftrotatoren arbeiten mit"
+  "grund": "Hüftaußenrotation: Hüftrotatoren arbeiten mit",
+  "gedehnt": []
  },
  "hueftkreisen": {
   "primary": [
@@ -7461,7 +7543,8 @@
    "unterer-ruecken"
   ],
   "art": "dehnung",
-  "geaendert": false
+  "geaendert": false,
+  "gedehnt": []
  },
  "knie-zur-brust": {
   "primary": [
@@ -7480,7 +7563,8 @@
    "hueftbeuger"
   ],
   "art": "dehnung",
-  "geaendert": false
+  "geaendert": false,
+  "gedehnt": []
  },
  "drehdehnung-liegend": {
   "primary": [
@@ -7491,7 +7575,10 @@
    "gesaess"
   ],
   "art": "dehnung",
-  "geaendert": false
+  "geaendert": false,
+  "gedehnt": [
+   "gesaess"
+  ]
  },
  "seitdehnung-stehend": {
   "primary": [
@@ -7510,7 +7597,8 @@
    "oberer-ruecken"
   ],
   "art": "dehnung",
-  "geaendert": false
+  "geaendert": false,
+  "gedehnt": []
  },
  "beinpendel": {
   "primary": [
@@ -7521,7 +7609,8 @@
    "gesaess"
   ],
   "art": "dehnung",
-  "geaendert": false
+  "geaendert": false,
+  "gedehnt": []
  },
  "beinpendel-seitlich": {
   "primary": [
@@ -7540,7 +7629,8 @@
    "hueftbeuger"
   ],
   "art": "dehnung",
-  "geaendert": false
+  "geaendert": false,
+  "gedehnt": []
  },
  "inchworm": {
   "primary": [
@@ -7552,7 +7642,8 @@
    "trizeps"
   ],
   "art": "dehnung",
-  "geaendert": false
+  "geaendert": false,
+  "gedehnt": []
  },
  "jefferson-curl": {
   "primary": [
@@ -7602,7 +7693,10 @@
    "schulter-vorne"
   ],
   "art": "dehnung",
-  "geaendert": false
+  "geaendert": false,
+  "gedehnt": [
+   "schulter-vorne"
+  ]
  },
  "massageball-brust": {
   "primary": [
@@ -7612,7 +7706,10 @@
    "schulter-vorne"
   ],
   "art": "dehnung",
-  "geaendert": false
+  "geaendert": false,
+  "gedehnt": [
+   "schulter-vorne"
+  ]
  },
  "lat-dehnung-stehend": {
   "primary": [
@@ -7622,7 +7719,10 @@
    "saegemuskel"
   ],
   "art": "dehnung",
-  "geaendert": false
+  "geaendert": false,
+  "gedehnt": [
+   "saegemuskel"
+  ]
  },
  "schulter-querzug": {
   "primary": [
@@ -7632,7 +7732,10 @@
    "oberer-ruecken"
   ],
   "art": "dehnung",
-  "geaendert": false
+  "geaendert": false,
+  "gedehnt": [
+   "oberer-ruecken"
+  ]
  },
  "sleeper-stretch": {
   "primary": [
@@ -7652,7 +7755,10 @@
    "latissimus"
   ],
   "art": "dehnung",
-  "geaendert": false
+  "geaendert": false,
+  "gedehnt": [
+   "latissimus"
+  ]
  },
  "bizeps-dehnung-wand": {
   "primary": [
@@ -7663,7 +7769,11 @@
    "schulter-vorne"
   ],
   "art": "dehnung",
-  "geaendert": false
+  "geaendert": false,
+  "gedehnt": [
+   "brust",
+   "schulter-vorne"
+  ]
  },
  "handgelenk-dehnung": {
   "primary": [
@@ -7684,7 +7794,8 @@
   ],
   "art": "dehnung",
   "geaendert": true,
-  "grund": "Dehnung/Mobilität: Brust und vordere Schulter werden gedehnt"
+  "grund": "Dehnung/Mobilität: Brust und vordere Schulter werden gedehnt",
+  "gedehnt": []
  },
  "schulter-cars": {
   "primary": [
@@ -7696,7 +7807,8 @@
    "oberer-ruecken"
   ],
   "art": "dehnung",
-  "geaendert": false
+  "geaendert": false,
+  "gedehnt": []
  },
  "armkreisen": {
   "primary": [
@@ -7717,7 +7829,8 @@
    "nacken-trapez"
   ],
   "art": "dehnung",
-  "geaendert": false
+  "geaendert": false,
+  "gedehnt": []
  },
  "codman-pendel": {
   "primary": [
@@ -7758,7 +7871,10 @@
    "latissimus"
   ],
   "art": "dehnung",
-  "geaendert": false
+  "geaendert": false,
+  "gedehnt": [
+   "latissimus"
+  ]
  },
  "foam-roller-oberschenkel": {
   "primary": [
@@ -7784,7 +7900,10 @@
    "gesaess-seite"
   ],
   "art": "dehnung",
-  "geaendert": false
+  "geaendert": false,
+  "gedehnt": [
+   "gesaess-seite"
+  ]
  },
  "foam-roller-adduktoren": {
   "primary": [

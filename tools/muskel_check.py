@@ -43,6 +43,12 @@ for i, m in mus.items():
     if e['muskel_rolle'] == 'dehnung' and m.get('art') != 'dehnung': err(f'{i}: muskel_rolle dehnung, art {m.get("art")}')
     if e['muskel_rolle'] != 'dehnung' and m.get('art') == 'dehnung': err(f'{i}: art dehnung ohne muskel_rolle dehnung')
     if e['typ'] in ('cardio', 'hiit') and m.get('art') != 'cardio': err(f'{i}: typ {e["typ"]}, art {m.get("art")}')
+    # Dehnung: mitgedehnte Nebenmuskeln
+    if m.get('art') == 'dehnung' and s:
+        gd = m.get('gedehnt')
+        if not isinstance(gd, list) or not set(gd) <= set(s): err(f'{i}: gedehnt fehlt oder ist keine Teilmenge der Nebenmuskeln: {gd}')
+        elif set(gd) != set(e['muscles_hint'].get('gedehnt', [])): err(f'{i}: gedehnt weicht von data/parts ab')
+    elif 'gedehnt' in m: err(f'{i}: gedehnt ohne Dehnung/Nebenmuskeln')
     # Abweichung zum Hint
     h = e['muscles_hint']; diff = (p != h['primary'] or s != h['secondary'])
     if diff != bool(m.get('geaendert')): err(f'{i}: geaendert={m.get("geaendert")} passt nicht zum Vergleich mit muscles_hint')

@@ -100,6 +100,14 @@ if __name__ == '__main__':
         ch = (P_ != h['primary'] or S_ != h['secondary'])
         r = {'primary': P_, 'secondary': S_, 'art': art(e), 'geaendert': ch}
         if ch: r['grund'] = g or 'Familienkonsistenz'
+        # Dehnung mit Nebenmuskeln: ausdrücklich festlegen, welche davon mitgedehnt werden (auch „keiner“ = [])
+        gd = h.get('gedehnt')
+        if r['art'] == 'dehnung' and S_:
+            assert gd is not None, f"{e['id']}: muscles_hint.gedehnt fehlt (data/parts)"
+            assert set(gd) <= set(S_), f"{e['id']}: gedehnt {gd} nicht in den Nebenmuskeln {S_}"
+            r['gedehnt'] = [m for m in S_ if m in gd]
+        else:
+            assert not gd, f"{e['id']}: gedehnt ohne Dehnung/Nebenmuskeln"
         out[e['id']] = r
     json.dump(out, open(f'{P}/data/muscles.json', 'w'), ensure_ascii=False, indent=1)
     print(len(out), 'geschrieben;', sum(v['geaendert'] for v in out.values()), 'geändert')

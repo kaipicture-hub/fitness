@@ -54,6 +54,10 @@
    "secondary": [
     "oberer-ruecken",
     "bauch-gerade"
+   ],
+   "gedehnt": [
+    "oberer-ruecken",
+    "bauch-gerade"
    ]
   },
   "koerpergewicht_anteil": null,
@@ -144,6 +148,9 @@
     "latissimus"
    ],
    "secondary": [
+    "gesaess"
+   ],
+   "gedehnt": [
     "gesaess"
    ]
   },
@@ -242,6 +249,9 @@
    ],
    "secondary": [
     "hueftbeuger"
+   ],
+   "gedehnt": [
+    "hueftbeuger"
    ]
   },
   "koerpergewicht_anteil": null,
@@ -313,6 +323,9 @@
     "bauch-gerade"
    ],
    "secondary": [
+    "hueftbeuger"
+   ],
+   "gedehnt": [
     "hueftbeuger"
    ]
   },
@@ -386,6 +399,9 @@
    "secondary": [
     "brust",
     "unterer-ruecken"
+   ],
+   "gedehnt": [
+    "brust"
    ]
   },
   "koerpergewicht_anteil": null,
@@ -465,6 +481,9 @@
    "secondary": [
     "latissimus",
     "schulter-vorne"
+   ],
+   "gedehnt": [
+    "latissimus"
    ]
   },
   "koerpergewicht_anteil": null,
@@ -550,6 +569,10 @@
     "schulter-vorne",
     "brust",
     "bauch-gerade"
+   ],
+   "gedehnt": [
+    "brust",
+    "bauch-gerade"
    ]
   },
   "koerpergewicht_anteil": null,
@@ -633,7 +656,8 @@
    "secondary": [
     "brust",
     "bauch-seitlich"
-   ]
+   ],
+   "gedehnt": []
   },
   "koerpergewicht_anteil": null,
   "gewicht_eingabe": null,
@@ -712,7 +736,8 @@
    "secondary": [
     "schulter-hinten",
     "bauch-seitlich"
-   ]
+   ],
+   "gedehnt": []
   },
   "koerpergewicht_anteil": null,
   "gewicht_eingabe": null,
@@ -791,6 +816,10 @@
    "secondary": [
     "brust",
     "bauch-gerade"
+   ],
+   "gedehnt": [
+    "brust",
+    "bauch-gerade"
    ]
   },
   "koerpergewicht_anteil": null,
@@ -866,6 +895,10 @@
    "secondary": [
     "adduktoren",
     "oberer-ruecken",
+    "gesaess"
+   ],
+   "gedehnt": [
+    "adduktoren",
     "gesaess"
    ]
   },
@@ -948,7 +981,8 @@
    "secondary": [
     "quadrizeps",
     "gesaess"
-   ]
+   ],
+   "gedehnt": []
   },
   "koerpergewicht_anteil": null,
   "gewicht_eingabe": null,
@@ -1027,6 +1061,9 @@
    "secondary": [
     "brust",
     "unterer-ruecken"
+   ],
+   "gedehnt": [
+    "brust"
    ]
   },
   "koerpergewicht_anteil": null,
@@ -1100,6 +1137,9 @@
     "hueftbeuger"
    ],
    "secondary": [
+    "quadrizeps"
+   ],
+   "gedehnt": [
     "quadrizeps"
    ]
   },
@@ -1182,6 +1222,9 @@
     "hueftbeuger"
    ],
    "secondary": [
+    "quadrizeps"
+   ],
+   "gedehnt": [
     "quadrizeps"
    ]
   },
@@ -1334,6 +1377,9 @@
    ],
    "secondary": [
     "hueftbeuger"
+   ],
+   "gedehnt": [
+    "hueftbeuger"
    ]
   },
   "koerpergewicht_anteil": null,
@@ -1415,6 +1461,9 @@
    ],
    "secondary": [
     "waden"
+   ],
+   "gedehnt": [
+    "waden"
    ]
   },
   "koerpergewicht_anteil": null,
@@ -1485,6 +1534,9 @@
     "beinbeuger"
    ],
    "secondary": [
+    "waden"
+   ],
+   "gedehnt": [
     "waden"
    ]
   },
@@ -1559,6 +1611,10 @@
     "beinbeuger"
    ],
    "secondary": [
+    "unterer-ruecken",
+    "waden"
+   ],
+   "gedehnt": [
     "unterer-ruecken",
     "waden"
    ]
@@ -1762,7 +1818,8 @@
    ],
    "secondary": [
     "schienbein"
-   ]
+   ],
+   "gedehnt": []
   },
   "koerpergewicht_anteil": null,
   "gewicht_eingabe": null,
@@ -1840,7 +1897,8 @@
     "schienbein",
     "waden"
    ],
-   "secondary": []
+   "secondary": [],
+   "gedehnt": []
   },
   "koerpergewicht_anteil": null,
   "gewicht_eingabe": null,
@@ -1978,6 +2036,9 @@
    ],
    "secondary": [
     "gesaess-seite"
+   ],
+   "gedehnt": [
+    "gesaess-seite"
    ]
   },
   "koerpergewicht_anteil": null,
@@ -2054,6 +2115,9 @@
    ],
    "secondary": [
     "gesaess-seite"
+   ],
+   "gedehnt": [
+    "gesaess-seite"
    ]
   },
   "koerpergewicht_anteil": null,
@@ -2129,6 +2193,9 @@
    "secondary": [
     "gesaess-seite",
     "hueftbeuger"
+   ],
+   "gedehnt": [
+    "gesaess-seite"
    ]
   },
   "koerpergewicht_anteil": null,
@@ -2280,6 +2347,9 @@
    ],
    "secondary": [
     "gesaess"
+   ],
+   "gedehnt": [
+    "gesaess"
    ]
   },
   "koerpergewicht_anteil": null,
@@ -2362,6 +2432,9 @@
    ],
    "secondary": [
     "beinbeuger"
+   ],
+   "gedehnt": [
+    "beinbeuger"
    ]
   },
   "koerpergewicht_anteil": null,
@@ -2439,6 +2512,10 @@
    "secondary": [
     "waden",
     "unterer-ruecken"
+   ],
+   "gedehnt": [
+    "waden",
+    "unterer-ruecken"
    ]
   },
   "koerpergewicht_anteil": null,
@@ -2514,6 +2591,10 @@
    "secondary": [
     "adduktoren",
     "hueftbeuger"
+   ],
+   "gedehnt": [
+    "gesaess-seite",
+    "adduktoren"
    ]
   },
   "koerpergewicht_anteil": null,
@@ -2588,7 +2669,8 @@
    "secondary": [
     "gesaess-seite",
     "adduktoren"
-   ]
+   ],
+   "gedehnt": []
   },
   "koerpergewicht_anteil": null,
   "gewicht_eingabe": null,
@@ -2663,7 +2745,8 @@
    "secondary": [
     "gesaess-seite",
     "unterer-ruecken"
-   ]
+   ],
+   "gedehnt": []
   },
   "koerpergewicht_anteil": null,
   "gewicht_eingabe": null,
@@ -2802,7 +2885,8 @@
    ],
    "secondary": [
     "hueftbeuger"
-   ]
+   ],
+   "gedehnt": []
   },
   "koerpergewicht_anteil": null,
   "gewicht_eingabe": null,
@@ -2875,6 +2959,9 @@
     "bauch-seitlich"
    ],
    "secondary": [
+    "gesaess"
+   ],
+   "gedehnt": [
     "gesaess"
    ]
   },
@@ -3014,7 +3101,8 @@
    ],
    "secondary": [
     "oberer-ruecken"
-   ]
+   ],
+   "gedehnt": []
   },
   "koerpergewicht_anteil": null,
   "gewicht_eingabe": null,
@@ -3083,7 +3171,8 @@
    ],
    "secondary": [
     "gesaess"
-   ]
+   ],
+   "gedehnt": []
   },
   "koerpergewicht_anteil": null,
   "gewicht_eingabe": null,
@@ -3224,7 +3313,8 @@
    ],
    "secondary": [
     "hueftbeuger"
-   ]
+   ],
+   "gedehnt": []
   },
   "koerpergewicht_anteil": null,
   "gewicht_eingabe": null,
@@ -3297,7 +3387,8 @@
    "secondary": [
     "bauch-gerade",
     "trizeps"
-   ]
+   ],
+   "gedehnt": []
   },
   "koerpergewicht_anteil": null,
   "gewicht_eingabe": null,
@@ -3663,6 +3754,9 @@
    ],
    "secondary": [
     "schulter-vorne"
+   ],
+   "gedehnt": [
+    "schulter-vorne"
    ]
   },
   "koerpergewicht_anteil": null,
@@ -3735,6 +3829,9 @@
    ],
    "secondary": [
     "schulter-vorne"
+   ],
+   "gedehnt": [
+    "schulter-vorne"
    ]
   },
   "koerpergewicht_anteil": null,
@@ -3800,6 +3897,9 @@
     "latissimus"
    ],
    "secondary": [
+    "saegemuskel"
+   ],
+   "gedehnt": [
     "saegemuskel"
    ]
   },
@@ -3870,6 +3970,9 @@
     "schulter-hinten"
    ],
    "secondary": [
+    "oberer-ruecken"
+   ],
+   "gedehnt": [
     "oberer-ruecken"
    ]
   },
@@ -4005,6 +4108,9 @@
    ],
    "secondary": [
     "latissimus"
+   ],
+   "gedehnt": [
+    "latissimus"
    ]
   },
   "koerpergewicht_anteil": null,
@@ -4072,6 +4178,10 @@
     "bizeps"
    ],
    "secondary": [
+    "brust",
+    "schulter-vorne"
+   ],
+   "gedehnt": [
     "brust",
     "schulter-vorne"
    ]
@@ -4209,7 +4319,8 @@
    ],
    "secondary": [
     "brust"
-   ]
+   ],
+   "gedehnt": []
   },
   "koerpergewicht_anteil": null,
   "gewicht_eingabe": null,
@@ -4280,7 +4391,8 @@
    ],
    "secondary": [
     "oberer-ruecken"
-   ]
+   ],
+   "gedehnt": []
   },
   "koerpergewicht_anteil": null,
   "gewicht_eingabe": null,
@@ -4415,7 +4527,8 @@
    ],
    "secondary": [
     "nacken-trapez"
-   ]
+   ],
+   "gedehnt": []
   },
   "koerpergewicht_anteil": null,
   "gewicht_eingabe": null,
@@ -4689,6 +4802,9 @@
    ],
    "secondary": [
     "latissimus"
+   ],
+   "gedehnt": [
+    "latissimus"
    ]
   },
   "koerpergewicht_anteil": null,
@@ -4901,6 +5017,9 @@
     "gesaess"
    ],
    "secondary": [
+    "gesaess-seite"
+   ],
+   "gedehnt": [
     "gesaess-seite"
    ]
   },

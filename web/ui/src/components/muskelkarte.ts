@@ -1,4 +1,4 @@
-import { fitfig, muskelModell, tiefeMuskeln, alleEintraege, DEHNUNG_SCHRAFFUR_CSS, type Muskeln, type MuskelNamen, type MuskelModell, type MuskelEintrag, type MuskelRolle } from "@fitness/render";
+import { fitfig, muskelModell, zeichenMuskeln, tiefeMuskeln, alleEintraege, DEHNUNG_SCHRAFFUR_CSS, type Muskeln, type MuskelNamen, type MuskelModell, type MuskelEintrag, type MuskelRolle } from "@fitness/render";
 import { h } from "../lib/dom.ts";
 import { t } from "../lib/texte.ts";
 
@@ -97,7 +97,7 @@ export function muskelKarte(o: MuskelkarteOptionen): HTMLElement {
   svg.setAttribute("class", "muskel-svg");
   svg.setAttribute("role", "img");
   svg.setAttribute("aria-label", t("muskel.kartenText", { gruppen: modell.leer ? t("muskel.keine") : gruppenText(modell) }));
-  fitfig().colorMap(svg, o.muskeln);
+  fitfig().colorMap(svg, zeichenMuskeln(o.muskeln));
   const fig = h("figure", { class: "muskelkarte" + (modell.dehnung ? " muskelkarte-dehnung" : ""), "data-art": o.muskeln.art ?? "kraft" }, h("div", { class: "muskel-bild" }, svg));
   if (o.seiten !== false) fig.append(h("div", { class: "muskel-seiten", "aria-hidden": "true" }, h("span", {}, t("muskel.vorne")), h("span", {}, t("muskel.hinten"))));
   if (o.legende !== false) {

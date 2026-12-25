@@ -240,6 +240,13 @@ def main(argv):
         for m in prim + sec:
             if m not in V["muskeln"]: err(f"{i}: Muskel {m} unbekannt")
         if set(prim) & set(sec): err(f"{i}: Muskel primär und sekundär")
+        # gedehnt: Nebenmuskeln, die bei einer Dehnung mitgedehnt werden (Karte schraffiert grün statt blau)
+        gd = mh.get("gedehnt")
+        if gd is not None:
+            if x.get("muskel_rolle") != "dehnung": err(f"{i}: muscles_hint.gedehnt nur bei muskel_rolle dehnung")
+            for m in gd:
+                if m not in V["muskeln"]: err(f"{i}: Muskel {m} unbekannt (gedehnt)")
+            if len(set(gd)) != len(gd): err(f"{i}: gedehnt doppelt")  # Teilmenge der Nebenmuskeln prüft tools/muskel_build.py
         # Gewicht/Tracking
         ge = x.get("gewicht_eingabe"); tr = x.get("tracking")
         if tr in GEWICHT_TRACKING and ge is None: err(f"{i}: gewicht_eingabe fehlt bei Tracking {tr}")

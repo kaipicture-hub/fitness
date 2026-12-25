@@ -56,7 +56,23 @@ export function tiefeMuskeln(svgText: string): Set<string> {
   return ids;
 }
 
-export function muskelModell(m: Muskeln, namen: MuskelNamen, tiefe: ReadonlySet<string> = new Set()): MuskelModell {
+/** Nebenmuskeln einer Dehnung, die mitgedehnt werden (`gedehnt` aus muskeln.json); sonst leer. */
+function mitgedehnt(m: Muskeln): string[] {
+  return istDehnung(m) ? m.secondary.filter((id) => m.gedehnt?.includes(id)) : [];
+}
+
+/**
+ * Sicht für alles Gezeichnete (Karte, Figur, Legende, Chips): mitgedehnte Nebenmuskeln zählen wie gedehnte Hauptmuskeln
+ * (grün schraffiert), blau bleiben nur arbeitende/stabilisierende. Volumen, Erholung und Filter nutzen die Rohdaten.
+ */
+export function zeichenMuskeln(m: Muskeln): Muskeln {
+  const mit = mitgedehnt(m);
+  if (!mit.length) return m;
+  return { ...m, primary: [...m.primary, ...mit], secondary: m.secondary.filter((id) => !mit.includes(id)) };
+}
+
+export function muskelModell(roh: Muskeln, namen: MuskelNamen, tiefe: ReadonlySet<string> = new Set()): MuskelModell {
+  const m = zeichenMuskeln(roh);
   const dehnung = istDehnung(m);
   const unbekannt: string[] = [];
   const eintrag = (id: string, rolle: MuskelRolle): MuskelEintrag => {
@@ -87,8 +103,9 @@ export function alleEintraege(m: MuskelModell): MuskelEintrag[] {
 
 /** Die Flächen, die auf der Karte eingefärbt werden (für Tests: Schraffur-Regel und tiefe Muskeln) */
 export function farbeFuerFlaeche(m: Muskeln, id: string, tief: boolean): { fill: string; gestrichelt: boolean; sichtbar: boolean } | null {
-  const haupt = m.primary.includes(id);
-  const neben = m.secondary.includes(id);
+  const z = zeichenMuskeln(m);
+  const haupt = z.primary.includes(id);
+  const neben = z.secondary.includes(id);
   if (!haupt && !neben) return tief ? { fill: "none", gestrichelt: false, sichtbar: false } : null;
   const fill = haupt ? (istDehnung(m) ? "url(#ffDehnung)" : MUSKEL_FARBE.haupt) : MUSKEL_FARBE.neben;
   return { fill, gestrichelt: tief, sichtbar: true };

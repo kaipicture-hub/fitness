@@ -53065,6 +53065,10 @@
    "secondary": [
     "oberer-ruecken",
     "bauch-gerade"
+   ],
+   "gedehnt": [
+    "oberer-ruecken",
+    "bauch-gerade"
    ]
   },
   "muskel_rolle": "dehnung",
@@ -53162,6 +53166,9 @@
     "latissimus"
    ],
    "secondary": [
+    "gesaess"
+   ],
+   "gedehnt": [
     "gesaess"
    ]
   },
@@ -53267,6 +53274,9 @@
    ],
    "secondary": [
     "hueftbeuger"
+   ],
+   "gedehnt": [
+    "hueftbeuger"
    ]
   },
   "muskel_rolle": "dehnung",
@@ -53345,6 +53355,9 @@
     "bauch-gerade"
    ],
    "secondary": [
+    "hueftbeuger"
+   ],
+   "gedehnt": [
     "hueftbeuger"
    ]
   },
@@ -53425,6 +53438,9 @@
    "secondary": [
     "brust",
     "unterer-ruecken"
+   ],
+   "gedehnt": [
+    "brust"
    ]
   },
   "muskel_rolle": "dehnung",
@@ -53511,6 +53527,9 @@
    "secondary": [
     "latissimus",
     "schulter-vorne"
+   ],
+   "gedehnt": [
+    "latissimus"
    ]
   },
   "muskel_rolle": "dehnung",
@@ -53603,6 +53622,10 @@
     "schulter-vorne",
     "brust",
     "bauch-gerade"
+   ],
+   "gedehnt": [
+    "brust",
+    "bauch-gerade"
    ]
   },
   "muskel_rolle": "dehnung",
@@ -53693,7 +53716,8 @@
    "secondary": [
     "brust",
     "bauch-seitlich"
-   ]
+   ],
+   "gedehnt": []
   },
   "muskel_rolle": "dehnung",
   "koerpergewicht_anteil": null,
@@ -53779,7 +53803,8 @@
    "secondary": [
     "schulter-hinten",
     "bauch-seitlich"
-   ]
+   ],
+   "gedehnt": []
   },
   "muskel_rolle": "dehnung",
   "koerpergewicht_anteil": null,
@@ -53864,6 +53889,10 @@
    "secondary": [
     "brust",
     "bauch-gerade"
+   ],
+   "gedehnt": [
+    "brust",
+    "bauch-gerade"
    ]
   },
   "muskel_rolle": "dehnung",
@@ -53946,6 +53975,10 @@
    "secondary": [
     "adduktoren",
     "oberer-ruecken",
+    "gesaess"
+   ],
+   "gedehnt": [
+    "adduktoren",
     "gesaess"
    ]
   },
@@ -54035,7 +54068,8 @@
    "secondary": [
     "quadrizeps",
     "gesaess"
-   ]
+   ],
+   "gedehnt": []
   },
   "muskel_rolle": "dehnung",
   "koerpergewicht_anteil": null,
@@ -54121,6 +54155,9 @@
    "secondary": [
     "brust",
     "unterer-ruecken"
+   ],
+   "gedehnt": [
+    "brust"
    ]
   },
   "muskel_rolle": "dehnung",
@@ -54201,6 +54238,9 @@
     "hueftbeuger"
    ],
    "secondary": [
+    "quadrizeps"
+   ],
+   "gedehnt": [
     "quadrizeps"
    ]
   },
@@ -54290,6 +54330,9 @@
     "hueftbeuger"
    ],
    "secondary": [
+    "quadrizeps"
+   ],
+   "gedehnt": [
     "quadrizeps"
    ]
   },
@@ -54456,6 +54499,9 @@
    ],
    "secondary": [
     "hueftbeuger"
+   ],
+   "gedehnt": [
+    "hueftbeuger"
    ]
   },
   "muskel_rolle": "dehnung",
@@ -54544,6 +54590,9 @@
    ],
    "secondary": [
     "waden"
+   ],
+   "gedehnt": [
+    "waden"
    ]
   },
   "muskel_rolle": "dehnung",
@@ -54621,6 +54670,9 @@
     "beinbeuger"
    ],
    "secondary": [
+    "waden"
+   ],
+   "gedehnt": [
     "waden"
    ]
   },
@@ -54702,6 +54754,10 @@
     "beinbeuger"
    ],
    "secondary": [
+    "unterer-ruecken",
+    "waden"
+   ],
+   "gedehnt": [
     "unterer-ruecken",
     "waden"
    ]
@@ -54926,7 +54982,8 @@
    ],
    "secondary": [
     "schienbein"
-   ]
+   ],
+   "gedehnt": []
   },
   "muskel_rolle": "dehnung",
   "koerpergewicht_anteil": null,
@@ -55011,7 +55068,8 @@
     "schienbein",
     "waden"
    ],
-   "secondary": []
+   "secondary": [],
+   "gedehnt": []
   },
   "muskel_rolle": "dehnung",
   "koerpergewicht_anteil": null,
@@ -55163,6 +55221,9 @@
    ],
    "secondary": [
     "gesaess-seite"
+   ],
+   "gedehnt": [
+    "gesaess-seite"
    ]
   },
   "muskel_rolle": "dehnung",
@@ -55246,6 +55307,9 @@
    ],
    "secondary": [
     "gesaess-seite"
+   ],
+   "gedehnt": [
+    "gesaess-seite"
    ]
   },
   "muskel_rolle": "dehnung",
@@ -55328,6 +55392,9 @@
    "secondary": [
     "gesaess-seite",
     "hueftbeuger"
+   ],
+   "gedehnt": [
+    "gesaess-seite"
    ]
   },
   "muskel_rolle": "dehnung",
@@ -55493,6 +55560,9 @@
    ],
    "secondary": [
     "gesaess"
+   ],
+   "gedehnt": [
+    "gesaess"
    ]
   },
   "muskel_rolle": "dehnung",
@@ -55582,6 +55652,9 @@
    ],
    "secondary": [
     "beinbeuger"
+   ],
+   "gedehnt": [
+    "beinbeuger"
    ]
   },
   "muskel_rolle": "dehnung",
@@ -55666,6 +55739,10 @@
    "secondary": [
     "waden",
     "unterer-ruecken"
+   ],
+   "gedehnt": [
+    "waden",
+    "unterer-ruecken"
    ]
   },
   "muskel_rolle": "dehnung",
@@ -55748,6 +55825,10 @@
    "secondary": [
     "adduktoren",
     "hueftbeuger"
+   ],
+   "gedehnt": [
+    "gesaess-seite",
+    "adduktoren"
    ]
   },
   "muskel_rolle": "dehnung",
@@ -55829,7 +55910,8 @@
    "secondary": [
     "gesaess-seite",
     "adduktoren"
-   ]
+   ],
+   "gedehnt": []
   },
   "muskel_rolle": "dehnung",
   "koerpergewicht_anteil": null,
@@ -55911,7 +55993,8 @@
    "secondary": [
     "gesaess-seite",
     "unterer-ruecken"
-   ]
+   ],
+   "gedehnt": []
   },
   "muskel_rolle": "dehnung",
   "koerpergewicht_anteil": null,
@@ -56064,7 +56147,8 @@
    ],
    "secondary": [
     "hueftbeuger"
-   ]
+   ],
+   "gedehnt": []
   },
   "muskel_rolle": "dehnung",
   "koerpergewicht_anteil": null,
@@ -56144,6 +56228,9 @@
     "bauch-seitlich"
    ],
    "secondary": [
+    "gesaess"
+   ],
+   "gedehnt": [
     "gesaess"
    ]
   },
@@ -56297,7 +56384,8 @@
    ],
    "secondary": [
     "oberer-ruecken"
-   ]
+   ],
+   "gedehnt": []
   },
   "muskel_rolle": "dehnung",
   "koerpergewicht_anteil": null,
@@ -56373,7 +56461,8 @@
    ],
    "secondary": [
     "gesaess"
-   ]
+   ],
+   "gedehnt": []
   },
   "muskel_rolle": "dehnung",
   "koerpergewicht_anteil": null,
@@ -56528,7 +56617,8 @@
    ],
    "secondary": [
     "hueftbeuger"
-   ]
+   ],
+   "gedehnt": []
   },
   "muskel_rolle": "dehnung",
   "koerpergewicht_anteil": null,
@@ -56608,7 +56698,8 @@
    "secondary": [
     "bauch-gerade",
     "trizeps"
-   ]
+   ],
+   "gedehnt": []
   },
   "muskel_rolle": "dehnung",
   "koerpergewicht_anteil": null,
@@ -57008,6 +57099,9 @@
    ],
    "secondary": [
     "schulter-vorne"
+   ],
+   "gedehnt": [
+    "schulter-vorne"
    ]
   },
   "muskel_rolle": "dehnung",
@@ -57087,6 +57181,9 @@
    ],
    "secondary": [
     "schulter-vorne"
+   ],
+   "gedehnt": [
+    "schulter-vorne"
    ]
   },
   "muskel_rolle": "dehnung",
@@ -57159,6 +57256,9 @@
     "latissimus"
    ],
    "secondary": [
+    "saegemuskel"
+   ],
+   "gedehnt": [
     "saegemuskel"
    ]
   },
@@ -57236,6 +57336,9 @@
     "schulter-hinten"
    ],
    "secondary": [
+    "oberer-ruecken"
+   ],
+   "gedehnt": [
     "oberer-ruecken"
    ]
   },
@@ -57385,6 +57488,9 @@
    ],
    "secondary": [
     "latissimus"
+   ],
+   "gedehnt": [
+    "latissimus"
    ]
   },
   "muskel_rolle": "dehnung",
@@ -57459,6 +57565,10 @@
     "bizeps"
    ],
    "secondary": [
+    "brust",
+    "schulter-vorne"
+   ],
+   "gedehnt": [
     "brust",
     "schulter-vorne"
    ]
@@ -57610,7 +57720,8 @@
    ],
    "secondary": [
     "brust"
-   ]
+   ],
+   "gedehnt": []
   },
   "muskel_rolle": "dehnung",
   "koerpergewicht_anteil": null,
@@ -57688,7 +57799,8 @@
    ],
    "secondary": [
     "oberer-ruecken"
-   ]
+   ],
+   "gedehnt": []
   },
   "muskel_rolle": "dehnung",
   "koerpergewicht_anteil": null,
@@ -57837,7 +57949,8 @@
    ],
    "secondary": [
     "nacken-trapez"
-   ]
+   ],
+   "gedehnt": []
   },
   "muskel_rolle": "dehnung",
   "koerpergewicht_anteil": null,
@@ -58138,6 +58251,9 @@
    ],
    "secondary": [
     "latissimus"
+   ],
+   "gedehnt": [
+    "latissimus"
    ]
   },
   "muskel_rolle": "dehnung",
@@ -58368,6 +58484,9 @@
     "gesaess"
    ],
    "secondary": [
+    "gesaess-seite"
+   ],
+   "gedehnt": [
     "gesaess-seite"
    ]
   },
