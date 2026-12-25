@@ -17,12 +17,19 @@ SP = 0
 WRIST = 88            # Loeser kommt bei festem palm auf ~88; Vorgabe = Loeserwert (A3: flache Hand 60..95)
 # Startwerte der Fehlerspur ferse-hebt fest, damit ein erneuter Lauf dasselbe Ergebnis liefert (die Schleife unten
 # uebernimmt Loeserwerte und wuerde sonst bei jedem Lauf weiterwandern).
-FH = {"halten": 72, "halten2": 71}
+# Opus-Gate 4 (25.12.2026): Fehlerbild zeigte eine andere Haltung (Vorderknie 6 statt 37 Grad, Rumpf 5 statt 14, Huefte
+# 10 cm naeher zur Wand, hinterer Fuss 9 cm vor). Jetzt: Ballen hinten an der Basisstelle (x -27), Ferse 6 cm hoch,
+# ankle_r fest, Startwerte = Basis; Folge der Fersenhebung: Huefte steigt, Vorderknie 37 -> 20, Rumpf 14 -> 11, Huefte bleibt (x +1 cm).
+BALL_R_X, ANKLE_R = -27.0, 8   # ankle_r fest (nicht frei) -> Ferse 6,1 cm (Norm 5-12); 12 -> 4,9 cm
+FREI = ["root", "trunk", "neck", "arm", "hip", "hip_abd", "hip_rot", "knee", "ankle_l"]
+BASIS = {k["name"]: k["pose"] for k in d["keyframes"]}
 for f in d["fehler"]:
     if f["id"] == "ferse-hebt":
         for n, k in f["keyframes"].items():
-            k["pose"].update({"ankle_r": -20, "shoulder_l": FH[n], "shoulder_r": FH[n], "hip_l": 21, "knee_l": 12,
-                              "ankle_l": -7, "knee_r": 3, "trunk": 3, "hip_rot_r": 0})
+            k["pose"] = {q: v for q, v in BASIS[n].items() if q not in ("root",)}
+            k["pose"].update({"ankle_r": ANKLE_R, "knee_r": 6, "knee_l": 32, "trunk": 16, "hip_rot_r": 0})
+            k["free"] = FREI
+            k["fix"] = [q for q in k["fix"] if q["point"] != "heel_r"]
 d["hands"] = {"both": "flat"}
 tracks = [k for k in d["keyframes"]] + [k for f in d["fehler"] for k in f["keyframes"].values()]
 for k in tracks:
@@ -40,10 +47,10 @@ for f in d["fehler"]:
         k["pose"]["shoulder_plane_l"] = SP
         k["pose"]["shoulder_plane_r"] = SP
         if f["id"] == "ferse-hebt":
-            k["pose"]["ankle_r"] = -20
+            k["pose"]["ankle_r"] = ANKLE_R
             for q in k["fix"]:
                 if q["point"] == "ball_r":
-                    q["at"] = [-18.0, 1.1, -12]
+                    q["at"] = [BALL_R_X, 1.1, -12]
 fe = [f for f in d["fehler"] if f["id"] == "ferse-hebt"][0]
 for _ in range(2):      # Vorgaben der Fehlerspur auf die Loeserwerte (Fixpunkte bestimmen die Pose)
     tr = P.Exercise(d).variants["fehler:ferse-hebt"]

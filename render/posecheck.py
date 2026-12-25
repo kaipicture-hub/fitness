@@ -753,7 +753,9 @@ def _check_s8(ex, errs):
             S = tr.model.fk(params)
             for sd in ("l", "r"):
                 wr, ft = P.point(S, f"wrist_{sd}"), P.point(S, f"fingertip_{sd}")
-                greift = f"grip_{sd}" in held or any(str(f.get("point", "")).startswith("grip_") for f in fix)
+                # Opus-Gate 4: seitengenau; nur bei gespiegelter Pose (mirror) gilt der grip_l-Fixpunkt auch rechts
+                gp = {str(f.get("point", "")) for f in fix}
+                greift = f"grip_{sd}" in held or f"grip_{sd}" in gp or (tr.model.mirror and "grip_l" in gp)
                 for i in range(9):
                     q = tuple(wr[m] + (ft[m] - wr[m]) * i / 8 for m in range(3))
                     hits = [(("Boden", 0), -q[1], S8_TOL)] if boden else []

@@ -663,6 +663,9 @@ def measure(model, params, m):
     if typ == "abstand":
         a, b = point(S, m["punkt"]), point(S, m["bezug"])
         return math.dist(a, b)
+    if typ == "abstand_seite":            # Abstand in der Seitenebene x/y ohne z (Opus-Gate 4: Brust zur Stangenachse,
+        a, b = point(S, m["punkt"]), point(S, m["bezug"])   # seitlicher Griffversatz zaehlt nicht)
+        return math.hypot(a[0] - b[0], a[1] - b[1])
     if typ in ("dx", "dy", "dz"):
         i = "xyz".index(typ[1])
         return point(S, m["punkt"])[i] - point(S, m["bezug"])[i]

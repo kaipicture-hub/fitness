@@ -6805,12 +6805,12 @@
     },
     {
      "kf": "umkehr",
-     "messung": "abstand",
-     "text": "Brust an Stange/Griffen (cm Abstand)",
+     "messung": "abstand_seite",
+     "text": "Brust an Stange/Griffen (cm Abstand, Seitenebene)",
      "max": 14,
      "punkt": "chest_mid",
      "bezug": "grip_l",
-     "kommentar": "Zugziel Brustbein/Oberbauch."
+     "kommentar": "Zugziel Brustbein/Oberbauch. | Opus-Gate 4 2026-12-25: Messung abstand (3D) -> abstand_seite (x/y), max 14 bleibt. Messfehler: 3D enthielt den seitlichen Griffversatz (z 19) und war unerfuellbar (wie bankdruecken-lh 08.12.)."
     },
     {
      "kf": "umkehr",
@@ -6921,13 +6921,13 @@
      "pruefungen": [
       {
        "kf": "umkehr",
-       "messung": "abstand",
+       "messung": "abstand_seite",
        "text": "Brust 26-50 cm vor der Stange",
        "min": 26,
        "max": 50,
        "punkt": "chest_mid",
        "bezug": "grip_l",
-       "kommentar": "Zugweg unvollständig."
+       "kommentar": "Zugweg unvollständig. | Opus-Gate 4 2026-12-25: abstand -> abstand_seite wie Basis, 26..50 bleibt (disjunkt zu <= 14)."
       },
       {
        "kf": "umkehr",
@@ -14184,10 +14184,11 @@
     "requisiten": [
      {
       "typ": "hackmaschine",
-      "lehne": "60-70° zur Waagerechten",
-      "fussplatte": "geneigt 25-40°",
+      "lehne": "45-55° zur Waagerechten (winkel ~50, trunk -45..-40)",
+      "fussplatte": "geneigt 15-25° (tilt ~20)",
       "w_z": "Plattform mind. 60",
-      "zweck": "Rücken/Schultern am Schlitten (A1: upper_back/pelvis_back auf Polster), Füße auf der Plattform (heel/ball)"
+      "zweck": "Rücken/Schultern am Schlitten (A1: upper_back/pelvis_back auf Polster), Füße auf der Plattform (heel/ball)",
+      "opus_gate_4": "2026-12-25 Rig statt Norm: Lehne 60-70° und Platte 25-50° (P4-Versuch tilt 50) erzwingen Hüfte 17, Knie 66, Sprunggelenk 35 (Anschlag). FK-Lehrbuchpose (trunk -45, Oberschenkel +5° über waagerecht, Knie 100, Platte 20) erfüllt alle Normen: Hüfte 50, Sprunggelenk 25. Fußplatte so weit vorn, dass pelvis_back unten ~49 cm hinter und ~39 cm über der Ferse liegt (P4-Versuch: Ferse ~26 cm zu weit hinten; mit pivot [8,22], winkel 50 -> platte.p ~[38,6])."
      }
     ],
     "isometrisch": false,
@@ -24777,6 +24778,24 @@
        "punkt": "heel_r",
        "bezug": "toe_r",
        "kommentar": "Sichtbar."
+      },
+      {
+       "kf": "alle",
+       "messung": "gelenk",
+       "text": "Vorderes Knie bleibt gebeugt (Haltung wie Basis)",
+       "min": 15,
+       "max": 60,
+       "gelenk": "knee_l",
+       "kommentar": "Opus-Gate 4 2026-12-25 (Stopp-Regel): Fehlerspur darf nur die Ferse heben; Fersenhebung um 6 cm hebt die Huefte, Vorderknie ~20 (FK). Alter Stand 6-7 (aufrecht, andere Haltung)."
+      },
+      {
+       "kf": "alle",
+       "messung": "gelenk",
+       "text": "Rumpf bleibt zur Wand geneigt",
+       "min": 8,
+       "max": 30,
+       "gelenk": "trunk",
+       "kommentar": "Opus-Gate 4 2026-12-25 (Stopp-Regel): wie Basis 8-30; alter Stand 4-5."
       }
      ]
     },

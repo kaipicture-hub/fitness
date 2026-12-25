@@ -375,6 +375,7 @@
               "dy",
               "dz",
               "abstand",
+              "abstand_seite",
               "gelenk",
               "segment_horizontal",
               "segment_vertikal",
