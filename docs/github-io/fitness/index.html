@@ -2,10 +2,11 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<!-- Muss in den ersten 10 kB stehen: Home Assistant erlaubt damit die Rückleitung in die App (Custom-Scheme). -->
-<link rel="redirect_uri" href="fitapp://auth-callback">
+<!-- client_id der Fitness-App. Die Rückleitung liegt auf derselben Origin, deshalb steht hier bewusst
+     KEIN <link rel="redirect_uri">: ein Custom-Scheme könnte jede fremde App ebenfalls anmelden. -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'">
 <title>Fitness</title>
 </head>
 <body>

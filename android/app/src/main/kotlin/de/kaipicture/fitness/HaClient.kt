@@ -197,7 +197,7 @@ class HaClient(private val tokens: TokenSpeicher, private val http: OkHttpClient
         override fun close() { ws.close(1000, null) }
     }
 
-    private val clientId: String get() = BuildConfig.HA_CLIENT_ID
+    private val clientId: String get() = AppConfig.CLIENT_ID
 
     companion object {
         private val JSON = "application/json; charset=utf-8".toMediaType()

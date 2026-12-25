@@ -41,6 +41,7 @@ import androidx.webkit.WebViewCompat
 import androidx.webkit.WebViewFeature
 import de.kaipicture.fitness.kern.Antwort
 import de.kaipicture.fitness.kern.Json
+import de.kaipicture.fitness.kern.Pkce
 import de.kaipicture.fitness.kern.RpcRouter
 import java.io.File
 import java.util.UUID
@@ -228,7 +229,7 @@ class MainActivity : FragmentActivity(), UiDienste {
     private fun behandleIntent(eingang: Intent?) {
         val i = eingang ?: return
         val daten: Uri? = i.data
-        if (daten != null && daten.scheme == AppConfig.REDIRECT_SCHEMA && daten.host == AppConfig.REDIRECT_HOST) {
+        if (daten != null && Pkce.istRueckleitung(daten.toString(), AppConfig.RUECKLEITUNGEN)) {
             i.data = null // einmal verwenden
             io.execute { HaLogin.abschliessen(applicationContext, daten) }
         }

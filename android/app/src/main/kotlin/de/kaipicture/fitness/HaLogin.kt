@@ -6,20 +6,15 @@ import de.kaipicture.fitness.kern.HaUrl
 import de.kaipicture.fitness.kern.Pkce
 import java.io.IOException
 
-/** Anmeldung bei Home Assistant: Start (Custom Tab, PKCE) und Abschluss über die Rückleitung `fitapp://auth-callback`. */
+/** Anmeldung bei Home Assistant: Start (Custom Tab, PKCE) und Abschluss über den App-Link [AppConfig.REDIRECT_URI]. */
 object HaLogin {
-    // Auflage A1, noch nicht aktiv: verifizierter App-Link als redirect_uri (Manifest + docs/pages). Zum Umschalten müssen
-    // `starte`/`abschliessen` und die Prüfung in MainActivity.behandleIntent diese Werte statt AppConfig.REDIRECT_* nutzen.
-    const val APP_LINK_HOST = "kaipicture-hub.github.io"
-    const val APP_LINK_URI = "https://$APP_LINK_HOST/fitness/auth-callback"
-
     /** Bereitet den Login vor und liefert die Adresse für den Custom Tab. */
     fun starte(c: Context, haEingabe: String): String {
         val ha = HaUrl.normalisiere(haEingabe)
         val verifier = Pkce.neuerVerifier()
         val state = Pkce.neuerState()
         Dienste.tokens(c).speichereLoginVersuch(ha, verifier, state)
-        return Pkce.authorizeUrl(ha, BuildConfig.HA_CLIENT_ID, AppConfig.REDIRECT_URI, state, Pkce.challenge(verifier))
+        return Pkce.authorizeUrl(ha, AppConfig.CLIENT_ID, AppConfig.REDIRECT_URI, state, Pkce.challenge(verifier))
     }
 
     /** Wird mit der Rückleitung aufgerufen (Arbeits-Thread). Meldet das Ergebnis als Ereignis `ha.login`. */
@@ -30,7 +25,7 @@ object HaLogin {
             Ereignisse.melde("ha.login", """{"ok":false,"fehler":"Kein Anmeldeversuch offen"}""")
             return
         }
-        val r = Pkce.pruefeRueckleitung(rueckleitung.toString(), AppConfig.REDIRECT_SCHEMA, AppConfig.REDIRECT_HOST, versuch.state)
+        val r = Pkce.pruefeRueckleitung(rueckleitung.toString(), AppConfig.RUECKLEITUNGEN, versuch.state)
         // Fremde Rückleitung (falscher State, z. B. von einer anderen App gesendet) verbraucht den offenen Versuch nicht.
         if (r.stateOk) tokens.verwerfeLoginVersuch()
         if (r.code == null) {

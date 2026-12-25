@@ -138,18 +138,44 @@ class PkceTest {
         assertEquals("action=revoke&token=r", Pkce.tokenFormularWiderruf("r"))
     }
 
+    private val appLink = "https://pages.example.invalid/fitness/auth-callback"
+    private val ziele = listOf(appLink, "$appLink/", "fitapp://auth-callback")
+
+    private fun pruefe(uri: String) = Pkce.pruefeRueckleitung(uri, ziele, "S1")
+
     @Test fun rueckleitung() {
-        val ok = Pkce.pruefeRueckleitung("fitapp://auth-callback?code=abc%2B1&state=S1", "fitapp", "auth-callback", "S1")
-        assertEquals("abc+1", ok.code); assertNull(ok.fehler); assertTrue(ok.stateOk)
+        for (basis in ziele) {
+            val ok = pruefe("$basis?code=abc%2B1&state=S1&storeToken=true")
+            assertEquals("abc+1", ok.code); assertNull(ok.fehler); assertTrue(ok.stateOk)
+        }
         // falscher State (z. B. fremde App) darf den offenen Versuch nicht verbrauchen
-        assertFalse(Pkce.pruefeRueckleitung("fitapp://auth-callback?code=abc&state=X", "fitapp", "auth-callback", "S1").stateOk)
-        assertTrue(Pkce.pruefeRueckleitung("fitapp://auth-callback?error=access_denied&state=S1", "fitapp", "auth-callback", "S1").stateOk)
-        assertNull(Pkce.pruefeRueckleitung("fitapp://auth-callback?code=abc&state=X", "fitapp", "auth-callback", "S1").code)
-        assertNull(Pkce.pruefeRueckleitung("fitapp://auth-callback?code=abc", "fitapp", "auth-callback", "S1").code)
-        assertNull(Pkce.pruefeRueckleitung("fitapp://anderer?code=abc&state=S1", "fitapp", "auth-callback", "S1").code)
-        assertNull(Pkce.pruefeRueckleitung("https://auth-callback?code=abc&state=S1", "fitapp", "auth-callback", "S1").code)
-        assertNull(Pkce.pruefeRueckleitung("fitapp://auth-callback?error=access_denied&state=S1", "fitapp", "auth-callback", "S1").code)
-        assertNull(Pkce.pruefeRueckleitung("%%%", "fitapp", "auth-callback", "S1").code)
+        assertFalse(pruefe("$appLink?code=abc&state=X").stateOk)
+        assertNull(pruefe("$appLink?code=abc&state=X").code)
+        assertNull(pruefe("$appLink?code=abc").code)
+        assertTrue(pruefe("$appLink?error=access_denied&state=S1").stateOk)
+        assertNull(pruefe("$appLink?error=access_denied&state=S1").code)
+    }
+
+    @Test fun fremdeRueckleitungsAdressen() {
+        listOf(
+            "http://pages.example.invalid/fitness/auth-callback",
+            "https://pages.example.invalid.evil.invalid/fitness/auth-callback",
+            "https://evil.invalid/fitness/auth-callback",
+            "https://u@pages.example.invalid/fitness/auth-callback",
+            "https://pages.example.invalid:8443/fitness/auth-callback",
+            "https://pages.example.invalid/fitness/auth-callback.html",
+            "https://pages.example.invalid/fitness/auth-callback//",
+            "https://pages.example.invalid/fitness/x/../auth-callback",
+            "https://pages.example.invalid/fitness/auth%2Dcallback",
+            "https://pages.example.invalid/fitness/",
+            "fitapp://anderer",
+            "fitapp://auth-callback/x",
+            "https://auth-callback",
+            "%%%",
+        ).forEach {
+            assertFalse(it, Pkce.istRueckleitung(it, ziele))
+            assertNull(it, pruefe("$it?code=abc&state=S1").code)
+        }
     }
 }
 

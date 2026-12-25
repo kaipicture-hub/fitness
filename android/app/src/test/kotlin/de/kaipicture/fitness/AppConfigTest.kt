@@ -29,5 +29,10 @@ class AppConfigWeiteresTest {
         assertEquals(null, AppConfig.webViewHauptversion("abc"))
     }
 
-    @Test fun rueckleitungPasstZumManifest() = assertEquals("fitapp://auth-callback", AppConfig.REDIRECT_URI)
+    @Test fun rueckleitungPasstZumManifest() {
+        assertEquals("https://kaipicture-hub.github.io/fitness/auth-callback", AppConfig.REDIRECT_URI)
+        // Home Assistant verlangt für redirect_uri dieselbe Origin wie die client_id (sonst <link rel="redirect_uri">).
+        assertTrue(AppConfig.REDIRECT_URI.startsWith(AppConfig.CLIENT_ID))
+        assertTrue(AppConfig.REDIRECT_URI in AppConfig.RUECKLEITUNGEN)
+    }
 }

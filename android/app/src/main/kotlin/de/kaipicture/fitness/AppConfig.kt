@@ -13,10 +13,18 @@ object AppConfig {
     /** Name des JS-Objekts der Brücke (WebViewCompat.addWebMessageListener). */
     const val BRIDGE_NAME = "fitnessBridge"
 
-    /** OAuth-Rückleitung (Manifest-Intent-Filter); die client_id-Seite (WP13) verweist per `<link rel="redirect_uri">` darauf. */
-    const val REDIRECT_SCHEMA = "fitapp"
-    const val REDIRECT_HOST = "auth-callback"
-    const val REDIRECT_URI = "$REDIRECT_SCHEMA://$REDIRECT_HOST"
+    /**
+     * OAuth (Auflage A1): client_id-Seite und verifizierter App-Link auf derselben Origin (docs/github-io/).
+     * Home Assistant bekommt immer nur [REDIRECT_URI]; die client_id-Seite nennt bewusst kein Custom-Scheme.
+     */
+    const val CLIENT_ID = "https://kaipicture-hub.github.io/fitness/"
+    const val REDIRECT_URI = "${CLIENT_ID}auth-callback"
+
+    /**
+     * Von der App angenommene Rückleitungen: App-Link (GitHub Pages ergänzt ggf. den Schrägstrich) und der Knopf der
+     * Ausweichseite (`intent://` mit `package=`, erreicht nur diese App). Alle gleich im Manifest.
+     */
+    val RUECKLEITUNGEN = listOf(REDIRECT_URI, "$REDIRECT_URI/", "fitapp://auth-callback")
 
     /** Mindest-WebView (architektur.md §5.5). */
     const val MIN_WEBVIEW_HAUPTVERSION = 120

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<!-- Keine externen Inhalte, keine Netzanfragen. Nach Änderung an Skript oder Stil die Hashes neu berechnen. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'sha256-bZ5uTwjh8SWwSZzATgxvIP9BIR/QzsB9/Owz0Yma+6M='; style-src 'sha256-uAe7gsW1ETz8IqqXzoLZnZTH+HxzBTts/3efAOI//Jk='; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Fitness – Anmeldung</title>
+<style>body{font:18px/1.5 sans-serif;max-width:32rem;margin:2rem auto;padding:0 1rem}a{display:inline-block;padding:.7rem 1rem;border:2px solid;border-radius:.5rem}[hidden]{display:none}</style>
+</head>
+<body>
+<h1>Fitness</h1>
+<div id="weiter" hidden>
+<p>Fast fertig. Die Fitness-App hat sich nicht von selbst geöffnet.</p>
+<p><a id="zurueck" href="#">Zurück zur Fitness-App</a></p>
+<p>Passiert nichts, ist die App auf diesem Gerät nicht installiert. Dann diese Seite einfach schließen.</p>
+</div>
+<p id="leer">Diese Seite schließt nur die Anmeldung der Fitness-App ab. Bitte die Anmeldung in der App neu starten.</p>
+<script>
+  // Code und State nur im Arbeitsspeicher halten und sofort aus Adresszeile und Verlauf entfernen.
+  (function () {
+    var abfrage = location.search;
+    history.replaceState(null, "", location.pathname);
+    if (!/[?&]state=/.test(abfrage)) return;
+    // `package=` übergibt ausschließlich an unsere App. Erst beim Antippen, nie automatisch.
+    var knopf = document.getElementById("zurueck");
+    knopf.href = "intent://auth-callback" + abfrage.replace(/#/g, "%23") + "#Intent;scheme=fitapp;package=de.kaipicture.fitness;end";
+    document.getElementById("weiter").hidden = false;
+    document.getElementById("leer").hidden = true;
+  })();
+</script>
+</body>
+</html>

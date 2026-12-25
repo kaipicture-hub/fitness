@@ -43,13 +43,22 @@ object Pkce {
     /** Ergebnis der Rückleitung: `code` oder ein Fehlertext (nie der Code/State im Text). */
     class Rueckleitung(val code: String?, val fehler: String?, val stateOk: Boolean = false)
 
+    /** Exakter Vergleich von Schema, Authority (inkl. Port/Userinfo) und Pfad; Query und Fragment zählen nicht. */
+    fun istRueckleitung(uri: String, ziele: List<String>): Boolean {
+        val u = try { URI(uri) } catch (_: Exception) { return false }
+        return ziele.any { ziel ->
+            val z = URI(ziel)
+            u.scheme == z.scheme && u.rawAuthority == z.rawAuthority && u.rawPath == z.rawPath
+        }
+    }
+
     /**
-     * Prüft die Rückleitung `<schema>://<host>?code=…&state=…`. Schema/Host müssen exakt stimmen und der State muss dem
+     * Prüft die Rückleitung `<ziel>?code=…&state=…`. Die Adresse muss zu einem der Ziele passen und der State dem
      * gemerkten entsprechen (CSRF-Schutz); sonst wird nichts angenommen.
      */
-    fun pruefeRueckleitung(uri: String, erwartetSchema: String, erwartetHost: String, erwarteterState: String): Rueckleitung {
-        val u = try { URI(uri) } catch (_: Exception) { return Rueckleitung(null, "ungültige Rückleitung") }
-        if (u.scheme != erwartetSchema || u.host != erwartetHost) return Rueckleitung(null, "ungültige Rückleitung")
+    fun pruefeRueckleitung(uri: String, ziele: List<String>, erwarteterState: String): Rueckleitung {
+        if (!istRueckleitung(uri, ziele)) return Rueckleitung(null, "ungültige Rückleitung")
+        val u = URI(uri)
         val q = abfrage(u.rawQuery)
         if (q["state"] == null || !gleich(q["state"]!!, erwarteterState)) return Rueckleitung(null, "State stimmt nicht")
         if (q["error"] != null) return Rueckleitung(null, "Anmeldung abgebrochen", stateOk = true)

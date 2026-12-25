@@ -18,9 +18,8 @@ android {
         versionName = System.getenv("FITNESS_VERSION_NAME") ?: "0.0.0-dev"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
-        // client_id-Seite (GitHub Pages, WP13) und Release-Seite: Platzhalter, CI/Release setzen die echten Werte per Umgebung.
-        // Nie echte Adressen im Repo (tools/check_repo_privat.py).
-        buildConfigField("String", "HA_CLIENT_ID", "\"" + (System.getenv("FITNESS_HA_CLIENT_ID") ?: "https://client-id.example.invalid/") + "\"")
+        // Release-Seite: Platzhalter, CI/Release setzen den echten Wert per Umgebung. Die client_id steht fest in
+        // AppConfig.kt, weil sie zum App-Link im Manifest passen muss (Auflage A1).
         buildConfigField("String", "RELEASES_URL", "\"" + (System.getenv("FITNESS_RELEASES_URL") ?: "https://releases.example.invalid/") + "\"")
     }
 

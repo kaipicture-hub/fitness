@@ -1,6 +1,6 @@
 # Release bei Tag v1.2.3 oder v1.2.3-rc1 (umsetzungsplan.md §3).
 # Secrets (Repo oder Umgebung `release`): ANDROID_KEYSTORE_B64, ANDROID_KEYSTORE_PASS, ANDROID_KEY_ALIAS, ANDROID_KEY_PASS,
-# HA_ADDONS_TOKEN (optional), FITNESS_PRIVAT_PATTERNS (optional). Variable FITNESS_HA_CLIENT_ID (optional, client_id-Seite).
+# HA_ADDONS_TOKEN (optional), FITNESS_PRIVAT_PATTERNS (optional).
 name: Release
 
 on:
@@ -101,7 +101,6 @@ jobs:
           FITNESS_VERSION_NAME: ${{ needs.version.outputs.name }}
           FITNESS_VERSION_CODE: ${{ needs.version.outputs.code }}
           FITNESS_RELEASES_URL: https://github.com/${{ github.repository }}/releases
-          FITNESS_HA_CLIENT_ID: ${{ vars.FITNESS_HA_CLIENT_ID || format('https://{0}.github.io/fitness/', github.repository_owner) }}
         run: ./gradlew --no-daemon assembleRelease
       - name: Prüfen und benennen
         env:
@@ -113,7 +112,12 @@ jobs:
           if [ "$SIGNIERT" = true ]; then
             signer=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
             "$signer" verify --print-certs "$apk" | tee "$RUNNER_TEMP/cert.txt"
-            { echo "### Zertifikat (SHA-256 für assetlinks.json und Entwicklerkonto)"; echo '```'; grep -i 'SHA-256' "$RUNNER_TEMP/cert.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+            fp=$(grep -i 'certificate SHA-256 digest' "$RUNNER_TEMP/cert.txt" | head -1 | awk '{print $NF}' | tr 'a-f' 'A-F' | sed 's/../&:/g; s/:$//')
+            [[ "$fp" =~ ^([0-9A-F]{2}:){31}[0-9A-F]{2}$ ]] || { echo "::error::Fingerabdruck nicht lesbar"; exit 1; }
+            { echo "### Fingerabdruck (SHA-256) für assetlinks.json"; echo '```'; echo "$fp"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+            if ! curl -fsS --max-time 20 https://kaipicture-hub.github.io/.well-known/assetlinks.json | grep -qiF "$fp"; then
+              echo "::warning::assetlinks.json auf kaipicture-hub.github.io fehlt oder hat einen anderen Fingerabdruck (App-Link wird nicht verifiziert)"
+            fi
             cp "$apk" release/fitness.apk          # fester Name für Obtainium
           else
             cp "$apk" release/fitness-unsigniert.apk

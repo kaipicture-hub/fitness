@@ -40,20 +40,24 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-            <!-- OAuth-Rückleitung von Home Assistant (client_id-Seite verweist per <link rel="redirect_uri"> hierher). PKCE + State schützen den Code. -->
+            <!-- Auflage A1: OAuth-Rückleitung als verifizierter App-Link (docs/github-io/.well-known/assetlinks.json).
+                 Werte wie AppConfig.RUECKLEITUNGEN. -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" />
+                <data android:host="kaipicture-hub.github.io" />
+                <data android:path="/fitness/auth-callback" />
+                <data android:path="/fitness/auth-callback/" />
+            </intent-filter>
+            <!-- Nur für den Knopf der Ausweichseite, falls die Verifikation fehlschlägt (intent:// mit package=).
+                 Home Assistant leitet nie hierher: die client_id-Seite nennt dieses Schema nicht. -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:host="auth-callback" android:scheme="fitapp" />
-            </intent-filter>
-            <!-- Auflage A1 (vorbereitet): verifizierter App-Link, gilt erst mit echtem Fingerabdruck in assetlinks.json.
-                 Werte wie HaLogin.APP_LINK_*; MainActivity wertet ihn noch nicht aus (Custom-Scheme oben ist aktiv). -->
-            <intent-filter android:autoVerify="true">
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="https" android:host="kaipicture-hub.github.io" android:path="/fitness/auth-callback" />
             </intent-filter>
         </activity>
 
