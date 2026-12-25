@@ -246,8 +246,8 @@ async function beschwerdenTests() {
   await detail(p, "beinpresse");
   const dg = await p.evaluate(() => { const e = document.querySelector(".hinweise .banner-danger"); return e ? e.textContent : null; });
   ok("Detail: „Nicht empfohlen“ mit Grund und Alternative, Übung bleibt sichtbar", dg && /Nicht empfohlen/.test(dg) && /Grund/.test(dg) && /Alternative/.test(dg) && (await p.locator(".clip-detail").count()) === 1, dg?.slice(0, 160));
-  // Passt
-  await detail(p, "plank");
+  // Passt: Übung ohne Schulter-/Knie-Last. Plank taugt nicht: unbeantwortete OP-Frage gilt als „frisch operiert“ (A4.2) → Vorsicht.
+  await detail(p, "clamshell");
   ok("Detail: ‚Passt‘ nur als Hinweis, kein Aktions-Banner", (await p.locator(".hinweise .banner-success, .hinweise .banner-info").count()) === 1);
   await p.ctx.close();
 
