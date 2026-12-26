@@ -47,6 +47,14 @@ const SCHWER: Record<Exclude<Schwierigkeit, "alle">, [number, number]> = { leich
 const kat = (k: string): string => t(`kat.${k}` as TextKey);
 
 // ------------------------------------------------------------------ Anwenden
+/** Hotelmodus-Regel. Katalog: `hotelTauglich`. Eigene haben keine Angaben zu Platz/Lautstärke: Ort „unterwegs“ und nur Geräte,
+ *  die es unterwegs geben kann (dieselbe Ableitung wie die Katalog-`orte`). */
+function hotelOk(inh: Inhalt): (x: UiUebung) => boolean {
+  const { available } = suche.equipmentLogik(inh.equipment);
+  const unterwegs = suche.ortEquipment(inh.equipment, ["unterwegs"])["unterwegs"]!;
+  return (x) => (x.eigen ? x.orte.includes("unterwegs") && available(x, unterwegs) : suche.hotelTauglich(x));
+}
+
 let moeglichCache: { key: string; set: Set<string> } | null = null;
 /** IDs der Übungen, die mit „Was ich habe“ (und Hotelmodus) machbar sind. */
 export function moeglich(inh: Inhalt, f: Filter): Set<string> {
@@ -55,8 +63,13 @@ export function moeglich(inh: Inhalt, f: Filter): Set<string> {
   const key = `${inh.stand}|${orteVersion()}|${ort?.id ?? ""}|${f.ort ?? ""}|${hotel}`;
   if (moeglichCache?.key === key) return moeglichCache.set;
   const set = new Set(suche.uebungenMitEquipment(inh.katalog, inh.equipment, habeVon(inh, ort), undefined, hotel).map((x) => x.id));
-  // Selbst angelegte Übungen gelten als machbar (auch ohne erfasstes Gerät); Hotel-Tauglichkeit ist unbekannt.
-  if (!hotel) for (const x of inh.katalog) if (x.eigen && !x.entfernt) set.add(x.id);
+  // Eigene Übungen: Geräte wie im Katalog (ohne Angabe: keins nötig); im Hotelmodus gilt für sie `hotelOk`.
+  if (hotel) {
+    const { expand, available } = suche.equipmentLogik(inh.equipment);
+    const have = expand(habeVon(inh, ort));
+    const ok = hotelOk(inh);
+    for (const x of inh.katalog) if (x.eigen && !x.entfernt && ok(x) && available(x, have)) set.add(x.id);
+  }
   moeglichCache = { key, set };
   return set;
 }
@@ -97,11 +110,12 @@ export function wende(inh: Inhalt, f: Filter, sicht: Sicht, ohneStatusFilter = f
   const start = q ? (inh.such.suche(q) as UiUebung[]) : alleSortiert(inh);
   const hab = f.wasIchHabe ? moeglich(inh, f) : null;
   const hotel = istHotel(f);
+  const imHotel = hotelOk(inh);
   const [smin, smax] = f.schwierigkeit === "alle" ? [0, 99] : SCHWER[f.schwierigkeit];
   const a = start.filter((x) => {
     if (hab && !hab.has(x.id)) return false;
     if (f.nurEigene && !x.eigen) return false;
-    if (!f.wasIchHabe && hotel && !suche.hotelTauglich(x)) return false;
+    if (!f.wasIchHabe && hotel && !imHotel(x)) return false;
     if (f.ort && !x.orte.includes(f.ort)) return false;
     if (f.kategorie.size && !f.kategorie.has(x.category)) return false;
     if (f.typ.size && !f.typ.has(x.typ)) return false;

@@ -49,7 +49,7 @@ for (const dunkel of [false, true]) {
   await p.click('[data-feld="eigen-neben"] [data-wert="trizeps"]');
   await p.click('[data-feld="eigen-haupt"] [data-wert="trizeps"]');
   ok("Muskel ist nie zugleich Haupt- und Nebenmuskel", (await p.getAttribute('[data-feld="eigen-neben"] [data-wert="trizeps"]', "aria-pressed")) === "false");
-  await p.click('[data-feld="eigen-equipment"] [data-wert="kurzhanteln"]').catch(() => p.click('[data-feld="eigen-equipment"] .chip >> nth=0'));
+  await p.click('[data-feld="eigen-equipment"] [data-wert="stuhl"]'); // Standardgerät: bleibt unter „Was ich habe“ sichtbar
   await p.fill('[data-feld="eigen-notiz"]', "Sack aus dem Keller.\nZwei Bahnen.");
   ok("Formular ohne horizontalen Überlauf", !(await ueberlauf(p)));
   await bild(p, "1_formular", dunkel);
@@ -150,6 +150,52 @@ for (const dunkel of [false, true]) {
   await p.locator("[data-sync]").waitFor();
   ok("Ohne Add-on: Sync „nicht eingerichtet“", (await p.locator('[data-sync="nicht"]').count()) === 1);
   ok("Keine Konsolenfehler", p.fehler.length === 0, p.fehler.slice(0, 3).join(" | "));
+  await p.context().close();
+}
+// Hotelmodus und „Was ich habe“: eigene Übungen nach Ort und Geräten (nur hell)
+{
+  console.log("--- Hotelmodus / Was ich habe");
+  const p = await seite();
+  await p.goto(`${BASE}#/uebungen`);
+  await p.locator('[data-seite="uebungen"][data-bereit]').waitFor();
+  await p.evaluate(() => {
+    const neu = (name, equipment, orte) => window.__fit.store.einfuegen("eigene_uebungen", { name, typ: "kraft", tracking: "wdh", kategorie: "ganzkoerper", muscles: { primary: ["gesaess"], secondary: [] }, equipment, orte }, `own-${window.__fit.store.neueId()}`);
+    const ueberall = ["zuhause", "gym", "unterwegs"];
+    neu("E-frei", [], ueberall);
+    neu("E-matte", [["matte"]], ueberall);
+    neu("E-band", [["band-loop"]], ueberall);
+    neu("E-hantel", [["kurzhanteln"]], ueberall);
+    neu("E-daheim", [], ["zuhause"]);
+  });
+  await p.click('[data-aktion="nur-eigene"]');
+  const namen = async () => { await p.waitForTimeout(300); return (await p.locator(".liste-zeile .uz-name").allTextContents()).sort().join(); };
+  const ist = async (name, soll) => { const n = await namen(); ok(name, n === soll, n); };
+  const equipment = JSON.parse(readFileSync(new URL("../../../data/equipment.json", import.meta.url), "utf8"));
+  const geraet = (id) => { const e = (equipment.equipment ?? equipment).find((q) => q.id === id); return e.kurzname ?? e.name; };
+  const chipIm = (sheet, name) => sheet.getByRole("button", { name, exact: true });
+  const fertig = () => p.locator("dialog.sheet").last().getByRole("button", { name: "Fertig" }).click();
+  const schalte = async (...ids) => {
+    await p.click('[data-aktion="filter"]');
+    await p.click('[data-aktion="equipment"]');
+    for (const id of ids) await chipIm(p.locator("dialog.sheet").last(), geraet(id)).click();
+    await fertig(); await fertig();
+  };
+  const chipImFilter = async (name) => { await p.click('[data-aktion="filter"]'); await chipIm(p.locator("dialog.sheet"), name).click(); await fertig(); };
+
+  await ist("„Was ich habe“: fehlendes Gerät blendet aus, ohne Gerät sichtbar", "E-daheim,E-frei");
+  await chipImFilter("Hotelmodus");
+  await ist("Hotelmodus: nur Ort „unterwegs“ ohne fehlendes Gerät", "E-frei");
+  await schalte("matte", "band-loop", "kurzhanteln");
+  await ist("Hotelmodus: Matte/Band vorhanden sichtbar, Kurzhantel und „nur Zuhause“ nicht", "E-band,E-frei,E-matte");
+  await chipImFilter("Hotelmodus");
+  await ist("„Was ich habe“: vorhandene Geräte zeigen die Übungen", "E-band,E-daheim,E-frei,E-hantel,E-matte");
+  await schalte("matte", "band-loop", "kurzhanteln");
+  await ist("„Was ich habe“: Gerät abgewählt, wieder ausgeblendet", "E-daheim,E-frei");
+  await chipImFilter("Was ich habe");
+  await ist("Ohne „Was ich habe“: alle eigenen", "E-band,E-daheim,E-frei,E-hantel,E-matte");
+  await chipImFilter("Hotelmodus");
+  await ist("Hotelmodus ohne „Was ich habe“: wie Katalog ohne Gerätebestand", "E-band,E-frei,E-matte");
+  ok("Keine Konsolenfehler (Hotelmodus)", p.fehler.length === 0, p.fehler.slice(0, 3).join(" | "));
   await p.context().close();
 }
 await browser.close();
