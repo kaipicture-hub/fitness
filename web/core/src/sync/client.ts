@@ -10,6 +10,7 @@
  * persistent), die Daten bleiben lokal. Erst danach wird der alte Oplog-Eintrag bestätigt.
  * Aus `hole/alle` gelesene verschachtelte Objekte werden hier nie verändert (A3.3).
  */
+import { tabellenDef } from "../model/tables.ts";
 import { rowToChange } from "../store/merge.ts";
 import type { Change } from "../store/merge.ts";
 import { migriereStore } from "../migrations/index.ts";
@@ -226,7 +227,7 @@ export class SyncClient {
       const f = await this.registriere();
       if (f) return fehler(f);
     }
-    if (z.repushOffen && !this.repush) this.repush = this.store.exportiere().map(rowToChange);
+    if (z.repushOffen && !this.repush) this.repush = this.repushAlle();
     let neuRegistriert = false;
     const maxRunden = this.o.maxRunden ?? 100;
     for (let runde = 0; runde < maxRunden; runde++) {
@@ -275,7 +276,7 @@ export class SyncClient {
       // 2. Epoche: andere/ältere Server-DB → Cursor 0 (hat der Server schon getan), alle eigenen Zeilen erneut senden
       if (antwort.reset === true) {
         z.repushOffen = true;
-        this.repush = this.store.exportiere().map(rowToChange);
+        this.repush = this.repushAlle();
         this.o.beiEreignis?.({ art: "server_reset" });
       }
       if (typeof antwort.epoch === "string") z.epoch = antwort.epoch;
@@ -304,6 +305,11 @@ export class SyncClient {
       if (!weiter) return erg;
     }
     return fehler({ art: "protokoll", code: "zu_viele_runden", wiederholbar: true });
+  }
+
+  /** Alle eigenen Zeilen für den Repush nach Server-Reset; vom Server gepflegte Tabellen (`geraete`) lehnt er ab. */
+  private repushAlle(): Change[] {
+    return this.store.exportiere().filter((r) => !tabellenDef(r.tbl)?.nurServer).map(rowToChange);
   }
 
   private async behandleAbgelehnte(z: SyncZustand, rejected: readonly AbgelehntEintrag[], gesendet: readonly Change[]): Promise<{ neuGestempelt: number; endgueltig: number }> {

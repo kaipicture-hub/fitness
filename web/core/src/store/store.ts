@@ -508,7 +508,7 @@ export class Store {
       if (n > 0) {
         geaendert.set(key, arbeit);
         erg.angewendet++;
-        if (alsLokal) lokal.push(ch);
+        if (alsLokal && !tabellenDef(ch.tbl)?.nurServer) lokal.push(ch);
       } else erg.unveraendert++;
     });
     if (geaendert.size > 0) {
