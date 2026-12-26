@@ -5897,13 +5897,14 @@
     },
     {
      "kf": "umkehr",
-     "messung": "dx",
-     "text": "Ellbogen hinter dem Rumpf (cm)",
-     "min": -14,
-     "max": -4,
+     "messung": "abstand_linie",
+     "text": "Ellbogen hinter der Rumpflinie (cm, Seitenebene)",
+     "min": -30,
+     "max": -6,
      "punkt": "elbow_l",
-     "bezug": "shoulder_l",
-     "kommentar": "Ellbogen zieht an der Hüfte vorbei."
+     "a": "root",
+     "b": "shoulder_l",
+     "kommentar": "Ellbogen zieht an der Hüfte vorbei. | Opus-Normentwurf 2026-12-27 (FK-Probe opus_normen_naechste): dx elbow|shoulder (Welt-x, −14..−4) -> abstand_linie zur Rumpflinie (negativ = dorsal), wie tuerrahmen/umgekehrtes-rudern. Bei Rumpf ~70° ist Welt-dx keine Aussage (FK korrekter Zug −30). FK neu −14,8."
     },
     {
      "kf": "umkehr",
@@ -5944,11 +5945,11 @@
     {
      "kf": "start",
      "messung": "kamera_pitch",
-     "text": "Ansicht 2: Rückenkamera leicht von oben",
-     "min": 0,
-     "max": 25,
+     "text": "Ansicht 2: Rückenkamera von oben (30–50°)",
+     "min": 30,
+     "max": 50,
      "ansicht": 2,
-     "kommentar": "Rückenansicht."
+     "kommentar": "Rückenansicht. | Opus-Normentwurf 2026-12-27 (FK-Probe opus_normen_naechste): 0..25 -> 30..50. Rumpf ~70° (fast liegend): posecheck verlangt für Liegeübungen Pitch ≥ 30 (sonst Rumpf/Winkel kaum lesbar, Warnung). FK Pitch 35."
     }
    ],
    "fehler": {
@@ -5956,7 +5957,7 @@
      "titel": "Oberkörper dreht auf",
      "quelle": "descriptions: 'Oberkörper dreht auf'",
      "marker": {
-      "punkt": "torso_up",
+      "punkt": "upper_back",
       "ansicht": 2,
       "kf": "umkehr"
      },
@@ -5969,7 +5970,7 @@
        "bezug": "shoulder_r",
        "min": 8,
        "max": 22,
-       "kommentar": "Opus: Aufdrehen des Rumpfs."
+       "kommentar": "Opus: Aufdrehen des Rumpfs. | Opus-Normentwurf 2026-12-27 (FK-Probe opus_normen_naechste): FK spine_rot −24 (Vorzeichen: negativ öffnet zur Zugseite) -> 16,2."
       },
       {
        "kf": "umkehr",
@@ -5990,6 +5991,26 @@
        "bezug": "shoulder_r",
        "min": 6,
        "kommentar": "Opus: Sichtbarkeit."
+      },
+      {
+       "kf": "umkehr",
+       "messung": "gelenk",
+       "text": "Rücken bleibt gerade",
+       "min": -5,
+       "max": 8,
+       "gelenk": "spine",
+       "kommentar": "Opus-Normentwurf 2026-12-27 (FK-Probe opus_normen_naechste): Gate-6-Regel. FK 2."
+      },
+      {
+       "kf": "umkehr",
+       "messung": "abstand_linie",
+       "text": "Ellbogen hinter der Rumpflinie (wie Basis)",
+       "min": -30,
+       "max": -6,
+       "punkt": "elbow_l",
+       "a": "root",
+       "b": "shoulder_l",
+       "kommentar": "Opus-Normentwurf 2026-12-27 (FK-Probe opus_normen_naechste): Gate-6-Regel. FK −14."
       }
      ]
     },
@@ -5997,7 +6018,7 @@
      "titel": "Rücken wird rund",
      "quelle": "descriptions: 'Rücken wird rund'",
      "marker": {
-      "punkt": "torso_up",
+      "punkt": "upper_back",
       "ansicht": 1,
       "kf": "umkehr"
      },
@@ -6031,6 +6052,26 @@
        "b": "upper_back",
        "c": "root",
        "kommentar": "Probe bei Rumpf 60°: gerade 147°, spine 25: 133°, spine 40: 125°."
+      },
+      {
+       "kf": "umkehr",
+       "messung": "gelenk",
+       "text": "Rumpf bleibt fast waagerecht (wie Basis)",
+       "min": 55,
+       "max": 85,
+       "gelenk": "trunk",
+       "kommentar": "Opus-Normentwurf 2026-12-27 (FK-Probe opus_normen_naechste): Gate-6-Regel. FK 58."
+      },
+      {
+       "kf": "umkehr",
+       "messung": "abstand_linie",
+       "text": "Ellbogen hinter der Rumpflinie (wie Basis)",
+       "min": -30,
+       "max": -6,
+       "punkt": "elbow_l",
+       "a": "root",
+       "b": "shoulder_l",
+       "kommentar": "Opus-Normentwurf 2026-12-27 (FK-Probe opus_normen_naechste): Gate-6-Regel. FK −19,5."
       }
      ]
     }
@@ -6050,30 +6091,35 @@
      "zeigt": "Seite: Rumpf parallel zum Boden, Hantel zur Hüfte. Rücken: Schulterblatt-Zug, Ellbogen nah am Körper, Rumpf dreht nicht.",
      "pitch1": 0
     },
-    "startkonvention": "Start = unten (Arm hängt gestreckt, Hantel unter der Schulter); Umkehr = oben (Ellbogen hinter dem Rücken, Hantel an der Hüfte). Pose asymmetrisch (mirror:false).",
+    "startkonvention": "Start = unten (Arm hängt senkrecht, Hantel unter der Schulter); Umkehr = oben (Ellbogen dorsal der Rumpflinie, Hantel an der Hüfte). mirror:false, asymmetrisch:true, Zug links; Seitenwechsel nur im Text.",
     "requisiten": [
      {
       "typ": "bench",
-      "hoehe": 43,
+      "x": "[-40, 70]",
+      "height": 43,
       "w_z": 30,
-      "zweck": "eine Hand (palm) + gleichseitiges Knie auf der Bank (A1: palm/knee_front auf Bank, Breite in z)"
+      "zweck": "rechtes Knie (knee_front_r) + Schienbein (shin_low_r) 'on' y 43, rechte Hand palm_r at [46, 43, -6]. Bank-Ende x −40: der rechte Fuß hängt über das Ende (sonst Fuß 4,7 cm im Polster, S7). bench hat keinen z-Versatz: Körper über root_z/hip_abd verschieben."
+     },
+     {
+      "typ": "floor",
+      "zweck": "linker Fuß: heel_l at [-4, 0, null], ball_l on floor (z ≈ 25, neben der Bank)"
      },
      {
       "typ": "dumbbell",
-      "zweck": "in der Zugarm-Hand (grip_l, Achse [1,0,0] neutral)"
+      "zweck": "attach grip_l, Achse [1,0,0] (Neutralgriff)"
      }
     ],
     "isometrisch": false,
     "erbt": null,
     "anpassungen_ohne_pose_spur": {},
     "unsicherheiten": [
-     "Unilateral: `mirror:false`, `asymmetrisch:true`; Stützhand/-knie rechts, Zugarm links (grip_l).",
-     "Rundrücken-Sichtnorm (bild_winkel) per Probe geeicht (Rumpf 60°); bei anderer Rumpflage nachprüfen.",
-     "Hantel 'schwingt' (3. Fehler) nicht normiert."
+     "IK: rechte Seite braucht mirror:false, sonst ignoriert die FK alle _r-Werte.",
+     "Oben: Unterarm kollidiert mit dem Rumpf, wenn shoulder_rot_l > −20 (FK: −10 -> 1,3 cm, +20 -> 10 cm). Eichwert −28.",
+     "Hantel schwingt (3. Fehler aus descriptions) bleibt ohne Spur (Bewegungsfehler)."
     ],
     "ease": null
    },
-   "_status": "vorläufig – Eichung an erster Pose (Opus 2026-12-07)"
+   "_status": "vorläufig – Normfreigabe vor dem Bau Opus 2026-12-27 (FK-Probe, out/review/opus_normen_naechste); Eichpose-Lauf frei. 'freigegeben' erst nach dem Eichpose-Gate (§9.1)."
   },
   "rudern-lh": {
    "pruefungen": [
@@ -8629,6 +8675,14 @@
      "max": 12,
      "ansicht": 2,
      "kommentar": "Front."
+    },
+    {
+     "kf": "alle",
+     "messung": "punkt_y",
+     "text": "Fersen am Boden",
+     "max": 1.5,
+     "punkt": "heel_l",
+     "kommentar": "Opus-Normentwurf 2026-12-27 (FK-Probe opus_normen_naechste): neu (Stand, kein Schwung über die Zehen). FK 0."
     }
    ],
    "fehler": {
@@ -8636,7 +8690,7 @@
      "titel": "Schwung aus dem Rücken",
      "quelle": "descriptions: 'Schwung aus dem Rücken'",
      "marker": {
-      "punkt": "torso_lo",
+      "punkt": "low_back",
       "ansicht": 1,
       "kf": "umkehr"
      },
@@ -8653,12 +8707,12 @@
       {
        "kf": "umkehr",
        "messung": "bild_sichtbar",
-       "text": "Seite: Rumpf sichtbar",
+       "text": "Seite: unterer Rücken sichtbar",
        "min": 1,
        "max": 1,
        "ansicht": 1,
-       "punkt": "waist",
-       "kommentar": "A2"
+       "punkt": "low_back",
+       "kommentar": "A2 | Opus-Normentwurf 2026-12-27 (FK-Probe opus_normen_naechste): waist -> low_back. Die Taille liegt in der Seitenansicht hinter dem kameranahen Arm (FK sichtbar 0)."
       },
       {
        "kf": "umkehr",
@@ -8720,47 +8774,6 @@
        "kommentar": "Sichtbar."
       }
      ]
-    },
-    "handgelenk-knickt": {
-     "titel": "Handgelenke knicken",
-     "quelle": "descriptions: 'Handgelenke knicken/kippen'",
-     "marker": {
-      "punkt": "wrist_l",
-      "ansicht": 1,
-      "kf": "umkehr"
-     },
-     "pruefungen": [
-      {
-       "kf": "umkehr",
-       "messung": "gelenk",
-       "text": "Handgelenk 32-45° gebeugt/überstreckt (Knick)",
-       "min": 32,
-       "max": 45,
-       "gelenk": "wrist_l",
-       "kommentar": "A3-Ausnahme (±30) nur in dieser Fehlerspur."
-      },
-      {
-       "kf": "umkehr",
-       "messung": "bild_sichtbar",
-       "text": "Seite: Handgelenk sichtbar",
-       "min": 1,
-       "max": 1,
-       "ansicht": 1,
-       "punkt": "wrist_l",
-       "kommentar": "A2"
-      },
-      {
-       "kf": "umkehr",
-       "messung": "bild_winkel",
-       "text": "Seite: Handgelenk im Bild gewinkelt (<150°)",
-       "max": 150,
-       "ansicht": 1,
-       "a": "elbow_l",
-       "b": "wrist_l",
-       "c": "grip_l",
-       "kommentar": "Sichtbarer Knick."
-      }
-     ]
     }
    },
    "anpassungen": {
@@ -8802,7 +8815,7 @@
      "zeigt": "Seite: Ellbogen am Rumpf, kein Schwung. Front: Arme symmetrisch, Handgelenke neutral.",
      "pitch1": 0
     },
-    "startkonvention": "Start = unten (Arme hängen, Ellbogen 5-15° gebeugt); Umkehr = oben (Ellbogen 125-145°, Hände vor der Schulter).",
+    "startkonvention": "Start = unten (Arme hängen, Ellbogen 5–15° gebeugt, Untergriff); Umkehr = oben (Ellbogen 125–145°, Hände vor der Schulter). Beidarmig gleichzeitig (mirror). Füße hüftbreit, Knie locker.",
     "requisiten": [
      {
       "typ": "dumbbell|bar(sz/lh)|cable|band",
@@ -8820,9 +8833,56 @@
      "6 Übungen in einer Norm-Familie (kh, Hammer, sz, lh, Kabel, Band). Geräteabhängig: Griffbreite (sz 22-34 / lh 30-45), Kabelrolle, Band-Anker. Hammercurl: nur Hantelachse unterscheidet sich, keine eigene Norm.",
      "Handgelenk-Fehler: A3 ±30 wird nur in der Fehlerspur überschritten (Fehlernorm verlangt 32-45)."
     ],
-    "ease": null
+    "ease": null,
+    "fehler_ohne_pose_spur": {
+     "handgelenk-knickt": {
+      "titel": "Handgelenke knicken",
+      "grund": "Opus-Normentwurf 2026-12-27 (FK-Probe opus_normen_naechste): Spur entfällt, Text bleibt. Starre Hand (Griffpunkt 5,4 cm vor dem Handgelenk): selbst 45° Knick (A3-Grenze der Fehlerspur) verschiebt das Bild nur 2,8 % (< 3 %, posecheck 'kaum sichtbar'); das Handgelenk liegt in der Seitenansicht zudem hinter der Hantel (sichtbar 0).",
+      "alte_normen": [
+       {
+        "kf": "umkehr",
+        "messung": "gelenk",
+        "text": "Handgelenk 32-45° gebeugt/überstreckt (Knick)",
+        "min": 32,
+        "max": 45,
+        "gelenk": "wrist_l",
+        "kommentar": "A3-Ausnahme (±30) nur in dieser Fehlerspur."
+       },
+       {
+        "kf": "umkehr",
+        "messung": "bild_sichtbar",
+        "text": "Seite: Handgelenk sichtbar",
+        "min": 1,
+        "max": 1,
+        "ansicht": 1,
+        "punkt": "wrist_l",
+        "kommentar": "A2"
+       },
+       {
+        "kf": "umkehr",
+        "messung": "bild_winkel",
+        "text": "Seite: Handgelenk im Bild gewinkelt (<150°)",
+        "max": 150,
+        "ansicht": 1,
+        "a": "elbow_l",
+        "b": "wrist_l",
+        "c": "grip_l",
+        "kommentar": "Sichtbarer Knick."
+       }
+      ]
+     }
+    },
+    "eichpose": "kh-curl",
+    "varianten_reihenfolge": [
+     "kh-curl (Eichpose)",
+     "hammercurl (nur Hantelachse [1,0,0])",
+     "kabel-curl (cable tief, handle bar)",
+     "band-curl (Band unter den Füßen)",
+     "sz-curl (bar sz, Griff 22–34)",
+     "lh-curl (bar, Griff 30–45)"
+    ]
    },
-   "_status": "vorläufig – Eichung an erster Pose (Opus 2026-12-07)"
+   "_status": "vorläufig – Normfreigabe vor dem Bau Opus 2026-12-27 (FK-Probe, out/review/opus_normen_naechste); Eichpose-Lauf frei. 'freigegeben' erst nach dem Eichpose-Gate (§9.1)."
   },
   "scottcurl": {
    "pruefungen": [
@@ -12910,7 +12970,7 @@
      "max": 3,
      "punkt": "root",
      "bezug": "knee_l",
-     "kommentar": "Parallel bis tief; Probe: Hüfte=Knie bei hip=130, trunk 40."
+     "kommentar": "Parallel bis tief; Probe: Hüfte=Knie bei hip=130, trunk 40. | Opus-Normentwurf 2026-12-27 (FK-Probe opus_normen_naechste): FK Eichwerte trunk 44, knee 122, ankle 30 -> dy −1,5; tiefer als ≈ −4 ist im Rig nicht erreichbar (hip_l-Anschlag 140). Untergrenze −14 bleibt (ohne Wirkung)."
     },
     {
      "kf": "umkehr",
@@ -13023,6 +13083,23 @@
      "punkt": "knee_l",
      "bezug": "toe_l",
      "kommentar": "Wissenschaftlich unproblematisch bis ~ Zehen+ (physio): Obergrenze verhindert Extreme."
+    },
+    {
+     "kf": "alle",
+     "messung": "punkt_y",
+     "text": "Ballen am Boden (ganze Sohle)",
+     "max": 1.5,
+     "punkt": "ball_l",
+     "kommentar": "Opus-Normentwurf 2026-12-27 (FK-Probe opus_normen_naechste): neu, wie sitz-steh. FK 0."
+    },
+    {
+     "kf": "start",
+     "messung": "gelenk",
+     "text": "Stand: Hüfte gestreckt",
+     "min": -5,
+     "max": 10,
+     "gelenk": "hip_l",
+     "kommentar": "Opus-Normentwurf 2026-12-27 (FK-Probe opus_normen_naechste): neu, wie sitz-steh ('vollständig aufrichten'). FK 2."
     }
    ],
    "fehler": {
@@ -13064,6 +13141,23 @@
        "punkt": "knee_l",
        "bezug": "toe_l",
        "kommentar": "Wie Beinpresse/Bridge: Valgus im Frontbild."
+      },
+      {
+       "kf": "umkehr",
+       "messung": "dy",
+       "text": "Tiefe wie Basis (Hüfte auf Kniehöhe)",
+       "max": 3,
+       "punkt": "root",
+       "bezug": "knee_l",
+       "kommentar": "Opus-Normentwurf 2026-12-27 (FK-Probe opus_normen_naechste): Gate-6-Regel. FK −4,5."
+      },
+      {
+       "kf": "umkehr",
+       "messung": "punkt_y",
+       "text": "Fersen bleiben am Boden",
+       "max": 1.5,
+       "punkt": "heel_l",
+       "kommentar": "Opus-Normentwurf 2026-12-27 (FK-Probe opus_normen_naechste): Gate-6-Regel. FK 0."
       }
      ]
     },
@@ -13079,11 +13173,11 @@
       {
        "kf": "umkehr",
        "messung": "punkt_y",
-       "text": "Fersen 3-12 cm abgehoben",
+       "text": "Fersen 3-6 cm abgehoben",
        "min": 3,
-       "max": 12,
+       "max": 6,
        "punkt": "heel_l",
-       "kommentar": "Gewicht auf den Zehen: Kniebelastung."
+       "kommentar": "Gewicht auf den Zehen: Kniebelastung. | Opus-Normentwurf 2026-12-27 (FK-Probe opus_normen_naechste): 3..12 -> 3..6. Starrer Fuß ohne Zehengelenk: ab ≈ 5 cm Fersenhub stecken die Zehen > 1,5 cm im Boden (FK: Sprunggelenk 13 -> Ferse 4,6, Zehen −1,4; Sprunggelenk 10 -> −1,7 = Fehler)."
       },
       {
        "kf": "umkehr",
@@ -13104,6 +13198,15 @@
        "punkt": "heel_l",
        "bezug": "toe_tip_l",
        "kommentar": "Sichtbar."
+      },
+      {
+       "kf": "umkehr",
+       "messung": "dy",
+       "text": "Tiefe wie Basis (Hüfte auf Kniehöhe)",
+       "max": 3,
+       "punkt": "root",
+       "bezug": "knee_l",
+       "kommentar": "Opus-Normentwurf 2026-12-27 (FK-Probe opus_normen_naechste): Gate-6-Regel (nur die Ferse ändert sich). FK −0,8."
       }
      ]
     },
@@ -13111,7 +13214,7 @@
      "titel": "Rücken rundet sich unten",
      "quelle": "descriptions: 'Rücken rundet sich unten'",
      "marker": {
-      "punkt": "torso_up",
+      "punkt": "upper_back",
       "ansicht": 1,
       "kf": "umkehr"
      },
@@ -13123,7 +13226,7 @@
        "min": 22,
        "max": 45,
        "gelenk": "spine",
-       "kommentar": "Basis -6..10."
+       "kommentar": "Basis -6..10. | Opus-Normentwurf 2026-12-27 (FK-Probe opus_normen_naechste): FK spine 28 / trunk 38 -> Bildwinkel erfüllt."
       },
       {
        "kf": "umkehr",
@@ -13145,6 +13248,23 @@
        "b": "upper_back",
        "c": "root",
        "kommentar": "Probe bei Rumpf 60°: gerade 147°, spine 25: 133°, spine 40: 125°."
+      },
+      {
+       "kf": "umkehr",
+       "messung": "dy",
+       "text": "Tiefe wie Basis (Hüfte auf Kniehöhe)",
+       "max": 3,
+       "punkt": "root",
+       "bezug": "knee_l",
+       "kommentar": "Opus-Normentwurf 2026-12-27 (FK-Probe opus_normen_naechste): Gate-6-Regel. FK −1,7."
+      },
+      {
+       "kf": "umkehr",
+       "messung": "punkt_y",
+       "text": "Fersen bleiben am Boden",
+       "max": 1.5,
+       "punkt": "heel_l",
+       "kommentar": "Opus-Normentwurf 2026-12-27 (FK-Probe opus_normen_naechste): Gate-6-Regel. FK 0."
       }
      ]
     }
@@ -13176,7 +13296,7 @@
      "ersetzt": [
       "dy@umkehr:root|knee_l"
      ],
-     "kommentar": "Teiltiefe: Parallel-Norm ersetzt durch Über-Parallel-Norm."
+     "kommentar": "Teiltiefe: Parallel-Norm ersetzt durch Über-Parallel-Norm. | Opus-Normentwurf 2026-12-27 (FK-Probe opus_normen_naechste): Box als eigene props der Anpassung (Sitzplatte 40×4×40 auf Gestell, Oberkante 46); seat 'on' y 46 (nicht 'at', Becken rollt), Knie/Sprunggelenk frei. FK: dy 2,3, seat 46, Schienbein 23 (Basisnorm 20–45 bleibt erfüllt)."
     },
     "ferse-erhoeht": {
      "titel": "Fersen erhöht",
@@ -13204,7 +13324,7 @@
       "punkt_y@alle:heel_l",
       "gelenk@umkehr:ankle_l"
      ],
-     "kommentar": "Absatz verschiebt Fersen- und Sprunggelenknorm."
+     "kommentar": "Absatz verschiebt Fersen- und Sprunggelenknorm. | Opus-Normentwurf 2026-12-27 (FK-Probe opus_normen_naechste): Brett als props der Anpassung (box 12×3×60 unter den Fersen, x ≈ Ferse). Marke am Knie (Kniebahn), Fersenhub allein ist < 3 % Bildverschiebung. FK: Ferse 3,0, Sprunggelenk 16, Knie 116."
     }
    },
    "umkehr_typ": "exzentrisch",
@@ -13221,23 +13341,23 @@
      "zeigt": "Seite: Tiefe, Rumpfneigung, Fersen. Front: Knie über den Füßen, Standbreite.",
      "pitch1": 0
     },
-    "startkonvention": "Start = Stand (Arme vor dem Körper); Umkehr = unten (Oberschenkel parallel oder tiefer).",
+    "startkonvention": "Start = Stand (Hände vor der Brust wie sitz-steh/goblet: palm_l to chest_mid [7,0,9]); Umkehr = unten (Hüfte auf Kniehöhe, Rumpf ~44°, Schienbein ~30° vor). umkehr_typ exzentrisch.",
     "requisiten": [
      {
       "typ": "floor",
-      "zweck": "Stand (keine Requisiten)"
+      "zweck": "Stand: Fersen + Ballen (keep)"
      },
      {
-      "typ": "box (Anpassung tiefe-box)",
-      "hoehe": "40-46",
+      "typ": "box (nur Anpassung tiefe-box, eigene props)",
+      "hoehe": 46,
       "w_z": 40,
-      "zweck": "Sitzfläche (A1: seat auf Box)"
+      "zweck": "Sitzplatte [40,4,40] equip_light at [-48,44,0] + Gestell [34,42,34] equip; seat 'on' y 46"
      },
      {
-      "typ": "box (ferse-erhoeht)",
-      "hoehe": "2-4",
-      "w_z": 30,
-      "zweck": "Brett/Scheibe unter den Fersen"
+      "typ": "box (nur Anpassung ferse-erhoeht, eigene props)",
+      "hoehe": 3,
+      "w_z": 60,
+      "zweck": "Brett [12,3,60] at [-2,1.5,0] unter beiden Fersen"
      }
     ],
     "isometrisch": false,
@@ -13249,13 +13369,22 @@
      }
     },
     "unsicherheiten": [
-     "Obergrenze Knie-vor-Zehen 16 cm ist eine Modellgrenze (Probe: 8 cm bei parallelen Tiefe); erste Pose eicht.",
-     "hip 125-135 bei trunk 40: Hüftgelenk-Norm bewusst nicht gesetzt, Tiefe über dy root-knee.",
-     "Arme: vor dem Körper (grip y ~ Brusthöhe), keine Norm, nur A3."
+     "Rig: hip_l-Anschlag 140 begrenzt die Tiefe auf ≈ parallel (dy ≥ −4). Tiefe Kniebeuge (ATG) nicht darstellbar.",
+     "Starrer Fuß (kein Zehengelenk): Fersenhub-Fehler nur 3–6 cm darstellbar.",
+     "knie-innen in voller Tiefe: Fuß kann nicht pronieren (1 Sprunggelenk-Freiheitsgrad) -> Fixpunkt-Rest ≈ 0,5 cm (Warnung) – Bau-Agent reduziert über hip_rot/hip_abd-Vorgaben oder stellt Eichantrag."
     ],
-    "ease": null
+    "ease": null,
+    "eichpose_von": "sitz-steh (Standbreite hip_abd 1 / hip_rot −3, Knie-z-Fixpunkt, Hände an der Brust)",
+    "eichpose_fuer": {
+     "familien": [
+      "goblet-squat",
+      "kniebeuge-lh",
+      "wandsitz"
+     ],
+     "uebernehmen": "Fußstellung, Knie-z-Fixpunkt (z 14), Umkehr mit vorgegebenem Knie/Sprunggelenk (nicht frei)"
+    }
    },
-   "_status": "vorläufig – Eichung an erster Pose (Opus 2026-12-07)"
+   "_status": "vorläufig – Normfreigabe vor dem Bau Opus 2026-12-27 (FK-Probe, out/review/opus_normen_naechste); Eichpose-Lauf frei. 'freigegeben' erst nach dem Eichpose-Gate (§9.1)."
   },
   "sitz-steh": {
    "pruefungen": [
@@ -19291,7 +19420,7 @@
      "min": 6,
      "max": 24,
      "punkt": "root",
-     "kommentar": "Knapp über dem Boden."
+     "kommentar": "Knapp über dem Boden. | Opus-Normentwurf 2026-12-27 (FK-Probe opus_normen_naechste): FK Bank 43, trunk −46 -> 20,1 (Hüftgelenk, Gesäß ≈ 10 cm tiefer)."
     },
     {
      "kf": "umkehr",
@@ -19365,11 +19494,11 @@
       {
        "kf": "umkehr",
        "messung": "punkt_y",
-       "text": "Oben: Hüfte nur 24-34 cm hoch",
-       "min": 24,
-       "max": 34,
+       "text": "Oben: Hüfte nur 30-42 cm hoch",
+       "min": 30,
+       "max": 42,
        "punkt": "root",
-       "kommentar": "Nicht gestreckt."
+       "kommentar": "Nicht gestreckt. | Opus-Normentwurf 2026-12-27 (FK-Probe opus_normen_naechste): 24..34 -> 30..42. Schultern auf 43 cm Bank: Hüfte 20–45° gebeugt ergibt 36–40 cm (FK hip 36 -> 39); 24–34 lag fast am Start (Start FK 20)."
       },
       {
        "kf": "umkehr",
@@ -19399,6 +19528,15 @@
        "punkt": "root",
        "bezug": "knee_l",
        "kommentar": "Basis >= 0."
+      },
+      {
+       "kf": "umkehr",
+       "messung": "gelenk",
+       "text": "Knie wie Basis (82-108°)",
+       "min": 82,
+       "max": 108,
+       "gelenk": "knee_l",
+       "kommentar": "Opus-Normentwurf 2026-12-27 (FK-Probe opus_normen_naechste): Gate-6-Regel. FK 100."
       }
      ]
     },
@@ -19406,7 +19544,7 @@
      "titel": "Hohlkreuz oben",
      "quelle": "descriptions: 'Hohlkreuz oben'",
      "marker": {
-      "punkt": "low_back",
+      "punkt": "waist",
       "ansicht": 1,
       "kf": "umkehr"
      },
@@ -19423,23 +19561,41 @@
       {
        "kf": "umkehr",
        "messung": "bild_sichtbar",
-       "text": "Seite: LWS sichtbar",
+       "text": "Seite: Bauch/LWS-Bogen sichtbar",
        "min": 1,
        "max": 1,
        "ansicht": 1,
-       "punkt": "low_back",
-       "kommentar": "A2"
+       "punkt": "navel",
+       "kommentar": "A2 | Opus-Normentwurf 2026-12-27 (FK-Probe opus_normen_naechste): low_back -> navel. low_back liegt in der Seitenansicht auf der Unterseite (FK sichtbar 0), der Bogen zeigt sich am Bauch."
       },
       {
        "kf": "umkehr",
        "messung": "bild_winkel",
-       "text": "Seite: Rückenlinie Kopf-Brustrücken-Hüfte im Bild >= 160° (gestreckt/hohl)",
-       "min": 160,
+       "text": "Seite: Rückenlinie Kopf-Brustrücken-Hüfte im Bild >= 150° (gestreckt/hohl)",
+       "min": 150,
        "ansicht": 1,
        "a": "head",
        "b": "upper_back",
        "c": "root",
-       "kommentar": "Gerader Rücken ~ 147° (Probe bei Rumpf 60°); Hohlkreuz größer. Eichen an der ersten Pose."
+       "kommentar": "Opus-Normentwurf 2026-12-27 (FK-Probe opus_normen_naechste): ≥ 160 -> ≥ 150 (geeicht). FK Basis 139,6, Hohlkreuz spine −18: 154,2, −24: 157,6 (Kopf dann 7 cm im Polster)."
+      },
+      {
+       "kf": "umkehr",
+       "messung": "punkt_y",
+       "text": "Hüfte trotzdem oben (38-56 cm)",
+       "min": 38,
+       "max": 56,
+       "punkt": "root",
+       "kommentar": "Opus-Normentwurf 2026-12-27 (FK-Probe opus_normen_naechste): Gate-6-Regel. FK 52."
+      },
+      {
+       "kf": "umkehr",
+       "messung": "gelenk",
+       "text": "Knie wie Basis (75-108°)",
+       "min": 75,
+       "max": 108,
+       "gelenk": "knee_l",
+       "kommentar": "Opus-Normentwurf 2026-12-27 (FK-Probe opus_normen_naechste): Gate-6-Regel; untere Grenze 75 (Becken kippt, Knie öffnet leicht, FK 83)."
       }
      ]
     },
@@ -19464,11 +19620,11 @@
       {
        "kf": "umkehr",
        "messung": "gelenk",
-       "text": "Oben: Knie 118-140°",
-       "min": 118,
-       "max": 140,
+       "text": "Oben: Knie nur 50-75° gebeugt (Füße weit vorn)",
+       "min": 50,
+       "max": 75,
        "gelenk": "knee_l",
-       "kommentar": "Hamstrings dominieren."
+       "kommentar": "Hamstrings dominieren. | Opus-Normentwurf 2026-12-27 (FK-Probe opus_normen_naechste): 118..140 -> 50..75. Messung 'gelenk' ist die Beugung (Basis ~90); Füße vorn = weniger Beugung. 118–140 war der Innenwinkel (180−Beugung). FK 65."
       },
       {
        "kf": "umkehr",
@@ -19489,6 +19645,17 @@
        "punkt": "heel_l",
        "bezug": "knee_l",
        "kommentar": "Basis -4..5."
+      },
+      {
+       "kf": "umkehr",
+       "messung": "abstand_linie",
+       "text": "Hüfte trotzdem gestreckt (Linie Schulter-Hüfte-Knie)",
+       "min": -3,
+       "max": 3,
+       "punkt": "root",
+       "a": "knee_l",
+       "b": "upper_back",
+       "kommentar": "Opus-Normentwurf 2026-12-27 (FK-Probe opus_normen_naechste): Gate-6-Regel. FK −0,1."
       }
      ]
     }
@@ -19509,34 +19676,35 @@
      "zeigt": "Seite: Hüfte oben in Linie Schulter-Hüfte-Knie, Schienbeine senkrecht. Front (Pitch 20): Knie über den Füßen.",
      "pitch1": 0
     },
-    "startkonvention": "Start = unten (Gesäß knapp über dem Boden, Schulterblätter an der Bank); Umkehr = oben (Hüfte gestreckt, Rumpf ~ waagerecht). lh-hip-thrust: Stange über der Hüfte (grip nur Anpassung/Stabilisierung, Hände seitlich).",
+    "startkonvention": "Start = unten (Hüftgelenk ~20 cm, Rumpf ~45° geneigt, Schulterblätter auf der Bankkante); Umkehr = oben (Rumpf waagerecht, Schulter-Hüfte-Knie in Linie, Schienbein senkrecht). Hände am Becken (palm_l to hip_front [2,4,15]).",
     "requisiten": [
      {
       "typ": "bench",
-      "hoehe": "40-45",
+      "x": "[-120, -40]",
+      "height": 43,
       "w_z": 40,
-      "zweck": "Schulterblätter am Bankrand (upper_back y ~ 38-48), A1: Rücken über Bank"
-     },
-     {
-      "typ": "langhantel",
-      "zweck": "nur lh-hip-thrust: Stange mit Polster über dem Becken (r 22.5), A1: Hände an der Stange z ±45"
+      "zweck": "shoulder_blade at [-45, 43, null] (Bankkante x −40), danach keep: Schulterblätter drehen über die Kante. upper_back liegt dann 2–4 cm unter der Oberkante an der Kante (kein Kontaktpunkt)."
      },
      {
       "typ": "floor",
-      "zweck": "Füße"
+      "zweck": "heel_l at [42, 0, null], ball_l on floor, danach keep"
+     },
+     {
+      "typ": "langhantel (nur lh-hip-thrust)",
+      "zweck": "Stange über dem Becken (hip_front), Hände an der Stange; eigener Varianten-Lauf nach dem Gate"
      }
     ],
     "isometrisch": false,
     "erbt": null,
     "anpassungen_ohne_pose_spur": {},
     "unsicherheiten": [
-     "Gleiche NF für hip-thrust und lh-hip-thrust: Stange wirkt nur auf Props (Pose gleich); Hände 'frei' (Arme seitlich) bzw. an der Stange.",
-     "Rücken-Lage: Schulterblatt-Kontakt über 'upper_back' (nicht im A1-Katalog?) – prüfen, sonst 'torso_up'.",
-     "Fehler 'Hantel rollt' (lh-hip-thrust) nicht über Pose abbildbar (kein Fehlertrack)."
+     "Rücken-Kontakt: shoulder_blade (A1-Katalog) statt upper_back – geklärt (FK).",
+     "Hände am Becken verdecken in der Seitenansicht die Taille nicht, aber low_back liegt unten (nicht sichtbar): Sichtnormen am Bauch.",
+     "lh-hip-thrust: Stange über dem Becken (Kontakt Polster/Becken) – Requisit-Lage im Varianten-Lauf eichen."
     ],
     "ease": null
    },
-   "_status": "vorläufig – Eichung an erster Pose (Opus 2026-12-07)"
+   "_status": "vorläufig – Normfreigabe vor dem Bau Opus 2026-12-27 (FK-Probe, out/review/opus_normen_naechste); Eichpose-Lauf frei. 'freigegeben' erst nach dem Eichpose-Gate (§9.1)."
   },
   "hyperextension": {
    "pruefungen": [
