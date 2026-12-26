@@ -4,7 +4,7 @@ Privater Trainings- und Fasten-Tracker. Das Add-on ist die **Sammelstelle** für
 
 ## Zugriff
 - Das Add-on ist nur über die Home-Assistant-Seitenleiste (Ingress) erreichbar und nur für Administratoren sichtbar.
-- Option **besitzer**: Liste von HA-Nutzer-IDs, die Zugriff haben. Leer = jeder Nutzer mit der Gruppe „Administrator“. Die eigene Nutzer-ID zeigt die App unter Einstellungen → Sync. **Empfehlung: immer setzen**, dann haben andere Administratoren keinen Zugriff auf deine Daten.
+- Option **besitzer**: Liste von HA-Nutzer-IDs, die Zugriff haben. Leer = jeder Nutzer mit der Gruppe „Administrator“. Die eigene Nutzer-ID findest du in Home Assistant unter Einstellungen → Personen → Benutzer (erweiterter Modus im Profil nötig) → dein Benutzer → „ID“. **Empfehlung: immer setzen**, dann haben andere Administratoren keinen Zugriff auf deine Daten.
 - Die alte Option `erlaubte_nutzer_ids` aus Version 0.3 wird übernommen, solange `besitzer` leer ist.
 - Die Android-App meldet sich über Home Assistant an (Standard, „Variante A“).
 
@@ -20,7 +20,7 @@ Privater Trainings- und Fasten-Tracker. Das Add-on ist die **Sammelstelle** für
 - Die Daten liegen in `/data` (Datei `fitness_v1.db`).
 - **Tägliche interne Sicherung**: die letzten 7 Stück (`/data/backups`), jeweils konsistent. Zusätzlich je 3 Sicherheitskopien vor einer Migration oder Wiederherstellung.
 - **Home-Assistant-Backup**: das Add-on wird für das Backup kurz angehalten (`backup: cold`), damit die Datenbank konsistent ist. Die Datei `*.marke` ist vom Backup ausgenommen – daran erkennt das Add-on eine Wiederherstellung und lässt alle Geräte ihre Daten einmal vollständig abgleichen. Es geht nichts verloren.
-- Wiederherstellung einer internen Sicherung: über die Schnittstelle `GET /api/v1/backups` (Liste) und `POST /api/v1/backups/restore` (nur Besitzer, nur über Ingress); die Bedienung in der App folgt. Vorher wird automatisch eine Kopie des aktuellen Stands angelegt. Geräteschlüssel (Direktzugang) bleiben dabei auf dem aktuellen Stand; widerrufene Schlüssel werden nicht wieder gültig. Achtung: Ein komplettes Home-Assistant-Backup stellt auch die Geräteschlüssel von damals wieder her – danach unter Einstellungen → Sync prüfen.
+- Wiederherstellung einer internen Sicherung: über die Schnittstelle `GET /api/v1/backups` (Liste) und `POST /api/v1/backups/restore` (nur Besitzer, nur über Ingress); die Bedienung in der App folgt. Vorher wird automatisch eine Kopie des aktuellen Stands angelegt. Geräteschlüssel (Direktzugang) bleiben dabei auf dem aktuellen Stand; widerrufene Schlüssel werden nicht wieder gültig. Achtung: Ein komplettes Home-Assistant-Backup stellt auch die Geräteschlüssel von damals wieder her – danach die verbundenen Geräte prüfen.
 - Export als Datei: `GET /api/v1/export` (in der App unter Einstellungen).
 
 ## Übernahme aus Version 0.3
