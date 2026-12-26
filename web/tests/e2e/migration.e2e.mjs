@@ -66,7 +66,13 @@ test("v0.3-DB → Add-on-Start → App-Sync → Daten in der Oberfläche", { tim
   await A.gehe("/uebungen", "uebungen");
   await A.page.locator('[data-aktion="nur-eigene"]').click();
   await A.page.locator(".liste-zeile .uz-name").first().waitFor();
+  // „Was ich habe“ (Standard an) prüft auch bei eigenen Übungen die Geräte (Design-Entscheidung, Auflage A3b). Die migrierten Orte haben noch
+  // keine Geräte („Einrichtung später“), Übungen mit Gerät sind dann wie im Katalog ausgeblendet. Ohne Filter: alle sichtbar.
+  const habe = A.page.locator("button.chip", { hasText: "Was ich habe" }).first();
+  if ((await habe.getAttribute("aria-pressed")) === "true") await habe.click();
+  await A.page.waitForFunction((n) => new RegExp(`^${n} von `).test(document.querySelector(".liste-zusammenfassung")?.textContent ?? ""), eigene.length, { timeout: 5000 }).catch(() => undefined);
   assert.match(await A.page.locator(".liste-zusammenfassung").innerText(), new RegExp(`^${eigene.length} von `));
+  for (const x of eigene) await A.page.locator(".liste-zeile .uz-name", { hasText: x.data.name }).first().waitFor();
   // Neuladen (IndexedDB) und Add-on-Neustart: Daten bleiben, keine zweite Migration
   await A.page.reload();
   await A.verbinde();
