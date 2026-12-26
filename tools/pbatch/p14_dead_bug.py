@@ -25,11 +25,11 @@ STRECK = {"hip_l": 6, "knee_l": 5, "ankle_l": -10, "shoulder_r": 165, "shoulder_
 
 d = {"id": "dead-bug", "version": 2, "mirror": False, "asymmetrisch": True,
      "views": [{"id": "seite", "cam": "side", "yaw": 12, "titel": "Seite"},
-               {"id": "front", "cam": "front", "pitch": 35, "titel": "Front (Fußende)"}],
+               {"id": "front", "cam": "front", "pitch": 45, "titel": "Front (Fußende)"}],
      "props": [{"type": "floor", "cx": 0, "w": 240, "d": 110}, {"type": "mat", "x": [-110, 80], "w": 66}],
      "keyframes": [{"name": "start", "pose": START, "fix": BACK, "free": FREE, "hold": 0.3},
                    {"name": "strecken", "pose": dict(START, **STRECK), "fix": KEEP, "free": FREE, "hold": 0.5}],
-     "tempo": [{"dauer": 2.0, "typ": "exzentrisch"}, {"dauer": 1.2, "typ": "konzentrisch"}],
+     "tempo": [{"dauer": 2.0, "typ": "exzentrisch"}, {"dauer": 2.0, "typ": "konzentrisch"}],   # Opus Gate 8: = descriptions (2 s strecken, 2 s zurück)
      "end_keyframe": "strecken",
      "phasen": {
          "start": {"titel": "Start", "sr": "Rückenlage, beide Arme gestreckt zur Decke, Hüfte und Knie rechtwinklig, der untere Rücken liegt am Boden."},

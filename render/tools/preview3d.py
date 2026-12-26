@@ -62,7 +62,7 @@ EXS.forEach(function(E){{
       }});
       o.appendChild(row);
       var svgs=row.querySelectorAll('svg');
-      var Q=new FitFig.Player(E.ex,[svgs[0],svgs[1]],{{muscles:E.mus,theme:CFG.dark?'dark':'light'}}); Q.setTrack(tr);
+      var Q=new FitFig.Player(E.ex,[svgs[0],svgs[1]],{{muscles:E.mus,theme:CFG.dark?'dark':'light',ghost:!!CFG.still}}); Q.setTrack(tr);  // Opus Gate 8: Geist nur im Standbild, nicht in GIF-Frame t=0
       Q.t=tt[0]; Q.render();
     }});
   }});

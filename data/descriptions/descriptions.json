@@ -6877,30 +6877,39 @@
   },
   {
    "id": "tuerrahmen-rudern",
-   "kurz": "Rudern am Türrahmen im Stehen, das Rücken und Bizeps ohne Gerät trainiert.",
-   "ausgangsposition": "Greif beide Seiten eines stabilen Türrahmens, lehn dich zurück. Füße nah am Rahmen, Körper bildet eine Linie, Arme gestreckt.",
+   "kurz": "Einarmiges Rudern am Türrahmen im Stehen, das Rücken und Bizeps ohne Gerät trainiert.",
+   "ausgangsposition": "Stell dich in einen stabilen Türrahmen, Füße in der Türöffnung. Greif mit einer Hand die Innenseite des Rahmens, lehn dich zurück, Arm gestreckt.",
    "schritte": [
     {
-     "text": "Spann Bauch und Gesäß an, Körper bleibt eine Linie."
+     "text": "Spann Bauch und Gesäß an, Körper bleibt eine Linie.",
+     "phase": "lang"
     },
     {
-     "text": "Zieh den Körper zum Türrahmen, Ellbogen nah am Körper."
+     "text": "Zieh die Brust zum Rahmen, Ellbogen nah am Körper nach hinten.",
+     "phase": "zug"
     },
     {
-     "text": "Zieh die Schulterblätter zusammen."
+     "text": "Zieh das Schulterblatt nach hinten unten.",
+     "phase": "zug"
     },
     {
-     "text": "Lass dich kontrolliert wieder zurück, bis die Arme gestreckt sind."
+     "text": "Lass dich langsam zurück, bis der Arm gestreckt ist.",
+     "phase": "lang"
+    },
+    {
+     "text": "Wechsle nach den Wiederholungen die Seite."
     }
    ],
    "cues": [
     "Körper in einer Linie.",
-    "Ellbogen nach hinten."
+    "Brust zum Rahmen.",
+    "Langsam zurück."
    ],
    "fehler": [
     {
      "titel": "Hüfte hängt durch",
-     "korrektur": "Bauch und Gesäß anspannen, Körper bleibt eine Linie."
+     "korrektur": "Bauch und Gesäß anspannen, Körper bleibt eine Linie.",
+     "pose_fehler": "huefte-haengt"
     },
     {
      "titel": "Tür gibt nach",
@@ -6908,7 +6917,8 @@
     },
     {
      "titel": "Schultern hochgezogen",
-     "korrektur": "Zieh die Schultern nach hinten unten."
+     "korrektur": "Zieh die Schulter nach hinten unten.",
+     "pose_fehler": "schultern-hoch"
     }
    ],
    "atmung": "Beim Ziehen ausatmen, beim Ablassen einatmen.",
@@ -18997,26 +19007,32 @@
    "ausgangsposition": "Rückenlage, Arme gestreckt zur Decke. Hüfte und Knie rechtwinklig, Unterschenkel parallel zum Boden.",
    "schritte": [
     {
-     "text": "Spann den Bauch an, der untere Rücken liegt fest."
+     "text": "Spann den Bauch an, der untere Rücken liegt fest.",
+     "phase": "start"
     },
     {
-     "text": "Streck einen Arm über den Kopf und das gegenüberliegende Bein aus."
+     "text": "Streck einen Arm über den Kopf und das gegenüberliegende Bein aus.",
+     "phase": "strecken"
     },
     {
-     "text": "Halt den Rücken am Boden."
+     "text": "Halt den Rücken am Boden.",
+     "phase": "strecken"
     },
     {
-     "text": "Zieh Arm und Bein zurück und wechsle die Seite."
+     "text": "Zieh Arm und Bein zurück und wechsle die Seite.",
+     "phase": "start"
     }
    ],
    "cues": [
     "Rücken am Boden.",
-    "Gegenseite strecken."
+    "Gegenseite strecken.",
+    "Zurück, Seite wechseln."
    ],
    "fehler": [
     {
      "titel": "Rücken löst sich",
-     "korrektur": "Bewege Arm und Bein nur so weit, wie der Rücken liegt."
+     "korrektur": "Bewege Arm und Bein nur so weit, wie der Rücken liegt.",
+     "pose_fehler": "ruecken-loest"
     },
     {
      "titel": "Zu schnelles Wechseln",
@@ -21472,23 +21488,30 @@
   {
    "id": "sitz-steh",
    "kurz": "Alltagsübung für Oberschenkel und Gesäß, die das Aufstehen vom Stuhl trainiert.",
-   "ausgangsposition": "Setz dich auf die vordere Hälfte eines stabilen Stuhls. Füße hüftbreit, etwas hinter den Knien, Arme vor der Brust verschränkt.",
+   "ausgangsposition": "Stell dich aufrecht vor einen stabilen Stuhl, Rücken zum Stuhl. Füße hüftbreit, Arme vor der Brust verschränkt.",
    "schritte": [
     {
-     "text": "Beug den Oberkörper leicht nach vorn, Blick geradeaus."
+     "text": "Spann den Bauch an, Blick geradeaus.",
+     "phase": "stand"
     },
     {
-     "text": "Drück die Füße in den Boden und steh vollständig auf."
+     "text": "Schieb die Hüfte nach hinten und setz dich langsam ab.",
+     "phase": "sitz"
+    },
+    {
+     "text": "Berühr die Sitzfläche nur kurz, Oberkörper leicht vorgebeugt.",
+     "phase": "sitz"
+    },
+    {
+     "text": "Drück die Füße in den Boden und steh vollständig auf.",
+     "phase": "stand"
     },
     {
      "text": "Streck oben Hüfte und Knie, ohne ins Hohlkreuz zu fallen."
-    },
-    {
-     "text": "Setz dich langsam und kontrolliert wieder ab."
     }
    ],
    "cues": [
-    "Füße fest in den Boden.",
+    "Füße in den Boden.",
     "Oben ganz aufrichten.",
     "Langsam setzen."
    ],
@@ -21499,11 +21522,13 @@
     },
     {
      "titel": "Knie fallen nach innen",
-     "korrektur": "Knie in Richtung der Zehen schieben."
+     "korrektur": "Knie in Richtung der Zehen schieben.",
+     "pose_fehler": "knie-innen"
     },
     {
      "titel": "Plumpsen auf den Stuhl",
-     "korrektur": "Gesäß in etwa 3 s kontrolliert absenken."
+     "korrektur": "Gesäß in etwa 3 s kontrolliert absenken.",
+     "pose_fehler": "plumpsen"
     }
    ],
    "atmung": "Beim Absenken einatmen, beim Aufrichten ausatmen.",

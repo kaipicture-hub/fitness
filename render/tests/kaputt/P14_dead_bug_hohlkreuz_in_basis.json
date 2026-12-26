@@ -13,7 +13,7 @@
     {
       "id": "front",
       "cam": "front",
-      "pitch": 35,
+      "pitch": 45,
       "titel": "Front (Fußende)"
     }
   ],
@@ -151,7 +151,7 @@
       "typ": "exzentrisch"
     },
     {
-      "dauer": 1.2,
+      "dauer": 2.0,
       "typ": "konzentrisch"
     }
   ],

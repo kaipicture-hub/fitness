@@ -177,11 +177,11 @@
   "end_keyframe": "sitz",
   "tempo": [
     {
-      "dauer": 2.4,
+      "dauer": 3.0,
       "typ": "exzentrisch"
     },
     {
-      "dauer": 1.2,
+      "dauer": 1.0,
       "typ": "konzentrisch"
     }
   ],
@@ -280,7 +280,7 @@
               "at": [
                 null,
                 null,
-                9.600000000000001
+                9.100000000000001
               ]
             },
             {

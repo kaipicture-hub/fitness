@@ -381,7 +381,8 @@ def solve(model, params, fixes, free, ref=None, floor_y=0.0):
             names = model.expand(ch)
             if any(n in allowed for n in names):       # Kette nur mit den freigegebenen Gelenken
                 ch = [c for c in ch if f"{c}{sd}" in allowed or f"{c}_l" in allowed]
-            cf += ch
+            # mirror:false: nur die Kette der eigenen Seite (sonst driftet die andere Hand von ihrem Welt-Fixpunkt; Opus Gate 8)
+            cf += ch if model.mirror else [f"{c}{sd}" for c in ch]
         # Welt-Fixpunkte derselben Kette bleiben in Stufe 2 aktiv
         side = {f["point"][-2:] for f in rel}
         same = [f for f in world if ("point" in f and chain_free(f["point"]) and f["point"][-2:] in side) or

@@ -7292,7 +7292,7 @@
     ],
     "ease": null
    },
-   "_status": "vorläufig – Normfreigabe vor dem Bau Opus 2026-12-26 (FK-Probe, out/review/opus_normen_3fam); Eichpose-Lauf frei. 'freigegeben' erst nach dem Eichpose-Gate (§9.1)."
+   "_status": "freigegeben Opus 2026-12-26 (Opus-Gate 8, Eichpose tuerrahmen-rudern; out/review/opus_gate_8)"
   },
   "face-pull": {
    "pruefungen": [
@@ -11683,7 +11683,7 @@
     "ansichten": {
      "haupt": "side",
      "zweite": "front",
-     "pitch": 35,
+     "pitch": 45,
      "yaw": 12,
      "zeigt": "Seite: LWS am Boden, gestreckter Arm/Bein. Front (Pitch 30-45): Becken/Rippen symmetrisch.",
      "pitch1": 0
@@ -11752,7 +11752,7 @@
      }
     }
    },
-   "_status": "vorläufig – Normfreigabe vor dem Bau Opus 2026-12-26 (FK-Probe, out/review/opus_normen_3fam); Eichpose-Lauf frei. 'freigegeben' erst nach dem Eichpose-Gate (§9.1)."
+   "_status": "freigegeben Opus 2026-12-26 (Opus-Gate 8, Eichpose dead-bug; Ansicht 2 Pitch 45; out/review/opus_gate_8)"
   },
   "bird-dog": {
    "pruefungen": [
@@ -13639,7 +13639,7 @@
      }
     }
    },
-   "_status": "vorläufig – Normfreigabe vor dem Bau Opus 2026-12-26 (FK-Probe, out/review/opus_normen_3fam); Eichpose-Lauf frei. 'freigegeben' erst nach dem Eichpose-Gate (§9.1)."
+   "_status": "freigegeben Opus 2026-12-26 (Opus-Gate 8, Eichpose sitz-steh = Eichpose Muster kniebeuge; out/review/opus_gate_8)"
   },
   "goblet-squat": {
    "pruefungen": [

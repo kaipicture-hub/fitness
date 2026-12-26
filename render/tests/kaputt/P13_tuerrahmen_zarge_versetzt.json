@@ -282,16 +282,22 @@
     {
       "id": "schultern-hoch",
       "titel": "Schultern hochgezogen",
-      "text": "Zieh die Schultern nach hinten unten.",
+      "text": "Zieh die Schulter nach hinten unten.",
       "marker": {
         "point": "shoulder_top_l",
-        "r": 8,
+        "r": 7,
         "views": [
           "ruecken"
         ],
         "kf": [
           "zug"
-        ]
+        ],
+        "offset_by_view": {
+          "ruecken": [
+            -8,
+            -3
+          ]
+        }
       },
       "keyframes": {
         "zug": {

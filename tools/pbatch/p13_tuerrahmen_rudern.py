@@ -45,8 +45,9 @@ d = {"id": "tuerrahmen-rudern", "version": 2, "mirror": False, "asymmetrisch": T
          {"id": "huefte-haengt", "titel": "Hüfte hängt durch", "text": "Bauch und Gesäß anspannen, Körper bleibt eine Linie.",
           "marker": {"point": "root", "r": 10, "views": ["seite"], "kf": ["zug"]},
           "keyframes": {"zug": {"pose": {"hip_l": 24, "hip_r": 24, "trunk": 7, "shoulder_l": -24, "elbow_l": 115}, "fix": KEEP, "free": OHNE_ELLBOGEN}}},
-         {"id": "schultern-hoch", "titel": "Schultern hochgezogen", "text": "Zieh die Schultern nach hinten unten.",
-          "marker": {"point": "shoulder_top_l", "r": 8, "views": ["ruecken"], "kf": ["zug"]},
+         {"id": "schultern-hoch", "titel": "Schultern hochgezogen", "text": "Zieh die Schulter nach hinten unten.",
+          "marker": {"point": "shoulder_top_l", "r": 7, "views": ["ruecken"], "kf": ["zug"],
+                     "offset_by_view": {"ruecken": [-8, -3]}},   # Opus Gate 8: Marker seitlich, Nacken-Schulter-Linie frei
           "keyframes": {"zug": {"pose": {"scap_elev_l": 6}, "fix": KEEP + [BRUST], "free": FREE}}}]}
 
 if __name__ == "__main__":
