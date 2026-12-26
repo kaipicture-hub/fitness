@@ -279,6 +279,12 @@ def p9_tisch_ueber_brust(d):     # P9 tisch: Kante 30 cm kopfwaerts -> Rumpf ste
             p["x"] -= 30
     return d
 
+def p11_bank_unter_bauch(d):     # P11 liegestuetz-erhoeht: Bank 16 cm fusswaerts -> Rumpf steckt an der Umkehr in der Auflage (S7)
+    for p in d["props"]:
+        if p["type"] == "bench":
+            p["x"] = [p["x"][0] - 16, p["x"][1] - 16]
+    return d
+
 def p10_trx_anker_versetzt(d):   # P10 trx: Anker 110 cm versetzt -> Gurtlaenge aendert sich im Zug (A1, trx)
     for p in d["props"]:
         if p["type"] == "trx":
@@ -402,6 +408,7 @@ FAELLE = [
     ("P8_rudern_querstrebe_im_brustkorb", "umgekehrtes-rudern", p8_rudern_querstrebe, ["(S7)"]),
     ("P9_tisch_zu_hoch", "tisch-rudern", p9_tisch_zu_hoch, ["liegt nicht auf Boden/Requisit"]),
     ("P9_tisch_kante_ueber_brust", "tisch-rudern", p9_tisch_ueber_brust, ["(S7)"]),
+    ("P11_lst_erhoeht_bank_unter_bauch", "liegestuetz-erhoeht", p11_bank_unter_bauch, ["(S7)"]),
     ("P10_trx_anker_versetzt", "trx-rudern", p10_trx_anker_versetzt, ["trx: Laenge"]),
     # Opus-Gate 6 (26.12.2026): Fehlerspur huefte-haengt zeigte zusaetzlich Arme vorn / Brust weg von den Griffen (Stand vor der Nachbesserung)
     ("S10_rudern_hh_arme_vorn_tisch", galt("S10_rudern_hh_arme_vorn_tisch"), None, ["Ellbogen nicht vor der Rumpflinie"]),
