@@ -18,12 +18,10 @@ import { einstellung, setzeEinstellung } from "../profil/einstellungen.ts";
 import { heuteDatum } from "../training/logik.ts";
 import { FASTTAG_KCAL, alsPlan, ausnahmen, aktuellerFastenPlan, entferneKonfliktAusnahme, fastenKonfliktListe, letztesGewicht, profilWerte, sperreAktuell } from "./fastenlogik.ts";
 
-type Zeile = Record<string, any>;
-
 const klick = <E extends HTMLElement>(el: E, f: () => void): E => { el.addEventListener("click", f); return el; };
 
 // ------------------------------------------------------------------ Daten (fastenlogik.ts)
-const fastenTage = (): { datum: string; geschafft: boolean | null }[] => (appStore().alle("fasten_tage", { sichtbar: true }) as Zeile[]).map((a) => ({ datum: a["datum"], geschafft: a["geschafft"] ?? null }));
+const fastenTage = (): { datum: string; geschafft: boolean | null }[] => (appStore().alle("fasten_tage", { sichtbar: true })).map((a) => ({ datum: a["datum"], geschafft: a["geschafft"] ?? null }));
 void fastenTage;
 
 /** Fasttage der laufenden Woche (Mo–So) laut Plan und Ausnahmen – neutrale Anzeige, kein Zähler „in Folge“. */
@@ -164,7 +162,7 @@ function oeffneTag(datum: string, beiFertig: () => void): void {
   };
   const knopf = (label: string, wert: "plan" | "fasten" | "essen", gedrueckt: boolean): HTMLElement =>
     klick(h("button", { type: "button", class: "einst-wahl", "aria-pressed": String(gedrueckt), "data-tag": wert }, label), () => setzeTyp(wert));
-  const tageEintrag = (appStore().alle("fasten_tage", { sichtbar: true }) as Zeile[]).find((x) => x["datum"] === datum);
+  const tageEintrag = (appStore().alle("fasten_tage", { sichtbar: true })).find((x) => x["datum"] === datum);
   const geschafft = (wert: boolean): void => { appStore().setze("fasten_tage", `ft-${datum}`, { datum, geschafft: wert } as never); toast({ text: t("einst.fasten.geschafftEintrag") }); zu(); };
   const inhalt: (Node | null)[] = [
     h("p", { class: "einst-tagtyp" }, `${t("einst.fasten.tagTyp")}: `, h("b", {}, typ === "fasttag" ? t("einst.fasten.fasttag") : t("einst.fasten.esstag"))),
@@ -200,7 +198,7 @@ export function fastenKarte(): HTMLElement {
   const zeichne = (): void => {
     const heute = heuteDatum();
     const s = appStore();
-    let planZ = aktuellerFastenPlan();
+    const planZ = aktuellerFastenPlan();
     const kinder: Node[] = [h("h2", { id: "fa-titel" }, t("einst.fasten.titel")), h("p", { class: "caption" }, t("einst.fasten.einleitung"))];
     if (!planZ) {
       kinder.push(h("p", {}, t("einst.fasten.startText")), button({ label: t("einst.fasten.start"), art: "primaer", onClick: () => oeffneGate(zeichne) }));

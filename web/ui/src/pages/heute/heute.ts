@@ -19,23 +19,23 @@ import { banner } from "../../components/banner.ts";
 import { konfliktBanner } from "../einstellungen/fasten.ts";
 import { fastenHeuteKarte } from "./fastenkarte.ts";
 import { mitStoppPruefung, stoppBanner } from "./stopp.ts";
+import type { Plan, PlanEinheit, PlanEintrag } from "@fitness/core";
 
-type Zeile = Record<string, any>;
 // App-Start ohne Adresse (Launcher/Neustart nach Kill) → laufendes Training direkt wieder öffnen; ausdrückliches Öffnen von „Heute“ bleibt unberührt.
 let wiederhergestellt = !(location.hash === "" || location.hash === "#" || location.hash === "#/");
 
-interface Naechste { plan: Zeile; einheit: Zeile; eintraege: Zeile[] }
+interface Naechste { plan: Plan; einheit: PlanEinheit; eintraege: PlanEintrag[] }
 
 export function naechsteEinheit(): Naechste | null {
   const s = appStore();
-  const plan = (s.alle("plaene", { sichtbar: true }) as Zeile[]).filter((p) => p["aktiv"] !== false && p["archiviert"] !== true).sort((a, b) => String(a["position"] ?? "").localeCompare(String(b["position"] ?? "")))[0];
+  const plan = (s.alle("plaene", { sichtbar: true })).filter((p) => p["aktiv"] !== false && p["archiviert"] !== true).sort((a, b) => String(a["position"] ?? "").localeCompare(String(b["position"] ?? "")))[0];
   if (!plan) return null;
-  const einheiten = s.nachPosition("plan_einheiten", (z) => (z as Zeile)["plan_id"] === plan["id"], { sichtbar: true }) as Zeile[];
+  const einheiten = s.nachPosition("plan_einheiten", (z) => z["plan_id"] === plan["id"], { sichtbar: true });
   if (einheiten.length === 0) return null;
-  const letzte = (s.alle("workouts", { sichtbar: true }) as Zeile[]).filter((w) => w["status"] === "beendet" && w["plan_id"] === plan["id"]).sort((a, b) => b["gestartet_am"] - a["gestartet_am"])[0];
+  const letzte = (s.alle("workouts", { sichtbar: true })).filter((w) => w["status"] === "beendet" && w["plan_id"] === plan["id"]).sort((a, b) => b["gestartet_am"] - a["gestartet_am"])[0];
   const i = letzte ? einheiten.findIndex((e) => e["id"] === letzte["einheit_id"]) : -1;
   const einheit = einheiten[(i + 1) % einheiten.length]!;
-  const eintraege = s.nachPosition("plan_eintraege", (z) => (z as Zeile)["einheit_id"] === einheit["id"], { sichtbar: true }) as Zeile[];
+  const eintraege = s.nachPosition("plan_eintraege", (z) => z["einheit_id"] === einheit["id"], { sichtbar: true });
   return { plan, einheit, eintraege };
 }
 
@@ -98,7 +98,7 @@ function baue(wurzel: HTMLElement, inh: Inhalt): void {
     const x0 = erste ? inh.byId.get(erste["uebung_id"]) : undefined;
     const ps = (erste?.["saetze"] as PlanSatz[] | undefined)?.find((s) => s.typ === "arbeit");
     const info = x0 ? [x0.kurzname || x0.name, `${(erste!["saetze"] as unknown[]).filter((s) => (s as PlanSatz).typ !== "aufwaerm").length} × ${ps?.ziel.wdh_max ?? ps?.ziel.wdh_min ?? "–"}`, ps?.ziel.gewicht_kg ? gewichtText(ps.ziel.gewicht_kg, einstellung<"kg" | "lb">("einheit")) : ""].filter(Boolean).join(" · ") : "";
-    const stat = (e: Zeile): string => sicht.status(e["uebung_id"]);
+    const stat = (e: PlanEintrag): string => sicht.status(e["uebung_id"]);
     const zAus = sicht.aktiv ? n.eintraege.filter((e) => stat(e) === "ausblenden").length : 0;
     const zVor = sicht.aktiv ? n.eintraege.filter((e) => stat(e) === "vorsicht").length : 0;
     const zUn = sicht.aktiv ? n.eintraege.filter((e) => stat(e) === "unbewertet").length : 0;

@@ -7,8 +7,7 @@ import {
 import { appStore, beiAenderung } from "../../lib/app.ts";
 import type { Inhalt, UiUebung } from "../../lib/inhalt.ts";
 import { profilVon } from "../uebungen/verlauf.ts";
-
-type Zeile = Record<string, any>;
+import type { Workout } from "@fitness/core";
 
 export interface FSatz extends RekordSatz {
   tracking?: import("@fitness/core").TrackingTyp;
@@ -18,8 +17,8 @@ export interface FSatz extends RekordSatz {
 }
 export interface Index {
   /** beendete Trainings, älteste zuerst */
-  workouts: Zeile[];
-  proTag: Map<string, Zeile[]>;
+  workouts: Workout[];
+  proTag: Map<string, Workout[]>;
   /** Trainingstage, aufsteigend */
   tage: string[];
   /** erledigte Sätze ohne Aufwärmen, alle Übungen */
@@ -42,16 +41,16 @@ export function index(): Index {
   }
   if (cache) return cache;
   const s = appStore();
-  const workouts = (s.alle("workouts", { sichtbar: true }) as Zeile[])
+  const workouts = (s.alle("workouts", { sichtbar: true }))
     .filter((w) => w["status"] === "beendet")
     .sort((a, b) => (a["datum"] < b["datum"] ? -1 : a["datum"] > b["datum"] ? 1 : a["gestartet_am"] - b["gestartet_am"]));
   const nachId = new Map(workouts.map((w) => [w["id"] as string, w]));
   const wuUebung = new Map<string, string>();
-  for (const w of s.alle("workout_uebungen", { sichtbar: true }) as Zeile[]) wuUebung.set(w["id"], w["uebung_id"]);
+  for (const w of s.alle("workout_uebungen", { sichtbar: true })) wuUebung.set(w["id"], w["uebung_id"]);
   const saetze: FSatz[] = [];
   const nachUebung = new Map<string, FSatz[]>();
   const saetzeJeWorkout = new Map<string, number>();
-  for (const z of s.alle("saetze", { sichtbar: true }) as Zeile[]) {
+  for (const z of s.alle("saetze", { sichtbar: true })) {
     if (!zaehltAlsArbeitssatz(z as never)) continue;
     const w = nachId.get(z["workout_id"]);
     const uid = wuUebung.get(z["workout_uebung_id"]);
@@ -63,7 +62,7 @@ export function index(): Index {
     l.push(f);
     saetzeJeWorkout.set(f.workout_id, (saetzeJeWorkout.get(f.workout_id) ?? 0) + 1);
   }
-  const proTag = new Map<string, Zeile[]>();
+  const proTag = new Map<string, Workout[]>();
   for (const w of workouts) {
     const l = proTag.get(w["datum"]);
     if (l) l.push(w);

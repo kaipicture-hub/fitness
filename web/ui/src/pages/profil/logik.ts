@@ -213,7 +213,7 @@ export function entwurfAusZeile(z: ProfilZeile): Entwurf {
   return e;
 }
 
-export const versionText = (inh: Inhalt): string => inh.version.replace(/[^A-Za-z0-9_.:+\-]/g, "_").slice(0, 64) || "unbekannt";
+export const versionText = (inh: Inhalt): string => inh.version.replace(/[^A-Za-z0-9_.:+-]/g, "_").slice(0, 64) || "unbekannt";
 
 /** Speichert die Beschwerde (neu oder – bei gleicher Beschwerde und Seite oder gegebener `id` – ersetzend). Gibt die Zeilen-ID zurück. */
 export function speichere(inh: Inhalt, e: Entwurf, id?: string): string {

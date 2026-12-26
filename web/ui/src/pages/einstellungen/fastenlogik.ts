@@ -8,17 +8,16 @@ import { appStore } from "../../lib/app.ts";
 import { einstellung } from "../profil/einstellungen.ts";
 import { profilZeilen } from "../profil/logik.ts";
 import { heuteDatum } from "../training/logik.ts";
+import type { FastenPlan } from "@fitness/core";
 
-type Zeile = Record<string, any>;
-
-export const planZeilen = (): Zeile[] => (appStore().alle("fasten_plaene", { sichtbar: true }) as Zeile[]).filter((p) => p["typ"] === "adf").sort((a, b) => (a["gueltig_ab"] < b["gueltig_ab"] ? 1 : -1));
-export const aktuellerFastenPlan = (): Zeile | undefined => planZeilen()[0];
-export const ausnahmen = (): FastenAusnahmeEin[] => (appStore().alle("fasten_ausnahmen", { sichtbar: true }) as Zeile[]).map((a) => ({ datum: a["datum"], typ: a["typ"] }));
-export const alsPlan = (p: Zeile | undefined): FastenPlanEin | null => (p ? ({ typ: p["typ"], gueltig_ab: p["gueltig_ab"], gueltig_bis: p["gueltig_bis"] ?? null, adf: p["adf"] ?? null, gate: p["gate"] ?? null } as FastenPlanEin) : null);
+export const planZeilen = (): FastenPlan[] => (appStore().alle("fasten_plaene", { sichtbar: true })).filter((p) => p["typ"] === "adf").sort((a, b) => (a["gueltig_ab"] < b["gueltig_ab"] ? 1 : -1));
+export const aktuellerFastenPlan = (): FastenPlan | undefined => planZeilen()[0];
+export const ausnahmen = (): FastenAusnahmeEin[] => (appStore().alle("fasten_ausnahmen", { sichtbar: true })).map((a) => ({ datum: a["datum"], typ: a["typ"] }));
+export const alsPlan = (p: FastenPlan | undefined): FastenPlanEin | null => (p ? ({ typ: p["typ"], gueltig_ab: p["gueltig_ab"], gueltig_bis: p["gueltig_bis"] ?? null, adf: p["adf"] ?? null, gate: p["gate"] ?? null } as FastenPlanEin) : null);
 
 export function letztesGewicht(): number | null {
-  const l = (appStore().alle("koerperwerte", { sichtbar: true }) as Zeile[]).filter((k) => typeof k["gewicht_kg"] === "number").sort((a, b) => (a["datum"] < b["datum"] ? 1 : -1))[0];
-  return l ? l["gewicht_kg"] : null;
+  const l = (appStore().alle("koerperwerte", { sichtbar: true })).filter((k) => typeof k["gewicht_kg"] === "number").sort((a, b) => (a["datum"] < b["datum"] ? 1 : -1))[0];
+  return l ? l["gewicht_kg"] ?? null : null;
 }
 export function profilWerte(heute: string): { alter: number | null; bmi: number | null; beschwerden: string[] } {
   const gj = einstellung<number | null>("geburtsjahr");
@@ -78,7 +77,7 @@ export function fastenKonfliktListe(heute: string = heuteDatum(), tage = 28): Fa
 /** Entfernt die auslösende Ausnahme eines Konflikts (Zeile über das Datum gesucht, da synchronisierte IDs abweichen können). */
 export function entferneKonfliktAusnahme(k: FastenKonflikt): boolean {
   if (!k.ausnahme) return false;
-  const z = (appStore().alle("fasten_ausnahmen", { sichtbar: true }) as Zeile[]).find((a) => a["datum"] === k.ausnahme && a["typ"] === "fasten");
+  const z = (appStore().alle("fasten_ausnahmen", { sichtbar: true })).find((a) => a["datum"] === k.ausnahme && a["typ"] === "fasten");
   if (!z) return false;
   appStore().loesche("fasten_ausnahmen", z["id"]);
   return true;

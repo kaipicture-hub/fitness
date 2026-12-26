@@ -16,7 +16,6 @@ const BASE = `http://127.0.0.1:${server.address().port}/`;
 const log = []; let bad = 0;
 const ok = (name, c, d = "") => { if (!c) bad++; const z = `${c ? "OK  " : "FEHL"} ${name}${d ? " – " + d : ""}`; log.push(z); console.log(z); };
 const manifest = JSON.parse(readFileSync(join(dist, "content/manifest.json"), "utf8"));
-const katalog = JSON.parse(readFileSync(join(dist, "content/katalog.json"), "utf8"));
 const IDS = manifest.posen_verfuegbar;
 const OHNE = "klimmzug", DEHN_OHNE = "katze-kuh";
 const browser = await pw.chromium.launch();
@@ -58,12 +57,12 @@ async function screens() {
 // ------------------------------------------------------------------ Überlappung / Größe
 const inter = (a, c) => Math.min(a.right, c.right) - Math.max(a.left, c.left) > 0.5 && Math.min(a.bottom, c.bottom) - Math.max(a.top, c.top) > 0.5;
 async function messeDetail(p, id) {
-  return p.evaluate((id) => {
+  return p.evaluate((_id) => {
     const felder = [...document.querySelectorAll(".clip-dbl .clip-feld")].filter((f) => !f.hidden && f.getBoundingClientRect().width > 0);
     const dbl = document.querySelector(".clip-dbl").getBoundingClientRect();
     const rects = felder.map((f) => { const r = f.getBoundingClientRect(); return { vi: +f.dataset.vi, ansicht: f.dataset.ansicht, left: r.left, right: r.right, top: r.top, bottom: r.bottom, w: r.width }; });
     const innen = felder.map((f) => { const s = f.querySelector("svg").getBoundingClientRect(), a = f.getBoundingClientRect(); return s.left >= a.left - 1 && s.top >= a.top - 1 && s.right <= a.right + 1 && s.bottom <= a.bottom + 1; });
-    const figs = felder.map((f, i) => { const s = f.querySelector("svg"), bb = s.getBoundingClientRect(), vb = s.viewBox.baseVal; const sc = Math.min(bb.width / vb.width, bb.height / vb.height); const marker = [...s.querySelectorAll("circle[stroke-dasharray]")].map((c) => 2 * +c.getAttribute("r") * sc); return { ansicht: f.dataset.ansicht, figW: vb.width * sc / dbl.width, marker }; });
+    const figs = felder.map((f) => { const s = f.querySelector("svg"), bb = s.getBoundingClientRect(), vb = s.viewBox.baseVal; const sc = Math.min(bb.width / vb.width, bb.height / vb.height); const marker = [...s.querySelectorAll("circle[stroke-dasharray]")].map((c) => 2 * +c.getAttribute("r") * sc); return { ansicht: f.dataset.ansicht, figW: vb.width * sc / dbl.width, marker }; });
     return { modus: document.querySelector(".clip-dbl").dataset.modus, rects, innen, figs, ueberlauf: document.querySelector("main.inhalt").scrollWidth > document.querySelector("main.inhalt").clientWidth + 1 };
   }, id);
 }
@@ -90,7 +89,7 @@ async function ueberlappung() {
           await p.evaluate(() => document.querySelector('.clip-detail button[aria-label="Phase vor"]').click()); await p.waitForTimeout(30);
         }
         if (f) {
-          const marker = breite === 390;
+          
           ok(`${breite}px ${id} ${name}: Marker-Ansicht ≥ 45 % Bühnenbreite`, anteilMin >= 0.45 - 0.005, `${(anteilMin * 100).toFixed(0)} %`);
           ok(`${breite}px ${id} ${name}: Marker sichtbar und ≥ 24 px`, markerGesehen && dMin >= 24 - 0.3, markerGesehen ? `${dMin.toFixed(1)} px` : "nie sichtbar");
         }
@@ -229,7 +228,7 @@ async function muskelkarte() {
   const dz = await p.evaluate(() => { const k = document.querySelector(".muskelkarte"); const svg = k.querySelector("svg"); const pat = svg.querySelector("pattern"); const fills = [...svg.querySelectorAll("[data-m]")].map((e) => e.getAttribute("fill")); const doc = [...document.querySelectorAll("pattern")].map((x) => x.id); return { patId: pat?.id, fillsMuster: fills.filter((f) => f && f.startsWith("url(#ffDehnung")).length, fillsVoll43: fills.filter((f) => f === "#43A047").length, rot: fills.filter((f) => f === "#E53935").length, blau: fills.filter((f) => f === "#1E88E5").length, idsUnique: new Set(doc).size === doc.length, gruppen: [...k.querySelectorAll(".muskel-gruppe")].map((x) => x.textContent), punkt: [...k.querySelectorAll('[data-rolle="gedehnt"] .muskel-punkt')].map((x) => getComputedStyle(x).backgroundImage.includes("repeating-linear-gradient")), blauPunkt: [...k.querySelectorAll('[data-rolle="beteiligt"] .muskel-punkt')].map((x) => getComputedStyle(x).backgroundColor) }; });
   ok("Dehnung: Karte füllt gedehnte Muskeln nur mit Schraffur-Muster (nie Volltonfarbe #43A047)", dz.fillsMuster >= 1 && dz.fillsVoll43 === 0 && dz.rot === 0 && dz.blau === 0, JSON.stringify({ muster: dz.fillsMuster, blau: dz.blau }));
   ok("Dehnung: Legende (Gruppe Gedehnt, auch mitgedehnte Nebenmuskeln) mit schraffiertem Farbpunkt", dz.gruppen.join() === "Gedehnt" && dz.punkt.length >= 2 && dz.punkt.length >= 1 && dz.punkt.every(Boolean), dz.gruppen.join());
-  const aufl = async () => p.evaluate(() => { const refs = new Set([...document.querySelectorAll("[fill^='url(#']")].map((e) => /url\(#([^)]+)\)/.exec(e.getAttribute("fill"))[1])); const bad = []; refs.forEach((id) => { let el = document.getElementById(id); for (let n = el; n; n = n.parentElement) if (getComputedStyle(n).display === "none") { bad.push(id); break; } if (!el) bad.push(id + "?"); }); return { n: refs.size, bad }; });
+  const aufl = async () => p.evaluate(() => { const refs = new Set([...document.querySelectorAll("[fill^='url(#']")].map((e) => /url\(#([^)]+)\)/.exec(e.getAttribute("fill"))[1])); const bad = []; refs.forEach((id) => { const el = document.getElementById(id); for (let n = el; n; n = n.parentElement) if (getComputedStyle(n).display === "none") { bad.push(id); break; } if (!el) bad.push(id + "?"); }); return { n: refs.size, bad }; });
   const a1 = await aufl(); ok("Schraffur-Muster werden aufgelöst (erstes Element je ID nicht in display:none)", a1.n >= 1 && a1.bad.length === 0, `${a1.n} Muster, ${a1.bad.join()}`);
   await p.click(".clip-kopf .segment-opt:nth-child(3)"); await p.waitForTimeout(150);
   const a2 = await aufl(); ok("… auch bei ausgeblendeter Ansicht 1 (Umschalter Ansicht 2)", a2.n >= 1 && a2.bad.length === 0, `${a2.n} Muster, ${a2.bad.join()}`);

@@ -7,8 +7,7 @@ import {
 import { appStore, aktuellerOrt, uebungsEinst } from "../../lib/app.ts";
 import type { Inhalt, UiUebung } from "../../lib/inhalt.ts";
 import { profilVon } from "../uebungen/verlauf.ts";
-
-type Zeile = Record<string, any>; // Store-Zeilen sind typisiert über das Schema; die UI liest hier nur Felder.
+import type { Satz, Workout, WorkoutUebung } from "@fitness/core";
 
 export type Feld = "gewicht_kg" | "wdh" | "zusatz_kg" | "hilfe_kg" | "zeit_s" | "distanz_m";
 
@@ -41,12 +40,12 @@ const STANDARD: Record<TrackingTyp, Partial<Record<Feld, number>>> = {
 
 // ------------------------------------------------------------------ Einstellungen
 export function einstellung<T>(schluessel: string): T {
-  const z = appStore().hole("settings", schluessel) as Zeile | undefined;
+  const z = appStore().hole("settings", schluessel);
   return (z && z["wert"] !== undefined ? z["wert"] : settingStandard(schluessel)) as T;
 }
 
 export function scheibenKonfig(): Scheibenkonfig {
-  const ort = aktuellerOrt(null) as Zeile | null;
+  const ort = aktuellerOrt(null);
   const liste = (ort?.["scheiben_kg"] as number[] | undefined)?.length ? (ort?.["scheiben_kg"] as number[]) : einstellung<number[]>("scheiben_kg");
   return { stange_kg: einstellung<number>("stange_kg"), scheiben: liste };
 }
@@ -79,11 +78,11 @@ export const heuteDatum = (): string => {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 };
 
-export function aktivesWorkout(): Zeile | undefined {
-  return (appStore().alleMit("workouts", "status", "aktiv", { sichtbar: true }) as Zeile[]).sort((a, b) => b["gestartet_am"] - a["gestartet_am"])[0];
+export function aktivesWorkout(): Workout | undefined {
+  return (appStore().alleMit("workouts", "status", "aktiv", { sichtbar: true })).sort((a, b) => b["gestartet_am"] - a["gestartet_am"])[0];
 }
-export const workoutUebungen = (wid: string): Zeile[] => appStore().nachPositionMit("workout_uebungen", "workout_id", wid, { sichtbar: true }) as Zeile[];
-export const saetzeVon = (wuId: string): Zeile[] => appStore().nachPositionMit("saetze", "workout_uebung_id", wuId, { sichtbar: true }) as Zeile[];
+export const workoutUebungen = (wid: string): WorkoutUebung[] => appStore().nachPositionMit("workout_uebungen", "workout_id", wid, { sichtbar: true });
+export const saetzeVon = (wuId: string): Satz[] => appStore().nachPositionMit("saetze", "workout_uebung_id", wuId, { sichtbar: true });
 
 // ------------------------------------------------------------------ Historie-Index (UX Nr. 5)
 // Früher wurden Vorwerte und Rekorde bei jedem Zeichnen aus dem ganzen Satzbestand berechnet (10 Jahre = 31 000 Sätze ≈ 0,8 s).
@@ -93,7 +92,7 @@ interface UebungsHistorie {
   /** erledigte Sätze aus beendeten Trainings (sortiert, mit Datum) */
   saetze: RekordSatz[];
   /** je Training (neueste zuerst): Startzeit + erledigte Nicht-Aufwärmsätze in Positionsfolge – „Vorher“ */
-  trainings: { gestartet: number; workoutId: string; saetze: Zeile[] }[];
+  trainings: { gestartet: number; workoutId: string; saetze: Satz[] }[];
   /** PR-Stand nach allen beendeten Sätzen (einmal berechnet, danach nur die laufenden Sätze nachgezogen) */
   pr?: { rekorde: Rekorde; map: Map<string, string[]> };
 }
@@ -103,11 +102,11 @@ let histAbo = false;
 function baueHistIndex(): Map<string, UebungsHistorie> {
   const s = appStore();
   const roh = new Map<string, { saetze: RekordSatz[]; trainings: UebungsHistorie["trainings"] }>();
-  for (const w of s.alleMit("workouts", "status", "beendet", { sichtbar: true }) as Zeile[]) {
-    for (const wu of s.alleMit("workout_uebungen", "workout_id", w["id"]) as Zeile[]) {
+  for (const w of s.alleMit("workouts", "status", "beendet", { sichtbar: true })) {
+    for (const wu of s.alleMit("workout_uebungen", "workout_id", w["id"])) {
       let e = roh.get(wu["uebung_id"]);
       if (!e) roh.set(wu["uebung_id"], (e = { saetze: [], trainings: [] }));
-      const erledigt = (s.nachPositionMit("saetze", "workout_uebung_id", wu["id"]) as Zeile[]).filter((z) => z["erledigt"] === true);
+      const erledigt = (s.nachPositionMit("saetze", "workout_uebung_id", wu["id"])).filter((z) => z["erledigt"] === true);
       for (const z of erledigt) e.saetze.push({ ...z, id: z["id"], datum: w["datum"], erledigt_am: z["erledigt_am"], koerpergewicht_kg: w["koerpergewicht_kg"] } as RekordSatz);
       e.trainings.push({ gestartet: w["gestartet_am"] as number, workoutId: w["id"], saetze: erledigt.filter((z) => z["satz_typ"] !== "aufwaerm") });
     }
@@ -149,10 +148,10 @@ export function waermeHistorieVor(): void {
 function laufendeSaetze(uebungId: string, ohneSatz?: string): RekordSatz[] {
   const s = appStore();
   const aus: RekordSatz[] = [];
-  for (const w of s.alleMit("workouts", "status", "aktiv", { sichtbar: true }) as Zeile[]) {
-    for (const wu of s.alleMit("workout_uebungen", "workout_id", w["id"]) as Zeile[]) {
+  for (const w of s.alleMit("workouts", "status", "aktiv", { sichtbar: true })) {
+    for (const wu of s.alleMit("workout_uebungen", "workout_id", w["id"])) {
       if (wu["uebung_id"] !== uebungId) continue;
-      for (const z of s.alleMit("saetze", "workout_uebung_id", wu["id"]) as Zeile[]) {
+      for (const z of s.alleMit("saetze", "workout_uebung_id", wu["id"])) {
         if (z["erledigt"] !== true || z["id"] === ohneSatz) continue;
         aus.push({ ...z, id: z["id"], datum: w["datum"], erledigt_am: z["erledigt_am"], koerpergewicht_kg: w["koerpergewicht_kg"] } as RekordSatz);
       }
@@ -169,7 +168,7 @@ function historie(uebungId: string, ohneSatz?: string): RekordSatz[] {
 }
 
 /** Satz der letzten früheren Einheit an gleicher Stelle („Vorher“). */
-export function vorherSaetze(uebungId: string, aktuellesWorkout: string): Zeile[] {
+export function vorherSaetze(uebungId: string, aktuellesWorkout: string): Satz[] {
   const t = historieIndex().get(uebungId)?.trainings.find((z) => z.workoutId !== aktuellesWorkout);
   return t ? t.saetze : [];
 }
@@ -178,7 +177,7 @@ export function vorherSaetze(uebungId: string, aktuellesWorkout: string): Zeile[
 export interface PlanSatzZiel { wdh_min?: number; wdh_max?: number; gewicht_kg?: number; zeit_s?: number; distanz_m?: number }
 export interface PlanSatz { typ: "aufwaerm" | "arbeit" | "drop"; ziel: PlanSatzZiel }
 
-function startwerte(x: UiUebung, wid: string, ziel: PlanSatzZiel | undefined, vorher: Zeile | undefined, davor: Zeile | undefined): Record<string, number> {
+function startwerte(x: UiUebung, wid: string, ziel: PlanSatzZiel | undefined, vorher: Satz | undefined, davor: Satz | undefined): Record<string, number> {
   const tr = x.tracking as TrackingTyp;
   const w: Record<string, number> = {};
   for (const f of FELDER[tr]) {
@@ -206,7 +205,7 @@ export function legeSatzAn(wid: string, wuId: string, x: UiUebung, typ: "aufwaer
 
 export function starteWorkout(o: { name?: string; plan_id?: string; einheit_id?: string }): string {
   const s = appStore();
-  const ort = aktuellerOrt(null) as Zeile | null;
+  const ort = aktuellerOrt(null);
   const f: Record<string, unknown> = {
     gestartet_am: s.jetzt(), datum: heuteDatum(), zeitzone: Intl.DateTimeFormat().resolvedOptions().timeZone || "Europe/Berlin", status: "aktiv",
     ...(o.name ? { name: o.name.slice(0, 80) } : {}), ...(o.plan_id ? { plan_id: o.plan_id } : {}), ...(o.einheit_id ? { einheit_id: o.einheit_id } : {}), ...(ort?.["id"] ? { ort_id: ort["id"] } : {}),
@@ -241,11 +240,11 @@ export function aendereSatz(satzId: string, felder: Record<string, number | stri
 export interface FertigErgebnis { ok: boolean; fehler?: string[]; treffer: PrTreffer[]; pauseS: number | null }
 
 /** Satz abschließen: Werte über Core-Prüfung (A6.2-Linie: nie ungeprüft speichern), PR-Prüfung gegen die Historie, Pausendauer. */
-export function schliesseSatz(wid: string, x: UiUebung, wu: Zeile, satz: Zeile): FertigErgebnis {
+export function schliesseSatz(wid: string, x: UiUebung, wu: WorkoutUebung, satz: Satz): FertigErgebnis {
   const pr = validiereSatz(x.tracking as TrackingTyp, satz as never, { erledigt: true });
   if (!pr.ok) return { ok: false, fehler: pr.fehler.map((f) => f.feld), treffer: [], pauseS: null };
   const s = appStore();
-  const w = s.hole("workouts", wid) as Zeile | undefined;
+  const w = s.hole("workouts", wid);
   const jetzt = s.jetzt();
   const profil = profilVon(x);
   const anstrengung = einstellung<"rir" | "rpe" | "aus">("anstrengung");
@@ -307,7 +306,7 @@ export interface Zusammenfassung {
 
 export function fasseZusammen(inh: Inhalt, wid: string): Zusammenfassung {
   const s = appStore();
-  const w = s.hole("workouts", wid) as Zeile | undefined;
+  const w = s.hole("workouts", wid);
   const ende = (w?.["beendet_am"] as number | undefined) ?? s.jetzt();
   let saetze = 0, volumen = 0;
   const prs: Zusammenfassung["prs"] = [];
@@ -355,7 +354,7 @@ export function beendeWorkout(wid: string, notiz?: string, gefuehl?: number): "b
 
 // ------------------------------------------------------------------ Streak
 export function streakDaten(): { streak: ReturnType<typeof wochenStreak>; tage: Set<string> } {
-  const daten = (appStore().alle("workouts", { sichtbar: true }) as Zeile[]).filter((w) => w["status"] === "beendet").map((w) => w["datum"] as string);
+  const daten = (appStore().alle("workouts", { sichtbar: true })).filter((w) => w["status"] === "beendet").map((w) => w["datum"] as string);
   return { streak: wochenStreak(daten, heuteDatum(), einstellung<number>("wochenziel")), tage: new Set(daten) };
 }
 

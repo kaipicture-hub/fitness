@@ -8,16 +8,17 @@ import type { Inhalt } from "../../lib/inhalt.ts";
 import { button } from "../../components/button.ts";
 import { toast } from "../../components/toast.ts";
 import { startMitPruefung } from "../heute/heute.ts";
-import { aktiviere, bewerte, einheiten, eintraege, istAktiv, minutenSchaetzung, neuerPlan, plaene, type Zeile } from "./logik.ts";
+import { aktiviere, bewerte, einheiten, eintraege, istAktiv, minutenSchaetzung, neuerPlan, plaene } from "./logik.ts";
 import { badgesVon, zaehle } from "./anzeige.ts";
 import { frageName } from "./eingabe.ts";
 import { plaeneSeite } from "./seite.ts";
+import type { Plan } from "@fitness/core";
 
 export function seitePlaene(): HTMLElement {
   return plaeneSeite("plaene", zeichne);
 }
 
-function planKarte(inh: Inhalt, p: Zeile): HTMLElement {
+function planKarte(inh: Inhalt, p: Plan): HTMLElement {
   const sicht = beschwerdenSicht(inh);
   const ein = einheiten(p["id"]);
   const alle = ein.flatMap((e) => eintraege(e["id"]));

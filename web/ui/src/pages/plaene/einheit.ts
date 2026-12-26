@@ -13,7 +13,7 @@ import { statusBadge, untertitel } from "../uebungen/anzeige.ts";
 import { startMitPruefung } from "../heute/heute.ts";
 import {
   bewerte, benenneEinheit, einheiten, eintraege, entferneEintrag, fuegeEintragHinzu, loeseAusGruppe, minutenSchaetzung, plan, setzeZiele, verbindeMitVorherigem, verschiebeEintrag, zielArt, zielText, zieleVon,
-  type EintragInfo, type GruppenTyp, type Zeile, type Ziele,
+  type EintragInfo, type GruppenTyp, type Ziele,
 } from "./logik.ts";
 import { gruppenMarke, zurueck } from "./anzeige.ts";
 import { frageName } from "./eingabe.ts";
@@ -21,6 +21,7 @@ import { oeffnePicker } from "./picker.ts";
 import { oeffneErsatz } from "./ersatz.ts";
 import { tausche } from "./plan.ts";
 import { plaeneSeite } from "./seite.ts";
+import type { Plan, PlanEinheit, PlanEintrag } from "@fitness/core";
 
 export function seiteEinheit(params: Record<string, string>): HTMLElement {
   const pid = params["id"] ?? "", eid = params["eid"] ?? "";
@@ -32,7 +33,7 @@ export function seiteEinheit(params: Record<string, string>): HTMLElement {
   });
 }
 
-function baue(inh: Inhalt, p: Zeile, e: Zeile): HTMLElement[] {
+function baue(inh: Inhalt, p: Plan, e: PlanEinheit): HTMLElement[] {
   const sicht = beschwerdenSicht(inh);
   const liste = eintraege(e["id"]);
   const infos = bewerte(inh, sicht, liste);
@@ -52,7 +53,7 @@ function baue(inh: Inhalt, p: Zeile, e: Zeile): HTMLElement[] {
   return [zurueck(`/plaene/${encodeURIComponent(p["id"])}`, p["name"]), kopf, liste.length ? ul : h("p", { class: "leer-text" }, t("plaene.einheitLeerText")), hinzu];
 }
 
-function zeile(inh: Inhalt, sicht: Sicht, p: Zeile, e: Zeile, liste: Zeile[], i: EintragInfo, k: number): HTMLElement {
+function zeile(inh: Inhalt, sicht: Sicht, p: Plan, e: PlanEinheit, liste: PlanEintrag[], i: EintragInfo, k: number): HTMLElement {
   const en = i.eintrag;
   const x = i.x;
   const b = en["block"] as { typ: string; gruppe: string } | undefined;
@@ -96,7 +97,7 @@ function zeile(inh: Inhalt, sicht: Sicht, p: Zeile, e: Zeile, liste: Zeile[], i:
   return li;
 }
 
-function oeffneGruppe(e: Zeile, en: Zeile, k: number, name: string): void {
+function oeffneGruppe(e: PlanEinheit, en: PlanEintrag, k: number, name: string): void {
   let sh: ReturnType<typeof oeffneSheet> | null = null;
   const inhalt: HTMLElement[] = [];
   const b = en["block"] as { typ: string } | undefined;
@@ -117,7 +118,7 @@ function oeffneGruppe(e: Zeile, en: Zeile, k: number, name: string): void {
   sh = oeffneSheet({ titel: t("plaene.gruppeTitel", { name }), inhalt });
 }
 
-function oeffneZiele(inh: Inhalt, en: Zeile, name: string): void {
+function oeffneZiele(inh: Inhalt, en: PlanEintrag, name: string): void {
   const x = inh.byId.get(en["uebung_id"]);
   if (!x) return;
   const art = zielArt(x.tracking);

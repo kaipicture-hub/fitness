@@ -215,7 +215,6 @@ async function main() {
   ok("Keine Konsolenfehler/-warnungen (alle Seiten)", allFehler.length === 0, allFehler.slice(0, 3).join(" | "));
 }
 const allFehler = [];
-const alt = seite;
 // Fehler aller Seiten einsammeln
 const origNew = browser.newContext.bind(browser);
 browser.newContext = async (...a) => { const c = await origNew(...a); c.on("page", (pg) => { pg.on("console", (m) => { if (m.type() === "error" || m.type() === "warning") allFehler.push(m.text()); }); pg.on("pageerror", (e) => allFehler.push(String(e.stack).split("\n").slice(0, 4).join(" / "))); }); return c; };

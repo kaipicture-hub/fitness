@@ -6,8 +6,7 @@ import { appStore, aktuellerOrt, habeVon, uebungsEinst, type Sicht, type Status 
 import type { Inhalt, UiUebung } from "../../lib/inhalt.ts";
 import { moeglich, neuerFilter } from "../uebungen/filter.ts";
 import { grundKurz } from "../uebungen/anzeige.ts";
-
-export type Zeile = Record<string, any>;
+import type { Plan, PlanEinheit, PlanEintrag, PlanSatz } from "@fitness/core";
 
 // ------------------------------------------------------------------ Vorlagen
 export interface VorlageEintrag {
@@ -45,11 +44,11 @@ export function ladeVorlagen(): Promise<Vorlage[]> {
 }
 
 // ------------------------------------------------------------------ Lesen
-export const plaene = (): Zeile[] => (appStore().nachPosition("plaene", (z) => (z as Zeile)["archiviert"] !== true, { sichtbar: true }) as Zeile[]);
-export const plan = (id: string): Zeile | undefined => plaene().find((p) => p["id"] === id);
-export const einheiten = (planId: string): Zeile[] => appStore().nachPosition("plan_einheiten", (z) => (z as Zeile)["plan_id"] === planId, { sichtbar: true }) as Zeile[];
-export const eintraege = (einheitId: string): Zeile[] => appStore().nachPosition("plan_eintraege", (z) => (z as Zeile)["einheit_id"] === einheitId, { sichtbar: true }) as Zeile[];
-export const istAktiv = (p: Zeile): boolean => p["aktiv"] === true;
+export const plaene = (): Plan[] => (appStore().nachPosition("plaene", (z) => z["archiviert"] !== true, { sichtbar: true }));
+export const plan = (id: string): Plan | undefined => plaene().find((p) => p["id"] === id);
+export const einheiten = (planId: string): PlanEinheit[] => appStore().nachPosition("plan_einheiten", (z) => z["plan_id"] === planId, { sichtbar: true });
+export const eintraege = (einheitId: string): PlanEintrag[] => appStore().nachPosition("plan_eintraege", (z) => z["einheit_id"] === einheitId, { sichtbar: true });
+export const istAktiv = (p: Plan): boolean => p["aktiv"] === true;
 export const aktiverPlanId = (): string | null => plaene().find(istAktiv)?.["id"] ?? null;
 
 export type ZielArt = "wdh" | "zeit" | "distanz";
@@ -60,7 +59,7 @@ export function zielArt(tracking: string): ZielArt {
 }
 
 export interface Ziele { saetze: number; wdh_min?: number; wdh_max?: number; zeit_s?: number; distanz_m?: number }
-export function zieleVon(e: Zeile): Ziele {
+export function zieleVon(e: PlanEintrag): Ziele {
   const s = (e["saetze"] as { typ: string; ziel: Record<string, number> }[] | undefined) ?? [];
   const arbeit = s.filter((q) => q.typ !== "aufwaerm");
   const z = arbeit[0]?.ziel ?? {};
@@ -79,7 +78,7 @@ export function zielText(z: Ziele): string {
   return `${z.saetze} × ${z.wdh_min === z.wdh_max || z.wdh_max === undefined ? z.wdh_min : `${z.wdh_min}–${z.wdh_max}`}`;
 }
 /** Geschätzte Minuten einer Einheit (45 s Arbeit + Pause je Satz). */
-export function minutenSchaetzung(eintr: Zeile[]): number {
+export function minutenSchaetzung(eintr: PlanEintrag[]): number {
   let s = 0;
   for (const e of eintr) {
     const n = zieleVon(e).saetze;
@@ -118,11 +117,11 @@ function schreibe<R>(f: () => R): R | null {
   }
 }
 
-function satzListe(z: Ziele, vorhandene: Zeile[] = []): Zeile[] {
+function satzListe(z: Ziele, vorhandene: PlanSatz[] = []): PlanSatz[] {
   const ziel: Record<string, number> = {};
   for (const k of ["wdh_min", "wdh_max", "zeit_s", "distanz_m"] as const) if (z[k] !== undefined) ziel[k] = z[k]!;
   const aufw = vorhandene.filter((s) => s["typ"] === "aufwaerm");
-  return [...aufw, ...Array.from({ length: z.saetze }, () => ({ typ: "arbeit", ziel: { ...ziel } }))];
+  return [...aufw, ...Array.from({ length: z.saetze }, () => ({ typ: "arbeit" as const, ziel: { ...ziel } }))];
 }
 /** Standardziele für eine neu hinzugefügte Übung. */
 export function standardZiele(x: UiUebung): Ziele {
@@ -133,7 +132,7 @@ export function standardZiele(x: UiUebung): Ziele {
 }
 
 // ------------------------------------------------------------------ Schreiben: Pläne
-export function uebernehmeVorlage(v: Vorlage, inh: Inhalt, aktivieren: boolean): string {
+export function uebernehmeVorlage(v: Vorlage, inh: Inhalt, _aktivieren: boolean): string {
   const s = appStore();
   return s.transaktion((tx) => {
     const pid = tx.einfuegen("plaene", { name: v.name, ziel: v.ziel, aktiv: false, quelle: `vorlage:${v.id}`, position: s.positionAmEnde("plaene") });
@@ -179,7 +178,7 @@ export function loeschePlan(id: string): void { appStore().loesche("plaene", id)
 // ------------------------------------------------------------------ Schreiben: Einheiten
 export function neueEinheit(planId: string, name: string): string {
   const s = appStore();
-  return s.einfuegen("plan_einheiten", { plan_id: planId, name: name.trim().slice(0, 80) || "Einheit", position: s.positionAmEnde("plan_einheiten", (z) => (z as Zeile)["plan_id"] === planId) });
+  return s.einfuegen("plan_einheiten", { plan_id: planId, name: name.trim().slice(0, 80) || "Einheit", position: s.positionAmEnde("plan_einheiten", (z) => z["plan_id"] === planId) });
 }
 export function benenneEinheit(id: string, name: string): boolean {
   const n = name.trim().slice(0, 80);
@@ -189,7 +188,7 @@ export function benenneEinheit(id: string, name: string): boolean {
 }
 export function loescheEinheit(id: string): void { appStore().loesche("plan_einheiten", id); }
 /** Verschiebt um `delta` Plätze (fractional index, nur das verschobene Element ändert sich). */
-export function verschiebe(tbl: "plan_einheiten" | "plan_eintraege", liste: Zeile[], id: string, delta: number): boolean {
+export function verschiebe(tbl: "plan_einheiten" | "plan_eintraege", liste: (PlanEinheit | PlanEintrag)[], id: string, delta: number): boolean {
   const i = liste.findIndex((z) => z["id"] === id);
   const ziel = i + delta;
   if (i < 0 || ziel < 0 || ziel >= liste.length) return false;
@@ -204,16 +203,16 @@ export function fuegeEintragHinzu(inh: Inhalt, einheitId: string, uebungId: stri
   const x = inh.byId.get(uebungId);
   if (!x) return null;
   const s = appStore();
-  return schreibe(() => s.einfuegen("plan_eintraege", { einheit_id: einheitId, uebung_id: uebungId, position: s.positionAmEnde("plan_eintraege", (z) => (z as Zeile)["einheit_id"] === einheitId), saetze: satzListe(standardZiele(x)) as never }));
+  return schreibe(() => s.einfuegen("plan_eintraege", { einheit_id: einheitId, uebung_id: uebungId, position: s.positionAmEnde("plan_eintraege", (z) => z["einheit_id"] === einheitId), saetze: satzListe(standardZiele(x)) as never }));
 }
 export function entferneEintrag(id: string): void {
-  const e = appStore().hole("plan_eintraege", id) as Zeile | undefined;
+  const e = appStore().hole("plan_eintraege", id);
   appStore().loesche("plan_eintraege", id);
   if (e) normalisiereBloecke(e["einheit_id"]);
 }
 /** Ersetzt die Übung eines Eintrags; Satzziele werden an die Zielart der neuen Übung angepasst. Block und Position bleiben. */
 export function ersetzeEintrag(inh: Inhalt, id: string, neueId: string): boolean {
-  const e = appStore().hole("plan_eintraege", id) as Zeile | undefined;
+  const e = appStore().hole("plan_eintraege", id);
   const x = inh.byId.get(neueId);
   if (!e || !x) return false;
   const alt = inh.byId.get(e["uebung_id"]);
@@ -225,19 +224,19 @@ export function ersetzeEintrag(inh: Inhalt, id: string, neueId: string): boolean
   return schreibe(() => appStore().aendere("plan_eintraege", id, patch as never)) !== null;
 }
 export function setzeZiele(inh: Inhalt, id: string, z: Ziele): { ok: boolean; fehler: string[] } {
-  const e = appStore().hole("plan_eintraege", id) as Zeile | undefined;
+  const e = appStore().hole("plan_eintraege", id);
   const x = e ? inh.byId.get(e["uebung_id"]) : undefined;
   if (!e || !x) return { ok: false, fehler: ["unbekannt"] };
   const fehler = pruefeZiele(x.tracking, z);
   if (fehler.length) return { ok: false, fehler };
   const patch: Record<string, unknown> = { saetze: satzListe(z, e["saetze"]) };
-  const bl = e["block"] as Zeile | undefined;
+  const bl = e["block"];
   appStore().transaktion((tx) => {
     tx.aendere("plan_eintraege", id, patch as never);
     // Zirkel: Rundenzahl gilt für alle Mitglieder
     if (bl?.["typ"] === "zirkel") {
       for (const m of eintraege(e["einheit_id"])) {
-        const mb = m["block"] as Zeile | undefined;
+        const mb = m["block"];
         if (m["id"] === id || mb?.["gruppe"] !== bl["gruppe"]) continue;
         tx.aendere("plan_eintraege", m["id"], { saetze: satzListe({ ...zieleVon(m), saetze: z.saetze }, m["saetze"]) as never, block: { ...mb, runden: z.saetze } } as never);
       }
@@ -253,7 +252,7 @@ export function verschiebeEintrag(einheitId: string, id: string, delta: number):
 }
 
 // ------------------------------------------------------------------ Gruppen (Supersatz / Zirkel)
-const blockVon = (e: Zeile | undefined): { typ: string; gruppe: string; runden?: number } | undefined => e?.["block"] as never;
+const blockVon = (e: PlanEintrag | undefined): { typ: string; gruppe: string; runden?: number } | undefined => e?.["block"] as never;
 /** Ein Block gilt nur, solange Vorgänger oder Nachfolger dieselbe Gruppe haben (zusammenhängende Gruppen mit ≥ 2 Übungen). */
 export function normalisiereBloecke(einheitId: string): void {
   const l = eintraege(einheitId);
@@ -261,12 +260,12 @@ export function normalisiereBloecke(einheitId: string): void {
   l.forEach((e, i) => {
     const b = blockVon(e);
     if (!b) return;
-    const gleich = (q: Zeile | undefined): boolean => blockVon(q)?.gruppe === b.gruppe;
+    const gleich = (q: PlanEintrag | undefined): boolean => blockVon(q)?.gruppe === b.gruppe;
     if (!gleich(l[i - 1]) && !gleich(l[i + 1])) s.setze("plan_eintraege", e["id"], { block: null } as never);
   });
 }
 const BUCHSTABEN = "ABCDEFGH";
-function neueGruppe(l: Zeile[]): string {
+function neueGruppe(l: PlanEintrag[]): string {
   const belegt = new Set(l.map((e) => blockVon(e)?.gruppe).filter(Boolean));
   return [...BUCHSTABEN].find((b) => !belegt.has(b)) ?? String(belegt.size + 1);
 }
@@ -298,8 +297,8 @@ export function loeseAusGruppe(einheitId: string, id: string): void {
 export function gruppenName(typ: string, gruppe: string): string { return `${typ === "zirkel" ? "Zirkel" : "Supersatz"} ${gruppe}`; }
 
 // ------------------------------------------------------------------ Bewertung: Equipment + Beschwerden
-export interface EintragInfo {
-  eintrag: Zeile;
+export interface EintragInfo<E extends Pick<PlanEintrag, "uebung_id"> = PlanEintrag> {
+  eintrag: E;
   x: UiUebung | undefined;
   status: Status;
   /** kurze Begründung der Beschwerden-Bewertung (Faktor) oder null */
@@ -308,7 +307,7 @@ export interface EintragInfo {
   ersatz: { id: string; name: string; status: Status } | null;
 }
 /** Bewertet Einträge: Beschwerden-Status (schlechtere Seite), Equipment, erster Ersatzvorschlag (Core `ersatzuebungen`, `ersatz_bevorzugt` Platz 1). */
-export function bewerte(inh: Inhalt, sicht: Sicht, liste: Zeile[], mitErsatz = true): EintragInfo[] {
+export function bewerte<E extends Pick<PlanEintrag, "uebung_id"> = PlanEintrag>(inh: Inhalt, sicht: Sicht, liste: E[], mitErsatz = true): EintragInfo<E>[] {
   const ort = aktuellerOrt(null);
   const have = habeVon(inh, ort);
   const machbar = moeglich(inh, neuerFilter());

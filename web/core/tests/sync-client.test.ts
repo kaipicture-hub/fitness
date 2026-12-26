@@ -259,15 +259,14 @@ describe("A3.1: abgelehnte Änderungen", () => {
   });
 
   it("Feld, das inzwischen neu geschrieben wurde, wird nicht überstempelt", async () => {
-    let storeRef: Store | undefined;
     const t = new SkriptTransport([ok(), syncSchritt({ rejected: [rejZukunft("settings", "wochenziel", "wert")] }), syncSchritt()]);
     const orig = t.anfrage.bind(t);
     t.anfrage = (m, p, b) => {
-      if (p === "/api/v1/sync" && t.naechster === 1) storeRef!.setze("settings", "wochenziel", { wert: 6 }); // Nutzer ändert während der Anfrage
+      if (p === "/api/v1/sync" && t.naechster === 1) storeRef.setze("settings", "wochenziel", { wert: 6 }); // Nutzer ändert während der Anfrage
       return orig(m, p, b);
     };
     const { store, client } = bauen(t, { jetzt: () => N + 3 * 86_400_000 });
-    storeRef = store;
+    const storeRef = store;
     store.setze("settings", "wochenziel", { wert: 5 });
     const erg = await client.sync();
     expect(erg.neuGestempelt).toBe(0);

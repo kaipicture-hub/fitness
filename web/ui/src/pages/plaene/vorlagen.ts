@@ -9,14 +9,15 @@ import { button } from "../../components/button.ts";
 import { banner } from "../../components/banner.ts";
 import { einstellung, setzeEinstellung } from "../profil/einstellungen.ts";
 import { toast } from "../../components/toast.ts";
-import { aktiviere, aktiverPlanId, bewerte, ladeVorlagen, uebernehmeVorlage, zielText, type Vorlage, type Zeile } from "./logik.ts";
+import { aktiviere, aktiverPlanId, bewerte, ladeVorlagen, uebernehmeVorlage, zielText, type Vorlage } from "./logik.ts";
 import { badgesVon, gruppenMarke, zaehle, zurueck } from "./anzeige.ts";
 import { plaeneSeite } from "./seite.ts";
+import type { PlanEintrag } from "@fitness/core";
 
 const ORT: Record<string, TextKey> = { zuhause: "plaene.ortZuhause", gym: "plaene.ortGym", unterwegs: "plaene.ortUnterwegs" };
 const LEVEL: Record<string, TextKey> = { anfaenger: "plaene.levelAnfaenger", fortgeschritten: "plaene.levelFortgeschritten", profi: "plaene.levelProfi" };
 
-export const alleEintraege = (v: Vorlage): Zeile[] => v.einheiten.flatMap((e) => e.eintraege.map((en) => ({ uebung_id: en.uebung_id })));
+export const alleEintraege = (v: Vorlage): Pick<PlanEintrag, "uebung_id">[] => v.einheiten.flatMap((e) => e.eintraege.map((en) => ({ uebung_id: en.uebung_id })));
 
 export function seiteVorlagen(): HTMLElement {
   return plaeneSeite("vorlagen", async (wurzel, inh) => {

@@ -114,7 +114,7 @@ export function stepper(o: StepperOptionen): StepperElement {
   wurzel.append(minus, wertKnopf, plus);
   Object.defineProperty(wurzel, "wert", {
     get: () => wert,
-    set: (v: number) => setze(v, false),
+    set: (v: number) => { setze(v, false); },
   });
   zeichnen();
   return wurzel;

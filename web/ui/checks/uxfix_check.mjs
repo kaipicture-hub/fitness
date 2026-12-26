@@ -67,7 +67,6 @@ const SEED = (opt) => {
 
 const shot = (p, n, voll = false) => p.screenshot({ path: join(shots, `${n}.png`), fullPage: voll });
 const T = (p) => p.evaluate(() => document.querySelector("main.inhalt").innerText);
-const ueberlauf = (p) => p.evaluate(() => { const m = document.querySelector("main.inhalt"); return m.scrollWidth > m.clientWidth + 1 || document.documentElement.scrollWidth > window.innerWidth + 1; });
 
 /** opt: dunkel, zoom (200 % Schrift), voll (Schreiben nach IndexedDB wirft = Speicher voll) */
 async function seite(o = {}) {
@@ -108,14 +107,13 @@ const LAUF = (uebungen) => {
   });
   return wid;
 };
-const messeBereit = (p, sel) => p.evaluate((sel) => new Promise((res) => { const t0 = performance.now(); const pruefe = () => { if (document.querySelector(sel)) { res(Math.round(performance.now() - t0)); return true; } return false; }; if (pruefe()) return; const mo = new MutationObserver(() => { if (pruefe()) mo.disconnect(); }); mo.observe(document.body, { subtree: true, childList: true, attributes: true }); }), sel);
 
 async function main() {
   // ---------------------------------------------------------------------------
   // ===== Nr. 5 Leistung mit 10-Jahres-Daten (echtes Schreiben nach IndexedDB)
   {
     const p = await seite({ hash: "#/heute" });
-    const seedMs = await p.evaluate(SEED, { wochen: 520, lang: true, gewichtAlle: 2 }).then(() => 0);
+    await p.evaluate(SEED, { wochen: 520, lang: true, gewichtAlle: 2 });
     const n = await p.evaluate(() => window.__fit.store.alle("saetze").length);
     ok("Leistung: 10-Jahres-Bestand angelegt (> 30 000 Sätze)", n > 30000, `${n} Sätze`);
     await p.evaluate(() => { const s = window.__fit.store; const pl = s.einfuegen("plaene", { name: "Test", aktiv: true, position: "a0" }); const e = s.einfuegen("plan_einheiten", { plan_id: pl, name: "Tag A", position: "a0" }); [["lh-bankdruecken", 60], ["lh-kniebeuge", 80], ["lh-rudern", 50]].forEach(([u, kg], i) => s.einfuegen("plan_eintraege", { einheit_id: e, uebung_id: u, position: `a${i}`, saetze: [{ typ: "arbeit", ziel: { wdh_max: 8, gewicht_kg: kg } }, { typ: "arbeit", ziel: { wdh_max: 8, gewicht_kg: kg } }, { typ: "arbeit", ziel: { wdh_max: 8, gewicht_kg: kg } }] })); });
@@ -228,7 +226,7 @@ async function main() {
   }
 
   // ===== Nr. 3/4/7/14 Fasten
-  const FASTPLAN = (kopf) => { const s = window.__fit.store; const d = new Date(); const pad = (n) => String(n).padStart(2, "0"); const iso = (x) => `${x.getFullYear()}-${pad(x.getMonth() + 1)}-${pad(x.getDate())}`; const h = iso(d); const f = new Date(d); f.setFullYear(f.getFullYear() + 1);
+  const FASTPLAN = (_kopf) => { const s = window.__fit.store; const d = new Date(); const pad = (n) => String(n).padStart(2, "0"); const iso = (x) => `${x.getFullYear()}-${pad(x.getMonth() + 1)}-${pad(x.getDate())}`; const h = iso(d); const f = new Date(d); f.setFullYear(f.getFullYear() + 1);
     s.setze("settings", "geburtsjahr", { wert: 1990 }); s.setze("settings", "koerpergroesse_cm", { wert: 180 }); s.einfuegen("koerperwerte", { datum: h, gewicht_kg: 80, quelle: "manuell" });
     return s.einfuegen("fasten_plaene", { typ: "adf", gueltig_ab: h, adf: { start_datum: h, rhythmus: 2 }, gate: { version: 2, geprueft_am: h, ergebnis: "frei", naechste_pruefung: iso(f) } }); };
   {
@@ -416,7 +414,6 @@ async function main() {
     if (href) { await AB(p, href, '[data-aktion="vorlage-uebernehmen"]'); ok("Vorlagen-Vorschau: Warnung „nicht empfohlen“ vor dem Übernehmen", (await p.locator('[data-info="vorlage-warnung"]').count()) === 1); }
     else ok("Vorlagen-Vorschau: (keine Vorlage mit nicht empfohlenen Übungen)", true);
     await AB(p, "#/plaene/vorlagen", ".vorlage-karte"); await p.locator(".vorlage-karte").first().click(); await p.waitForSelector('[data-aktion="vorlage-uebernehmen"]');
-    const tage = await p.evaluate(() => Number((document.querySelector(".plan-kopf .caption")?.textContent.match(/(\d)×|(\d) Tage|(\d)\/Woche/) ?? [])[1] ?? 0));
     await p.click('[data-aktion="vorlage-uebernehmen"]'); await p.waitForTimeout(500);
     const wz = await p.evaluate(() => window.__fit.store.hole("settings", "wochenziel")?.wert ?? 3);
     ok("Vorlage übernehmen: Wochenziel passt zur Vorlage (Tage pro Woche)", typeof wz === "number" && wz >= 1 && wz <= 7, `${wz}`);

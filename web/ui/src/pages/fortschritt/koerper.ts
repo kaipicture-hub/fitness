@@ -6,7 +6,6 @@ import { icon } from "../../lib/icons.ts";
 import { t, type TextKey } from "../../lib/texte.ts";
 import { parseZahl } from "../../lib/zahl.ts";
 import { button } from "../../components/button.ts";
-import { leerZustand } from "../../components/leer.ts";
 import { oeffneSheet } from "../../components/sheet.ts";
 import { segment } from "../../components/segment.ts";
 import { toast } from "../../components/toast.ts";
@@ -14,24 +13,26 @@ import { datumDe } from "../uebungen/verlauf.ts";
 import { liniendiagramm, verdichte, type Punkt } from "./diagramm.ts";
 import { fotoSpeicher, verkleinere } from "./foto.ts";
 import { achsenZahl, datumKurz, einheit, grenzeVor, heute, tagX } from "./hilfe.ts";
+import type { Foto, Koerperwert } from "@fitness/core";
 
-type Zeile = Record<string, any>;
 type Zeitraum = "z3" | "z12" | "zAlle";
 const MASSE = ["taille", "huefte", "brust", "oberarm_l", "oberarm_r", "oberschenkel_l", "oberschenkel_r", "wade_l", "wade_r"] as const;
 type Mass = (typeof MASSE)[number];
+type Gewogen = Koerperwert & { gewicht_kg: number };
+type Gemessen = Koerperwert & { masse_cm: NonNullable<Koerperwert["masse_cm"]> };
 let zeitraum: Zeitraum = "z3";
 let massWahl: Mass = "taille";
 let fotosAnzahl = 12;
 
-const werte = (): Zeile[] => (appStore().alle("koerperwerte", { sichtbar: true }) as Zeile[]).sort((a, b) => (a["datum"] < b["datum"] ? -1 : a["datum"] > b["datum"] ? 1 : 0));
+const werte = (): Koerperwert[] => (appStore().alle("koerperwerte", { sichtbar: true })).sort((a, b) => (a["datum"] < b["datum"] ? -1 : a["datum"] > b["datum"] ? 1 : 0));
 const massName = (k: Mass): string => t(`fp.kp.masse.${k}` as TextKey);
 
 export function koerper(): HTMLElement {
   const wurzel = h("div", { class: "fp-bereich", "data-bereich": "koerper" });
   const zeichne = (): void => {
     const w = werte();
-    const mitGewicht = w.filter((z) => typeof z["gewicht_kg"] === "number");
-    const mitMass = w.filter((z) => z["masse_cm"] && Object.keys(z["masse_cm"]).length > 0);
+    const mitGewicht = w.filter((z): z is Gewogen => typeof z["gewicht_kg"] === "number");
+    const mitMass = w.filter((z): z is Gemessen => !!z["masse_cm"] && Object.keys(z["masse_cm"]).length > 0);
     const kinder: HTMLElement[] = [];
     kinder.push(gewichtKarte(mitGewicht, zeichne), masseKarte(mitMass, zeichne), fotoKarte());
     wurzel.replaceChildren(...kinder);
@@ -41,7 +42,7 @@ export function koerper(): HTMLElement {
 }
 
 // ------------------------------------------------------------------ Gewicht
-function gewichtKarte(w: Zeile[], neu: () => void): HTMLElement {
+function gewichtKarte(w: Gewogen[], neu: () => void): HTMLElement {
   const e = einheit();
   const sek = h("section", { class: "karte abschnitt", "data-karte": "gewicht" }, h("h2", { class: "h-abschnitt" }, t("fp.kp.gewicht")));
   const eintragen = button({ label: t("fp.kp.eintragen"), art: "primaer", icon: "plus", onClick: () => messungSheet(neu) });
@@ -97,7 +98,7 @@ function gewichtKarte(w: Zeile[], neu: () => void): HTMLElement {
 }
 const eintragenZeile = (b: HTMLElement): HTMLElement => h("div", { class: "reihe" }, b);
 
-function letzteEintraege(z: Zeile[], neu: () => void): HTMLElement {
+function letzteEintraege(z: Koerperwert[], neu: () => void): HTMLElement {
   const e = einheit();
   const sek = h("div", { class: "fp-eintraege" }, h("h3", {}, t("fp.kp.eintraege")));
   const ul = h("ul", { class: "fp-liste", "data-liste": "koerper-eintraege" });
@@ -120,7 +121,7 @@ function letzteEintraege(z: Zeile[], neu: () => void): HTMLElement {
 }
 
 // ------------------------------------------------------------------ Maße
-function masseKarte(w: Zeile[], neu: () => void): HTMLElement {
+function masseKarte(w: Gemessen[], neu: () => void): HTMLElement {
   const sek = h("section", { class: "karte abschnitt", "data-karte": "masse" }, h("h2", { class: "h-abschnitt" }, t("fp.kp.massDiagramm")));
   if (w.length === 0) {
     sek.append(h("p", { class: "leer-text", "data-leer": "1" }, t("fp.kp.massLeer")));
@@ -135,9 +136,9 @@ function masseKarte(w: Zeile[], neu: () => void): HTMLElement {
     const reihe = w.filter((z) => typeof z["masse_cm"]?.[k] === "number");
     if (reihe.length === 0) continue;
     const jetzt = reihe[reihe.length - 1]!, davor = reihe[reihe.length - 2];
-    const d = davor ? jetzt["masse_cm"][k] - davor["masse_cm"][k] : null;
+    const d = davor ? jetzt["masse_cm"][k]! - davor["masse_cm"][k]! : null;
     const aend = d === null ? t("fp.kp.massNeu") : t("fp.kp.massAend", { a: `${d > 0 ? "+" : d < 0 ? "−" : "±"}${zahlDe(Math.abs(d), 1)}`, d: datumDe(davor!["datum"]) });
-    dl.append(h("div", { class: "fp-mass-zeile", "data-mass": k }, h("dt", {}, massName(k)), h("dd", {}, h("strong", {}, t("fp.kp.massWert", { w: zahlDe(jetzt["masse_cm"][k], 1) })), h("span", { class: "caption" }, aend))));
+    dl.append(h("div", { class: "fp-mass-zeile", "data-mass": k }, h("dt", {}, massName(k)), h("dd", {}, h("strong", {}, t("fp.kp.massWert", { w: zahlDe(jetzt["masse_cm"][k]!, 1) })), h("span", { class: "caption" }, aend))));
   }
   sek.append(h("h3", {}, t("fp.kp.massAktuell")), dl);
   const vorhanden = MASSE.filter((k) => w.some((z) => typeof z["masse_cm"]?.[k] === "number"));
@@ -148,7 +149,7 @@ function masseKarte(w: Zeile[], neu: () => void): HTMLElement {
   const grafik = h("div", { class: "fp-grafik" });
   const zeichne = (): void => {
     const reihe = w.filter((z) => typeof z["masse_cm"]?.[massWahl] === "number");
-    const roh: Punkt[] = reihe.map((z) => ({ x: tagX(z["datum"]), y: z["masse_cm"][massWahl], xText: datumKurz(z["datum"]), yText: `${zahlDe(z["masse_cm"][massWahl], 1)} cm` }));
+    const roh: Punkt[] = reihe.map((z) => ({ x: tagX(z["datum"]), y: z["masse_cm"][massWahl]!, xText: datumKurz(z["datum"]), yText: `${zahlDe(z["masse_cm"][massWahl]!, 1)} cm` }));
     const ys = roh.map((p) => p.y);
     grafik.replaceChildren(
       liniendiagramm({
@@ -235,7 +236,7 @@ function fotoKarte(): HTMLElement {
   const mehr = h("button", { type: "button", class: "text-knopf fp-link", hidden: true }, t("fp.kp.fotoMehr"));
   const ansichtText = (a: string): string => t(a === "seite" ? "fp.kp.fotoSeite" : a === "hinten" ? "fp.kp.fotoHinten" : "fp.kp.fotoVorne").toLowerCase();
   const zeichne = (): void => {
-    const alle = (appStore().alle("fotos", { sichtbar: true }) as Zeile[]).sort((a, b) => (a["datum"] < b["datum"] ? 1 : a["datum"] > b["datum"] ? -1 : 0));
+    const alle = (appStore().alle("fotos", { sichtbar: true })).sort((a, b) => (a["datum"] < b["datum"] ? 1 : a["datum"] > b["datum"] ? -1 : 0));
     raster.replaceChildren();
     if (alle.length === 0) raster.append(h("p", { class: "leer-text", "data-leer": "1" }, t("fp.kp.fotoLeer")));
     for (const f of alle.slice(0, fotosAnzahl)) {
@@ -300,7 +301,7 @@ function fotoSheet(fertig: () => void): void {
   });
 }
 
-function fotoAnsicht(f: Zeile, ansicht: string, fertig: () => void): void {
+function fotoAnsicht(f: Foto, ansicht: string, fertig: () => void): void {
   const bild = h("img", { class: "fp-foto-gross", alt: t("fp.kp.fotoAlt", { ansicht, d: datumDe(f["datum"]) }) });
   let url = "";
   void fotoSpeicher().lade(f["datei_ref"] ?? "").then((b) => {

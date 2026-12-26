@@ -3,14 +3,15 @@ import { h } from "../../lib/dom.ts";
 import { icon } from "../../lib/icons.ts";
 import { t } from "../../lib/texte.ts";
 import { statusWort } from "../uebungen/anzeige.ts";
-import { gruppenName, type EintragInfo, type Zeile } from "./logik.ts";
+import { gruppenName, type EintragInfo } from "./logik.ts";
+import type { PlanEintrag } from "@fitness/core";
 
 export function zurueck(href: string, label: string): HTMLElement {
   return h("a", { class: "plan-zurueck", href: `#${href}` }, icon("zurueck", 20), label);
 }
 
 /** Zusammenfassung je Liste von Einträgen: Zahl der Übungen mit Vorsicht / nicht empfohlen / fehlendem Gerät. */
-export function zaehle(infos: EintragInfo[]): { vorsicht: number; nicht: number; fehlt: number } {
+export function zaehle(infos: EintragInfo<Pick<PlanEintrag, "uebung_id">>[]): { vorsicht: number; nicht: number; fehlt: number } {
   return {
     vorsicht: infos.filter((i) => i.status === "vorsicht" || i.status === "unbewertet").length,
     nicht: infos.filter((i) => i.status === "ausblenden").length,
@@ -25,7 +26,7 @@ export function badgesVon(z: { vorsicht: number; nicht: number; fehlt: number },
   if (r.length === 0) r.push(h("span", { class: "badge badge-ok" }, icon("haken", 16), t(beschwerdenAktiv ? "plaene.allesPasst" : "plaene.allesDa")));
   return r;
 }
-export function gruppenMarke(e: Zeile): HTMLElement | null {
+export function gruppenMarke(e: Pick<PlanEintrag, "block">): HTMLElement | null {
   const b = e["block"] as { typ: string; gruppe: string } | undefined;
   return b ? h("span", { class: `gruppe-marke gruppe-${b.typ}` }, icon("tausch", 14), gruppenName(b.typ, b.gruppe)) : null;
 }

@@ -12,11 +12,12 @@ import { statusBadge } from "../uebungen/anzeige.ts";
 import { startMitPruefung } from "../heute/heute.ts";
 import {
   aktiviere, benennePlan, bewerte, deaktiviere, einheiten, eintraege, ersetzeEintrag, istAktiv, loeschePlan, minutenSchaetzung, neueEinheit, plan, verschiebeEinheit, loescheEinheit, benenneEinheit,
-  type EintragInfo, type Zeile,
+  type EintragInfo,
 } from "./logik.ts";
 import { badgesVon, zaehle, zurueck } from "./anzeige.ts";
 import { bestaetige, frageName } from "./eingabe.ts";
 import { plaeneSeite } from "./seite.ts";
+import type { Plan, PlanEinheit } from "@fitness/core";
 
 export function seitePlan(params: Record<string, string>): HTMLElement {
   const pid = params["id"] ?? "";
@@ -27,7 +28,7 @@ export function seitePlan(params: Record<string, string>): HTMLElement {
   });
 }
 
-function baue(inh: Inhalt, p: Zeile): HTMLElement[] {
+function baue(inh: Inhalt, p: Plan): HTMLElement[] {
   const sicht = beschwerdenSicht(inh);
   const ein = einheiten(p["id"]);
   const alle = ein.flatMap((e) => eintraege(e["id"]).map((en) => ({ e, en })));
@@ -79,7 +80,7 @@ function baue(inh: Inhalt, p: Zeile): HTMLElement[] {
 }
 
 /** Beschwerden-Zusammenfassung (F2): Übungen mit Vorsicht / nicht empfohlen je Einheit, mit erstem Ersatzvorschlag und „Tauschen“. */
-function zusammenfassung(inh: Inhalt, sicht: Sicht, ein: Zeile[], infos: EintragInfo[], eVon: Zeile[]): HTMLElement {
+function zusammenfassung(inh: Inhalt, sicht: Sicht, ein: PlanEinheit[], infos: EintragInfo[], eVon: PlanEinheit[]): HTMLElement {
   const sek = h("section", { class: "karte abschnitt", "data-abschnitt": "beschwerden" }, h("h2", { class: "h-abschnitt" }, t("plaene.beschwerdenTitel")));
   if (inh.db === null) { sek.append(banner({ art: "caution", text: t("liste.engineFehlt") })); return sek; }
   if (!sicht.aktiv) { sek.append(h("p", { class: "leer-text" }, t("plaene.keineBeschwerden"))); return sek; }

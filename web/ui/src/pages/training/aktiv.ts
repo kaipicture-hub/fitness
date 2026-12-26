@@ -22,15 +22,15 @@ import { toast } from "../../components/toast.ts";
 import { clipKarteA } from "../../components/clipstage.ts";
 import { formatZahl } from "../../lib/zahl.ts";
 import { profilVon } from "../uebungen/verlauf.ts";
-import { gruende, statusWort } from "../uebungen/anzeige.ts";
+import { gruende } from "../uebungen/anzeige.ts";
 import {
   FELDER, aendereSatz, aktivesWorkout, einstellung, feldDef, lbSchritt, fuegeUebungHinzu, legeSatzAn, oeffneSatz, prKarte, saetzeVon, scheibenKonfig,
   schliesseSatz, vorherSaetze, workoutUebungen, type Feld,
 } from "./logik.ts";
 import { aendereUm, beendePause, beiPause, pauseZustand, restS, starteAuto, timerAdapter } from "./pause.ts";
 import { zeigeZusammenfassung } from "./zusammenfassung.ts";
+import type { GewichtModus, Satz, Workout, WorkoutUebung } from "@fitness/core";
 
-type Zeile = Record<string, any>;
 const IDX_KEY = "fit.training.idx";
 const poseCache = new Map<string, Pose | null>();
 const mmss = (s: number): string => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
@@ -53,7 +53,7 @@ export function seiteTraining(): HTMLElement {
   return wurzel;
 }
 
-function satzNummer(saetze: Zeile[], z: Zeile): string {
+function satzNummer(saetze: Satz[], z: Satz): string {
   if (z["satz_typ"] === "aufwaerm") return "W";
   if (z["satz_typ"] === "drop") return "D";
   if (z["satz_typ"] === "failure") return "F";
@@ -84,10 +84,10 @@ function baue(wurzel: HTMLElement, inh: Inhalt): void {
   const fuss = h("footer", { class: "tr-fuss" });
   wurzel.replaceChildren(kopf, band, koerper, fuss);
 
-  const liste = (): Zeile[] => workoutUebungen(wid);
-  const aktuelle = (): Zeile | undefined => liste()[Math.min(idx, Math.max(0, liste().length - 1))];
+  const liste = (): WorkoutUebung[] => workoutUebungen(wid);
+  const aktuelle = (): WorkoutUebung | undefined => liste()[Math.min(idx, Math.max(0, liste().length - 1))];
   const merke = (): void => { try { localStorage.setItem(IDX_KEY + wid, String(idx)); } catch { /* egal */ } };
-  const ladeX = (wu: Zeile | undefined): UiUebung | undefined => (wu ? inh.byId.get(wu["uebung_id"]) : undefined);
+  const ladeX = (wu: WorkoutUebung | undefined): UiUebung | undefined => (wu ? inh.byId.get(wu["uebung_id"]) : undefined);
   const gehe = (i: number): void => {
     const n = liste().length;
     if (n === 0) return;
@@ -104,7 +104,7 @@ function baue(wurzel: HTMLElement, inh: Inhalt): void {
 
   // ---------------------------------------------------------------- Kopf + Band
   const zeichneKopf = (): void => {
-    const w = appStore().hole("workouts", wid) as Zeile | undefined;
+    const w = appStore().hole("workouts", wid);
     const minimieren = h("a", { class: "tr-icon", href: "#/heute", "aria-label": t("training.minimieren"), "data-aktion": "minimieren" }, icon("zurueck", 24));
     const beenden = button({ label: t("training.beenden"), art: "primaer", onClick: () => beendeDialog() });
     beenden.classList.add("tr-beenden");
@@ -112,7 +112,7 @@ function baue(wurzel: HTMLElement, inh: Inhalt): void {
     tickeUhr();
   };
   const tickeUhr = (): void => {
-    const w = appStore().hole("workouts", wid) as Zeile | undefined;
+    const w = appStore().hole("workouts", wid);
     if (w) titelUhr.textContent = uhr(Date.now() - (w["gestartet_am"] as number));
   };
   const zeichneBand = (): void => {
@@ -134,7 +134,7 @@ function baue(wurzel: HTMLElement, inh: Inhalt): void {
   };
 
   // ---------------------------------------------------------------- Banner (Beschwerden)
-  const hinweis = (x: UiUebung, wu: Zeile): HTMLElement | null => {
+  const hinweis = (x: UiUebung, wu: WorkoutUebung): HTMLElement | null => {
     const s = sicht();
     if (inh.db === null) return banner({ art: "caution", text: t("hinweis.engineFehlt") });
     if (!s.aktiv) return null;
@@ -151,7 +151,7 @@ function baue(wurzel: HTMLElement, inh: Inhalt): void {
     if (anp) return hinweisMit(x, wu, grund, h("p", { class: "so-gehts", hidden: true }, anp.text), anp.id);
     return banner({ art: "caution", text: grund || t("hinweis.vorsichtAllgemein"), aktionen: [alt] });
   };
-  const hinweisMit = (x: UiUebung, wu: Zeile, grund: string, soGehts: HTMLElement, anpId: string): HTMLElement => {
+  const hinweisMit = (x: UiUebung, wu: WorkoutUebung, grund: string, soGehts: HTMLElement, anpId: string): HTMLElement => {
     const nutzt = uebungsEinst(x.id).anpassung_nutzen === anpId;
     const aktionen: BannerAktion[] = [
       { label: t("hinweis.soGehts"), onClick: () => { soGehts.hidden = !soGehts.hidden; } },
@@ -170,7 +170,7 @@ function baue(wurzel: HTMLElement, inh: Inhalt): void {
     return el;
   };
 
-  const alternativen = (x: UiUebung, wu: Zeile): void => {
+  const alternativen = (x: UiUebung, wu: WorkoutUebung): void => {
     const s = sicht();
     const einst = uebungsEinst(x.id);
     const ort = aktuellerOrt(null);
@@ -188,7 +188,7 @@ function baue(wurzel: HTMLElement, inh: Inhalt): void {
     }
     sh = oeffneSheet({ titel: t("training.alternativen"), inhalt: [r.treffer.length ? ul : h("p", {}, t("ersatz.keine"))] });
   };
-  const ersetze = (alt: UiUebung, neu: UiUebung, wu: Zeile): void => {
+  const ersetze = (alt: UiUebung, neu: UiUebung, wu: WorkoutUebung): void => {
     const st = appStore();
     const sz = saetzeVon(wu["id"]);
     if (sz.every((z) => z["erledigt"] !== true)) {
@@ -206,7 +206,7 @@ function baue(wurzel: HTMLElement, inh: Inhalt): void {
   };
 
   // ---------------------------------------------------------------- Satz-Zeile
-  const felderFuer = (x: UiUebung, z: Zeile): HTMLElement => {
+  const felderFuer = (x: UiUebung, z: Satz): HTMLElement => {
     const tr = x.tracking as TrackingTyp;
     const box = h("div", { class: "tr-felder" });
     const gitter = h("div", { class: "tr-gitter" });
@@ -226,8 +226,8 @@ function baue(wurzel: HTMLElement, inh: Inhalt): void {
           aendereSatz(z["id"], { [f]: v });
           zeichneFuss();
           const sp = box.querySelector('[data-feld="scheiben"]');
-          const frisch = appStore().hole("saetze", z["id"]) as Zeile | undefined;
-          const pl2 = sp && frisch && typeof frisch["gewicht_kg"] === "number" ? scheibenFuerSatz(profilVon(x), frisch["gewicht_kg"], scheibenKonfig(), { modus: frisch["gewicht_modus"] ?? x.gewicht_eingabe, einstellung: uebungsEinst(x.id) }) : null;
+          const frisch = appStore().hole("saetze", z["id"]);
+          const pl2 = sp && frisch && typeof frisch["gewicht_kg"] === "number" ? scheibenFuerSatz(profilVon(x), frisch["gewicht_kg"], scheibenKonfig(), { modus: (frisch["gewicht_modus"] ?? x.gewicht_eingabe) as GewichtModus | null | undefined, einstellung: uebungsEinst(x.id) }) : null;
           if (sp && pl2) sp.textContent = scheibenText(pl2);
         },
       });
@@ -238,7 +238,7 @@ function baue(wurzel: HTMLElement, inh: Inhalt): void {
     const tm = zeitTimer(x, z, box);
     if (tm) box.append(tm);
     // Plate-Calculator: nur bei Scheiben-Übungen (Core `scheibenFuerSatz`, Einstellungen scheiben_kg/stange_kg)
-    const pl = typeof z["gewicht_kg"] === "number" ? scheibenFuerSatz(profilVon(x), z["gewicht_kg"], scheibenKonfig(), { modus: z["gewicht_modus"] ?? x.gewicht_eingabe, einstellung: uebungsEinst(x.id) }) : null;
+    const pl = typeof z["gewicht_kg"] === "number" ? scheibenFuerSatz(profilVon(x), z["gewicht_kg"], scheibenKonfig(), { modus: (z["gewicht_modus"] ?? x.gewicht_eingabe) as GewichtModus | null | undefined, einstellung: uebungsEinst(x.id) }) : null;
     if (pl) box.append(h("p", { class: "tr-scheiben caption", "data-feld": "scheiben" }, scheibenText(pl)));
     return box;
   };
@@ -253,11 +253,11 @@ function baue(wurzel: HTMLElement, inh: Inhalt): void {
       window.setTimeout(() => { o.stop(); void c.close(); }, 350);
     } catch { /* kein Ton verfügbar */ }
   };
-  const zeitTimer = (x: UiUebung, z: Zeile, box: HTMLElement): HTMLElement | null => {
+  const zeitTimer = (x: UiUebung, z: Satz, box: HTMLElement): HTMLElement | null => {
     if (!FELDER[x.tracking as TrackingTyp].includes("zeit_s")) return null;
     const wert = h("strong", { class: "tr-timer-wert", "data-timer": "wert", role: "timer", "aria-live": "off" }, "0:00");
     let start: number | null = null, tick = 0, gemeldet = false;
-    const ziel = (): number => ((appStore().hole("saetze", z["id"]) as Zeile | undefined)?.["zeit_s"] as number | undefined) ?? 0;
+    const ziel = (): number => ((appStore().hole("saetze", z["id"]))?.["zeit_s"] as number | undefined) ?? 0;
     const sekunden = (): number => (start === null ? 0 : Math.floor((Date.now() - start) / 1000));
     const knopf = button({ label: t("training.timerStart"), art: "sekundaer", icon: "play", onClick: () => (start === null ? los() : halt(true)) });
     knopf.setAttribute("data-aktion", "zeit-timer");
@@ -293,19 +293,19 @@ function baue(wurzel: HTMLElement, inh: Inhalt): void {
     return `${stange}${t(pl.seiten === 2 ? "training.scheiben.jeSeite" : "training.scheiben.einseitig")}: ${teile}${ab}`;
   };
 
-  const satzTeile = (x: UiUebung, z: Zeile, w: Zeile | undefined): { text: string; wort: string | null } => {
+  const satzTeile = (x: UiUebung, z: Satz, w: Workout | undefined): { text: string; wort: string | null } => {
     const a = anzeigeSatz(profilVon(x), z as never, { einheit, koerpergewicht_kg: w?.["koerpergewicht_kg"], gewicht_modus: z["gewicht_modus"] });
     const wort = a.hinweis ? ({ je_hand: t("training.hinweis.jeHand"), je_seite: t("training.hinweis.jeSeite"), inkl_stange: t("training.hinweis.inklStange"), scheiben_einseitig: t("training.hinweis.nurScheiben") } as Record<string, string>)[a.hinweis.art] ?? null : null;
     return { text: a.text, wort };
   };
-  const satzTextZ = (x: UiUebung, z: Zeile, w: Zeile | undefined): string => {
+  const satzTextZ = (x: UiUebung, z: Satz, w: Workout | undefined): string => {
     const { text, wort } = satzTeile(x, z, w);
     return wort ? `${text} (${wort})` : text;
   };
-  const vorherText = (x: UiUebung, v: Zeile | undefined): string => (v ? anzeigeSatz(profilVon(x), v as never, { einheit }).text : "–");
+  const vorherText = (x: UiUebung, v: Satz | undefined): string => (v ? anzeigeSatz(profilVon(x), v as never, { einheit }).text : "–");
 
   const ZEIT_TYPEN = ["zeit", "zeit_gewicht", "zeit_cardio", "distanz_zeit"];
-  const anstrengungZeile = (z: Zeile): HTMLElement | null => {
+  const anstrengungZeile = (z: Satz): HTMLElement | null => {
     const skala = einstellung<"rir" | "rpe" | "aus">("anstrengung");
     if (skala === "aus" || ZEIT_TYPEN.includes(z["tracking"])) return null; // Zeit-/Cardio-Typen: keine Wiederholungsreserve (UX Nr. 12)
     const opts = skala === "rir" ? [0, 1, 2, 3] : [6, 7, 8, 9, 10];
@@ -325,7 +325,7 @@ function baue(wurzel: HTMLElement, inh: Inhalt): void {
     return zeile;
   };
 
-  const schmerzZeile = (x: UiUebung, wu: Zeile, z: Zeile): HTMLElement | null => {
+  const schmerzZeile = (x: UiUebung, wu: WorkoutUebung, z: Satz): HTMLElement | null => {
     if (!sicht().aktiv || z["satz_typ"] === "aufwaerm") return null;
     const box = h("div", { class: "tr-schmerz", "data-feld": "schmerz" }, h("span", { class: "caption" }, t("training.schmerzFrage")));
     box.append(segment({
@@ -339,7 +339,7 @@ function baue(wurzel: HTMLElement, inh: Inhalt): void {
     }));
     return box;
   };
-  const schmerzStopp = (x: UiUebung, wu: Zeile): void => {
+  const schmerzStopp = (x: UiUebung, wu: WorkoutUebung): void => {
     for (const z of saetzeVon(wu["id"])) if (z["erledigt"] !== true) appStore().loesche("saetze", z["id"]);
     beendePause();
     const tx = inh.beschTexte;
@@ -354,7 +354,7 @@ function baue(wurzel: HTMLElement, inh: Inhalt): void {
     });
   };
 
-  const satzZeile = (x: UiUebung, wu: Zeile, saetze: Zeile[], z: Zeile, i: number, vor: Zeile[], pr: Map<string, string[]>, w: Zeile | undefined): HTMLElement => {
+  const satzZeile = (x: UiUebung, wu: WorkoutUebung, saetze: Satz[], z: Satz, i: number, vor: Satz[], pr: Map<string, string[]>, w: Workout | undefined): HTMLElement => {
     const fertig = z["erledigt"] === true;
     const aktiv = z["id"] === aktivId;
     const nr = satzNummer(saetze, z);
@@ -418,7 +418,7 @@ function baue(wurzel: HTMLElement, inh: Inhalt): void {
     zeichneKopf();
     zeichneBand();
     const l = liste();
-    const w = appStore().hole("workouts", wid) as Zeile | undefined;
+    const w = appStore().hole("workouts", wid);
     if (l.length === 0) {
       koerper.replaceChildren(leerZustand({ icon: "uebungen", text: t("training.leer"), aktion: t("training.uebungWaehlen"), onAktion: () => navigiere("/uebungen") }));
       zeichneFuss();
@@ -465,7 +465,7 @@ function baue(wurzel: HTMLElement, inh: Inhalt): void {
     if (aus) b.setAttribute("aria-disabled", "true");
     return b;
   };
-  const uebungInfo = (x: UiUebung, wu: Zeile): string => {
+  const uebungInfo = (x: UiUebung, wu: WorkoutUebung): string => {
     const m = inh.basis.muskeln[x.id]?.primary ?? x.muscles_hint.primary;
     const namen = m.slice(0, 2).map((k) => inh.basis.muskelNamen[k]?.name ?? k).join(", ");
     return [namen, wu["ersetzt_uebung_id"] ? t("training.ersetztInfo", { name: inh.byId.get(wu["ersetzt_uebung_id"])?.kurzname ?? wu["ersetzt_uebung_id"] }) : ""].filter(Boolean).join(" · ");
@@ -536,11 +536,11 @@ function baue(wurzel: HTMLElement, inh: Inhalt): void {
     const ziel = fuss.querySelector<HTMLElement>('[data-aktion="satz-fertig"], [data-aktion="naechste-uebung"], [data-aktion="beenden-fuss"]');
     ziel?.focus({ preventScroll: true });
   };
-  const naechstText = (x: UiUebung, wu: Zeile, z: Zeile): string => {
+  const naechstText = (x: UiUebung, wu: WorkoutUebung, z: Satz): string => {
     const nr = satzNummer(saetzeVon(wu["id"]), z);
     return t("training.naechsterSatz", { nr, text: satzTextZ(x, z, undefined) });
   };
-  const prToast = (x: UiUebung, z: Zeile, tr: PrTreffer[]): void => {
+  const prToast = (x: UiUebung, z: Satz, tr: PrTreffer[]): void => {
     const wahl = tr.find((a) => a.art === "max_gewicht") ?? tr[0]!;
     const e1 = tr.find((a) => a.art === "max_e1rm");
     let text = t("training.prToast", { satz: satzTextZ(x, z, undefined) });

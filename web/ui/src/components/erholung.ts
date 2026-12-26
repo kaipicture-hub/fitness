@@ -7,7 +7,6 @@ import { appStore } from "../lib/app.ts";
 import type { Inhalt } from "../lib/inhalt.ts";
 import { parseKartenSvg } from "./muskelkarte.ts";
 
-type Zeile = Record<string, any>;
 export interface ErholungsZeile { id: string; name: string; prozent: number; stufe: MuskelErholung["stufe"]; rest_h: number }
 
 /** Muskeln mit unvollständiger Erholung (aufsteigend nach Prozent), berechnet aus Trainings der letzten 8 Tage. */
@@ -15,10 +14,10 @@ export function erholungDaten(inh: Inhalt, jetzt: number = Date.now()): Erholung
   const s = appStore();
   const seit = jetzt - 8 * 86_400_000;
   const saetze: ErholungsSatz[] = [];
-  for (const w of s.alle("workouts", { sichtbar: true }) as Zeile[]) {
+  for (const w of s.alle("workouts", { sichtbar: true })) {
     if (w["status"] === "verworfen" || (w["gestartet_am"] as number) < seit) continue;
-    for (const wu of s.alleMit("workout_uebungen", "workout_id", w["id"]) as Zeile[]) {
-      for (const z of s.alleMit("saetze", "workout_uebung_id", wu["id"]) as Zeile[]) {
+    for (const wu of s.alleMit("workout_uebungen", "workout_id", w["id"])) {
+      for (const z of s.alleMit("saetze", "workout_uebung_id", wu["id"])) {
         if (z["erledigt"] !== true) continue;
         saetze.push({ uebung_id: wu["uebung_id"], workout_id: w["id"], erledigt_am: z["erledigt_am"], satz_typ: z["satz_typ"], erledigt: true, tracking: z["tracking"] });
       }

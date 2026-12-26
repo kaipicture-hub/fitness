@@ -4,7 +4,7 @@
  */
 import { describe, expect, it, zufall } from "./harness.ts";
 import { positionFuerIndex } from "../src/fractional-index.ts";
-import { Store, ValidierungsFehler } from "../src/store/store.ts";
+import { ValidierungsFehler } from "../src/store/store.ts";
 import { HttpTransport, erzeugeGeraeteschluesselTransport } from "../src/sync/transport.ts";
 import { canonical } from "../src/util/json.ts";
 import type { Json } from "../src/util/json.ts";

@@ -52,7 +52,7 @@ async function main() {
   }
 
   // ---------- Seite hell: Abschnitte, Einheiten, Scheiben, Pausen, Coaching, Design
-  let p = await seite();
+  const p = await seite();
   const bereiche = ["einst-einheit", "einst-training", "einst-scheiben", "einst-pause", "einst-coaching", "einst-design", "einst-orte", "einst-sync", "einst-daten", "einst-fasten", "einst-hilfe"];
   ok("Alle 11 Abschnitte vorhanden (inkl. Training, Hilfe & Beratung)", (await Promise.all(bereiche.map((b) => p.locator(`[data-bereich="${b}"]`).count()))).every((n) => n === 1));
   ok("390 px: kein Seitenüberlauf", !(await ueberlauf(p)));

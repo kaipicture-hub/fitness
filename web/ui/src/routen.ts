@@ -2,7 +2,6 @@ import type { Route } from "./lib/router.ts";
 import { seiteUebungen } from "./pages/uebungen/liste.ts";
 import { seiteUebungDetail } from "./pages/uebungen/detail.ts";
 import { seiteFortschritt } from "./pages/fortschritt/fortschritt.ts";
-import { seiteTab } from "./pages/tab-platzhalter.ts";
 import { seitePlaene } from "./pages/plaene/liste.ts";
 import { seiteVorlage, seiteVorlagen } from "./pages/plaene/vorlagen.ts";
 import { seitePlan } from "./pages/plaene/plan.ts";

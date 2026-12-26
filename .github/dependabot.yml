@@ -1,19 +1,63 @@
 version: 2
+# Wöchentlich, minor+patch je Ökosystem gebündelt; Major-Updates nur von Hand.
 updates:
   - package-ecosystem: github-actions
     directory: /
+    target-branch: main
     schedule: { interval: weekly }
+    open-pull-requests-limit: 5
     groups:
-      actions: { patterns: ["*"] }
+      actions:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: npm
     directory: /web
+    target-branch: main
     schedule: { interval: weekly }
+    open-pull-requests-limit: 5
+    groups:
+      npm:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: gradle
     directory: /android
+    target-branch: main
     schedule: { interval: weekly }
+    open-pull-requests-limit: 5
+    groups:
+      gradle:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: docker
     directory: /addon
+    target-branch: main
     schedule: { interval: weekly }
+    open-pull-requests-limit: 5
+    groups:
+      docker:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: pip
     directory: /
-    schedule: { interval: monthly }
+    target-branch: main
+    schedule: { interval: weekly }
+    open-pull-requests-limit: 5
+    groups:
+      pip:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]

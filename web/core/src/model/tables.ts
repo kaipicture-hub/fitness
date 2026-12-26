@@ -159,9 +159,9 @@ const REGISTER: TabellenDef[] = [
     pruefe: (_id, d) => {
       const f: string[] = [];
       const a = d["antworten"];
-      if (a && typeof a === "object") for (const k of Object.keys(a)) if (!/^[A-Za-z0-9_.:\-]{1,80}$/.test(k)) f.push(`Frage-ID ungültig: ${k.slice(0, 20)}`);
+      if (a && typeof a === "object") for (const k of Object.keys(a)) if (!/^[A-Za-z0-9_.:-]{1,80}$/.test(k)) f.push(`Frage-ID ungültig: ${k.slice(0, 20)}`);
       const sb = d["stopp_bestaetigt"];
-      if (sb && typeof sb === "object") for (const k of Object.keys(sb)) if (!/^[A-Za-z0-9_.:\-]{1,80}$/.test(k)) f.push(`Hinweis-ID ungültig: ${k.slice(0, 20)}`);
+      if (sb && typeof sb === "object") for (const k of Object.keys(sb)) if (!/^[A-Za-z0-9_.:-]{1,80}$/.test(k)) f.push(`Hinweis-ID ungültig: ${k.slice(0, 20)}`);
       return f;
     },
   }),

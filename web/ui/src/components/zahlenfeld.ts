@@ -103,7 +103,6 @@ export function oeffneZahlenfeld(o: ZahlenfeldOptionen): Promise<number | null> 
       button({ label: `+ ${formatZahl(schritt, dez)}`, art: "sekundaer", ariaLabel: t("zahlenfeld.plus"), onClick: () => stufe(1) }),
     );
 
-    let sheet: ReturnType<typeof oeffneSheet>;
     const bestaetigen = (): void => {
       const w = aktuellerWert();
       if (w === null || w < min || w > max) {
@@ -145,7 +144,7 @@ export function oeffneZahlenfeld(o: ZahlenfeldOptionen): Promise<number | null> 
 
     tasten.hidden = direkt;
     zeichnen();
-    sheet = oeffneSheet({
+    const sheet = oeffneSheet({
       titel: o.label,
       inhalt: [anzeige, lese, fehler, schrittZeile, tasten, h("div", { class: "reihe" }, umschalter), aktionen],
       beiZu: () => aufloesen(ergebnis),

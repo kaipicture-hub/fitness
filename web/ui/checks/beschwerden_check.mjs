@@ -33,7 +33,6 @@ async function seite(opts = {}) {
   page.ctx = ctx; return page;
 }
 const hash = async (page, h, sel = "main.inhalt > *") => { await page.goto(`${BASE}#${h}`); await page.waitForSelector(sel, { timeout: 20000 }); await page.waitForTimeout(250); };
-const bereit = (page) => page.waitForSelector("[data-bereit='1']", { timeout: 20000 });
 const ueberlauf = (page) => page.evaluate(() => { const m = document.querySelector("main.inhalt"); return m.scrollWidth > m.clientWidth + 1 || document.documentElement.scrollWidth > window.innerWidth + 1; });
 const shot = (page, name) => page.screenshot({ path: join(shots, name + ".png") });
 const rows = (page, tbl) => page.evaluate((t) => window.__fit.store.alle(t).map((r) => JSON.parse(JSON.stringify(r))), tbl);
@@ -108,7 +107,6 @@ async function erfassen() {
   ok("Eingabefeld max. 200 Zeichen", (await p.getAttribute("#erf-text", "maxlength")) === "200");
   await shot(p, "10_erfassen_eingabe_hell");
   // 1 Trümmerbruch Sprunggelenk links
-  const t0 = Date.now();
   await FREI(p, "Trümmerbruch Sprunggelenk links");
   ok("Freitext → „Meinst du …?“ mit Sprunggelenkbruch", (await text(p, "h2")) === "Meinst du …?" && (await kandidaten(p)).includes("sprunggelenk-fraktur"), (await kandidaten(p)).join(","));
   await shot(p, "11_meinst_du_hell");
@@ -125,7 +123,7 @@ async function erfassen() {
   // alle Fragen beantworten: Beugung mit „Weiß ich nicht“, übrige mit Option 1
   const offene = async () => p.evaluate(() => [...document.querySelectorAll("fieldset.ag")].filter((f) => !f.querySelector("[aria-checked='true']")).map((f) => f.querySelector("legend").textContent));
   await beugung.getByRole("radio", { name: "Weiß ich nicht" }).click();
-  for (let i = 0; i < 12; i++) { const fs = p.locator("fieldset.ag").filter({ has: p.locator(".ag-opt:not([aria-checked='true'])") }); const o = await offene(); if (!o.length) break; await p.locator("fieldset.ag", { hasText: o[0].slice(0, 25) }).getByRole("radio").first().click(); }
+  for (let i = 0; i < 12; i++) { const o = await offene(); if (!o.length) break; await p.locator("fieldset.ag", { hasText: o[0].slice(0, 25) }).getByRole("radio").first().click(); }
   ok("Nach Beantworten: Weiter frei", (await p.getByRole("button", { name: "Weiter" }).getAttribute("aria-disabled")) === null);
   ok("Hinweis zu „Weiß ich nicht“ sichtbar", (await p.locator(".banner-info").count()) >= 1);
   await shot(p, "13_fragen_fertig_hell");

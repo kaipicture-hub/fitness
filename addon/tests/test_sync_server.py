@@ -130,7 +130,7 @@ class GeraeteschluesselTest(unittest.TestCase):
         self.assertEqual(a.header.get("WWW-Authenticate"), "Bearer")
 
     def test_klartext_nicht_gespeichert(self):
-        geheimnis = self.key.split("_")[2]
+        geheimnis = self.key.split("_", 2)[2]
         dump = "\n".join(self.api.speicher._db.iterdump())
         self.assertNotIn(geheimnis, dump)
         self.assertNotIn(self.key, dump)
@@ -177,7 +177,7 @@ class GeraeteschluesselTest(unittest.TestCase):
     def test_liste_zeigt_keine_geheimnisse(self):
         st, j, _ = rufe(self.api, "GET", "/api/v1/device-keys")
         self.assertEqual(st, 200)
-        self.assertNotIn(self.key.split("_")[2], json.dumps(j))
+        self.assertNotIn(self.key.split("_", 2)[2], json.dumps(j))
         self.assertEqual(j["schluessel"][0]["name"], "Pixel")
 
 
