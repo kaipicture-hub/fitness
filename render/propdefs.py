@@ -390,6 +390,8 @@ def tisch(pr):
     l, b, t = pr.get("laenge", 120), pr.get("breite", 92), pr.get("dicke", 4)
     out = [_cyl([x + t / 2, h - t / 2, 0], [0, 0, 1], t / 2, b, color="equip", hub=0.8, layer="under"),
            _box([x + t + (l - t) / 2, h - t / 2, 0], [l - t, t, b], "equip_light", layer="under")]
+    if pr.get("platte_opacity_by_view"):   # Opus-Gate 6: Platte in der Kopfend-/Rueckansicht durchscheinend (wirkt sonst wie eine Wand)
+        out[1]["opacity_by_view"] = dict(pr["platte_opacity_by_view"])
     for lx in (x + pr.get("bein_einzug", 8), x + l - 5):
         for sg in (-1, 1):
             out.append(_box([lx, (h - t) / 2, sg * (b / 2 - 4)], [5, h - t, 5], "equip_dark", layer="under"))

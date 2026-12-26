@@ -13,9 +13,12 @@ def gurt(x, y):
     return [round(HX + d[0] * LG / n, 1), round(AY - 1 + d[1] * LG / n, 1), GZ]
 
 
-def brust(grad):
+def brust(grad, r=R):
     a = math.radians(grad)
-    return [round(HX - R * math.cos(a), 1), round(R * math.sin(a), 1), None]
+    return [round(HX - r * math.cos(a), 1), round(r * math.sin(a), 1), None]
+
+
+HH, RS, AS = 22, 126.3, 56   # Opus-Gate 6: huefte-haengt oben - Hueftknick, Abstand Ferse-Brust bei diesem Knick (gemessen), Brustwinkel
 
 
 PROPS = [{"type": "floor", "cx": 70, "w": 270, "d": 130}, {"type": "trx", "anker": [HX, AY]}]
@@ -44,8 +47,9 @@ d = {"id": "trx-rudern", "version": 2,
      "fehler": [
         {"id": "huefte-haengt", "titel": "Hüfte hängt durch", "text": "Po anspannen, Körper bleibt eine Linie.",
          "marker": {"point": "root", "r": 10, "views": ["seite"], "kf": ["oben"]},
-         "keyframes": {"oben": {"pose": {"hip_l": 26, "trunk": -25, "shoulder_l": 29},
-                                "fix": [{"point": "grip_l", "at": G_O}] + FUSS + [{"point": "chest_mid", "at": [brust(53)[0], None, None]}], "free": ARM}}},
+         # Opus-Gate 6: wie Basis oben (Griffe an der Brust, Ellbogen hinter dem Rumpf), nur die Huefte haengt (alt: Brust 21 cm vor den Griffen, Arme vorn)
+         "keyframes": {"oben": {"pose": dict(oben["pose"], hip_l=HH), "free": ARM,
+                                "fix": [{"point": "grip_l", "at": gurt(*brust(AS, RS)[:2])}] + FUSS + [{"point": "elbow_l", "at": [None, None, 27.0]}]}}},
         {"id": "halber-weg", "titel": "Nur halber Weg", "text": "Zieh die Brust bis zu den Griffen.",
          "marker": {"point": "chest", "r": 13, "views": ["seite"], "kf": ["oben"]},
          "keyframes": {"oben": {"pose": {"trunk": -52, "shoulder_l": 55, "shoulder_plane_l": -7, "shoulder_rot_l": -18, "elbow_l": 69, "scap_pro_l": 0},

@@ -27,7 +27,10 @@
       "x": 30.0,
       "hoehe": 104.0,
       "laenge": 110,
-      "breite": 92
+      "breite": 92,
+      "platte_opacity_by_view": {
+        "ruecken": 0.35
+      }
     }
   ],
   "keyframes": [
@@ -203,10 +206,12 @@
       "keyframes": {
         "oben": {
           "pose": {
-            "hip_l": 26,
-            "trunk": -48,
-            "shoulder_l": 12,
-            "shoulder_plane_l": -40
+            "hip_l": 22,
+            "trunk": -45,
+            "shoulder_l": -16,
+            "shoulder_plane_l": -44,
+            "shoulder_rot_l": -26,
+            "elbow_l": 148
           },
           "fix": [
             {
@@ -216,23 +221,13 @@
             {
               "point": "heel_l",
               "at": "keep"
-            },
-            {
-              "point": "chest_mid",
-              "at": [
-                31.0,
-                null,
-                null
-              ]
             }
           ],
           "free": [
             "root",
             "trunk",
             "shoulder",
-            "shoulder_plane",
-            "shoulder_rot",
-            "elbow"
+            "shoulder_rot"
           ]
         }
       }

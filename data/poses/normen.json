@@ -6908,6 +6908,26 @@
        "c": "knee_l",
        "max": 168,
        "kommentar": "Opus: Knick sichtbar."
+      },
+      {
+       "kf": "umkehr",
+       "messung": "abstand_seite",
+       "text": "Brust trotzdem an Stange/Kante/Griffen (cm, Seitenebene; nur die Hüfte ist der Fehler)",
+       "max": 14,
+       "punkt": "chest_mid",
+       "bezug": "grip_l",
+       "kommentar": "Opus-Gate 6 2026-12-26: neue Pruefnorm (Stopp-Regel). tisch-/trx-rudern zeigten in dieser Spur zusaetzlich einen zweiten Fehler (Ellbogen vor der Rumpflinie +11/+15 cm, TRX Brust 21 cm vor den Griffen); --check meldete nichts. Eichpose Stange: -17,4 / 1,8."
+      },
+      {
+       "kf": "umkehr",
+       "messung": "abstand_linie",
+       "text": "Ellbogen nicht vor der Rumpflinie (cm, Seitenebene)",
+       "min": -30,
+       "max": 0,
+       "punkt": "elbow_l",
+       "a": "root",
+       "b": "shoulder_l",
+       "kommentar": "Opus-Gate 6 2026-12-26: neue Pruefnorm (Stopp-Regel). tisch-/trx-rudern zeigten in dieser Spur zusaetzlich einen zweiten Fehler (Ellbogen vor der Rumpflinie +11/+15 cm, TRX Brust 21 cm vor den Griffen); --check meldete nichts. Eichpose Stange: -17,4 / 1,8. Grenze max 0 (nicht -3): FK tisch-rudern, Ferse fest + Knick >= 8 cm + Kante 84 -> Ellbogen frei am Anschlag; bestes Bild -2,6."
       }
      ]
     },
@@ -6978,12 +6998,14 @@
       "opus_gate_5": "2026-12-25 Stange (Eichpose): y 111 angenommen, Bereich fuer die Stange 85-112. Bei Fersen am Boden, Start-Rumpf > 30° (sonst Liegeuebungs-Pitchregel) und Brust an der Stange oben ergibt sich die Stangenhoehe aus der Koerpergeometrie; BY 103 bei gleicher Ferse: Brust 13 cm ueber der Stange. Stange aus Primitiven (cyl + 2 Pfosten), nicht 'pullbar' (Querstrebe S7). Unten zeigen die Arme zwangslaeufig fusswaerts (Fersen = Drehpunkt; Sehne Brust unten -> Brust oben steht senkrecht auf dem Koerper), kein Mangel."
      },
      {
-      "typ": "box (Tisch)",
-      "zweck": "Tischkante als Griff: Tischfläche y 70-80, Breite mind. 90"
+      "typ": "tisch",
+      "zweck": "Tisch (propdefs tisch): Kante = Griff, Platte nach +x, Koerper darunter, Kopf ausserhalb. Animation: Oberseite y 84-90, Breite mind. 90",
+      "opus_gate_6": "2026-12-26 Eichpose tisch-rudern: Oberseite 84 angenommen (Steckbrief alt 70-80). FK: Fersen am Boden, Arme gestreckt -> Start-Rumpf 10,3° bei 84; 80 -> ca. 8,5°, 76 -> 6,8° (gerechnet), Ruecken fast am Boden, wirkt wie Liegen statt Hang. Startnorm 10-55 bleibt. Real geht jeder stabile Tisch (Ess-/Schreibtisch 72-78): niedriger = flacher = schwerer (Textsache, nicht Animation). Finger ueber der Kante auf der Platte = richtiger Griff (starre Hand, Handgelenk -30 = Modellgrenze). Platte in der Kopfendansicht opacity 0,35 (platte_opacity_by_view), sonst wirkt sie wie eine Wand."
      },
      {
       "typ": "trx",
-      "zweck": "zwei Gurte vom Anker (y ~ 210) zu grip_l/grip_r; Gurte gespannt"
+      "zweck": "zwei Gurte vom Anker (y ~ 210) zu grip_l/grip_r; Gurte gespannt",
+      "opus_gate_6": "2026-12-26 Eichpose trx-rudern: Anker (130, 210) ueber den Fersen, Gurt 117, Griffe z +-20, Koerper unten 29°, oben Brustwinkel 57°. Angenommen."
      },
      {
       "typ": "floor",
@@ -6999,7 +7021,7 @@
     ],
     "ease": null
    },
-   "_status": "freigegeben Opus 2026-12-25 (Opus-Gate 5, geeicht an umgekehrtes-rudern, Gerät Stange; tisch-rudern und trx-rudern brauchen je eine eigene Eichpose (Gerät))"
+   "_status": "freigegeben Opus 2026-12-25 (Opus-Gate 5, geeicht an umgekehrtes-rudern, Gerät Stange); Opus-Gate 6 2026-12-26: tisch-rudern und trx-rudern als Eichposen ihrer Geräte angenommen; Fehler huefte-haengt um 2 Prüfnormen ergänzt (Brust an Griff, Ellbogen nicht vor Rumpflinie)"
   },
   "tuerrahmen-rudern": {
    "pruefungen": [

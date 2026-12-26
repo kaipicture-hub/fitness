@@ -4,7 +4,8 @@ import sys, os
 sys.path.insert(0, os.path.dirname(__file__))
 from lib import *
 BX, TY, GZ, HX = 30.0, 84.0, 26.0, 133.5
-PROPS = [{"type": "floor", "cx": 70, "w": 270, "d": 130}, {"type": "tisch", "x": BX, "hoehe": TY, "laenge": 110, "breite": 92}]
+PROPS = [{"type": "floor", "cx": 70, "w": 270, "d": 130}, {"type": "tisch", "x": BX, "hoehe": TY, "laenge": 110, "breite": 92,
+                                                    "platte_opacity_by_view": {"ruecken": 0.35}}]   # Opus-Gate 6: Platte in der Kopfendansicht durchscheinend
 GRIP = {"point": "grip_l", "at": [BX - 0.5, TY, GZ]}
 HEEL = {"point": "heel_l", "at": [HX, 0, None]}
 KEEP = [{"point": "grip_l", "at": "keep"}, {"point": "heel_l", "at": "keep"}]
@@ -32,7 +33,10 @@ d = {"id": "tisch-rudern", "version": 2,
      "fehler": [
         {"id": "huefte-haengt", "titel": "Hüfte hängt durch", "text": "Po anspannen, Körper bleibt eine Linie.",
          "marker": {"point": "root", "r": 10, "views": ["seite"], "kf": ["oben"]},
-         "keyframes": {"oben": {"pose": {"hip_l": 26, "trunk": -48, "shoulder_l": 12, "shoulder_plane_l": -40}, "fix": KEEP + [{"point": "chest_mid", "at": [BX + 1, None, None]}], "free": ARM}}},
+         "keyframes": {"oben": {"pose": {"hip_l": 22, "trunk": -45, "shoulder_l": -16, "shoulder_plane_l": -44, "shoulder_rot_l": -26, "elbow_l": 148},
+                                # Opus-Gate 6: Ellbogen nicht vor der Rumpflinie, Brust nah an der Kante; nur die Huefte haengt (alt: Arme vorn, +11 cm).
+                                # Ellbogen + Ebene vorgegeben: frei liefen sie an den Anschlag (150 / -45), weil Ferse + Kante + Knick den Koerper festlegen.
+                                "fix": KEEP, "free": ["root", "trunk", "shoulder", "shoulder_rot"]}}},
         {"id": "halber-weg", "titel": "Nur halber Weg", "text": "Zieh die Brust bis an die Kante.",
          "marker": {"point": "chest", "r": 13, "views": ["seite"], "kf": ["oben"]},
          "keyframes": {"oben": {"pose": {"trunk": -72, "shoulder_l": 33, "shoulder_plane_l": -7, "shoulder_rot_l": -18, "elbow_l": 60, "scap_pro_l": 0}, "fix": KEEP + [{"point": "chest_mid", "at": [BX - 17, 53, None]}], "free": ARM}}}]}

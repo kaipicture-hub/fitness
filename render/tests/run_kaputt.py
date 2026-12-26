@@ -403,6 +403,9 @@ FAELLE = [
     ("P9_tisch_zu_hoch", "tisch-rudern", p9_tisch_zu_hoch, ["liegt nicht auf Boden/Requisit"]),
     ("P9_tisch_kante_ueber_brust", "tisch-rudern", p9_tisch_ueber_brust, ["(S7)"]),
     ("P10_trx_anker_versetzt", "trx-rudern", p10_trx_anker_versetzt, ["trx: Laenge"]),
+    # Opus-Gate 6 (26.12.2026): Fehlerspur huefte-haengt zeigte zusaetzlich Arme vorn / Brust weg von den Griffen (Stand vor der Nachbesserung)
+    ("S10_rudern_hh_arme_vorn_tisch", galt("S10_rudern_hh_arme_vorn_tisch"), None, ["Ellbogen nicht vor der Rumpflinie"]),
+    ("S10_rudern_hh_halber_weg_trx", galt("S10_rudern_hh_halber_weg_trx"), None, ["Brust trotzdem an Stange/Kante/Griffen", "Ellbogen nicht vor der Rumpflinie"]),
     ("P4_hackmaschine_verschoben", "hackenschmidt", p4_hackmaschine_verschoben, ["liegt nicht auf Boden/Requisit"]),
     ("P4_hack_platte_steil", "hackenschmidt", p4_hack_platte_steil, ["liegt nicht auf Boden/Requisit", "Normwert verfehlt"]),
     ("P5_band_am_ellbogen", "band-rudern-sitzend", p5_band_am_ellbogen, ["Band haengt an 'elbow_l'"]),
