@@ -7047,22 +7047,23 @@
     },
     {
      "kf": "umkehr",
-     "messung": "abstand",
-     "text": "Brust zum Rahmen (cm)",
+     "messung": "abstand_seite",
+     "text": "Brust zum Rahmen (cm, Seitenebene)",
      "max": 22,
      "punkt": "chest_mid",
      "bezug": "grip_l",
-     "kommentar": "Zug zur Brust."
+     "kommentar": "Zug zur Brust. | Opus-Normfreigabe 2026-12-26 (FK-Probe opus_normen_3fam): Messung abstand (3D) -> abstand_seite (x/y), max 22 bleibt. Messfehler wie umgekehrtes-rudern (Gate 4): der 3D-Abstand enthält den seitlichen Versatz Hand–Brustmitte (z ≈ 20, einarmig) und war mit FK nicht erfüllbar (42–43). FK: 21,9 (Griff y 112) / 19,0 (y 116)."
     },
     {
      "kf": "umkehr",
-     "messung": "dx",
-     "text": "Ellbogen hinter der Schulter",
-     "min": -14,
+     "messung": "abstand_linie",
+     "text": "Ellbogen hinter der Rumpflinie (cm, Seitenebene)",
+     "min": -30,
      "max": -3,
      "punkt": "elbow_l",
-     "bezug": "shoulder_l",
-     "kommentar": "Vollständiger Zug."
+     "a": "root",
+     "b": "shoulder_l",
+     "kommentar": "Vollständiger Zug. | Opus-Normfreigabe 2026-12-26 (FK-Probe opus_normen_3fam): dx elbow|shoulder (Welt-x) -> abstand_linie zur Rumpflinie root–shoulder_l (negativ = hinter dem Rumpf), wie umgekehrtes-rudern (Gate 5). Welt-dx hängt an der Rücklage: FK +4,3..+6,0 bei korrektem Zug. FK neu: −6,2."
     },
     {
      "kf": "alle",
@@ -7083,13 +7084,14 @@
     },
     {
      "kf": "umkehr",
-     "messung": "bild_abstand",
-     "text": "Ansicht 2 (Rücken): Ellbogen nah",
-     "max": 62,
+     "messung": "bild_dy",
+     "text": "Ansicht 2 (Rücken): Schultern gleich hoch (Zugschulter unten)",
+     "min": -2,
+     "max": 2,
      "ansicht": 2,
-     "punkt": "elbow_l",
-     "bezug": "elbow_r",
-     "kommentar": "Wie Familie."
+     "punkt": "shoulder_top_l",
+     "bezug": "shoulder_top_r",
+     "kommentar": "Opus-Normfreigabe 2026-12-26 (FK-Probe opus_normen_3fam): ersetzt 'Ellbogen nah' (bild_abstand elbow_l|elbow_r ≤ 62). Einarmig hängt der freie Arm, der Ellbogenabstand war ohne Aussage (FK 44). Die Rückansicht zeigt Schulterblatt unten/zurück; Gegenstück zum Fehler schultern-hoch (≥ 3). FK 0,3."
     },
     {
      "kf": "start",
@@ -7099,6 +7101,22 @@
      "max": 25,
      "ansicht": 2,
      "kommentar": "Rücken."
+    },
+    {
+     "kf": "umkehr",
+     "messung": "arm_abspreizung",
+     "text": "Ellbogen nah am Körper (Neutralgriff)",
+     "min": 0,
+     "max": 35,
+     "kommentar": "Opus-Normfreigabe 2026-12-26 (FK-Probe opus_normen_3fam): neu. Senkrechte Zarge = Hammergriff, Oberarm am Rumpf (descriptions: 'Ellbogen nah am Körper'). FK 10,3."
+    },
+    {
+     "kf": "alle",
+     "messung": "punkt_y",
+     "text": "Fersen am Boden",
+     "max": 1.5,
+     "punkt": "heel_l",
+     "kommentar": "Opus-Normfreigabe 2026-12-26 (FK-Probe opus_normen_3fam): neu. Drehpunkt der Rücklage; Füße auf Höhe der Zarge. FK 0."
     }
    ],
    "fehler": {
@@ -7141,6 +7159,26 @@
        "c": "knee_l",
        "max": 168,
        "kommentar": "Opus: Knick."
+      },
+      {
+       "kf": "umkehr",
+       "messung": "abstand_seite",
+       "text": "Brust trotzdem am Rahmen (cm, Seitenebene; nur die Hüfte ist der Fehler)",
+       "max": 22,
+       "punkt": "chest_mid",
+       "bezug": "grip_l",
+       "kommentar": "Opus-Normfreigabe 2026-12-26 (FK-Probe opus_normen_3fam): Gate-6-Prüfnorm aus umgekehrtes-rudern übernommen, Grenze = Basis dieser Familie (22). FK 11–14."
+      },
+      {
+       "kf": "umkehr",
+       "messung": "abstand_linie",
+       "text": "Ellbogen nicht vor der Rumpflinie (cm, Seitenebene)",
+       "min": -30,
+       "max": 0,
+       "punkt": "elbow_l",
+       "a": "root",
+       "b": "shoulder_l",
+       "kommentar": "Opus-Normfreigabe 2026-12-26 (FK-Probe opus_normen_3fam): Gate-6-Prüfnorm aus umgekehrtes-rudern übernommen (Grenze 0). FK: Ellbogen 115 vorgegeben −16..−18; frei (95) +1,1 = zweiter Fehler."
       }
      ]
     },
@@ -7156,11 +7194,11 @@
       {
        "kf": "umkehr",
        "messung": "gelenk",
-       "text": "Schultern 3-6 cm gehoben",
-       "min": 3,
+       "text": "Zugschulter 5-6 cm gehoben",
+       "min": 5,
        "max": 6,
        "gelenk": "scap_elev_l",
-       "kommentar": "Wie seitheben 'zu-hoch' (>= 3 cm)."
+       "kommentar": "Opus-Normfreigabe 2026-12-26 (FK-Probe opus_normen_3fam): 3..6 -> 5..6 (Eichantrag batch_tisch_trx hierher, Gate 6). 3–4 cm sind auch in der Rückansicht kaum trennscharf (FK: scap 5 -> Bildverschiebung 2,6 % < 3 %); 6 = Modellanschlag, vorgegeben (nicht frei) wie Pilot-Fehlerspuren."
       },
       {
        "kf": "umkehr",
@@ -7175,12 +7213,42 @@
       {
        "kf": "umkehr",
        "messung": "bild_dy",
-       "text": "Ohr-Schulter-Abstand im Bild <= 14,5 cm",
-       "max": 16.5,
+       "text": "Rücken: Ohr–Schulter-Abstand im Bild ≤ 12 cm",
+       "max": 12,
        "ansicht": 2,
        "punkt": "ear",
        "bezug": "shoulder_top_l",
-       "kommentar": "Neutral 17,5 (Probe), bei 4 cm Hebung 13,5. | Opus 2026-12-07: -..14.5 -> -..16.5 (Ellbogen hinter dem Körper: Hebung 3 cm ≈ 15,8 (FK))"
+       "kommentar": "Neutral 17,5 (Probe 07.12.). | Opus 2026-12-07: ≤ 14,5 -> ≤ 16,5 | Opus-Normfreigabe 2026-12-26 (FK-Probe opus_normen_3fam): ≤ 16,5 -> ≤ 12 (Rückansicht Pitch 14, Rücklage: Basis 15,0, scap 6 -> 9,9; alte Grenze lag in der Basis)"
+      },
+      {
+       "kf": "umkehr",
+       "messung": "bild_dy",
+       "text": "Rücken: Zugschulter ≥ 3 cm höher als die andere (Bild)",
+       "min": 3,
+       "ansicht": 2,
+       "punkt": "shoulder_top_l",
+       "bezug": "shoulder_top_r",
+       "kommentar": "Opus-Normfreigabe 2026-12-26 (FK-Probe opus_normen_3fam): neu, trennscharf nur einarmig (Seitenvergleich im Rückenbild). Basis 0,3, Fehler 4,8."
+      },
+      {
+       "kf": "umkehr",
+       "messung": "abstand_linie",
+       "text": "Ellbogen bleibt hinter der Rumpflinie (cm)",
+       "min": -30,
+       "max": 0,
+       "punkt": "elbow_l",
+       "a": "root",
+       "b": "shoulder_l",
+       "kommentar": "Opus-Normfreigabe 2026-12-26 (FK-Probe opus_normen_3fam): Gate-6-Regel (nur das Kriterium ändert sich). FK −5."
+      },
+      {
+       "kf": "umkehr",
+       "messung": "abstand_seite",
+       "text": "Brust bleibt am Rahmen (cm, Seitenebene)",
+       "max": 22,
+       "punkt": "chest_mid",
+       "bezug": "grip_l",
+       "kommentar": "Opus-Normfreigabe 2026-12-26 (FK-Probe opus_normen_3fam): Gate-6-Regel. FK 21,8 (Basis 21,9) – Brust im Bau 1–2 cm näher setzen."
       }
      ]
     }
@@ -7197,30 +7265,34 @@
      "zweite": "back",
      "pitch": 14,
      "yaw": 12,
-     "zeigt": "Seite: gerade Körperlinie, Zug zum Brustbein. Rücken: Schulterblatt, einarmig/zweiarmig symmetrisch.",
+     "zeigt": "Seite: gerade Körperlinie, Zug bis zur Brust, Ellbogen hinter dem Rumpf. Rücken: Schulterblatt unten/zurück, Zugschulter nicht hochgezogen.",
      "pitch1": 0
     },
-    "startkonvention": "Start = lang (Arme gestreckt, zurückgelehnt); Umkehr = Zug (Brust zum Türrahmen). Pose asymmetrisch (mirror:false), ein Arm je Seite.",
+    "startkonvention": "Start = lang (Arm gestreckt 3–18°, Rücklage ~30°); Umkehr = Zug (Rücklage ~17°, Brust ≤ 22 cm zur Hand, Ellbogen hinter dem Rumpf). Einarmig links (mirror:false, asymmetrisch:true), rechter Arm hängt locker. Seitenwechsel nur im Text.",
     "requisiten": [
      {
-      "typ": "box (Türrahmen)",
-      "zweck": "Türrahmen als senkrechte Kante (Breite in z 8-12, Höhe 200); Hand greift um die Kante (A1: grip auf Kante, Breite in z)"
+      "typ": "wand_tuerrahmen",
+      "variante": "tuer",
+      "zb": 45,
+      "zweck": "Zarge links: Pfosten z 45..53, x DX..DX+10 (Vorderkante x = DX). Hand greift die INNENSEITE der Zarge (Hammergriff, Finger um die Kante): grip_l at [DX+5, 110..116, 44,2] (≤ 1,5 cm vor der Innenfläche z 45; A1). Vorderfläche (x = DX) ist für die Hand gesperrt: Pfosten ist nicht 'greifbar' (Kante 8/10 > 6), Hand im Pfosten = S8 (FK 2–4 cm).",
+      "opus_normfreigabe_2026_12_26": "FK-Probe probe/p_tuer.py"
      },
      {
       "typ": "floor",
-      "zweck": "Füße (A7)"
+      "zweck": "Füße (A7): Fersen x ≈ DX+5, in der Türöffnung neben der Zarge (z ≈ 26–30), beide Fersen und Ballen am Boden"
      }
     ],
     "isometrisch": false,
     "erbt": null,
     "anpassungen_ohne_pose_spur": {},
     "unsicherheiten": [
-     "Vorzeichen von abstand_linie bei Zurücklehnung: min 8 (Hüfte unter der Linie) muss in der ersten Pose bestätigt werden (ggf. max -8).",
-     "Unilateral: mirror:false, asymmetrisch:true; Rahmen ist neues Requisit 'tuerrahmen' (box-Kombination)."
+     "Rücklage über Fußstellung: Fersen auf Höhe der Zarge (x ≈ DX+5). Fersen weiter hinten (x < DX) machen Rücklage ≥ 12° am Ende unmöglich (FK).",
+     "Eichantrag schultern-hoch (batch_tisch_trx) hier geeicht (Ansicht 2). Übernahme als Muster-Fehler ziehen-horizontal erst nach dem Eichpose-Gate.",
+     "S8 an der Zarge: Ein echtes Zargen-Greifelement (greifbare Kante) fehlt im Requisit; bis dahin Griff an der Innenfläche (siehe Requisiten)."
     ],
     "ease": null
    },
-   "_status": "vorläufig – Eichung an erster Pose (Opus 2026-12-07)"
+   "_status": "vorläufig – Normfreigabe vor dem Bau Opus 2026-12-26 (FK-Probe, out/review/opus_normen_3fam); Eichpose-Lauf frei. 'freigegeben' erst nach dem Eichpose-Gate (§9.1)."
   },
   "face-pull": {
    "pruefungen": [
@@ -11337,9 +11409,9 @@
      "kf": "alle",
      "messung": "punkt_y",
      "text": "LWS bleibt am Boden",
-     "max": 3,
+     "max": 4.5,
      "punkt": "low_back",
-     "kommentar": "Kernkriterium: Kein Hohlkreuz."
+     "kommentar": "Kernkriterium: Kein Hohlkreuz. | Opus-Normfreigabe 2026-12-26 (FK-Probe opus_normen_3fam): max 3 -> 4,5 (Modellgeometrie). FK: Flachliegen neutral (Becken 0°) 4,4, Becken leicht nach hinten (trunk −98) 3,7; ≤ 3 nur mit trunk ≤ −100 und spine am Anschlag 10. Matte 1,6 -> Lücke ≤ 2,9 cm = neutral bis angedrückt. Hohlkreuz (Fehler) ≥ 6."
     },
     {
      "kf": "alle",
@@ -11371,11 +11443,11 @@
     {
      "kf": "umkehr",
      "messung": "gelenk",
-     "text": "Streckbein: Hüfte -5..25",
+     "text": "Streckbein: Hüfte -5..15",
      "min": -5,
-     "max": 25,
+     "max": 15,
      "gelenk": "hip_l",
-     "kommentar": "Bein knapp über dem Boden."
+     "kommentar": "Bein knapp über dem Boden. | Opus-Normfreigabe 2026-12-26 (FK-Probe opus_normen_3fam): max 25 -> 15. FK: Hüfte 8 -> Ferse 31 cm, 25 -> ~55 cm (kein 'knapp über dem Boden'); zusammen mit der neuen Fersennorm."
     },
     {
      "kf": "umkehr",
@@ -11440,6 +11512,69 @@
      "max": 45,
      "ansicht": 2,
      "kommentar": "Liegeübung."
+    },
+    {
+     "kf": "umkehr",
+     "messung": "punkt_y",
+     "text": "Streckbein schwebt (Ferse 8–35 cm über dem Boden)",
+     "min": 8,
+     "max": 35,
+     "punkt": "heel_l",
+     "kommentar": "Opus-Normfreigabe 2026-12-26 (FK-Probe opus_normen_3fam): neu. Nicht ablegen, nicht steil. FK 18 (Hüfte 0) / 31 (Hüfte 8)."
+    },
+    {
+     "kf": "start",
+     "messung": "gelenk",
+     "text": "Start: rechte Hüfte 90°",
+     "min": 80,
+     "max": 100,
+     "gelenk": "hip_r",
+     "kommentar": "Opus-Normfreigabe 2026-12-26 (FK-Probe opus_normen_3fam): neu (Tabletop beidseitig)."
+    },
+    {
+     "kf": "start",
+     "messung": "gelenk",
+     "text": "Start: rechtes Knie 90°",
+     "min": 80,
+     "max": 100,
+     "gelenk": "knee_r",
+     "kommentar": "Opus-Normfreigabe 2026-12-26 (FK-Probe opus_normen_3fam): neu."
+    },
+    {
+     "kf": "umkehr",
+     "messung": "gelenk",
+     "text": "Standbein: Knie bleibt 90°",
+     "min": 80,
+     "max": 100,
+     "gelenk": "knee_r",
+     "kommentar": "Opus-Normfreigabe 2026-12-26 (FK-Probe opus_normen_3fam): neu (Gegenstück zu hip_r)."
+    },
+    {
+     "kf": "start",
+     "messung": "gelenk",
+     "text": "Start: Arme senkrecht (links)",
+     "min": 75,
+     "max": 100,
+     "gelenk": "shoulder_l",
+     "kommentar": "Opus-Normfreigabe 2026-12-26 (FK-Probe opus_normen_3fam): neu. FK 90."
+    },
+    {
+     "kf": "start",
+     "messung": "gelenk",
+     "text": "Start: Arme senkrecht (rechts)",
+     "min": 75,
+     "max": 100,
+     "gelenk": "shoulder_r",
+     "kommentar": "Opus-Normfreigabe 2026-12-26 (FK-Probe opus_normen_3fam): neu. FK 90."
+    },
+    {
+     "kf": "alle",
+     "messung": "gelenk",
+     "text": "Arme gestreckt (rechts)",
+     "min": 0,
+     "max": 15,
+     "gelenk": "elbow_r",
+     "kommentar": "Opus-Normfreigabe 2026-12-26 (FK-Probe opus_normen_3fam): neu (asymmetrisch: beide Seiten)."
     }
    ],
    "fehler": {
@@ -11455,11 +11590,11 @@
       {
        "kf": "umkehr",
        "messung": "punkt_y",
-       "text": "LWS 5-12 cm über dem Boden",
-       "min": 5,
+       "text": "LWS 6-12 cm über dem Boden",
+       "min": 6,
        "max": 12,
        "punkt": "low_back",
-       "kommentar": "Hohlkreuz beim Strecken."
+       "kommentar": "Hohlkreuz beim Strecken. | Opus-Normfreigabe 2026-12-26 (FK-Probe opus_normen_3fam): min 5 -> 6 (Abstand zur Basis ≤ 4,5). FK: Becken trunk −84..−82, spine frei: 7,2–7,7."
       },
       {
        "kf": "umkehr",
@@ -11474,52 +11609,47 @@
       {
        "kf": "umkehr",
        "messung": "bild_dy",
-       "text": "Seite: LWS >= 3 cm über dem Rücken (Bild)",
-       "min": 3,
+       "text": "Seite: LWS >= 4 cm über dem Becken-Auflagepunkt (Bild)",
+       "min": 4,
        "ansicht": 1,
        "punkt": "low_back",
-       "bezug": "upper_back",
-       "kommentar": "Sichtbar."
-      }
-     ]
-    },
-    "rippen-offen": {
-     "titel": "Rippen stehen ab",
-     "quelle": "descriptions: 'Rippen stehen ab'",
-     "marker": {
-      "punkt": "chest",
-      "ansicht": 1,
-      "kf": "umkehr"
-     },
-     "pruefungen": [
+       "bezug": "pelvis_back",
+       "kommentar": "Sichtbar. | Opus-Normfreigabe 2026-12-26 (FK-Probe opus_normen_3fam): Bezug upper_back -> pelvis_back, min 3 -> 4. Beim Hohlkreuz hebt sich der obere Rücken leicht mit (Schulterkontakt kann nicht 6 cm gleiten, Kontaktregel), der Bezug Rücken war deshalb nicht trennscharf (FK 2,6). FK: Basis 2,1, Fehler 5,0–5,6."
+      },
       {
        "kf": "umkehr",
        "messung": "gelenk",
-       "text": "Rippen-Überstreckung (spine -22..-10)",
-       "min": -22,
-       "max": -10,
-       "gelenk": "spine",
-       "kommentar": "Rippenbogen öffnet sich."
+       "text": "Streckarm bleibt über Kopf",
+       "min": 135,
+       "max": 178,
+       "gelenk": "shoulder_r",
+       "kommentar": "Opus-Normfreigabe 2026-12-26 (FK-Probe opus_normen_3fam): Gate-6-Regel (nur das Becken ändert sich)."
       },
       {
        "kf": "umkehr",
-       "messung": "bild_sichtbar",
-       "text": "Seite: Brustkorb sichtbar",
-       "min": 1,
-       "max": 1,
-       "ansicht": 1,
-       "punkt": "chest",
-       "kommentar": "A2"
+       "messung": "gelenk",
+       "text": "Streckbein bleibt gestreckt",
+       "min": 0,
+       "max": 25,
+       "gelenk": "knee_l",
+       "kommentar": "Opus-Normfreigabe 2026-12-26 (FK-Probe opus_normen_3fam): Gate-6-Regel."
       },
       {
        "kf": "umkehr",
-       "messung": "bild_dy",
-       "text": "Seite: Brust >= 22 cm über LWS (Bild)",
-       "min": 22,
-       "ansicht": 1,
-       "punkt": "chest_mid",
-       "bezug": "low_back",
-       "kommentar": "Eichung."
+       "messung": "gelenk",
+       "text": "Standbein bleibt 90°",
+       "min": 80,
+       "max": 100,
+       "gelenk": "hip_r",
+       "kommentar": "Opus-Normfreigabe 2026-12-26 (FK-Probe opus_normen_3fam): Gate-6-Regel."
+      },
+      {
+       "kf": "umkehr",
+       "messung": "punkt_y",
+       "text": "Schulterblätter bleiben fast liegen (≤ 4,5 cm)",
+       "max": 4.5,
+       "punkt": "shoulder_blade",
+       "kommentar": "Opus-Normfreigabe 2026-12-26 (FK-Probe opus_normen_3fam): Gate-6-Regel; im Fehler nur pelvis_back (keep) + head_back fix, Schulter frei. FK 3,7–4,2."
       }
      ]
     }
@@ -11558,12 +11688,13 @@
      "zeigt": "Seite: LWS am Boden, gestreckter Arm/Bein. Front (Pitch 30-45): Becken/Rippen symmetrisch.",
      "pitch1": 0
     },
-    "startkonvention": "Start = oben (Rückenlage, Arme senkrecht, Hüfte/Knie 90°); Umkehr = Strecken (rechter Arm über Kopf, linkes Bein gestreckt knapp über dem Boden; anderer Arm/Bein bleibt oben). Pose asymmetrisch.",
+    "startkonvention": "Start = Tabletop (Rückenlage, Hüfte/Knie 90° beidseitig, Arme senkrecht gestreckt); Umkehr = Strecken gegengleich: linkes Bein gestreckt schwebend (Ferse 8–35 cm), rechter Arm über Kopf; rechtes Bein und linker Arm bleiben. mirror:false, asymmetrisch:true. Nur diese Seite als Spur (A5 erlaubt keinen zweiten exzentrischen Weg nach der Umkehr); Seitenwechsel als Cue/Text.",
     "requisiten": [
      {
       "typ": "mat",
       "w_z": 66,
-      "zweck": "Rückenlage/Stütz auf der Matte (A1: Kontakte mit Breite 66)"
+      "x": "[-110, 80]",
+      "zweck": "Rückenlage: pelvis_back at [null, 1.6], shoulder_blade + head_back on y 1.6 (A1)"
      }
     ],
     "isometrisch": false,
@@ -11575,12 +11706,53 @@
      }
     },
     "unsicherheiten": [
-     "Asymmetrische Pose (mirror:false): Seitenkonvention l-Bein / r-Arm (gegengleich).",
-     "Muster rumpf-stabil hat keinen umkehr_typ: Familie 'dead-bug' = exzentrisch (Strecken = Absenken gegen die Rumpfspannung)."
+     "Becken als Kriterium: trunk −98..−95 (neutral/leicht angedrückt) in der Basis vorgeben, spine frei (Schultern bleiben liegen). Hohlkreuz = trunk −84..−82.",
+     "Seitenwechsel: posecheck kennt kein 'einseitig'; A5 verbietet eine zweite Seite in derselben Spur."
     ],
-    "ease": null
+    "ease": null,
+    "fehler_ohne_pose_spur": {
+     "rippen-offen": {
+      "titel": "Rippen stehen ab",
+      "grund": "Opus-Normfreigabe 2026-12-26 (FK-Probe opus_normen_3fam): Spur entfällt, Text bleibt. Das Rig hat ein Wirbelsäulengelenk: Rippen-Öffnen (spine −10..−22) hebt bei liegenden Schultern zwangsläufig die LWS (FK: 6,7) – das Bild ist dasselbe wie 'Rücken löst sich'; die Bildnorm Brust ≥ 22 über LWS war unerreichbar (FK 19,3). Zwei Fehler mit gleichem Bild verwirren (§4.3).",
+      "alte_normen": [
+       {
+        "kf": "umkehr",
+        "messung": "gelenk",
+        "text": "Rippen-Überstreckung (spine -22..-10)",
+        "min": -22,
+        "max": -10,
+        "gelenk": "spine",
+        "kommentar": "Rippenbogen öffnet sich."
+       },
+       {
+        "kf": "umkehr",
+        "messung": "bild_sichtbar",
+        "text": "Seite: Brustkorb sichtbar",
+        "min": 1,
+        "max": 1,
+        "ansicht": 1,
+        "punkt": "chest",
+        "kommentar": "A2"
+       },
+       {
+        "kf": "umkehr",
+        "messung": "bild_dy",
+        "text": "Seite: Brust >= 22 cm über LWS (Bild)",
+        "min": 22,
+        "ansicht": 1,
+        "punkt": "chest_mid",
+        "bezug": "low_back",
+        "kommentar": "Eichung."
+       }
+      ]
+     },
+     "zu-schnell": {
+      "titel": "Zu schnelles Wechseln",
+      "grund": "Opus-Normfreigabe 2026-12-26 (FK-Probe opus_normen_3fam): Tempo-Fehler, kein Standbild; Text/Tempo 2 s Streckung."
+     }
+    }
    },
-   "_status": "vorläufig – Eichung an erster Pose (Opus 2026-12-07)"
+   "_status": "vorläufig – Normfreigabe vor dem Bau Opus 2026-12-26 (FK-Probe, out/review/opus_normen_3fam); Eichpose-Lauf frei. 'freigegeben' erst nach dem Eichpose-Gate (§9.1)."
   },
   "bird-dog": {
    "pruefungen": [
@@ -13099,12 +13271,12 @@
     {
      "kf": "umkehr",
      "messung": "dy",
-     "text": "Hüftgelenk 0-14 cm über Kniehöhe (über parallel)",
-     "min": 0,
+     "text": "Hüftgelenk etwa auf Kniehöhe oder darüber (cm)",
+     "min": -3,
      "max": 14,
      "punkt": "root",
      "bezug": "knee_l",
-     "kommentar": "Sitzhöhe bestimmt die Tiefe."
+     "kommentar": "Sitzhöhe bestimmt die Tiefe. | Opus-Normfreigabe 2026-12-26 (FK-Probe opus_normen_3fam): min 0 -> -3. FK (176 cm): Sitz 41 -> −1,7, 46 -> 2,1, 51 -> 5,9. Sitznorm 40–52 und dy ≥ 0 widersprachen sich unter 43 cm; ein niedriger Stuhl ist eine gültige (schwerere) Ausführung, allgemeingültig."
     },
     {
      "kf": "umkehr",
@@ -13125,13 +13297,13 @@
      "kommentar": "Fersen am Boden."
     },
     {
-     "kf": "umkehr",
+     "kf": "alle",
      "messung": "gelenk",
-     "text": "Rücken gerade",
+     "text": "Rücken gerade (auch im Stand kein Hohlkreuz)",
      "min": -6,
      "max": 10,
      "gelenk": "spine",
-     "kommentar": "Neutral."
+     "kommentar": "Neutral. | Opus-Normfreigabe 2026-12-26 (FK-Probe opus_normen_3fam): umkehr -> alle (descriptions: 'ohne ins Hohlkreuz zu fallen'). FK 0 / 2."
     },
     {
      "kf": "start",
@@ -13189,6 +13361,59 @@
      "max": 12,
      "ansicht": 2,
      "kommentar": "Front."
+    },
+    {
+     "kf": "umkehr",
+     "messung": "gelenk",
+     "text": "Knie 85–120° (Sitzhöhe)",
+     "min": 85,
+     "max": 120,
+     "gelenk": "knee_l",
+     "kommentar": "Opus-Normfreigabe 2026-12-26 (FK-Probe opus_normen_3fam): neu. FK Sitz 51/46/41: 94/105/115."
+    },
+    {
+     "kf": "umkehr",
+     "messung": "gelenk",
+     "text": "Hüfte 95–135° gebeugt (Oberschenkel + Vorneigung)",
+     "min": 95,
+     "max": 135,
+     "gelenk": "hip_l",
+     "kommentar": "Opus-Normfreigabe 2026-12-26 (FK-Probe opus_normen_3fam): neu. FK 110/115/120 bei Rumpf 28."
+    },
+    {
+     "kf": "start",
+     "messung": "gelenk",
+     "text": "Stand: Rumpf aufrecht",
+     "min": -4,
+     "max": 6,
+     "gelenk": "trunk",
+     "kommentar": "Opus-Normfreigabe 2026-12-26 (FK-Probe opus_normen_3fam): neu, wie kniebeuge. FK 1,8."
+    },
+    {
+     "kf": "start",
+     "messung": "gelenk",
+     "text": "Stand: Hüfte gestreckt",
+     "min": -5,
+     "max": 10,
+     "gelenk": "hip_l",
+     "kommentar": "Opus-Normfreigabe 2026-12-26 (FK-Probe opus_normen_3fam): neu ('vollständig aufstehen'). FK 2,2."
+    },
+    {
+     "kf": "alle",
+     "messung": "punkt_y",
+     "text": "Ballen am Boden (ganze Sohle)",
+     "max": 1.5,
+     "punkt": "ball_l",
+     "kommentar": "Opus-Normfreigabe 2026-12-26 (FK-Probe opus_normen_3fam): neu, Fußkontakt vollständig (mit Fersennorm). FK 0."
+    },
+    {
+     "kf": "alle",
+     "messung": "abstand",
+     "text": "Hände an der Brust (Arme verschränkt), kein Armschwung",
+     "max": 16,
+     "punkt": "palm_l",
+     "bezug": "chest_mid",
+     "kommentar": "Opus-Normfreigabe 2026-12-26 (FK-Probe opus_normen_3fam): neu (descriptions: 'Arme verschränkt lassen'). Überkreuzte Hände zur Gegenschulter sind im Rig nicht baubar (Unterarm-Kollision 5 cm, shoulder_rot 90); Hände flach auf der eigenen Brustseite zeigen dasselbe. FK 11,5."
     }
    ],
    "fehler": {
@@ -13229,6 +13454,32 @@
        "bezug": "root",
        "max": 4,
        "kommentar": "Opus: Sichtbar."
+      },
+      {
+       "kf": "umkehr",
+       "messung": "punkt_y",
+       "text": "Gesäß landet auf dem Stuhl",
+       "min": 40,
+       "max": 52,
+       "punkt": "seat",
+       "kommentar": "Opus-Normfreigabe 2026-12-26 (FK-Probe opus_normen_3fam): Gate-6-Regel (nur das Kriterium Rumpf ändert sich). FK 46."
+      },
+      {
+       "kf": "umkehr",
+       "messung": "gelenk",
+       "text": "Beine wie Basis (Knie 80–120°)",
+       "min": 80,
+       "max": 120,
+       "gelenk": "knee_l",
+       "kommentar": "Opus-Normfreigabe 2026-12-26 (FK-Probe opus_normen_3fam): Gate-6-Regel. FK 99–104."
+      },
+      {
+       "kf": "umkehr",
+       "messung": "punkt_y",
+       "text": "Fersen bleiben am Boden",
+       "max": 1.5,
+       "punkt": "heel_l",
+       "kommentar": "Opus-Normfreigabe 2026-12-26 (FK-Probe opus_normen_3fam): Gate-6-Regel."
       }
      ]
     },
@@ -13270,6 +13521,24 @@
        "punkt": "knee_l",
        "bezug": "toe_l",
        "kommentar": "Wie Beinpresse/Bridge: Valgus im Frontbild."
+      },
+      {
+       "kf": "umkehr",
+       "messung": "gelenk",
+       "text": "Vorneigung wie Basis",
+       "min": 15,
+       "max": 45,
+       "gelenk": "trunk",
+       "kommentar": "Opus-Normfreigabe 2026-12-26 (FK-Probe opus_normen_3fam): Gate-6-Regel (nur die Kniespur ändert sich). FK 28."
+      },
+      {
+       "kf": "umkehr",
+       "messung": "punkt_y",
+       "text": "Gesäß auf dem Stuhl",
+       "min": 40,
+       "max": 52,
+       "punkt": "seat",
+       "kommentar": "Opus-Normfreigabe 2026-12-26 (FK-Probe opus_normen_3fam): Gate-6-Regel. FK 46."
       }
      ]
     }
@@ -13295,12 +13564,23 @@
        "max": 55,
        "gelenk": "trunk",
        "kommentar": "Vorneigung größer."
+      },
+      {
+       "kf": "umkehr",
+       "messung": "gelenk",
+       "text": "Hüfte 95–150° (mehr Vorneigung)",
+       "min": 95,
+       "max": 150,
+       "gelenk": "hip_l",
+       "kommentar": "Opus-Normfreigabe 2026-12-26 (FK-Probe opus_normen_3fam): Ersatz für die Basis-Hüftnorm (Rumpf bis 55° -> Hüfte bis ~145)."
       }
      ],
      "ersetzt": [
-      "gelenk@umkehr:trunk"
+      "gelenk@umkehr:trunk",
+      "gelenk@umkehr:hip_l",
+      "abstand@alle:palm_l|chest_mid"
      ],
-     "kommentar": "Handstütz verändert Vorneigung; Handkontakt auf Oberschenkel/Lehne (A1: palm auf thigh_top oder Armlehne)."
+     "kommentar": "Handstütz verändert Vorneigung; Handkontakt auf Oberschenkel/Lehne (A1: palm auf thigh_top oder Armlehne). | Opus-Normfreigabe 2026-12-26 (FK-Probe opus_normen_3fam): ersetzt zusätzlich die Armnorm (Hände an der Brust -> Hände auf den Oberschenkeln, Ersatz punkt_y palm_l 55–80) und die Hüftnorm (Ersatz 95–150)."
     }
    },
    "umkehr_typ": "exzentrisch",
@@ -13317,24 +13597,49 @@
      "zeigt": "Seite: Sitzhöhe, Vorneigung. Front: Knie über den Füßen.",
      "pitch1": 0
     },
-    "startkonvention": "Start = Stand vor dem Stuhl; Umkehr = sitzt auf der Stuhlkante (Gesäß berührt kurz die Sitzfläche).",
+    "startkonvention": "Start = Stand vor dem Stuhl, Hände an der Brust; Umkehr = Gesäß auf der Sitzfläche (kurz berührt), Rumpf ~28° vor. umkehr_typ exzentrisch (Hinsetzen = Absenken).",
     "requisiten": [
      {
-      "typ": "box (Stuhl/Bank/Step)",
-      "hoehe": "43-48",
+      "typ": "box (Stuhl: Sitzplatte)",
+      "hoehe": "44-48 (Eichpose 46)",
       "w_z": 40,
-      "zweck": "Sitzfläche (A1: seat auf Sitz, Breite 40)"
+      "zweck": "Sitzplatte box size [40, 4, 40], color equip_light, at [SX-14, H-2, 0] (weich nach S7: ≤ 12 dick, hell). seat at [SX, H, null] mit SX ≈ -36 bei Ferse x 0 (Gesäß ~8 cm hinter der Vorderkante)."
+     },
+     {
+      "typ": "box (Stuhl: Gestell)",
+      "zweck": "size [34, H-4, 34], color equip (hart), unter der Platte, 2 cm nach hinten versetzt. Keine Lehne nötig."
+     },
+     {
+      "typ": "floor",
+      "zweck": "Füße (A7): Fersen + Ballen fest (keep)"
      }
     ],
     "isometrisch": false,
     "erbt": null,
     "anpassungen_ohne_pose_spur": {},
     "unsicherheiten": [
-     "'Schwung aus den Armen' (Beschreibungsfehler 1) nicht normiert (Bewegungsfehler)."
+     "IK: trunk in der Umkehr NICHT frei (Löser springt sonst in Rücklage/Knie 46°). hip_rot frei nur mit Knie-z-Fixpunkt (sonst Valgus 9–12 cm oder Ballen gleitet).",
+     "Sitzplatte > 50 cm: torso_lo-Kapsel 3,2 cm in der Platte (S7) – Eichpose 46."
     ],
-    "ease": null
+    "ease": null,
+    "eichpose_fuer": {
+     "muster": "kniebeuge",
+     "familien": [
+      "kniebeuge",
+      "goblet-squat",
+      "kniebeuge-lh",
+      "wandsitz"
+     ],
+     "uebernehmen": "Standbreite (hip_abd 1, hip_rot −3 -> Fersen 31 cm), Kniespur-Fixpunkt knee_l z = Zehen-z − 2, Fußkontakte keep, Rumpf in der Umkehr als Vorgabe (nicht frei). Familiennormen der Varianten bleiben eigene."
+    },
+    "fehler_ohne_pose_spur": {
+     "schwung-arme": {
+      "titel": "Schwung aus den Armen",
+      "grund": "Opus-Normfreigabe 2026-12-26 (FK-Probe opus_normen_3fam): Bewegungsfehler (Geschwindigkeit). Ein Standbild 'Arme vorn' ist nicht vom erlaubten Gegengewicht unterscheidbar. Basisnorm 'Hände an der Brust' sichert die richtige Ausführung; Text bleibt."
+     }
+    }
    },
-   "_status": "vorläufig – Eichung an erster Pose (Opus 2026-12-07)"
+   "_status": "vorläufig – Normfreigabe vor dem Bau Opus 2026-12-26 (FK-Probe, out/review/opus_normen_3fam); Eichpose-Lauf frei. 'freigegeben' erst nach dem Eichpose-Gate (§9.1)."
   },
   "goblet-squat": {
    "pruefungen": [

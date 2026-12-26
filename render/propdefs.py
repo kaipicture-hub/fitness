@@ -329,8 +329,10 @@ def wand_tuerrahmen(pr):
     if pr.get("variante", "wand") == "wand":
         return [_box([x + 6, h / 2, 0], [12, h, 2 * zb + 40], "equip_light", layer=ly)]
     out = []
+    pov = pr.get("pfosten_opacity_by_view")   # Opus-Normfreigabe 26.12.2026 (tuerrahmen-rudern): Pfosten vor der Figur durchscheinend
     for sg in (-1, 1):
-        out.append(_box([x + 5, h / 2, sg * (zb + 4)], [10, h, 8], "equip_light", layer=ly))
+        out.append(_box([x + 5, h / 2, sg * (zb + 4)], [10, h, 8], "equip_light", layer=ly,
+                        **({"opacity_by_view": dict(pov)} if pov else {})))
     out.append(_box([x + 5, h + 2, 0], [10, 4, 2 * zb + 16], "equip_light", layer=ly))
     return out
 
