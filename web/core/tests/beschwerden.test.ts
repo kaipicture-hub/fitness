@@ -1,5 +1,5 @@
 // WP4: Einheits-, Robustheits- und Leistungstests der Beschwerden-Engine (Golden: beschwerden-golden.test.ts).
-import { describe, expect, it } from "./harness.ts";
+import { describe, expect, it, zeitFaktor } from "./harness.ts";
 import {
   aktiveAusProfil, antwortSetzen, dl, innerhalb1, MAX_EINGABE, MAX_FUZZY_TOKEN, bannerFuer, bewerteAlle, bewerteEine, erkenne, istUnklar, naechsteRueckfrage, offeneRueckfragen,
   seitenWirkung, sichtbareRueckfragen, vorbelegungAlsAntworten,
@@ -141,14 +141,14 @@ describe("Leistung", () => {
       zeiten.sort((a, b) => a - b);
       const med = zeiten[15]!;
       ergebnis.push(`${name}: Median ${med.toFixed(1)} ms, p90 ${zeiten[27]!.toFixed(1)} ms, max ${zeiten[29]!.toFixed(1)} ms`);
-      expect(med).toBeLessThan(50);
+      expect(med).toBeLessThan(50 * zeitFaktor);
     }
     console.log("LEISTUNG 702 Übungen\n  " + ergebnis.join("\n  "));
   });
   it("Erkennung: Freitext < 50 ms", () => {
     const t0 = performance.now();
     for (let i = 0; i < 20; i++) erkenne("Kniearthrose links, Rückenschmerzen und Schulter OP vor 3 Monaten", db);
-    expect((performance.now() - t0) / 20).toBeLessThan(50);
+    expect((performance.now() - t0) / 20).toBeLessThan(50 * zeitFaktor);
   });
   it("A4.1: Worst-Case-Eingaben (<= 200 Zeichen) < 150 ms (Median von 5)", () => {
     const zuf = (seed: number) => () => ((seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff);
@@ -181,9 +181,9 @@ describe("Leistung", () => {
       }
       z.sort((a, b) => a - b);
       zeilen.push(`${name}: Median ${z[2]!.toFixed(1)} ms, max ${z[4]!.toFixed(1)} ms`);
-      expect(z[2]!).toBeLessThan(150);
+      expect(z[2]!).toBeLessThan(150 * zeitFaktor);
     }
-    console.log("LEISTUNG Erkennung (<= 200 Zeichen)\n  " + zeilen.join("\n  "));
+    console.log(`LEISTUNG Erkennung (<= 200 Zeichen, Grenze ${150 * zeitFaktor} ms)\n  ` + zeilen.join("\n  "));
   });
   it("A4.1: Eingabe wird nach 200 Zeichen abgeschnitten, Wörter > 40 Zeichen ohne Tippfehler-Suche", () => {
     expect(MAX_EINGABE).toBe(200);

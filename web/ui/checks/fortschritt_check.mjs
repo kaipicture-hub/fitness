@@ -6,6 +6,7 @@ import { createRequire } from "node:module";
 import { readFileSync, mkdirSync, existsSync, statSync, writeFileSync } from "node:fs";
 import { extname, join, normalize } from "node:path";
 import { deflateSync } from "node:zlib";
+import { grenze } from "./zeit.mjs";
 const req = createRequire(import.meta.url);
 let pw; try { pw = req("playwright"); } catch { pw = createRequire("/opt/npm-tools/")("playwright"); }
 const [dist, shots, ausgabe] = process.argv.slice(2);
@@ -361,11 +362,11 @@ async function main() {
   info(`Long Tasks (>50 ms) im gesamten Lauf: ${lang.length}${lang.length ? ` (${lang.join(", ")} ms)` : ""}; Linienpunkte im Diagramm „Alles“: ${punkte}; DOM-Knoten Kraft-Detail: ${dom1}`);
   const speicher = await l.evaluate(() => performance.memory ? Math.round(performance.memory.usedJSHeapSize / 1048576) : null);
   info(`JS-Heap nach dem Lauf: ${speicher ?? "k. A."} MB`);
-  ok("Leistung 10 Jahre: Erstaufbau ≤ 1500 ms (Software-Rendering)", m.erst <= 1500, `${m.erst} ms`);
-  ok("Leistung 10 Jahre: Bereichswechsel/Detail jeweils ≤ 600 ms", [m.kraft, m.detail, m.alles, m.koerper, m.kal, m.uebers].every((x) => x <= 600), JSON.stringify(m));
-  ok("Leistung 10 Jahre: Monat/Woche je Klick ≤ 150 ms", m.monat / 12 <= 150 && m.woche / 10 <= 150, `${(m.monat / 12).toFixed(0)} / ${(m.woche / 10).toFixed(0)} ms`);
+  ok("Leistung 10 Jahre: Erstaufbau ≤ 1500 ms (Software-Rendering)", m.erst <= grenze(1500), `${m.erst} ms`);
+  ok("Leistung 10 Jahre: Bereichswechsel/Detail jeweils ≤ 600 ms", [m.kraft, m.detail, m.alles, m.koerper, m.kal, m.uebers].every((x) => x <= grenze(600)), JSON.stringify(m));
+  ok("Leistung 10 Jahre: Monat/Woche je Klick ≤ 150 ms", m.monat / 12 <= grenze(150) && m.woche / 10 <= grenze(150), `${(m.monat / 12).toFixed(0)} / ${(m.woche / 10).toFixed(0)} ms`);
   ok("Leistung 10 Jahre: Diagramm verdichtet (≤ 60 Punkte, DOM klein)", punkte <= 61 && dom1 < 2500, `${punkte} Punkte, ${dom1} Knoten`);
-  ok("Leistung 10 Jahre: Scrollen flüssig (Median ≤ 20 ms)", frames.median <= 20, `Median ${frames.median.toFixed(1)}`);
+  ok("Leistung 10 Jahre: Scrollen flüssig (Median ≤ 20 ms)", frames.median <= grenze(20), `Median ${frames.median.toFixed(1)}`);
   ok("Leistung 10 Jahre: keine Konsolenfehler", l.fehler.length === 0, l.fehler.slice(0, 3).join("|"));
   await l.ctx.close();
 }

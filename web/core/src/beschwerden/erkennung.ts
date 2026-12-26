@@ -1,21 +1,17 @@
 // Freitext-Erkennung: Port von erkenne() (tools/conditions_engine.py). Die Reihenfolge der Treffer (Score absteigend, bei
 // Gleichstand Fundreihenfolge) und alle Zwischenschritte sind Teil des Vertrags (Golden: erkennung.json).
 import type { BeschwerdenDb } from "./db.ts";
-import { dl, drittelFehlt, innerhalb1, norm, normKeep } from "./norm.ts";
-import type { ErkennungsErgebnis, Lexikon, RueckfrageRegion, SeiteWert, Sicherheit, Treffer, TrefferQuelle } from "./typen.ts";
+import { norm, normKeep } from "./norm.ts";
+import { type Fund, MAX_FUZZY_TOKEN, sucher } from "./treffer.ts";
+import type { ErkennungsErgebnis, RueckfrageRegion, SeiteWert, Sicherheit, Treffer, TrefferQuelle } from "./typen.ts";
 
-const SUFFIX_OK = new Set([
-  "schmerz", "schmerzen", "gelenk", "gelenks", "probleme", "problem", "verletzung", "beschwerden", "arthrose",
-  "op", "bruch", "riss", "prothese", "tep", "schaden", "weh", "ziehen", "stechen", "entzuendung", "instabil",
-]);
+const SEITIG = { links: /^linksseitig\w*$/, rechts: /^rechtsseitig\w*$/ };
 const FUELLER = new Set(["ist", "sind", "war", "waren", "wieder", "alles", "komplett", "voellig", "ganz", "total", "sehr"]);
+
+export { MAX_FUZZY_TOKEN };
 
 /** A4.1: Eingabe wird auf diese Zeichenzahl (Unicode-Codepoints, wie Python) abgeschnitten. */
 export const MAX_EINGABE = 200;
-/** A4.1: Tippfehler-Suche nur für Wörter bis zu dieser Länge. */
-export const MAX_FUZZY_TOKEN = 40;
-
-type Fund = readonly [start: number, ende: number, fuzzy: boolean];
 interface Hit {
   score: number;
   cid: string;
@@ -23,67 +19,6 @@ interface Hit {
   e: number;
   q: TrefferQuelle;
   sicher: Sicherheit;
-}
-
-function fehler(n: number): number {
-  return n >= 9 ? 2 : n >= 5 ? 1 : 0;
-}
-
-function termTreffer(tokens: string[], term: string, fuzzy: boolean, lex: Lexikon): Fund[] {
-  const tt = term === "" ? [] : term.split(" ");
-  const n = tt.length;
-  const out: Fund[] = [];
-  const fz = lex.fuzzy;
-  if (n === 1) {
-    const t = tt[0]!;
-    const ausn = fz.kompositum_ausnahmen ?? [];
-    const rel = ausn.filter((x) => x.includes(t)); // nur Ausnahmen, die den Begriff enthalten
-    const fzAusn = fz.ausnahmen ?? [];
-    for (let i = 0; i < tokens.length; i++) {
-      const tok = tokens[i]!;
-      if (tok !== t && rel.some((x) => tok.includes(x))) continue; // z. B. "bankdruecken" enthält nicht "ruecken"
-      if (tok === t) {
-        out.push([i, i + 1, false]);
-      } else if (t.length >= fz.kompositum_min_laenge + 2 && tok.includes(t) && t.length >= 6 && !rel.some((x) => tok.includes(x))) {
-        out.push([i, i + 1, false]); // Kompositum: Teilstring
-      } else if (t.length >= 4 && tok.endsWith(t) && tok.length > t.length && !rel.some((x) => tok.endsWith(x))) {
-        out.push([i, i + 1, false]); // Grundwort hinten (kreuzbandriss, knoechelbruch)
-      } else if (t.length >= 4 && tok.startsWith(t) && SUFFIX_OK.has(tok.slice(t.length))) {
-        out.push([i, i + 1, false]); // knieschmerzen, kniegelenk
-      } else if (fuzzy && t.length >= fz.min_laenge_1_fehler && tok.length >= 4 && tok.length <= MAX_FUZZY_TOKEN && !fzAusn.includes(t)) {
-        const k = fehler(t.length);
-        if (dl(tok, t, k) <= k) {
-          out.push([i, i + 1, true]);
-        } else if (tok.length > t.length + 2 && t.length >= 6) {
-          // Tippfehler im Kompositum: Teilstring-Fenster gleicher Länge ± 1
-          let gefunden = false;
-          for (const L of drittelFehlt(tok, t) ? [] : [t.length - 1, t.length, t.length + 1]) {
-            for (let s = 0; s <= tok.length - L; s++) {
-              if (innerhalb1(tok.slice(s, s + L), t)) {
-                out.push([i, i + 1, true]);
-                gefunden = true;
-                break;
-              }
-            }
-            if (gefunden) break;
-          }
-        }
-      }
-    }
-  } else {
-    const b = term;
-    const k = fehler(b.length);
-    for (let i = 0; i <= tokens.length - n; i++) {
-      const win = tokens.slice(i, i + n);
-      if (win.length === tt.length && win.every((w, j) => w === tt[j])) {
-        out.push([i, i + n, false]);
-      } else if (fuzzy) {
-        const a = win.join(" ");
-        if (k && dl(a, b, k) <= k) out.push([i, i + n, true]);
-      }
-    }
-  }
-  return out;
 }
 
 /** Zerlegt den Text an Trennern (Komma, „und“, …) in normalisierte Abschnitte. */
@@ -134,6 +69,9 @@ export function erkenne(text: string, db: BeschwerdenDb, fuzzy = true): Erkennun
   let letzteTreffer: string | null = null;
   const alleAbschnitte = abschn.join(" ");
 
+  const suche = sucher(db);
+  const LEER: Fund[] = [];
+
   for (const sec of abschn) {
     const tokens = sec.split(" ");
     const hits: Hit[] = [];
@@ -149,11 +87,14 @@ export function erkenne(text: string, db: BeschwerdenDb, fuzzy = true): Erkennun
     };
 
     // Begriffe sammeln (exakt zuerst, dann Tippfehler für nicht abgedeckte Stellen)
+    const gefunden = suche(tokens);
     for (const fz of [false, true]) {
       if (fz && !fuzzy) break;
+      const funde = fz ? gefunden.alle : gefunden.exakt;
+      if (funde.size === 0) continue; // nichts gefunden: auch Kombinationen bleiben leer
       for (const [rid, begriffe] of db.regBegriffe) {
         for (const b of begriffe) {
-          for (const f of termTreffer(tokens, b, fz, lex)) {
+          for (const f of funde.get(b) ?? LEER) {
             if (f[2] && (regHits.get(rid) ?? []).some((h) => h[0] <= f[0] && f[0] < h[1])) continue;
             eintragen(regHits, rid, f);
           }
@@ -161,7 +102,7 @@ export function erkenne(text: string, db: BeschwerdenDb, fuzzy = true): Erkennun
       }
       for (const [aid, begriffe] of db.artBegriffe) {
         for (const b of begriffe) {
-          for (const f of termTreffer(tokens, b, fz, lex)) {
+          for (const f of funde.get(b) ?? LEER) {
             if (f[2] && (artHits.get(aid) ?? []).some((h) => h[0] <= f[0] && f[0] < h[1])) continue;
             eintragen(artHits, aid, f);
           }
@@ -170,7 +111,7 @@ export function erkenne(text: string, db: BeschwerdenDb, fuzzy = true): Erkennun
       for (const ix of db.idx) {
         const cid = ix.c.id;
         for (const p of ix.phrasen) {
-          for (const [s, e, f] of termTreffer(tokens, p, fz, lex)) {
+          for (const [s, e, f] of funde.get(p) ?? LEER) {
             if (f && hits.some((h) => h.q === "phrase" && h.cid === cid && h.s <= s && s < h.e)) continue;
             if (!f || !hits.some((h) => h.q === "phrase" && h.s < e && s < h.e)) {
               const sc = 10 + 2 * (p === "" ? 0 : p.split(" ").length) - (f ? 2 : 0);
@@ -178,6 +119,7 @@ export function erkenne(text: string, db: BeschwerdenDb, fuzzy = true): Erkennun
             }
           }
         }
+        if (regHits.size === 0 || artHits.size === 0) continue;
         for (const k of ix.kombinationen) {
           const R = regHits.get(k.region) ?? [];
           const A = artHits.get(k.art) ?? [];
@@ -272,7 +214,7 @@ export function erkenne(text: string, db: BeschwerdenDb, fuzzy = true): Erkennun
     // Abschnitt nur aus Seitenwörtern ("... rechts und links") ergänzt den letzten Treffer davor.
     const seitenPos = new Map<string, number[]>();
     for (const [sd, wset] of db.seitenWoerter) {
-      const seitig = sd === "links" || sd === "rechts" ? new RegExp("^" + sd + "seitig\\w*$") : null;
+      const seitig = sd === "links" || sd === "rechts" ? SEITIG[sd] : null;
       const ps: number[] = [];
       tokens.forEach((t, i) => {
         if (wset.has(t) || (seitig && seitig.test(t))) ps.push(i);

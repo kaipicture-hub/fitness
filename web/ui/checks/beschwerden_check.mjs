@@ -6,6 +6,7 @@ import { createRequire } from "node:module";
 import { readFileSync, mkdirSync, existsSync, statSync, writeFileSync } from "node:fs";
 import { extname, join, normalize } from "node:path";
 import { pathToFileURL } from "node:url";
+import { grenze } from "./zeit.mjs";
 const req = createRequire(import.meta.url);
 let pw; try { pw = req("playwright"); } catch { pw = createRequire("/opt/npm-tools/")("playwright"); }
 const [dist, shots, ausgabe] = process.argv.slice(2);
@@ -159,7 +160,7 @@ async function erfassen() {
   await klick(p, "Zurück");
   const t1 = Date.now();
   await FREI(p, "Trümmerbruch Sprungelenk links".repeat(6).slice(0, 200));
-  ok("200 Zeichen Eingabe antworten schnell (UI-Pfad)", Date.now() - t1 < 1500, `${Date.now() - t1} ms inkl. Rendern`);
+  ok("200 Zeichen Eingabe antworten schnell (UI-Pfad)", Date.now() - t1 < grenze(1500), `${Date.now() - t1} ms inkl. Rendern`);
   await klick(p, "Zurück");
   // 4 Zeh komisch → Körperkarte
   await FREI(p, "Zeh komisch");

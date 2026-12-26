@@ -96,6 +96,12 @@ if (imVitest) {
   expect = (w) => ({ ...bauen(w, false), not: bauen(w, true) });
 }
 
+/**
+ * Faktor für reine Leistungs-Grenzen (Env `ZEIT_FAKTOR`, Standard 1; CI setzt 2, weil die Runner langsamer sind).
+ * Nur für Zeit-Asserts verwenden, nie für Verhaltens-Prüfungen.
+ */
+export const zeitFaktor = Math.max(1, Number(env?.["ZEIT_FAKTOR"]) || 1);
+
 /** Deterministischer Zufall (mulberry32) für Eigenschaftstests. */
 export function zufall(seed: number): () => number {
   let s = seed >>> 0;

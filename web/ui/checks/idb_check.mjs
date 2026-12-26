@@ -4,6 +4,7 @@ import { createServer } from "node:http";
 import { createRequire } from "node:module";
 import { readFileSync, mkdirSync, existsSync, statSync, writeFileSync } from "node:fs";
 import { extname, join, normalize } from "node:path";
+import { grenze } from "./zeit.mjs";
 const req = createRequire(import.meta.url);
 let pw; try { pw = req("playwright"); } catch { pw = createRequire("/opt/npm-tools/")("playwright"); }
 const [dist, shots, ausgabe] = process.argv.slice(2);
@@ -161,9 +162,9 @@ for (const stoer of ["voll", "abbruch"]) {
   });
   ok("10 Jahre: 31 200 Sätze gespeichert (520 Transaktionen)", (await idbZahl(p, "rows")) > 34000 && (await banner(p)) === "ok", `${schreiben} ms`);
   const laden = await neuLaden(p);
-  ok("10 Jahre: nach Neuladen vollständig, Start < 6 s", (await zahl(p)) === 31200 && laden < 6000, `Start ${laden} ms`);
+  ok("10 Jahre: nach Neuladen vollständig, Start < 6 s", (await zahl(p)) === 31200 && laden < grenze(6000), `Start ${laden} ms`);
   const einzeln = await p.evaluate(async () => { const s = window.__fit.store; const id = s.alle("saetze")[0].id; await s.flush(); const ms = []; for (let i = 0; i < 5; i++) { const t0 = performance.now(); s.aendere("saetze", id, { wdh: 9 + i }); const sync = performance.now() - t0; await s.flush(); ms.push([Math.round(sync), Math.round(performance.now() - t0)]); } return ms; });
-  ok("10 Jahre: ein Satz ändern blockiert < 100 ms und ist < 500 ms gespeichert (ab dem ersten)", einzeln.every((m) => m[0] < 100 && m[1] < 500), `[blockiert, gespeichert] ms: ${JSON.stringify(einzeln)}`);
+  ok("10 Jahre: ein Satz ändern blockiert < 100 ms und ist < 500 ms gespeichert (ab dem ersten)", einzeln.every((m) => m[0] < grenze(100) && m[1] < grenze(500)), `[blockiert, gespeichert] ms: ${JSON.stringify(einzeln)}`);
   const est = await p.evaluate(async () => Math.round((await navigator.storage.estimate()).usage / 1048576));
   ok("10 Jahre: Belegung laut Browser", est > 0, `${est} MB`);
   await p.goto(`${BASE}#/einstellungen`); await p.waitForSelector('[data-info="speicherplatz"]:not([hidden])');

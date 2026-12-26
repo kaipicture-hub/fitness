@@ -5,6 +5,7 @@ import { createServer } from "node:http";
 import { createRequire } from "node:module";
 import { readFileSync, mkdirSync, existsSync, statSync, writeFileSync } from "node:fs";
 import { extname, join, normalize } from "node:path";
+import { grenze } from "./zeit.mjs";
 const req = createRequire(import.meta.url);
 let pw; try { pw = req("playwright"); } catch { pw = createRequire("/opt/npm-tools/")("playwright"); }
 const [dist, shots, ausgabe] = process.argv.slice(2);
@@ -56,13 +57,13 @@ async function listeUndSuche() {
     ft.sort((a, b) => a - b);
     return { ms: performance.now() - t0, med: ft[45], p95: ft[Math.floor(ft.length * .95)], max: ft[ft.length - 1], maxZeilen, letzte: document.querySelector(".liste-zeile:last-child")?.getAttribute("aria-posinset"), setsize: document.querySelector(".liste-zeile")?.getAttribute("aria-setsize") };
   });
-  ok("Leistung Liste 702: Sprünge durch die ganze Liste (680 px je Bild, alle Zeilen neu) Stresstest (laufzeitabhängig, nur grobe Grenze), Median ≤ 60 ms, p95 ≤ 150 ms", perf.med <= 60 && perf.p95 <= 150, `Median ${perf.med.toFixed(1)} ms, p95 ${perf.p95.toFixed(1)} ms, max ${perf.max.toFixed(1)} ms, ≤ ${perf.maxZeilen} Zeilen im DOM`);
+  ok("Leistung Liste 702: Sprünge durch die ganze Liste (680 px je Bild, alle Zeilen neu) Stresstest (laufzeitabhängig, nur grobe Grenze), Median ≤ 60 ms, p95 ≤ 150 ms", perf.med <= grenze(60) && perf.p95 <= grenze(150), `Median ${perf.med.toFixed(1)} ms, p95 ${perf.p95.toFixed(1)} ms, max ${perf.max.toFixed(1)} ms, ≤ ${perf.maxZeilen} Zeilen im DOM`);
   const wisch = await p.evaluate(async () => {
     const l = document.querySelector(".liste"); l.scrollTop = 0; await new Promise((r) => requestAnimationFrame(r)); const ft = []; let last = performance.now();
     for (let i = 0; i < 120; i++) { l.scrollTop += 100; await new Promise((r) => requestAnimationFrame(r)); const n = performance.now(); ft.push(n - last); last = n; }
     ft.sort((a, b) => a - b); return { med: ft[60], p95: ft[Math.floor(ft.length * .95)], max: ft[ft.length - 1] };
   });
-  ok("Leistung Liste 702: Wischen (100 px je Bild, ~6000 px/s) Median ≤ 20 ms, p95 ≤ 40 ms", wisch.med <= 20 && wisch.p95 <= 40, `Median ${wisch.med.toFixed(1)} ms, p95 ${wisch.p95.toFixed(1)} ms, max ${wisch.max.toFixed(1)} ms`);
+  ok("Leistung Liste 702: Wischen (100 px je Bild, ~6000 px/s) Median ≤ 20 ms, p95 ≤ 40 ms", wisch.med <= grenze(20) && wisch.p95 <= grenze(40), `Median ${wisch.med.toFixed(1)} ms, p95 ${wisch.p95.toFixed(1)} ms, max ${wisch.max.toFixed(1)} ms`);
   ok("Liste 702: Ende erreichbar, aria-setsize 702", +perf.setsize === 702 && perf.letzte !== null && +perf.letzte >= 695, `letzte Position ${perf.letzte}`);
   // Suche mit Tippfehler
   await p.evaluate(() => { document.querySelector(".liste").scrollTop = 0; });

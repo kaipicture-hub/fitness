@@ -4,6 +4,7 @@ import { createServer } from "node:http";
 import { createRequire } from "node:module";
 import { readFileSync, mkdirSync, existsSync, statSync, writeFileSync } from "node:fs";
 import { extname, join, normalize } from "node:path";
+import { grenze } from "./zeit.mjs";
 const req = createRequire(import.meta.url);
 let pw; try { pw = req("playwright"); } catch { pw = createRequire("/opt/npm-tools/")("playwright"); }
 const [dist, shots, ausgabe] = process.argv.slice(2);
@@ -120,12 +121,12 @@ async function main() {
     await AB(p, "#/profil", ".seite"); await AB(p, "#/heute", '[data-aktion="training-starten"]');
     await p.waitForTimeout(1500); // Leerlauf-Vorwärmen
     const start = await p.evaluate(() => new Promise((res) => { const t0 = performance.now(); document.querySelector('[data-aktion="training-starten"]').click(); const mo = new MutationObserver(() => { if (document.querySelector(".seite-training[data-bereit]")) { mo.disconnect(); res(Math.round(performance.now() - t0)); } }); mo.observe(document.body, { subtree: true, childList: true, attributes: true }); }));
-    ok("Leistung: „Training starten“ mit 10 Jahren Daten < 300 ms", start < 300, `${start} ms`);
+    ok("Leistung: „Training starten“ mit 10 Jahren Daten < 300 ms", start < grenze(300), `${start} ms`);
     await shot(p, "01_training_10jahre");
     const ms = [];
     for (let i = 0; i < 3; i++) { const m = await p.evaluate(() => { const b = document.querySelector('[data-aktion="satz-fertig"]'); const t0 = performance.now(); b.click(); return Math.round(performance.now() - t0); }); ms.push(m); await p.waitForTimeout(150); }
-    ok("Leistung: „Satz fertig“ mit 10 Jahren Daten < 300 ms (jeder von 3)", Math.max(...ms) < 300, `${ms.join(" / ")} ms`);
-    ok("Leistung: „Satz fertig“ im Mittel < 100 ms", ms.reduce((a, b) => a + b) / ms.length < 100, `${ms.join(" / ")} ms`);
+    ok("Leistung: „Satz fertig“ mit 10 Jahren Daten < 300 ms (jeder von 3)", Math.max(...ms) < grenze(300), `${ms.join(" / ")} ms`);
+    ok("Leistung: „Satz fertig“ im Mittel < 100 ms", ms.reduce((a, b) => a + b) / ms.length < grenze(100), `${ms.join(" / ")} ms`);
     const vor = await p.evaluate(() => [...document.querySelectorAll('[data-feld="vorher"]')].map((e) => e.textContent).join("|"));
     ok("Vorwerte aus der Historie vorhanden („Vorher“ nicht leer)", /\d/.test(vor), vor);
     ok("Leistung: Schreiblast je Commit klein (nur geänderte Zeilen)", await p.evaluate(() => window.__schreib.bytes / Math.max(1, window.__schreib.n) < 5000), JSON.stringify(await p.evaluate(() => window.__schreib)));
