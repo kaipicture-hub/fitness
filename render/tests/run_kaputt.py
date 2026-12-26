@@ -285,6 +285,9 @@ def p11_bank_unter_bauch(d):     # P11 liegestuetz-erhoeht: Bank 16 cm fusswaert
             p["x"] = [p["x"][0] - 16, p["x"][1] - 16]
     return d
 
+def p13_zarge_versetzt(d):   # P13 wand_tuerrahmen: Zarge 10 cm zur Seite -> Zughand greift ins Leere (A1)
+    return _prop(d, "wand_tuerrahmen", zb=55)
+
 def p10_trx_anker_versetzt(d):   # P10 trx: Anker 110 cm versetzt -> Gurtlaenge aendert sich im Zug (A1, trx)
     for p in d["props"]:
         if p["type"] == "trx":
@@ -359,6 +362,21 @@ def p7_wand_verschoben(d):         # P7 wand_tuerrahmen: Wand 30 cm weiter weg -
     return d
 
 
+def p12_stuhl_zurueck(d):     # P12 sitz-steh: Stuhl 30 cm zu weit hinten -> Gesaess setzt ins Leere (A1)
+    for p in d["props"]:
+        if p["type"] == "box":
+            p["at"][0] -= 30
+    return d
+
+
+def p14_deadbug_hohlkreuz(d):   # P14 dead-bug: Basis streckt mit Hohlkreuz (Becken kippt, LWS hebt ab) -> Kernnorm LWS am Boden
+    kf = d["keyframes"][1]
+    kf["pose"].update(trunk=-86, spine=-16)
+    kf["fix"] = [f for f in kf["fix"] if f["point"] != "shoulder_blade"]
+    kf["free"] = ["root", "spine", "neck"]
+    return d
+
+
 FAELLE = [
     ("1_variante_ohne_wirkung", "kh-bankdruecken", k1, ["Normwert verfehlt: T-Form"]),
     ("2_rest_im_gelenk", "latzug-breit", k2, ["am Anschlag", "Fixpunkt-Rest"]),
@@ -409,6 +427,9 @@ FAELLE = [
     ("P9_tisch_zu_hoch", "tisch-rudern", p9_tisch_zu_hoch, ["liegt nicht auf Boden/Requisit"]),
     ("P9_tisch_kante_ueber_brust", "tisch-rudern", p9_tisch_ueber_brust, ["(S7)"]),
     ("P11_lst_erhoeht_bank_unter_bauch", "liegestuetz-erhoeht", p11_bank_unter_bauch, ["(S7)"]),
+    ("P13_tuerrahmen_zarge_versetzt", "tuerrahmen-rudern", p13_zarge_versetzt, ["liegt nicht auf Boden/Requisit"]),
+    ("P12_sitz_steh_stuhl_zurueck", "sitz-steh", p12_stuhl_zurueck, ["liegt nicht auf Boden/Requisit"]),
+    ("P14_dead_bug_hohlkreuz_in_basis", "dead-bug", p14_deadbug_hohlkreuz, ["LWS bleibt am Boden"]),
     ("P10_trx_anker_versetzt", "trx-rudern", p10_trx_anker_versetzt, ["trx: Laenge"]),
     # Opus-Gate 6 (26.12.2026): Fehlerspur huefte-haengt zeigte zusaetzlich Arme vorn / Brust weg von den Griffen (Stand vor der Nachbesserung)
     ("S10_rudern_hh_arme_vorn_tisch", galt("S10_rudern_hh_arme_vorn_tisch"), None, ["Ellbogen nicht vor der Rumpflinie"]),
