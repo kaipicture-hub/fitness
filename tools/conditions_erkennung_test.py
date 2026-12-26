@@ -305,6 +305,12 @@ t("Schwangerschaft", ["schwangerschaft"], ALLE_NEU)
 t("Sehnenscheidenentzündung", ["handgelenk"], ALLE_NEU)
 t("Diabetes und Bluthochdruck", ["diabetes", "bluthochdruck"], ["rheuma", "migraene"])
 t("Epilepsie, Migräne und Skoliose", ["epilepsie", "migraene", "skoliose"], ["diabetes", "rheuma"])
+# --- Opus-Gesamtabnahme WP16 (27.12.2026): Alltagswörter dürfen keine Region per Tippfehler treffen -------------------
+t("Knie tut beim Gehen weh", ["knie-sonstiges"], ["fuss-sonstiges"])              # gehen ≠ Zehen
+t("Rücken beim Gehen", ["rueckenschmerzen-unspezifisch"], ["fuss-sonstiges"])
+t("Knie tut schon lange weh", ["knie-sonstiges"], ["asthma"])                      # lange ≠ Lunge
+t("Knacken im Knie", ["knie-sonstiges"], ["bandscheibenvorfall-hws"])               # Knacken ≠ Nacken
+t("Schmerzen beim Sehen", [], ["fuss-sonstiges"])                                  # sehen ≠ Zehen
 
 B = [
     ("Sprunggelenk rechts: Einbeinstand rechts gesperrt, links frei", [("sprunggelenk-fraktur", {"zeit": "ueber-1j", "belastung": "voll", "beugung": "etwas", "zehenstand": "beidbeinig", "stabil": "wackelig", "schmerz": "nein"}, "rechts")],

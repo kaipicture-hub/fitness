@@ -169,7 +169,7 @@ async function main() {
     await zustand("abgelehnt", "verbunden", true);
     await q.waitForFunction(() => document.querySelector('[data-info="sync-abgelehnt"]'), null, { timeout: 8000 });
     const t = await T(q);
-    ok("Abgelehnte Änderung: Banner „Nicht synchronisiert“ + Erklärung + Eintrag", /Nicht synchronisiert/.test(t) && /nicht angenommen/.test(t) && /Meist liegt ein Wert/.test(t) && /settings/.test(t), "");
+    ok("Abgelehnte Änderung: Banner „Nicht synchronisiert“ + Erklärung + Eintrag", /Nicht synchronisiert/.test(t) && /nicht angenommen/.test(t) && /Meist liegt ein Wert/.test(t) && /Einstellungen: /.test(t), "");
     await shot(q, "09_sync_abgelehnt", true);
     await q.locator('[data-bereich="einst-sync"] .btn:has-text("Meldung ausblenden"), [data-bereich="einst-sync"] button:has-text("Meldung ausblenden")').first().click();
     await q.waitForFunction(() => !document.querySelector('[data-info="sync-abgelehnt"]'), null, { timeout: 5000 });
@@ -207,7 +207,7 @@ async function main() {
     await q.waitForSelector("dialog[open] [data-info='import-zaehler']");
     const vz = await q.locator("dialog[open] [data-info='import-zaehler']").innerText();
     ok("Import-Vorschau: neu/abweichend/unverändert, noch nichts geändert", /\d+ neu/.test(vz) && (await q.evaluate(() => window.__fit.store.alle("koerperwerte").length)) === vorher, vz.replace(/\n/g, " | "));
-    ok("Import-Vorschau nennt Tabellen mit Änderung", /koerperwerte: 2 neu/.test(await q.locator("dialog[open] [data-info='import-tabellen']").innerText()));
+    ok("Import-Vorschau nennt Tabellen mit Änderung (lesbarer Name)", /Körperwerte: 2 neu/.test(await q.locator("dialog[open] [data-info='import-tabellen']").innerText()));
     await shot(q, "10_import_vorschau");
     await q.locator('dialog[open] [data-aktion="import-abbrechen"]').click();
     await q.waitForTimeout(300);

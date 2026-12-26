@@ -9,6 +9,8 @@ export interface StepperOptionen {
   label: string;
   wert: number;
   einheit: string;
+  /** Einheit in der Einzahl (Wert/Schritt genau 1), z. B. „Einheit“ statt „Einheiten“; ohne Angabe immer `einheit`. */
+  einheitEinzahl?: string;
   schritt?: number;
   min?: number;
   max?: number;
@@ -30,19 +32,22 @@ export function stepper(o: StepperOptionen): StepperElement {
   const max = o.max ?? 9999;
   const dez = o.dezimalen ?? 1;
   let wert = o.wert;
+  const eh = (n: number): string => (n === 1 && o.einheitEinzahl ? o.einheitEinzahl : o.einheit);
 
   const wurzel = h("div", { class: "stepper", role: "group", "aria-label": o.label }) as unknown as StepperElement;
-  const minus = h("button", { type: "button", class: "stepper-knopf", "aria-label": t("stepper.verringern", { label: o.label, schritt: `${formatZahl(schritt, dez)} ${o.einheit}` }) }, icon("minus", 24));
-  const plus = h("button", { type: "button", class: "stepper-knopf", "aria-label": t("stepper.erhoehen", { label: o.label, schritt: `${formatZahl(schritt, dez)} ${o.einheit}` }) }, icon("plus", 24));
+  const minus = h("button", { type: "button", class: "stepper-knopf", "aria-label": t("stepper.verringern", { label: o.label, schritt: `${formatZahl(schritt, dez)} ${eh(schritt)}` }) }, icon("minus", 24));
+  const plus = h("button", { type: "button", class: "stepper-knopf", "aria-label": t("stepper.erhoehen", { label: o.label, schritt: `${formatZahl(schritt, dez)} ${eh(schritt)}` }) }, icon("plus", 24));
   const zahl = h("span", { id: neueId("stp") });
   const wertKnopf = h("button", { type: "button", class: "stepper-wert" }, zahl,
     " ", // Leerzeichen: sichtbarer Text „3 pro Woche“ muss im aria-label vorkommen (axe label-content-name-mismatch)
-    h("span", { class: "stepper-einheit", "aria-hidden": "true" }, o.einheit));
+    h("span", { class: "stepper-einheit", "aria-hidden": "true" }));
+  const einheitEl = wertKnopf.lastElementChild as HTMLElement;
 
   const zeichnen = (): void => {
     const text = formatZahl(wert, dez);
     zahl.textContent = text;
-    wertKnopf.setAttribute("aria-label", t("stepper.aendern", { label: o.label, wert: `${text} ${o.einheit}` }));
+    einheitEl.textContent = eh(wert);
+    wertKnopf.setAttribute("aria-label", t("stepper.aendern", { label: o.label, wert: `${text} ${eh(wert)}` }));
     minus.disabled = wert <= min;
     plus.disabled = wert >= max;
   };
@@ -50,7 +55,7 @@ export function stepper(o: StepperOptionen): StepperElement {
     if (neu === wert) return;
     wert = neu;
     zeichnen();
-    if (ansagen) sage(`${formatZahl(wert, dez)} ${o.einheit}`);
+    if (ansagen) sage(`${formatZahl(wert, dez)} ${eh(wert)}`);
     wurzel.dispatchEvent(new CustomEvent("wert", { detail: wert, bubbles: true }));
     o.onChange?.(wert);
   };

@@ -81,7 +81,7 @@ describe("Golden Beschwerden-Engine (exakt)", () => {
 
   it("Zähler und Gesamtergebnis", () => {
     const soll: Record<string, number> = {
-      norm: 764, norm_keep: 764, dl: 9748, erkennung_freitext: 335, erkennung_testfall: 421, seiten_bewertung: 17, grenzen: 253,
+      norm: 769, norm_keep: 769, dl: 9748, erkennung_freitext: 340, erkennung_testfall: 421, seiten_bewertung: 17, grenzen: 253,
       bewertung_datei: 505, kombination: 16, waechter: 252, seiten_waechter: 48,
     };
     const zeilen = Object.entries(zaehler).map(([k, [n, a]]) => `${k}: ${n} geprüft, ${a} Abweichungen`);

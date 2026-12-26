@@ -13,7 +13,7 @@ android {
         applicationId = "de.kaipicture.fitness"
         minSdk = 29
         targetSdk = 36
-        // Release: versionName = Tag, versionCode = major*10000 + minor*100 + patch (umsetzungsplan §3, release.yml / WP13)
+        // Release: versionName = Tag, versionCode = (major*10000 + minor*100 + patch)*100 + rc (rc-Nummer; ohne -rc 99), siehe release.yml
         versionCode = (System.getenv("FITNESS_VERSION_CODE") ?: "1").toInt()
         versionName = System.getenv("FITNESS_VERSION_NAME") ?: "0.0.0-dev"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

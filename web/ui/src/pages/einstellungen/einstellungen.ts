@@ -52,7 +52,7 @@ function trainingKarte(): HTMLElement {
   return karte("training", t("einst.training.titel"),
     segment<"rir" | "rpe" | "aus">({ label: t("einst.training.anstrengung"), wert: einstellung<"rir" | "rpe" | "aus">("anstrengung"), optionen: [{ wert: "rir", label: t("einst.training.rir") }, { wert: "rpe", label: t("einst.training.rpe") }, { wert: "aus", label: t("einst.training.aus") }], onChange: (w) => setzeEinstellung("anstrengung", w) }),
     h("p", { class: "caption" }, t("einst.training.anstrengungHinweis")),
-    stepper({ label: t("einst.training.wochenziel"), wert: einstellung<number>("wochenziel"), einheit: t("einst.training.proWoche"), schritt: 1, min: 1, max: 7, dezimalen: 0, onChange: (v) => setzeEinstellung("wochenziel", v) }));
+    stepper({ label: t("einst.training.wochenziel"), wert: einstellung<number>("wochenziel"), einheit: t("einst.training.proWoche"), einheitEinzahl: t("einst.training.proWocheEins"), schritt: 1, min: 1, max: 7, dezimalen: 0, onChange: (v) => setzeEinstellung("wochenziel", v) }));
 }
 
 /** Hilfe & Beratung (FACHGRUNDLAGEN §7): immer erreichbar, nicht nur bei gesperrtem Fasten-Gate. */
@@ -155,7 +155,9 @@ function syncKarte(): HTMLElement {
     const k = syncKlient();
     if (!k) {
       koerper.setAttribute("data-sync", "nicht");
-      koerper.replaceChildren(banner({ art: "info", titel: t("einst.sync.nicht"), text: t("einst.sync.nichtText") }));
+      // In der Android-App steht die Anmeldung in der Karte „Verbindung und Gerät“, nicht „in der Android-App“.
+      const text = detectPlatform().huelle ? t("einst.sync.nichtTextApp") : t("einst.sync.nichtText");
+      koerper.replaceChildren(banner({ art: "info", titel: t("einst.sync.nicht"), text }));
       return;
     }
     // Vor dem ersten `await` abonnieren, sonst geht eine Statusänderung während des Ladens verloren.
@@ -174,7 +176,7 @@ function syncKarte(): HTMLElement {
     teile.push(h("p", { class: "caption", "data-info": "sync-ausstehend" }, s.ausstehend > 0 ? t("einst.sync.ausstehend", { n: s.ausstehend }) : t("einst.sync.ausstehendKeine")));
     if (s.abgelehnt > 0) {
       teile.push(banner({ art: "caution", titel: t("einst.sync.abgelehnt"), text: `${t("einst.sync.abgelehntText", { n: s.abgelehnt })} ${t("einst.sync.abgelehntErklaerung")}`, aktionen: [{ label: t("einst.sync.verwerfen"), onClick: () => { void k.verwerfeAbgelehnte().then(zeichne); } }] }));
-      teile.push(h("ul", { class: "einst-liste", "data-info": "sync-abgelehnt" }, ...abgelehnte.map((a) => h("li", { class: "caption" }, t("einst.sync.abgelehntEintrag", { tabelle: a.tbl, grund: (["schema", "ungueltig", "zu_gross", "hlc_zukunft"].includes(a.code) ? t(`einst.sync.code.${a.code}` as TextKey) + " " : "") + a.grund })))));
+      teile.push(h("ul", { class: "einst-liste", "data-info": "sync-abgelehnt" }, ...abgelehnte.map((a) => h("li", { class: "caption" }, t("einst.sync.abgelehntEintrag", { tabelle: tabellenName(a.tbl), grund: (["schema", "ungueltig", "zu_gross", "hlc_zukunft"].includes(a.code) ? t(`einst.sync.code.${a.code}` as TextKey) + " " : "") + a.grund })))));
     }
     const jetzt = button({ label: s.phase === "laeuft" ? t("einst.sync.laeuftKnopf") : t("einst.sync.jetzt"), art: "sekundaer", deaktiviert: s.phase === "laeuft", onClick: () => { void k.sync().then((r) => toast({ text: r.ok ? t("einst.sync.fertig") : t("einst.sync.fertigFehler") })); } });
     jetzt.setAttribute("data-aktion", "sync-jetzt");
@@ -187,16 +189,23 @@ function syncKarte(): HTMLElement {
 }
 
 // ------------------------------------------------------------------ Export / Import
+/** Lesbarer Name einer Tabelle (Import-Vorschau, abgelehnte Sync-Einträge); unbekannte Namen bleiben roh. */
+function tabellenName(tbl: string): string {
+  const schluessel = `einst.tabellen.${tbl}`;
+  const name = t(schluessel as TextKey);
+  return name === schluessel ? tbl : name;
+}
+
 function zeigeVorschau(v: ImportVorschau, ergebnis: HTMLElement): void {
   const inhalt: Node[] = [];
   if (!v.ok) {
-    inhalt.push(banner({ art: "danger", text: t(`einst.daten.fehler.${v.fehler ?? "format"}` as TextKey, { nr: v.zeilenNr ?? 0 }) }));
+    inhalt.push(banner({ art: "danger", titel: t("einst.daten.fehlerTitel"), text: t(`einst.daten.fehler.${v.fehler ?? "format"}` as TextKey, { nr: v.zeilenNr ?? 0 }) }));
   } else {
     const datum = v.erstellt ? new Date(v.erstellt).toLocaleDateString("de-DE") : "?";
     inhalt.push(h("p", {}, t("einst.daten.vorschauKopf", { datum, n: v.gesamt })));
     inhalt.push(h("ul", { class: "einst-liste", "data-info": "import-zaehler" },
       h("li", {}, t("einst.daten.vorschauNeu", { n: v.neu })), h("li", {}, t("einst.daten.vorschauAendert", { n: v.aendert })), h("li", {}, t("einst.daten.vorschauGleich", { n: v.gleich }))));
-    if (v.tabellen.length) inhalt.push(h("ul", { class: "einst-liste caption", "data-info": "import-tabellen" }, ...v.tabellen.map((x) => h("li", {}, `${x.tbl}: ${x.neu} neu, ${x.aendert} abweichend`))));
+    if (v.tabellen.length) inhalt.push(h("ul", { class: "einst-liste caption", "data-info": "import-tabellen" }, ...v.tabellen.map((x) => h("li", { "data-tbl": x.tbl }, t("einst.daten.vorschauTabelle", { name: tabellenName(x.tbl), neu: x.neu, aendert: x.aendert })))));
     else inhalt.push(h("p", {}, t("einst.daten.vorschauLeer")));
     inhalt.push(h("p", { class: "caption" }, t("einst.daten.importHinweis")));
   }
@@ -232,8 +241,14 @@ function datenKarte(): HTMLElement {
   const platz = h("p", { class: "caption", "data-info": "speicherplatz", hidden: true });
   if (!detectPlatform().huelle) void speicherSchaetzung().then((s) => {
     if (!s) return;
-    const mb = (n: number): string => (n / 1048576).toLocaleString("de-DE", { maximumFractionDigits: 1 });
-    platz.textContent = `${t("einst.daten.speicher", { belegt: mb(s.belegt), grenze: mb(s.grenze) })} ${t(s.dauerhaft ? "einst.daten.dauerhaft" : "einst.daten.nichtDauerhaft")}`;
+    // Ab 1 GB in GB (Browser-Grenzen liegen oft bei vielen GB: „10 GB“ statt „10.240,1 MB“)
+    const groesse = (n: number): string => {
+      const mbWert = n / 1048576;
+      return mbWert >= 1024
+        ? `${(mbWert / 1024).toLocaleString("de-DE", { maximumFractionDigits: 1 })} GB`
+        : `${mbWert.toLocaleString("de-DE", { maximumFractionDigits: 1 })} MB`;
+    };
+    platz.textContent = `${t("einst.daten.speicher", { belegt: groesse(s.belegt), grenze: groesse(s.grenze) })} ${t(s.dauerhaft ? "einst.daten.dauerhaft" : "einst.daten.nichtDauerhaft")}`;
     platz.hidden = false;
   });
   return karte("daten", t("einst.daten.titel"), h("p", { class: "caption" }, t("einst.daten.hinweis")),

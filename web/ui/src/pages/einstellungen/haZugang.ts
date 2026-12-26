@@ -5,7 +5,9 @@ import { h } from "../../lib/dom.ts";
 import { t } from "../../lib/texte.ts";
 import { button } from "../../components/button.ts";
 import { toast } from "../../components/toast.ts";
+import { banner } from "../../components/banner.ts";
 import { aktualisiereSync } from "../../lib/huelle.ts";
+import { beiSyncKlient, syncKlient } from "../../lib/sync.ts";
 
 const feld = (id: string, label: string, typ: "text" | "url" | "password"): { zeile: HTMLElement; eingabe: HTMLInputElement } => {
   const eingabe = h("input", { type: typ, class: "feld-text", id, maxlength: 4096, autocomplete: "off", spellcheck: "false", autocapitalize: "off" });
@@ -14,6 +16,32 @@ const feld = (id: string, label: string, typ: "text" | "url" | "password"): { ze
 
 /** Fehlertexte der Hülle sind für die Anzeige gedacht (ohne Geheimnisse). */
 const versuche = (p: () => Promise<unknown>): void => void p().catch((e: unknown) => toast({ text: e instanceof Error ? e.message : t("einst.ha.fehler") }));
+
+/**
+ * „Neue Version verfügbar“ (umsetzungsplan, Updates Punkt 3): Ist das Add-on neuer als die App, Hinweis mit Weg zur Release-Seite.
+ * Leise: ohne Sync-Client, offline oder bei Fehlern erscheint nichts.
+ */
+async function updateHinweis(hu: Huelle, ziel: HTMLElement): Promise<void> {
+  const k = syncKlient();
+  if (!k) {
+    // Die Hülle bindet den Sync-Client erst nach dem Start an (aktualisiereSync): dann einmal nachholen.
+    const weg = beiSyncKlient(() => {
+      weg();
+      if (ziel.isConnected && syncKlient()) void updateHinweis(hu, ziel).catch(() => undefined);
+    });
+    return;
+  }
+  const r = await k.info();
+  if (!r.ok || typeof r.info.server_version !== "string") return;
+  const v = await hu.updateVergleiche(r.info.server_version);
+  if (!v.neuer || !ziel.isConnected) return;
+  ziel.replaceChildren(banner({
+    art: "info",
+    titel: t("einst.ha.updateTitel"),
+    text: t("einst.ha.updateText", { addon: r.info.server_version, app: v.appVersion }),
+    aktionen: [{ label: t("einst.ha.updateLaden"), onClick: () => versuche(() => hu.oeffneExtern(v.releasesUrl)) }],
+  }));
+}
 
 export function huellenKarte(karte: (id: string, titel: string, ...kinder: (Node | null)[]) => HTMLElement): HTMLElement | null {
   const huelle = detectPlatform().huelle;
@@ -26,6 +54,11 @@ export function huellenKarte(karte: (id: string, titel: string, ...kinder: (Node
     const teile: Node[] = [];
     const neu = (): void => versuche(async () => { await aktualisiereSync(hu); await zeichne(hu); });
 
+    const update = h("div", { class: "einst-ha-update" });
+    if (s.modus === "direkt" ? s.direkt : s.angemeldet && s.slug !== null) {
+      teile.push(update);
+      void updateHinweis(hu, update).catch(() => undefined);
+    }
     if (s.angemeldet) {
       teile.push(h("p", {}, t("einst.ha.angemeldet", { url: s.haUrl ?? "" })));
       if (s.slug === null) {

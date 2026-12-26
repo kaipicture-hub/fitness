@@ -31,5 +31,6 @@
 /* Android-Hülle: Zugang zu Home Assistant (haZugang.ts) */
 .einst-ha { display: grid; gap: 12px; justify-items: start; }
 .einst-ha > div, .einst-ha > details { display: grid; gap: 8px; justify-self: stretch; }
+.einst-ha-update:empty { display: none; }
 .einst-ha summary { min-height: 44px; display: list-item; align-content: center; }
 .einst-ha .feld-text { width: 100%; }

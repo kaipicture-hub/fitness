@@ -42,7 +42,7 @@ Hinweis: Diese Anmeldung ist noch nicht auf echten Geräten getestet.
 - **„Nur HTTPS ist erlaubt“:** Verwende die https-Adresse.
 - **Seite „Zurück zur Fitness-App“ statt App:** Tippe auf den Knopf. Prüfe „Standardmäßig öffnen“ unter Android-Einstellungen → Apps → Fitness.
 - **App-Link nicht aktiv:** Der Betreiber muss prüfen, ob unter `https://<konto>.github.io/.well-known/assetlinks.json` der richtige Fingerabdruck steht. Android prüft das bei Installation und Updates.
-- **„Home Assistant nicht erreichbar oder Anmeldung abgelehnt“:** Öffne deine Adresse im Handy-Browser. Lädt sie nicht oder erscheint eine Zertifikatswarnung, behebe das zuerst.
+- **„Home Assistant nicht erreichbar oder Anmeldung abgelehnt“:** Öffne deine Adresse im Handy-Browser. Lädt sie nicht oder erscheint eine Zertifikatswarnung, behebe das zuerst. Die App nimmt nur Zertifikate an, denen Android von sich aus vertraut (z. B. Let's Encrypt). Ein selbst signiertes Zertifikat oder eine eigene Zertifizierungsstelle funktioniert nicht.
 - **„Kein Anmeldeversuch offen“:** Starte die Anmeldung in der App neu.
 - **„Kein Fitness-Add-on gefunden“:** Ist das Add-on installiert und gestartet? Bist du Administrator?
 - Als Ausweg: Melde dich mit einem Langzeit-Zugriffstoken an (siehe [Installation](installation.md#alternative-langzeit-zugriffstoken)).
@@ -71,7 +71,7 @@ Hinweis: Diese Anmeldung ist noch nicht auf echten Geräten getestet.
 3. Ein Release ohne Unterschrift bleibt ein Entwurf. Obtainium sieht ihn nicht.
 4. Meldet Android einen Konflikt bei der Installation, passt die Unterschrift nicht. Exportiere zuerst deine Daten und frage den Betreiber.
 
-Die App selbst meldet derzeit **keine** neuen Versionen.
+Ist das Add-on neuer als die App, zeigt die App unter Einstellungen → „Verbindung und Gerät“ den Hinweis „Neue Version verfügbar“ mit einem Knopf zur Download-Seite. Eine neuere App-Version ohne neueres Add-on meldet nur Obtainium.
 
 ## Backup wiederherstellen
 

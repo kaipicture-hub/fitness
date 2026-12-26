@@ -130,6 +130,8 @@ Du findest alles unter: Profil-Knopf oben rechts → „Einstellungen öffnen“
 
 Das Token ist so mächtig wie dein Passwort. Schick es niemandem und lösche es in HA, wenn du es nicht mehr brauchst.
 
+„Abmelden“ in der App löscht das Token nur auf dem Handy. In Home Assistant bleibt es gültig, bis du es im Profil unter „Sicherheit“ löschst.
+
 ### Weitere Knöpfe in diesem Bereich
 
 - „App-Sperre einschalten“: Die App fragt beim Öffnen nach Fingerabdruck oder Bildschirmsperre.

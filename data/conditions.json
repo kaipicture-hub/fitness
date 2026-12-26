@@ -627,7 +627,9 @@
     "kruecken",
     "senkung",
     "prolaps",
-    "fibro"
+    "fibro",
+    "zehen",
+    "lunge"
    ],
    "kompositum_ausnahmen": [
     "druecken",
@@ -636,7 +638,8 @@
     "ausdruecken",
     "herzkrankh",
     "weichteilrheuma",
-    "praediabetes"
+    "praediabetes",
+    "knacken"
    ]
   }
  },

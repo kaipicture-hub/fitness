@@ -239,7 +239,7 @@ async function main() {
     ok("Heute: Fasten-Karte zeigt „Heute: Fasttag/Esstag“ mit Mengenangabe an Fasttagen", /Heute: (Fasttag|Esstag)/.test(k) && (/Fasttag: etwa ein Viertel deines Bedarfs, rund 500 kcal/.test(k) || /Esstag/.test(k)), k.replace(/\n/g, " ").slice(0, 160));
     await shot(p, "06_heute_fasten");
     // BMI-Pause beim Eintragen des Gewichts (ohne die Einstellungen zu öffnen)
-    await p.evaluate(() => window.__fit.store.einfuegen("koerperwerte", { datum: new Date().toISOString().slice(0, 10), gewicht_kg: 55, quelle: "manuell" }));
+    await p.evaluate(() => window.__fit.store.einfuegen("koerperwerte", { datum: new Date().toLocaleDateString("sv-SE"), gewicht_kg: 55, quelle: "manuell" }));
     await p.waitForTimeout(300);
     const g = await p.evaluate(() => window.__fit.store.alle("fasten_plaene")[0].gate);
     ok("Fasten: Gewichtseintrag mit BMI < 18,5 pausiert den Plan sofort (ohne Einstellungen zu öffnen)", !!g.pausiert_seit, JSON.stringify(g));
