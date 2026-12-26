@@ -37,15 +37,20 @@ class Praefix(http.server.BaseHTTPRequestHandler):
     def log_message(self, *a):
         pass
 
-    def do_GET(self):
+    def _weiter(self):
         self.abgerufen.append(self.path)
         if not self.path.startswith(PRAEFIX + "/"):
             self.send_response(404)
             self.end_headers()
             return
+        n = int(self.headers.get("Content-Length") or 0)
+        koerper = self.rfile.read(n) if n else None
+        kopf = {"X-Remote-User-Id": "u-besitzer", "X-Remote-User-Name": "b", "X-Remote-User-Groups": "system-admin"}
+        for k in ("Content-Type", "Sec-Fetch-Site"):  # wie der Supervisor: Inhaltstyp und Fetch-Metadaten durchreichen
+            if self.headers.get(k):
+                kopf[k] = self.headers.get(k)
         req = urllib.request.Request("http://127.0.0.1:%d/%s" % (self.ziel_port, self.path[len(PRAEFIX) + 1:]),
-                                     headers={"X-Remote-User-Id": "u-besitzer", "X-Remote-User-Name": "b",
-                                              "X-Remote-User-Groups": "system-admin"})
+                                     data=koerper, headers=kopf, method=self.command)
         try:
             with urllib.request.urlopen(req, timeout=5) as r:
                 status, daten, typ = r.status, r.read(), r.headers.get("Content-Type")
@@ -56,6 +61,8 @@ class Praefix(http.server.BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(len(daten)))
         self.end_headers()
         self.wfile.write(daten)
+
+    do_GET = do_POST = do_PUT = do_DELETE = _weiter
 
 
 class BundleBrowserTest(unittest.TestCase):
