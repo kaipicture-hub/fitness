@@ -1,0 +1,345 @@
+{
+  "id": "tuerrahmen-rudern",
+  "version": 2,
+  "mirror": false,
+  "asymmetrisch": true,
+  "views": [
+    {
+      "id": "seite",
+      "cam": "side",
+      "yaw": 12,
+      "titel": "Seite"
+    },
+    {
+      "id": "ruecken",
+      "cam": "back",
+      "pitch": 14,
+      "titel": "Rücken"
+    }
+  ],
+  "props": [
+    {
+      "type": "floor",
+      "cx": 0,
+      "w": 220,
+      "d": 140
+    },
+    {
+      "type": "wand_tuerrahmen",
+      "x": 40,
+      "variante": "tuer",
+      "zb": 55,
+      "pfosten_opacity_by_view": {
+        "seite": 0.3
+      }
+    }
+  ],
+  "keyframes": [
+    {
+      "name": "lang",
+      "pose": {
+        "hip_l": 0,
+        "hip_abd_l": 3,
+        "hip_rot_l": 0,
+        "knee_l": 3,
+        "ankle_l": -26,
+        "hip_r": 0,
+        "hip_abd_r": 3,
+        "hip_rot_r": 0,
+        "knee_r": 3,
+        "ankle_r": -26,
+        "shoulder_r": -33,
+        "shoulder_plane_r": -6,
+        "shoulder_rot_r": 25,
+        "elbow_r": 109,
+        "wrist_r": -9,
+        "scap_elev_r": 0,
+        "scap_pro_r": 0,
+        "root": [
+          10,
+          86,
+          26
+        ],
+        "trunk": -25,
+        "spine": 0,
+        "neck": 0,
+        "shoulder_l": 62,
+        "shoulder_plane_l": 5,
+        "shoulder_rot_l": -10,
+        "elbow_l": 8,
+        "wrist_l": 0,
+        "scap_pro_l": 3,
+        "scap_elev_l": 0
+      },
+      "fix": [
+        {
+          "point": "grip_l",
+          "at": [
+            45,
+            112,
+            44.2
+          ]
+        },
+        {
+          "point": "heel_l",
+          "at": [
+            45,
+            0,
+            null
+          ]
+        },
+        {
+          "point": "ball_l",
+          "on": "floor"
+        },
+        {
+          "point": "heel_r",
+          "on": "floor"
+        },
+        {
+          "point": "ball_r",
+          "on": "floor"
+        }
+      ],
+      "free": [
+        "root",
+        "root3",
+        "trunk",
+        "shoulder_l",
+        "shoulder_plane_l",
+        "shoulder_rot_l",
+        "ankle"
+      ],
+      "hold": 0.3
+    },
+    {
+      "name": "zug",
+      "pose": {
+        "trunk": -18,
+        "shoulder_l": -35,
+        "shoulder_plane_l": -10,
+        "shoulder_rot_l": -20,
+        "elbow_l": 105,
+        "scap_pro_l": -3
+      },
+      "fix": [
+        {
+          "point": "grip_l",
+          "at": "keep"
+        },
+        {
+          "point": "heel_l",
+          "at": "keep"
+        },
+        {
+          "point": "ball_l",
+          "at": "keep"
+        },
+        {
+          "point": "heel_r",
+          "at": "keep"
+        },
+        {
+          "point": "ball_r",
+          "at": "keep"
+        },
+        {
+          "point": "chest_mid",
+          "at": [
+            34,
+            null,
+            null
+          ]
+        }
+      ],
+      "free": [
+        "root",
+        "root3",
+        "trunk",
+        "shoulder_l",
+        "shoulder_plane_l",
+        "shoulder_rot_l",
+        "elbow_l",
+        "ankle"
+      ],
+      "hold": 0.4
+    }
+  ],
+  "end_keyframe": "zug",
+  "tempo": [
+    {
+      "dauer": 1.0,
+      "typ": "konzentrisch"
+    },
+    {
+      "dauer": 2.0,
+      "typ": "exzentrisch"
+    }
+  ],
+  "phasen": {
+    "lang": {
+      "titel": "Lang",
+      "sr": "Eine Hand greift die Innenseite der Zarge, der Arm ist fast gestreckt, der Körper lehnt als eine Linie zurück. Die freie Hand liegt am Bauch."
+    },
+    "zug": {
+      "titel": "Zug",
+      "sr": "Die Brust ist zum Rahmen gezogen, der Ellbogen führt nah am Körper nach hinten."
+    }
+  },
+  "cues": [
+    {
+      "phase": "lang",
+      "offset": 0.0,
+      "text": "Körper in einer Linie.",
+      "wdh": "erste"
+    },
+    {
+      "phase": "zug",
+      "offset": -0.4,
+      "text": "Brust zum Rahmen.",
+      "wdh": "erste"
+    },
+    {
+      "phase": "zug",
+      "offset": 0.1,
+      "text": "Langsam zurück.",
+      "wdh": "jede"
+    }
+  ],
+  "pfeile": [
+    {
+      "point": "chest_mid",
+      "von": "lang",
+      "nach": "zug",
+      "offset": [
+        0,
+        14,
+        0
+      ],
+      "views": [
+        "seite"
+      ]
+    }
+  ],
+  "fehler": [
+    {
+      "id": "huefte-haengt",
+      "titel": "Hüfte hängt durch",
+      "text": "Bauch und Gesäß anspannen, Körper bleibt eine Linie.",
+      "marker": {
+        "point": "root",
+        "r": 10,
+        "views": [
+          "seite"
+        ],
+        "kf": [
+          "zug"
+        ]
+      },
+      "keyframes": {
+        "zug": {
+          "pose": {
+            "hip_l": 24,
+            "hip_r": 24,
+            "trunk": 7,
+            "shoulder_l": -24,
+            "elbow_l": 115
+          },
+          "fix": [
+            {
+              "point": "grip_l",
+              "at": "keep"
+            },
+            {
+              "point": "heel_l",
+              "at": "keep"
+            },
+            {
+              "point": "ball_l",
+              "at": "keep"
+            },
+            {
+              "point": "heel_r",
+              "at": "keep"
+            },
+            {
+              "point": "ball_r",
+              "at": "keep"
+            }
+          ],
+          "free": [
+            "root",
+            "root3",
+            "trunk",
+            "shoulder_l",
+            "shoulder_plane_l",
+            "shoulder_rot_l",
+            "ankle"
+          ]
+        }
+      }
+    },
+    {
+      "id": "schultern-hoch",
+      "titel": "Schultern hochgezogen",
+      "text": "Zieh die Schultern nach hinten unten.",
+      "marker": {
+        "point": "shoulder_top_l",
+        "r": 8,
+        "views": [
+          "ruecken"
+        ],
+        "kf": [
+          "zug"
+        ]
+      },
+      "keyframes": {
+        "zug": {
+          "pose": {
+            "scap_elev_l": 6
+          },
+          "fix": [
+            {
+              "point": "grip_l",
+              "at": "keep"
+            },
+            {
+              "point": "heel_l",
+              "at": "keep"
+            },
+            {
+              "point": "ball_l",
+              "at": "keep"
+            },
+            {
+              "point": "heel_r",
+              "at": "keep"
+            },
+            {
+              "point": "ball_r",
+              "at": "keep"
+            },
+            {
+              "point": "chest_mid",
+              "at": [
+                34,
+                null,
+                null
+              ]
+            }
+          ],
+          "free": [
+            "root",
+            "root3",
+            "trunk",
+            "shoulder_l",
+            "shoulder_plane_l",
+            "shoulder_rot_l",
+            "elbow_l",
+            "ankle"
+          ]
+        }
+      }
+    }
+  ]
+}
