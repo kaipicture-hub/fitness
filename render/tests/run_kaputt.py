@@ -267,6 +267,24 @@ def p8_rudern_querstrebe(d):     # P8: Requisit pullbar statt freier Stange -> Q
     d["props"] = [d["props"][0], {"type": "pullbar", "x": bar["at"][0], "y": bar["at"][1], "zb": 54}]
     return d
 
+def p9_tisch_zu_hoch(d):         # P9 tisch: Tisch 20 cm zu hoch -> Haende greifen ins Leere (A1)
+    for p in d["props"]:
+        if p["type"] == "tisch":
+            p["hoehe"] += 20
+    return d
+
+def p9_tisch_ueber_brust(d):     # P9 tisch: Kante 30 cm kopfwaerts -> Rumpf steckt in der Platte (S7)
+    for p in d["props"]:
+        if p["type"] == "tisch":
+            p["x"] -= 30
+    return d
+
+def p10_trx_anker_versetzt(d):   # P10 trx: Anker 110 cm versetzt -> Gurtlaenge aendert sich im Zug (A1, trx)
+    for p in d["props"]:
+        if p["type"] == "trx":
+            p["anker"] = [p["anker"][0] - 110, p["anker"][1]]
+    return d
+
 def p4_hack_platte_steil(d):     # P4 hackenschmidt: Fussplatte 50 statt 20 Grad (alter Versuch) -> Fuesse ohne Auflage (A1)
     for p in d["props"]:
         if p["type"] == "hackmaschine":
@@ -382,6 +400,9 @@ FAELLE = [
     ("P3_hebelarm_am_ellbogen", "brustpresse-maschine", p3_hebelarm_am_ellbogen, ["Hebelarm endet an 'elbow_l'"]),
     ("P8_rudern_stange_hoch", "umgekehrtes-rudern", p8_rudern_stange_hoch, ["liegt nicht auf Boden/Requisit"]),
     ("P8_rudern_querstrebe_im_brustkorb", "umgekehrtes-rudern", p8_rudern_querstrebe, ["(S7)"]),
+    ("P9_tisch_zu_hoch", "tisch-rudern", p9_tisch_zu_hoch, ["liegt nicht auf Boden/Requisit"]),
+    ("P9_tisch_kante_ueber_brust", "tisch-rudern", p9_tisch_ueber_brust, ["(S7)"]),
+    ("P10_trx_anker_versetzt", "trx-rudern", p10_trx_anker_versetzt, ["trx: Laenge"]),
     ("P4_hackmaschine_verschoben", "hackenschmidt", p4_hackmaschine_verschoben, ["liegt nicht auf Boden/Requisit"]),
     ("P4_hack_platte_steil", "hackenschmidt", p4_hack_platte_steil, ["liegt nicht auf Boden/Requisit", "Normwert verfehlt"]),
     ("P5_band_am_ellbogen", "band-rudern-sitzend", p5_band_am_ellbogen, ["Band haengt an 'elbow_l'"]),

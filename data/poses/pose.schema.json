@@ -652,7 +652,7 @@
             "kettlebell",
             "cable",
             "bar",
-            "line", "langhantel", "rack", "schraegbank", "pullbar", "dipstation", "maschinensitz", "hebelarm", "hackmaschine", "assist_maschine", "scottbank", "hyperextensionbank", "trapbar", "ab_roller", "band", "trx", "kabel_griffe", "laufband", "ergometer", "crosstrainer", "rudergeraet", "springseil", "wasser", "wand_tuerrahmen", "handtuch_stoecke"]
+            "line", "langhantel", "rack", "schraegbank", "pullbar", "dipstation", "maschinensitz", "hebelarm", "hackmaschine", "assist_maschine", "scottbank", "hyperextensionbank", "trapbar", "ab_roller", "band", "trx", "kabel_griffe", "laufband", "ergometer", "crosstrainer", "rudergeraet", "springseil", "tisch", "wasser", "wand_tuerrahmen", "handtuch_stoecke"]
         },
         "attach": {
           "type": "string"

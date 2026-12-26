@@ -383,6 +383,19 @@ def trx(pr):
     return out
 
 
+def tisch(pr):
+    """Stabiler Tisch zum Rudern von unten: abgerundete Kante (kopfseitig, bei x) als greifbarer Zylinder r 2 (S7/S8), Platte nach +x,
+    4 Beine.  x = Kante, hoehe = Oberseite, laenge (x), breite (z).  Alles hinter der Figur (layer under)."""
+    x, h = pr["x"], pr["hoehe"]
+    l, b, t = pr.get("laenge", 120), pr.get("breite", 92), pr.get("dicke", 4)
+    out = [_cyl([x + t / 2, h - t / 2, 0], [0, 0, 1], t / 2, b, color="equip", hub=0.8, layer="under"),
+           _box([x + t + (l - t) / 2, h - t / 2, 0], [l - t, t, b], "equip_light", layer="under")]
+    for lx in (x + pr.get("bein_einzug", 8), x + l - 5):
+        for sg in (-1, 1):
+            out.append(_box([lx, (h - t) / 2, sg * (b / 2 - 4)], [5, h - t, 5], "equip_dark", layer="under"))
+    return out
+
+
 def band(pr):
     """Widerstandsband / Miniband als gespannte Linien zwischen Koerperpunkten oder Koordinaten.
     segmente: [[a, b], ...]; w = Bandbreite im Bild (Standard 2.2, Miniband 3.4).  Haende nur an grip_*, sonst Fuss/Knoechel/
@@ -490,7 +503,7 @@ def expand(pr):
                                       "dipstation": dipstation, "maschinensitz": maschinensitz, "hebelarm": hebelarm,
                                       "hackmaschine": hackmaschine, "assist_maschine": assist_maschine, "scottbank": scottbank,
                                       "hyperextensionbank": hyperextensionbank, "trapbar": trapbar, "wand_tuerrahmen": wand_tuerrahmen,
-                                      "ab_roller": ab_roller, "kabel_griffe": kabel_griffe, "trx": trx, "band": band, "laufband": laufband,
+                                      "tisch": tisch, "ab_roller": ab_roller, "kabel_griffe": kabel_griffe, "trx": trx, "band": band, "laufband": laufband,
                                       "ergometer": ergometer, "crosstrainer": crosstrainer, "rudergeraet": rudergeraet}.get(t)
     if f is None:
         raise ValueError(f"Unbekannter Requisiten-Typ {t}")
