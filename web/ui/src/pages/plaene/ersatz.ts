@@ -10,7 +10,8 @@ import { statusBadge, untertitel } from "../uebungen/anzeige.ts";
 
 export function oeffneErsatz(inh: Inhalt, sicht: Sicht, x: UiUebung, beiWahl: (y: UiUebung) => void): void {
   const ort = aktuellerOrt(null);
-  const r = suche.ersatzuebungen(inh.katalog, inh.equipment, x.id, { have: habeVon(inh, ort), status: sicht.aktiv ? sicht.statusKarte : undefined, ort: ort?.art === "gym" ? "gym" : ort?.art === "zuhause" ? "zuhause" : undefined, n: 5, bevorzugt: uebungsEinst(x.id).ersatz_bevorzugt ?? undefined });
+  // Eigene/gelöschte Übungen haben keine Ersatzregeln (Core wirft bei entfernten)
+  const r: ReturnType<typeof suche.ersatzuebungen> = x.eigen || x.entfernt ? { anzahl: 0, treffer: [] } : suche.ersatzuebungen(inh.katalog, inh.equipment, x.id, { have: habeVon(inh, ort), status: sicht.aktiv ? sicht.statusKarte : undefined, ort: ort?.art === "gym" ? "gym" : ort?.art === "zuhause" ? "zuhause" : undefined, n: 5, bevorzugt: uebungsEinst(x.id).ersatz_bevorzugt ?? undefined });
   let sh: ReturnType<typeof oeffneSheet> | null = null;
   const liste = h("ul", { class: "ersatz-liste" });
   for (const tr of r.treffer) {

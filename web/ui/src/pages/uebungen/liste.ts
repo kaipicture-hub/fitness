@@ -9,12 +9,14 @@ import { sage } from "../../lib/announce.ts";
 import { beiAenderung, beschwerdenSicht } from "../../lib/app.ts";
 import { ladeInhalt, type Inhalt, type UiUebung } from "../../lib/inhalt.ts";
 import { banner } from "../../components/banner.ts";
+import { button } from "../../components/button.ts";
 import { chip } from "../../components/chip.ts";
 import { virtualListe, type ListeElement } from "../../components/liste.ts";
 import { clipListeB } from "../../components/clipstage.ts";
 import { leerZustand } from "../../components/leer.ts";
 import { filter, filterAnzahl, oeffneFilter, setzeFilterZurueck, wende } from "./filter.ts";
 import { zeileB } from "./zeile.ts";
+import { oeffneEigenForm } from "./eigenform.ts";
 import { untertitel } from "./anzeige.ts";
 
 let listeScroll = 0;
@@ -78,8 +80,10 @@ function baue(wurzel: HTMLElement, inh: Inhalt): void {
   filterKnopf.addEventListener("click", () => oeffneFilter(inh, beschwerdenSicht(inh), () => zeichne(true)));
   const habeChip = chip({ label: t("filter.wasIchHabe"), ausgewaehlt: filter.wasIchHabe, onChange: (an) => { filter.wasIchHabe = an; zeichne(true); } });
   const animChip = chip({ label: t("filter.mitAnimation"), ausgewaehlt: filter.nurAnimation, onChange: (an) => { filter.nurAnimation = an; zeichne(true); } });
+  const eigenChip = chip({ label: t("eigene.filter"), ausgewaehlt: filter.nurEigene, onChange: (an) => { filter.nurEigene = an; listeScroll = 0; zeichne(true); } });
+  eigenChip.setAttribute("data-aktion", "nur-eigene");
   const clipsChip = chip({ label: t("liste.mitClips"), ausgewaehlt: filter.ansicht === "clips", onChange: (an) => { filter.ansicht = an ? "clips" : "kompakt"; listeScroll = 0; zeichne(true); } });
-  kopf.append(sucheFeld, h("div", { class: "schnellfilter", role: "group", "aria-label": t("liste.ansicht") }, filterKnopf, habeChip, animChip, clipsChip));
+  kopf.append(sucheFeld, h("div", { class: "schnellfilter", role: "group", "aria-label": t("liste.ansicht") }, filterKnopf, habeChip, eigenChip, animChip, clipsChip));
 
   let liste: ListeElement | null = null;
   let letzteAnzahl = -1;
@@ -93,9 +97,17 @@ function baue(wurzel: HTMLElement, inh: Inhalt): void {
     }
   };
 
+  const anlegen = (): void => oeffneEigenForm(inh, null, (id) => navigiere(`/uebungen/${id}`));
+
   function zeichne(neu: boolean): void {
     const sicht = beschwerdenSicht(inh);
     beschwerdenHinweise();
+    // „Eigene“ gewählt: Anlegen steht über der Liste (im Leerzustand als dessen Aktion)
+    if (filter.nurEigene && inh.katalog.some((x) => x.eigen && !x.entfernt)) {
+      const neuKnopf = button({ label: t("eigene.neu"), art: "sekundaer", icon: "plus", voll: true, onClick: anlegen });
+      neuKnopf.setAttribute("data-aktion", "eigene-neu");
+      hinweise.append(neuKnopf);
+    }
     const e = wende(inh, filter, sicht);
     const n = filterAnzahl(filter);
     filterKnopf.replaceChildren(icon("filter", 20), n > 0 ? t("filter.knopfN", { n }) : t("filter.knopf"));
@@ -111,6 +123,10 @@ function baue(wurzel: HTMLElement, inh: Inhalt): void {
     if (e.liste.length === 0) {
       liste = null;
       letzteAnzahl = 0;
+      if (filter.nurEigene && !inh.katalog.some((x) => x.eigen && !x.entfernt)) {
+        inhalt.replaceChildren(leerZustand({ icon: "uebungen", text: t("eigene.leer"), aktion: t("eigene.neu"), onAktion: anlegen }));
+        return;
+      }
       const wennSuche = filter.q.trim() !== "";
       inhalt.replaceChildren(
         leerZustand({

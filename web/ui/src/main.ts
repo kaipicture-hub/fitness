@@ -5,7 +5,8 @@ import { oeffneWebSpeicher } from "./lib/speicher.ts";
 import { detectPlatform } from "@fitness/platform";
 import { oeffneHuellenStore, verbindeHuelle } from "./lib/huelle.ts";
 import { einrichtungFertig } from "./pages/profil/einstellungen.ts";
-import { installiereTestSync } from "./lib/sync.ts";
+import { installiereTestSync, syncKlient } from "./lib/sync.ts";
+import { bereiteWebGeraet, imAddon, starteWebSync, type WebGeraet } from "./lib/websync.ts";
 import { setzeSpeicherStatus } from "./lib/speicherstatus.ts";
 import { starteFastenWaechter } from "./pages/einstellungen/fastenlogik.ts";
 import { toast } from "./components/toast.ts";
@@ -17,16 +18,24 @@ themeInit();
 async function start(): Promise<void> {
   // Web/Add-on: Store dauerhaft in IndexedDB (Training übersteht Neuladen). Android-Hülle: SQLite über die Brücke (lib/huelle.ts).
   const huelle = detectPlatform().huelle;
+  let webGeraet: WebGeraet | null = null;
   if (huelle) {
     await oeffneHuellenStore(huelle);
   } else {
     try {
-      await oeffneAppStore(await oeffneWebSpeicher());
+      // Jeder Browser ist ein eigenes Gerät (eigene HLC- und Sync-ID)
+      const g = await bereiteWebGeraet(await oeffneWebSpeicher());
+      await oeffneAppStore(g.adapter, g.geraetId);
+      webGeraet = g;
     } catch {
       // Speicher gesperrt: Arbeitsspeicher-Store (appStore()) – sichtbar melden (Banner in der Shell), nie still weiterlaufen
       setzeSpeicherStatus("nurRam");
     }
   }
+  // Add-on: derselbe Sync-Client wie in der App. Ohne dauerhaften Speicher kein Sync (jeder Start wäre ein neues Gerät).
+  const webSync = webGeraet && imAddon() ? starteWebSync(webGeraet) : null;
+  // Neuer Browser: erst den Bestand holen (höchstens kurz warten), sonst käme trotz vorhandener Daten die Einrichtung
+  if (webSync && !einrichtungFertig()) await Promise.race([webSync.sync().catch(() => undefined), new Promise((r) => setTimeout(r, 4000))]);
   // Erster Start (leerer Hash, Einrichtung noch nicht gemacht oder übersprungen): F1-Onboarding. Direktlinks (#/…) bleiben unberührt.
   if ((location.hash === "" || location.hash === "#" || location.hash === "#/") && !einrichtungFertig()) history.replaceState(null, "", "#/start");
   const app = document.getElementById("app");
@@ -37,7 +46,7 @@ async function start(): Promise<void> {
 
   // Nur Entwicklung/Galerie-Build: Zugriff auf den Store für Prüfskripte (Beispielprofil, Sätze), nie im Release-Bundle.
   if (import.meta.env.DEV || import.meta.env.VITE_GALERIE === "1") {
-    (window as unknown as { __fit: unknown }).__fit = { store: appStore(), testSync: installiereTestSync };
+    (window as unknown as { __fit: unknown }).__fit = { store: appStore(), testSync: installiereTestSync, sync: syncKlient };
   }
 }
 void start();

@@ -137,6 +137,8 @@ const REGISTER: TabellenDef[] = [
       koerpergewicht_anteil: S.num({ minimum: 0, maximum: 1.5 }),
       met: S.num({ minimum: 1, maximum: 25 }),
       notiz: S.str({ maxLength: 2000 }),
+      kategorie: S.aufzaehlung(["brust", "ruecken", "schultern", "bizeps", "trizeps", "unterarme", "bauch", "beine", "gesaess", "waden", "ganzkoerper", "cardio", "mobilitaet"]),
+      orte: S.liste(S.aufzaehlung(["zuhause", "gym", "unterwegs"])),
     },
     pflicht: ["name", "tracking", "typ"],
   }),

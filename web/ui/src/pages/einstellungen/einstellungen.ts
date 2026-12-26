@@ -10,6 +10,7 @@ import { ladeInhalt, type Inhalt } from "../../lib/inhalt.ts";
 import { darstellung, setzeDarstellung, type Darstellung } from "../../lib/theme.ts";
 import { coachingAn, setzeCoaching } from "../../lib/coaching.ts";
 import { beiSyncKlient, syncKlient } from "../../lib/sync.ts";
+import { imAddon } from "../../lib/websync.ts";
 import { segment } from "../../components/segment.ts";
 import { stepper } from "../../components/stepper.ts";
 import { chip } from "../../components/chip.ts";
@@ -164,6 +165,8 @@ function syncKarte(): HTMLElement {
     });
     const s = k.getStatus();
     const sicht = syncSicht(s);
+    // Im Add-on hilft kein Verweis auf die Android-App
+    if (sicht.schluessel === "auth" && imAddon()) sicht.text = t("einst.sync.authTextWeb");
     koerper.setAttribute("data-sync", sicht.schluessel);
     const abgelehnte = s.abgelehnt > 0 ? await k.abgelehnte() : [];
     if (mein !== lauf) return; // ein neuerer Zeichenlauf hat übernommen

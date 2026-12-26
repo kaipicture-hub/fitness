@@ -193,16 +193,18 @@ export async function geraet(browser, proxy, id, opt = {}) {
   return g;
 }
 
-/** Echte Oberfläche über den Ingress öffnen und danach einen Sync-Client an den App-Store hängen. */
-export async function app(browser, proxy, id) {
+/**
+ * Echte Oberfläche über den Ingress öffnen. Geräte-ID und Sync-Client stellt die Oberfläche selbst (lib/websync.ts);
+ * hier wird nur gewartet und über den Galerie-Zugriff `window.__fit` zugesehen.
+ */
+export async function app(browser, proxy, name) {
   const { ctx, page } = await seiteNeu(browser);
-  const g = { id, ctx, page };
-  g.verbinde = async () => {
-    await page.waitForFunction(() => window.E2E?.verbinde && document.querySelector("#app [data-seite]"));
-    await page.evaluate((o) => window.E2E.verbinde(o), { geraetId: id, basis: proxy.url });
-  };
-  g.sync = () => page.evaluate(async () => { const e = await window.E2E.client.sync(); await window.E2E.store.flush(); return e; });
-  g.stand = async () => normiere(await page.evaluate(() => window.E2E.store.snapshot().map((r) => ({ ...r }))));
+  const g = { name, ctx, page };
+  g.verbinde = () => page.waitForFunction(() => window.__fit?.sync() && document.querySelector("#app [data-seite]"));
+  g.sync = () => page.evaluate(async () => { const e = await window.__fit.sync().sync(); await window.__fit.store.flush(); return e; });
+  g.status = () => page.evaluate(() => window.__fit.sync().getStatus());
+  g.stand = async () => normiere(await page.evaluate(() => window.__fit.store.snapshot().map((r) => ({ ...r }))));
+  g.geraetId = () => page.evaluate(() => window.__fit.store.geraetId);
   g.gehe = async (route, seite) => {
     await page.evaluate((r) => { location.hash = r; }, route);
     await page.locator(`[data-seite="${seite}"]`).waitFor();

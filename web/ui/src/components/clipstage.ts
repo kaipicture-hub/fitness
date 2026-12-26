@@ -257,8 +257,9 @@ function phasenStreifen(daten: ClipDaten, p: Player, v: StreifenVariante, breite
 
 // ------------------------------------------------------------------ Platzhalter „Animation folgt“
 /** Dezenter Hinweis statt leerem Kasten (Übungen ohne Animation). */
-export function animationFolgt(): HTMLElement {
-  return h("p", { class: "clip-folgt caption" }, icon("info", 16), t("clip.folgt"));
+export function animationFolgt(id = ""): HTMLElement {
+  // Eigene Übungen (own-) bekommen nie eine Animation: nicht „folgt“ versprechen
+  return h("p", { class: "clip-folgt caption" }, icon("info", 16), t(id.startsWith("own-") ? "clip.keine" : "clip.folgt"));
 }
 
 // ------------------------------------------------------------------ Liste B
@@ -283,7 +284,7 @@ export function clipListeB(o: ListeBOptionen): HTMLElement {
   const info = h("div", { class: "clip-b-info" }, muskelKarte({ svgText: o.kartenSvg, muskeln: o.muskeln, namen: o.namen }));
   if (!o.pose) {
     karte.classList.add("clip-b-ohne");
-    karte.append(h("div", { class: "clip-b-zeile" }, info), animationFolgt());
+    karte.append(h("div", { class: "clip-b-zeile" }, info), animationFolgt(o.id));
     return karte;
   }
   const daten: ClipDaten = { id: o.id, name: o.name, pose: o.pose, muskeln: o.muskeln };
@@ -691,7 +692,7 @@ export function uebungsClipDetail(o: {
   return h(
     "div",
     { class: "clip-detail-seite clip-ohne", "data-uebung": o.id },
-    animationFolgt(),
+    animationFolgt(o.id),
     h("section", { class: "karte clip-muskeln" }, h("h3", {}, t("muskel.karte")), muskelKarte({ svgText: o.kartenSvg, muskeln: o.muskeln, namen: o.namen })),
   );
 }

@@ -26,12 +26,13 @@ export interface Filter {
   zeigeVorsicht: boolean;
   zeigeAusgeblendet: boolean;
   nurAnimation: boolean;
+  nurEigene: boolean;
   ansicht: "kompakt" | "clips";
 }
 
 export const neuerFilter = (): Filter => ({
   q: "", wasIchHabe: true, ort: null, hotel: false, muskel: null, rolle: "beide", kategorie: new Set(), level: new Set(), schwierigkeit: "alle",
-  typ: new Set(), zeigeVorsicht: true, zeigeAusgeblendet: false, nurAnimation: false, ansicht: "kompakt",
+  typ: new Set(), zeigeVorsicht: true, zeigeAusgeblendet: false, nurAnimation: false, nurEigene: false, ansicht: "kompakt",
 });
 
 /** Zustand überlebt Seitenwechsel (Liste → Detail → zurück). */
@@ -51,20 +52,22 @@ let moeglichCache: { key: string; set: Set<string> } | null = null;
 export function moeglich(inh: Inhalt, f: Filter): Set<string> {
   const ort = aktuellerOrt(f.ort);
   const hotel = f.hotel || ort?.hotelmodus === true;
-  const key = `${orteVersion()}|${ort?.id ?? ""}|${f.ort ?? ""}|${hotel}`;
+  const key = `${inh.stand}|${orteVersion()}|${ort?.id ?? ""}|${f.ort ?? ""}|${hotel}`;
   if (moeglichCache?.key === key) return moeglichCache.set;
   const set = new Set(suche.uebungenMitEquipment(inh.katalog, inh.equipment, habeVon(inh, ort), undefined, hotel).map((x) => x.id));
+  // Selbst angelegte Übungen gelten als machbar (auch ohne erfasstes Gerät); Hotel-Tauglichkeit ist unbekannt.
+  if (!hotel) for (const x of inh.katalog) if (x.eigen && !x.entfernt) set.add(x.id);
   moeglichCache = { key, set };
   return set;
 }
 
 export const istHotel = (f: Filter): boolean => f.hotel || aktuellerOrt(f.ort)?.hotelmodus === true;
 
-let basis: { inh: Inhalt; liste: UiUebung[] } | null = null;
+let basis: { inh: Inhalt; stand: number; liste: UiUebung[] } | null = null;
 function alleSortiert(inh: Inhalt): UiUebung[] {
-  if (basis?.inh === inh) return basis.liste;
+  if (basis?.inh === inh && basis.stand === inh.stand) return basis.liste;
   const liste = inh.katalog.filter((x) => !x.entfernt).sort((a, b) => a.prioritaet - b.prioritaet || a.name.localeCompare(b.name, "de"));
-  basis = { inh, liste };
+  basis = { inh, stand: inh.stand, liste };
   return liste;
 }
 
@@ -97,6 +100,7 @@ export function wende(inh: Inhalt, f: Filter, sicht: Sicht, ohneStatusFilter = f
   const [smin, smax] = f.schwierigkeit === "alle" ? [0, 99] : SCHWER[f.schwierigkeit];
   const a = start.filter((x) => {
     if (hab && !hab.has(x.id)) return false;
+    if (f.nurEigene && !x.eigen) return false;
     if (!f.wasIchHabe && hotel && !suche.hotelTauglich(x)) return false;
     if (f.ort && !x.orte.includes(f.ort)) return false;
     if (f.kategorie.size && !f.kategorie.has(x.category)) return false;
@@ -119,7 +123,7 @@ export function wende(inh: Inhalt, f: Filter, sicht: Sicht, ohneStatusFilter = f
 export function filterAnzahl(f: Filter): number {
   return (
     (f.ort ? 1 : 0) + (f.hotel ? 1 : 0) + (f.muskel ? 1 : 0) + f.kategorie.size + f.level.size + f.typ.size + (f.schwierigkeit !== "alle" ? 1 : 0) +
-    (f.nurAnimation ? 1 : 0) + (f.zeigeAusgeblendet ? 1 : 0) + (f.zeigeVorsicht ? 0 : 1)
+    (f.nurAnimation ? 1 : 0) + (f.nurEigene ? 1 : 0) + (f.zeigeAusgeblendet ? 1 : 0) + (f.zeigeVorsicht ? 0 : 1)
   );
 }
 

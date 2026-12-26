@@ -316,7 +316,8 @@ export function bewerte<E extends Pick<PlanEintrag, "uebung_id"> = PlanEintrag>(
     const status: Status = x ? (sicht.aktiv ? sicht.statusSchlecht(x.id) : "ok") : "unbewertet";
     const fehlt = x ? !machbar.has(x.id) : false;
     let ersatz: EintragInfo["ersatz"] = null;
-    if (x && mitErsatz && (status !== "ok" || fehlt)) {
+    // Eigene/gelöschte Übungen haben keine Ersatzregeln (Core wirft bei entfernten)
+    if (x && !x.eigen && !x.entfernt && mitErsatz && (status !== "ok" || fehlt)) {
       const r = suche.ersatzuebungen(inh.katalog, inh.equipment, x.id, { have, status: sicht.aktiv ? sicht.statusKarte : undefined, ort: ort?.art === "gym" ? "gym" : ort?.art === "zuhause" ? "zuhause" : undefined, n: 1, bevorzugt: uebungsEinst(x.id).ersatz_bevorzugt ?? undefined });
       const y = r.treffer[0] ? inh.byId.get(r.treffer[0].id) : undefined;
       if (y) ersatz = { id: y.id, name: y.kurzname || y.name, status: sicht.aktiv ? sicht.statusSchlecht(y.id) : "ok" };

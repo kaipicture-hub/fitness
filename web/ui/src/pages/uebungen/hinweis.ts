@@ -29,6 +29,11 @@ function kompakteAktionen(el: HTMLElement): void {
 export function hinweisBereich(inh: Inhalt, sicht: Sicht, x: UiUebung, geaendert: () => void): HTMLElement {
   const wurzel = h("div", { class: "hinweise", "data-bereich": "beschwerden" });
 
+  if (x.eigen) {
+    // Nie „Passt“: für eigene Übungen gibt es keine Belastungsdaten
+    wurzel.append(banner({ art: sicht.aktiv ? "caution" : "info", text: t("eigene.ungeprueft") }));
+    return wurzel;
+  }
   if (inh.db === null) {
     wurzel.append(banner({ art: "caution", text: t("hinweis.engineFehlt") }));
     return wurzel;

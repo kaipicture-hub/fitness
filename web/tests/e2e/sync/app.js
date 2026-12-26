@@ -1,3 +1,2 @@
-// Einstieg „App“: die echte Oberfläche (main.ts) plus Zugriff, um nach dem Start einen Sync-Client anzubinden.
-import "./bruecke.js";
+// Einstieg „App“: die echte Oberfläche (main.ts) unverändert – der Sync kommt von ihr selbst (lib/websync.ts).
 import "../../../ui/src/main.ts";

@@ -71,7 +71,7 @@ export interface Auswirkung {
 export function auswirkung(inh: Inhalt, id: string, antworten: beschwerden.Antworten, seite: Seite | null): Auswirkung {
   const a: Auswirkung = { ausblenden: [], vorsicht: [], gesamt: 0 };
   if (!inh.db) return a;
-  for (const b of beschwerden.bewerteAlle(inh.db, [[id, antworten, seite]], inh.katalog)) {
+  for (const b of beschwerden.bewerteAlle(inh.db, [[id, antworten, seite]], inh.katalog.filter((x) => !x.eigen))) {
     const x = inh.byId.get(b.id);
     if (!x || x.entfernt) continue;
     a.gesamt++;
@@ -86,7 +86,7 @@ function strenge(inh: Inhalt, c: Cond, antworten: beschwerden.Antworten, seite: 
   const hin = hinweiseFuer(c, antworten);
   let aus = 0;
   let vor = 0;
-  for (const b of beschwerden.bewerteAlle(inh.db as Db, [[c.id, antworten, seite]], inh.katalog)) {
+  for (const b of beschwerden.bewerteAlle(inh.db as Db, [[c.id, antworten, seite]], inh.katalog.filter((x) => !x.eigen))) {
     const r = RANG[b.status_schlechteste ?? b.status] ?? 2;
     if (r === 2) aus++;
     else if (r === 1) vor++;

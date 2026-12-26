@@ -58,6 +58,15 @@ test("v0.3-DB → Add-on-Start → App-Sync → Daten in der Oberfläche", { tim
   await A.page.locator('[data-seite="einheit"]').waitFor();
   await A.page.getByText("Plank", { exact: true }).first().waitFor();
   const text = await A.page.locator("#app").innerText();
+  const eigene = stand.filter((r) => r.tbl === "eigene_uebungen");
+  const genutzt = stand.filter((r) => r.tbl === "plan_eintraege" && r.data.einheit_id === einheit.id)
+    .map((r) => eigene.find((x) => x.id === r.data.uebung_id)).filter(Boolean);
+  assert.ok(genutzt.length > 0, "Testdaten: die Einheit enthält eine eigene Übung");
+  for (const x of genutzt) assert.ok(text.includes(x.data.name), "Name fehlt im Plan: " + x.data.name);
+  await A.gehe("/uebungen", "uebungen");
+  await A.page.locator('[data-aktion="nur-eigene"]').click();
+  await A.page.locator(".liste-zeile .uz-name").first().waitFor();
+  assert.match(await A.page.locator(".liste-zusammenfassung").innerText(), new RegExp(`^${eigene.length} von `));
   // Neuladen (IndexedDB) und Add-on-Neustart: Daten bleiben, keine zweite Migration
   await A.page.reload();
   await A.verbinde();
@@ -74,7 +83,7 @@ test("v0.3-DB → Add-on-Start → App-Sync → Daten in der Oberfläche", { tim
   einheitText = text;
 });
 
-// Bekannte Lücke (WP15.md, Fehler 3): die Oberfläche liest `eigene_uebungen` nicht. Nach dem Einbau `todo` entfernen.
-test("eigene Übungen aus v0.3 erscheinen mit Namen statt ID", { todo: "UI zeigt eigene_uebungen noch nicht an" }, () => {
+test("eigene Übungen aus v0.3 erscheinen mit Namen statt ID", () => {
+  assert.ok(einheitText.length > 0);
   assert.doesNotMatch(einheitText, /own-[0-9a-f]{8}-/);
 });

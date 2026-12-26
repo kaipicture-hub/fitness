@@ -10,13 +10,14 @@ import { grundKurz, statusBadge, untertitel } from "./anzeige.ts";
 // Vorschaubilder je Übung einmal bauen und beim Recycling der Listenzeilen nur klonen (Scrollen bleibt flüssig).
 const bildCache = new Map<string, HTMLElement>();
 function bildFuer(inh: Inhalt, x: UiUebung): HTMLElement {
-  const vorhanden = bildCache.get(x.id);
+  const key = x.eigen ? `${x.id}|${inh.stand}` : x.id;
+  const vorhanden = bildCache.get(key);
   if (vorhanden) return vorhanden.cloneNode(true) as HTMLElement;
   const mk = muskelKarte({ svgText: inh.basis.muskelKarteSvg, muskeln: inh.basis.muskeln[x.id] ?? { primary: x.muscles_hint.primary, secondary: x.muscles_hint.secondary, art: "kraft" }, namen: inh.basis.muskelNamen, legende: false, seiten: false });
   const bild = h("div", { class: "uz-bild", "aria-hidden": "true" }, mk);
   if (inh.basis.posenVerfuegbar.has(x.id)) bild.append(h("span", { class: "uz-play" }, icon("play", 12)));
   if (bildCache.size > 300) bildCache.clear();
-  bildCache.set(x.id, bild);
+  bildCache.set(key, bild);
   return bild.cloneNode(true) as HTMLElement;
 }
 

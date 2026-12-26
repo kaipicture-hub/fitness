@@ -70,6 +70,8 @@ export interface EigeneUebung extends ZeilenBasis {
   koerpergewicht_anteil?: number;
   met?: number;
   notiz?: string;
+  kategorie?: string;
+  orte?: ("zuhause" | "gym" | "unterwegs")[];
 }
 
 // ---- 3.2 Beschwerden-Profil (nur Ergebnisse) -------------------------------------------------------------

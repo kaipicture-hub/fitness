@@ -19,7 +19,7 @@ import { oeffneSheet } from "../../components/sheet.ts";
 import { segment } from "../../components/segment.ts";
 import { stepper } from "../../components/stepper.ts";
 import { toast } from "../../components/toast.ts";
-import { clipKarteA } from "../../components/clipstage.ts";
+import { animationFolgt, clipKarteA } from "../../components/clipstage.ts";
 import { formatZahl } from "../../lib/zahl.ts";
 import { profilVon } from "../uebungen/verlauf.ts";
 import { gruende } from "../uebungen/anzeige.ts";
@@ -136,6 +136,7 @@ function baue(wurzel: HTMLElement, inh: Inhalt): void {
   // ---------------------------------------------------------------- Banner (Beschwerden)
   const hinweis = (x: UiUebung, wu: WorkoutUebung): HTMLElement | null => {
     const s = sicht();
+    if (x.eigen) return s.aktiv ? banner({ art: "caution", text: t("eigene.ungeprueft") }) : null;
     if (inh.db === null) return banner({ art: "caution", text: t("hinweis.engineFehlt") });
     if (!s.aktiv) return null;
     const st = s.status(x.id);
@@ -174,7 +175,8 @@ function baue(wurzel: HTMLElement, inh: Inhalt): void {
     const s = sicht();
     const einst = uebungsEinst(x.id);
     const ort = aktuellerOrt(null);
-    const r = suche.ersatzuebungen(inh.katalog, inh.equipment, x.id, { have: habeVon(inh, ort), status: s.aktiv ? s.statusKarte : undefined, n: 5, bevorzugt: einst.ersatz_bevorzugt ?? undefined });
+    // Eigene/gelöschte Übungen haben keine Ersatzregeln (Core wirft bei entfernten)
+    const r: ReturnType<typeof suche.ersatzuebungen> = x.eigen || x.entfernt ? { anzahl: 0, treffer: [] } : suche.ersatzuebungen(inh.katalog, inh.equipment, x.id, { have: habeVon(inh, ort), status: s.aktiv ? s.statusKarte : undefined, n: 5, bevorzugt: einst.ersatz_bevorzugt ?? undefined });
     const ul = h("ul", { class: "ersatz-liste" });
     let sh: ReturnType<typeof oeffneSheet> | null = null;
     for (const tr of r.treffer) {
@@ -399,6 +401,7 @@ function baue(wurzel: HTMLElement, inh: Inhalt): void {
   // „Clip zeigen“ nur, wenn es eine Animation gibt (UX Nr. 13); sonst bleibt es bei Muskelzeile und Hinweisen
   const clipFuer = (x: UiUebung): HTMLElement => {
     const platz = h("div", { class: "tr-clip" });
+    if (x.eigen) { platz.append(animationFolgt(x.id)); return platz; }
     if (clipOffen.has(x.id) && clipCache.has(x.id)) { platz.append(clipCache.get(x.id)!); return platz; }
     const knopf = button({ label: t("training.clipZeigen"), art: "sekundaer", icon: "play", onClick: () => {
       clipOffen.add(x.id);

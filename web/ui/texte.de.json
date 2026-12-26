@@ -171,7 +171,8 @@
     "einklappen": "Bühne einklappen",
     "ausklappen": "Bühne zeigen",
     "phaseUnterwegs": "→ {phase}",
-    "zeit": "{t} / {gesamt} s"
+    "zeit": "{t} / {gesamt} s",
+    "keine": "Keine Animation"
   },
   "muskel": {
     "karte": "Muskelkarte",
@@ -1173,7 +1174,8 @@
         "ungueltig": "Die Änderung ist ungültig.",
         "zu_gross": "Die Änderung ist zu groß.",
         "hlc_zukunft": "Die Gerätezeit weicht zu stark ab."
-      }
+      },
+      "authTextWeb": "Home Assistant hat den Zugriff abgelehnt. Lade die Seite neu. Bleibt es dabei, ist dein Benutzer nicht als Besitzer eingetragen (Add-on-Konfiguration)."
     },
     "daten": {
       "titel": "Daten sichern",
@@ -1332,5 +1334,42 @@
       "muede": "müde"
     },
     "karteLabel": "Erholung je Muskel: {liste}"
+  },
+  "eigene": {
+    "filter": "Eigene",
+    "neu": "Eigene Übung anlegen",
+    "kennung": "Eigene Übung",
+    "leer": "Du hast noch keine eigene Übung angelegt.",
+    "titelNeu": "Eigene Übung anlegen",
+    "titelBearbeiten": "Eigene Übung bearbeiten",
+    "name": "Name",
+    "nameFehlt": "Bitte einen Namen eingeben.",
+    "kategorie": "Kategorie",
+    "typ": "Typ",
+    "tracking": "Erfassung",
+    "haupt": "Hauptmuskeln",
+    "neben": "Nebenmuskeln",
+    "equipment": "Equipment",
+    "equipmentHinweis": "Ohne Auswahl: kein Gerät nötig.",
+    "ort": "Ort",
+    "notiz": "Notiz",
+    "keineNotiz": "Keine Notiz.",
+    "bearbeiten": "Bearbeiten",
+    "loeschen": "Löschen",
+    "loeschenTitel": "„{name}“ löschen?",
+    "loeschenText": "Die Übung verschwindet aus der Übungsliste. Pläne und Verlauf behalten ihren Namen.",
+    "fehler": "Speichern nicht möglich. Bitte die Eingaben prüfen.",
+    "ungeprueft": "Nicht geprüft: Für eigene Übungen gibt es keine Belastungsdaten. Deine Beschwerden werden dabei nicht berücksichtigt.",
+    "art": {
+      "gewicht_wdh": "Gewicht und Wiederholungen",
+      "wdh": "Wiederholungen",
+      "koerpergewicht_plus": "Körpergewicht plus Zusatzgewicht",
+      "assistiert": "Körpergewicht mit Unterstützung",
+      "zeit": "Zeit",
+      "zeit_gewicht": "Zeit und Gewicht",
+      "distanz_zeit": "Distanz und Zeit",
+      "distanz_gewicht": "Distanz und Gewicht",
+      "zeit_cardio": "Ausdauer (Zeit)"
+    }
   }
 }

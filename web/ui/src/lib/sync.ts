@@ -1,6 +1,5 @@
-// Sync-Anbindung der UI (WP10f): hält den SyncClient (WP7), den die Hülle setzt. Im Web-Build ohne Home Assistant gibt es keinen Client:
-// die Seite „Sync“ zeigt dann „nicht eingerichtet“. Die Einrichtung (Ingress/Geräteschlüssel) erfolgt in der Android-App (WP11),
-// dort ruft die Hülle `setzeSyncKlient` auf. Nichts verlässt das Gerät, solange kein Client gesetzt ist.
+// Sync-Anbindung der UI (WP10f): hält den SyncClient (WP7). Ihn setzen die Android-Hülle (lib/huelle.ts) oder, im Add-on, die
+// Web-Oberfläche selbst (lib/websync.ts). Ohne beides („nicht eingerichtet“) verlässt nichts das Gerät.
 import { sync } from "@fitness/core";
 import { appStore } from "./app.ts";
 

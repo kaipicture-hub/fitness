@@ -180,6 +180,9 @@ class Handler(http.server.BaseHTTPRequestHandler):
         typ = mimetypes.guess_type(ziel)[0] or "application/octet-stream"
         with open(ziel, "rb") as f:
             daten = f.read()
+        if ziel == os.path.join(os.path.realpath(self.static_dir), "index.html"):
+            # Marke für die Oberfläche: sie läuft im Add-on und synchronisiert (ohne Add-on kein Sync, keine Probe-Anfrage)
+            daten = daten.replace(b"<head>", b'<head><meta name="fitness-addon" content="1">', 1)
         self._senden(200, roh=daten, typ=typ + ("; charset=utf-8" if typ.startswith("text/") or typ.endswith("javascript") else ""),
                      header={"Cache-Control": "no-cache"})
 

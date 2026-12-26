@@ -1,7 +1,7 @@
 {
   "$comment": "GENERIERT aus web/core (node --experimental-strip-types web/core/scripts/gen-tables.ts). Nicht von Hand ändern.",
   "user_schema": 1,
-  "user_schema_minor": 1,
+  "user_schema_minor": 2,
   "hlc_format": "<ms 12 hex>-<zaehler 4 hex>-<geraete-hash 8 hex>",
   "tabellen": {
     "settings": {
@@ -318,6 +318,35 @@
           "notiz": {
             "type": "string",
             "maxLength": 2000
+          },
+          "kategorie": {
+            "type": "string",
+            "enum": [
+              "brust",
+              "ruecken",
+              "schultern",
+              "bizeps",
+              "trizeps",
+              "unterarme",
+              "bauch",
+              "beine",
+              "gesaess",
+              "waden",
+              "ganzkoerper",
+              "cardio",
+              "mobilitaet"
+            ]
+          },
+          "orte": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "zuhause",
+                "gym",
+                "unterwegs"
+              ]
+            }
           }
         },
         "required": [

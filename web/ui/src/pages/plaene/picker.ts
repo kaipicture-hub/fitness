@@ -20,6 +20,7 @@ export function oeffnePicker(inh: Inhalt, o: { titel: string; beiWahl: (x: UiUeb
   const kat = h("select", { class: "feld-auswahl", "aria-label": t("filter.kategorie"), "data-feld": "picker-kategorie" }, h("option", { value: "" }, t("plaene.alleKategorien")), ...KATEGORIEN.map((k) => h("option", { value: k }, t(`kat.${k}` as TextKey))));
   kat.addEventListener("change", () => { f.kategorie = kat.value ? new Set([kat.value]) : new Set(); n = SEITE; zeichne(); });
   const habe = chip({ label: t("filter.wasIchHabe"), ausgewaehlt: f.wasIchHabe, onChange: (an) => { f.wasIchHabe = an; n = SEITE; zeichne(); } });
+  const eigen = chip({ label: t("eigene.filter"), ausgewaehlt: false, onChange: (an) => { f.nurEigene = an; n = SEITE; zeichne(); } });
   const zusammen = h("p", { class: "caption", role: "status", "aria-live": "polite" });
   const ul = h("ul", { class: "picker-liste", "aria-label": t("liste.label") });
   const mehr = button({ label: t("liste.mehr"), art: "sekundaer", voll: true, onClick: () => { n += SEITE; zeichne(); } });
@@ -45,6 +46,6 @@ export function oeffnePicker(inh: Inhalt, o: { titel: string; beiWahl: (x: UiUeb
     if (e.liste.length === 0) ul.append(h("li", { class: "leer-text" }, t("liste.leerFilter")));
   }
   zeichne();
-  sh = oeffneSheet({ titel: o.titel, inhalt: [sucheFeld, h("div", { class: "reihe" }, habe, kat), zusammen, ul, mehr], fokus: () => eingabe });
+  sh = oeffneSheet({ titel: o.titel, inhalt: [sucheFeld, h("div", { class: "reihe" }, habe, eigen, kat), zusammen, ul, mehr], fokus: () => eingabe });
   sh.element.classList.add("sheet-hoch");
 }

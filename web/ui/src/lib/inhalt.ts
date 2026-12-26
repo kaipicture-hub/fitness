@@ -1,6 +1,7 @@
 // Inhaltspaket für die Übungsseiten: Katalog, Equipment, Suche, Beschwerden-Datenbank, Faktornamen (alles lokal, einmal geladen).
 // Beschreibungen (850 kB) werden erst im Detail geladen.
 import { beschwerden, suche } from "@fitness/core";
+import { bindeEigene } from "./eigene.ts";
 import { initFitfig, inhaltsBasis, ladeBasisInhalt, type BasisInhalt } from "@fitness/render";
 
 type EquipmentEintrag = suche.EquipmentEintrag & { name: string; kurzname?: string; gruppe: string };
@@ -26,6 +27,9 @@ export interface UiUebung extends suche.KatalogUebung {
   koerpergewicht_anteil?: number | null;
   stangengewicht_kg?: number | null;
   gewicht_schritt_kg?: number | null;
+  /** selbst angelegt (`eigene_uebungen`): keine Belastungsdaten, keine Animation */
+  eigen?: boolean;
+  notiz?: string;
 }
 
 export interface Beschreibung {
@@ -60,6 +64,8 @@ export interface Inhalt {
   beschTexte: { warnzeichen_einleitung?: string; warnzeichen_allgemein?: string[]; physio_hinweis?: string };
   faktoren: Map<string, string>;
   version: string;
+  /** zählt bei jeder Änderung der eigenen Übungen (Schlüssel für Zwischenspeicher) */
+  stand: number;
 }
 
 async function json<T>(pfad: string): Promise<T> {
@@ -88,7 +94,7 @@ export function ladeInhalt(): Promise<Inhalt> {
     } catch (e) {
       dbFehler = String(e); // fail-loud: UI zeigt „Prüfung nicht verfügbar“, alle Übungen „ungeprüft“
     }
-    return {
+    const inh: Inhalt = {
       katalog,
       byId: new Map(katalog.map((x) => [x.id, x])),
       equipment,
@@ -100,7 +106,10 @@ export function ladeInhalt(): Promise<Inhalt> {
       beschTexte: (bQuelle as unknown as { texte?: Inhalt["beschTexte"] }).texte ?? {},
       faktoren: new Map(faktoren.faktoren.map((f) => [f.id, f.name])),
       version: basis.version,
+      stand: 0,
     };
+    bindeEigene(inh, suchDaten);
+    return inh;
   })();
   cache.catch(() => {
     cache = null;

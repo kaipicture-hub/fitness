@@ -268,6 +268,68 @@ test("Schema-Version: Server verlangt neuere App → 426, Daten bleiben offline,
   weg(dir);
 });
 
+test("Oberfläche im Add-on: eigene Geräte-ID je Browser, Sync beim Start, nach Änderungen und beim Verlassen", T, async () => {
+  const uuid7 = /^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
+  const C = await app(browser, proxy, "ui-c");
+  const D = await app(browser, proxy, "ui-d");
+  const [c, d] = [await C.geraetId(), await D.geraetId()];
+  assert.match(c, uuid7);
+  assert.match(d, uuid7);
+  assert.notEqual(c, d);
+  await C.page.reload();
+  await C.verbinde();
+  assert.equal(await C.geraetId(), c, "Geräte-ID überlebt Neuladen");
+
+  const serverHat = async (id) => {
+    for (let i = 0; i < 100; i++) {
+      if ((await server.stand()).some((r) => r.id === id)) return true;
+      await C.page.waitForTimeout(150);
+    }
+    return false;
+  };
+  // ohne jeden Aufruf: die Automatik sendet die Änderung (gedrosselt)
+  const k = await C.page.evaluate(() => window.__fit.store.einfuegen("koerperwerte", { datum: "2026-12-26", gewicht_kg: 71 }));
+  assert.ok(await serverHat(k), "nach Änderung automatisch gesendet");
+  // Verlassen (Seite verborgen): sofort, ohne die Drosselzeit abzuwarten
+  const t0 = Date.now();
+  const k2 = await C.page.evaluate(() => {
+    const id = window.__fit.store.einfuegen("koerperwerte", { datum: "2026-12-25", gewicht_kg: 72 });
+    Object.defineProperty(document, "visibilityState", { value: "hidden", configurable: true });
+    document.dispatchEvent(new Event("visibilitychange"));
+    return id;
+  });
+  assert.ok(await serverHat(k2));
+  assert.ok(Date.now() - t0 < 4000, "beim Verlassen ohne Wartezeit");
+  // Start: der andere Browser hat beim Laden alles
+  await D.page.reload();
+  await D.verbinde();
+  await D.page.waitForFunction((i) => !!window.__fit.store.hole("koerperwerte", i), k2);
+  const geraete = (await server.api("GET", "/api/v1/export")).json.rows.filter((r) => r.tbl === "geraete" && [c, d].includes(r.id));
+  assert.equal(geraete.length, 2);
+  for (const g of geraete) assert.equal(g.data.name, "Browser (HA)");
+  assert.deepEqual(C.page.fehler, []);
+  assert.deepEqual(D.page.fehler, []);
+  await C.zu();
+  await D.zu();
+});
+
+test("ohne Add-on-Marke (Entwicklung/Galerie): kein Sync, keine Anfrage an die API", T, async () => {
+  const ctx = await browser.newContext();
+  const page = await ctx.newPage();
+  const anfragen = [];
+  page.on("request", (r) => { if (r.url().includes("/api/v1/")) anfragen.push(r.url()); });
+  await page.route("**/", async (route) => {
+    const antwort = await route.fetch();
+    await route.fulfill({ response: antwort, body: (await antwort.text()).replace('<meta name="fitness-addon" content="1">', "") });
+  });
+  await page.goto(proxy.url + "/#/einstellungen");
+  await page.waitForFunction(() => window.__fit);
+  assert.equal(await page.evaluate(() => window.__fit.sync()), null);
+  await page.locator('[data-sync="nicht"]').waitFor();
+  assert.deepEqual(anfragen, []);
+  await ctx.close();
+});
+
 test("Oberfläche zeigt Sync-Status und synchronisierte Daten", T, async () => {
   const C = await app(browser, proxy, "geraet-ui");
   assert.equal((await C.sync()).ok, true);

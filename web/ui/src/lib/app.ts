@@ -43,14 +43,26 @@ const hoerer = new Set<Listener>();
 let abonniert = false;
 let versionBeschwerden = 0;
 let versionOrte = 0;
+let eigeneHaken: (() => void) | null = null;
+/** Läuft bei Änderungen an eigenen Übungen VOR allen Seiten-Hörern (lib/inhalt.ts führt den Katalog nach). */
+export function beiEigenen(f: () => void): void {
+  sichereAbo();
+  eigeneHaken = f;
+}
 /** Ruft `f` bei jeder Änderung an Beschwerden, Orten, Einstellungen oder Trainingsdaten. */
 function sichereAbo(): void {
   if (abonniert) return;
   abonniert = true;
   appStore().abonniere((e: StoreEreignis) => {
+    let eigene = false;
     for (const g of e.geaendert) {
+      if (g.tbl === "eigene_uebungen") eigene = true;
       if (g.tbl === "beschwerden") versionBeschwerden++;
       if (g.tbl === "orte") versionOrte++;
+    }
+    if (eigene) {
+      eigeneHaken?.();
+      versionBeschwerden++; // Sicht neu: eigene Übungen sind „nicht geprüft“
     }
     for (const l of [...hoerer]) l();
   });
@@ -98,13 +110,16 @@ export function beschwerdenSicht(inh: Inhalt): Sicht {
   }
   const aktiv = aktive.length > 0 || unbekannte.length > 0;
   const bew = new Map<string, beschwerden.UebungsBewertung>();
-  if (db && aktive.length > 0) for (const b of beschwerden.bewerteAlle(db, aktive, inh.katalog)) bew.set(b.id, b);
+  // Eigene Übungen haben keine Belastungsdaten: nie durch die Engine (sie ergäbe „ok“), immer „nicht geprüft“.
+  const eigen = new Set(inh.katalog.filter((x) => x.eigen).map((x) => x.id));
+  if (db && aktive.length > 0) for (const b of beschwerden.bewerteAlle(db, aktive, inh.katalog.filter((x) => !x.eigen))) bew.set(b.id, b);
   // Fail-safe: Engine fehlt → „unbewertet“; unbekannte Beschwerde → mindestens „unbewertet“ (A4.3); nie still „ok“.
   const mind: Status | null = nichtVerfuegbar ? "unbewertet" : unbekannte.length > 0 ? "unbewertet" : null;
   const stat = (id: string, schlecht: boolean): Status => {
     const b = bew.get(id);
     let s: Status = b ? (schlecht ? suche.statusVon(b) : b.status) : "ok";
     if (mind) s = schlechter(s, mind);
+    if (aktiv && eigen.has(id)) s = schlechter(s, "unbewertet");
     return s;
   };
   const karte = new Map<string, Status>();
@@ -125,7 +140,7 @@ export function beschwerdenSicht(inh: Inhalt): Sicht {
     statusSchlecht: (id) => karte.get(id) ?? "unbewertet",
     statusKarte: karte,
     betroffen: (x) => {
-      if (!db) return [];
+      if (!db || x.eigen) return [];
       const aus: string[] = [];
       for (const a of aktive) {
         const r = beschwerden.bewerteAlle(db, [a], [x])[0];

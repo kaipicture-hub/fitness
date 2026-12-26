@@ -18,6 +18,7 @@ import { beschreibungAbschnitt } from "./beschreibung.ts";
 import { ersatzAbschnitt } from "./ersatz.ts";
 import { verlaufAbschnitt } from "./verlauf.ts";
 import { filter } from "./filter.ts";
+import { frageLoeschen, oeffneEigenForm } from "./eigenform.ts";
 import { zumTrainingHinzufuegen } from "../training/hinzufuegen.ts";
 
 let umleitungen: Promise<Record<string, string>> | null = null;
@@ -96,8 +97,18 @@ function progression(inh: Inhalt, x: UiUebung): HTMLElement | null {
   return h("section", { class: "karte abschnitt", "data-abschnitt": "progression" }, h("h2", { class: "h-abschnitt" }, t("detail.progression")), l, s, erlaubt ? null : h("p", { class: "caption", "data-info": "steigerung-aus" }, t("detail.steigerungAus")));
 }
 
+/** Eigene Übung: Notiz, Bearbeiten, Löschen (statt Beschreibung). */
+function eigenAbschnitt(inh: Inhalt, x: UiUebung): HTMLElement {
+  const bearbeiten = button({ label: t("eigene.bearbeiten"), art: "sekundaer", onClick: () => oeffneEigenForm(inh, x.id, () => undefined) });
+  bearbeiten.setAttribute("data-aktion", "eigene-bearbeiten");
+  const loeschen = button({ label: t("eigene.loeschen"), art: "ghost", onClick: () => frageLoeschen(x, () => navigiere("/uebungen")) });
+  loeschen.setAttribute("data-aktion", "eigene-loeschen");
+  return h("section", { class: "karte abschnitt", "data-abschnitt": "eigene" }, h("h2", { class: "h-abschnitt" }, t("eigene.notiz")),
+    h("p", { class: x.notiz ? "eigene-notiz" : "leer-text" }, x.notiz || t("eigene.keineNotiz")), h("div", { class: "reihe" }, bearbeiten, loeschen));
+}
+
 function baue(wurzel: HTMLElement, inh: Inhalt, texte: Beschreibungen, x: UiUebung, pose: Pose | null): void {
-  const kopf = h("header", { class: "detail-kopf" }, h("h2", { class: "detail-name" }, x.name), h("p", { class: "caption" }, `${untertitel(inh, x)} · ${t(`level.${x.level}` as TextKey)}`));
+  const kopf = h("header", { class: "detail-kopf" }, h("h2", { class: "detail-name" }, x.name), h("p", { class: "caption" }, x.eigen ? `${untertitel(inh, x)} · ${t("eigene.kennung")} · ${t(`typ.${x.typ}` as TextKey)}` : `${untertitel(inh, x)} · ${t(`level.${x.level}` as TextKey)}`));
   const hinweisPlatz = h("div", {});
   const clipPlatz = h("div", { class: "detail-clip" });
   const beschrPlatz = h("div", {});
@@ -123,20 +134,29 @@ function baue(wurzel: HTMLElement, inh: Inhalt, texte: Beschreibungen, x: UiUebu
   };
   zeichneHinweis();
   zeichneClip();
-  beschrPlatz.append(beschreibungAbschnitt(texte.nachId.get(x.id), texte));
+  beschrPlatz.append(x.eigen ? eigenAbschnitt(inh, x) : beschreibungAbschnitt(texte.nachId.get(x.id), texte));
   eqPlatz.append(equipmentAbschnitt(inh, x));
-  zeichneErsatz();
+  if (!x.eigen) zeichneErsatz();
   zeichneVerlauf();
   const zumTraining = button({ label: t("detail.zumTraining"), art: "primaer", voll: true, onClick: () => zumTrainingHinzufuegen(inh, x.id) });
   zumTraining.setAttribute("data-aktion", "zum-training");
 
   const prog = progression(inh, x);
+  if (x.eigen) ersatzPlatz.hidden = true;
   wurzel.replaceChildren(rueck(), kopf, hinweisPlatz, clipPlatz, beschrPlatz, eqPlatz, ersatzPlatz, verlaufPlatz, ...(prog ? [prog] : []), zumTraining);
 
   const ab = beiAenderung(() => {
     if (!wurzel.isConnected) { ab(); return; }
+    // Eigene Übung geändert oder gelöscht (auch durch Sync): Seite neu aufbauen
+    const jetzt = inh.byId.get(x.id);
+    if (x.eigen && jetzt !== x) {
+      ab();
+      if (jetzt && !jetzt.entfernt) baue(wurzel, inh, texte, jetzt, null);
+      else wurzel.replaceChildren(rueck(), leerZustand({ icon: "suche", text: t("detail.unbekannt"), aktion: t("detail.zurListe"), onAktion: () => navigiere("/uebungen") }));
+      return;
+    }
     zeichneHinweis();
-    zeichneErsatz();
+    if (!x.eigen) zeichneErsatz();
     zeichneVerlauf();
     eqPlatz.replaceChildren(equipmentAbschnitt(inh, x));
   });
