@@ -226,7 +226,7 @@ async function beschwerdenTests() {
   // Detail mit Anpassung
   await detail(p, "liegestuetz");
   const b = await p.evaluate(() => { const e = document.querySelector(".hinweise .banner-caution"); return e ? { text: e.textContent, tasten: [...e.querySelectorAll(".btn")].map((x) => x.textContent) } : null; });
-  ok("Detail: Vorsicht-Banner mit Grund, „So geht’s“, „Anpassung nutzen“, „Alternative“", b && /Vorsicht/.test(b.text) && /Wegen|Grund/.test(b.text) && ["So geht’s", "Anpassung nutzen", "Alternative"].every((x) => b.tasten.includes(x)), JSON.stringify(b)?.slice(0, 200));
+  ok("Detail: Vorsicht-Banner mit Grund, „So geht’s“, „Anpassen“, „Alternative“", b && /Vorsicht/.test(b.text) && /Wegen|Grund/.test(b.text) && ["So geht’s", "Anpassen", "Alternative"].every((x) => b.tasten.includes(x)), JSON.stringify(b)?.slice(0, 200));
   await p.click('[data-aktion="so-gehts"]'); await p.waitForTimeout(100);
   const so = await p.textContent(".so-gehts");
   const anp = katalog.find((x) => x.id === "liegestuetz").anpassungen.find((a) => a.id === "erhoeht").text;
@@ -234,9 +234,9 @@ async function beschwerdenTests() {
   await p.screenshot({ path: join(shots, "_tmp.png") });
   await p.click('[data-aktion="anpassung-nutzen"]'); await p.waitForTimeout(400);
   const nutzt = await p.evaluate(() => window.__fit.store.hole("uebung_einstellungen", "liegestuetz")?.anpassung_nutzen);
-  ok("„Anpassung nutzen“ merkt sich die Anpassung", nutzt === "erhoeht", nutzt);
+  ok("„Anpassen“ merkt sich die Anpassung", nutzt === "erhoeht", nutzt);
   ok("Bühne zeigt die gewählte Anpassung vorausgewählt", (await p.locator('.clip-detail [data-variante="anpassung:erhoeht"][aria-pressed="true"]').count()) === 1);
-  ok("Banner zeigt „Anpassung aktiv“", /Anpassung aktiv/.test(await p.textContent(".hinweise .banner")));
+  ok("Banner zeigt „Angepasst“", /Angepasst/.test(await p.textContent(".hinweise .banner")));
   await p.click('.hinweise .btn:has-text("Alternative")'); await p.waitForTimeout(200);
   const pos = await p.evaluate(() => { const m = document.querySelector("main.inhalt"); return { oben: document.getElementById("ersatz").getBoundingClientRect().top - m.getBoundingClientRect().top, doc: document.scrollingElement.scrollTop }; });
   ok("„Alternative“ scrollt den Inhalt zu den Ersatzübungen (nicht das Dokument)", pos.oben >= -2 && pos.oben < 60 && pos.doc === 0, JSON.stringify(pos));

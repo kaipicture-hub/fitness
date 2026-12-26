@@ -35,7 +35,9 @@ export function stepper(o: StepperOptionen): StepperElement {
   const minus = h("button", { type: "button", class: "stepper-knopf", "aria-label": t("stepper.verringern", { label: o.label, schritt: `${formatZahl(schritt, dez)} ${o.einheit}` }) }, icon("minus", 24));
   const plus = h("button", { type: "button", class: "stepper-knopf", "aria-label": t("stepper.erhoehen", { label: o.label, schritt: `${formatZahl(schritt, dez)} ${o.einheit}` }) }, icon("plus", 24));
   const zahl = h("span", { id: neueId("stp") });
-  const wertKnopf = h("button", { type: "button", class: "stepper-wert" }, zahl, h("span", { class: "stepper-einheit", "aria-hidden": "true" }, o.einheit));
+  const wertKnopf = h("button", { type: "button", class: "stepper-wert" }, zahl,
+    " ", // Leerzeichen: sichtbarer Text „3 pro Woche“ muss im aria-label vorkommen (axe label-content-name-mismatch)
+    h("span", { class: "stepper-einheit", "aria-hidden": "true" }, o.einheit));
 
   const zeichnen = (): void => {
     const text = formatZahl(wert, dez);

@@ -7,6 +7,12 @@ inhalt=${1:-../dist/content}
 test -f "$inhalt/manifest.json" || { echo "Inhaltspaket fehlt: $inhalt"; exit 2; }
 dist="$PWD/dist-check"
 bilder="$PWD/check-screens"
+# Gleiche Schrift lokal wie in CI (Umbrüche hängen an der Schriftmetrik). Ohne DejaVu: Systemschrift mit Warnung.
+if [ -f /usr/share/fonts/truetype/dejavu/DejaVuSans.ttf ]; then
+  export FONTCONFIG_FILE="$PWD/ui/checks/fonts.conf"
+else
+  echo "WARNUNG: DejaVu fehlt – Layout-Prüfungen können von CI abweichen"
+fi
 node ui/scripts/esbuild-lokal.mjs "$dist"
 cp -r "$inhalt" "$dist/content"
 mkdir -p "$bilder"

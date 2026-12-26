@@ -106,3 +106,6 @@
 .eigen-feld .feld-auswahl { width: 100%; flex: none; }
 .eigen-feld textarea.feld-text { min-height: 6rem; padding-block: var(--space-12); resize: vertical; }
 .eigene-notiz { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; }
+
+/* In umbrechenden Reihen darf auch ein Badge umbrechen (200 % Schrift, breite Schriften). */
+.reihe > .badge { white-space: normal; min-width: 0; overflow-wrap: anywhere; }

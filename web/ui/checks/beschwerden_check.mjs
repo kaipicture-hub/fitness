@@ -332,7 +332,7 @@ async function bannerZeile() {
       const alle = await p.evaluate(async () => (await (await fetch("content/katalog.json")).json()).filter((x) => (x.anpassungen ?? []).length).map((x) => x.id).slice(0, 60));
       for (const kandidat of alle) { await hash(p, `/uebungen/${kandidat}`, ".seite-detail[data-bereit]"); if ((await p.locator("[data-aktion='so-gehts']").count()) === 1) { gefunden = kandidat; break; } }
     }
-    ok(`Banner-Zeile${zoom ? " (200 %)" : ""}: Übung mit „So geht’s / Anpassung nutzen / Alternative“ gefunden`, !!gefunden, gefunden ?? "");
+    ok(`Banner-Zeile${zoom ? " (200 %)" : ""}: Übung mit „So geht’s / Anpassen / Alternative“ gefunden`, !!gefunden, gefunden ?? "");
     if (gefunden) {
       const r = await p.evaluate(() => [...document.querySelectorAll(".hinweise .banner-aktionen .btn")].map((b) => { const q = b.getBoundingClientRect(); return { t: b.textContent, top: Math.round(q.top), h: Math.round(q.height), w: Math.round(q.width), l: q.left, r: q.right }; }));
       const einzeilig = new Set(r.map((x) => x.top)).size === 1;
