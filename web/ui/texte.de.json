@@ -1321,6 +1321,8 @@
     "titel": "Nicht gespeichert",
     "fehler": "Speichern fehlgeschlagen: Der Gerätespeicher ist voll oder gesperrt. Neue Daten gehen beim Schließen verloren. Exportiere jetzt deine Daten und schaffe Platz.",
     "nurRam": "Der Speicher ließ sich nicht öffnen. Alles, was du jetzt einträgst, geht beim Schließen der App verloren. Exportiere deine Daten regelmäßig.",
+    "andererTabTitel": "Fitness ist schon in einem anderen Tab offen",
+    "andererTab": "Schließe den anderen Tab. Danach geht es hier von selbst weiter.",
     "export": "Daten exportieren",
     "satzNichtGespeichert": "Satz erledigt, aber nicht gespeichert"
   },

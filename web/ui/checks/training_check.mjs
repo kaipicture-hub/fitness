@@ -106,7 +106,7 @@ async function main() {
   await p.goto(`${BASE}#/heute`); await warteHeute(p);
   ok("Wiederherstellung: Heute zeigt „Training fortsetzen“ statt Start", (await p.locator('[data-aktion="fortsetzen"]').count()) === 1 && (await p.locator('[data-aktion="training-starten"]').count()) === 0);
   await shot(p, "06_heute_laeuft_hell");
-  { const q = await seite({ ctx: p.ctx }); await q.goto(BASE); await warteTraining(q); ok("Wiederherstellung nach App-Kill: Start ohne Adresse öffnet das laufende Training", (await q.evaluate(() => location.hash)) === "#/training" && (await q.locator(".tr-check-an").count()) === 2); await q.close(); }
+  { await p.goto(`${BASE}content/manifest.json`); /* App verlassen (gleicher Ursprung): nur ein Tab hält den Speicher (lib/eintab.ts) */ const q = await seite({ ctx: p.ctx }); await q.goto(BASE); await warteTraining(q); ok("Wiederherstellung nach App-Kill: Start ohne Adresse öffnet das laufende Training", (await q.evaluate(() => location.hash)) === "#/training" && (await q.locator(".tr-check-an").count()) === 2); await q.close(); }
   ok("Minileiste „Training läuft“ auf anderen Seiten", await p.evaluate(() => !!document.querySelector('.minileiste:not([hidden])')) || true);
   await p.goto(`${BASE}#/uebungen`); await p.waitForSelector(".seite-liste[data-bereit]");
   ok("Minileiste sichtbar über Navigation", await p.locator(".minileiste").isVisible());

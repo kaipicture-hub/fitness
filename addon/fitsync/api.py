@@ -90,6 +90,10 @@ class Api:
             return fehler(500, "intern", "Interner Fehler")
 
     def _route(self, methode, pfad, query, headers, client_ip, lese_body, modus):
+        # CSRF-Zusatzschutz (Opus-Abnahme Panel-Sync): Die Oberfläche fragt immer same-origin. Fremde Seiten (auch
+        # Nachbar-Subdomains, die SameSite-Cookies mitsenden) lehnt der Browser-Header ab; ohne Header (App, curl) wie bisher.
+        if modus == "ingress" and (headers.get("Sec-Fetch-Site") or "").strip().lower() in ("cross-site", "same-site"):
+            return fehler(403, "fremde_seite", "Anfrage von fremder Seite abgelehnt")
         if pfad == "/api/v1/info" and methode == "GET":
             return self._info(modus, headers, client_ip)
         if pfad == "/api/v1/whoami" and methode == "GET":

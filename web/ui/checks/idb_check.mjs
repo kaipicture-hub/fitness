@@ -145,6 +145,26 @@ for (const stoer of ["voll", "abbruch"]) {
   await ende(p);
 }
 
+// ===== Zwei Tabs im selben Browser: nur einer arbeitet mit dem Speicher (lib/eintab.ts), der zweite wartet und übernimmt danach
+{
+  const p = await seite();
+  await p.evaluate(() => window.__fit.store.einfuegen("koerperwerte", { datum: "2026-01-03", gewicht_kg: 80, quelle: "manuell" }));
+  await p.evaluate(() => window.__fit.store.flush());
+  const q = await p.ctx.newPage(); q.fehler = []; q.ctx = p.ctx;
+  q.on("pageerror", (e) => q.fehler.push(String(e)));
+  await q.goto(`${BASE}#/heute`);
+  await q.waitForSelector("[data-anderer-tab]", { timeout: 10000 }).catch(() => undefined);
+  const wartet = (await q.locator("[data-anderer-tab]").count()) === 1 && (await q.locator(".seite").count()) === 0 && (await q.evaluate(() => window.__fit === undefined));
+  ok("Zwei Tabs: zweiter Tab wartet mit Hinweis, öffnet den Speicher nicht", wartet);
+  await p.screenshot({ path: join(shots, "zwei_tabs_erster.png") }); await q.screenshot({ path: join(shots, "zwei_tabs_zweiter.png") });
+  fehlerAlle.push(...p.fehler); await p.close();
+  await q.waitForSelector(".seite", { timeout: 20000 }).catch(() => undefined);
+  ok("Zwei Tabs: nach Schließen des ersten startet der zweite von selbst mit dessen Daten", (await q.locator("[data-anderer-tab]").count()) === 0 && (await zahl(q, "koerperwerte")) === 1);
+  await q.reload(); await q.waitForSelector(".seite", { timeout: 60000 });
+  ok("Zwei Tabs: Neuladen im selben Tab wartet nicht", (await q.locator("[data-anderer-tab]").count()) === 0);
+  await ende(q);
+}
+
 // ===== 10 Jahre: 31 200 Sätze
 {
   const p = await seite();

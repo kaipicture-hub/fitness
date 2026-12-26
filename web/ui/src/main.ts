@@ -11,6 +11,8 @@ import { setzeSpeicherStatus } from "./lib/speicherstatus.ts";
 import { starteFastenWaechter } from "./pages/einstellungen/fastenlogik.ts";
 import { toast } from "./components/toast.ts";
 import { t } from "./lib/texte.ts";
+import { alleinzugriff } from "./lib/eintab.ts";
+import { h } from "./lib/dom.ts";
 
 // WP8: UI-Grundgerüst (framework-frei, siehe docs/WP8). Plattform-Anbindung (Ping/Insets) folgt mit WP11.
 themeInit();
@@ -22,6 +24,13 @@ async function start(): Promise<void> {
   if (huelle) {
     await oeffneHuellenStore(huelle);
   } else {
+    // Nur ein Tab je Browser mit dem Speicher (gemeinsamer Oplog/Cursor in IndexedDB); weitere warten mit Hinweis
+    const app = document.getElementById("app");
+    await alleinzugriff(() => {
+      app?.replaceChildren(h("main", { class: "leer", role: "status", style: "padding: var(--space-24) var(--space-16)", "data-anderer-tab": "" },
+        h("h1", {}, t("speicher.andererTabTitel")), h("p", {}, t("speicher.andererTab"))));
+    });
+    app?.replaceChildren();
     try {
       // Jeder Browser ist ein eigenes Gerät (eigene HLC- und Sync-ID)
       const g = await bereiteWebGeraet(await oeffneWebSpeicher());

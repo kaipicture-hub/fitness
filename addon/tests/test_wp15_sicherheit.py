@@ -145,6 +145,19 @@ class BesitzerUndSchluesselTest(unittest.TestCase):
             self.assertEqual(anfrage(self.port, methode, pfad, body, FREMD)[0], 403, pfad)
         self.assertEqual(anfrage(self.port, "GET", "/api/v1/export", header=BESITZER)[0], 200)
 
+    def test_fremde_seite_csrf(self):
+        """Opus-Abnahme Panel-Sync: Browser-Anfragen fremder Seiten (Sec-Fetch-Site) auch mit Besitzer-Sitzung abgelehnt."""
+        for wert in ("cross-site", "same-site", "Cross-Site"):
+            h = {**BESITZER, "Sec-Fetch-Site": wert}
+            for methode, pfad, body in (("GET", "/api/v1/export", None), ("POST", "/api/v1/sync", sync_body("x")),
+                                        ("POST", "/api/v1/devices", geraet_body("x")), ("GET", "/api/v1/info", None)):
+                s, roh = anfrage(self.port, methode, pfad, body, h)
+                self.assertEqual((s, json.loads(roh)["code"]), (403, "fremde_seite"), (wert, pfad))
+        for wert in ("same-origin", "none"):
+            self.assertEqual(anfrage(self.port, "GET", "/api/v1/export", header={**BESITZER, "Sec-Fetch-Site": wert})[0], 200)
+        # Geräteport (Bearer) wertet den Header nicht aus: kein Browser-Cookie im Spiel
+        self.assertEqual(anfrage(self.dport, "GET", "/api/v1/info", header={"Sec-Fetch-Site": "cross-site"})[0], 401)
+
     def test_doppelter_nutzer_header(self):
         paare = list(FREMD.items()) + [("X-Remote-User-Id", "u-besitzer")]
         self.assertEqual(anfrage(self.port, "GET", "/api/v1/export", header=paare)[0], 403)
