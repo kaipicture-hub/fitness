@@ -1,5 +1,5 @@
 {
- "$comment": "Vertragsszenarien Sync (WP7): Python-Server und TS-Client prüfen dieselben Abläufe. Platzhalter <epoch> = Server-Epoche. Server-Zeit fest = now_ms. erwartet_client.zeilen ohne Tabelle geraete (servergepflegt).",
+ "$comment": "Vertragsszenarien Sync (WP7): Python-Server und TS-Client prüfen dieselben Abläufe. Platzhalter <epoch> = Server-Epoche. Server-Zeit fest = now_ms. erwartet_client.zeilen ohne Tabelle geraete (servergepflegt). server.rueckspruch: nach `vorher` wird der Server auf eine Sicherung seines Stands zurückgesetzt (echter Rücksprung, <epoch> = neue Epoche). client_start_kv: Anfangszustand des Client-kv (sync_state/sync_cursor).",
  "now_ms": 1800000000000,
  "szenarien": [
   {
@@ -1146,6 +1146,295 @@
       "hlc": {
        "datum": "01a3185c2cdb-0000-9ec7f2f2",
        "gewicht_kg": "01a3185c2cdb-0001-9ec7f2f2"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "rueckspruch_verwerfen",
+   "beschreibung": "Server wurde auf eine Sicherung zurückgesetzt (Rücksprung, server.rueckspruch): Client mit alter Epoche und ungesendeter Änderung bekommt verwerfen (nichts übernommen), verwirft seinen Stand und holt mit epoch=null/cursor=0 den Serverstand neu",
+   "geraet": {
+    "id": "geraet-a",
+    "name": "Handy",
+    "plattform": "android",
+    "app_version": "1.0.0"
+   },
+   "client_jetzt_ms": 1800000000000,
+   "client_optionen": {},
+   "client_start_kv": {
+    "sync_state": "{\"epoch\": \"00000000000000aa\", \"registriert\": true}",
+    "sync_cursor": "5"
+   },
+   "server": {
+    "rueckspruch": true
+   },
+   "vorher": [
+    {
+     "pfad": "/api/v1/devices",
+     "geraet": {
+      "id": "geraet-a",
+      "name": "Handy",
+      "plattform": "android",
+      "app_version": "1.0.0"
+     },
+     "request": {
+      "device_id": "geraet-a",
+      "name": "Handy",
+      "plattform": "android",
+      "app_version": "1.0.0",
+      "user_schema": 1
+     }
+    },
+    {
+     "pfad": "/api/v1/devices",
+     "geraet": {
+      "id": "geraet-b",
+      "name": "Browser",
+      "plattform": "web",
+      "app_version": "1.0.0"
+     },
+     "request": {
+      "device_id": "geraet-b",
+      "name": "Browser",
+      "plattform": "web",
+      "app_version": "1.0.0",
+      "user_schema": 1
+     }
+    },
+    {
+     "pfad": "/api/v1/sync",
+     "geraet": {
+      "id": "geraet-b",
+      "name": "Browser",
+      "plattform": "web",
+      "app_version": "1.0.0"
+     },
+     "request": {
+      "device_id": "geraet-b",
+      "user_schema": 1,
+      "cursor": 0,
+      "limit": 2000,
+      "epoch": null,
+      "changes": [
+       {
+        "tbl": "workouts",
+        "id": "0193a1b2-c3d4-7000-8000-000000000001",
+        "f": {
+         "gestartet_am": [
+          1799999995000,
+          "01a3185c3c78-0000-9ec7f2f2"
+         ],
+         "datum": [
+          "2027-01-15",
+          "01a3185c3c78-0001-9ec7f2f2"
+         ],
+         "zeitzone": [
+          "Europe/Berlin",
+          "01a3185c3c78-0002-9ec7f2f2"
+         ],
+         "status": [
+          "aktiv",
+          "01a3185c3c78-0003-9ec7f2f2"
+         ]
+        },
+        "v": 1
+       }
+      ]
+     }
+    }
+   ],
+   "ops": [
+    {
+     "setze": [
+      "settings",
+      "einheit",
+      {
+       "wert": "lb"
+      }
+     ]
+    }
+   ],
+   "schritte": [
+    {
+     "pfad": "/api/v1/sync",
+     "request": {
+      "device_id": "geraet-a",
+      "user_schema": 1,
+      "cursor": 5,
+      "limit": 2000,
+      "epoch": "00000000000000aa",
+      "changes": [
+       {
+        "tbl": "settings",
+        "id": "einheit",
+        "f": {
+         "wert": [
+          "lb",
+          "01a3185c5000-0000-9dc7f15f"
+         ]
+        },
+        "v": 1
+       }
+      ]
+     },
+     "status": 200,
+     "antwort": {
+      "applied": 0,
+      "rejected": [
+       {
+        "i": 0,
+        "tbl": "settings",
+        "id": "einheit",
+        "feld": null,
+        "code": "rueckspruch",
+        "grund": "Daten wurden auf eine Sicherung zurückgesetzt; dieses Gerät muss seinen alten Stand verwerfen (App aktualisieren)"
+       }
+      ],
+      "cursor": 0,
+      "has_more": false,
+      "changes": [],
+      "epoch": "<epoch>",
+      "reset": true,
+      "verwerfen": true,
+      "rueckspruch": {
+       "am_ms": 1800000000000,
+       "sicherung_s": null
+      },
+      "server_time_ms": 1800000000000
+     }
+    },
+    {
+     "pfad": "/api/v1/sync",
+     "request": {
+      "device_id": "geraet-a",
+      "user_schema": 1,
+      "cursor": 0,
+      "limit": 2000,
+      "epoch": null,
+      "changes": []
+     },
+     "status": 200,
+     "antwort": {
+      "applied": 0,
+      "rejected": [],
+      "cursor": 3,
+      "has_more": false,
+      "changes": [
+       {
+        "tbl": "geraete",
+        "id": "geraet-a",
+        "f": {
+         "name": [
+          "Handy",
+          "01a3185c5000-0000-00000000"
+         ],
+         "plattform": [
+          "android",
+          "01a3185c5000-0001-00000000"
+         ],
+         "app_version": [
+          "1.0.0",
+          "01a3185c5000-0002-00000000"
+         ],
+         "user_schema": [
+          1,
+          "01a3185c5000-0003-00000000"
+         ],
+         "ha_user_id": [
+          "u-admin",
+          "01a3185c5000-0004-00000000"
+         ],
+         "zuletzt_sync_am": [
+          1800000000000,
+          "01a3185c5000-0005-00000000"
+         ]
+        },
+        "v": 1,
+        "seq": 1
+       },
+       {
+        "tbl": "geraete",
+        "id": "geraet-b",
+        "f": {
+         "name": [
+          "Browser",
+          "01a3185c5000-0006-00000000"
+         ],
+         "plattform": [
+          "web",
+          "01a3185c5000-0007-00000000"
+         ],
+         "app_version": [
+          "1.0.0",
+          "01a3185c5000-0008-00000000"
+         ],
+         "user_schema": [
+          1,
+          "01a3185c5000-0009-00000000"
+         ],
+         "ha_user_id": [
+          "u-admin",
+          "01a3185c5000-000a-00000000"
+         ],
+         "zuletzt_sync_am": [
+          1800000000000,
+          "01a3185c5000-000b-00000000"
+         ]
+        },
+        "v": 1,
+        "seq": 2
+       },
+       {
+        "tbl": "workouts",
+        "id": "0193a1b2-c3d4-7000-8000-000000000001",
+        "f": {
+         "gestartet_am": [
+          1799999995000,
+          "01a3185c3c78-0000-9ec7f2f2"
+         ],
+         "datum": [
+          "2027-01-15",
+          "01a3185c3c78-0001-9ec7f2f2"
+         ],
+         "zeitzone": [
+          "Europe/Berlin",
+          "01a3185c3c78-0002-9ec7f2f2"
+         ],
+         "status": [
+          "aktiv",
+          "01a3185c3c78-0003-9ec7f2f2"
+         ]
+        },
+        "v": 1,
+        "seq": 3
+       }
+      ],
+      "epoch": "<epoch>",
+      "server_time_ms": 1800000000000
+     }
+    }
+   ],
+   "erwartet_client": {
+    "oplog": 0,
+    "cursor": 3,
+    "abgelehnt": [],
+    "fehler": null,
+    "zeilen": [
+     {
+      "tbl": "workouts",
+      "id": "0193a1b2-c3d4-7000-8000-000000000001",
+      "data": {
+       "gestartet_am": 1799999995000,
+       "datum": "2027-01-15",
+       "zeitzone": "Europe/Berlin",
+       "status": "aktiv"
+      },
+      "hlc": {
+       "gestartet_am": "01a3185c3c78-0000-9ec7f2f2",
+       "datum": "01a3185c3c78-0001-9ec7f2f2",
+       "zeitzone": "01a3185c3c78-0002-9ec7f2f2",
+       "status": "01a3185c3c78-0003-9ec7f2f2"
       }
      }
     ]
