@@ -14,8 +14,10 @@ OBEN = {"shoulder_l": 8, "shoulder_plane_l": 10, "shoulder_rot_l": 20, "elbow_l"
 FLOOR = {"type": "floor", "cx": 0, "w": 140, "d": 100}
 
 
-def hanteln(axis):
-    return [{"type": "dumbbell", "attach": g, "axis": axis} for g in ("grip_l", "grip_r")]
+def hanteln(axis, achse=None):
+    """achse "hand" (Requisit-Batch Hantelachse 27.12.2026): axis im Hand-System, dreht mit dem Unterarm (Neutralgriff)."""
+    return [dict({"type": "dumbbell", "attach": g, "axis": axis}, **({"achse": achse} if achse else {}))
+            for g in ("grip_l", "grip_r")]
 
 
 SCHWUNG = lambda text: {
@@ -59,7 +61,7 @@ POSEN = [
            "text": "Nimm leichtere Hanteln, unten den Ellbogen nicht ganz strecken.",
            "marke": {"point": "elbow_l", "kf": "unten", "views": ["seite"]},
            "keyframes": {"unten": {"pose": {"elbow_l": 26}, "fix": FEET, "free": FREE}}}]),
-    pose("hammercurl", hanteln([1, 0, 0]),
+    pose("hammercurl", hanteln([1, 0, 0], achse="hand"),   # Gate 9: Griff quer zum Unterarm in der Beugeebene (Hand-x)
          "Aufrechter Stand, die Hanteln hängen im Neutralgriff neben dem Körper.",
          "Die Ellbogen sind gebeugt, die Hanteln vor den Schultern, die Daumen zeigen nach oben.",
          [("unten", 0.0, "Handflächen zueinander.", "erste"), ("oben", 0.1, "Ellbogen am Körper.", "jede")],

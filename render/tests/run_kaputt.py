@@ -294,6 +294,14 @@ def p17_bank_im_ruecken(d):   # P17 hip-thrust: Bank 12 cm fusswaerts -> Ruecken
             p["x"] = [p["x"][0] + 12, p["x"][1] + 12]
     return d
 
+def p19_lh_fehler_griff_weit(d):   # P19 lh-hip-thrust: Fehlerspur hohlkreuz greift oben 13 cm weiter aussen -> Haende rutschen (S1)
+    for f in d["fehler"]:
+        if f["id"] == "hohlkreuz":
+            for k in f["keyframes"]["oben"]["fix"]:
+                if k["point"] == "grip_l":
+                    k["offset"][2] = 40
+    return d
+
 def p10_trx_anker_versetzt(d):   # P10 trx: Anker 110 cm versetzt -> Gurtlaenge aendert sich im Zug (A1, trx)
     for p in d["props"]:
         if p["type"] == "trx":
@@ -394,6 +402,34 @@ def p16_bank_kurz(d):   # P16 kh-rudern-einarmig: Bank endet vor der Stuetzhand 
             p["x"] = [p["x"][0], 36]
     return d
 
+
+# ---------------- Requisit-Batch Hantelachse (Opus 27.12.2026, Befund Gate 9 hammercurl) ----------------
+def _hanteln(d, **kw):
+    for p in d["props"]:
+        if p["type"] == "dumbbell":
+            for k, v in kw.items():
+                if v is None:
+                    p.pop(k, None)
+                else:
+                    p[k] = v
+    return d
+
+def rh_hammer_weltachse(d):   # hammercurl mit weltfester Achse [1,0,0]: Unterarm waagerecht -> Griff parallel zum Unterarm (HA)
+    return _hanteln(d, achse=None, axis=[1, 0, 0])
+
+def rh_hammer_achse_laengs(d):   # Achse im Hand-System entlang des Unterarms ([0,1,0]) -> Griff laengs statt quer (HA)
+    return _hanteln(d, achse="hand", axis=[0, 1, 0])
+
+def rh_achse_unbekannt(d):   # unbekannter Achsbezug
+    return _hanteln(d, achse="unterarm")
+
+def p18_wandsitz_wand_zurueck(d):   # P18 wandsitz: Wand 8 cm zu weit hinten -> Ruecken lehnt ins Leere (A1)
+    for p in d["props"]:
+        if p["type"] == "box":
+            p["at"][0] -= 8
+    return d
+
+
 FAELLE = [
     ("1_variante_ohne_wirkung", "kh-bankdruecken", k1, ["Normwert verfehlt: T-Form"]),
     ("2_rest_im_gelenk", "latzug-breit", k2, ["am Anschlag", "Fixpunkt-Rest"]),
@@ -445,6 +481,7 @@ FAELLE = [
     ("P9_tisch_kante_ueber_brust", "tisch-rudern", p9_tisch_ueber_brust, ["(S7)"]),
     ("P11_lst_erhoeht_bank_unter_bauch", "liegestuetz-erhoeht", p11_bank_unter_bauch, ["(S7)"]),
     ("P17_hip_thrust_bank_im_ruecken", "hip-thrust", p17_bank_im_ruecken, ["(S7)"]),
+    ("P19_lh_hip_thrust_griff_rutscht", "lh-hip-thrust", p19_lh_fehler_griff_weit, ["Griffabstand an der starren Stange"]),
     ("P16_rudern_kh_bank_vor_stuetzhand_zu_kurz", "kh-rudern-einarmig", p16_bank_kurz, ["palm_r liegt nicht auf Boden/Requisit"]),
     ("P13_tuerrahmen_zarge_versetzt", "tuerrahmen-rudern", p13_zarge_versetzt, ["liegt nicht auf Boden/Requisit"]),
     ("P12_sitz_steh_stuhl_zurueck", "sitz-steh", p12_stuhl_zurueck, ["liegt nicht auf Boden/Requisit"]),
@@ -474,6 +511,10 @@ FAELLE = [
     ("B1_beinpresse_stand_r4", alt("beinpresse"), None, ["Füße auf der Platte sichtbar", "von Requisit"]),
     ("B2_liegestuetz_erhoeht_stand_r4", alt("liegestuetz"), None, ["Kontakt palm_l liegt nicht auf Boden/Requisit"]),
     ("P15_curl_kabelstange_griff_rutscht", "kabel-curl", p15_kabelcurl_griff_rutscht, ["Griffabstand an der starren Stange"]),
+    ("HA_hammercurl_hantelachse_weltfest", "hammercurl", rh_hammer_weltachse, ["(HA Hantelachse)"]),
+    ("HA_hammercurl_hantelachse_laengs", "hammercurl", rh_hammer_achse_laengs, ["(HA Hantelachse)"]),
+    ("HA_dumbbell_achse_unbekannt", "hammercurl", rh_achse_unbekannt, ["achse 'unterarm' unbekannt"]),
+    ("P18_wandsitz_wand_zurueck", "wandsitz", p18_wandsitz_wand_zurueck, ["liegt nicht auf Boden/Requisit"]),
 ]
 
 ok_all = True

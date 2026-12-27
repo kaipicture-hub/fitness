@@ -284,6 +284,15 @@ def check(data, meta=None):
         pass
     except Exception as e:  # noqa: BLE001
         errs.append(f"Schema: {getattr(e, 'message', e)}"[:200])
+    _ha = []
+    for _q in list(data.get("props", [])) + [q for v in data.get("fehler", []) + data.get("anpassungen", []) for q in (v.get("props") or [])]:
+        if isinstance(_q, dict) and _q.get("type") == "dumbbell":     # Achsbezug vor dem Kompilieren pruefen (HA)
+            try:
+                P.dumbbell_frame(_q)
+            except ValueError as e:
+                _ha.append(f"{e} (HA Hantelachse)")
+    if _ha:
+        return errs + _ha, warns, lines
     views = data["views"]
     if len(views) != 2 or len({v["cam"] for v in views}) != 2:
         errs.append("Genau zwei Ansichten mit verschiedenen Kameras erforderlich")
@@ -619,6 +628,38 @@ STARR_TOL = 2.0                                   # cm Spannweite je Spur
 FEHLER_PROPS_FREI = ("dumbbell", "kettlebell", "bar", "langhantel", "line", "cable", "band", "kabel_griffe")   # haengen am Koerper
 
 
+HA_MIN_GRAD = 40.0    # Hantelgriff gegen Unterarm: Faust umschliesst den Griff quer (real ~90 Grad); bestehende Posen >= 48 Grad
+
+
+def _check_hantelachse(ex, errs):
+    """HA Hantelachse ∥ Unterarm (Requisit-Batch Hantelachse 27.12.2026, Befund Gate 9 hammercurl): der Griff einer
+    Kurzhantel liegt quer in der Faust.  Je Spur und Abtastpunkt Winkel Griffachse (Welt; mit `achse` relativ zur Hand)
+    gegen die Unterarmachse >= HA_MIN_GRAD.  Eine weltfeste Achse beim Neutralgriff (Curl) laeuft hier durch."""
+    for lbl, tr in ex.tracks():
+        for pr in tr.props:
+            if pr["type"] != "dumbbell" or not str(pr.get("attach", "")).startswith("grip_"):
+                continue
+            sd = pr["attach"][-1]
+            try:
+                fr = P.dumbbell_frame(pr)
+            except ValueError as e:
+                errs.append(f"[{lbl}] {e} (HA Hantelachse)")
+                continue
+            q = {"axis": pr.get("axis", [0, 0, 1]), "frame": fr}
+            schlecht = None
+            for s in tr.full_samples():
+                S = tr.model.fk(s)
+                ax = P.prim_world(S, q)[1]
+                fa = P.seg_axis(f"farm_{sd}", S[f"farm_{sd}"][1])
+                n = math.sqrt(sum(x * x for x in fa)) or 1.0
+                w = math.degrees(math.acos(min(abs(sum(a * b for a, b in zip(ax, fa))) / n, 1.0)))
+                if schlecht is None or w < schlecht:
+                    schlecht = w
+            if schlecht is not None and schlecht < HA_MIN_GRAD:
+                errs.append(f"[{lbl}] Hantel an {pr['attach']}: Griffachse fast parallel zum Unterarm (min {schlecht:.0f} Grad, "
+                            f"Soll >= {HA_MIN_GRAD:.0f}; Neutralgriff: \"achse\": \"hand\") (HA Hantelachse)")
+
+
 def _check_trapbar(ex, errs):
     """Trap-Bar (09.12.): Fuesse stehen in Basis-Keyframes mittig IM Rahmen (x zwischen den Quer-Streben, z innerhalb der Griffe);
     die Haende halten die Griffe (Rahmen haengt an grip_*, Haelse entlang z)."""
@@ -827,6 +868,7 @@ def check_r5(data, meta, ex, nm, views, errs, warns, lines):
 
     _check_p56_props(ex, errs)
     _check_trapbar(ex, errs)
+    _check_hantelachse(ex, errs)
     _check_pilot_opus(data, meta, ex, nm_raw, errs)
     _check_s6_s7(ex, errs)
     _check_s8(ex, errs)

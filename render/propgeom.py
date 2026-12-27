@@ -39,8 +39,12 @@ def _resolve(S, x):
 
 def anchor(S, pr):
     c = P.point(S, pr["attach"]) if pr.get("attach") else (0.0, 0.0, 0.0)
-    a = pr.get("at", [0, 0, 0])
+    a = P.prim_vec(S, pr, pr.get("at", [0, 0, 0]))      # `frame`: at im Segment-System
     return (c[0] + a[0], c[1] + a[1], c[2] + a[2])
+
+
+def axis(S, pr):
+    return _norm(P.prim_vec(S, pr, pr["axis"]))
 
 
 def is_held(pr):
@@ -80,7 +84,7 @@ def sdist(S, pr, p):
         return out + min(max(dd), 0.0)
     if t == "cyl":
         c = anchor(S, pr)
-        ax = _norm(pr["axis"])
+        ax = axis(S, pr)
         d = _sub(p, c)
         al = _dot(d, ax)
         rad = math.sqrt(max(_dot(d, d) - al * al, 0.0))
@@ -211,7 +215,7 @@ def prim_outline(S, pr, cam):
         return ("poly", _hull(pts)), _proj3(cam, c)[2]
     if t == "cyl":
         c = anchor(S, pr)
-        ax = _norm(pr["axis"])
+        ax = axis(S, pr)
         tt = (0, 1, 0) if abs(ax[1]) < 0.9 else (1, 0, 0)
         u = _norm((ax[1] * tt[2] - ax[2] * tt[1], ax[2] * tt[0] - ax[0] * tt[2], ax[0] * tt[1] - ax[1] * tt[0]))
         v = (ax[1] * u[2] - ax[2] * u[1], ax[2] * u[0] - ax[0] * u[2], ax[0] * u[1] - ax[1] * u[0])

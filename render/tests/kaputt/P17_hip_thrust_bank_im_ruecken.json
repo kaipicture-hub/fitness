@@ -242,8 +242,8 @@
       "keyframes": {
         "oben": {
           "pose": {
-            "trunk": -70,
-            "hip_l": 32
+            "trunk": -68,
+            "hip_l": 36
           },
           "fix": [
             {

@@ -710,6 +710,43 @@ def _r(v, d=1):
     return round(v, d)
 
 
+# Requisit-Achse relativ zum Segment (Requisit-Batch Hantelachse, 27.12.2026): ein Primitiv mit `frame` (Segmentname, z. B.
+# "hand_l") hat `at` und `axis` im Segment-Koordinatensystem; Welt = R_seg * Vektor.  Ohne `frame`: Weltkoordinaten (wie bisher).
+# Gleiche Rechnung in render/runtime/fitfig.js (primWorld).
+ACHSE_SEGMENTE = ("hand", "farm")
+
+
+def prim_vec(S, pr, v):
+    if pr.get("frame"):
+        return mv(S[pr["frame"]][1], tuple(v))
+    return tuple(v)
+
+
+def prim_world(S, pr):
+    """-> (Ankerpunkt Welt, Achse Welt normiert | None)."""
+    c = point(S, pr["attach"]) if pr.get("attach") else (0.0, 0.0, 0.0)
+    c = vadd(c, prim_vec(S, pr, pr.get("at", [0, 0, 0])))
+    ax = None
+    if pr.get("axis") is not None:
+        ax = prim_vec(S, pr, pr["axis"])
+        n = math.sqrt(sum(x * x for x in ax)) or 1.0
+        ax = tuple(x / n for x in ax)
+    return c, ax
+
+
+def dumbbell_frame(pr):
+    """dumbbell `achse`: fehlt/"welt" -> None (Weltachse); "hand"/"farm" -> Segment der haltenden Seite (hand_l ...)."""
+    a = pr.get("achse", "welt")
+    if a == "welt":
+        return None
+    if a not in ACHSE_SEGMENTE:
+        raise ValueError(f"dumbbell achse '{a}' unbekannt (welt | {' | '.join(ACHSE_SEGMENTE)})")
+    sd = str(pr.get("attach", ""))[-2:]
+    if sd not in ("_l", "_r"):
+        raise ValueError(f"dumbbell achse '{a}' braucht attach grip_l/grip_r (ist '{pr.get('attach')}')")
+    return a + sd
+
+
 def expand_props(props):
     """Zusammengesetzte Requisiten -> Primitive (box, cyl, sphere, line, floor) fuer fitfig.js."""
     out = []
@@ -751,6 +788,9 @@ def expand_props(props):
             ax = [c / n for c in ax]
             k = pr.get("size", 1.0)
             base = {"attach": pr["attach"]}
+            fr = dumbbell_frame(pr)
+            if fr:
+                base["frame"] = fr        # axis/at im Segment-System (Neutralgriff dreht mit dem Unterarm)
             out.append(dict(base, type="cyl", at=[0, 0, 0], axis=ax, r=1.5 * k, length=15 * k, color="equip_dark"))
             for sg in (-1, 1):
                 out.append(dict(base, type="cyl", at=[sg * 9.8 * k * c for c in ax], axis=ax, r=7.4 * k, length=4.6 * k,
@@ -859,7 +899,7 @@ def prop_points(pr, tr):
         pts = []
         r = pr.get("r", 3) + pr.get("length", 0) / 2 + 2
         for s in tr.full_samples()[::4]:
-            c = vadd(point(tr.model.fk(s), pr["attach"]), tuple(pr.get("at", [0, 0, 0])))
+            c = prim_world(tr.model.fk(s), pr)[0]
             pts += [vadd(c, (dx, dy, dz)) for dx in (-r, r) for dy in (-r, r) for dz in (-r, r)]
         return pts
     if t == "box":
@@ -965,6 +1005,29 @@ def report(data):
                       f"   | Ansicht2 {b2[0]:7.1f} {b2[1]:7.1f}")
 
 
+def gesperrte_posen():
+    """Posen-ids, die nicht kompiliert und nicht ausgeliefert werden (normen.json `gesperrt`: id -> Grund)."""
+    n = load_json(os.path.join(PROJECT, "data", "poses", "normen.json"))
+    return dict(n.get("gesperrt") or {})
+
+
+def abgenommene_posen():
+    """Pose-Gate (27.12.2026): nur einzeln von Opus abgenommene Posen werden kompiliert/ausgeliefert
+    (normen.json `posen_abgenommen`: id -> "angenommen Opus <Datum> ..."); Familienfreigabe allein reicht nicht."""
+    n = load_json(os.path.join(PROJECT, "data", "poses", "normen.json"))
+    return {k: v for k, v in (n.get("posen_abgenommen") or {}).items() if str(v).startswith("angenommen")}
+
+
+def kompilier_sperre(pid):
+    """None, wenn die Pose kompiliert werden darf, sonst Grund."""
+    sp = gesperrte_posen()
+    if pid in sp:
+        return f"gesperrt ({sp[pid]})"
+    if pid not in abgenommene_posen():
+        return "nicht einzeln abgenommen (normen.json posen_abgenommen)"
+    return None
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("pose", nargs="?")
@@ -983,6 +1046,11 @@ def main():
         os.makedirs(COMPILED, exist_ok=True)
         bad = 0
         for pid in a.compile:
+            grund = kompilier_sperre(pid)
+            if grund:
+                print(f"{pid:28s} NICHT kompiliert: {grund}")
+                bad += 1
+                continue
             data = load_json(os.path.join(PROJECT, "data", "poses", pid + ".json"))
             errs, warns, lines = check(data, ex_meta_for(data["id"]))
             if errs:
@@ -1003,6 +1071,13 @@ def main():
                 continue
             data = load_json(os.path.join(pdir, fn))
             if data.get("version") != 2:
+                continue
+            grund = kompilier_sperre(data["id"])
+            if grund:     # gesperrt / nicht abgenommen: keine kompilierte Datei (auch keine veraltete)
+                alt = os.path.join(COMPILED, fn)
+                if os.path.exists(alt):
+                    os.remove(alt)
+                print(f"{data['id']:28s} NICHT kompiliert: {grund}")
                 continue
             errs, warns, lines = check(data, ex_meta_for(data["id"]))
             status = "FEHLER" if errs else ("WARN" if warns else "ok")

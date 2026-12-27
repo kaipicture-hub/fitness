@@ -1,6 +1,53 @@
 {
  "_beschreibung": "Zentrale Normwerte je Bewegungsmuster und Familie (Posen v2). Posen-Dateien referenzieren nur Rollen/IDs; Batch-Agenten aendern diese Datei NICHT. Aenderungen nur nach Pruefer-Freigabe (Physio). Rollen: start = erster Keyframe, umkehr = end_keyframe, alle = jeder Keyframe, sonst Keyframe-Name. 'ansicht': 2 = Messung in der Bildprojektion der zweiten Ansicht. 'zuordnung': Übungs-id -> Norm-Familie (vor 'familie' aus exercises.json). 'flug': A7-Ausnahme (Flugphase bis max_cm). Familien-'_meta': Ansichten, Startkonvention, Requisiten (Information für Batch-Agenten).",
  "_status": "freigegeben Opus 2026-12-04 (10 Vorlagen-Familien, R5) + Prio 1 Opus 2026-12-07: 106 Familien, Status je Familie in '_status' (freigegeben / vorläufig – Eichung an erster Pose / gesperrt bis …). Kalibrierregel: out/review/normen_prio1_review.md §3. Änderungen: out/review/normen_aenderungen.md",
+ "posen_abgenommen": {
+  "band-curl": "angenommen Opus (Bestand bis Gate 9 2026-12-27, vor Einführung der Posen-Liste: abgenommen und kompiliert)",
+  "band-rudern-sitzend": "angenommen Opus (Bestand bis Gate 9 2026-12-27, vor Einführung der Posen-Liste: abgenommen und kompiliert)",
+  "beinpresse": "angenommen Opus (Bestand bis Gate 9 2026-12-27, vor Einführung der Posen-Liste: abgenommen und kompiliert)",
+  "beinstrecker": "angenommen Opus (Bestand bis Gate 9 2026-12-27, vor Einführung der Posen-Liste: abgenommen und kompiliert)",
+  "brustdehnung-tuer": "angenommen Opus (Bestand bis Gate 9 2026-12-27, vor Einführung der Posen-Liste: abgenommen und kompiliert)",
+  "brustpresse-maschine": "angenommen Opus (Bestand bis Gate 9 2026-12-27, vor Einführung der Posen-Liste: abgenommen und kompiliert)",
+  "crunch": "angenommen Opus (Bestand bis Gate 9 2026-12-27, vor Einführung der Posen-Liste: abgenommen und kompiliert)",
+  "dead-bug": "angenommen Opus (Bestand bis Gate 9 2026-12-27, vor Einführung der Posen-Liste: abgenommen und kompiliert)",
+  "dead-hang": "angenommen Opus (Bestand bis Gate 9 2026-12-27, vor Einführung der Posen-Liste: abgenommen und kompiliert)",
+  "dips-brust": "angenommen Opus (Bestand bis Gate 9 2026-12-27, vor Einführung der Posen-Liste: abgenommen und kompiliert)",
+  "glute-bridge": "angenommen Opus (Bestand bis Gate 9 2026-12-27, vor Einführung der Posen-Liste: abgenommen und kompiliert)",
+  "hackenschmidt": "angenommen Opus (Bestand bis Gate 9 2026-12-27, vor Einführung der Posen-Liste: abgenommen und kompiliert)",
+  "hip-thrust": "angenommen Opus (Bestand bis Gate 9 2026-12-27, vor Einführung der Posen-Liste: abgenommen und kompiliert)",
+  "hyperextension": "angenommen Opus (Bestand bis Gate 9 2026-12-27, vor Einführung der Posen-Liste: abgenommen und kompiliert)",
+  "kabel-curl": "angenommen Opus (Bestand bis Gate 9 2026-12-27, vor Einführung der Posen-Liste: abgenommen und kompiliert)",
+  "kabel-rudern-sitzend": "angenommen Opus (Bestand bis Gate 9 2026-12-27, vor Einführung der Posen-Liste: abgenommen und kompiliert)",
+  "kh-bankdruecken": "angenommen Opus (Bestand bis Gate 9 2026-12-27, vor Einführung der Posen-Liste: abgenommen und kompiliert)",
+  "kh-curl": "angenommen Opus (Bestand bis Gate 9 2026-12-27, vor Einführung der Posen-Liste: abgenommen und kompiliert)",
+  "kh-rdl": "angenommen Opus (Bestand bis Gate 9 2026-12-27, vor Einführung der Posen-Liste: abgenommen und kompiliert)",
+  "kh-rudern-einarmig": "angenommen Opus (Bestand bis Gate 9 2026-12-27, vor Einführung der Posen-Liste: abgenommen und kompiliert)",
+  "kh-schraegbankdruecken": "angenommen Opus (Bestand bis Gate 9 2026-12-27, vor Einführung der Posen-Liste: abgenommen und kompiliert)",
+  "kh-schulterdruecken": "angenommen Opus (Bestand bis Gate 9 2026-12-27, vor Einführung der Posen-Liste: abgenommen und kompiliert)",
+  "kh-seitheben": "angenommen Opus (Bestand bis Gate 9 2026-12-27, vor Einführung der Posen-Liste: abgenommen und kompiliert)",
+  "klimmzug": "angenommen Opus (Bestand bis Gate 9 2026-12-27, vor Einführung der Posen-Liste: abgenommen und kompiliert)",
+  "klimmzug-assist-maschine": "angenommen Opus (Bestand bis Gate 9 2026-12-27, vor Einführung der Posen-Liste: abgenommen und kompiliert)",
+  "latzug-breit": "angenommen Opus (Bestand bis Gate 9 2026-12-27, vor Einführung der Posen-Liste: abgenommen und kompiliert)",
+  "lh-bankdruecken": "angenommen Opus (Bestand bis Gate 9 2026-12-27, vor Einführung der Posen-Liste: abgenommen und kompiliert)",
+  "lh-curl": "angenommen Opus (Bestand bis Gate 9 2026-12-27, vor Einführung der Posen-Liste: abgenommen und kompiliert)",
+  "liegestuetz": "angenommen Opus (Bestand bis Gate 9 2026-12-27, vor Einführung der Posen-Liste: abgenommen und kompiliert)",
+  "liegestuetz-erhoeht": "angenommen Opus (Bestand bis Gate 9 2026-12-27, vor Einführung der Posen-Liste: abgenommen und kompiliert)",
+  "miniband-seitgehen": "angenommen Opus (Bestand bis Gate 9 2026-12-27, vor Einführung der Posen-Liste: abgenommen und kompiliert)",
+  "plank": "angenommen Opus (Bestand bis Gate 9 2026-12-27, vor Einführung der Posen-Liste: abgenommen und kompiliert)",
+  "quadrizeps-dehnung-stehend": "angenommen Opus (Bestand bis Gate 9 2026-12-27, vor Einführung der Posen-Liste: abgenommen und kompiliert)",
+  "ruder-maschine": "angenommen Opus (Bestand bis Gate 9 2026-12-27, vor Einführung der Posen-Liste: abgenommen und kompiliert)",
+  "sitz-steh": "angenommen Opus (Bestand bis Gate 9 2026-12-27, vor Einführung der Posen-Liste: abgenommen und kompiliert)",
+  "sz-curl": "angenommen Opus (Bestand bis Gate 9 2026-12-27, vor Einführung der Posen-Liste: abgenommen und kompiliert)",
+  "sz-scottcurl": "angenommen Opus (Bestand bis Gate 9 2026-12-27, vor Einführung der Posen-Liste: abgenommen und kompiliert)",
+  "tisch-rudern": "angenommen Opus (Bestand bis Gate 9 2026-12-27, vor Einführung der Posen-Liste: abgenommen und kompiliert)",
+  "trap-bar-kreuzheben": "angenommen Opus (Bestand bis Gate 9 2026-12-27, vor Einführung der Posen-Liste: abgenommen und kompiliert)",
+  "trx-rudern": "angenommen Opus (Bestand bis Gate 9 2026-12-27, vor Einführung der Posen-Liste: abgenommen und kompiliert)",
+  "tuerrahmen-rudern": "angenommen Opus (Bestand bis Gate 9 2026-12-27, vor Einführung der Posen-Liste: abgenommen und kompiliert)",
+  "umgekehrtes-rudern": "angenommen Opus (Bestand bis Gate 9 2026-12-27, vor Einführung der Posen-Liste: abgenommen und kompiliert)",
+  "waden-dehnung-wand": "angenommen Opus (Bestand bis Gate 9 2026-12-27, vor Einführung der Posen-Liste: abgenommen und kompiliert)",
+  "hammercurl": "angenommen Opus 2026-12-27 (Requisit-Batch Hantelachse: dumbbell achse hand, out/review/requisit_hantelachse/bericht.md)"
+ },
+ "gesperrt": {},
  "muster": {
   "druecken-horizontal": {
    "umkehr_typ": "exzentrisch",
@@ -8820,7 +8867,7 @@
     "requisiten": [
      {
       "typ": "dumbbell|bar(sz/lh)|cable|band",
-      "zweck": "kh/hammer: dumbbell (Achse [0,0,1] Supination bzw. [1,0,0] Hammer); sz/lh: bar zwischen grip_r/grip_l (Griffbreite sz 22-34, lh 30-45); kabel: tiefe Rolle (y ~ 15-25, x vor den Füßen) `cable` handle `bar`; band: Band unter den Füßen (Anker ball_l/ball_r)"
+      "zweck": "kh/hammer: dumbbell (Achse [0,0,1] Supination bzw. [1,0,0] mit \"achse\": \"hand\" Hammer); sz/lh: bar zwischen grip_r/grip_l (Griffbreite sz 22-34, lh 30-45); kabel: tiefe Rolle (y ~ 15-25, x vor den Füßen) `cable` handle `bar`; band: Band unter den Füßen (Anker ball_l/ball_r)"
      },
      {
       "typ": "floor",
@@ -8876,14 +8923,14 @@
     "eichpose": "kh-curl",
     "varianten_reihenfolge": [
      "kh-curl (Eichpose)",
-     "hammercurl (nur Hantelachse [1,0,0])",
+     "hammercurl (Hantelachse [1,0,0], achse hand)",
      "kabel-curl (cable tief, handle bar)",
      "band-curl (Band unter den Füßen)",
      "sz-curl (bar sz, Griff 22–34)",
      "lh-curl (bar, Griff 30–45)"
     ]
    },
-   "_status": "freigegeben Opus 2026-12-27 (Gate 9: Eichpose kh-curl angenommen, out/review/opus_gate_9/bericht.md). Hinweis: hammercurl braucht Hantelachse relativ zum Unterarm (Requisit), bis dahin gesperrt."
+   "_status": "freigegeben Opus 2026-12-27 (Gate 9: Eichpose kh-curl angenommen, out/review/opus_gate_9/bericht.md). Hinweis: hammercurl braucht Hantelachse relativ zum Unterarm (Requisit), bis dahin gesperrt. Erledigt 2026-12-27: Requisit-Batch Hantelachse, hammercurl angenommen."
   },
   "scottcurl": {
    "pruefungen": [

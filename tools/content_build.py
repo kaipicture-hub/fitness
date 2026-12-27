@@ -138,6 +138,22 @@ def _pose_pruefen(args):
     return pid, None
 
 
+def gesperrt_pruefen(normen, pdir):
+    """normen.json `gesperrt` (id -> Grund) und `posen_abgenommen` (id -> "angenommen Opus …"): ausgeliefert wird nur eine
+    einzeln abgenommene, nicht gesperrte Pose; jede andere kompilierte Datei bricht den Build ab."""
+    sperre = normen.get("gesperrt") or {}
+    if not isinstance(sperre, dict):
+        raise BuildFehler("normen.json: 'gesperrt' muss ein Objekt id -> Grund sein")
+    da = sorted(p for p in sperre if os.path.exists(os.path.join(pdir, p + ".json")))
+    if da:
+        raise BuildFehler(f"gesperrte Posen haben eine kompilierte Datei (nie ausliefern; entfernen oder Sperre nach Abnahme aufheben): {da}")
+    abg = {k for k, v in (normen.get("posen_abgenommen") or {}).items() if str(v).startswith("angenommen")}
+    ohne = sorted(f[:-5] for f in os.listdir(pdir) if f.endswith(".json") and f[:-5] not in abg)
+    if ohne:
+        raise BuildFehler(f"kompilierte Posen ohne Einzelabnahme (normen.json posen_abgenommen; nie ausliefern): {ohne[:10]}")
+    return sperre
+
+
 def posen_sammeln(katalog_by_id, cache_dir=None, jobs=None):
     """Kompilierte Posen freigegebener Familien; je Pose check + Kompilier-Drift (parallel, mit Cache: Schlüssel = Quelle + normen + Übungsmeta + render/*.py)."""
     sys.path.insert(0, RENDER)
@@ -146,10 +162,13 @@ def posen_sammeln(katalog_by_id, cache_dir=None, jobs=None):
     normen = json.loads(normen_roh)
     pdir = d("poses_kompiliert")
     kandidaten, uebersprungen = [], []
+    sperre = gesperrt_pruefen(normen, pdir)
     for fn in sorted(os.listdir(pdir)):
         if not fn.endswith(".json"):
             continue
         pid = fn[:-5]
+        if pid in sperre:       # unerreichbar (gesperrt_pruefen bricht ab); doppelte Sicherung: nie ausliefern
+            raise BuildFehler(f"Pose {pid}: gesperrt ({sperre[pid]})")
         if pid not in katalog_by_id:
             raise BuildFehler(f"Pose {pid}: Übung fehlt im Katalog")
         if not os.path.exists(d("poses", fn)):

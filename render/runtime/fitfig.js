@@ -148,9 +148,17 @@
     var v = [a[1] * u[2] - a[2] * u[1], a[2] * u[0] - a[0] * u[2], a[0] * u[1] - a[1] * u[0]];
     return [u, v];
   }
+  // `frame` (Segmentname, z. B. hand_l): at/axis im Segment-System, Welt = R_seg * v (Hantelachse dreht mit dem Unterarm).
+  // Gleiche Rechnung wie render/pose3d.py prim_world.
+  function primVec(S, pr, v) { return pr.frame ? mv(S[pr.frame][1], v) : v; }
   function anchorPos(S, pr) {
     var c = pr.attach ? point(S, pr.attach) : [0, 0, 0];
-    return add(c, pr.at || [0, 0, 0]);
+    return add(c, primVec(S, pr, pr.at || [0, 0, 0]));
+  }
+  function primWorld(S, pr) {
+    var ax = null;
+    if (pr.axis) { ax = primVec(S, pr, pr.axis); var n = Math.hypot(ax[0], ax[1], ax[2]) || 1; ax = [ax[0] / n, ax[1] / n, ax[2] / n]; }
+    return {c: anchorPos(S, pr), axis: ax};
   }
   function primSvg(pr, S, cam, col, viewId) {
     var op = pr.opacity_by_view && pr.opacity_by_view[viewId] !== undefined ? pr.opacity_by_view[viewId] : pr.opacity;
@@ -167,7 +175,7 @@
       return {depth: P[2], svg: '<path d="' + d + '" fill="' + fill + '" stroke="' + edge + '" stroke-width="0.7" stroke-linejoin="round"' + (pr.opacity ? ' opacity="' + pr.opacity + '"' : '') + '/>'};
     }
     if (pr.type === 'cyl') {
-      var c2 = anchorPos(S, pr), ax = pr.axis, n = Math.hypot(ax[0], ax[1], ax[2]);
+      var c2 = anchorPos(S, pr), ax = primVec(S, pr, pr.axis), n = Math.hypot(ax[0], ax[1], ax[2]);
       ax = [ax[0] / n, ax[1] / n, ax[2] / n];
       var B = perpBasis(ax), seg = pr.sides || 20, ph = rad(pr.phase || 0), pts2 = [], hl = (pr.length || 1) / 2;
       for (var e = -1; e <= 1; e += 2) for (var q = 0; q < seg; q++) {
@@ -547,6 +555,6 @@
 
   global.FitFig = {
     init: function (assets) { A = assets; }, Player: Player, colorMap: colorMap,
-    _fk: fk, _point: point, _arr2p: arr2p, _camera: camera, _proj: proj
+    _fk: fk, _point: point, _arr2p: arr2p, _camera: camera, _proj: proj, _primWorld: primWorld
   };
 })(typeof window !== 'undefined' ? window : this);
