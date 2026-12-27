@@ -9,6 +9,7 @@ import androidx.webkit.WebViewCompat
 import androidx.webkit.WebViewFeature
 import de.kaipicture.fitness.kern.RpcRouter
 import java.util.concurrent.Executors
+import java.util.concurrent.RejectedExecutionException
 
 /**
  * JSON-RPC-Brücke zur Oberfläche (WebViewCompat.addWebMessageListener, kein addJavascriptInterface).
@@ -39,7 +40,11 @@ class Bruecke(private val router: RpcRouter) {
             }
             val roh = nachricht.data
             val ziel = if (roh != null && roh.contains("\"method\":\"persistenz.")) dbThread else pool
-            ziel.execute { router.verarbeite(roh) { sende(it) } }
+            // Nach beenden() (Activity zerstört) können noch Nachrichten eintreffen: verwerfen statt abstürzen.
+            if (ziel.isShutdown) return@addWebMessageListener
+            try {
+                ziel.execute { router.verarbeite(roh) { sende(it) } }
+            } catch (_: RejectedExecutionException) { /* Brücke wird gerade beendet */ }
         }
         return true
     }
