@@ -1,0 +1,389 @@
+{
+  "id": "kh-rudern-einarmig",
+  "version": 2,
+  "mirror": false,
+  "asymmetrisch": true,
+  "views": [
+    {
+      "id": "seite",
+      "cam": "side",
+      "yaw": 12,
+      "titel": "Seite"
+    },
+    {
+      "id": "ruecken",
+      "cam": "back",
+      "pitch": 35,
+      "titel": "Rücken"
+    }
+  ],
+  "props": [
+    {
+      "type": "floor",
+      "cx": 10,
+      "w": 220,
+      "d": 140
+    },
+    {
+      "type": "bench",
+      "x": [
+        -40,
+        70
+      ],
+      "height": 43,
+      "w": 30
+    },
+    {
+      "type": "dumbbell",
+      "attach": "grip_l",
+      "axis": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "hands": {
+    "l": "fist"
+  },
+  "keyframes": [
+    {
+      "name": "unten",
+      "pose": {
+        "root": [
+          0.2,
+          88.6,
+          22.3
+        ],
+        "trunk": 70,
+        "spine": 2,
+        "neck": 8,
+        "spine_rot": 0,
+        "hip_r": 69,
+        "hip_abd_r": -0.5,
+        "knee_r": 90,
+        "ankle_r": -50,
+        "hip_l": 72.4,
+        "hip_abd_l": 16.6,
+        "knee_l": 6,
+        "ankle_l": 4,
+        "shoulder_r": 61,
+        "shoulder_plane_r": 5,
+        "elbow_r": 10,
+        "wrist_r": 74,
+        "shoulder_l": 70,
+        "shoulder_plane_l": 5,
+        "shoulder_rot_l": 0,
+        "elbow_l": 10,
+        "wrist_l": 0,
+        "scap_pro_l": 3
+      },
+      "fix": [
+        {
+          "point": "knee_front_r",
+          "on": {
+            "y": 43
+          }
+        },
+        {
+          "point": "shin_low_r",
+          "on": {
+            "y": 43
+          }
+        },
+        {
+          "point": "palm_r",
+          "at": [
+            46,
+            43,
+            -6
+          ]
+        },
+        {
+          "point": "heel_l",
+          "at": [
+            -4,
+            0,
+            null
+          ]
+        },
+        {
+          "point": "ball_l",
+          "on": "floor"
+        }
+      ],
+      "free": [
+        "root3",
+        "trunk",
+        "hip",
+        "hip_abd",
+        "knee",
+        "ankle",
+        "shoulder_r",
+        "shoulder_plane_r",
+        "elbow_r",
+        "wrist_r"
+      ],
+      "hold": 0.3
+    },
+    {
+      "name": "oben",
+      "pose": {
+        "shoulder_l": -35,
+        "shoulder_plane_l": 0,
+        "shoulder_rot_l": 0,
+        "elbow_l": 90,
+        "scap_pro_l": -4
+      },
+      "fix": [
+        {
+          "point": "knee_front_r",
+          "at": "keep"
+        },
+        {
+          "point": "shin_low_r",
+          "at": "keep"
+        },
+        {
+          "point": "palm_r",
+          "at": "keep"
+        },
+        {
+          "point": "heel_l",
+          "at": "keep"
+        },
+        {
+          "point": "ball_l",
+          "at": "keep"
+        }
+      ],
+      "free": [
+        "root3",
+        "trunk",
+        "hip",
+        "knee",
+        "ankle",
+        "shoulder_r",
+        "elbow_r"
+      ],
+      "hold": 0.4
+    }
+  ],
+  "end_keyframe": "oben",
+  "tempo": [
+    {
+      "dauer": 1.0,
+      "typ": "konzentrisch"
+    },
+    {
+      "dauer": 2.0,
+      "typ": "exzentrisch"
+    }
+  ],
+  "phasen": {
+    "unten": {
+      "titel": "Unten",
+      "sr": "Ein Knie und eine Hand stützen auf der Bank, der Rücken ist gerade und fast waagerecht. Der andere Arm hängt mit der Kurzhantel fast gestreckt unter der Schulter."
+    },
+    "oben": {
+      "titel": "Oben",
+      "sr": "Die Hantel ist an der Hüfte, der Ellbogen ist nah am Körper über den Rücken hinaus gezogen. Der Oberkörper bleibt ruhig."
+    }
+  },
+  "cues": [
+    {
+      "phase": "unten",
+      "offset": 0.0,
+      "text": "Rücken bleibt waagerecht.",
+      "wdh": "erste"
+    },
+    {
+      "phase": "oben",
+      "offset": -0.4,
+      "text": "Ellbogen zur Hüfte.",
+      "wdh": "erste"
+    },
+    {
+      "phase": "oben",
+      "offset": 0.1,
+      "text": "Langsam ablassen.",
+      "wdh": "jede"
+    }
+  ],
+  "pfeile": [
+    {
+      "point": "grip_l",
+      "von": "unten",
+      "nach": "oben",
+      "offset": [
+        14,
+        0,
+        0
+      ],
+      "views": [
+        "seite"
+      ]
+    }
+  ],
+  "fehler": [
+    {
+      "id": "oberkoerper-dreht",
+      "titel": "Oberkörper dreht auf",
+      "text": "Schultern bleiben waagerecht, Rumpf fest.",
+      "marker": {
+        "point": "upper_back",
+        "r": 9,
+        "views": [
+          "ruecken"
+        ],
+        "kf": [
+          "oben"
+        ]
+      },
+      "keyframes": {
+        "oben": {
+          "pose": {
+            "spine_rot": -20
+          },
+          "fix": [
+            {
+              "point": "knee_front_r",
+              "at": "keep"
+            },
+            {
+              "point": "shin_low_r",
+              "at": "keep"
+            },
+            {
+              "point": "palm_r",
+              "at": "keep"
+            },
+            {
+              "point": "heel_l",
+              "at": "keep"
+            },
+            {
+              "point": "ball_l",
+              "at": "keep"
+            }
+          ],
+          "free": [
+            "root3",
+            "hip",
+            "hip_abd",
+            "knee",
+            "ankle",
+            "shoulder_r",
+            "shoulder_plane_r",
+            "elbow_r"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ruecken-rund",
+      "titel": "Rücken wird rund",
+      "text": "Halte den Rücken gerade, Blick zum Boden.",
+      "marker": {
+        "point": "upper_back",
+        "r": 9,
+        "views": [
+          "seite"
+        ],
+        "kf": [
+          "unten",
+          "oben"
+        ]
+      },
+      "keyframes": {
+        "unten": {
+          "pose": {
+            "spine": 28
+          },
+          "fix": [
+            {
+              "point": "knee_front_r",
+              "on": {
+                "y": 43
+              }
+            },
+            {
+              "point": "shin_low_r",
+              "on": {
+                "y": 43
+              }
+            },
+            {
+              "point": "palm_r",
+              "at": [
+                46,
+                43,
+                -6
+              ]
+            },
+            {
+              "point": "heel_l",
+              "at": [
+                -4,
+                0,
+                null
+              ]
+            },
+            {
+              "point": "ball_l",
+              "on": "floor"
+            }
+          ],
+          "free": [
+            "root3",
+            "trunk",
+            "hip",
+            "hip_abd",
+            "knee",
+            "ankle",
+            "shoulder_r",
+            "shoulder_plane_r",
+            "elbow_r",
+            "wrist_r"
+          ]
+        },
+        "oben": {
+          "pose": {
+            "spine": 28
+          },
+          "fix": [
+            {
+              "point": "knee_front_r",
+              "at": "keep"
+            },
+            {
+              "point": "shin_low_r",
+              "at": "keep"
+            },
+            {
+              "point": "palm_r",
+              "at": "keep"
+            },
+            {
+              "point": "heel_l",
+              "at": "keep"
+            },
+            {
+              "point": "ball_l",
+              "at": "keep"
+            }
+          ],
+          "free": [
+            "root3",
+            "trunk",
+            "hip",
+            "knee",
+            "ankle",
+            "shoulder_r",
+            "elbow_r"
+          ]
+        }
+      }
+    }
+  ]
+}

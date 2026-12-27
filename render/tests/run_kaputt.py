@@ -288,6 +288,12 @@ def p11_bank_unter_bauch(d):     # P11 liegestuetz-erhoeht: Bank 16 cm fusswaert
 def p13_zarge_versetzt(d):   # P13 wand_tuerrahmen: Zarge 10 cm zur Seite -> Zughand greift ins Leere (A1)
     return _prop(d, "wand_tuerrahmen", zb=55)
 
+def p17_bank_im_ruecken(d):   # P17 hip-thrust: Bank 12 cm fusswaerts -> Ruecken steckt in der Bankkante statt aufzuliegen (S7)
+    for p in d["props"]:
+        if p["type"] == "bench":
+            p["x"] = [p["x"][0] + 12, p["x"][1] + 12]
+    return d
+
 def p10_trx_anker_versetzt(d):   # P10 trx: Anker 110 cm versetzt -> Gurtlaenge aendert sich im Zug (A1, trx)
     for p in d["props"]:
         if p["type"] == "trx":
@@ -377,6 +383,17 @@ def p14_deadbug_hohlkreuz(d):   # P14 dead-bug: Basis streckt mit Hohlkreuz (Bec
     return d
 
 
+def p15_kabelcurl_griff_rutscht(d):   # P15 kabel-curl: ohne Aussenrotation oben laufen die Haende auf der Stange zusammen (S1)
+    d["keyframes"][1]["pose"]["shoulder_rot_l"] = 20
+    return d
+
+
+def p16_bank_kurz(d):   # P16 kh-rudern-einarmig: Bank endet vor der Stuetzhand -> palm_r ohne Auflage (A1)
+    for p in d["props"]:
+        if p["type"] == "bench":
+            p["x"] = [p["x"][0], 36]
+    return d
+
 FAELLE = [
     ("1_variante_ohne_wirkung", "kh-bankdruecken", k1, ["Normwert verfehlt: T-Form"]),
     ("2_rest_im_gelenk", "latzug-breit", k2, ["am Anschlag", "Fixpunkt-Rest"]),
@@ -427,6 +444,8 @@ FAELLE = [
     ("P9_tisch_zu_hoch", "tisch-rudern", p9_tisch_zu_hoch, ["liegt nicht auf Boden/Requisit"]),
     ("P9_tisch_kante_ueber_brust", "tisch-rudern", p9_tisch_ueber_brust, ["(S7)"]),
     ("P11_lst_erhoeht_bank_unter_bauch", "liegestuetz-erhoeht", p11_bank_unter_bauch, ["(S7)"]),
+    ("P17_hip_thrust_bank_im_ruecken", "hip-thrust", p17_bank_im_ruecken, ["(S7)"]),
+    ("P16_rudern_kh_bank_vor_stuetzhand_zu_kurz", "kh-rudern-einarmig", p16_bank_kurz, ["palm_r liegt nicht auf Boden/Requisit"]),
     ("P13_tuerrahmen_zarge_versetzt", "tuerrahmen-rudern", p13_zarge_versetzt, ["liegt nicht auf Boden/Requisit"]),
     ("P12_sitz_steh_stuhl_zurueck", "sitz-steh", p12_stuhl_zurueck, ["liegt nicht auf Boden/Requisit"]),
     ("P14_dead_bug_hohlkreuz_in_basis", "dead-bug", p14_deadbug_hohlkreuz, ["LWS bleibt am Boden"]),
@@ -454,6 +473,7 @@ FAELLE = [
     ("S9_waden_ferse_hebt_haltung", galt("S9_waden_ferse_hebt_haltung"), None, ["Vorderes Knie bleibt gebeugt"]),   # Opus-Gate 4: Fehlerspur aendert die Haltung
     ("B1_beinpresse_stand_r4", alt("beinpresse"), None, ["Füße auf der Platte sichtbar", "von Requisit"]),
     ("B2_liegestuetz_erhoeht_stand_r4", alt("liegestuetz"), None, ["Kontakt palm_l liegt nicht auf Boden/Requisit"]),
+    ("P15_curl_kabelstange_griff_rutscht", "kabel-curl", p15_kabelcurl_griff_rutscht, ["Griffabstand an der starren Stange"]),
 ]
 
 ok_all = True
