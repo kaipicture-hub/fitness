@@ -20,7 +20,7 @@ def hanteln(axis):
 
 SCHWUNG = lambda text: {
     "id": "schwung-ruecken", "titel": "Schwung aus dem Rücken", "text": text,
-    "marker": {"point": "low_back", "r": 9, "views": ["seite"], "kf": ["oben"]},
+    "marker": {"point": "upper_back", "r": 9, "views": ["seite"], "kf": ["oben"]},   # Gate 9: low_back lag am Ellbogen
     "keyframes": {"oben": {"pose": {"trunk": -18, "hip_l": -16, "shoulder_l": 8, "elbow_l": 135}, "fix": KEEP,
                            "free": ["root", "ankle", "knee"]}}}
 VOR = lambda text, **kw: {
@@ -35,10 +35,10 @@ def pose(i, props, sr_unten, sr_oben, cues, fehler, anpassungen=(), floor=FLOOR,
                       {"id": "front", "cam": "front", "pitch": 4, "titel": "Front"}],
             "props": [floor] + props,
             "hands": {"both": "fist"},
-            "keyframes": [{"name": "unten", "pose": UNTEN, "fix": FEET, "free": FREE, "hold": 0.3},
-                          {"name": "oben", "pose": dict(OBEN, shoulder_rot_l=oben_rot), "fix": KEEP, "free": FREE, "hold": 0.5}],
+            "keyframes": [{"name": "unten", "pose": UNTEN, "fix": FEET, "free": FREE, "hold": 0.0},
+                          {"name": "oben", "pose": dict(OBEN, shoulder_rot_l=oben_rot), "fix": KEEP, "free": FREE, "hold": 1.0}],
             "end_keyframe": "oben",
-            "tempo": [{"dauer": 2.0, "typ": "konzentrisch"}, {"dauer": 2.0, "typ": "exzentrisch"}],  # = descriptions (Pause 0,5 statt 1 s: Grenze 5 s je Wdh)
+            "tempo": [{"dauer": 2.0, "typ": "konzentrisch"}, {"dauer": 2.0, "typ": "exzentrisch"}],  # = descriptions 2/2 + 1 s Pause oben (Gate 9: Halt unten 0, Summe 5,0 s)
             "phasen": {"unten": {"titel": "Unten", "sr": sr_unten}, "oben": {"titel": "Oben", "sr": sr_oben}},
             "cues": [{"phase": p, "offset": o, "text": t, "wdh": w} for p, o, t, w in cues],
             "pfeile": [{"point": "grip_l", "von": "unten", "nach": "oben", "offset": [10, 0, 0], "views": ["seite"]}],
@@ -65,9 +65,10 @@ POSEN = [
          [("unten", 0.0, "Handflächen zueinander.", "erste"), ("oben", 0.1, "Ellbogen am Körper.", "jede")],
          [SCHWUNG("Gewicht senken, Rumpf bleibt ruhig.")]),
     pose("kabel-curl", [{"type": "cable", "pulley": [46, 14, 0], "to": "grip_l+grip_r", "handle": "none",
-                         "pulley_axis": [0, 0, 1], "tower": {"x": 54, "top": 120}},
+                         "pulley_axis": [0, 0, 1]},   # tower gibt es nur im 2D-figure.py; Saeule = box (wie kabel-rudern-sitzend)
                         {"type": "bar", "from": "grip_r", "to": "grip_l", "extend": 8},
-                        {"type": "box", "at": [52, 62, 0], "size": [8, 124, 12], "color": "equip_light", "crop": False, "layer": "under"}],
+                        {"type": "box", "at": [52, 62, 0], "size": [8, 124, 12], "color": "equip_light", "crop": False, "layer": "under",
+                         "opacity_by_view": {"front": 0.3}}],   # Gate 9: Front sonst Saeule zwischen den Beinen
          "Aufrechter Stand vor dem tiefen Kabelzug, die Stange hängt im Untergriff an gestreckten Armen.",
          "Die Stange ist zur Brust gecurlt, die Oberarme bleiben am Rumpf.",
          [("unten", 0.0, "Ellbogen am Körper.", "erste"), ("oben", 0.1, "Spannung im Kabel.", "jede")],
@@ -79,6 +80,38 @@ POSEN = [
          "Die Hände sind gegen den Bandzug zu den Schultern gecurlt, die Oberarme bleiben am Rumpf.",
          [("unten", 0.0, "Ellbogen am Körper.", "erste"), ("oben", 0.1, "Gegen das Band curlen.", "jede")],
          [SCHWUNG("Weniger Widerstand, Rumpf ruhig.")]),
+]
+
+
+def stange(i, props, grip_z, unten, sr_unten, sr_oben, cues, fehler):
+    """Gate 9 (Opus): sz-/lh-curl = kh-curl mit starrer Stange; Griffbreite ueber grip_l.z fixiert (S1, alle Spuren)."""
+    d = pose(i, props, sr_unten, sr_oben, cues, fehler)
+    d["keyframes"][0]["pose"] = dict(UNTEN, **unten)   # Stange vor den Oberschenkeln: Arm leicht vor, adduziert (geloeste Werte)
+    gf = {"point": "grip_l", "on": {"z": grip_z}}
+    for k in d["keyframes"]:
+        k["fix"] = k["fix"] + [gf]
+        k["free"] = k["free"] + ["arm"]
+    for f in d["fehler"]:
+        for k in f["keyframes"].values():
+            k["fix"] = k["fix"] + [gf]
+            k["free"] = k["free"] + ["arm"]
+    return d
+
+
+POSEN += [
+    stange("sz-curl", [{"type": "langhantel", "from": "grip_r", "to": "grip_l", "scheiben": 1, "scheibe_z": 40,
+                        "extend": 20}], 14,   # Griff 28 cm (Norm-Meta 22-34)
+           {"shoulder_l": 8, "shoulder_plane_l": -32, "shoulder_rot_l": 43, "elbow_l": 13},
+           "Aufrechter Stand, die SZ-Stange hängt im Untergriff an den Oberschenkeln.",
+           "Die Stange ist vor die Schultern gecurlt, die Oberarme bleiben am Rumpf.",
+           [("unten", 0.0, "Ellbogen am Körper.", "erste"), ("oben", 0.1, "Oben anspannen.", "jede")],
+           [SCHWUNG(T_SCHWUNG), VOR(T_VOR)]),
+    stange("lh-curl", [{"type": "langhantel", "from": "grip_r", "to": "grip_l", "scheiben": 2}], 19,   # Griff 38 cm (30-45)
+           {"shoulder_l": 7, "shoulder_plane_l": -11, "shoulder_rot_l": 41, "elbow_l": 11},
+           "Aufrechter Stand, die Langhantel hängt schulterbreit im Untergriff an den Oberschenkeln.",
+           "Die Stange ist vor die Schultern gecurlt, die Oberarme bleiben am Rumpf.",
+           [("unten", 0.0, "Ellbogen am Körper.", "erste"), ("oben", 0.1, "Oben anspannen.", "jede")],
+           [SCHWUNG(T_SCHWUNG), VOR(T_VOR)]),
 ]
 
 if __name__ == "__main__":

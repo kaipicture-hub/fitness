@@ -6119,7 +6119,7 @@
     ],
     "ease": null
    },
-   "_status": "vorläufig – Normfreigabe vor dem Bau Opus 2026-12-27 (FK-Probe, out/review/opus_normen_naechste); Eichpose-Lauf frei. 'freigegeben' erst nach dem Eichpose-Gate (§9.1)."
+   "_status": "freigegeben Opus 2026-12-27 (Gate 9: Eichpose kh-rudern-einarmig angenommen, out/review/opus_gate_9/bericht.md)."
   },
   "rudern-lh": {
    "pruefungen": [
@@ -8690,9 +8690,10 @@
      "titel": "Schwung aus dem Rücken",
      "quelle": "descriptions: 'Schwung aus dem Rücken'",
      "marker": {
-      "punkt": "low_back",
+      "punkt": "upper_back",
       "ansicht": 1,
-      "kf": "umkehr"
+      "kf": "umkehr",
+      "kommentar": "Opus Gate 9 2026-12-27: low_back -> upper_back. low_back lag oben direkt hinter dem Ellbogen und las sich als Ellbogenfehler. Sichtnorm low_back bleibt."
      },
      "pruefungen": [
       {
@@ -8882,7 +8883,7 @@
      "lh-curl (bar, Griff 30–45)"
     ]
    },
-   "_status": "vorläufig – Normfreigabe vor dem Bau Opus 2026-12-27 (FK-Probe, out/review/opus_normen_naechste); Eichpose-Lauf frei. 'freigegeben' erst nach dem Eichpose-Gate (§9.1)."
+   "_status": "freigegeben Opus 2026-12-27 (Gate 9: Eichpose kh-curl angenommen, out/review/opus_gate_9/bericht.md). Hinweis: hammercurl braucht Hantelachse relativ zum Unterarm (Requisit), bis dahin gesperrt."
   },
   "scottcurl": {
    "pruefungen": [
@@ -19704,7 +19705,7 @@
     ],
     "ease": null
    },
-   "_status": "vorläufig – Normfreigabe vor dem Bau Opus 2026-12-27 (FK-Probe, out/review/opus_normen_naechste); Eichpose-Lauf frei. 'freigegeben' erst nach dem Eichpose-Gate (§9.1)."
+   "_status": "freigegeben Opus 2026-12-27 (Gate 9: Eichpose hip-thrust angenommen, out/review/opus_gate_9/bericht.md)."
   },
   "hyperextension": {
    "pruefungen": [

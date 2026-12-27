@@ -1,0 +1,261 @@
+{
+  "id": "lh-curl",
+  "version": 2,
+  "views": [
+    {
+      "id": "seite",
+      "cam": "side",
+      "yaw": 12,
+      "titel": "Seite"
+    },
+    {
+      "id": "front",
+      "cam": "front",
+      "pitch": 4,
+      "titel": "Front"
+    }
+  ],
+  "props": [
+    {
+      "type": "floor",
+      "cx": 0,
+      "w": 140,
+      "d": 100
+    },
+    {
+      "type": "langhantel",
+      "from": "grip_r",
+      "to": "grip_l",
+      "scheiben": 2
+    }
+  ],
+  "hands": {
+    "both": "fist"
+  },
+  "keyframes": [
+    {
+      "name": "unten",
+      "pose": {
+        "root": [
+          0,
+          93
+        ],
+        "trunk": 1,
+        "hip_l": 2,
+        "hip_abd_l": 2,
+        "knee_l": 4,
+        "neck": 2,
+        "shoulder_l": 7,
+        "shoulder_plane_l": -11,
+        "shoulder_rot_l": 41,
+        "elbow_l": 11,
+        "wrist_l": 0
+      },
+      "fix": [
+        {
+          "point": "heel_l",
+          "at": [
+            -4,
+            0,
+            null
+          ]
+        },
+        {
+          "point": "ball_l",
+          "on": "floor"
+        },
+        {
+          "point": "grip_l",
+          "on": {
+            "z": 19
+          }
+        }
+      ],
+      "free": [
+        "root",
+        "hip",
+        "ankle",
+        "arm"
+      ],
+      "hold": 0.0
+    },
+    {
+      "name": "oben",
+      "pose": {
+        "shoulder_l": 8,
+        "shoulder_plane_l": 10,
+        "shoulder_rot_l": 0,
+        "elbow_l": 135,
+        "wrist_l": 0
+      },
+      "fix": [
+        {
+          "point": "heel_l",
+          "at": "keep"
+        },
+        {
+          "point": "ball_l",
+          "on": "floor"
+        },
+        {
+          "point": "grip_l",
+          "on": {
+            "z": 19
+          }
+        }
+      ],
+      "free": [
+        "root",
+        "hip",
+        "ankle",
+        "arm"
+      ],
+      "hold": 1.0
+    }
+  ],
+  "end_keyframe": "oben",
+  "tempo": [
+    {
+      "dauer": 2.0,
+      "typ": "konzentrisch"
+    },
+    {
+      "dauer": 2.0,
+      "typ": "exzentrisch"
+    }
+  ],
+  "phasen": {
+    "unten": {
+      "titel": "Unten",
+      "sr": "Aufrechter Stand, die Langhantel hängt schulterbreit im Untergriff an den Oberschenkeln."
+    },
+    "oben": {
+      "titel": "Oben",
+      "sr": "Die Stange ist vor die Schultern gecurlt, die Oberarme bleiben am Rumpf."
+    }
+  },
+  "cues": [
+    {
+      "phase": "unten",
+      "offset": 0.0,
+      "text": "Ellbogen am Körper.",
+      "wdh": "erste"
+    },
+    {
+      "phase": "oben",
+      "offset": 0.1,
+      "text": "Oben anspannen.",
+      "wdh": "jede"
+    }
+  ],
+  "pfeile": [
+    {
+      "point": "grip_l",
+      "von": "unten",
+      "nach": "oben",
+      "offset": [
+        10,
+        0,
+        0
+      ],
+      "views": [
+        "seite"
+      ]
+    }
+  ],
+  "fehler": [
+    {
+      "id": "schwung-ruecken",
+      "titel": "Schwung aus dem Rücken",
+      "text": "Gewicht senken, Oberkörper bleibt ruhig stehen.",
+      "marker": {
+        "point": "upper_back",
+        "r": 9,
+        "views": [
+          "seite"
+        ],
+        "kf": [
+          "oben"
+        ]
+      },
+      "keyframes": {
+        "oben": {
+          "pose": {
+            "trunk": -18,
+            "hip_l": -16,
+            "shoulder_l": 8,
+            "elbow_l": 135
+          },
+          "fix": [
+            {
+              "point": "heel_l",
+              "at": "keep"
+            },
+            {
+              "point": "ball_l",
+              "on": "floor"
+            },
+            {
+              "point": "grip_l",
+              "on": {
+                "z": 19
+              }
+            }
+          ],
+          "free": [
+            "root",
+            "ankle",
+            "knee",
+            "arm"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ellbogen-vor",
+      "titel": "Ellbogen wandern nach vorn",
+      "text": "Oberarme am Rumpf fixieren, nur der Unterarm bewegt sich.",
+      "marker": {
+        "point": "elbow_l",
+        "r": 8,
+        "views": [
+          "seite"
+        ],
+        "kf": [
+          "oben"
+        ]
+      },
+      "keyframes": {
+        "oben": {
+          "pose": {
+            "shoulder_l": 40,
+            "elbow_l": 125
+          },
+          "fix": [
+            {
+              "point": "heel_l",
+              "at": "keep"
+            },
+            {
+              "point": "ball_l",
+              "on": "floor"
+            },
+            {
+              "point": "grip_l",
+              "on": {
+                "z": 19
+              }
+            }
+          ],
+          "free": [
+            "root",
+            "hip",
+            "ankle",
+            "arm"
+          ]
+        }
+      }
+    }
+  ],
+  "anpassungen": []
+}

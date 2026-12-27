@@ -82,7 +82,7 @@
         "hip",
         "ankle"
       ],
-      "hold": 0.3
+      "hold": 0.0
     },
     {
       "name": "oben",
@@ -108,7 +108,7 @@
         "hip",
         "ankle"
       ],
-      "hold": 0.5
+      "hold": 1.0
     }
   ],
   "end_keyframe": "oben",
@@ -167,7 +167,7 @@
       "titel": "Schwung aus dem Rücken",
       "text": "Gewicht senken, Oberkörper bleibt ruhig stehen.",
       "marker": {
-        "point": "low_back",
+        "point": "upper_back",
         "r": 9,
         "views": [
           "seite"

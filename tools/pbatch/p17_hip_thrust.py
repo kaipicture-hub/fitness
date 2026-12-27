@@ -44,7 +44,7 @@ d = {"id": "hip-thrust", "version": 2,
          {"id": "huefte-nicht-oben", "titel": "Hüfte nicht ganz oben",
           "text": "Heb, bis Rumpf und Oberschenkel waagerecht liegen.",
           "marker": {"point": "root", "r": 9, "views": ["seite"], "kf": ["oben"]},
-          "keyframes": {"oben": {"pose": {"trunk": -70, "hip_l": 32}, "fix": [SBK] + KEEPF + HAND,
+          "keyframes": {"oben": {"pose": {"trunk": -68, "hip_l": 36}, "fix": [SBK] + KEEPF + HAND,   # Gate 9: deutlicher, Vorgabe 36 -> geloest 43, Rand zur Norm 45 (vorher -70/32; Huefte 35 statt 37-39 cm, Basis 46)
                                  "free": ["root", "spine", "neck", "leg", "arm"]}}},
          {"id": "hohlkreuz", "titel": "Hohlkreuz oben",
           "text": "Rippen nach unten ziehen, Gesäß statt Rücken arbeiten lassen.",

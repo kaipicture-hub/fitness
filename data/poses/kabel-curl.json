@@ -35,11 +35,7 @@
         0,
         0,
         1
-      ],
-      "tower": {
-        "x": 54,
-        "top": 120
-      }
+      ]
     },
     {
       "type": "bar",
@@ -61,7 +57,10 @@
       ],
       "color": "equip_light",
       "crop": false,
-      "layer": "under"
+      "layer": "under",
+      "opacity_by_view": {
+        "front": 0.3
+      }
     }
   ],
   "hands": {
@@ -105,7 +104,7 @@
         "hip",
         "ankle"
       ],
-      "hold": 0.3
+      "hold": 0.0
     },
     {
       "name": "oben",
@@ -131,7 +130,7 @@
         "hip",
         "ankle"
       ],
-      "hold": 0.5
+      "hold": 1.0
     }
   ],
   "end_keyframe": "oben",
@@ -190,7 +189,7 @@
       "titel": "Schwung aus dem Rücken",
       "text": "Gewicht senken, Oberkörper bleibt ruhig.",
       "marker": {
-        "point": "low_back",
+        "point": "upper_back",
         "r": 9,
         "views": [
           "seite"
