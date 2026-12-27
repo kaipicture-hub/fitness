@@ -1,0 +1,493 @@
+{
+  "id": "lh-kniebeuge",
+  "version": 2,
+  "views": [
+    {
+      "id": "seite",
+      "cam": "side",
+      "yaw": 12,
+      "titel": "Seite"
+    },
+    {
+      "id": "front",
+      "cam": "front",
+      "pitch": 6,
+      "titel": "Front"
+    }
+  ],
+  "props": [
+    {
+      "type": "floor",
+      "cx": 0,
+      "w": 180,
+      "d": 120
+    },
+    {
+      "type": "langhantel",
+      "from": "grip_r",
+      "to": "grip_l",
+      "scheibe_z": 46,
+      "extend": 22
+    }
+  ],
+  "keyframes": [
+    {
+      "name": "stand",
+      "pose": {
+        "shoulder_l": 61,
+        "shoulder_plane_l": 20,
+        "shoulder_rot_l": -78,
+        "elbow_l": 149,
+        "wrist_l": -4,
+        "scap_pro_l": -5,
+        "root": [
+          2,
+          93
+        ],
+        "trunk": 2,
+        "spine": 0,
+        "neck": 2,
+        "hip_l": 2,
+        "hip_abd_l": 1,
+        "hip_rot_l": -3,
+        "knee_l": 3,
+        "ankle_l": 2
+      },
+      "fix": [
+        {
+          "point": "heel_l",
+          "at": [
+            0,
+            0,
+            null
+          ]
+        },
+        {
+          "point": "ball_l",
+          "on": "floor"
+        }
+      ],
+      "free": [
+        "root",
+        "trunk",
+        "hip",
+        "knee",
+        "ankle"
+      ],
+      "hold": 0.3
+    },
+    {
+      "name": "unten",
+      "pose": {
+        "shoulder_l": 61,
+        "shoulder_plane_l": 20,
+        "shoulder_rot_l": -78,
+        "elbow_l": 149,
+        "wrist_l": -4,
+        "scap_pro_l": -5,
+        "root": [
+          -24,
+          47
+        ],
+        "trunk": 42,
+        "spine": 4,
+        "neck": 4,
+        "hip_l": 133,
+        "hip_abd_l": 3,
+        "hip_rot_l": -4,
+        "knee_l": 122,
+        "ankle_l": 30
+      },
+      "fix": [
+        {
+          "point": "heel_l",
+          "at": "keep"
+        },
+        {
+          "point": "ball_l",
+          "at": "keep"
+        },
+        {
+          "point": "knee_l",
+          "at": [
+            null,
+            null,
+            14.0
+          ]
+        }
+      ],
+      "free": [
+        "root",
+        "hip",
+        "hip_abd",
+        "hip_rot"
+      ],
+      "hold": 0.2
+    }
+  ],
+  "end_keyframe": "unten",
+  "tempo": [
+    {
+      "dauer": 2.0,
+      "typ": "exzentrisch"
+    },
+    {
+      "dauer": 1.0,
+      "typ": "konzentrisch"
+    }
+  ],
+  "phasen": {
+    "stand": {
+      "titel": "Stand",
+      "sr": "Stand, Langhantel auf dem oberen Rücken, Hände etwas weiter als schulterbreit."
+    },
+    "unten": {
+      "titel": "Unten",
+      "sr": "Oberschenkel etwa waagerecht, Stange über der Fußmitte, Rücken gerade."
+    }
+  },
+  "cues": [
+    {
+      "phase": "stand",
+      "offset": 0.0,
+      "text": "Bauch fest.",
+      "wdh": "erste"
+    },
+    {
+      "phase": "unten",
+      "offset": -0.6,
+      "text": "Hüfte nach hinten, tief.",
+      "wdh": "erste"
+    },
+    {
+      "phase": "unten",
+      "offset": 0.1,
+      "text": "Aus den Füßen hoch.",
+      "wdh": "jede"
+    }
+  ],
+  "pfeile": [
+    {
+      "point": "root",
+      "von": "stand",
+      "nach": "unten",
+      "offset": [
+        -8,
+        0,
+        16
+      ],
+      "beide_enden": true,
+      "views": [
+        "seite"
+      ]
+    }
+  ],
+  "fehler": [
+    {
+      "id": "knie-innen",
+      "titel": "Knie fallen nach innen",
+      "text": "Knie in Richtung der Zehen nach außen drücken.",
+      "marker": {
+        "point": "knee_l",
+        "r": 7,
+        "views": [
+          "front"
+        ],
+        "kf": [
+          "unten"
+        ],
+        "offset_by_view": {
+          "front": [
+            22,
+            -4
+          ]
+        }
+      },
+      "keyframes": {
+        "unten": {
+          "pose": {
+            "hip_rot_l": 16,
+            "hip_abd_l": -4,
+            "hip_l": 138
+          },
+          "fix": [
+            {
+              "point": "heel_l",
+              "at": "keep"
+            },
+            {
+              "point": "ball_l",
+              "at": "keep"
+            },
+            {
+              "point": "knee_l",
+              "at": [
+                null,
+                null,
+                8.0
+              ]
+            }
+          ],
+          "free": [
+            "root",
+            "hip_abd",
+            "hip_rot",
+            "knee",
+            "ankle"
+          ]
+        }
+      }
+    },
+    {
+      "id": "rumpf-kippt",
+      "titel": "Oberkörper kippt vor",
+      "text": "Brust hoch, Ellbogen nach unten, Blick geradeaus.",
+      "marker": {
+        "point": "upper_back",
+        "r": 9,
+        "views": [
+          "seite"
+        ],
+        "kf": [
+          "unten"
+        ]
+      },
+      "keyframes": {
+        "unten": {
+          "pose": {
+            "trunk": 70,
+            "hip_l": 138,
+            "knee_l": 84,
+            "ankle_l": 15,
+            "root": [
+              -24,
+              58
+            ]
+          },
+          "fix": [
+            {
+              "point": "heel_l",
+              "at": "keep"
+            },
+            {
+              "point": "ball_l",
+              "at": "keep"
+            },
+            {
+              "point": "knee_l",
+              "at": [
+                null,
+                null,
+                14.0
+              ]
+            }
+          ],
+          "free": [
+            "root",
+            "hip_abd",
+            "hip_rot"
+          ]
+        }
+      }
+    }
+  ],
+  "anpassungen": [
+    {
+      "id": "tiefe-box",
+      "titel": "Nur bis auf Stuhl/Box",
+      "text": "Nur so tief, bis das Gesäß die Box berührt.",
+      "marke": {
+        "point": "seat",
+        "kf": "unten"
+      },
+      "props": [
+        {
+          "type": "floor",
+          "cx": 0,
+          "w": 180,
+          "d": 120
+        },
+        {
+          "type": "langhantel",
+          "from": "grip_r",
+          "to": "grip_l",
+          "scheibe_z": 46,
+          "extend": 22
+        },
+        {
+          "type": "box",
+          "at": [
+            -48,
+            44,
+            0
+          ],
+          "size": [
+            40,
+            4,
+            40
+          ],
+          "color": "equip_light"
+        },
+        {
+          "type": "box",
+          "at": [
+            -50,
+            21.0,
+            0
+          ],
+          "size": [
+            34,
+            42,
+            34
+          ],
+          "color": "equip"
+        }
+      ],
+      "keyframes": {
+        "unten": {
+          "pose": {
+            "root": [
+              -28,
+              54
+            ],
+            "trunk": 40,
+            "hip_l": 112,
+            "knee_l": 108,
+            "ankle_l": 21
+          },
+          "fix": [
+            {
+              "point": "heel_l",
+              "at": "keep"
+            },
+            {
+              "point": "ball_l",
+              "at": "keep"
+            },
+            {
+              "point": "seat",
+              "on": {
+                "y": 46
+              }
+            },
+            {
+              "point": "knee_l",
+              "at": [
+                null,
+                null,
+                14.0
+              ]
+            }
+          ],
+          "free": [
+            "root",
+            "hip",
+            "hip_abd",
+            "hip_rot",
+            "knee",
+            "ankle"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ferse-erhoeht",
+      "titel": "Fersen erhöht",
+      "text": "Fersen auf ein flaches Brett oder zwei Scheiben stellen.",
+      "marke": {
+        "point": "knee_l",
+        "kf": "unten"
+      },
+      "props": [
+        {
+          "type": "floor",
+          "cx": 0,
+          "w": 180,
+          "d": 120
+        },
+        {
+          "type": "langhantel",
+          "from": "grip_r",
+          "to": "grip_l",
+          "scheibe_z": 46,
+          "extend": 22
+        },
+        {
+          "type": "box",
+          "at": [
+            -2,
+            1.5,
+            0
+          ],
+          "size": [
+            12,
+            3,
+            60
+          ],
+          "color": "equip_light"
+        }
+      ],
+      "keyframes": {
+        "stand": {
+          "pose": {
+            "ankle_l": -6
+          },
+          "fix": [
+            {
+              "point": "heel_l",
+              "at": [
+                0,
+                3,
+                null
+              ]
+            },
+            {
+              "point": "ball_l",
+              "on": "floor"
+            }
+          ],
+          "free": [
+            "root",
+            "trunk",
+            "hip",
+            "knee",
+            "ankle"
+          ]
+        },
+        "unten": {
+          "pose": {
+            "ankle_l": 16,
+            "knee_l": 116
+          },
+          "fix": [
+            {
+              "point": "heel_l",
+              "at": "keep"
+            },
+            {
+              "point": "ball_l",
+              "at": "keep"
+            },
+            {
+              "point": "knee_l",
+              "at": [
+                null,
+                null,
+                14.0
+              ]
+            }
+          ],
+          "free": [
+            "root",
+            "hip",
+            "hip_abd",
+            "hip_rot"
+          ]
+        }
+      }
+    }
+  ],
+  "hands": {
+    "both": "fist"
+  }
+}

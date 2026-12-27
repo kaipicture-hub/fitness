@@ -1,0 +1,578 @@
+{
+  "id": "goblet-squat",
+  "version": 2,
+  "views": [
+    {
+      "id": "seite",
+      "cam": "side",
+      "yaw": 12,
+      "titel": "Seite"
+    },
+    {
+      "id": "front",
+      "cam": "front",
+      "pitch": 6,
+      "titel": "Front"
+    }
+  ],
+  "props": [
+    {
+      "type": "floor",
+      "cx": 0,
+      "w": 180,
+      "d": 120
+    },
+    {
+      "type": "dumbbell",
+      "attach": "grip_l+grip_r",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "at": [
+        0,
+        -7,
+        0
+      ]
+    }
+  ],
+  "keyframes": [
+    {
+      "name": "stand",
+      "pose": {
+        "shoulder_l": 5,
+        "shoulder_plane_l": 25,
+        "shoulder_rot_l": 35,
+        "elbow_l": 135,
+        "wrist_l": 0,
+        "root": [
+          2,
+          93
+        ],
+        "trunk": 2,
+        "spine": 0,
+        "neck": 2,
+        "hip_l": 2,
+        "hip_abd_l": 1,
+        "hip_rot_l": -3,
+        "knee_l": 3,
+        "ankle_l": 2
+      },
+      "fix": [
+        {
+          "point": "heel_l",
+          "at": [
+            0,
+            0,
+            null
+          ]
+        },
+        {
+          "point": "ball_l",
+          "on": "floor"
+        },
+        {
+          "point": "grip_l",
+          "to": "chest_mid",
+          "offset": [
+            9,
+            4,
+            6
+          ]
+        }
+      ],
+      "free": [
+        "root",
+        "trunk",
+        "hip",
+        "knee",
+        "ankle",
+        "arm"
+      ],
+      "hold": 0.3
+    },
+    {
+      "name": "unten",
+      "pose": {
+        "shoulder_l": 5,
+        "shoulder_plane_l": 25,
+        "shoulder_rot_l": 35,
+        "elbow_l": 135,
+        "wrist_l": 0,
+        "root": [
+          -21,
+          47
+        ],
+        "trunk": 30,
+        "spine": 4,
+        "neck": 4,
+        "hip_l": 124,
+        "hip_abd_l": 3,
+        "hip_rot_l": -4,
+        "knee_l": 124,
+        "ankle_l": 31
+      },
+      "fix": [
+        {
+          "point": "heel_l",
+          "at": "keep"
+        },
+        {
+          "point": "ball_l",
+          "at": "keep"
+        },
+        {
+          "point": "knee_l",
+          "at": [
+            null,
+            null,
+            14.0
+          ]
+        },
+        {
+          "point": "grip_l",
+          "to": "chest_mid",
+          "offset": [
+            9,
+            4,
+            6
+          ]
+        }
+      ],
+      "free": [
+        "root",
+        "hip",
+        "hip_abd",
+        "hip_rot",
+        "arm"
+      ],
+      "hold": 0.2
+    }
+  ],
+  "end_keyframe": "unten",
+  "tempo": [
+    {
+      "dauer": 2.0,
+      "typ": "exzentrisch"
+    },
+    {
+      "dauer": 1.2,
+      "typ": "konzentrisch"
+    }
+  ],
+  "phasen": {
+    "stand": {
+      "titel": "Stand",
+      "sr": "Stand, Kurzhantel senkrecht mit beiden Händen dicht vor der Brust."
+    },
+    "unten": {
+      "titel": "Unten",
+      "sr": "Tiefe Position, Oberkörper recht aufrecht, Hantel an der Brust, Ellbogen innerhalb der Knie."
+    }
+  },
+  "cues": [
+    {
+      "phase": "stand",
+      "offset": 0.0,
+      "text": "Hantel eng an die Brust.",
+      "wdh": "erste"
+    },
+    {
+      "phase": "unten",
+      "offset": -0.6,
+      "text": "Ellbogen zwischen die Knie.",
+      "wdh": "erste"
+    },
+    {
+      "phase": "unten",
+      "offset": 0.1,
+      "text": "Aufrecht hoch.",
+      "wdh": "jede"
+    }
+  ],
+  "pfeile": [
+    {
+      "point": "root",
+      "von": "stand",
+      "nach": "unten",
+      "offset": [
+        -8,
+        0,
+        16
+      ],
+      "beide_enden": true,
+      "views": [
+        "seite"
+      ]
+    }
+  ],
+  "fehler": [
+    {
+      "id": "knie-innen",
+      "titel": "Knie fallen nach innen",
+      "text": "Knie in Richtung der Zehen nach außen drücken.",
+      "marker": {
+        "point": "knee_l",
+        "r": 7,
+        "views": [
+          "front"
+        ],
+        "kf": [
+          "unten"
+        ],
+        "offset_by_view": {
+          "front": [
+            22,
+            -4
+          ]
+        }
+      },
+      "keyframes": {
+        "unten": {
+          "pose": {
+            "hip_rot_l": 16,
+            "hip_abd_l": -4,
+            "hip_l": 138
+          },
+          "fix": [
+            {
+              "point": "heel_l",
+              "at": "keep"
+            },
+            {
+              "point": "ball_l",
+              "at": "keep"
+            },
+            {
+              "point": "knee_l",
+              "at": [
+                null,
+                null,
+                8.0
+              ]
+            },
+            {
+              "point": "grip_l",
+              "to": "chest_mid",
+              "offset": [
+                9,
+                4,
+                6
+              ]
+            }
+          ],
+          "free": [
+            "root",
+            "hip_abd",
+            "hip_rot",
+            "knee",
+            "ankle",
+            "arm"
+          ]
+        }
+      }
+    },
+    {
+      "id": "hantel-sinkt",
+      "titel": "Hantel sinkt nach vorn",
+      "text": "Ellbogen unten halten und die Hantel an die Brust ziehen.",
+      "marker": {
+        "point": "grip_l",
+        "r": 8,
+        "views": [
+          "seite"
+        ],
+        "kf": [
+          "unten"
+        ]
+      },
+      "keyframes": {
+        "unten": {
+          "pose": {
+            "shoulder_l": 30,
+            "shoulder_plane_l": 15,
+            "elbow_l": 80
+          },
+          "fix": [
+            {
+              "point": "heel_l",
+              "at": "keep"
+            },
+            {
+              "point": "ball_l",
+              "at": "keep"
+            },
+            {
+              "point": "knee_l",
+              "at": [
+                null,
+                null,
+                14.0
+              ]
+            },
+            {
+              "point": "grip_l",
+              "to": "chest_mid",
+              "offset": [
+                30,
+                -18,
+                6
+              ]
+            }
+          ],
+          "free": [
+            "root",
+            "hip",
+            "hip_abd",
+            "hip_rot",
+            "arm"
+          ]
+        }
+      }
+    }
+  ],
+  "anpassungen": [
+    {
+      "id": "tiefe-box",
+      "titel": "Nur bis auf Stuhl/Box",
+      "text": "Nur so tief, bis das Gesäß die Box berührt.",
+      "marke": {
+        "point": "seat",
+        "kf": "unten"
+      },
+      "props": [
+        {
+          "type": "floor",
+          "cx": 0,
+          "w": 180,
+          "d": 120
+        },
+        {
+          "type": "dumbbell",
+          "attach": "grip_l+grip_r",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "at": [
+            0,
+            -7,
+            0
+          ]
+        },
+        {
+          "type": "box",
+          "at": [
+            -48,
+            44,
+            0
+          ],
+          "size": [
+            40,
+            4,
+            40
+          ],
+          "color": "equip_light"
+        },
+        {
+          "type": "box",
+          "at": [
+            -50,
+            21.0,
+            0
+          ],
+          "size": [
+            34,
+            42,
+            34
+          ],
+          "color": "equip"
+        }
+      ],
+      "keyframes": {
+        "unten": {
+          "pose": {
+            "root": [
+              -28,
+              54
+            ],
+            "trunk": 24,
+            "hip_l": 104,
+            "knee_l": 104,
+            "ankle_l": 21
+          },
+          "fix": [
+            {
+              "point": "heel_l",
+              "at": "keep"
+            },
+            {
+              "point": "ball_l",
+              "at": "keep"
+            },
+            {
+              "point": "seat",
+              "on": {
+                "y": 46
+              }
+            },
+            {
+              "point": "knee_l",
+              "at": [
+                null,
+                null,
+                14.0
+              ]
+            },
+            {
+              "point": "grip_l",
+              "to": "chest_mid",
+              "offset": [
+                9,
+                4,
+                6
+              ]
+            }
+          ],
+          "free": [
+            "root",
+            "hip",
+            "hip_abd",
+            "hip_rot",
+            "knee",
+            "ankle",
+            "arm"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ferse-erhoeht",
+      "titel": "Fersen erhöht",
+      "text": "Fersen auf ein flaches Brett oder zwei Scheiben stellen.",
+      "marke": {
+        "point": "knee_l",
+        "kf": "unten"
+      },
+      "props": [
+        {
+          "type": "floor",
+          "cx": 0,
+          "w": 180,
+          "d": 120
+        },
+        {
+          "type": "dumbbell",
+          "attach": "grip_l+grip_r",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "at": [
+            0,
+            -7,
+            0
+          ]
+        },
+        {
+          "type": "box",
+          "at": [
+            -2,
+            1.5,
+            0
+          ],
+          "size": [
+            12,
+            3,
+            60
+          ],
+          "color": "equip_light"
+        }
+      ],
+      "keyframes": {
+        "stand": {
+          "pose": {
+            "ankle_l": -6
+          },
+          "fix": [
+            {
+              "point": "heel_l",
+              "at": [
+                0,
+                3,
+                null
+              ]
+            },
+            {
+              "point": "ball_l",
+              "on": "floor"
+            },
+            {
+              "point": "grip_l",
+              "to": "chest_mid",
+              "offset": [
+                9,
+                4,
+                6
+              ]
+            }
+          ],
+          "free": [
+            "root",
+            "trunk",
+            "hip",
+            "knee",
+            "ankle",
+            "arm"
+          ]
+        },
+        "unten": {
+          "pose": {
+            "ankle_l": 16,
+            "knee_l": 116
+          },
+          "fix": [
+            {
+              "point": "heel_l",
+              "at": "keep"
+            },
+            {
+              "point": "ball_l",
+              "at": "keep"
+            },
+            {
+              "point": "knee_l",
+              "at": [
+                null,
+                null,
+                14.0
+              ]
+            },
+            {
+              "point": "grip_l",
+              "to": "chest_mid",
+              "offset": [
+                9,
+                4,
+                6
+              ]
+            }
+          ],
+          "free": [
+            "root",
+            "hip",
+            "hip_abd",
+            "hip_rot",
+            "arm"
+          ]
+        }
+      }
+    }
+  ],
+  "hands": {
+    "both": "fist"
+  }
+}

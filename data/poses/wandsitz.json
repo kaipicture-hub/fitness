@@ -1,0 +1,454 @@
+{
+  "id": "wandsitz",
+  "version": 2,
+  "isometric": true,
+  "views": [
+    {
+      "id": "seite",
+      "cam": "side",
+      "yaw": 12,
+      "titel": "Seite"
+    },
+    {
+      "id": "front",
+      "cam": "front",
+      "pitch": 6,
+      "titel": "Front"
+    }
+  ],
+  "props": [
+    {
+      "type": "floor",
+      "cx": 0,
+      "w": 180,
+      "d": 120
+    },
+    {
+      "type": "box",
+      "at": [
+        -18,
+        105,
+        0
+      ],
+      "size": [
+        12,
+        210,
+        40
+      ],
+      "color": "equip_light"
+    }
+  ],
+  "keyframes": [
+    {
+      "pose": {
+        "shoulder_l": -13,
+        "shoulder_plane_l": 17,
+        "shoulder_rot_l": 20,
+        "elbow_l": 141,
+        "wrist_l": -1,
+        "root": [
+          0,
+          49
+        ],
+        "trunk": 0,
+        "spine": 0,
+        "neck": 11,
+        "hip_l": 92,
+        "hip_abd_l": 1,
+        "hip_rot_l": -3,
+        "knee_l": 93,
+        "ankle_l": 2
+      },
+      "fix": [
+        {
+          "point": "heel_l",
+          "at": [
+            38,
+            0,
+            null
+          ]
+        },
+        {
+          "point": "ball_l",
+          "on": "floor"
+        },
+        {
+          "point": "upper_back",
+          "on": {
+            "x": -12
+          }
+        },
+        {
+          "point": "pelvis_back",
+          "on": {
+            "x": -12
+          }
+        },
+        {
+          "point": "palm_l",
+          "to": "chest_mid",
+          "offset": [
+            7,
+            0,
+            9
+          ]
+        }
+      ],
+      "free": [
+        "root",
+        "hip",
+        "knee",
+        "ankle",
+        "spine",
+        "arm"
+      ],
+      "hold": 1.6,
+      "name": "stand"
+    },
+    {
+      "pose": {
+        "shoulder_l": -13,
+        "shoulder_plane_l": 17,
+        "shoulder_rot_l": 20,
+        "elbow_l": 141,
+        "wrist_l": -1,
+        "root": [
+          0,
+          49
+        ],
+        "trunk": 0,
+        "spine": 0,
+        "neck": 11,
+        "hip_l": 92,
+        "hip_abd_l": 1,
+        "hip_rot_l": -3,
+        "knee_l": 93,
+        "ankle_l": 2
+      },
+      "fix": [
+        {
+          "point": "heel_l",
+          "at": [
+            38,
+            0,
+            null
+          ]
+        },
+        {
+          "point": "ball_l",
+          "on": "floor"
+        },
+        {
+          "point": "upper_back",
+          "on": {
+            "x": -12
+          }
+        },
+        {
+          "point": "pelvis_back",
+          "on": {
+            "x": -12
+          }
+        },
+        {
+          "point": "palm_l",
+          "to": "chest_mid",
+          "offset": [
+            7,
+            0,
+            9
+          ]
+        }
+      ],
+      "free": [
+        "root",
+        "hip",
+        "knee",
+        "ankle",
+        "spine",
+        "arm"
+      ],
+      "hold": 1.6,
+      "name": "unten"
+    }
+  ],
+  "end_keyframe": "unten",
+  "tempo": [
+    {
+      "dauer": 2.0,
+      "typ": "halten"
+    },
+    {
+      "dauer": 2.0,
+      "typ": "halten"
+    }
+  ],
+  "phasen": {
+    "stand": {
+      "titel": "Halten",
+      "sr": "Rücken an der Wand, Hüfte und Knie etwa 90 Grad, Knie über den Fersen, Hände vor der Brust."
+    },
+    "unten": {
+      "titel": "Halten",
+      "sr": "Rücken an der Wand, Hüfte und Knie etwa 90 Grad, Knie über den Fersen, Hände vor der Brust."
+    }
+  },
+  "cues": [
+    {
+      "phase": "stand",
+      "offset": 0.0,
+      "text": "Rücken an die Wand.",
+      "wdh": "erste"
+    },
+    {
+      "phase": "unten",
+      "offset": 0.0,
+      "text": "Ruhig weiteratmen.",
+      "wdh": "jede"
+    }
+  ],
+  "pfeile": [],
+  "anpassungen": [],
+  "fehler": [
+    {
+      "id": "knie-vor",
+      "titel": "Knie schieben nach vorn",
+      "text": "Füße weiter nach vorn setzen, Knie über die Fersen.",
+      "marker": {
+        "point": "knee_l",
+        "r": 8,
+        "views": [
+          "seite"
+        ],
+        "kf": [
+          "stand",
+          "unten"
+        ]
+      },
+      "keyframes": {
+        "stand": {
+          "pose": {
+            "hip_l": 92,
+            "knee_l": 112,
+            "ankle_l": 20
+          },
+          "fix": [
+            {
+              "point": "heel_l",
+              "at": [
+                20,
+                0,
+                null
+              ]
+            },
+            {
+              "point": "ball_l",
+              "on": "floor"
+            },
+            {
+              "point": "upper_back",
+              "on": {
+                "x": -12
+              }
+            },
+            {
+              "point": "pelvis_back",
+              "on": {
+                "x": -12
+              }
+            },
+            {
+              "point": "palm_l",
+              "to": "chest_mid",
+              "offset": [
+                7,
+                0,
+                9
+              ]
+            }
+          ],
+          "free": [
+            "root",
+            "hip",
+            "knee",
+            "ankle",
+            "spine",
+            "arm"
+          ]
+        },
+        "unten": {
+          "pose": {
+            "hip_l": 92,
+            "knee_l": 112,
+            "ankle_l": 20
+          },
+          "fix": [
+            {
+              "point": "heel_l",
+              "at": [
+                20,
+                0,
+                null
+              ]
+            },
+            {
+              "point": "ball_l",
+              "on": "floor"
+            },
+            {
+              "point": "upper_back",
+              "on": {
+                "x": -12
+              }
+            },
+            {
+              "point": "pelvis_back",
+              "on": {
+                "x": -12
+              }
+            },
+            {
+              "point": "palm_l",
+              "to": "chest_mid",
+              "offset": [
+                7,
+                0,
+                9
+              ]
+            }
+          ],
+          "free": [
+            "root",
+            "hip",
+            "knee",
+            "ankle",
+            "spine",
+            "arm"
+          ]
+        }
+      }
+    },
+    {
+      "id": "haende-stuetzen",
+      "titel": "Hände stützen auf den Beinen",
+      "text": "Hände frei lassen, vor der Brust halten.",
+      "marker": {
+        "point": "grip_l",
+        "r": 8,
+        "views": [
+          "seite"
+        ],
+        "kf": [
+          "stand",
+          "unten"
+        ]
+      },
+      "keyframes": {
+        "stand": {
+          "pose": {
+            "shoulder_l": 2,
+            "shoulder_plane_l": 12,
+            "shoulder_rot_l": 20,
+            "elbow_l": 61,
+            "wrist_l": 25
+          },
+          "fix": [
+            {
+              "point": "heel_l",
+              "at": [
+                38,
+                0,
+                null
+              ]
+            },
+            {
+              "point": "ball_l",
+              "on": "floor"
+            },
+            {
+              "point": "upper_back",
+              "on": {
+                "x": -12
+              }
+            },
+            {
+              "point": "pelvis_back",
+              "on": {
+                "x": -12
+              }
+            },
+            {
+              "point": "grip_l",
+              "to": "thigh_top_l",
+              "offset": [
+                0,
+                2,
+                0
+              ]
+            }
+          ],
+          "free": [
+            "root",
+            "hip",
+            "knee",
+            "ankle",
+            "spine",
+            "arm"
+          ]
+        },
+        "unten": {
+          "pose": {
+            "shoulder_l": 2,
+            "shoulder_plane_l": 12,
+            "shoulder_rot_l": 20,
+            "elbow_l": 61,
+            "wrist_l": 25
+          },
+          "fix": [
+            {
+              "point": "heel_l",
+              "at": [
+                38,
+                0,
+                null
+              ]
+            },
+            {
+              "point": "ball_l",
+              "on": "floor"
+            },
+            {
+              "point": "upper_back",
+              "on": {
+                "x": -12
+              }
+            },
+            {
+              "point": "pelvis_back",
+              "on": {
+                "x": -12
+              }
+            },
+            {
+              "point": "grip_l",
+              "to": "thigh_top_l",
+              "offset": [
+                0,
+                2,
+                0
+              ]
+            }
+          ],
+          "free": [
+            "root",
+            "hip",
+            "knee",
+            "ankle",
+            "spine",
+            "arm"
+          ]
+        }
+      }
+    }
+  ]
+}
