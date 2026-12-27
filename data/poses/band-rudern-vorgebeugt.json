@@ -1,0 +1,293 @@
+{
+  "id": "band-rudern-vorgebeugt",
+  "version": 2,
+  "views": [
+    {
+      "id": "seite",
+      "cam": "side",
+      "yaw": 12,
+      "titel": "Seite"
+    },
+    {
+      "id": "ruecken",
+      "cam": "back",
+      "pitch": 30,
+      "titel": "Rücken"
+    }
+  ],
+  "props": [
+    {
+      "type": "floor",
+      "cx": 10,
+      "w": 180,
+      "d": 100
+    },
+    {
+      "type": "band",
+      "segmente": [
+        [
+          "grip_l",
+          "ball_l"
+        ],
+        [
+          "grip_r",
+          "ball_r"
+        ],
+        [
+          "ball_l",
+          "ball_r"
+        ]
+      ]
+    }
+  ],
+  "hands": {
+    "both": "fist"
+  },
+  "keyframes": [
+    {
+      "name": "unten",
+      "pose": {
+        "root": [
+          0,
+          84
+        ],
+        "trunk": 55,
+        "spine": 2,
+        "neck": 8,
+        "hip_l": 66,
+        "hip_abd_l": 4,
+        "knee_l": 22,
+        "ankle_l": 6,
+        "shoulder_l": 55,
+        "shoulder_plane_l": 2,
+        "shoulder_rot_l": 0,
+        "elbow_l": 8,
+        "wrist_l": 0,
+        "scap_pro_l": 3
+      },
+      "fix": [
+        {
+          "point": "heel_l",
+          "at": [
+            -4,
+            0,
+            null
+          ]
+        },
+        {
+          "point": "ball_l",
+          "on": "floor"
+        },
+        {
+          "segment": "shin_l",
+          "dir": [
+            0.2,
+            -1,
+            0
+          ],
+          "weight": 0.3
+        }
+      ],
+      "free": [
+        "root",
+        "hip",
+        "knee",
+        "ankle"
+      ],
+      "hold": 0.3
+    },
+    {
+      "name": "oben",
+      "pose": {
+        "shoulder_l": -28,
+        "shoulder_plane_l": 30,
+        "shoulder_rot_l": -30,
+        "elbow_l": 95,
+        "scap_pro_l": -4
+      },
+      "fix": [
+        {
+          "point": "heel_l",
+          "at": "keep"
+        },
+        {
+          "point": "ball_l",
+          "on": "floor"
+        }
+      ],
+      "free": [
+        "root",
+        "hip",
+        "knee",
+        "ankle"
+      ],
+      "hold": 0.8
+    }
+  ],
+  "end_keyframe": "oben",
+  "tempo": [
+    {
+      "dauer": 1.0,
+      "typ": "konzentrisch"
+    },
+    {
+      "dauer": 2.0,
+      "typ": "exzentrisch"
+    }
+  ],
+  "phasen": {
+    "unten": {
+      "titel": "Unten",
+      "sr": "Beide Füße stehen auf dem Band. Vorgebeugt mit geradem Rücken, die Arme fast gestreckt, die Hände halten die Bandenden."
+    },
+    "oben": {
+      "titel": "Oben",
+      "sr": "Die Hände sind an der Hüfte, die Ellbogen nah am Körper nach hinten gezogen, die Schulterblätter zusammen."
+    }
+  },
+  "cues": [
+    {
+      "phase": "unten",
+      "offset": 0.0,
+      "text": "Rücken bleibt gerade.",
+      "wdh": "erste"
+    },
+    {
+      "phase": "oben",
+      "offset": -0.4,
+      "text": "Ellbogen zur Hüfte.",
+      "wdh": "erste"
+    },
+    {
+      "phase": "oben",
+      "offset": 0.1,
+      "text": "Langsam nachgeben.",
+      "wdh": "jede"
+    }
+  ],
+  "pfeile": [
+    {
+      "point": "grip_l",
+      "von": "unten",
+      "nach": "oben",
+      "offset": [
+        14,
+        0,
+        0
+      ],
+      "views": [
+        "seite"
+      ]
+    }
+  ],
+  "fehler": [
+    {
+      "id": "ruecken-rund",
+      "titel": "Rücken wird rund",
+      "text": "Brust offen, Hüfte nach hinten, Bauch fest.",
+      "marker": {
+        "point": "upper_back",
+        "r": 9,
+        "views": [
+          "seite"
+        ],
+        "kf": [
+          "unten",
+          "oben"
+        ]
+      },
+      "keyframes": {
+        "unten": {
+          "pose": {
+            "spine": 30,
+            "neck": 10,
+            "shoulder_l": 80
+          },
+          "fix": [
+            {
+              "point": "heel_l",
+              "at": [
+                -4,
+                0,
+                null
+              ]
+            },
+            {
+              "point": "ball_l",
+              "on": "floor"
+            }
+          ],
+          "free": [
+            "root",
+            "hip",
+            "knee",
+            "ankle"
+          ]
+        },
+        "oben": {
+          "pose": {
+            "spine": 30,
+            "neck": 10
+          },
+          "fix": [
+            {
+              "point": "heel_l",
+              "at": "keep"
+            },
+            {
+              "point": "ball_l",
+              "on": "floor"
+            }
+          ],
+          "free": [
+            "root",
+            "hip",
+            "knee",
+            "ankle"
+          ]
+        }
+      }
+    },
+    {
+      "id": "richtet-auf",
+      "titel": "Oberkörper richtet sich auf",
+      "text": "Halte den Oberkörper in gleicher Neigung.",
+      "marker": {
+        "point": "low_back",
+        "r": 9,
+        "views": [
+          "seite"
+        ],
+        "kf": [
+          "oben"
+        ]
+      },
+      "keyframes": {
+        "oben": {
+          "pose": {
+            "trunk": 22,
+            "hip_l": 30,
+            "knee_l": 18
+          },
+          "fix": [
+            {
+              "point": "heel_l",
+              "at": "keep"
+            },
+            {
+              "point": "ball_l",
+              "on": "floor"
+            }
+          ],
+          "free": [
+            "root",
+            "hip",
+            "knee",
+            "ankle"
+          ]
+        }
+      }
+    }
+  ],
+  "anpassungen": []
+}

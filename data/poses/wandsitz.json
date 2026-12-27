@@ -33,7 +33,7 @@
       "size": [
         12,
         210,
-        40
+        110
       ],
       "color": "equip_light"
     }
@@ -197,7 +197,7 @@
     {
       "phase": "stand",
       "offset": 0.0,
-      "text": "Rücken an die Wand.",
+      "text": "Rücken an der Wand.",
       "wdh": "erste"
     },
     {
@@ -208,7 +208,127 @@
     }
   ],
   "pfeile": [],
-  "anpassungen": [],
+  "anpassungen": [
+    {
+      "id": "hoeher",
+      "titel": "Höher an der Wand",
+      "text": "Nur so weit abrutschen, dass die Knie etwa 60° gebeugt sind.",
+      "marke": {
+        "point": "knee_l",
+        "kf": "unten"
+      },
+      "keyframes": {
+        "stand": {
+          "pose": {
+            "knee_l": 60,
+            "hip_l": 60
+          },
+          "fix": [
+            {
+              "point": "heel_l",
+              "on": "floor"
+            },
+            {
+              "point": "ball_l",
+              "on": "floor"
+            },
+            {
+              "segment": "shin_l",
+              "dir": [
+                0,
+                -1,
+                0
+              ],
+              "weight": 1
+            },
+            {
+              "point": "upper_back",
+              "on": {
+                "x": -12
+              }
+            },
+            {
+              "point": "pelvis_back",
+              "on": {
+                "x": -12
+              }
+            },
+            {
+              "point": "palm_l",
+              "to": "chest_mid",
+              "offset": [
+                7,
+                0,
+                9
+              ]
+            }
+          ],
+          "free": [
+            "root",
+            "hip",
+            "knee",
+            "ankle",
+            "spine",
+            "arm"
+          ]
+        },
+        "unten": {
+          "pose": {
+            "knee_l": 60,
+            "hip_l": 60
+          },
+          "fix": [
+            {
+              "point": "heel_l",
+              "on": "floor"
+            },
+            {
+              "point": "ball_l",
+              "on": "floor"
+            },
+            {
+              "segment": "shin_l",
+              "dir": [
+                0,
+                -1,
+                0
+              ],
+              "weight": 1
+            },
+            {
+              "point": "upper_back",
+              "on": {
+                "x": -12
+              }
+            },
+            {
+              "point": "pelvis_back",
+              "on": {
+                "x": -12
+              }
+            },
+            {
+              "point": "palm_l",
+              "to": "chest_mid",
+              "offset": [
+                7,
+                0,
+                9
+              ]
+            }
+          ],
+          "free": [
+            "root",
+            "hip",
+            "knee",
+            "ankle",
+            "spine",
+            "arm"
+          ]
+        }
+      }
+    }
+  ],
   "fehler": [
     {
       "id": "knie-vor",
@@ -436,6 +556,132 @@
                 0,
                 2,
                 0
+              ]
+            }
+          ],
+          "free": [
+            "root",
+            "hip",
+            "knee",
+            "ankle",
+            "spine",
+            "arm"
+          ]
+        }
+      }
+    },
+    {
+      "id": "becken-sackt",
+      "titel": "Becken sackt tiefer",
+      "text": "Position auf 90° halten, nicht darunter.",
+      "marker": {
+        "point": "seat",
+        "r": 9,
+        "views": [
+          "seite"
+        ],
+        "kf": [
+          "stand",
+          "unten"
+        ]
+      },
+      "keyframes": {
+        "stand": {
+          "pose": {
+            "knee_l": 115,
+            "hip_l": 112
+          },
+          "fix": [
+            {
+              "point": "heel_l",
+              "on": "floor"
+            },
+            {
+              "point": "ball_l",
+              "on": "floor"
+            },
+            {
+              "segment": "shin_l",
+              "dir": [
+                0,
+                -1,
+                0
+              ],
+              "weight": 1
+            },
+            {
+              "point": "upper_back",
+              "on": {
+                "x": -12
+              }
+            },
+            {
+              "point": "pelvis_back",
+              "on": {
+                "x": -12
+              }
+            },
+            {
+              "point": "palm_l",
+              "to": "chest_mid",
+              "offset": [
+                7,
+                0,
+                9
+              ]
+            }
+          ],
+          "free": [
+            "root",
+            "hip",
+            "knee",
+            "ankle",
+            "spine",
+            "arm"
+          ]
+        },
+        "unten": {
+          "pose": {
+            "knee_l": 115,
+            "hip_l": 112
+          },
+          "fix": [
+            {
+              "point": "heel_l",
+              "on": "floor"
+            },
+            {
+              "point": "ball_l",
+              "on": "floor"
+            },
+            {
+              "segment": "shin_l",
+              "dir": [
+                0,
+                -1,
+                0
+              ],
+              "weight": 1
+            },
+            {
+              "point": "upper_back",
+              "on": {
+                "x": -12
+              }
+            },
+            {
+              "point": "pelvis_back",
+              "on": {
+                "x": -12
+              }
+            },
+            {
+              "point": "palm_l",
+              "to": "chest_mid",
+              "offset": [
+                7,
+                0,
+                9
               ]
             }
           ],

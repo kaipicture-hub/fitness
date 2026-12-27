@@ -45,7 +45,13 @@
   "tuerrahmen-rudern": "angenommen Opus (Bestand bis Gate 9 2026-12-27, vor Einführung der Posen-Liste: abgenommen und kompiliert)",
   "umgekehrtes-rudern": "angenommen Opus (Bestand bis Gate 9 2026-12-27, vor Einführung der Posen-Liste: abgenommen und kompiliert)",
   "waden-dehnung-wand": "angenommen Opus (Bestand bis Gate 9 2026-12-27, vor Einführung der Posen-Liste: abgenommen und kompiliert)",
-  "hammercurl": "angenommen Opus 2026-12-27 (Requisit-Batch Hantelachse: dumbbell achse hand, out/review/requisit_hantelachse/bericht.md)"
+  "hammercurl": "angenommen Opus 2026-12-27 (Requisit-Batch Hantelachse: dumbbell achse hand, out/review/requisit_hantelachse/bericht.md)",
+  "kniebeuge": "angenommen Opus 2026-12-27 (Gate 10, out/review/opus_gate_10/bericht.md: Eichpose, alle Spuren)",
+  "goblet-squat": "angenommen Opus 2026-12-27 (Gate 10, out/review/opus_gate_10/bericht.md; fersen-heben-ab erst nach Zehengelenk, bis dahin Textfehler)",
+  "lh-kniebeuge": "angenommen Opus 2026-12-27 (Gate 10, out/review/opus_gate_10/bericht.md: Rückenkniebeuge-Armhaltung neu, ruecken-rund gebaut, ohne Rack)",
+  "wandsitz": "angenommen Opus 2026-12-27 (Gate 10, out/review/opus_gate_10/bericht.md: hoeher + becken-sackt nach Normenrunde 3)",
+  "lh-hip-thrust": "angenommen Opus 2026-12-27 (Gate 10, out/review/opus_gate_10/bericht.md: Variante hip-thrust)",
+  "kh-hip-thrust": "angenommen Opus 2026-12-27 (Gate 10, out/review/opus_gate_10/bericht.md: Variante hip-thrust)"
  },
  "gesperrt": {},
  "muster": {
@@ -13467,7 +13473,7 @@
      "uebernehmen": "Fußstellung, Knie-z-Fixpunkt (z 14), Umkehr mit vorgegebenem Knie/Sprunggelenk (nicht frei)"
     }
    },
-   "_status": "vorläufig – Normfreigabe vor dem Bau Opus 2026-12-27 (FK-Probe, out/review/opus_normen_naechste); Eichpose-Lauf frei. 'freigegeben' erst nach dem Eichpose-Gate (§9.1)."
+   "_status": "freigegeben Opus 2026-12-27 (Gate 10, out/review/opus_gate_10/bericht.md: Eichpose kniebeuge angenommen; Normen vorher FK-geprüft, opus_normen_naechste/r3)."
   },
   "sitz-steh": {
    "pruefungen": [
@@ -14222,7 +14228,7 @@
     ],
     "ease": null
    },
-   "_status": "vorläufig – Eichung an erster Pose (Opus 2026-12-07)"
+   "_status": "freigegeben Opus 2026-12-27 (Gate 10, out/review/opus_gate_10/bericht.md: goblet-squat angenommen; fersen-heben-ab Spur erst nach Zehengelenk, opus_normen_r3 §4)."
   },
   "kniebeuge-lh": {
    "pruefungen": [
@@ -14614,7 +14620,7 @@
     ],
     "ease": null
    },
-   "_status": "vorläufig – Eichung an erster Pose (Opus 2026-12-07)"
+   "_status": "freigegeben Opus 2026-12-27 (Gate 10, out/review/opus_gate_10/bericht.md: lh-kniebeuge angenommen; Rack nicht dargestellt – Animation beginnt nach dem Herausheben, Rack nur im Text)."
   },
   "hackenschmidt": {
    "pruefungen": [
@@ -15146,7 +15152,7 @@
     "ease": null
    },
    "umkehr_typ": "isometrisch",
-   "_status": "vorläufig – Eichung an erster Pose (Opus 2026-12-07)"
+   "_status": "freigegeben Opus 2026-12-27 (Gate 10, out/review/opus_gate_10/bericht.md: wandsitz angenommen; hoeher/becken-sackt nach korrigierten Normen R3)."
   },
   "ausfallschritt": {
    "pruefungen": [

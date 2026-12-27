@@ -430,6 +430,18 @@ def p18_wandsitz_wand_zurueck(d):   # P18 wandsitz: Wand 8 cm zu weit hinten -> 
     return d
 
 
+def p20_stirnpolster_weg(d):   # P20 kh-rudern-vorgebeugt, Anpassung abstuetzen: Polster 8 cm weg -> Stirn lehnt ins Leere (A1)
+    for p in d["anpassungen"][0]["props"]:
+        if p["type"] == "box" and p.get("rot_z"):
+            p["at"][0] += 8
+    return d
+
+
+def p20_ellbogen_nicht_hinten(d):   # P20 kh-rudern-vorgebeugt: halber Zug, Ellbogen bleibt vor der Rumpflinie
+    d["keyframes"][1]["pose"].update(shoulder_l=20, elbow_l=70)
+    return d
+
+
 FAELLE = [
     ("1_variante_ohne_wirkung", "kh-bankdruecken", k1, ["Normwert verfehlt: T-Form"]),
     ("2_rest_im_gelenk", "latzug-breit", k2, ["am Anschlag", "Fixpunkt-Rest"]),
@@ -515,6 +527,8 @@ FAELLE = [
     ("HA_hammercurl_hantelachse_laengs", "hammercurl", rh_hammer_achse_laengs, ["(HA Hantelachse)"]),
     ("HA_dumbbell_achse_unbekannt", "hammercurl", rh_achse_unbekannt, ["achse 'unterarm' unbekannt"]),
     ("P18_wandsitz_wand_zurueck", "wandsitz", p18_wandsitz_wand_zurueck, ["liegt nicht auf Boden/Requisit"]),
+    ("P20_rudern_vorgebeugt_stirnpolster_weg", "kh-rudern-vorgebeugt", p20_stirnpolster_weg, ["liegt nicht auf Boden/Requisit"]),
+    ("P20_rudern_vorgebeugt_ellbogen_vorn", "kh-rudern-vorgebeugt", p20_ellbogen_nicht_hinten, ["Ellbogen hinter der Rumpflinie"]),
 ]
 
 ok_all = True

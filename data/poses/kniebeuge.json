@@ -133,24 +133,24 @@
         "hip_rot",
         "arm"
       ],
-      "hold": 0.2
+      "hold": 0.6
     }
   ],
   "end_keyframe": "unten",
   "tempo": [
     {
-      "dauer": 2.0,
+      "dauer": 3.0,
       "typ": "exzentrisch"
     },
     {
-      "dauer": 1.2,
+      "dauer": 1.0,
       "typ": "konzentrisch"
     }
   ],
   "phasen": {
     "stand": {
       "titel": "Stand",
-      "sr": "Aufrecht, Füße etwa hüftbreit, Hände vor der Brust."
+      "sr": "Aufrecht, Füße etwa schulterbreit, Hände vor der Brust."
     },
     "unten": {
       "titel": "Unten",
@@ -161,19 +161,19 @@
     {
       "phase": "stand",
       "offset": 0.0,
-      "text": "Bauch fest.",
+      "text": "Brust offen.",
       "wdh": "erste"
     },
     {
       "phase": "unten",
       "offset": -0.6,
-      "text": "Hüfte nach hinten, tief.",
+      "text": "Knie über den Zehen.",
       "wdh": "erste"
     },
     {
       "phase": "unten",
       "offset": 0.1,
-      "text": "Aus den Füßen hoch.",
+      "text": "Aus den Fersen hochdrücken.",
       "wdh": "jede"
     }
   ],

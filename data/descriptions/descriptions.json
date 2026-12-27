@@ -21622,16 +21622,20 @@
    "ausgangsposition": "Stell dich etwa schulterbreit hin, Fußspitzen leicht nach außen. Arme vor der Brust verschränkt oder gestreckt vor dem Körper.",
    "schritte": [
     {
-     "text": "Spann den Bauch an und schieb die Hüfte nach hinten."
+     "text": "Spann den Bauch an und schieb die Hüfte nach hinten.",
+     "phase": "stand"
     },
     {
-     "text": "Beug die Knie und senk dich ab, bis die Oberschenkel waagerecht sind."
+     "text": "Beug die Knie und senk dich ab, bis die Oberschenkel waagerecht sind.",
+     "phase": "unten"
     },
     {
-     "text": "Halt Brust offen, Knie in Richtung der Zehen."
+     "text": "Halt Brust offen, Knie in Richtung der Zehen.",
+     "phase": "unten"
     },
     {
-     "text": "Drück dich kraftvoll durch die ganzen Füße nach oben."
+     "text": "Drück dich kraftvoll durch die ganzen Füße nach oben.",
+     "phase": "stand"
     }
    ],
    "cues": [
@@ -21642,15 +21646,18 @@
    "fehler": [
     {
      "titel": "Knie fallen nach innen",
-     "korrektur": "Knie aktiv nach außen in Richtung der Zehen drücken."
+     "korrektur": "Knie aktiv nach außen in Richtung der Zehen drücken.",
+     "pose_fehler": "knie-innen"
     },
     {
      "titel": "Fersen heben ab",
-     "korrektur": "Gewicht mittig halten, Hüfte weiter nach hinten schieben."
+     "korrektur": "Gewicht mittig halten, Hüfte weiter nach hinten schieben.",
+     "pose_fehler": "fersen-heben-ab"
     },
     {
      "titel": "Rücken rundet sich unten",
-     "korrektur": "Etwas weniger tief gehen, Brust und Blick nach vorn."
+     "korrektur": "Etwas weniger tief gehen, Brust und Blick nach vorn.",
+     "pose_fehler": "ruecken-rund"
     }
    ],
    "atmung": "Beim Absenken einatmen, beim Aufrichten ausatmen.",
@@ -21862,16 +21869,20 @@
    "ausgangsposition": "Halt eine Kurzhantel senkrecht mit beiden Händen am oberen Ende vor der Brust. Ellbogen zeigen nach unten, Stand schulterbreit.",
    "schritte": [
     {
-     "text": "Spann den Bauch an und halt die Hantel fest an der Brust."
+     "text": "Spann den Bauch an und halt die Hantel fest an der Brust.",
+     "phase": "stand"
     },
     {
-     "text": "Schieb die Hüfte nach hinten und beug die Knie."
+     "text": "Schieb die Hüfte nach hinten und beug die Knie.",
+     "phase": "unten"
     },
     {
-     "text": "Senk dich tief, Ellbogen fahren zwischen die Knie."
+     "text": "Senk dich tief, Ellbogen fahren zwischen die Knie.",
+     "phase": "unten"
     },
     {
-     "text": "Drück dich durch die Füße nach oben in den Stand."
+     "text": "Drück dich durch die Füße nach oben in den Stand.",
+     "phase": "stand"
     }
    ],
    "cues": [
@@ -21882,7 +21893,8 @@
    "fehler": [
     {
      "titel": "Hantel sinkt nach vorn",
-     "korrektur": "Ellbogen unten halten und die Hantel an die Brust ziehen."
+     "korrektur": "Ellbogen unten halten und die Hantel an die Brust ziehen.",
+     "pose_fehler": "hantel-sinkt"
     },
     {
      "titel": "Fersen heben ab",
@@ -21890,7 +21902,8 @@
     },
     {
      "titel": "Knie fallen nach innen",
-     "korrektur": "Knie in Richtung der Zehen schieben."
+     "korrektur": "Knie in Richtung der Zehen schieben.",
+     "pose_fehler": "knie-innen"
     }
    ],
    "atmung": "Beim Absenken einatmen, beim Aufrichten ausatmen.",
@@ -22328,19 +22341,23 @@
   {
    "id": "lh-kniebeuge",
    "kurz": "Klassische Grundübung für Beine, Gesäß und Rumpf mit der Langhantel im Nacken.",
-   "ausgangsposition": "Leg die Stange im Rack auf die obere Rückenmuskulatur, Hände greifen schulterbreit. Tritt zurück, Stand schulterbreit, Fußspitzen leicht nach außen.",
+   "ausgangsposition": "Leg die Stange im Rack auf die obere Rückenmuskulatur, Hände greifen etwas weiter als schulterbreit. Tritt zurück, Stand schulterbreit, Fußspitzen leicht nach außen.",
    "schritte": [
     {
-     "text": "Atme tief ein und spann den Bauch rundum an."
+     "text": "Atme tief ein und spann den Bauch rundum an.",
+     "phase": "stand"
     },
     {
-     "text": "Schieb die Hüfte nach hinten und beug die Knie."
+     "text": "Schieb die Hüfte nach hinten und beug die Knie.",
+     "phase": "unten"
     },
     {
-     "text": "Senk dich, bis die Oberschenkel waagerecht sind."
+     "text": "Senk dich, bis die Oberschenkel waagerecht sind.",
+     "phase": "unten"
     },
     {
-     "text": "Drück dich durch die ganzen Füße nach oben."
+     "text": "Drück dich durch die ganzen Füße nach oben.",
+     "phase": "stand"
     }
    ],
    "cues": [
@@ -22351,15 +22368,18 @@
    "fehler": [
     {
      "titel": "Knie fallen nach innen",
-     "korrektur": "Knie aktiv nach außen in Richtung der Zehen schieben."
+     "korrektur": "Knie aktiv nach außen in Richtung der Zehen schieben.",
+     "pose_fehler": "knie-innen"
     },
     {
      "titel": "Oberkörper kippt vor",
-     "korrektur": "Brust hoch, Ellbogen nach unten, Blick geradeaus."
+     "korrektur": "Brust hoch, Ellbogen nach unten, Blick geradeaus.",
+     "pose_fehler": "rumpf-kippt"
     },
     {
      "titel": "Rücken rundet sich unten",
-     "korrektur": "Tiefe an die eigene Beweglichkeit anpassen, Spannung halten."
+     "korrektur": "Tiefe an die eigene Beweglichkeit anpassen, Spannung halten.",
+     "pose_fehler": "ruecken-rund"
     }
    ],
    "atmung": "Atme oben tief ein, beim Hochdrücken langsam ausatmen.",
@@ -23154,16 +23174,18 @@
   {
    "id": "wandsitz",
    "kurz": "Haltearbeit für vordere Oberschenkel und Gesäß in der Position einer Sitzkniebeuge an der Wand.",
-   "ausgangsposition": "Lehn den Rücken an die Wand, Füße etwa einen Schritt davor, hüftbreit. Hände liegen auf den Oberschenkeln oder vor der Brust.",
+   "ausgangsposition": "Lehn den Rücken an die Wand, Füße etwa einen Schritt davor, schulterbreit. Hände vor der Brust.",
    "schritte": [
     {
-     "text": "Rutsch an der Wand abwärts, bis die Knie etwa 90° gebeugt sind."
+     "text": "Rutsch an der Wand abwärts, bis die Knie etwa 90° gebeugt sind.",
+     "phase": "stand"
     },
     {
      "text": "Stell die Füße so, dass die Knie über den Fersen stehen."
     },
     {
-     "text": "Spann den Bauch an und press den Rücken sanft an die Wand."
+     "text": "Spann den Bauch an und press den Rücken sanft an die Wand.",
+     "phase": "unten"
     },
     {
      "text": "Halt die Position, dann rutsch langsam wieder hoch."
@@ -23177,15 +23199,18 @@
    "fehler": [
     {
      "titel": "Knie schieben nach vorn",
-     "korrektur": "Füße weiter nach vorn setzen, Knie über die Fersen."
+     "korrektur": "Füße weiter nach vorn setzen, Knie über die Fersen.",
+     "pose_fehler": "knie-vor"
     },
     {
      "titel": "Hände stützen auf den Beinen",
-     "korrektur": "Hände frei lassen, vor der Brust verschränken."
+     "korrektur": "Hände frei lassen, vor der Brust verschränken.",
+     "pose_fehler": "haende-stuetzen"
     },
     {
      "titel": "Becken sackt tiefer",
-     "korrektur": "Position auf 90° halten, nicht darunter."
+     "korrektur": "Position auf 90° halten, nicht darunter.",
+     "pose_fehler": "becken-sackt"
     }
    ],
    "atmung": "Ruhig weiteratmen.",
@@ -29145,34 +29170,42 @@
    "ausgangsposition": "Setz dich vor eine Bank, Schulterblätter am Rand. Füße hüftbreit, Knie gebeugt, Hände locker am Becken.",
    "schritte": [
     {
-     "text": "Zieh das Kinn leicht zur Brust."
+     "text": "Zieh das Kinn leicht zur Brust.",
+     "phase": "unten"
     },
     {
-     "text": "Drück die Füße in den Boden und heb die Hüfte."
+     "text": "Drück die Füße in den Boden und heb die Hüfte.",
+     "phase": "oben"
     },
     {
-     "text": "Spann das Gesäß oben an, Unterschenkel stehen etwa senkrecht."
+     "text": "Spann das Gesäß oben an, Unterschenkel stehen etwa senkrecht.",
+     "phase": "oben"
     },
     {
-     "text": "Senk die Hüfte kontrolliert ab, ohne den Boden zu berühren."
+     "text": "Senk die Hüfte kontrolliert ab, ohne den Boden zu berühren.",
+     "phase": "unten"
     }
    ],
    "cues": [
     "Kinn zur Brust.",
-    "Hüfte bis zur Linie."
+    "Hüfte bis zur Linie.",
+    "Gesäß fest anspannen."
    ],
    "fehler": [
     {
      "titel": "Hüfte nicht ganz oben",
-     "korrektur": "Heb, bis Rumpf und Oberschenkel waagerecht liegen."
+     "korrektur": "Heb, bis Rumpf und Oberschenkel waagerecht liegen.",
+     "pose_fehler": "huefte-nicht-oben"
     },
     {
      "titel": "Hohlkreuz oben",
-     "korrektur": "Rippen nach unten ziehen, Gesäß statt Rücken arbeiten lassen."
+     "korrektur": "Rippen nach unten ziehen, Gesäß statt Rücken arbeiten lassen.",
+     "pose_fehler": "hohlkreuz"
     },
     {
      "titel": "Füße zu weit vorn",
-     "korrektur": "Rück die Füße näher, Schienbeine am Ende senkrecht."
+     "korrektur": "Rück die Füße näher, Schienbeine am Ende senkrecht.",
+     "pose_fehler": "fuesse-vorn"
     }
    ],
    "atmung": "Beim Anheben ausatmen, beim Absenken einatmen.",
@@ -29206,21 +29239,26 @@
    "ausgangsposition": "Setz dich vor eine Bank, Schulterblätter am Rand. Die gepolsterte Langhantel liegt über den Hüftbeugen, beide Hände halten sie.",
    "schritte": [
     {
-     "text": "Zieh das Kinn leicht zur Brust."
+     "text": "Zieh das Kinn leicht zur Brust.",
+     "phase": "unten"
     },
     {
-     "text": "Drück die Füße in den Boden und heb die Hüfte."
+     "text": "Drück die Füße in den Boden und heb die Hüfte.",
+     "phase": "oben"
     },
     {
-     "text": "Spann das Gesäß oben an, Unterschenkel stehen etwa senkrecht."
+     "text": "Spann das Gesäß oben an, Unterschenkel stehen etwa senkrecht.",
+     "phase": "oben"
     },
     {
-     "text": "Senk die Hüfte kontrolliert ab, die Hantel bleibt ruhig."
+     "text": "Senk die Hüfte kontrolliert ab, die Hantel bleibt ruhig.",
+     "phase": "unten"
     }
    ],
    "cues": [
     "Kinn zur Brust.",
-    "Hüfte bis zur Linie."
+    "Hüfte bis zur Linie.",
+    "Gesäß fest anspannen."
    ],
    "fehler": [
     {
@@ -29229,11 +29267,13 @@
     },
     {
      "titel": "Hohlkreuz oben",
-     "korrektur": "Rippen nach unten ziehen, Gesäß statt Rücken arbeiten lassen."
+     "korrektur": "Rippen nach unten ziehen, Gesäß statt Rücken arbeiten lassen.",
+     "pose_fehler": "hohlkreuz"
     },
     {
      "titel": "Hüfte nicht ganz oben",
-     "korrektur": "Heb, bis Rumpf und Oberschenkel waagerecht liegen."
+     "korrektur": "Heb, bis Rumpf und Oberschenkel waagerecht liegen.",
+     "pose_fehler": "huefte-nicht-oben"
     }
    ],
    "atmung": "Beim Anheben ausatmen, beim Absenken einatmen.",
@@ -29265,21 +29305,26 @@
    "ausgangsposition": "Setz dich vor eine Bank, Schulterblätter am Rand. Halte eine Kurzhantel quer über die Hüftbeuge, beide Hände sichern sie.",
    "schritte": [
     {
-     "text": "Zieh das Kinn leicht zur Brust."
+     "text": "Zieh das Kinn leicht zur Brust.",
+     "phase": "unten"
     },
     {
-     "text": "Drück die Füße in den Boden und heb die Hüfte."
+     "text": "Drück die Füße in den Boden und heb die Hüfte.",
+     "phase": "oben"
     },
     {
-     "text": "Spann das Gesäß oben an, Unterschenkel stehen etwa senkrecht."
+     "text": "Spann das Gesäß oben an, Unterschenkel stehen etwa senkrecht.",
+     "phase": "oben"
     },
     {
-     "text": "Senk die Hüfte kontrolliert ab."
+     "text": "Senk die Hüfte kontrolliert ab.",
+     "phase": "unten"
     }
    ],
    "cues": [
     "Kinn zur Brust.",
-    "Hüfte bis zur Linie."
+    "Hüfte bis zur Linie.",
+    "Gesäß fest anspannen."
    ],
    "fehler": [
     {
@@ -29288,11 +29333,13 @@
     },
     {
      "titel": "Hohlkreuz oben",
-     "korrektur": "Rippen nach unten ziehen, Gesäß statt Rücken arbeiten lassen."
+     "korrektur": "Rippen nach unten ziehen, Gesäß statt Rücken arbeiten lassen.",
+     "pose_fehler": "hohlkreuz"
     },
     {
      "titel": "Hüfte nicht ganz oben",
-     "korrektur": "Heb, bis Rumpf und Oberschenkel waagerecht liegen."
+     "korrektur": "Heb, bis Rumpf und Oberschenkel waagerecht liegen.",
+     "pose_fehler": "huefte-nicht-oben"
     }
    ],
    "atmung": "Beim Anheben ausatmen, beim Absenken einatmen.",

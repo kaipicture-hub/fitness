@@ -147,17 +147,17 @@
         "hip_rot",
         "arm"
       ],
-      "hold": 0.2
+      "hold": 0.6
     }
   ],
   "end_keyframe": "unten",
   "tempo": [
     {
-      "dauer": 2.0,
+      "dauer": 3.0,
       "typ": "exzentrisch"
     },
     {
-      "dauer": 1.2,
+      "dauer": 1.0,
       "typ": "konzentrisch"
     }
   ],
@@ -175,7 +175,7 @@
     {
       "phase": "stand",
       "offset": 0.0,
-      "text": "Hantel eng an die Brust.",
+      "text": "Hantel eng an der Brust.",
       "wdh": "erste"
     },
     {
@@ -187,7 +187,7 @@
     {
       "phase": "unten",
       "offset": 0.1,
-      "text": "Aufrecht hoch.",
+      "text": "Aufrecht bleiben.",
       "wdh": "jede"
     }
   ],

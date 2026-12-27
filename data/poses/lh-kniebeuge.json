@@ -34,12 +34,13 @@
     {
       "name": "stand",
       "pose": {
-        "shoulder_l": 61,
-        "shoulder_plane_l": 20,
-        "shoulder_rot_l": -78,
-        "elbow_l": 149,
-        "wrist_l": -4,
+        "shoulder_l": 75,
+        "shoulder_plane_l": 130,
+        "shoulder_rot_l": -80,
+        "elbow_l": 130,
+        "wrist_l": 0,
         "scap_pro_l": -5,
+        "scap_elev_l": -4,
         "root": [
           2,
           93
@@ -79,12 +80,13 @@
     {
       "name": "unten",
       "pose": {
-        "shoulder_l": 61,
-        "shoulder_plane_l": 20,
-        "shoulder_rot_l": -78,
-        "elbow_l": 149,
-        "wrist_l": -4,
+        "shoulder_l": 75,
+        "shoulder_plane_l": 130,
+        "shoulder_rot_l": -80,
+        "elbow_l": 130,
+        "wrist_l": 0,
         "scap_pro_l": -5,
+        "scap_elev_l": -4,
         "root": [
           -24,
           47
@@ -122,7 +124,7 @@
         "hip_abd",
         "hip_rot"
       ],
-      "hold": 0.2
+      "hold": 0.6
     }
   ],
   "end_keyframe": "unten",
@@ -156,13 +158,13 @@
     {
       "phase": "unten",
       "offset": -0.6,
-      "text": "Hüfte nach hinten, tief.",
+      "text": "Knie über den Zehen.",
       "wdh": "erste"
     },
     {
       "phase": "unten",
       "offset": 0.1,
-      "text": "Aus den Füßen hoch.",
+      "text": "Aus den Fersen hochdrücken.",
       "wdh": "jede"
     }
   ],
@@ -284,6 +286,53 @@
           ],
           "free": [
             "root",
+            "hip_abd",
+            "hip_rot"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ruecken-rund",
+      "titel": "Rücken rundet sich unten",
+      "text": "Tiefe an die eigene Beweglichkeit anpassen, Spannung halten.",
+      "marker": {
+        "point": "upper_back",
+        "r": 9,
+        "views": [
+          "seite"
+        ],
+        "kf": [
+          "unten"
+        ]
+      },
+      "keyframes": {
+        "unten": {
+          "pose": {
+            "spine": 28,
+            "trunk": 38
+          },
+          "fix": [
+            {
+              "point": "heel_l",
+              "at": "keep"
+            },
+            {
+              "point": "ball_l",
+              "at": "keep"
+            },
+            {
+              "point": "knee_l",
+              "at": [
+                null,
+                null,
+                14.0
+              ]
+            }
+          ],
+          "free": [
+            "root",
+            "hip",
             "hip_abd",
             "hip_rot"
           ]

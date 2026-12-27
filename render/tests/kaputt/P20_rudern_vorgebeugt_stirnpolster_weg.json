@@ -1,0 +1,439 @@
+{
+  "id": "kh-rudern-vorgebeugt",
+  "version": 2,
+  "views": [
+    {
+      "id": "seite",
+      "cam": "side",
+      "yaw": 12,
+      "titel": "Seite"
+    },
+    {
+      "id": "ruecken",
+      "cam": "back",
+      "pitch": 30,
+      "titel": "Rücken"
+    }
+  ],
+  "props": [
+    {
+      "type": "floor",
+      "cx": 10,
+      "w": 180,
+      "d": 100
+    },
+    {
+      "type": "dumbbell",
+      "attach": "grip_l",
+      "axis": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "dumbbell",
+      "attach": "grip_r",
+      "axis": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "hands": {
+    "both": "fist"
+  },
+  "keyframes": [
+    {
+      "name": "unten",
+      "pose": {
+        "root": [
+          0,
+          84
+        ],
+        "trunk": 55,
+        "spine": 2,
+        "neck": 8,
+        "hip_l": 66,
+        "hip_abd_l": 4,
+        "knee_l": 22,
+        "ankle_l": 6,
+        "shoulder_l": 55,
+        "shoulder_plane_l": 2,
+        "shoulder_rot_l": 0,
+        "elbow_l": 8,
+        "wrist_l": 0,
+        "scap_pro_l": 3
+      },
+      "fix": [
+        {
+          "point": "heel_l",
+          "at": [
+            -4,
+            0,
+            null
+          ]
+        },
+        {
+          "point": "ball_l",
+          "on": "floor"
+        },
+        {
+          "segment": "shin_l",
+          "dir": [
+            0.2,
+            -1,
+            0
+          ],
+          "weight": 0.3
+        }
+      ],
+      "free": [
+        "root",
+        "hip",
+        "knee",
+        "ankle"
+      ],
+      "hold": 0.3
+    },
+    {
+      "name": "oben",
+      "pose": {
+        "shoulder_l": -28,
+        "shoulder_plane_l": 30,
+        "shoulder_rot_l": -30,
+        "elbow_l": 95,
+        "scap_pro_l": -4
+      },
+      "fix": [
+        {
+          "point": "heel_l",
+          "at": "keep"
+        },
+        {
+          "point": "ball_l",
+          "on": "floor"
+        }
+      ],
+      "free": [
+        "root",
+        "hip",
+        "knee",
+        "ankle"
+      ],
+      "hold": 0.8
+    }
+  ],
+  "end_keyframe": "oben",
+  "tempo": [
+    {
+      "dauer": 1.0,
+      "typ": "konzentrisch"
+    },
+    {
+      "dauer": 2.0,
+      "typ": "exzentrisch"
+    }
+  ],
+  "phasen": {
+    "unten": {
+      "titel": "Unten",
+      "sr": "Vorgebeugt mit geradem Rücken und leicht gebeugten Knien. Die Kurzhanteln hängen mit fast gestreckten Armen unter den Schultern."
+    },
+    "oben": {
+      "titel": "Oben",
+      "sr": "Die Kurzhanteln sind an der Hüfte, die Ellbogen nah am Körper nach hinten gezogen, die Schulterblätter zusammen."
+    }
+  },
+  "cues": [
+    {
+      "phase": "unten",
+      "offset": 0.0,
+      "text": "Rücken bleibt gerade.",
+      "wdh": "erste"
+    },
+    {
+      "phase": "oben",
+      "offset": -0.4,
+      "text": "Ellbogen zur Hüfte.",
+      "wdh": "erste"
+    },
+    {
+      "phase": "oben",
+      "offset": 0.1,
+      "text": "Langsam ablassen.",
+      "wdh": "jede"
+    }
+  ],
+  "pfeile": [
+    {
+      "point": "grip_l",
+      "von": "unten",
+      "nach": "oben",
+      "offset": [
+        14,
+        0,
+        0
+      ],
+      "views": [
+        "seite"
+      ]
+    }
+  ],
+  "fehler": [
+    {
+      "id": "ruecken-rund",
+      "titel": "Rücken wird rund",
+      "text": "Brust offen, Hüfte nach hinten, Bauch fest.",
+      "marker": {
+        "point": "upper_back",
+        "r": 9,
+        "views": [
+          "seite"
+        ],
+        "kf": [
+          "unten",
+          "oben"
+        ]
+      },
+      "keyframes": {
+        "unten": {
+          "pose": {
+            "spine": 30,
+            "neck": 10,
+            "shoulder_l": 80
+          },
+          "fix": [
+            {
+              "point": "heel_l",
+              "at": [
+                -4,
+                0,
+                null
+              ]
+            },
+            {
+              "point": "ball_l",
+              "on": "floor"
+            }
+          ],
+          "free": [
+            "root",
+            "hip",
+            "knee",
+            "ankle"
+          ]
+        },
+        "oben": {
+          "pose": {
+            "spine": 30,
+            "neck": 10
+          },
+          "fix": [
+            {
+              "point": "heel_l",
+              "at": "keep"
+            },
+            {
+              "point": "ball_l",
+              "on": "floor"
+            }
+          ],
+          "free": [
+            "root",
+            "hip",
+            "knee",
+            "ankle"
+          ]
+        }
+      }
+    },
+    {
+      "id": "richtet-auf",
+      "titel": "Oberkörper richtet sich auf",
+      "text": "Halte den Oberkörper in gleicher Neigung.",
+      "marker": {
+        "point": "low_back",
+        "r": 9,
+        "views": [
+          "seite"
+        ],
+        "kf": [
+          "oben"
+        ]
+      },
+      "keyframes": {
+        "oben": {
+          "pose": {
+            "trunk": 22,
+            "hip_l": 30,
+            "knee_l": 18
+          },
+          "fix": [
+            {
+              "point": "heel_l",
+              "at": "keep"
+            },
+            {
+              "point": "ball_l",
+              "on": "floor"
+            }
+          ],
+          "free": [
+            "root",
+            "hip",
+            "knee",
+            "ankle"
+          ]
+        }
+      }
+    }
+  ],
+  "anpassungen": [
+    {
+      "id": "abstuetzen",
+      "titel": "Stirn abstützen",
+      "text": "Stirn an einer Bank abstützen, der Rücken bleibt gerade.",
+      "marke": {
+        "point": "neck_base",
+        "r": 8,
+        "views": [
+          "seite"
+        ],
+        "kf": "unten"
+      },
+      "props": [
+        {
+          "type": "floor",
+          "cx": 10,
+          "w": 180,
+          "d": 100
+        },
+        {
+          "type": "dumbbell",
+          "attach": "grip_l",
+          "axis": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "type": "dumbbell",
+          "attach": "grip_r",
+          "axis": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "type": "box",
+          "at": [
+            67.35,
+            124.96,
+            0
+          ],
+          "size": [
+            8,
+            24,
+            30
+          ],
+          "rot_z": -54
+        },
+        {
+          "type": "box",
+          "at": [
+            66,
+            59,
+            0
+          ],
+          "size": [
+            5,
+            118,
+            5
+          ],
+          "color": "equip_dark"
+        }
+      ],
+      "keyframes": {
+        "unten": {
+          "pose": {
+            "trunk": 48,
+            "neck": 4,
+            "hip_l": 58
+          },
+          "fix": [
+            {
+              "point": "heel_l",
+              "at": [
+                -4,
+                0,
+                null
+              ]
+            },
+            {
+              "point": "ball_l",
+              "on": "floor"
+            },
+            {
+              "point": "face",
+              "on": [
+                [
+                  48.9,
+                  122.3
+                ],
+                [
+                  65.1,
+                  134.1
+                ]
+              ]
+            }
+          ],
+          "free": [
+            "root",
+            "hip",
+            "knee",
+            "ankle"
+          ]
+        },
+        "oben": {
+          "pose": {
+            "trunk": 48,
+            "neck": 4
+          },
+          "fix": [
+            {
+              "point": "heel_l",
+              "at": "keep"
+            },
+            {
+              "point": "ball_l",
+              "on": "floor"
+            },
+            {
+              "point": "face",
+              "on": [
+                [
+                  48.9,
+                  122.3
+                ],
+                [
+                  65.1,
+                  134.1
+                ]
+              ]
+            }
+          ],
+          "free": [
+            "root",
+            "hip",
+            "knee",
+            "ankle"
+          ]
+        }
+      }
+    }
+  ]
+}
