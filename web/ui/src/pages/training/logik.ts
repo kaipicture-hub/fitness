@@ -26,20 +26,18 @@ export const FELDER: Record<TrackingTyp, Feld[]> = {
   zeit_cardio: ["zeit_s"],
 };
 
+/** Vorbelegung ohne Verlauf und Plan. Bewusst ohne Gewicht und Hilfe: diese Felder bleiben leer und werden beim ersten Satz eingetragen. */
 const STANDARD: Record<TrackingTyp, Partial<Record<Feld, number>>> = {
-  gewicht_wdh: { gewicht_kg: 20, wdh: 10 },
+  gewicht_wdh: { wdh: 10 },
   wdh: { wdh: 10, zusatz_kg: 0 },
   koerpergewicht_plus: { zusatz_kg: 0, wdh: 8 },
-  assistiert: { hilfe_kg: 20, wdh: 8 },
+  assistiert: { wdh: 8 },
   zeit: { zeit_s: 30 },
-  zeit_gewicht: { gewicht_kg: 10, zeit_s: 30 },
+  zeit_gewicht: { zeit_s: 30 },
   distanz_zeit: { distanz_m: 1000, zeit_s: 300 },
-  distanz_gewicht: { distanz_m: 20, gewicht_kg: 40 },
+  distanz_gewicht: { distanz_m: 20 },
   zeit_cardio: { zeit_s: 600 },
 };
-
-/** Ohne Gewichtsvorschlag: ohne Verlauf und Plangewicht bleibt das Feld leer, eingetragen wird beim ersten Satz. */
-const OHNE_STARTGEWICHT: ReadonlySet<string> = new Set(["goblet-squat"]);
 
 // ------------------------------------------------------------------ Einstellungen
 export function einstellung<T>(schluessel: string): T {
@@ -184,7 +182,7 @@ function startwerte(x: UiUebung, wid: string, ziel: PlanSatzZiel | undefined, vo
   const tr = x.tracking as TrackingTyp;
   const w: Record<string, number> = {};
   for (const f of FELDER[tr]) {
-    const quelle = vorher?.[f] ?? davor?.[f] ?? (f === "wdh" ? ziel?.wdh_max ?? ziel?.wdh_min : ziel?.[f as keyof PlanSatzZiel]) ?? (f === "gewicht_kg" && OHNE_STARTGEWICHT.has(x.id) ? undefined : STANDARD[tr][f]);
+    const quelle = vorher?.[f] ?? davor?.[f] ?? (f === "wdh" ? ziel?.wdh_max ?? ziel?.wdh_min : ziel?.[f as keyof PlanSatzZiel]) ?? STANDARD[tr][f];
     if (typeof quelle === "number") w[f] = quelle;
   }
   void wid;
@@ -259,10 +257,13 @@ export function schliesseSatz(wid: string, x: UiUebung, wu: WorkoutUebung, satz:
     treffer = pruefeRekorde(profil, rekorde, kandidat).treffer;
   }
   s.aendere("saetze", satz["id"], { erledigt: true, erledigt_am: jetzt } as never);
-  // Leer angelegte Folgesätze (OHNE_STARTGEWICHT) übernehmen das gerade eingetragene Gewicht
-  const kg = satz["gewicht_kg"];
-  if (typeof kg === "number" && satz["satz_typ"] !== "aufwaerm") {
-    for (const z of saetzeVon(wu["id"])) if (z["erledigt"] !== true && z["satz_typ"] !== "aufwaerm" && z["gewicht_kg"] === undefined && FELDER[x.tracking as TrackingTyp].includes("gewicht_kg")) s.aendere("saetze", z["id"], { gewicht_kg: kg } as never);
+  // Leer angelegte Folgesätze (ohne Verlauf) übernehmen das gerade eingetragene Gewicht bzw. die Hilfe
+  if (satz["satz_typ"] !== "aufwaerm") {
+    for (const f of ["gewicht_kg", "hilfe_kg"] as const) {
+      const kg = satz[f];
+      if (typeof kg !== "number" || !FELDER[x.tracking as TrackingTyp].includes(f)) continue;
+      for (const z of saetzeVon(wu["id"])) if (z["erledigt"] !== true && z["satz_typ"] !== "aufwaerm" && z[f] === undefined) s.aendere("saetze", z["id"], { [f]: kg } as never);
+    }
   }
   const alle = workoutUebungen(wid);
   const letzteUebung = alle.at(-1)?.["id"] === wu["id"];

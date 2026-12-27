@@ -221,7 +221,7 @@ function baue(wurzel: HTMLElement, inh: Inhalt): void {
       const lb = einheit === "lb" && d.einheit === "kg";
       const wert = lb ? kgZuAnzeige(kg, "lb") : kg;
       const st = stepper({
-        label, wert, leer: f === "gewicht_kg" && typeof z[f] !== "number", einheit: lb ? "lb" : d.einheit, schritt: lb ? lbSchritt(d.schritt) : d.schritt,
+        label, wert, leer: f !== "zusatz_kg" && typeof z[f] !== "number", einheit: lb ? "lb" : d.einheit, schritt: lb ? lbSchritt(d.schritt) : d.schritt,
         min: lb ? kgZuAnzeige(d.min, "lb") : d.min, max: lb ? kgZuAnzeige(d.max, "lb") : d.max, dezimalen: lb ? 1 : d.dez,
         onChange: (anz) => {
           const v = lb ? anzeigeZuKg(anz, "lb") : anz;
@@ -229,8 +229,9 @@ function baue(wurzel: HTMLElement, inh: Inhalt): void {
           zeichneFuss();
           const sp = box.querySelector('[data-feld="scheiben"]');
           const frisch = appStore().hole("saetze", z["id"]);
-          const pl2 = sp && frisch && typeof frisch["gewicht_kg"] === "number" ? scheibenFuerSatz(profilVon(x), frisch["gewicht_kg"], scheibenKonfig(), { modus: (frisch["gewicht_modus"] ?? x.gewicht_eingabe) as GewichtModus | null | undefined, einstellung: uebungsEinst(x.id) }) : null;
+          const pl2 = frisch && typeof frisch["gewicht_kg"] === "number" ? scheibenFuerSatz(profilVon(x), frisch["gewicht_kg"], scheibenKonfig(), { modus: (frisch["gewicht_modus"] ?? x.gewicht_eingabe) as GewichtModus | null | undefined, einstellung: uebungsEinst(x.id) }) : null;
           if (sp && pl2) sp.textContent = scheibenText(pl2);
+          else if (pl2) box.append(scheibenZeile(pl2)); // war leer: Rechner erscheint mit dem ersten Gewicht
         },
       });
       const kopfZ = h("div", { class: "tr-feld-kopf" }, h("span", { class: "tr-feld-label" }, label), d.einheit === "s" ? h("span", { class: "caption", "data-dauer": f }, dauerText(kg)) : null);
@@ -241,7 +242,7 @@ function baue(wurzel: HTMLElement, inh: Inhalt): void {
     if (tm) box.append(tm);
     // Plate-Calculator: nur bei Scheiben-Übungen (Core `scheibenFuerSatz`, Einstellungen scheiben_kg/stange_kg)
     const pl = typeof z["gewicht_kg"] === "number" ? scheibenFuerSatz(profilVon(x), z["gewicht_kg"], scheibenKonfig(), { modus: (z["gewicht_modus"] ?? x.gewicht_eingabe) as GewichtModus | null | undefined, einstellung: uebungsEinst(x.id) }) : null;
-    if (pl) box.append(h("p", { class: "tr-scheiben caption", "data-feld": "scheiben" }, scheibenText(pl)));
+    if (pl) box.append(scheibenZeile(pl));
     return box;
   };
   // Stoppuhr für Zeitübungen (UX Nr. 12): zählt hoch, meldet die Zielzeit (Ton, Vibration, Ansage), „Stopp“ übernimmt die Zeit in den Satz.
@@ -294,6 +295,8 @@ function baue(wurzel: HTMLElement, inh: Inhalt): void {
     const ab = pl.exakt ? "" : ` · ${t("training.scheiben.naechster", { kg: lbm ? `${formatZahl(kgZuAnzeige(pl.erreicht_kg, "lb"), 1)} lb` : `${formatZahl(pl.erreicht_kg, 2)} kg` })}`;
     return `${stange}${t(pl.seiten === 2 ? "training.scheiben.jeSeite" : "training.scheiben.einseitig")}: ${teile}${ab}`;
   };
+
+  const scheibenZeile = (pl: NonNullable<ReturnType<typeof scheibenFuerSatz>>): HTMLElement => h("p", { class: "tr-scheiben caption", "data-feld": "scheiben" }, scheibenText(pl));
 
   const satzTeile = (x: UiUebung, z: Satz, w: Workout | undefined): { text: string; wort: string | null } => {
     const a = anzeigeSatz(profilVon(x), z as never, { einheit, koerpergewicht_kg: w?.["koerpergewicht_kg"], gewicht_modus: z["gewicht_modus"] });
@@ -513,7 +516,9 @@ function baue(wurzel: HTMLElement, inh: Inhalt): void {
     if (!z) return;
     const r = schliesseSatz(wid, x, wu, z);
     if (!r.ok) {
-      toast({ text: t("training.werteFehlen", { felder: (r.fehler ?? []).map((f) => t(`training.feld.${f}` as TextKey)).join(", ") }) });
+      const felder = r.fehler ?? [];
+      const leer = felder.every((f) => (z as unknown as Record<string, unknown>)[f] === undefined);
+      toast({ text: t(leer ? "training.werteEintragen" : "training.werteFehlen", { felder: felder.map((f) => t(`training.feld.${f}` as TextKey)).join(", ") }) });
       return;
     }
     zuletztFertig = z["id"];

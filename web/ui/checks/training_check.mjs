@@ -29,6 +29,10 @@ const warteTraining = async (p) => { await p.waitForSelector(".seite-training[da
 const ueberlauf = (p) => p.evaluate(() => { const m = document.querySelector("main.inhalt"); return m.scrollWidth > m.clientWidth + 1 || document.documentElement.scrollWidth > window.innerWidth + 1; });
 const shot = (p, n) => p.screenshot({ path: join(shots, `${n}.png`) });
 const T = (p) => p.evaluate(() => document.querySelector("main.inhalt").innerText);
+const feldWert = (p, f) => p.locator(`.tr-satz-aktiv [data-feld="${f}"] .stepper-wert`).innerText();
+const knopf = (p, f, i) => p.locator(`.tr-satz-aktiv [data-feld="${f}"] .stepper-knopf`).nth(i); // 0 = −, 1 = +
+/** Ohne Verlauf sind Gewicht/Hilfe leer: je einmal „+“ tippen */
+const fuelle = async (p) => { for (const f of ["gewicht_kg", "hilfe_kg"]) if ((await p.locator(`.tr-satz-aktiv [data-feld="${f}"]`).count()) && /^–/.test(await feldWert(p, f))) await knopf(p, f, 1).click(); };
 
 const TYPEN = [
   ["kh-bankdruecken", "gewicht_wdh", ["gewicht_kg", "wdh"]],
@@ -81,6 +85,7 @@ async function main() {
   await shot(p, "03_training_satz_hell");
 
   // Satz 1 fertig → Pause automatisch, kein PR (Basis)
+  await fuelle(p);
   await p.click('[data-aktion="satz-fertig"]'); await p.waitForTimeout(300);
   ok("Satz fertig: Pausentimer startet automatisch", (await p.locator('[data-feld="pause"]').count()) === 1 && /^\d:\d\d$/.test((await p.textContent('[data-feld="pause-rest"]')).trim()), await p.textContent('[data-feld="pause-rest"]'));
   ok("Erster Satz setzt nur die Basis: kein PR-Toast", (await p.locator(".toast-pr").count()) === 0);
@@ -120,6 +125,8 @@ async function main() {
     const gefunden = await p.locator(".tr-satz-aktiv .tr-felder [data-feld]").evaluateAll((els) => els.map((e) => e.dataset.feld).filter((f) => f !== "scheiben"));
     ok(`Typ ${tr} (${id}): Felder ${felder.join("+")}`, JSON.stringify(gefunden) === JSON.stringify(felder), gefunden.join(","));
     if (id === "lh-bankdruecken") {
+      ok("Ohne Gewicht noch kein Scheibenrechner", (await p.locator('[data-feld="scheiben"]').count()) === 0);
+      for (let k = 0; k < 8; k++) await knopf(p, "gewicht_kg", 1).click(); // leer → 20 kg
       const sch0 = await p.textContent('[data-feld="scheiben"]');
       ok("Stange+Scheiben: Scheibenrechner mit Stange 20 kg (A6.3)", /Stange 20 kg/.test(sch0) && /Je Seite/.test(sch0), sch0);
       for (let k = 0; k < 12; k++) await p.locator('.tr-satz-aktiv [data-feld="gewicht_kg"] .stepper-knopf').nth(1).click(); // +30 kg = 50
@@ -130,7 +137,17 @@ async function main() {
     if (i === 3) await shot(p, `07_typ_${tr}_hell`);
     if (i === 5) await shot(p, `08_typ_${tr}_hell`);
     if (i === 7) await shot(p, `09_typ_${tr}_hell`);
+    const gf = felder.find((f) => f === "gewicht_kg" || f === "hilfe_kg");
+    if (gf && id !== "lh-bankdruecken") {
+      ok(`Typ ${tr}: ohne Verlauf ${gf} leer, „−“ und „+“ aktiv`, /^–/.test(await feldWert(p, gf)) && (await knopf(p, gf, 0).isEnabled()) && (await knopf(p, gf, 1).isEnabled()), await feldWert(p, gf));
+      await p.click('[data-aktion="satz-fertig"]'); await p.waitForTimeout(150);
+      const meldung = await p.textContent(".toast-host");
+      ok(`Typ ${tr}: leer nicht abschließbar, Meldung nennt das Feld`, (await p.locator(".tr-check-an").count()) === 0 && /Bitte erst eintragen: (Gewicht|Hilfe)/.test(meldung), meldung);
+      await knopf(p, gf, tr === "assistiert" ? 0 : 1).click(); // Hilfe: „−“ trägt 0 ein
+      ok(`Typ ${tr}: erster Tipp trägt ${tr === "assistiert" ? "0" : "eine Schrittweite"} ein`, tr === "assistiert" ? /^0\s*kg/.test(await feldWert(p, gf)) : /^[1-9]/.test(await feldWert(p, gf)), await feldWert(p, gf));
+    }
     await p.click('[data-aktion="satz-fertig"]'); await p.waitForTimeout(150);
+    if (gf) ok(`Typ ${tr}: Folgesatz übernimmt ${gf}`, !/^–/.test(await feldWert(p, gf)), await feldWert(p, gf));
     await p.click('[data-aktion="satz-fertig"]'); await p.waitForTimeout(150);
     const wert = await p.locator(".tr-satz-fertig .tr-wert").first().textContent();
     ok(`Typ ${tr}: Satz gespeichert, Anzeige „${wert}“`, /\d/.test(wert));
@@ -181,6 +198,7 @@ async function main() {
   for (let k = 0; k < 9 && (await p.locator(".banner").count()) === 0; k++) { await p.click('[aria-label="Nächste Übung"]'); await p.waitForTimeout(150); }
   ok("Training: Beschwerden-Banner an der Übung (Icon + Wort)", (await p.locator(".banner").count()) >= 1, (await p.locator(".banner").first().textContent()).replace(/\s+/g, " ").slice(0, 100));
   await shot(p, "13_beschwerden_hell");
+  await fuelle(p);
   await p.click('[data-aktion="satz-fertig"]'); await p.waitForTimeout(250);
   ok("Schmerz-Frage kein/leicht/deutlich nach dem Satz", (await p.locator('[data-feld="schmerz"] .segment-opt').count()) === 3);
   await p.click('[data-feld="schmerz"] .segment-opt:has-text("Deutlich")'); await p.waitForSelector(".sheet .warn-liste li", { timeout: 5000 });
@@ -222,6 +240,7 @@ async function main() {
     await p.click('[data-aktion="training-starten"]'); await warteTraining(p);
     await shot(p, `21_training_${name}`);
     ok(`Training (${name}): kein Seitenüberlauf`, !(await ueberlauf(p)));
+    await fuelle(p);
     await p.click('[data-aktion="satz-fertig"]'); await p.waitForTimeout(300);
     await shot(p, `22_pause_${name}`);
     ok(`Training+Pause (${name}): kein Seitenüberlauf, Fuß sichtbar`, !(await ueberlauf(p)) && (await p.locator('[data-aktion="satz-fertig"]').isVisible()));

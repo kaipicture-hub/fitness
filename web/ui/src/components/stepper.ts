@@ -51,8 +51,9 @@ export function stepper(o: StepperOptionen): StepperElement {
     zahl.textContent = text;
     einheitEl.textContent = eh(wert);
     wertKnopf.setAttribute("aria-label", t("stepper.aendern", { label: o.label, wert: `${text} ${eh(wert)}` }));
-    minus.disabled = wert <= min;
-    plus.disabled = wert >= max;
+    // leer: beide aktiv – „+“ beginnt bei einer Schrittweite, „−“ trägt 0 ein
+    minus.disabled = !leer && wert <= min;
+    plus.disabled = !leer && wert >= max;
   };
   const setze = (neu: number, ansagen: boolean): void => {
     if (neu === wert && !leer) return;
