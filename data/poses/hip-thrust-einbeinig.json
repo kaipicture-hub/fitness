@@ -1,0 +1,407 @@
+{
+  "id": "hip-thrust-einbeinig",
+  "version": 2,
+  "mirror": false,
+  "asymmetrisch": true,
+  "views": [
+    {
+      "id": "seite",
+      "cam": "side",
+      "yaw": 12,
+      "titel": "Seite"
+    },
+    {
+      "id": "front",
+      "cam": "front",
+      "pitch": 20,
+      "titel": "Front (Fußende)"
+    }
+  ],
+  "props": [
+    {
+      "type": "floor",
+      "cx": 0,
+      "w": 240,
+      "d": 120
+    },
+    {
+      "type": "bench",
+      "x": [
+        -120,
+        -40
+      ],
+      "height": 43,
+      "w": 40
+    }
+  ],
+  "hands": {
+    "both": "fist"
+  },
+  "keyframes": [
+    {
+      "name": "unten",
+      "pose": {
+        "shoulder_l": -30,
+        "shoulder_plane_l": 30,
+        "shoulder_rot_l": 0,
+        "elbow_l": 90,
+        "wrist_l": 0,
+        "shoulder_r": -30,
+        "shoulder_plane_r": 30,
+        "shoulder_rot_r": 0,
+        "elbow_r": 90,
+        "wrist_r": 0,
+        "hip_r": 95,
+        "hip_abd_r": 3,
+        "hip_rot_r": 0,
+        "knee_r": 95,
+        "ankle_r": 0,
+        "root": [
+          0,
+          18,
+          0
+        ],
+        "trunk": -46,
+        "spine": 2,
+        "neck": 10,
+        "hip_l": 84,
+        "hip_abd_l": 3,
+        "knee_l": 104,
+        "ankle_l": -24
+      },
+      "fix": [
+        {
+          "point": "shoulder_blade",
+          "at": [
+            -45,
+            43,
+            null
+          ]
+        },
+        {
+          "point": "heel_l",
+          "at": [
+            42,
+            0,
+            null
+          ]
+        },
+        {
+          "point": "ball_l",
+          "on": "floor"
+        },
+        {
+          "point": "palm_l",
+          "to": "hip_front",
+          "offset": [
+            2,
+            4,
+            15
+          ]
+        },
+        {
+          "point": "palm_r",
+          "to": "hip_front",
+          "offset": [
+            2,
+            4,
+            -15
+          ]
+        }
+      ],
+      "free": [
+        "root3",
+        "trunk",
+        "spine",
+        "neck",
+        "hip_l",
+        "hip_abd_l",
+        "knee_l",
+        "ankle_l",
+        "arm"
+      ],
+      "hold": 0.3
+    },
+    {
+      "name": "oben",
+      "pose": {
+        "shoulder_l": -30,
+        "shoulder_plane_l": 30,
+        "shoulder_rot_l": 0,
+        "elbow_l": 90,
+        "wrist_l": 0,
+        "shoulder_r": -30,
+        "shoulder_plane_r": 30,
+        "shoulder_rot_r": 0,
+        "elbow_r": 90,
+        "wrist_r": 0,
+        "hip_r": 95,
+        "hip_abd_r": 3,
+        "hip_rot_r": 0,
+        "knee_r": 95,
+        "ankle_r": 0,
+        "trunk": -90,
+        "spine": 2,
+        "neck": 6,
+        "hip_l": 0,
+        "knee_l": 92,
+        "ankle_l": 0
+      },
+      "fix": [
+        {
+          "point": "shoulder_blade",
+          "at": "keep"
+        },
+        {
+          "point": "heel_l",
+          "at": "keep"
+        },
+        {
+          "point": "ball_l",
+          "at": "keep"
+        },
+        {
+          "point": "palm_l",
+          "to": "hip_front",
+          "offset": [
+            2,
+            4,
+            15
+          ]
+        },
+        {
+          "point": "palm_r",
+          "to": "hip_front",
+          "offset": [
+            2,
+            4,
+            -15
+          ]
+        },
+        {
+          "point": "root",
+          "line": [
+            "knee_l",
+            "upper_back"
+          ]
+        }
+      ],
+      "free": [
+        "root3",
+        "trunk",
+        "spine",
+        "neck",
+        "hip_l",
+        "hip_abd_l",
+        "knee_l",
+        "ankle_l",
+        "arm"
+      ],
+      "hold": 1.0
+    }
+  ],
+  "end_keyframe": "oben",
+  "tempo": [
+    {
+      "dauer": 1.0,
+      "typ": "konzentrisch"
+    },
+    {
+      "dauer": 2.0,
+      "typ": "exzentrisch"
+    }
+  ],
+  "phasen": {
+    "unten": {
+      "titel": "Unten",
+      "sr": "Die Schulterblätter liegen an der Bankkante, der linke Fuß steht flach, das rechte Bein ist angewinkelt in der Luft, das Gesäß ist knapp über dem Boden, die Hände liegen am Becken."
+    },
+    "oben": {
+      "titel": "Oben",
+      "sr": "Die Hüfte ist oben und waagerecht, Schultern, Hüfte und Knie des Standbeins bilden eine Linie, das Schienbein steht etwa senkrecht."
+    }
+  },
+  "cues": [
+    {
+      "phase": "unten",
+      "offset": 0.0,
+      "text": "Kinn zur Brust.",
+      "wdh": "erste"
+    },
+    {
+      "phase": "oben",
+      "offset": -0.4,
+      "text": "Ferse drücken.",
+      "wdh": "erste"
+    },
+    {
+      "phase": "oben",
+      "offset": 0.1,
+      "text": "Becken bleibt waagerecht.",
+      "wdh": "jede"
+    }
+  ],
+  "pfeile": [
+    {
+      "point": "root",
+      "von": "unten",
+      "nach": "oben",
+      "offset": [
+        0,
+        -6,
+        0
+      ],
+      "trim": 0.04,
+      "views": [
+        "seite"
+      ]
+    },
+    {
+      "point": "root",
+      "von": "unten",
+      "nach": "oben",
+      "offset": [
+        0,
+        0,
+        26
+      ],
+      "views": [
+        "front"
+      ]
+    }
+  ],
+  "fehler": [
+    {
+      "id": "becken-kippt",
+      "titel": "Hüfte kippt zur Seite",
+      "text": "Becken waagerecht halten, Bauch anspannen.",
+      "marker": {
+        "point": "hip_r",
+        "r": 8,
+        "views": [
+          "front"
+        ],
+        "kf": [
+          "oben"
+        ]
+      },
+      "keyframes": {
+        "oben": {
+          "pose": {
+            "pelvis_rot": 15,
+            "spine_rot": -15,
+            "hip_abd_r": -12,
+            "hip_rot_r": 0
+          },
+          "fix": [
+            {
+              "point": "shoulder_blade",
+              "at": "keep"
+            },
+            {
+              "point": "heel_l",
+              "at": "keep"
+            },
+            {
+              "point": "ball_l",
+              "at": "keep"
+            },
+            {
+              "point": "palm_l",
+              "to": "hip_front",
+              "offset": [
+                2,
+                4,
+                15
+              ]
+            },
+            {
+              "point": "palm_r",
+              "to": "hip_front",
+              "offset": [
+                2,
+                4,
+                -15
+              ]
+            }
+          ],
+          "free": [
+            "root3",
+            "neck",
+            "hip_l",
+            "hip_abd_l",
+            "hip_rot_l",
+            "knee_l",
+            "ankle_l",
+            "arm"
+          ]
+        }
+      }
+    },
+    {
+      "id": "hohlkreuz",
+      "titel": "Hohlkreuz oben",
+      "text": "Rippen nach unten ziehen, Gesäß statt Rücken arbeiten lassen.",
+      "marker": {
+        "point": "waist",
+        "r": 9,
+        "views": [
+          "seite"
+        ],
+        "kf": [
+          "oben"
+        ]
+      },
+      "keyframes": {
+        "oben": {
+          "pose": {
+            "spine": -18,
+            "trunk": -84,
+            "hip_l": 0
+          },
+          "fix": [
+            {
+              "point": "shoulder_blade",
+              "at": "keep"
+            },
+            {
+              "point": "heel_l",
+              "at": "keep"
+            },
+            {
+              "point": "ball_l",
+              "at": "keep"
+            },
+            {
+              "point": "palm_l",
+              "to": "hip_front",
+              "offset": [
+                2,
+                4,
+                15
+              ]
+            },
+            {
+              "point": "palm_r",
+              "to": "hip_front",
+              "offset": [
+                2,
+                4,
+                -15
+              ]
+            }
+          ],
+          "free": [
+            "root3",
+            "neck",
+            "hip_l",
+            "hip_abd_l",
+            "knee_l",
+            "ankle_l",
+            "arm"
+          ]
+        }
+      }
+    }
+  ]
+}
