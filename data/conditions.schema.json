@@ -347,6 +347,13 @@
       },
       "kompositum_min_laenge": {
        "type": "integer"
+      },
+      "alltagswoerter": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "description": "Wörter im Text, die nie unscharf getroffen werden"
       }
      }
     },
@@ -356,6 +363,20 @@
       "type": "string"
      },
      "description": "Wörter NACH dem Treffer, die ihn aufheben (gesund, ok, normal …); bis zu 2 Füllwörter (ist, sind …) dazwischen"
+    },
+    "beschwerde_hinweise": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Wörter, die zusammen mit einer Region im selben Abschnitt auf eine Beschwerde hinweisen (nur exakt, Ergebnis 'niedrig')"
+    },
+    "redewendungen": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Feste Wendungen ohne Beschwerde (\"Fuß fassen\"), vor der Erkennung entfernt"
     }
    }
   },

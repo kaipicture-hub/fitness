@@ -53,6 +53,28 @@ describe("erkenne", () => {
   });
 });
 
+describe("erkenne: lange Sätze (WP16-F2)", () => {
+  const t0 = (t: string) => erkenne(t, db).treffer[0];
+  it("Region und Schmerzwort weit auseinander -> Auffang-Beschwerde mit Seite, nur „Meinst du“", () => {
+    const t = t0("rechtes Knie tut beim Treppe runter gehen weh")!;
+    expect(t.id).toBe("knie-sonstiges");
+    expect(t.seite).toBe("rechts");
+    expect(t.sicherheit).toBe("niedrig");
+    expect(ids("Arthrose habe ich seit Jahren im rechten Knie")).toEqual(["knie-arthrose"]);
+    expect(ids("Mein Knie links ist seit dem Sturz vom Fahrrad geschwollen")).toEqual(["knie-sonstiges"]);
+    expect(ids("beim joggen merke ich nach ein paar kilometern mein linkes knie, es sticht dann innen")).toEqual(["knie-sonstiges"]);
+  });
+  it("Verneinung und Alltagswörter bleiben ohne Treffer", () => {
+    expect(ids("Mein Knie tut beim Joggen zum Glück nicht mehr weh")).toEqual([]);
+    expect(ids("Die Schulter war mal verletzt, ist aber wieder komplett gesund")).toEqual([]);
+    expect(ids("Das steht auf meiner Liste ganz oben")).toEqual([]);
+    expect(ids("Ich habe gerade ein neues Handy bekommen")).toEqual([]);
+    expect(ids("Ich bin mit Herz und Seele dabei")).toEqual([]);
+    expect(ids("Ich will im neuen Job schnell Fuß fassen")).toEqual([]);
+    expect(ids("Schulterblick beim Autofahren")).toEqual([]);
+  });
+});
+
 describe("Rückfragen", () => {
   const c = db.cond.get("knie-arthrose")!;
   it("offen, nächste, „Weiß ich nicht“", () => {
@@ -169,6 +191,10 @@ describe("Leistung", () => {
       "Trenner-Flut": ",und".repeat(50),
       "100 Abschnitte": ",a".repeat(100),
       "Abschnitte mit Tippfehlern": "kneee,".repeat(28),
+      // WP16-F2: lange Sätze (Region und Beschwerdewort weit auseinander, Hinweiswörter, Nachbarabschnitte)
+      "Langer Alltagssatz": "Seit dem Fußballspiel letzte Woche tut mir das rechte Knie beim Treppensteigen ziemlich weh und die linke Schulter zwickt beim Bankdrücken auch schon seit Wochen",
+      "Regionen und Hinweise im Wechsel": "knie weh schulter steif hüfte sturz ".repeat(6),
+      "Region, Beschwerdewort, Komma": "mein linkes knie, es sticht, ".repeat(7),
     };
     const zeilen: string[] = [];
     for (const [name, text] of Object.entries(faelle)) {

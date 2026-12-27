@@ -796,9 +796,20 @@ def expand_props(props):
                 out.append(dict(base, type="cyl", at=[sg * 9.8 * k * c for c in ax], axis=ax, r=7.4 * k, length=4.6 * k,
                                 sides=6, phase=30, hub=2.2 * k))
         elif t == "kettlebell":
-            out.append({"type": "sphere", "attach": pr["attach"], "at": [0, -12, 0], "r": 10})
-            out.append({"type": "cyl", "attach": pr["attach"], "at": [0, -2, 0], "axis": [0, 0, 1], "r": 2, "length": 9,
-                        "color": "equip_dark"})
+            # Opus Gate 11 (Requisit-Abnahme): Griff (Achse `axis`, Welt; [1,0,0] = Neutralgriff) + 2 Hörner + Kugel
+            # mit Griff-Fenster darunter (vorher lag die Kugel direkt an der Faust und las sich wie ein Medizinball).
+            ax = pr.get("axis", [0, 0, 1])
+            n = math.sqrt(sum(c * c for c in ax)) if isinstance(ax, list) and len(ax) == 3 else 0
+            if n < 1e-9 or abs(ax[1]) / n > 0.05:
+                raise ValueError(f"kettlebell axis {ax} ungueltig: Griff waagerecht ([1,0,0] Neutralgriff, [0,0,1] quer)")
+            ax = [c / n for c in ax]
+            k = pr.get("size", 1.0)
+            out.append({"type": "sphere", "attach": pr["attach"], "at": [0, -17 * k, 0], "r": 10.5 * k})
+            out.append({"type": "cyl", "attach": pr["attach"], "at": [0, 0, 0], "axis": ax, "r": 1.5 * k,
+                        "length": 12 * k, "color": "equip_dark"})
+            for sg in (-1, 1):
+                out.append({"type": "cyl", "attach": pr["attach"], "at": [sg * 5.2 * k * ax[0], -4.6 * k, sg * 5.2 * k * ax[2]],
+                            "axis": [0, 1, 0], "r": 1.5 * k, "length": 9.2 * k, "color": "equip_dark"})
         elif t == "cable":
             px = pr["pulley"]
             out.append({"type": "line", "from": px, "to": pr["to"], "w": 0.9, "color": "equip_dark",
@@ -810,7 +821,11 @@ def expand_props(props):
                 out.append({"type": "box", "attach": pr["to"], "at": [2.5, 0, 0], "size": [7, 2.6, 9],
                             "color": "equip"})
             elif hd == "d":
-                out.append({"type": "cyl", "attach": pr["to"], "at": [0, 0, 0], "axis": [0, 0, 1], "r": 1.6, "length": 11})
+                # Opus Gate 11: `handle_axis` (Welt), Neutralgriff = [0,1,0]; Default quer wie bisher
+                hax = pr.get("handle_axis", [0, 0, 1])
+                if not (isinstance(hax, list) and len(hax) == 3 and any(abs(v) > 1e-9 for v in hax)):
+                    raise ValueError(f"cable handle_axis {hax} ungueltig: 3er-Vektor ([0,1,0] Neutralgriff)")
+                out.append({"type": "cyl", "attach": pr["to"], "at": [0, 0, 0], "axis": hax, "r": 1.6, "length": 11})
         elif t == "bar":
             out.append({"type": "line", "from": pr["from"], "to": pr["to"], "w": pr.get("w", 3.2),
                         "extend": pr.get("extend", 12), "color": "equip", "layer": lay or "auto"})

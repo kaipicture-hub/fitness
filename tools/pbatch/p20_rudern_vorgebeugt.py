@@ -37,10 +37,11 @@ def vorgebeugt(i, geraet, sr_unten, sr_oben, cue_ab):
          "fehler": [
              {"id": "ruecken-rund", "titel": "Rücken wird rund", "text": "Brust offen, Hüfte nach hinten, Bauch fest.",
               "marker": {"point": "upper_back", "r": 9, "views": ["seite"], "kf": ["unten", "oben"]},
-              "keyframes": {"unten": {"pose": {"spine": 30, "neck": 10, "shoulder_l": 80}, "fix": FEET, "free": LEGF},
-                            "oben": {"pose": {"spine": 30, "neck": 10}, "fix": KEEP, "free": LEGF}}},
+              # Gate 11: spine 30 -> 38 (Rundung in der Seite deutlicher; Norm 22-45), Arm nachgefuehrt
+              "keyframes": {"unten": {"pose": {"spine": 38, "neck": 12, "shoulder_l": 88}, "fix": FEET, "free": LEGF},
+                            "oben": {"pose": {"spine": 38, "neck": 12}, "fix": KEEP, "free": LEGF}}},
              {"id": "richtet-auf", "titel": "Oberkörper richtet sich auf", "text": "Halte den Oberkörper in gleicher Neigung.",
-              "marker": {"point": "low_back", "r": 9, "views": ["seite"], "kf": ["oben"]},
+              "marker": {"point": "upper_back", "r": 9, "views": ["seite"], "kf": ["oben"]},   # Gate 11: low_back lag auf dem Ellbogen
               "keyframes": {"oben": {"pose": {"trunk": 22, "hip_l": 30, "knee_l": 18}, "fix": KEEP, "free": LEGF}}}],
          "anpassungen": []}
     return d

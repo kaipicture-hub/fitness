@@ -5355,30 +5355,37 @@
    "ausgangsposition": "Steh hüftbreit, Knie leicht gebeugt, Oberkörper in der Hüfte nach vorn geneigt. Rücken gerade, Hanteln hängen unter den Schultern.",
    "schritte": [
     {
-     "text": "Spann den Rumpf an und halte den Rücken gerade."
+     "text": "Spann den Rumpf an und halte den Rücken gerade.",
+     "phase": "unten"
     },
     {
-     "text": "Zieh die Hanteln zur Hüfte, Ellbogen nah am Körper."
+     "text": "Zieh die Hanteln zur Hüfte, Ellbogen nah am Körper.",
+     "phase": "oben"
     },
     {
-     "text": "Zieh die Schulterblätter oben zusammen."
+     "text": "Zieh die Schulterblätter oben zusammen.",
+     "phase": "oben"
     },
     {
-     "text": "Lass die Hanteln kontrolliert wieder hängen."
+     "text": "Lass die Hanteln kontrolliert wieder hängen.",
+     "phase": "unten"
     }
    ],
    "cues": [
+    "Rücken bleibt gerade.",
     "Ellbogen zur Hüfte.",
-    "Rücken bleibt gerade."
+    "Langsam ablassen."
    ],
    "fehler": [
     {
      "titel": "Rücken wird rund",
-     "korrektur": "Brust offen, Hüfte nach hinten geschoben, Bauch fest."
+     "korrektur": "Brust offen, Hüfte nach hinten, Bauch fest.",
+     "pose_fehler": "ruecken-rund"
     },
     {
      "titel": "Oberkörper richtet sich auf",
-     "korrektur": "Halte den Oberkörper waagerecht bis 45° vorgeneigt."
+     "korrektur": "Halte den Oberkörper in gleicher Neigung.",
+     "pose_fehler": "richtet-auf"
     },
     {
      "titel": "Schwung",
@@ -5396,7 +5403,7 @@
    },
    "tipps": {
     "einsteiger": {
-     "text": "Stütz die Stirn oder eine Hand ab und nimm leichtere Hanteln.",
+     "text": "Stütz die Stirn an einer Bank ab und nimm leichtere Hanteln.",
      "progression": [],
      "anpassungen": [
       "abstuetzen"
@@ -6271,30 +6278,41 @@
    "ausgangsposition": "Setz dich an das Rudergerät, Füße auf den Rasten, Knie leicht gebeugt. Greif die breite Stange, Arme gestreckt, Rücken gerade.",
    "schritte": [
     {
-     "text": "Spann den Rumpf an und halte den Rücken gerade."
+     "text": "Halt den Rücken gerade, Arme gestreckt, Oberkörper leicht vorgeneigt.",
+     "phase": "vorn"
     },
     {
-     "text": "Zieh die Stange zur unteren Brust, Ellbogen etwas nach außen."
+     "text": "Richte den Oberkörper auf, die Arme bleiben noch gestreckt.",
+     "phase": "aufrecht"
     },
     {
-     "text": "Zieh die Schulterblätter zusammen."
+     "text": "Zieh die Stange zur unteren Brust, Ellbogen nach außen und hinten.",
+     "phase": "hinten"
     },
     {
-     "text": "Lass die Arme kontrolliert wieder nach vorn gleiten."
+     "text": "Zieh die Schulterblätter am Ende zusammen und halte kurz.",
+     "phase": "hinten"
+    },
+    {
+     "text": "Streck zuerst die Arme, dann neig den Oberkörper vor.",
+     "phase": "zurueck"
     }
    ],
    "cues": [
+    "Brust raus.",
     "Schulterblätter zusammen.",
-    "Rücken bleibt gerade."
+    "Halten, dann langsam zurück."
    ],
    "fehler": [
     {
      "titel": "Oberkörper lehnt zurück",
-     "korrektur": "Rumpf bleibt aufrecht, Zug kommt aus dem Rücken."
+     "korrektur": "Rumpf bleibt aufrecht, der Zug kommt aus dem Rücken.",
+     "pose_fehler": "zurueck-lehnen"
     },
     {
-     "titel": "Rücken wird rund",
-     "korrektur": "Brust offen, Bauch fest."
+     "titel": "Runder Rücken beim Vorlehnen",
+     "korrektur": "Lehn dich aus der Hüfte vor, der Rücken bleibt gerade.",
+     "pose_fehler": "runder-ruecken"
     },
     {
      "titel": "Schwung",
@@ -7070,30 +7088,37 @@
    "ausgangsposition": "Steh mit beiden Füßen auf dem Band, hüftbreit. Beug die Hüfte vor, Rücken gerade, greif die Enden, Arme gestreckt.",
    "schritte": [
     {
-     "text": "Spann den Rumpf an und halte den Rücken gerade."
+     "text": "Spann den Rumpf an und halte den Rücken gerade.",
+     "phase": "unten"
     },
     {
-     "text": "Zieh die Hände zur Hüfte, Ellbogen nah am Körper."
+     "text": "Zieh die Hände zur Hüfte, Ellbogen nah am Körper.",
+     "phase": "oben"
     },
     {
-     "text": "Zieh die Schulterblätter zusammen."
+     "text": "Zieh die Schulterblätter zusammen.",
+     "phase": "oben"
     },
     {
-     "text": "Lass die Arme kontrolliert wieder nach unten gleiten."
+     "text": "Lass die Arme kontrolliert wieder nach unten gleiten.",
+     "phase": "unten"
     }
    ],
    "cues": [
+    "Rücken bleibt gerade.",
     "Ellbogen zur Hüfte.",
-    "Rücken bleibt gerade."
+    "Langsam nachgeben."
    ],
    "fehler": [
     {
      "titel": "Rücken wird rund",
-     "korrektur": "Brust offen, Hüfte nach hinten, Bauch fest."
+     "korrektur": "Brust offen, Hüfte nach hinten, Bauch fest.",
+     "pose_fehler": "ruecken-rund"
     },
     {
      "titel": "Oberkörper richtet sich auf",
-     "korrektur": "Halte den Oberkörper in gleicher Neigung."
+     "korrektur": "Halte den Oberkörper in gleicher Neigung.",
+     "pose_fehler": "richtet-auf"
     },
     {
      "titel": "Schwung",

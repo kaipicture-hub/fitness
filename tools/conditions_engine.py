@@ -17,6 +17,11 @@ NAME = {0: "ok", 1: "vorsicht", 2: "ausblenden"}
 INF = 99
 MAX_EINGABE = 200       # Freitext-Erkennung: Eingabe wird auf diese Zeichenzahl (Unicode-Codepoints) abgeschnitten (A4.1)
 MAX_FUZZY_TOKEN = 40    # Tippfehler-Suche (dl, Kompositum-Fenster) nur für Wörter bis zu dieser Länge (A4.1)
+# Lange Sätze (WP16-F2): Region und Beschwerdewort dürfen weiter als im Nahbereich auseinanderstehen, dann zählen nur
+# sichere Fundstellen – exakt oder Tippfehler in langen Begriffen (Region ab 8, Art ab 9 Zeichen; kurze Wörter wie
+# "gehen"/"Zehen" oder "schweren"/"Schmerzen" liegen zu nah an Alltagswörtern).
+SATZ_REGION_MIN = 8
+SATZ_ART_MIN = 9
 
 
 def norm(s):
@@ -106,8 +111,9 @@ def _fehler(n):
     return 2 if n >= 9 else (1 if n >= 5 else 0)
 
 
-def _term_treffer(tokens, term, fuzzy, lex):
-    """Alle Fundstellen (start, ende_exklusiv, fuzzy_flag) eines normalisierten Begriffs in der Tokenliste."""
+def _term_treffer(tokens, term, fuzzy, lex, alltag=frozenset()):
+    """Alle Fundstellen (start, ende_exklusiv, fuzzy_flag) eines normalisierten Begriffs in der Tokenliste.
+    alltag: Wörter, die nie unscharf getroffen werden (lexikon.fuzzy.alltagswoerter, z. B. "bekommen" ≠ "benommen")."""
     tt = term.split()
     n = len(tt)
     out = []
@@ -125,7 +131,8 @@ def _term_treffer(tokens, term, fuzzy, lex):
                 out.append((i, i + 1, False))              # Grundwort hinten (kreuzbandriss, knoechelbruch)
             elif len(t) >= 4 and tok.startswith(t) and tok[len(t):] in SUFFIX_OK:
                 out.append((i, i + 1, False))              # knieschmerzen, kniegelenk
-            elif fuzzy and len(t) >= lex["fuzzy"]["min_laenge_1_fehler"] and 4 <= len(tok) <= MAX_FUZZY_TOKEN and t not in lex["fuzzy"].get("ausnahmen", []):
+            elif fuzzy and len(t) >= lex["fuzzy"]["min_laenge_1_fehler"] and 4 <= len(tok) <= MAX_FUZZY_TOKEN and t not in lex["fuzzy"].get("ausnahmen", []) \
+                    and tok not in alltag:
                 if dl(tok, t, _fehler(len(t))) <= _fehler(len(t)):
                     out.append((i, i + 1, True))
                 elif len(tok) > len(t) + 2 and len(t) >= 6:
@@ -145,13 +152,35 @@ def _term_treffer(tokens, term, fuzzy, lex):
             elif fuzzy:
                 a, b = " ".join(win), term
                 k = _fehler(len(b))
-                if k and dl(a, b, k) <= k:
+                if k and dl(a, b, k) <= k and all(_wort_ok(w, x, lex, alltag) for w, x in zip(win, tt)):
                     out.append((i, i + n, True))
+    return out
+
+
+def _wort_ok(w, x, lex, alltag):
+    """Mehrwort-Begriff unscharf: jedes Wort einzeln gleich oder ein Tippfehler im langen Wort ("schultr luxazion").
+    Kurze Wörter (op, tep, l5, mein) und Alltagswörter müssen exakt stimmen: "Rücken an" ≠ "Rücken OP", "der Hüfte" ≠ "TEP Hüfte"."""
+    if w == x:
+        return True
+    k = _fehler(len(x))
+    return (len(x) >= lex["fuzzy"]["min_laenge_1_fehler"] and x not in lex["fuzzy"].get("ausnahmen", []) and w not in alltag
+            and dl(w, x, k) <= k)
+
+
+def _redewendungen(lex):
+    """Feste Redewendungen ohne Beschwerde ("Fuß fassen", "Herz und Seele"): werden vor der Abschnittsbildung entfernt."""
+    out = []
+    for r in lex.get("redewendungen", []):
+        w = norm(r).split()
+        if w:
+            out.append(re.compile(r"\b" + " +".join(w) + r"\b"))
     return out
 
 
 def _abschnitte(text, lex):
     t = " " + norm_keep(text) + " "
+    for rx in _redewendungen(lex):
+        t = rx.sub(" ", t)
     for x in lex["trenner"]:
         k = norm_keep(x)
         if k.strip().isalpha():
@@ -181,6 +210,39 @@ def _seite_final(c, sd):
     return w, w == "unklar"
 
 
+def _seiten_fuer(s, e, seiten_pos, vorhanden):
+    """Seite eines Treffers (s, e): das nächstliegende Seitenwort (<= 3 Wörter Abstand), sonst die einzige Seite des Abschnitts."""
+    best = None
+    for sd, ps in seiten_pos.items():
+        for p_ in ps:
+            d = (s - p_ - 1) if p_ < s else (p_ - e)
+            if d <= 3 and (best is None or d < best[0]):
+                best = (d, sd)
+    if best:
+        return {best[1]}
+    if len(vorhanden) == 1:
+        return set(vorhanden)
+    if vorhanden:
+        return {"beide"}
+    return set()
+
+
+def _eintragen(alle, c, score, sd_hit, sich, q, sec, abschn):
+    """Treffer übernehmen: höherer Score ersetzt (Seiten werden vereinigt), sonst nur die Seiten ergänzen."""
+    cid = c["id"]
+    vor = {}
+    for fr in c["rueckfragen"]:
+        for am in fr.get("antwort_aus_text", []):
+            if re.search(am["muster"], sec) or re.search(am["muster"], " ".join(abschn)):
+                vor[fr["id"]] = am["option"]
+    old = alle.get(cid)
+    if old is None or score > old["score"]:
+        alle[cid] = {"id": cid, "score": score, "_seiten": (old or {}).get("_seiten", set()) | sd_hit,
+                     "sicherheit": sich, "quelle": q, "vorbelegung": vor}
+    else:
+        old.setdefault("_seiten", set()).update(sd_hit)
+
+
 def erkenne(text, db, fuzzy=True):
     """Gibt {'treffer': [...], 'rueckfragen_region': [...], 'abschnitte': [...]} zurück.
     treffer: {id, score, seite('links'|'rechts'|'beide'|'unklar'|None), rueckfrage_seite(bool), sicherheit('hoch'|'mittel'|'niedrig'), vorbelegung{frage:option}, quelle}"""
@@ -191,11 +253,18 @@ def erkenne(text, db, fuzzy=True):
     neg_nach = set(norm(x) for x in lex.get("negationen_nach", ["nein", "ausgeschlossen", "negativ"]))
     fueller = {"ist", "sind", "war", "waren", "wieder", "alles", "komplett", "voellig", "ganz", "total", "sehr"}
     fenster = lex.get("negation_fenster", 2)
+    alltag = frozenset(lex["fuzzy"].get("alltagswoerter", []))
+    hinweise = set(norm(x) for x in lex.get("beschwerde_hinweise", []))
+    kombi = {}                                         # (Region, Art) -> erste Beschwerde mit dieser Kombination
+    for c in db["conditions"]:
+        for k in c["erkennung"].get("kombinationen", []):
+            kombi.setdefault((k["region"], k["art"]), c["id"])
     alle = {}
     region_ohne = []
     letzte_art = None
     letzte_treffer = None
-    for sec in abschn:
+    offen = []      # Regionen des vorigen Abschnitts ohne Beschwerdewort: [(Region, Seiten, Vorbelegungstext)]
+    for ai, sec in enumerate(abschn):
         tokens = sec.split()
         hits = []   # (score, cid, start, ende, quelle, sicher)
 
@@ -210,24 +279,31 @@ def erkenne(text, db, fuzzy=True):
             # Tippfehler-Suche treffen, und die braucht ein Wort mit >= 4 Zeichen
             if " " not in term and term not in sec and (not fz or max_tok < 4):
                 return []
-            return _term_treffer(tokens, term, fz, lex)
+            return _term_treffer(tokens, term, fz, lex, alltag)
 
         reg_hits, art_hits = {}, {}
+        reg_stark, art_stark = {}, {}   # sichere Fundstellen (s, e) für lange Sätze (SATZ_REGION_MIN / SATZ_ART_MIN)
         for fz in (False, True):
             if fz and not fuzzy:
                 break
             for rid, r in db["_reg"].items():
                 for b in r["begriffe"]:
-                    for (s, e, f) in finde(_norm_lex(b), fz):
+                    nb = _norm_lex(b)
+                    for (s, e, f) in finde(nb, fz):
                         if f and any(h[0] <= s < h[1] for h in reg_hits.get(rid, [])):
                             continue
                         reg_hits.setdefault(rid, []).append((s, e, f))
+                        if not f or len(nb) >= SATZ_REGION_MIN:
+                            reg_stark.setdefault(rid, []).append((s, e))
             for aid, a in lex["arten"].items():
                 for b in a["begriffe"]:
-                    for (s, e, f) in finde(_norm_lex(b), fz):
+                    nb = _norm_lex(b)
+                    for (s, e, f) in finde(nb, fz):
                         if f and any(h[0] <= s < h[1] for h in art_hits.get(aid, [])):
                             continue
                         art_hits.setdefault(aid, []).append((s, e, f))
+                        if not f or len(nb) >= SATZ_ART_MIN:
+                            art_stark.setdefault(aid, []).append((s, e))
             for c in db["conditions"]:
                 er = c["erkennung"]
                 for ph in er["phrasen"] + er.get("umgangssprache", []):
@@ -264,6 +340,38 @@ def erkenne(text, db, fuzzy=True):
                 elif len(tokens) <= 4 and not any(a for a in art_hits if art_hits[a] and a != "schmerz"):
                     add(3, gen, s, e, "region", "niedrig")
 
+        # Langer Satz (WP16-F2): freie Region + freies Beschwerdewort (Art oder Hinweis wie "geschwollen") im selben Abschnitt,
+        # auch weiter auseinander ("rechtes Knie tut beim Treppe runter gehen weh"). Nur sichere Fundstellen; Ergebnis
+        # "niedrig" (App: "Meinst du …?" mit "Nur grob erkannt"). Kombination vor Auffang-Beschwerde, dann der kürzeste Abstand.
+        def belegt(s, e):
+            return any(h[2] < e and s < h[3] for h in hits)
+
+        ind = [(s, e, aid) for aid, hs in art_stark.items() for (s, e) in hs]
+        ind += [(i, i + 1, None) for i, tk in enumerate(tokens) if tk in hinweise]
+        frei_ind = [x for x in ind if not belegt(x[0], x[1])]
+        if reg_stark and frei_ind:
+            neu = []
+            for rid, hs in reg_stark.items():
+                if any(rid in db["_cond"][h[1]]["region"] for h in hits):
+                    continue                           # Region schon durch einen Treffer abgedeckt ("Meniskus im Knie …")
+                gen = db["_reg"][rid].get("generisch_condition")
+                best = None
+                for (s, e) in hs:
+                    if belegt(s, e):
+                        continue
+                    for (a, b, aid) in frei_ind:
+                        kc = kombi.get((rid, aid)) if aid else None
+                        ziel = kc or gen
+                        if not ziel:
+                            continue
+                        key = (0 if kc else 1, max(s, a) - min(e, b), min(s, a))
+                        if best is None or key < best[0]:
+                            best = (key, ziel, min(s, a), max(e, b), "kombi" if kc else "generisch")
+                if best:
+                    neu.append(best)
+            for (_, cid, s, e, q) in neu:
+                add(4, cid, s, e, q, "niedrig")
+
         # Überlappung: niedrigerer Score fällt weg, wenn höherer Score denselben Bereich belegt (anderes Condition-ID)
         hits.sort(key=lambda h: -h[0])
         keep = []
@@ -283,13 +391,32 @@ def erkenne(text, db, fuzzy=True):
             s, e = h[2], h[3]
             vor = tokens[max(0, s - fenster):s]
             nach = [t for t in tokens[e:e + 3] if t not in fueller][:1]
+            if h[5] == "niedrig" and e == len(tokens) and ai + 1 < len(abschn):
+                # unsicherer Treffer am Abschnittsende: Verneinung im nächsten Abschnitt ("Knie war mal verletzt, ist aber gesund")
+                nach = [t for x in abschn[ai + 1:] for t in x.split() if t not in fueller][:1]
             innen = tokens[s:e] if h[5] != "hoch" else []
             if any(t in neg for t in vor) or any(t in neg_nach for t in nach) or any(t in neg for t in innen):
                 continue
             final.append(h)
 
+        # Nachbarabschnitt (WP16-F2): "… mein linkes Knie, es sticht dann innen" – der vorige Abschnitt nennt nur die Region,
+        # dieser nur das Beschwerdewort (ohne Region, ohne eigenen Treffer, ohne Verneinung).
+        nachbar = False
+        if offen and not hits and not reg_hits and ind and not any(t in neg or t in neg_nach for t in tokens):
+            for (rid, sd_hit, vsec) in offen:
+                kc = None
+                for x in sorted(ind, key=lambda x: x[0]):
+                    if x[2] and kombi.get((rid, x[2])):
+                        kc = kombi[(rid, x[2])]; break
+                ziel = kc or db["_reg"][rid].get("generisch_condition")
+                if not ziel:
+                    continue
+                _eintragen(alle, db["_cond"][ziel], 4, sd_hit, "niedrig", "kombi" if kc else "generisch", vsec, abschn)
+                letzte_treffer = ziel
+                nachbar = True
+
         # Art ohne Region (Frage "Wo?")
-        if not final:
+        if not final and not nachbar:
             for aid, hs in art_hits.items():
                 if aid in ("schmerz",) or not hs:
                     continue
@@ -322,33 +449,14 @@ def erkenne(text, db, fuzzy=True):
                 t in fueller or any(t in map(norm, ws) for ws in lex["seiten"].values()) for t in tokens):
             alle[letzte_treffer].setdefault("_seiten", set()).update(vorhanden)
         for (score, cid, s, e, q, sich) in final:
-            c = db["_cond"][cid]
-            best = None
-            for sd, ps in seiten_pos.items():
-                for p_ in ps:
-                    d = (s - p_ - 1) if p_ < s else (p_ - e)
-                    if d <= 3 and (best is None or d < best[0]):
-                        best = (d, sd)
-            if best:
-                sd_hit = {best[1]}
-            elif len(vorhanden) == 1:
-                sd_hit = set(vorhanden)
-            elif vorhanden:
-                sd_hit = {"beide"}
-            else:
-                sd_hit = set()
-            vor = {}
-            for fr in c["rueckfragen"]:
-                for am in fr.get("antwort_aus_text", []):
-                    if re.search(am["muster"], sec) or re.search(am["muster"], " ".join(abschn)):
-                        vor[fr["id"]] = am["option"]
-            old = alle.get(cid)
-            if old is None or score > old["score"]:
-                alle[cid] = {"id": cid, "score": score, "_seiten": (old or {}).get("_seiten", set()) | sd_hit,
-                             "sicherheit": sich, "quelle": q, "vorbelegung": vor}
-            else:
-                old.setdefault("_seiten", set()).update(sd_hit)
+            _eintragen(alle, db["_cond"][cid], score, _seiten_fuer(s, e, seiten_pos, vorhanden), sich, q, sec, abschn)
             letzte_treffer = cid
+        # Für den nächsten Abschnitt: Regionen ohne Treffer und ohne Beschwerdewort merken (Nachbarabschnitt)
+        offen = []
+        if not hits and not ind:
+            for rid, hs in reg_stark.items():
+                if db["_reg"][rid].get("generisch_condition"):
+                    offen.append((rid, _seiten_fuer(hs[0][0], hs[0][1], seiten_pos, vorhanden), sec))
 
     for t in alle.values():
         t["seite"], t["rueckfrage_seite"] = _seite_final(db["_cond"][t["id"]], t.pop("_seiten", set()))

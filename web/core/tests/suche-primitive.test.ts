@@ -10,7 +10,7 @@ const P = ladeGolden<{
 
 describe("Golden: Primitive (norm/stem/dl)", () => {
   it(`norm (${P.norm.length})`, () => {
-    expect(P.norm.length).toBe(769);
+    expect(P.norm.length).toBe(902);
     for (const f of P.norm) expect(norm(f.in)).toBe(f.norm);
   });
   it(`stem (${P.stem.length})`, () => {

@@ -36,6 +36,10 @@ def lade_schema():
     d["hinweistexte"]["additionalProperties"]["properties"]["hinweis"] = {"type": "string", "description": "Text bei hinweis_ab (Status ok)"}
     d["condition"]["properties"]["warnzeichen"]["minItems"] = 3
     d["lexikon"]["properties"]["negationen_nach"] = {"type": "array", "items": {"type": "string"}, "description": "Wörter NACH dem Treffer, die ihn aufheben (gesund, ok, normal …); bis zu 2 Füllwörter (ist, sind …) dazwischen"}
+    # --- Erweiterungen WP16-F2 (lange Sätze, Schema bleibt 1.3, alle Felder optional) ---
+    d["lexikon"]["properties"]["beschwerde_hinweise"] = {"type": "array", "items": {"type": "string"}, "description": "Wörter, die zusammen mit einer Region im selben Abschnitt auf eine Beschwerde hinweisen (nur exakt, Ergebnis 'niedrig')"}
+    d["lexikon"]["properties"]["redewendungen"] = {"type": "array", "items": {"type": "string"}, "description": "Feste Wendungen ohne Beschwerde (\"Fuß fassen\"), vor der Erkennung entfernt"}
+    d["lexikon"]["properties"]["fuzzy"]["properties"]["alltagswoerter"] = {"type": "array", "items": {"type": "string"}, "description": "Wörter im Text, die nie unscharf getroffen werden"}
     # --- Erweiterungen v1.3: Seitenmodell ---
     d["condition"]["properties"]["glied"] = {"enum": ["bein", "arm"], "description": "Gliedmaße der Beschwerde (aus region abgeleitet, nur bei seitenbezogen); bestimmt, welche einseitigen Übungen seitenweise bewertet werden"}
     d["region"]["properties"]["glied"] = {"enum": ["bein", "arm"], "description": "Gliedmaße der Region (nur Bein/Arm-Regionen)"}
@@ -85,6 +89,9 @@ def baue():
     for a in lex["arten"].values():
         a["begriffe"] = list(dict.fromkeys(norm(b) for b in a["begriffe"]))
     lex["negationen"] = list(dict.fromkeys(norm(x) for x in lex["negationen"]))
+    for k in ("beschwerde_hinweise", "redewendungen"):
+        lex[k] = list(dict.fromkeys(n for n in (norm(x) for x in lex.get(k, [])) if n))
+    lex["fuzzy"]["alltagswoerter"] = list(dict.fromkeys(n for n in (norm(x) for x in lex["fuzzy"].get("alltagswoerter", [])) if n))
     db = {"schema_version": SCHEMA_VERSION,
           "beschreibung": "Beschwerden-Datenbank: Erkennung (Freitext), Rückfragen, Regeln -> Grenzwerte je Belastungsfaktor (data/factors.json). Trainingshinweise, keine Diagnose. Opus-Fachprüfung 04.12.2026: freigegeben (siehe out/review/conditions_opus_review.md).",
           "texte": basis.TEXTE, "seitenmodell": copy.deepcopy(basis.SEITENMODELL), "regionen": regionen, "lexikon": lex, "conditions": conds}

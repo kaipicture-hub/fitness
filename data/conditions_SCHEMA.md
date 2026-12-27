@@ -59,6 +59,23 @@ und nach dem Treffer ("Knie ist gesund", "Blutdruck normal"), auch innerhalb des
 ("darf das Bein nicht voll belasten") sind ausgenommen. Seite (links/rechts/beidseits) wird erkannt. Art ohne Region -> Rückfrage "Wo?";
 Region ohne Art -> generische Beschwerde der Region. Mehrdeutige Treffer liefern `meinst_du`.
 
+Lange Sätze (WP16-F2, 27.12.2026; Schema bleibt 1.3, neue Lexikon-Felder optional):
+- `lexikon.redewendungen`: feste Wendungen ohne Beschwerde ("Fuß fassen", "Herz und Seele") werden vor der Abschnittsbildung
+  aus dem normalisierten Text entfernt (ganze Wortfolge, Wortgrenzen).
+- `lexikon.fuzzy.alltagswoerter`: Wörter im Text, die nie unscharf getroffen werden (exakt weiter): "bekommen" ≠ "benommen",
+  "steht" ≠ "Stent", "über" ≠ "Weber", "Liste" ≠ "Leiste". Mehrwort-Begriffe unscharf nur, wenn jedes Wort einzeln passt:
+  kurze Wörter (< 5 Zeichen, z. B. op, tep, l5, mein), `fuzzy.ausnahmen` und Alltagswörter müssen exakt stimmen
+  ("Rücken an" ≠ "Rücken OP", "der Hüfte" ≠ "TEP Hüfte").
+- Satz-Regel: Region und Beschwerdewort im selben Abschnitt, aber weiter auseinander als der Nahbereich (4 Wörter) und noch
+  nicht von einem Treffer belegt -> Kombination (falls vorhanden) sonst Auffang-Beschwerde der Region, Score 4, Sicherheit
+  `niedrig` (App: "Meinst du …?" mit "Nur grob erkannt"). Beschwerdewort = Art (auch Schmerz) oder `lexikon.beschwerde_hinweise`
+  ("geschwollen", "steif", "Sturz", "verspannt" …, nur exakt). Nur sichere Fundstellen: exakt oder Tippfehler in Regionsbegriffen
+  ab 8 und Art-Begriffen ab 9 Zeichen. Region schon durch einen Treffer derselben Region abgedeckt -> keine Satz-Regel.
+- Nachbarabschnitt: Abschnitt nur mit Region (ohne Treffer, ohne Beschwerdewort), der nächste nur mit Beschwerdewort (ohne Region,
+  ohne Treffer, ohne Verneinung) -> wie Satz-Regel ("… mein linkes Knie, es sticht dann innen"); Seite aus dem Regions-Abschnitt.
+- Verneinung für `niedrig`-Treffer am Abschnittsende: auch das erste Nicht-Füllwort der folgenden Abschnitte
+  ("Knie war mal verletzt, ist aber wieder komplett gesund").
+
 ## Umsetzung der Opus-Auflagen
 
 - A1 Hinteres Kreuzband: Regel `hinteres-unklar` gilt für "hinteres" und "Weiß ich nicht" (Beinbeuger/`knie-scherkraft-hinten`).

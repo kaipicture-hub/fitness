@@ -291,6 +291,11 @@ def check(data, meta=None):
                 P.dumbbell_frame(_q)
             except ValueError as e:
                 _ha.append(f"{e} (HA Hantelachse)")
+        if isinstance(_q, dict) and _q.get("type") in ("kettlebell", "cable"):   # Griffachsen KB / D-Griff (Opus Gate 11)
+            try:
+                P.expand_props([_q])
+            except (ValueError, KeyError, TypeError) as e:
+                _ha.append(f"{e} (HA Griffachse)")
     if _ha:
         return errs + _ha, warns, lines
     views = data["views"]

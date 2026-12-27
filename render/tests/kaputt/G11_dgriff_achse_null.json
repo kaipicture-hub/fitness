@@ -1,0 +1,499 @@
+{
+  "id": "kabel-rudern-breit",
+  "version": 2,
+  "views": [
+    {
+      "id": "seite",
+      "cam": "side",
+      "yaw": 12,
+      "titel": "Seite"
+    },
+    {
+      "id": "ruecken",
+      "cam": "back",
+      "titel": "Rücken"
+    }
+  ],
+  "props": [
+    {
+      "type": "floor",
+      "cx": 50,
+      "w": 200,
+      "d": 100
+    },
+    {
+      "type": "box",
+      "at": [
+        55,
+        2,
+        0
+      ],
+      "size": [
+        150,
+        4,
+        24
+      ],
+      "color": "equip_dark",
+      "layer": "under"
+    },
+    {
+      "type": "box",
+      "at": [
+        -6,
+        20,
+        0
+      ],
+      "size": [
+        6,
+        36,
+        6
+      ],
+      "color": "equip_dark"
+    },
+    {
+      "type": "box",
+      "at": [
+        -6,
+        40.5,
+        0
+      ],
+      "size": [
+        44,
+        6,
+        32
+      ],
+      "bias": 8
+    },
+    {
+      "type": "box",
+      "at": [
+        86,
+        14,
+        0
+      ],
+      "size": [
+        4,
+        30,
+        52
+      ],
+      "rot_z": -34
+    },
+    {
+      "type": "box",
+      "at": [
+        134,
+        55,
+        0
+      ],
+      "size": [
+        8,
+        110,
+        12
+      ],
+      "color": "equip_dark",
+      "crop": false
+    },
+    {
+      "type": "cable",
+      "pulley": [
+        128,
+        72,
+        0
+      ],
+      "to": "grip_l+grip_r",
+      "handle": "d",
+      "pulley_axis": [
+        0,
+        0,
+        1
+      ],
+      "handle_axis": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "bar",
+      "from": "grip_r",
+      "to": "grip_l",
+      "extend": 10
+    }
+  ],
+  "hands": {
+    "both": "fist"
+  },
+  "keyframes": [
+    {
+      "name": "vorn",
+      "pose": {
+        "root": [
+          0,
+          52
+        ],
+        "trunk": 14,
+        "hip_l": 80,
+        "hip_abd_l": 6,
+        "knee_l": 22,
+        "ankle_l": 5,
+        "neck": 0,
+        "shoulder_l": 76,
+        "shoulder_plane_l": 8.5,
+        "elbow_l": 2,
+        "wrist_l": 0,
+        "scap_pro_l": 4
+      },
+      "fix": [
+        {
+          "point": "seat",
+          "at": [
+            -8.3,
+            43.6
+          ]
+        },
+        {
+          "point": "heel_l",
+          "at": [
+            79.5,
+            4.2,
+            null
+          ]
+        },
+        {
+          "point": "toe_l",
+          "on": [
+            [
+              79,
+              4
+            ],
+            [
+              93,
+              24
+            ]
+          ]
+        },
+        {
+          "point": "grip_l",
+          "at": [
+            null,
+            null,
+            32
+          ]
+        }
+      ],
+      "free": [
+        "root",
+        "leg",
+        "arm"
+      ],
+      "hold": 0.15,
+      "linear": [
+        {
+          "point": "grip_l",
+          "free": [
+            "arm"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "aufrecht",
+      "pose": {
+        "trunk": -2,
+        "shoulder_l": 80,
+        "scap_pro_l": 1,
+        "elbow_l": 2,
+        "shoulder_plane_l": 8
+      },
+      "fix": [
+        {
+          "point": "seat",
+          "on": {
+            "y": 43.6
+          }
+        },
+        {
+          "point": "heel_l",
+          "at": "keep"
+        },
+        {
+          "point": "toe_l",
+          "on": [
+            [
+              79,
+              4
+            ],
+            [
+              93,
+              24
+            ]
+          ]
+        },
+        {
+          "point": "grip_l",
+          "at": [
+            null,
+            null,
+            32
+          ]
+        }
+      ],
+      "hold": 0.0,
+      "linear": [
+        {
+          "point": "grip_l",
+          "free": [
+            "arm"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "hinten",
+      "pose": {
+        "trunk": -4,
+        "shoulder_l": 56,
+        "shoulder_plane_l": 97,
+        "elbow_l": 119,
+        "scap_pro_l": -4,
+        "scap_elev_l": -1,
+        "shoulder_rot_l": 0
+      },
+      "fix": [
+        {
+          "point": "seat",
+          "on": {
+            "y": 43.6
+          }
+        },
+        {
+          "point": "heel_l",
+          "at": "keep"
+        },
+        {
+          "point": "toe_l",
+          "on": [
+            [
+              79,
+              4
+            ],
+            [
+              93,
+              24
+            ]
+          ]
+        },
+        {
+          "point": "grip_l",
+          "at": [
+            null,
+            88,
+            32
+          ]
+        },
+        {
+          "point": "grip_l",
+          "to": "sternum_low",
+          "offset": [
+            8,
+            null,
+            null
+          ]
+        }
+      ],
+      "hold": 0.35,
+      "free": [
+        "root",
+        "leg",
+        "arm"
+      ]
+    },
+    {
+      "name": "zurueck",
+      "pose": {
+        "trunk": -2,
+        "shoulder_l": 80,
+        "shoulder_plane_l": 8,
+        "elbow_l": 2,
+        "scap_pro_l": 1,
+        "scap_elev_l": 0
+      },
+      "fix": [
+        {
+          "point": "seat",
+          "on": {
+            "y": 43.6
+          }
+        },
+        {
+          "point": "heel_l",
+          "at": "keep"
+        },
+        {
+          "point": "toe_l",
+          "on": [
+            [
+              79,
+              4
+            ],
+            [
+              93,
+              24
+            ]
+          ]
+        },
+        {
+          "point": "grip_l",
+          "at": [
+            null,
+            null,
+            32
+          ]
+        }
+      ],
+      "hold": 0.0
+    }
+  ],
+  "tempo": [
+    {
+      "dauer": 0.45,
+      "typ": "konzentrisch"
+    },
+    {
+      "dauer": 0.6,
+      "typ": "konzentrisch"
+    },
+    {
+      "dauer": 0.75,
+      "typ": "exzentrisch"
+    },
+    {
+      "dauer": 0.75,
+      "typ": "exzentrisch"
+    }
+  ],
+  "end_keyframe": "hinten",
+  "phasen": {
+    "vorn": {
+      "titel": "Vorn",
+      "sr": "Oberkörper leicht nach vorn geneigt, Rücken gerade, Arme gestreckt."
+    },
+    "aufrecht": {
+      "titel": "Aufrichten",
+      "sr": "Oberkörper aufrichten, Arme noch gestreckt."
+    },
+    "hinten": {
+      "titel": "Gezogen",
+      "sr": "Die breite Stange ist an der unteren Brust, die Ellbogen zeigen nach außen und hinten, die Schulterblätter sind zusammen."
+    },
+    "zurueck": {
+      "titel": "Zurück",
+      "sr": "Erst die Arme strecken, dann den Oberkörper nach vorn neigen."
+    }
+  },
+  "cues": [
+    {
+      "phase": "aufrecht",
+      "offset": 0,
+      "text": "Brust raus.",
+      "wdh": "erste"
+    },
+    {
+      "phase": "hinten",
+      "offset": -0.3,
+      "text": "Schulterblätter zusammen.",
+      "wdh": "erste"
+    },
+    {
+      "phase": "hinten",
+      "offset": 0.1,
+      "text": "Halten, dann langsam zurück.",
+      "wdh": "jede"
+    }
+  ],
+  "pfeile": [
+    {
+      "point": "grip_l",
+      "von": "aufrecht",
+      "nach": "hinten",
+      "offset": [
+        0,
+        13,
+        0
+      ],
+      "views": [
+        "seite"
+      ]
+    }
+  ],
+  "fehler": [
+    {
+      "id": "runder-ruecken",
+      "titel": "Runder Rücken beim Vorlehnen",
+      "text": "Beim Vorlehnen den Rücken gerade lassen, die Bewegung kommt aus der Hüfte.",
+      "marker": {
+        "point": "shoulder_blade",
+        "r": 13,
+        "views": [
+          "seite"
+        ],
+        "kf": [
+          "vorn",
+          "zurueck"
+        ]
+      },
+      "keyframes": {
+        "vorn": {
+          "pose": {
+            "trunk": 4,
+            "spine": 34,
+            "neck": 10
+          }
+        },
+        "aufrecht": {
+          "pose": {
+            "spine": 10
+          }
+        },
+        "hinten": {
+          "pose": {
+            "spine": 10
+          }
+        },
+        "zurueck": {
+          "pose": {
+            "spine": 34,
+            "trunk": 4
+          }
+        }
+      }
+    },
+    {
+      "id": "zurueck-lehnen",
+      "titel": "Oberkörper lehnt zurück",
+      "text": "Rumpf bleibt aufrecht, der Zug kommt aus dem Rücken.",
+      "marker": {
+        "point": "low_back",
+        "r": 10,
+        "views": [
+          "seite"
+        ],
+        "kf": [
+          "hinten"
+        ]
+      },
+      "keyframes": {
+        "hinten": {
+          "pose": {
+            "trunk": -24
+          },
+          "free": [
+            "root",
+            "leg",
+            "arm"
+          ]
+        }
+      }
+    }
+  ]
+}

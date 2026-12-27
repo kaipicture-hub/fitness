@@ -51,7 +51,10 @@
   "lh-kniebeuge": "angenommen Opus 2026-12-27 (Gate 10, out/review/opus_gate_10/bericht.md: Rückenkniebeuge-Armhaltung neu, ruecken-rund gebaut, ohne Rack)",
   "wandsitz": "angenommen Opus 2026-12-27 (Gate 10, out/review/opus_gate_10/bericht.md: hoeher + becken-sackt nach Normenrunde 3)",
   "lh-hip-thrust": "angenommen Opus 2026-12-27 (Gate 10, out/review/opus_gate_10/bericht.md: Variante hip-thrust)",
-  "kh-hip-thrust": "angenommen Opus 2026-12-27 (Gate 10, out/review/opus_gate_10/bericht.md: Variante hip-thrust)"
+  "kh-hip-thrust": "angenommen Opus 2026-12-27 (Gate 10, out/review/opus_gate_10/bericht.md: Variante hip-thrust)",
+  "kh-rudern-vorgebeugt": "angenommen Opus 2026-12-27 (Gate 11, out/review/opus_gate_11/bericht.md: Eichpose rudern-vorgebeugt; ruecken-rund spine 38, Marker richtet-auf upper_back)",
+  "band-rudern-vorgebeugt": "angenommen Opus 2026-12-27 (Gate 11, out/review/opus_gate_11/bericht.md: Variante rudern-vorgebeugt, vor dem Gate gebaut, gemeinsame Bau-Funktion mit kh)",
+  "kabel-rudern-breit": "angenommen Opus 2026-12-27 (Gate 11, out/review/opus_gate_11/bericht.md: Eichpose rudern-kabel-breit, Kopie der Vorlage)"
  },
  "gesperrt": {},
  "muster": {
@@ -27890,7 +27893,7 @@
      },
      {
       "typ": "cable",
-      "zweck": "pulley [140,105,18], to grip_l, handle 'd' (D-Griff noch in keiner Pose: Requisit-Abnahme §9.2.1); Turm box at [146,100,18] size [8,200,12] equip_dark, crop false"
+      "zweck": "pulley [140,105,18], to grip_l, handle 'd' + handle_axis [0,1,0] (senkrechter D-Griff = Neutralgriff); Turm box at [146,100,18] size [8,200,12] equip_dark, crop false. Requisit D-Griff abgenommen (Opus Gate 11 2026-12-27, out/review/opus_gate_11/bericht.md §3)."
      },
      {
       "typ": "band (nur band-rudern-einarmig)",
@@ -27913,7 +27916,7 @@
     "mirror": false,
     "asymmetrisch": true
    },
-   "_status": "vorläufig – Normfreigabe vor dem Bau Opus 2026-12-27 (FK-Probe, out/review/opus_normen_r3); Eichpose-Lauf frei. 'freigegeben' erst nach dem Eichpose-Gate (§9.1)."
+   "_status": "vorläufig – Normfreigabe vor dem Bau Opus 2026-12-27 (FK-Probe, out/review/opus_normen_r3); Eichpose-Lauf frei. 'freigegeben' erst nach dem Eichpose-Gate (§9.1). Requisit abgenommen (Opus Gate 11 2026-12-27, out/review/opus_gate_11/bericht.md §3): Eichpose-Lauf jetzt frei."
   },
   "rudern-einarmig-vorgebeugt": {
    "pruefungen": [
@@ -28185,7 +28188,7 @@
      },
      {
       "typ": "kettlebell",
-      "zweck": "attach grip_l (Kettlebell noch in keiner Pose: Requisit-Abnahme an Dummy-Pose, §9.2.1)"
+      "zweck": "attach grip_l, axis [1,0,0] (Neutralgriff, Griff längs); Geometrie fest in pose3d (Griff 12 cm, Hörner, Kugel r 10,5 17 cm unter dem Griff). Requisit Kettlebell abgenommen (Opus Gate 11 2026-12-27, out/review/opus_gate_11/bericht.md §3)."
      }
     ],
     "isometrisch": false,
@@ -28202,7 +28205,7 @@
     "mirror": false,
     "asymmetrisch": true
    },
-   "_status": "vorläufig – Normfreigabe vor dem Bau Opus 2026-12-27 (FK-Probe, out/review/opus_normen_r3); Eichpose-Lauf frei. 'freigegeben' erst nach dem Eichpose-Gate (§9.1)."
+   "_status": "vorläufig – Normfreigabe vor dem Bau Opus 2026-12-27 (FK-Probe, out/review/opus_normen_r3); Eichpose-Lauf frei. 'freigegeben' erst nach dem Eichpose-Gate (§9.1). Requisit abgenommen (Opus Gate 11 2026-12-27, out/review/opus_gate_11/bericht.md §3): Eichpose-Lauf jetzt frei."
   },
   "rudern-kabel-breit": {
    "pruefungen": [
@@ -28444,7 +28447,7 @@
     ],
     "ease": null
    },
-   "_status": "vorläufig – Normfreigabe vor dem Bau Opus 2026-12-27 (FK-Probe, out/review/opus_normen_r3); Eichpose-Lauf frei. 'freigegeben' erst nach dem Eichpose-Gate (§9.1)."
+   "_status": "freigegeben Opus 2026-12-27 (Gate 11, out/review/opus_gate_11/bericht.md: Eichpose kabel-rudern-breit angenommen)."
   },
   "rudern-vorgebeugt": {
    "pruefungen": [
@@ -28645,9 +28648,10 @@
      "titel": "Oberkörper richtet sich auf",
      "quelle": "descriptions: 'Oberkörper richtet sich auf' (sichtbarer Teil von 'Schwung')",
      "marker": {
-      "punkt": "low_back",
+      "punkt": "upper_back",
       "ansicht": 1,
-      "kf": "umkehr"
+      "kf": "umkehr",
+      "kommentar": "Gate 11: low_back lag oben auf Ellbogen/Unterarm; upper_back bleibt frei (Rumpfneigung). Sichtbarkeitsnorm low_back bleibt."
      },
      "pruefungen": [
       {
@@ -28763,7 +28767,7 @@
     "anpassungen_ohne_pose_spur": {},
     "varianten_reihenfolge": [
      "kh-rudern-vorgebeugt (Eichpose)",
-     "band-rudern-vorgebeugt (Band unter den Füßen: segmente grip_l–ball_l, grip_r–ball_r, ball_l–ball_r; Obergriff)"
+     "band-rudern-vorgebeugt (Band unter den Füßen: segmente grip_l–ball_l, grip_r–ball_r, ball_l–ball_r; Neutralgriff wie KH – Gate 11: Obergriff am Band ohne Griff nicht darstellbar und fachlich nicht nötig)"
     ],
     "unsicherheiten": [
      "Schwung (3. Fehler) ohne Spur (Bewegungsfehler); sichtbarer Anteil = richtet-auf.",
@@ -28771,7 +28775,7 @@
     ],
     "ease": null
    },
-   "_status": "vorläufig – Normfreigabe vor dem Bau Opus 2026-12-27 (FK-Probe, out/review/opus_normen_r3); Eichpose-Lauf frei. 'freigegeben' erst nach dem Eichpose-Gate (§9.1)."
+   "_status": "freigegeben Opus 2026-12-27 (Gate 11, out/review/opus_gate_11/bericht.md: Eichpose kh-rudern-vorgebeugt angenommen nach Korrektur ruecken-rund spine 38 + Marker richtet-auf upper_back; Variante band angenommen)."
   }
  },
  "zuordnung": {

@@ -199,9 +199,9 @@
       "keyframes": {
         "unten": {
           "pose": {
-            "spine": 30,
-            "neck": 10,
-            "shoulder_l": 80
+            "spine": 38,
+            "neck": 12,
+            "shoulder_l": 88
           },
           "fix": [
             {
@@ -226,8 +226,8 @@
         },
         "oben": {
           "pose": {
-            "spine": 30,
-            "neck": 10
+            "spine": 38,
+            "neck": 12
           },
           "fix": [
             {
@@ -253,7 +253,7 @@
       "titel": "Oberkörper richtet sich auf",
       "text": "Halte den Oberkörper in gleicher Neigung.",
       "marker": {
-        "point": "low_back",
+        "point": "upper_back",
         "r": 9,
         "views": [
           "seite"

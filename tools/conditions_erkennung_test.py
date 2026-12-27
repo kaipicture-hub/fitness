@@ -312,6 +312,178 @@ t("Knie tut schon lange weh", ["knie-sonstiges"], ["asthma"])                   
 t("Knacken im Knie", ["knie-sonstiges"], ["bandscheibenvorfall-hws"])               # Knacken ≠ Nacken
 t("Schmerzen beim Sehen", [], ["fuss-sonstiges"])                                  # sehen ≠ Zehen
 
+
+# --- WP16-F2 (27.12.2026): lange Alltagssätze (≤ 200 Zeichen) ---------------------------------------------------------------
+# lang(): Pflicht-Treffer + Seite; jeder weitere Treffer ist ein Fehltreffer (außer `erlaubt`). Region und Beschwerdewort stehen
+# oft weit auseinander („tut beim … weh“, „seit dem Unfall“, „wenn ich …“), mit Tippfehlern und Füllwörtern.
+LANG = []
+
+
+def lang(eingabe, pflicht, seite=None, erlaubt=(), **kw):
+    assert len(eingabe) <= 200, eingabe
+    if seite:
+        kw["seiten"] = {p_: seite for p_ in pflicht}
+    LANG.append(eingabe)
+    t(eingabe, pflicht, [], nur=sorted(set(pflicht) | set(erlaubt)), **kw)
+
+
+# Knie
+lang("rechtes Knie tut beim Treppe runter gehen weh", ["knie-sonstiges"], "rechts")
+lang("mein linkes knie tut seit dem unfall immer beim joggen weh", ["knie-sonstiges"], "links")
+lang("Seit dem Fußballspiel letzte Woche tut mir das rechte Knie beim Treppensteigen ziemlich weh", ["knie-sonstiges"], "rechts")
+lang("beim joggen merke ich nach ein paar kilometern mein linkes knie, es sticht dann innen", ["knie-sonstiges"], "links")
+lang("Mein Knie links ist seit dem Sturz vom Fahrrad geschwollen", ["knie-sonstiges"], "links")
+lang("Wenn ich in die Hocke gehe, schmerzt das rechte Knie", ["knie-sonstiges"], "rechts")
+lang("Das Knie knackt beim Aufstehen und tut danach weh", ["knie-sonstiges"], "unklar")
+lang("Arthrose habe ich seit Jahren im rechten Knie", ["knie-arthrose"], "rechts")
+lang("mein linkes Knie macht mir beim Radfahren seit ein paar Wochen ziemliche Schmerzen", ["knie-sonstiges"], "links")
+lang("das rechte knie ist seit dem skiunfall nicht mehr stabil und schmerzt beim drehen", ["knie-sonstiges"], "rechts")
+lang("Ich habe im linken Knie so ein Stechen wenn ich längere Zeit gehe", ["knie-sonstiges"], "links")
+lang("mein knie tut halt immer weh wenn ich die treppe runter laufe, rechts", ["knie-sonstiges"], "rechts")
+lang("Beim Joggen tut mir nach 5 km immer das rechte Knie außen weh", ["knie-sonstiges"], "rechts")
+lang("Seit dem Sturz beim Wandern ist das linke Knie dick und tut beim Beugen weh", ["knie-sonstiges"], "links")
+lang("ich glaube mein rechtes knie ist kaputt, es knirscht beim treppensteigen", ["knie-sonstiges"], "rechts")
+lang("Im rechten Knie habe ich seit der Geburt meiner Tochter immer wieder Schmerzen", ["knie-sonstiges"], "rechts")
+lang("mein linkes knie macht seit dem unfall beim joggen irgendwie schmerzn", ["knie-sonstiges"], "links")
+lang("Knie rechts tut nach dem Fußball am Wochenende immer noch weh", ["knie-sonstiges"], "rechts")
+lang("ich habe mir vor zwei jahren das kreuzband im linken knie gerissen", ["kreuzbandriss"], "links")
+lang("Vor vier Wochen wurde mein Kreuzband operiert und ich mache noch Reha", ["kreuzbandriss"], "unklar")
+lang("Mein Meniskus im rechten Knie ist seit dem Fußball angerissen, das Knie ist oft geschwollen", ["meniskus"], "rechts", erlaubt=["knie-sonstiges", "kreuzbandriss"])
+# Rücken / Bandscheibe
+lang("Wenn ich lange sitze tut mir der untere Rücken richtig weh", ["rueckenschmerzen-unspezifisch"])
+lang("Mein Rücken tut nach der Gartenarbeit immer total weh", ["rueckenschmerzen-unspezifisch"])
+lang("Beim Heben von schweren Kisten bekomme ich oft Schmerzen im unteren Rücken", ["rueckenschmerzen-unspezifisch"])
+lang("mein rücken ist morgens immer ganz steif und tut beim bücken weh", ["rueckenschmerzen-unspezifisch"])
+lang("Im Lendenwirbelbereich habe ich seit Jahren immer wieder Schmerzen", ["rueckenschmerzen-unspezifisch"])
+lang("Ich hatte 2021 einen Bandscheibenvorfall an der LWS und spüre das manchmal noch beim Heben", ["bandscheibenvorfall-lws"])
+lang("seit dem Bandscheibenvorfall vor zwei Jahren habe ich Probleme beim Bücken", ["bandscheibenvorfall-lws"], erlaubt=["rueckenschmerzen-unspezifisch"])
+lang("mein Rücken ist seit dem Umzug total verspannt und blockiert", ["rueckenschmerzen-unspezifisch"])
+lang("nach langem Stehen bei der Arbeit tut mir der ganze Rücken weh", ["rueckenschmerzen-unspezifisch"])
+lang("Ich habe einen Bandscheibenvorfall bei L4/L5 und der Arzt sagt ich soll Sport machen", ["bandscheibenvorfall-lws"])
+lang("der Ischias zieht bei mir seit Wochen bis ins linke Bein", ["bandscheibenvorfall-lws"])
+lang("Mir tut seit dem Umzug der Rücken beim Aufstehen aus dem Bett ziemlich weh", ["rueckenschmerzen-unspezifisch"])
+lang("Bandscheibenvorfal L5 S1 links mit ausstrahlung ins bein seit dem frühjahr", ["bandscheibenvorfall-lws"])
+# Schulter
+lang("die rechte schulter schmerzt wenn ich den arm über den kopf hebe", ["schulter-sonstiges"], "rechts")
+lang("Meine linke Schulter tut seit dem Sturz beim Skifahren weh, besonders nachts", ["schulter-sonstiges"], "links")
+lang("Beim Bankdrücken zwickt es immer vorne in der rechten Schulter", ["schulter-sonstiges"], "rechts")
+lang("meine schullter rechts macht beim werfen seit wochen ärger", ["schulter-sonstiges"], "rechts")
+lang("Ich kann den Arm nicht richtig heben, die Schulter tut dabei weh", ["schulter-sonstiges"], "unklar")
+lang("Seit ich im Garten gearbeitet habe, tut die linke Schulter bei jeder Bewegung weh", ["schulter-sonstiges"], "links")
+lang("meine rechte Schulter ist seit Monaten steif und ich komme nicht mehr hinter den Rücken", ["schulter-sonstiges"], "rechts")
+lang("Nach der Schulter OP im Sommer darf ich noch nicht schwer heben", ["rotatorenmanschette"])
+lang("nach der OP an der Schulter darf ich den Arm noch nicht heben", ["rotatorenmanschette"])
+lang("Mir ist beim Volleyball die linke Schulter ausgekugelt und seitdem ist sie wackelig", ["schulter-instabilitaet"], "links")
+# Hüfte
+lang("meine hüfte links macht beim treppensteigen probleme", ["huefte-sonstiges"], "links")
+lang("Seit ein paar Monaten tut mir die rechte Hüfte beim Gehen weh", ["huefte-sonstiges"], "rechts")
+lang("Wenn ich auf der linken Seite liege, schmerzt die Hüfte", ["huefte-sonstiges"], "unklar")
+lang("Meine rechte Hüfte tut nach dem Joggen immer stundenlang weh", ["huefte-sonstiges"], "rechts")
+lang("Ich habe eine künstliche Hüfte rechts seit letztem Jahr", ["huefte-tep"], "rechts")
+lang("Vor sechs Wochen wurde mir eine neue Hüfte eingesetzt", ["huefte-tep"])
+lang("die Leiste rechts zieht beim Joggen", ["huefte-sonstiges"], "rechts")
+lang("ich hab seit dem Unfall eine Arthrose in der linken Hüfte", ["huefte-arthrose"], "links")
+lang("die hüfe links tut beim aufstehen weh", ["huefte-sonstiges"], "links")
+# Sprunggelenk / Fuß
+lang("ich bin vor drei wochen mit dem rechten fuß umgeknickt und es ist noch geschwollen", ["sprunggelenk-bandverletzung"], "rechts")
+lang("Mein linker Knöchel ist seit dem Umknicken beim Basketball noch dick", ["sprunggelenk-bandverletzung"], "links")
+lang("Das rechte Sprunggelenk tut nach längerem Laufen weh", ["fuss-sonstiges"], "rechts")
+lang("Beim Laufen tut mir morgens die Ferse am linken Fuß weh", ["fuss-sonstiges"], "links")
+lang("mein fuss tut seit dem unfall beim auftreten weh", ["fuss-sonstiges"], "unklar")
+lang("Ich habe mir letztes Jahr den Knöchel gebrochen und er ist manchmal noch steif", ["sprunggelenk-fraktur"])
+lang("Die Achillessehne rechts schmerzt seit ich mit dem Laufen angefangen habe", ["achillessehne"], "rechts")
+lang("mein rechtes sprungelenk ist seit dem fußball immer noch geschwollen", ["fuss-sonstiges"], "rechts")
+lang("Seit ich neue Schuhe habe tut mir der linke Fuß beim Gehen weh", ["fuss-sonstiges"], "links")
+# Handgelenk / Hand / Ellbogen
+lang("das handgelenk tut mir beim liegestütz echt weh", ["handgelenk"], "unklar")
+lang("Mein rechtes Handgelenk tut beim Abstützen seit dem Sturz weh", ["handgelenk"], "rechts")
+lang("Ich habe mir im Winter das linke Handgelenk gebrochen und es ist noch nicht ganz belastbar", ["handgelenk"], "links")
+lang("der daumen links tut beim greifen seit wochen weh", ["handgelenk"], "links")
+lang("Seit ich viel am PC arbeite, schlafen mir nachts die Finger ein", ["karpaltunnel"])
+lang("Mein linkes Handgelenk schmerzt bei Liegestützen und beim Aufstützen auf den Tisch", ["handgelenk"], "links")
+lang("mein rechtes handgelnk tut seit dem sturz beim abstützen echt weh", ["handgelenk"], "rechts")
+lang("Ellenbogen rechts schmerzt beim Greifen seit ein paar Wochen", ["tennis-golferarm"], "rechts")
+lang("Mein linker Ellbogen tut beim Klimmzug außen weh", ["tennis-golferarm"], "links")
+lang("Beim Tennisspielen habe ich mir wohl einen Tennisarm geholt, rechts", ["tennis-golferarm"], "rechts")
+lang("der rechte ellenbogen tut seit der renovierung beim schrauben richtig weh", ["tennis-golferarm"], "rechts")
+# Nacken
+lang("mein nacken ist total verspannt und tut beim drehen weh", ["bandscheibenvorfall-hws"])
+lang("Mein Nacken tut seit Tagen weh wenn ich den Kopf drehe", ["bandscheibenvorfall-hws"])
+lang("Seit dem Auffahrunfall habe ich Probleme mit der Halswirbelsäule", ["bandscheibenvorfall-hws"])
+lang("Ich sitze viel am Schreibtisch und habe ständig Nackenschmerzen", ["bandscheibenvorfall-hws"])
+# Herz / Kreislauf
+lang("ich hatte vor einem jahr einen herzinfarkt", ["khk"])
+lang("Ich habe hohen Blutdruck und nehme dafür Tabletten", ["bluthochdruck"])
+lang("Mein Arzt hat bei mir eine Herzschwäche festgestellt", ["herz-kreislauf-sonstiges"])
+lang("Vor zwei Jahren hab ich einen Stent bekommen und bin seitdem vorsichtig", ["khk"])
+lang("Ich hab Herzrhythmusstörungen und soll mich nicht überanstrengen", ["herz-kreislauf-sonstiges"])
+# Schwangerschaft / nach der Geburt
+lang("ich bin in der 20. Woche schwanger und will fit bleiben", ["schwangerschaft"])
+lang("Ich bin seit kurzem schwanger und weiß nicht, was ich noch machen darf", ["schwangerschaft"])
+lang("Mein Baby kam vor 8 Wochen per Kaiserschnitt", ["schwangerschaft"])
+# Diabetes / Atemwege / Sonstiges
+lang("ich habe Typ 2 Diabetes und will abnehmen", ["diabetes"], erlaubt=["uebergewicht"])
+lang("Ich bin Diabetiker und spritze seit Jahren Insulin", ["diabetes"])
+lang("Ich habe Asthma und bekomme beim Laufen schnell keine Luft", ["asthma"])
+lang("Mir wird beim Aufstehen oft schwindelig", ["schwindel-gleichgewicht"])
+lang("Ich habe Rheuma und meine Finger sind morgens oft steif", ["rheuma"], erlaubt=["handgelenk"])
+
+# Alltagssätze ohne Beschwerde: nichts (genau) oder höchstens „Meinst du …?“ (meinst: nur Treffer mit Sicherheit „niedrig“)
+NEGATIV = []
+
+
+def nichts(eingabe, meinst=False):
+    NEGATIV.append(eingabe)
+    if meinst:
+        t(eingabe, [], [], meinst=True)
+    else:
+        t(eingabe, [], [], genau=True)
+
+
+nichts("ich gehe gern spazieren und will fitter werden")
+nichts("Ich will lange und gesund leben")
+nichts("Das dauert lange, ich habe wenig Zeit")
+nichts("Das Knacken der Äste im Wald hat mich erschreckt")
+nichts("Schulterblick beim Autofahren nicht vergessen")
+nichts("Schulterblick beim Autofahren")
+nichts("Ich will im neuen Job schnell Fuß fassen")
+nichts("Fuß fassen")
+nichts("Ich bin mit Herz und Seele dabei")
+nichts("Herz und Seele")
+nichts("Hand aufs Herz, ich trainiere zu selten")
+nichts("Mir liegt meine Gesundheit am Herzen")
+nichts("Wir gehen zu Fuß zum Bäcker")
+nichts("Ich möchte mehr Stabilität im Alltag")
+nichts("Ich will mit schweren Gewichten trainieren")
+nichts("Wir haben einen Hund und gehen jeden Tag eine Stunde")
+nichts("Ich arbeite im Büro und sitze den ganzen Tag")
+nichts("Ich will meinen Rücken stärken und eine bessere Haltung bekommen")
+nichts("Ich bin Anfänger und habe noch nie trainiert")
+nichts("Meine Beine sollen kräftiger werden")
+nichts("Ich fahre jeden Tag mit dem Fahrrad zur Arbeit")
+nichts("Das steht auf meiner Liste ganz oben")
+nichts("Ich habe keine Beschwerden und bin fit")
+nichts("Ich mache Kniebeugen und Bankdrücken seit Jahren ohne Probleme")
+nichts("Ich hab mir vorgenommen, mehr zu laufen")
+nichts("Ich habe gerade ein neues Handy bekommen")
+nichts("Ich will die Treppe in den vierten Stock ohne Pause schaffen")
+nichts("Ich trage meine Tochter oft auf dem Arm")
+nichts("Ich spiele Fußball im Verein am Wochenende")
+nichts("Ich habe das Rezept schon lange auf meiner Liste")
+nichts("Ich will den Schulterstand im Yoga lernen")
+nichts("Ich trainiere vorbeugend damit der Rücken stark bleibt")
+nichts("Ich habe ein schlechtes Gewissen, weil ich zu wenig trainiere")
+nichts("Die Hantel liegt im Keller unter der Treppe")
+nichts("Mit dem Kopf durch die Wand ist nicht mein Stil")
+nichts("Ich bin wieder voll belastbar und will durchstarten")
+nichts("Mein Knie tut beim Joggen zum Glück nicht mehr weh")
+nichts("Seit der Physio habe ich keine Schmerzen mehr im Rücken")
+nichts("Die Schulter war mal verletzt, ist aber wieder komplett gesund")
+nichts("Mein Knie, es tut nicht mehr weh", meinst=True)              # kurzer Abschnitt „Mein Knie“: nur grob
+nichts("Mir steht das Wasser bis zum Hals, aber ich will trotzdem trainieren")
+nichts("Ich will meine Arme und Schultern definieren", meinst=True)
+nichts("Ich habe oft kalte Füße und kalte Hände im Winter")
+
 B = [
     ("Sprunggelenk rechts: Einbeinstand rechts gesperrt, links frei", [("sprunggelenk-fraktur", {"zeit": "ueber-1j", "belastung": "voll", "beugung": "etwas", "zehenstand": "beidbeinig", "stabil": "wackelig", "schmerz": "nein"}, "rechts")],
      "wadenheben-einbeinig", {"rechts": "ausblenden", "links": "ok", "status": "ok"}),
@@ -378,6 +550,9 @@ def lauf(verbose=False):
         if not pflicht <= ids: probleme.append(f"fehlt {sorted(pflicht - ids)}")
         if ids & verboten: probleme.append(f"verboten {sorted(ids & verboten)}")
         if kw.get("genau") and ids: probleme.append(f"sollte nichts finden, fand {sorted(ids)}")
+        if "nur" in kw and ids - set(kw["nur"]): probleme.append(f"Fehltreffer {sorted(ids - set(kw['nur']))}")
+        if kw.get("meinst") and any(x["sicherheit"] != "niedrig" for x in r["treffer"]):
+            probleme.append(f"nur „Meinst du“ erlaubt, fand sicher {[x['id'] for x in r['treffer'] if x['sicherheit'] != 'niedrig']}")
         by = {x["id"]: x for x in r["treffer"]}
         if kw.get("seite") and pflicht:
             sd = {by[i]["seite"] for i in pflicht if i in by}

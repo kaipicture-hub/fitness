@@ -35,6 +35,14 @@ export interface BeschwerdenDb {
   negNach: Set<string>;
   fenster: number;
   trenner: { k: string; alpha: boolean; nl: boolean }[];
+  /** Redewendungen als Muster über den normalisierten Text (Wortgrenzen, Leerzeichen dazwischen) */
+  redewendungen: RegExp[];
+  /** Hinweiswörter für lange Sätze (normalisiert) */
+  hinweise: Set<string>;
+  /** Alltagswörter ohne Tippfehler-Suche */
+  alltag: Set<string>;
+  /** Region + Art -> erste Beschwerde mit dieser Kombination (Schlüssel `region|art`) */
+  kombi: Map<string, string>;
   seitenWoerter: Map<string, Set<string>>;
   seitenAlle: Set<string>;
   modell: Record<string, SeitenmodellEintrag>;
@@ -68,6 +76,18 @@ export function ladeBeschwerdenDb(quelle: BeschwerdenQuelle, seitenmodell?: Seit
     const k = normKeep(x).trim();
     return { k, alpha: /^[a-z]+$/.test(k), nl: x.includes("\n") };
   });
+  const redewendungen: RegExp[] = [];
+  for (const r of lex.redewendungen ?? []) {
+    const w = norm(r).split(" ").filter((x) => x);
+    if (w.length) redewendungen.push(new RegExp("\\b" + w.join(" +") + "\\b", "g"));
+  }
+  const kombi = new Map<string, string>();
+  for (const ix of idx) {
+    for (const k of ix.kombinationen) {
+      const key = k.region + "|" + k.art;
+      if (!kombi.has(key)) kombi.set(key, ix.c.id);
+    }
+  }
   const seitenWoerter = new Map(Object.entries(lex.seiten).map(([sd, ws]) => [sd, new Set(ws.map(norm))] as const));
   const seitenAlle = new Set<string>();
   for (const s of seitenWoerter.values()) for (const w of s) seitenAlle.add(w);
@@ -84,6 +104,10 @@ export function ladeBeschwerdenDb(quelle: BeschwerdenQuelle, seitenmodell?: Seit
     negNach: new Set((lex.negationen_nach ?? ["nein", "ausgeschlossen", "negativ"]).map(norm)),
     fenster: lex.negation_fenster ?? 2,
     trenner,
+    redewendungen,
+    hinweise: new Set((lex.beschwerde_hinweise ?? []).map(norm)),
+    alltag: new Set(lex.fuzzy.alltagswoerter ?? []),
+    kombi,
     seitenWoerter,
     seitenAlle,
     modell: seitenmodell?.uebungen ?? {},

@@ -12,6 +12,9 @@ export { MAX_FUZZY_TOKEN };
 
 /** A4.1: Eingabe wird auf diese Zeichenzahl (Unicode-Codepoints, wie Python) abgeschnitten. */
 export const MAX_EINGABE = 200;
+/** Lange Sätze (WP16-F2): sichere Fundstellen = exakt oder Tippfehler in Begriffen ab dieser Länge (Region / Art). */
+export const SATZ_REGION_MIN = 8;
+export const SATZ_ART_MIN = 9;
 interface Hit {
   score: number;
   cid: string;
@@ -24,6 +27,7 @@ interface Hit {
 /** Zerlegt den Text an Trennern (Komma, „und“, …) in normalisierte Abschnitte. */
 export function abschnitte(text: string, db: BeschwerdenDb): string[] {
   let t = " " + normKeep(text) + " ";
+  for (const rx of db.redewendungen) t = t.replace(rx, " ");
   for (const x of db.trenner) {
     if (x.alpha) t = t.replace(new RegExp("\\s" + x.k + "\\s", "g"), " | ");
     else if (x.k) t = t.replaceAll(x.k, "|");
@@ -55,6 +59,43 @@ interface Zwischen {
   vorbelegung: Record<string, string>;
 }
 
+/** Seite eines Treffers [s, e): nächstliegendes Seitenwort (<= 3 Wörter Abstand), sonst die einzige Seite des Abschnitts. */
+function seitenFuer(s: number, e: number, seitenPos: Map<string, number[]>, vorhanden: Set<string>): Set<string> {
+  let best: { d: number; sd: string } | null = null;
+  for (const [sd, ps] of seitenPos) {
+    for (const p of ps) {
+      const d = p < s ? s - p - 1 : p - e;
+      if (d <= 3 && (best === null || d < best.d)) best = { d, sd };
+    }
+  }
+  if (best) return new Set([best.sd]);
+  if (vorhanden.size === 1) return new Set(vorhanden);
+  if (vorhanden.size > 0) return new Set(["beide"]);
+  return new Set();
+}
+
+/** Treffer übernehmen: höherer Score ersetzt (Seiten vereinigt), sonst nur die Seiten ergänzen. */
+function eintragen(
+  alle: Map<string, Zwischen>, db: BeschwerdenDb, cid: string, score: number, sdHit: Set<string>, sicher: Sicherheit,
+  q: TrefferQuelle, sec: string, alleAbschnitte: string,
+): void {
+  const ix = db.idxById.get(cid)!;
+  const vor: Record<string, string> = {};
+  for (const fr of ix.c.rueckfragen) {
+    for (const am of ix.frageRegex.get(fr) ?? []) {
+      if (am.regex.test(sec) || am.regex.test(alleAbschnitte)) vor[fr.id] = am.option;
+    }
+  }
+  const old = alle.get(cid);
+  if (old === undefined || score > old.score) {
+    const seiten = new Set(old?.seiten ?? []);
+    for (const x of sdHit) seiten.add(x);
+    alle.set(cid, { id: cid, score, seiten, sicherheit: sicher, quelle: q, vorbelegung: vor });
+  } else {
+    for (const x of sdHit) old.seiten.add(x);
+  }
+}
+
 /** Freitext -> Beschwerden (Fachbegriffe, Umgangssprache, Tippfehler, Verneinung, Seite, Vorbelegung). */
 export function erkenne(text: string, db: BeschwerdenDb, fuzzy = true): ErkennungsErgebnis {
   const lex = db.quelle.lexikon;
@@ -71,8 +112,11 @@ export function erkenne(text: string, db: BeschwerdenDb, fuzzy = true): Erkennun
 
   const suche = sucher(db);
   const LEER: Fund[] = [];
+  /** Regionen des vorigen Abschnitts ohne Beschwerdewort (Nachbarabschnitt) */
+  let offen: { rid: string; sd: Set<string>; sec: string }[] = [];
 
-  for (const sec of abschn) {
+  for (let ai = 0; ai < abschn.length; ai++) {
+    const sec = abschn[ai]!;
     const tokens = sec.split(" ");
     const hits: Hit[] = [];
     const add = (score: number, cid: string, s: number, e: number, q: TrefferQuelle, sicher: Sicherheit): void => {
@@ -80,7 +124,10 @@ export function erkenne(text: string, db: BeschwerdenDb, fuzzy = true): Erkennun
     };
     const regHits = new Map<string, Fund[]>();
     const artHits = new Map<string, Fund[]>();
-    const eintragen = (m: Map<string, Fund[]>, id: string, f: Fund): void => {
+    // sichere Fundstellen [s, e] für lange Sätze (SATZ_REGION_MIN / SATZ_ART_MIN)
+    const regStark = new Map<string, [number, number][]>();
+    const artStark = new Map<string, [number, number][]>();
+    const anhaengen = <T>(m: Map<string, T[]>, id: string, f: T): void => {
       const l = m.get(id);
       if (l) l.push(f);
       else m.set(id, [f]);
@@ -96,7 +143,8 @@ export function erkenne(text: string, db: BeschwerdenDb, fuzzy = true): Erkennun
         for (const b of begriffe) {
           for (const f of funde.get(b) ?? LEER) {
             if (f[2] && (regHits.get(rid) ?? []).some((h) => h[0] <= f[0] && f[0] < h[1])) continue;
-            eintragen(regHits, rid, f);
+            anhaengen(regHits, rid, f);
+            if (!f[2] || b.length >= SATZ_REGION_MIN) anhaengen(regStark, rid, [f[0], f[1]] as [number, number]);
           }
         }
       }
@@ -104,7 +152,8 @@ export function erkenne(text: string, db: BeschwerdenDb, fuzzy = true): Erkennun
         for (const b of begriffe) {
           for (const f of funde.get(b) ?? LEER) {
             if (f[2] && (artHits.get(aid) ?? []).some((h) => h[0] <= f[0] && f[0] < h[1])) continue;
-            eintragen(artHits, aid, f);
+            anhaengen(artHits, aid, f);
+            if (!f[2] || b.length >= SATZ_ART_MIN) anhaengen(artStark, aid, [f[0], f[1]] as [number, number]);
           }
         }
       }
@@ -152,6 +201,40 @@ export function erkenne(text: string, db: BeschwerdenDb, fuzzy = true): Erkennun
       }
     }
 
+    // Langer Satz (WP16-F2): freie Region + freies Beschwerdewort (Art oder Hinweis) im selben Abschnitt, auch weiter
+    // auseinander. Nur sichere Fundstellen; Ergebnis "niedrig". Kombination vor Auffang-Beschwerde, dann kürzester Abstand.
+    const belegt = (s: number, e: number): boolean => hits.some((h) => h.s < e && s < h.e);
+    const ind: [number, number, string | null][] = [];
+    for (const [aid, hs] of artStark) for (const [s, e] of hs) ind.push([s, e, aid]);
+    tokens.forEach((tk, i) => {
+      if (db.hinweise.has(tk)) ind.push([i, i + 1, null]);
+    });
+    const freiInd = ind.filter((x) => !belegt(x[0], x[1]));
+    if (regStark.size > 0 && freiInd.length > 0) {
+      const neu: { cid: string; s: number; e: number; q: TrefferQuelle }[] = [];
+      for (const [rid, hs] of regStark) {
+        if (hits.some((h) => (db.cond.get(h.cid)!.region ?? []).includes(rid))) continue; // Region schon abgedeckt ("Meniskus im Knie …")
+        const gen = db.reg.get(rid)?.generisch_condition;
+        let best: { k0: number; k1: number; k2: number; cid: string; s: number; e: number; q: TrefferQuelle } | null = null;
+        for (const [s, e] of hs) {
+          if (belegt(s, e)) continue;
+          for (const [a, b, aid] of freiInd) {
+            const kc = aid ? db.kombi.get(rid + "|" + aid) : undefined;
+            const ziel = kc ?? gen;
+            if (!ziel) continue;
+            const k0 = kc ? 0 : 1;
+            const k1 = Math.max(s, a) - Math.min(e, b);
+            const k2 = Math.min(s, a);
+            if (best === null || k0 < best.k0 || (k0 === best.k0 && (k1 < best.k1 || (k1 === best.k1 && k2 < best.k2)))) {
+              best = { k0, k1, k2, cid: ziel, s: Math.min(s, a), e: Math.max(e, b), q: kc ? "kombi" : "generisch" };
+            }
+          }
+        }
+        if (best) neu.push(best);
+      }
+      for (const x of neu) add(4, x.cid, x.s, x.e, x.q, "niedrig");
+    }
+
     // Überlappung: niedrigerer Score fällt weg, wenn höherer Score denselben Bereich belegt (anderes Condition-ID)
     hits.sort((a, b) => b.score - a.score);
     const keep: Hit[] = [];
@@ -174,14 +257,40 @@ export function erkenne(text: string, db: BeschwerdenDb, fuzzy = true): Erkennun
     let final: Hit[] = [];
     for (const h of keep) {
       const vor = tokens.slice(Math.max(0, h.s - fenster), h.s);
-      const nach = tokens.slice(h.e, h.e + 3).filter((t) => !FUELLER.has(t)).slice(0, 1);
+      let nach = tokens.slice(h.e, h.e + 3).filter((t) => !FUELLER.has(t)).slice(0, 1);
+      if (h.sicher === "niedrig" && h.e === tokens.length && ai + 1 < abschn.length) {
+        // unsicherer Treffer am Abschnittsende: Verneinung im nächsten Abschnitt ("Knie war mal verletzt, ist aber gesund")
+        nach = abschn.slice(ai + 1).flatMap((x) => x.split(" ")).filter((t) => !FUELLER.has(t)).slice(0, 1);
+      }
       const innen = h.sicher !== "hoch" ? tokens.slice(h.s, h.e) : [];
       if (vor.some((t) => neg.has(t)) || nach.some((t) => negNach.has(t)) || innen.some((t) => neg.has(t))) continue;
       final.push(h);
     }
 
+    // Nachbarabschnitt (WP16-F2): "… mein linkes Knie, es sticht dann innen" – der vorige Abschnitt nennt nur die Region,
+    // dieser nur das Beschwerdewort (ohne Region, ohne eigenen Treffer, ohne Verneinung).
+    let nachbar = false;
+    if (offen.length > 0 && hits.length === 0 && regHits.size === 0 && ind.length > 0 && !tokens.some((t) => neg.has(t) || negNach.has(t))) {
+      const sortiert = [...ind].sort((a, b) => a[0] - b[0]);
+      for (const o of offen) {
+        let kc: string | undefined;
+        for (const x of sortiert) {
+          const k = x[2] ? db.kombi.get(o.rid + "|" + x[2]) : undefined;
+          if (k) {
+            kc = k;
+            break;
+          }
+        }
+        const ziel = kc ?? db.reg.get(o.rid)?.generisch_condition;
+        if (!ziel) continue;
+        eintragen(alle, db, ziel, 4, o.sd, "niedrig", kc ? "kombi" : "generisch", o.sec, alleAbschnitte);
+        letzteTreffer = ziel;
+        nachbar = true;
+      }
+    }
+
     // Art ohne Region (Frage "Wo?")
-    if (final.length === 0) {
+    if (final.length === 0 && !nachbar) {
       for (const [aid, hs] of artHits) {
         if (aid === "schmerz" || hs.length === 0) continue;
         const art = lex.arten[aid]!;
@@ -228,36 +337,17 @@ export function erkenne(text: string, db: BeschwerdenDb, fuzzy = true): Erkennun
       for (const sd of vorhanden) z.seiten.add(sd);
     }
     for (const h of final) {
-      const ix = db.idxById.get(h.cid)!;
-      let best: { d: number; sd: string } | null = null;
-      for (const [sd, ps] of seitenPos) {
-        for (const p of ps) {
-          const d = p < h.s ? h.s - p - 1 : p - h.e;
-          if (d <= 3 && (best === null || d < best.d)) best = { d, sd };
-        }
-      }
-      let sdHit: Set<string>;
-      if (best) sdHit = new Set([best.sd]);
-      else if (vorhanden.size === 1) sdHit = new Set(vorhanden);
-      else if (vorhanden.size > 0) sdHit = new Set(["beide"]);
-      else sdHit = new Set();
-      const vor: Record<string, string> = {};
-      for (const fr of ix.c.rueckfragen) {
-        for (const am of ix.frageRegex.get(fr) ?? []) {
-          if (am.regex.test(sec) || am.regex.test(alleAbschnitte)) vor[fr.id] = am.option;
-        }
-      }
-      const old = alle.get(h.cid);
-      if (old === undefined || h.score > old.score) {
-        const seiten = new Set(old?.seiten ?? []);
-        for (const s of sdHit) seiten.add(s);
-        alle.set(h.cid, { id: h.cid, score: h.score, seiten, sicherheit: h.sicher, quelle: h.q, vorbelegung: vor });
-      } else {
-        for (const s of sdHit) old.seiten.add(s);
-      }
+      eintragen(alle, db, h.cid, h.score, seitenFuer(h.s, h.e, seitenPos, vorhanden), h.sicher, h.q, sec, alleAbschnitte);
       letzteTreffer = h.cid;
     }
     final = [];
+    // Für den nächsten Abschnitt: Regionen ohne Treffer und ohne Beschwerdewort merken (Nachbarabschnitt)
+    offen = [];
+    if (hits.length === 0 && ind.length === 0) {
+      for (const [rid, hs] of regStark) {
+        if (db.reg.get(rid)?.generisch_condition) offen.push({ rid, sd: seitenFuer(hs[0]![0], hs[0]![1], seitenPos, vorhanden), sec });
+      }
+    }
   }
 
   const treffer: Treffer[] = [];

@@ -100,7 +100,13 @@ export interface Lexikon {
     kompositum_min_laenge: number;
     ausnahmen?: string[];
     kompositum_ausnahmen?: string[];
+    /** Wörter im Text, die nie unscharf getroffen werden ("bekommen" ≠ "benommen") */
+    alltagswoerter?: string[];
   };
+  /** Lange Sätze: Wörter, die mit einer Region im selben Abschnitt auf eine Beschwerde hinweisen ("geschwollen") */
+  beschwerde_hinweise?: string[];
+  /** Redewendungen ohne Beschwerde ("Fuß fassen"), vor der Abschnittsbildung entfernt */
+  redewendungen?: string[];
 }
 /** Inhalt von `conditions.json` bzw. `beschwerden.json` im Inhaltspaket (testfaelle dürfen fehlen). */
 export interface BeschwerdenQuelle {

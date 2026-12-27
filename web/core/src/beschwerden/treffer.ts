@@ -31,6 +31,8 @@ interface Begriff {
   rel: string[];
   /** Tippfehler-Suche erlaubt (nur Einwort-Begriffe) */
   fz: boolean;
+  /** Mehrwort-Begriffe: Wörter, je Wort Tippfehler erlaubt (lang genug, keine Ausnahme) und Toleranz */
+  teile: { t: string; fz: boolean; k: number }[];
 }
 
 interface Vokabular {
@@ -39,6 +41,8 @@ interface Vokabular {
   mehrwort: Map<number, Begriff[]>;
   leer: boolean;
   teilMin: number;
+  /** Alltagswörter: nie unscharf getroffen */
+  alltag: Set<string>;
 }
 
 function fehler(n: number): number {
@@ -118,7 +122,7 @@ function vokabular(db: BeschwerdenDb): Vokabular {
   for (const l of db.regBegriffe.values()) for (const t of l) terme.add(t);
   for (const l of db.artBegriffe.values()) for (const t of l) terme.add(t);
   for (const ix of db.idx) for (const t of ix.phrasen) terme.add(t);
-  v = { einwort: [], mehrwort: new Map(), leer: terme.delete(""), teilMin: Math.max(6, fz.kompositum_min_laenge + 2) };
+  v = { einwort: [], mehrwort: new Map(), leer: terme.delete(""), teilMin: Math.max(6, fz.kompositum_min_laenge + 2), alltag: db.alltag };
   for (const t of terme) {
     const n = t.split(" ").length;
     const b: Begriff = {
@@ -127,6 +131,7 @@ function vokabular(db: BeschwerdenDb): Vokabular {
       maske: maske(t),
       rel: n === 1 ? ausn.filter((x) => x.includes(t)) : [],
       fz: n === 1 && t.length >= fz.min_laenge_1_fehler && !fzAusn.has(t),
+      teile: n === 1 ? [] : t.split(" ").map((x) => ({ t: x, fz: x.length >= fz.min_laenge_1_fehler && !fzAusn.has(x), k: fehler(x.length) })),
     };
     if (n === 1) v.einwort.push(b);
     else {
@@ -143,7 +148,7 @@ function vokabular(db: BeschwerdenDb): Vokabular {
 function wortTreffer(tok: string, v: Vokabular): [string, boolean][] {
   const out: [string, boolean][] = [];
   const m = maske(tok);
-  const fzWort = tok.length >= 4 && tok.length <= MAX_FUZZY_TOKEN;
+  const fzWort = tok.length >= 4 && tok.length <= MAX_FUZZY_TOKEN && !v.alltag.has(tok);
   for (const b of v.einwort) {
     const t = b.t;
     const n = t.length;
@@ -180,13 +185,26 @@ function wortTreffer(tok: string, v: Vokabular): [string, boolean][] {
   return out;
 }
 
+/** Mehrwort-Begriff unscharf: jedes Wort gleich oder ein Tippfehler im langen Wort; kurze Wörter (op, tep, mein) und
+ *  Alltagswörter müssen exakt stimmen ("Rücken an" ≠ "Rücken OP"). Wie `_wort_ok` in Python. */
+function woerterOk(win: string[], b: Begriff, alltag: Set<string>): boolean {
+  for (let i = 0; i < b.teile.length; i++) {
+    const w = win[i]!;
+    const x = b.teile[i]!;
+    if (w === x.t) continue;
+    if (!x.fz || alltag.has(w) || !abstandHoechstens(w, x.t, x.k)) return false;
+  }
+  return true;
+}
+
 /** Alle Mehrwort-Begriffe, die das Wortfenster (mit Leerzeichen verbunden) trifft. */
-function fensterTreffer(a: string, liste: Begriff[]): [string, boolean][] {
+function fensterTreffer(win: string[], liste: Begriff[], alltag: Set<string>): [string, boolean][] {
   const out: [string, boolean][] = [];
+  const a = win.join(" ");
   const m = maske(a);
   for (const b of liste) {
     if (a === b.t) out.push([b.t, false]);
-    else if (b.k && !zuWeit(b.maske, m, b.k) && abstandHoechstens(a, b.t, b.k)) out.push([b.t, true]);
+    else if (b.k && !zuWeit(b.maske, m, b.k) && abstandHoechstens(a, b.t, b.k) && woerterOk(win, b, alltag)) out.push([b.t, true]);
   }
   return out;
 }
@@ -218,9 +236,10 @@ export function sucher(db: BeschwerdenDb): (tokens: string[]) => Funde {
     }
     for (const [n, liste] of v.mehrwort) {
       for (let i = 0; i <= tokens.length - n; i++) {
-        const a = tokens.slice(i, i + n).join(" ");
+        const win = tokens.slice(i, i + n);
+        const a = win.join(" ");
         let r = gemerkt.get(a);
-        if (!r) gemerkt.set(a, (r = fensterTreffer(a, liste)));
+        if (!r) gemerkt.set(a, (r = fensterTreffer(win, liste, v.alltag)));
         uebernehmen(r, i, i + n);
       }
     }

@@ -442,6 +442,29 @@ def p20_ellbogen_nicht_hinten(d):   # P20 kh-rudern-vorgebeugt: halber Zug, Ellb
     return d
 
 
+def _kb(d, attach="grip_l", axis=(1, 0, 0)):   # Gate 11 Requisit-Abnahme Kettlebell: Hanteln -> KB links
+    d["props"] = [p for p in d["props"] if p["type"] != "dumbbell"] + [{"type": "kettlebell", "attach": attach, "axis": list(axis)}]
+    for a in d.get("anpassungen", []):
+        if a.get("props"):
+            a["props"] = [p for p in a["props"] if p["type"] != "dumbbell"] + [{"type": "kettlebell", "attach": attach, "axis": list(axis)}]
+    return d
+
+
+def g11_kb_am_ellbogen(d):   # Kettlebell haengt am Ellbogen statt in der Hand (A1)
+    return _kb(d, attach="elbow_l")
+
+
+def g11_kb_achse_senkrecht(d):   # Kettlebell-Griff senkrecht (kein gueltiger Griff)
+    return _kb(d, axis=(0, 1, 0))
+
+
+def g11_dgriff_achse_null(d):   # D-Griff mit Nullachse
+    for p in d["props"]:
+        if p["type"] == "cable":
+            p["handle"], p["handle_axis"] = "d", [0, 0, 0]
+    return d
+
+
 FAELLE = [
     ("1_variante_ohne_wirkung", "kh-bankdruecken", k1, ["Normwert verfehlt: T-Form"]),
     ("2_rest_im_gelenk", "latzug-breit", k2, ["am Anschlag", "Fixpunkt-Rest"]),
@@ -529,6 +552,9 @@ FAELLE = [
     ("P18_wandsitz_wand_zurueck", "wandsitz", p18_wandsitz_wand_zurueck, ["liegt nicht auf Boden/Requisit"]),
     ("P20_rudern_vorgebeugt_stirnpolster_weg", "kh-rudern-vorgebeugt", p20_stirnpolster_weg, ["liegt nicht auf Boden/Requisit"]),
     ("P20_rudern_vorgebeugt_ellbogen_vorn", "kh-rudern-vorgebeugt", p20_ellbogen_nicht_hinten, ["Ellbogen hinter der Rumpflinie"]),
+    ("G11_kettlebell_am_ellbogen", "kh-rudern-vorgebeugt", g11_kb_am_ellbogen, ["kettlebell haengt an 'elbow_l'"]),
+    ("G11_kettlebell_achse_senkrecht", "kh-rudern-vorgebeugt", g11_kb_achse_senkrecht, ["kettlebell axis [0, 1, 0] ungueltig"]),
+    ("G11_dgriff_achse_null", "kabel-rudern-breit", g11_dgriff_achse_null, ["cable handle_axis [0, 0, 0] ungueltig"]),
 ]
 
 ok_all = True

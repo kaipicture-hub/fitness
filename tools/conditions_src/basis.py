@@ -57,7 +57,31 @@ LEXIKON = {
         "beide": ["beidseitig", "beide", "beiden", "beidseits", "beidseitige", "doppelseitig"],
     },
     "trenner": [",", ";", ".", "\n", "/", "+", " und ", " sowie ", " plus ", " aber ", " dazu ", " ausserdem ", " zusaetzlich "],
-    "fuzzy": {"min_laenge_1_fehler": 5, "min_laenge_2_fehler": 9, "kompositum_min_laenge": 4, "ausnahmen": ["kruecken", "senkung", "prolaps", "fibro", "zehen", "lunge"], "kompositum_ausnahmen": ["druecken", "zuruecken", "abdruecken", "ausdruecken", "herzkrankh", "weichteilrheuma", "praediabetes", "knacken"]},
+    "fuzzy": {"min_laenge_1_fehler": 5, "min_laenge_2_fehler": 9, "kompositum_min_laenge": 4, "ausnahmen": ["kruecken", "senkung", "prolaps", "fibro", "zehen", "lunge"], "kompositum_ausnahmen": ["druecken", "zuruecken", "abdruecken", "ausdruecken", "herzkrankh", "weichteilrheuma", "praediabetes", "knacken", "schulterblick"],
+              # Alltagswörter, die nie unscharf (Tippfehler) getroffen werden – exakt bleiben sie erkennbar (WP16-F2, Korpusabgleich).
+              # Beispiele: bekommen ≠ benommen, steht ≠ Stent, über ≠ Weber, keine ≠ Beine, Liste ≠ Leiste, schweren ≠ Schmerzen.
+              "alltagswoerter": [
+                  "ueber", "eine", "keine", "meine", "deine", "seine", "reine", "beide", "auch", "tauch", "kabel", "label", "liste", "leise", "meiste",
+                  "steht", "stehen", "stecken", "verstecken", "schalter", "waren", "laden", "leber", "weder", "pilot", "batch", "schweren", "schwingen",
+                  "schwanken", "hacken", "sacken", "versucht", "vertauscht", "versetzt", "genutzt", "benutzt", "ungenutzt", "bekommen", "vorgenommen",
+                  "uebernommen", "aufgenommen", "mitgenommen", "ausgenommen", "abgenommen", "angenommen", "hingenommen", "zugenommen", "unternommen",
+                  "verschwindet", "verschwinden", "trennt", "getrennt", "getrennte", "ziehe", "beziehungen", "stabilitaet", "hochdruecken", "hyperextension",
+                  "absenken", "absenden", "korrektur", "korrekturen", "bauchdruck", "untergewicht", "gangsicherheit", "schieben", "schienen", "luecken",
+                  "unproblematisch", "gewissen", "schultern", "definiert", "definieren", "verringern", "geringere", "eingerichtet", "eingerechnet",
+                  "reduzieren", "produzieren", "platzieren", "begleitet", "begleiten", "abgleiten", "ausweichen", "ausreichend", "behandelt", "behandeln",
+                  "vorhanden", "vorhandene", "geaendert", "veraendert", "unveraendert", "aenderung", "aenderungen", "gelaender", "haenge", "bestehende",
+                  "raender", "fehlender", "gesprochenen", "schluessel", "wehen", "zehn", "fussball"]},
+    # Lange Sätze (WP16-F2): Wörter, die auch ohne Schmerzwort auf eine Beschwerde hinweisen ("Knie ist seit dem Sturz geschwollen").
+    # Nur exakt und nur zusammen mit einer Region im selben Abschnitt; Ergebnis immer "niedrig" ("Meinst du …?").
+    "beschwerde_hinweise": ["verspannt", "verspannung", "verspannungen", "steif", "steifheit", "geschwollen", "angeschwollen", "schwellung", "dick", "dicke",
+                            "dickes", "kaputt", "kaputte", "kaputtes", "blockiert", "blockade", "knackt", "knirscht", "klemmt", "eingeklemmt", "sticht",
+                            "stechend", "zieht", "ziehend", "pocht", "pochend", "brennend", "kribbelt", "taub", "wehtut", "wehtun", "wehgetan", "aerger",
+                            "angeschlagen", "empfindlich", "unfall", "sturz", "gestuerzt", "hingefallen", "humpeln", "humple", "hinke", "hinken"],
+    # Redewendungen ohne Beschwerde: werden vor der Erkennung aus dem Text entfernt (ganze Wortfolge, normalisiert).
+    "redewendungen": ["herz und seele", "hand aufs herz", "fuss fassen", "fuss gefasst", "zu fuss", "auf eigenen beinen", "auf den beinen",
+                      "ein bein stellen", "kalte fuesse", "kalte haende", "am herzen liegt", "am herzen liegen", "liegt mir am herzen", "ans herz legen", "von herzen",
+                      "hand in hand", "unter die arme greifen", "kopf hoch", "schulter an schulter", "die kalte schulter", "den ruecken frei",
+                      "den ruecken staerken", "rueckendeckung", "hals und beinbruch", "mit links"],
 }
 
 TEXTE = {
