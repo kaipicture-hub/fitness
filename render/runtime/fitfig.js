@@ -34,6 +34,8 @@
     var L = A.len, S = {};
     var root = [p.root_x, p.root_y, p.root_z];
     var R0 = chain(ry(p.yaw), rz(-p.trunk), rx(p.roll));
+    // Rig-Paket (27.12.2026): Becken um die eigene Laengsachse; fehlt in alten Kompilaten -> 0 (R0 unveraendert)
+    if (p.pelvis_rot) R0 = mm(R0, ry(p.pelvis_rot));
     S.torso_lo = [root, R0];
     var R1 = chain(R0, rz(-p.spine), rx(p.spine_lat), ry(p.spine_rot));
     var o1 = add(root, mv(R0, [0, L.torso_lo, 0]));
@@ -59,7 +61,13 @@
       var Rs = mm(Rt, rz(-p['knee_' + sd]));
       var os_ = add(oh, mv(Rt, [0, -L.thigh, 0]));
       S['shin_' + sd] = [os_, Rs];
-      S['foot_' + sd] = [add(os_, mv(Rs, [0, -L.shin, 0])), mm(Rs, rz(90 + p['ankle_' + sd]))];
+      var ofu = add(os_, mv(Rs, [0, -L.shin, 0])), Rft = mm(Rs, rz(90 + p['ankle_' + sd]));
+      S['foot_' + sd] = [ofu, Rft];
+      // Zehen: Drehung um den Ballen (+ = Extension), virtueller Ursprung -> Fuss-lokale Punkte/Sprites (= pose3d.fk).
+      // Drittes Element = Zehenwinkel (0 -> Fuss wird wie bisher in einem Stueck gezeichnet).
+      var ta = p['toe_' + sd] || 0, BL = A.points['ball_' + sd][1];
+      if (ta) { var Rz = mm(Rft, rz(ta)), b1 = mv(Rft, BL), b2 = mv(Rz, BL); S['toes_' + sd] = [add(ofu, [b1[0] - b2[0], b1[1] - b2[1], b1[2] - b2[2]]), Rz, ta]; }
+      else S['toes_' + sd] = [ofu, Rft, 0];
     });
     return S;
   }
@@ -206,8 +214,9 @@
   }
 
   // ------------------------------------------------------------------ Figur
-  var FMIN = {torso_lo: 0.42, torso_up: 0.42, neck: 0.6, head: 0.92, uarm: 0.32, farm: 0.32, hand: 0.55, thigh: 0.32, shin: 0.32, foot: 0.4};
-  var SLEN = {torso_lo: 22, torso_up: 30, neck: 8.5, head: 23, uarm: 31, farm: 27, hand: 10, thigh: 43, shin: 43, foot: 20};
+  // toes: Sprite in Fuss-Koordinaten (virtueller Ursprung) -> gleiche Laenge/Mindestverkuerzung wie der Fuss
+  var FMIN = {torso_lo: 0.42, torso_up: 0.42, neck: 0.6, head: 0.92, uarm: 0.32, farm: 0.32, hand: 0.55, thigh: 0.32, shin: 0.32, foot: 0.4, toes: 0.4};
+  var SLEN = {torso_lo: 22, torso_up: 30, neck: 8.5, head: 23, uarm: 31, farm: 27, hand: 10, thigh: 43, shin: 43, foot: 20, toes: 20};
   var SEGS = ['torso_lo', 'torso_up', 'neck', 'head', 'uarm_l', 'farm_l', 'hand_l', 'thigh_l', 'shin_l', 'foot_l', 'uarm_r', 'farm_r', 'hand_r', 'thigh_r', 'shin_r', 'foot_r'];
   var CHAIN = {uarm_l: 'arm_l', farm_l: 'arm_l', hand_l: 'arm_l', uarm_r: 'arm_r', farm_r: 'arm_r', hand_r: 'arm_r', thigh_l: 'leg_l', shin_l: 'leg_l', foot_l: 'leg_l', thigh_r: 'leg_r', shin_r: 'leg_r', foot_r: 'leg_r'};
   var ORDER_IN_CHAIN = {uarm: 0, farm: 1, hand: 2, thigh: 0, shin: 1, foot: 2};
@@ -229,7 +238,7 @@
   function spriteMatrix(seg, o, R, cam, variant, state) {
     var b = base(seg), lat = (seg.slice(-2) === '_r') ? -1 : 1, Y3, f, O = proj(cam, o);
     var X3 = variant === 'side' ? mv(R, [1, 0, 0]) : mv(R, [0, 0, AXIS_UP[b] ? 1 : lat]);
-    if (b === 'foot' && variant !== 'side') { Y3 = mv(R, [-1, 0, 0]); f = 1; } else { Y3 = segAxis(seg, R); }
+    if ((b === 'foot' || b === 'toes') && variant !== 'side') { Y3 = mv(R, [-1, 0, 0]); f = 1; } else { Y3 = segAxis(seg, R); }
     var yd = projV(cam, Y3), yl = Math.hypot(yd[0], yd[1]);
     if (f === undefined) f = yl;
     var key = seg + ':' + variant;
@@ -342,6 +351,30 @@
       }
       return out + '</g>';
     }
+    // Rig-Paket: Zehen gestreckt/gebeugt (toe != 0).  Seite: Fuss (Ferse..Ballen) + Zehen als Vereinigung wie der Kern
+    // (erst beide Konturen, dann beide Flaechen).  Front/Rueck: EIN Fuss-Sprite vom Knoechel bis zum Zehenpunkt gestreckt
+    // (Fussruecken bei gehobener Ferse), sonst stuenden zwei Fuesse uebereinander.
+    function footSplit(seg) {
+      var sd = seg.slice(-1), ts = 'toes_' + sd, F = segInfo[seg], T = S[ts];
+      if (F.variant !== 'side') {
+        var O = proj(cam, S[seg][0]), Pb = proj(cam, point(S, 'toe_' + sd)), dx = Pb[0] - O[0], dy = Pb[1] - O[1], ln = Math.hypot(dx, dy);
+        if (ln < 2) return segSvg(seg, 'full');
+        var yd = [dx / ln, dy / ln], xd = [-yd[1], yd[0]], m0 = F.m;
+        if (xd[0] * m0[0] + xd[1] * m0[1] < 0) xd = [-xd[0], -xd[1]];
+        var keepM = F.m, yMax = Math.max.apply(null, A.sprites[F.key].x.map(function (q) { return q[1]; })), fd = ln / yMax;
+        F.m = [xd[0], xd[1], yd[0] * fd, yd[1] * fd, O[0], O[1]];
+        var outF = segSvg(seg, 'full');
+        F.m = keepM;
+        return outF;
+      }
+      var sm = spriteMatrix(ts, T[0], T[1], cam, F.variant, st);
+      segInfo[ts] = {key: (F.variant === 'side' ? 'toes' : 'foot') + ':' + F.variant, m: sm.m, depth: F.depth, far: F.far, variant: F.variant};
+      var keep = F.key;
+      if (F.variant === 'side') F.key = 'foot_rear:side';
+      var out = segSvg(seg, 'stroke') + segSvg(ts, 'stroke') + segSvg(ts, 'fill') + segSvg(seg, 'fill');
+      F.key = keep;
+      return out;
+    }
     // Kern (Rumpf + Hals, frontal auch Oberschenkel) als Vereinigung -> keine Naehte
     var core = ['torso_lo', 'torso_up', 'neck'];
     ['thigh_l', 'thigh_r'].forEach(function (s) { if (segInfo[s].variant !== 'side') core.push(s); });
@@ -351,6 +384,7 @@
       if (core.indexOf(seg) >= 0) return;
       var I = segInfo[seg], b = base(seg), d = I.depth - (ORDER_IN_CHAIN[b] || 0) * 0.3;
       if (b === 'head') d = Math.min(d, cd - 0.5);
+      if (b === 'foot' && S['toes_' + seg.slice(-1)] && S['toes_' + seg.slice(-1)][2]) { items.push({depth: d, svg: footSplit(seg)}); return; }
       items.push({depth: d, svg: segSvg(seg, 'full')});
     });
     return items;

@@ -1,6 +1,6 @@
 // Dauerhafter Speicher des Stores im Browser/Add-on: IndexedDB (platform/web-persistenz.ts). Die frühere localStorage-Ablage
 // darunter bleibt nur als Ausweichweg für Browser ohne nutzbare IndexedDB (dann gilt deren Größengrenze).
-import type { CommitBatch, GespeicherterZustand, InboxEintrag, OplogEintrag, PersistenceAdapter, Row } from "@fitness/core";
+import { LOKALE_SICHERUNGEN_MAX, type CommitBatch, type GespeicherterZustand, type InboxEintrag, type OplogEintrag, type PersistenceAdapter, type Row } from "@fitness/core";
 import { LS_ALT as ALT_SCHLUESSEL, LS_CACHE as CACHE_PRAEFIX, LS_MERKER, LS_PRAEFIX as P, oeffneWebPersistenz } from "@fitness/platform";
 
 /**
@@ -22,6 +22,7 @@ export async function oeffneWebSpeicher(): Promise<PersistenceAdapter> {
 
 const ZEILEN_SHARDS = 64; // Zeilen nach Hash von Tabelle/ID verteilt: ein Commit schreibt nur die berührten Shards (UX Nr. 5: kein Vollschreiben bei 31 000 Sätzen)
 const OPLOG_BLOCK = 128; // Oplog in Blöcken zu je 128 Sequenznummern
+const SICH = `${P}sich.`; // lokale Sicherungen vor einem Rücksprung (wie IndexedDB-Ablage `sicherungen`)
 
 const shardVon = (tbl: string, id: string): number => {
   let hsh = 5381;
@@ -95,6 +96,19 @@ export function createWebSpeicher(): PersistenceAdapter {
     },
     commit: (b: CommitBatch) => {
       try {
+        if (b.leeren) {
+          // Rücksprung: erst die Sicherung (scheitert sie, z. B. Speicher voll, wird nichts verworfen), dann alles leeren
+          const s = b.leeren.sicherung;
+          if (s) {
+            localStorage.setItem(SICH + s.name, s.inhalt);
+            const namen = Object.keys(localStorage).filter((k) => k.startsWith(SICH)).sort().reverse();
+            for (const k of namen.slice(LOKALE_SICHERUNGEN_MAX)) localStorage.removeItem(k);
+          }
+          for (let i = 0; i < ZEILEN_SHARDS; i++) { shards[i]!.clear(); schmutzig.add(`${P}z.${i}`); }
+          for (const k of op.keys()) { op.set(k, []); schmutzig.add(`${P}o.${k}`); }
+          inbox = [];
+          schmutzig.add(`${P}inbox`);
+        }
         for (const r of b.rows) {
           const i = shardVon(r.tbl, r.id);
           shards[i]!.set(`${r.tbl}\u0000${r.id}`, r);
@@ -127,6 +141,21 @@ export function createWebSpeicher(): PersistenceAdapter {
         return Promise.resolve();
       } catch (e) {
         return Promise.reject(e instanceof Error ? e : new Error(String(e)));
+      }
+    },
+    lokaleSicherungen: () => {
+      try {
+        return Promise.resolve(Object.keys(localStorage).filter((k) => k.startsWith(SICH)).sort().reverse()
+          .map((k) => ({ name: k.slice(SICH.length), groesse: localStorage.getItem(k)?.length ?? 0 })));
+      } catch {
+        return Promise.resolve([]);
+      }
+    },
+    lokaleSicherungLesen: (name) => {
+      try {
+        return Promise.resolve(localStorage.getItem(SICH + name) ?? undefined);
+      } catch {
+        return Promise.resolve(undefined);
       }
     },
     cacheLesen: (k) => {

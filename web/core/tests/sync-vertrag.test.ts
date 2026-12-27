@@ -63,6 +63,8 @@ interface Szenario {
   geraet: { id: string; name: string; plattform: "android" | "web"; app_version: string };
   client_jetzt_ms: number;
   client_optionen: { seitenGroesse?: number };
+  /** Anfangszustand des Client-kv (z. B. alte Epoche + Cursor beim Rücksprung). */
+  client_start_kv?: Record<string, string>;
   ops: ({ setze: [string, string, Record<string, Json>] } | { roh: [string, string, Record<string, Json>] })[];
   schritte: { pfad: string; request: unknown; status: number; antwort: unknown }[];
   erwartet_client: {
@@ -90,7 +92,7 @@ describe("Vertrag: Sync-Szenarien (Client gegen aufgezeichnete Serverantworten)"
       const transport = new SkriptTransport(schritte, (erwartet, ist, nr) => {
         expect({ schritt: nr, body: canonical(ist) }).toEqual({ schritt: nr, body: canonical(erwartet) });
       });
-      const kv = kvImSpeicher();
+      const kv = kvImSpeicher(s.client_start_kv ?? {});
       const client = new SyncClient({
         store, transport, kv, jetzt, geraet: { id: s.geraet.id, name: s.geraet.name, plattform: s.geraet.plattform, appVersion: s.geraet.app_version },
         ...(s.client_optionen.seitenGroesse ? { seitenGroesse: s.client_optionen.seitenGroesse } : {}),

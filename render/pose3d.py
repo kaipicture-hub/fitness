@@ -39,16 +39,27 @@ REST_ARM_ABD = 7.0                   # Arme haengen leicht vom Rumpf weg
 REST_HIP_ABD = 3.0
 
 SIDES = ("l", "r")
-GLOBAL_PARAMS = ["root_x", "root_y", "root_z", "trunk", "roll", "yaw", "spine", "spine_lat", "spine_rot",
-                 "neck", "neck_rot"]
-SIDE_PARAMS = ["scap_elev", "scap_pro", "shoulder", "shoulder_plane", "shoulder_rot", "elbow", "wrist",
-               "hip", "hip_abd", "hip_rot", "knee", "ankle"]
-PARAMS = GLOBAL_PARAMS + [f"{p}_{s}" for s in SIDES for p in SIDE_PARAMS]
+GLOBAL_PARAMS_ALT = ["root_x", "root_y", "root_z", "trunk", "roll", "yaw", "spine", "spine_lat", "spine_rot",
+                     "neck", "neck_rot"]
+SIDE_PARAMS_ALT = ["scap_elev", "scap_pro", "shoulder", "shoulder_plane", "shoulder_rot", "elbow", "wrist",
+                   "hip", "hip_abd", "hip_rot", "knee", "ankle"]
+PARAMS_ALT = GLOBAL_PARAMS_ALT + [f"{p}_{s}" for s in SIDES for p in SIDE_PARAMS_ALT]
+# Rig-Paket (Opus-Normenrunde 3 §3a, 27.12.2026): Zehengelenk `toe` (MTP-Extension, + = Zehen relativ zum Fuss nach oben)
+# und `pelvis_rot` (Becken um die eigene Laengsachse, letzter Faktor in R0).  Default 0 -> FK bitgleich.  Die neuen Namen
+# stehen HINTER den alten (PARAMS_ALT ist Praefix von PARAMS): Kompilate ohne neue Werte bleiben byte-gleich, fehlende
+# Werte gelten als 0 (pose3d.fk, fitfig.js fk).
+PARAMS_NEU_GLOBAL = ["pelvis_rot"]
+PARAMS_NEU_SEITE = ["toe"]
+GLOBAL_PARAMS = GLOBAL_PARAMS_ALT + PARAMS_NEU_GLOBAL
+SIDE_PARAMS = SIDE_PARAMS_ALT + PARAMS_NEU_SEITE
+PARAMS_NEU = PARAMS_NEU_GLOBAL + [f"{p}_{s}" for p in PARAMS_NEU_SEITE for s in SIDES]
+PARAMS = PARAMS_ALT + PARAMS_NEU
 LIMITS = {"scap_elev": (-8, 6), "scap_pro": (-5, 6), "trunk": (-125, 180), "roll": (-95, 95), "yaw": (-180, 180), "spine": (-30, 65), "spine_lat": (-35, 35),
           "spine_rot": (-45, 45), "neck": (-45, 60), "neck_rot": (-70, 70),
           "shoulder": (-70, 185), "shoulder_plane": (-45, 135), "shoulder_rot": (-90, 90), "elbow": (0, 150),
           "wrist": (-90, 90), "hip": (-35, 140), "hip_abd": (-25, 70), "hip_rot": (-45, 45), "knee": (0, 155),
-          "ankle": (-55, 35)}
+          "ankle": (-55, 35), "toe": (-10, 90), "pelvis_rot": (-30, 30)}
+# GROUPS["leg"] bewusst OHNE toe: bestehende Loesungen bleiben unveraendert; Posen nehmen `toe` ausdruecklich in free/pose.
 GROUPS = {"root": ["root_x", "root_y"], "root3": ["root_x", "root_y", "root_z"], "scap": ["scap_elev", "scap_pro"],
           "arm": ["shoulder", "shoulder_plane", "shoulder_rot", "elbow", "wrist"],
           "leg": ["hip", "hip_abd", "hip_rot", "knee", "ankle"]}
@@ -104,11 +115,18 @@ def chain(*ms):
 
 
 # ---- Vorwaertskinematik --------------------------------------------------
+BALLEN = (fig2d.SIDE_POINTS["ball"][1][0], -fig2d.SIDE_POINTS["ball"][1][1], 0.0)   # Drehpunkt Zehen (Fuss lokal)
+ZEHEN_PUNKTE = ("toe", "toe_tip")       # gehoeren zum Segment toes_<s> (lokal im Fuss-System, s. fk)
+
+
 def fk(p):
     """Parameter -> {segment: (origin, R)}.  Gleiche Formeln wie render/runtime/fitfig.js (fk)."""
     S = {}
     root = (p["root_x"], p["root_y"], p["root_z"])
     R0 = chain(_ry(p["yaw"]), _rz(-p["trunk"]), _rx(p["roll"]))
+    pr = p.get("pelvis_rot", 0.0)
+    if pr:      # Becken um die eigene Laengsachse (lokal y von torso_lo); 0 -> R0 unveraendert (bitgleich)
+        R0 = mm(R0, _ry(pr))
     S["torso_lo"] = (root, R0)
     R1 = chain(R0, _rz(-p["spine"]), _rx(p["spine_lat"]), _ry(p["spine_rot"]))
     o1 = vadd(root, mv(R0, (0, L["torso_lo"], 0)))
@@ -139,7 +157,17 @@ def fk(p):
         Rs = mm(Rt, _rz(-p[f"knee_{sd}"]))
         os_ = vadd(oh, mv(Rt, (0, -L["thigh"], 0)))
         S[f"shin_{sd}"] = (os_, Rs)
-        S[f"foot_{sd}"] = (vadd(os_, mv(Rs, (0, -L["shin"], 0))), mm(Rs, _rz(90 + p[f"ankle_{sd}"])))
+        of_ = vadd(os_, mv(Rs, (0, -L["shin"], 0)))
+        Rft = mm(Rs, _rz(90 + p[f"ankle_{sd}"]))
+        S[f"foot_{sd}"] = (of_, Rft)
+        # Zehen: Drehung um den Ballen (Sohle, lokal BALLEN im Fuss-System), + = Extension.  Das Zehen-System hat seinen
+        # (virtuellen) Ursprung so, dass lokale Fuss-Koordinaten gelten: toe = 0 -> identisch mit dem Fuss (bitgleich).
+        a = p.get(f"toe_{sd}", 0.0)
+        if a:
+            Rz = mm(Rft, _rz(a))
+            S[f"toes_{sd}"] = (vadd(of_, tuple(x - y for x, y in zip(mv(Rft, BALLEN), mv(Rz, BALLEN)))), Rz)
+        else:
+            S[f"toes_{sd}"] = (of_, Rft)
     return S
 
 
@@ -161,7 +189,7 @@ def _limb(xy):
 POINTS = {}
 for _n, (_seg, _xy) in fig2d.SIDE_POINTS.items():
     for _s in SIDES:
-        POINTS[f"{_n}_{_s}"] = (f"{_seg}_{_s}", _limb(_xy))
+        POINTS[f"{_n}_{_s}"] = (f"toes_{_s}" if _n in ZEHEN_PUNKTE else f"{_seg}_{_s}", _limb(_xy))
 for _n, (_seg, _xy) in fig2d.SIDE_POINTS_CENTER.items():
     POINTS[_n] = (_seg, (_xy[0], _xy[1], 0.0))
 for _s in SIDES:
@@ -393,9 +421,9 @@ def solve(model, params, fixes, free, ref=None, floor_y=0.0):
 
 ABS_CHAIN = {"torso_lo": ["trunk"], "torso_up": ["spine"], "head": ["neck"], "uarm": ["shoulder", "shoulder_plane"],
              "farm": ["elbow", "shoulder_rot"], "hand": ["wrist"], "thigh": ["hip", "hip_abd"], "shin": ["knee"],
-             "foot": ["ankle"]}
-ABS_ORDER = ["torso_lo", "torso_up", "head", "uarm_l", "farm_l", "hand_l", "thigh_l", "shin_l", "foot_l",
-             "uarm_r", "farm_r", "hand_r", "thigh_r", "shin_r", "foot_r"]
+             "foot": ["ankle"], "toes": ["toe"]}
+ABS_ORDER = ["torso_lo", "torso_up", "head", "uarm_l", "farm_l", "hand_l", "thigh_l", "shin_l", "foot_l", "toes_l",
+             "uarm_r", "farm_r", "hand_r", "thigh_r", "shin_r", "foot_r", "toes_r"]
 
 
 def apply_abs(model, p, absd):
@@ -842,12 +870,22 @@ def expand_props(props):
     return out
 
 
+def param_liste(tr):
+    """Spalten der Stuetzpunkt-Arrays: PARAMS_ALT, solange die Spur keine neuen Parameter nutzt (Kompilat byte-gleich
+    zum Stand vor dem Rig-Paket), sonst PARAMS.  Laufzeit: fehlende Spalten = 0."""
+    for s in tr.full_samples():
+        q = tr.model.full(s)
+        if any(_r(q.get(n, 0.0)) != 0 for n in PARAMS_NEU):
+            return PARAMS
+    return PARAMS_ALT
+
+
 def track_json(tr):
-    # nur Parameter, die sich irgendwo aendern oder != 0 sind -> kompakt
+    cols = param_liste(tr)
     return {
         "kf": [{"name": k["name"], "hold": k["hold"]} for k in tr.kfs],
         "trans": [{"von": t["von"], "nach": t["nach"], "dauer": t["dauer"], "typ": t["typ"], "ease": t["ease"],
-                   "s": [[_r(tr.model.full(s)[q]) for q in PARAMS] for s in t["samples"]]} for t in tr.trans],
+                   "s": [[_r(tr.model.full(s)[q]) for q in cols] for s in t["samples"]]} for t in tr.trans],
         "props": expand_props(tr.props),
     }
 
@@ -855,6 +893,8 @@ def track_json(tr):
 def _body_extent_points(S):
     pts = []
     for seg, (o, R) in S.items():
+        if seg.startswith("toes_"):     # virtueller Ursprung; Zehen stecken in toe_tip_* (viewboxes)
+            continue
         pts.append(o)
         b = base_name(seg)
         if b in L:
@@ -962,7 +1002,7 @@ def compile_exercise(data, ex_meta=None):
     # Kontrollpunkte fuer den JS-Konsistenztest (Python-FK = JS-FK)
     kf0 = ex.base.kfs[0]["params"]
     S = ex.base.model.fk(kf0)
-    out["_test"] = {"params": [_r(ex.base.model.full(kf0)[q], 3) for q in PARAMS],
+    out["_test"] = {"params": [_r(ex.base.model.full(kf0)[q], 3) for q in param_liste(ex.base)],
                     "points": {pn: [_r(c, 3) for c in point(S, pn)] for pn in ("grip_l", "heel_r", "head_top", "chest")}}
     return out
 
@@ -978,6 +1018,8 @@ def export_assets():
     for var, table in (("side", fig2d.SIDE_SHAPES), ("front", fig2d.FRONT_SHAPES), ("back", fig2d.BACK_SHAPES)):
         for k, v in table.items():
             sprites[f"{k}:{var}"] = shp(v)
+    for k, v in fig2d.FUSS_TEILE_SIDE.items():      # Rig-Paket: geteilter Fuss (nur Seite, nur bei toe != 0)
+        sprites[f"{k}:side"] = shp(v)
     assets = {
         "params": PARAMS, "sides": list(SIDES), "side_params": SIDE_PARAMS,
         "len": L, "shoulder_ofs": SHOULDER_OFS, "neck_ofs": NECK_OFS, "hip_z": HIP_Z,

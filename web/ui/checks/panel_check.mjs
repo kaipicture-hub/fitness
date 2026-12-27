@@ -65,14 +65,14 @@ try {
   ok("„Jetzt sichern“: neue Sicherung in der Liste", /von dir angelegt/.test(await p.textContent(`${karte} [data-liste="sicherungen"]`)));
   await bildKarte(p, "03_sicherungen_hell");
   ok("390 px ohne Überlauf", !(await ueberlauf(p)));
-  // nach der Sicherung: ein neuer Wert, dann wiederherstellen → das Gerät sendet ihn erneut (so erklärt es der Dialog)
+  // nach der Sicherung: ein neuer Wert, dann wiederherstellen → echter Rücksprung, der Wert ist danach auf allen Geräten weg
   await p.evaluate(() => window.__fit.store.einfuegen("koerperwerte", { datum: "2026-12-08", gewicht_kg: 79 }));
   await synce(p);
   const epoche = (await api("GET", "/api/v1/info")).epoch;
   const manuell = p.locator(`${karte} [data-sicherung$="_manuell.db"]`);
   await manuell.locator('[data-aktion="wiederherstellen"]').click();
   const ja = p.locator('dialog[open] [data-aktion="restore-ja"]');
-  ok("Wiederherstellen: erklärt Reset aller Geräte, Knopf erst nach Häkchen", /alle Geräte zurückgesetzt/.test(await p.textContent("dialog[open]")) && (await ja.getAttribute("aria-disabled")) === "true");
+  ok("Wiederherstellen: erklärt Rücksprung aller Geräte, Knopf erst nach Häkchen", /verwerfen alle Geräte ihren Stand/.test(await p.textContent("dialog[open]")) && (await ja.getAttribute("aria-disabled")) === "true");
   await ja.dispatchEvent("click");
   ok("Ohne Häkchen passiert nichts", (await api("GET", "/api/v1/info")).epoch === epoche);
   await bild(p, "04_restore_dialog");
@@ -80,9 +80,19 @@ try {
   await ja.click();
   await p.waitForFunction(() => /wiederhergestellt/i.test(document.body.textContent));
   ok("Wiederhergestellt: neue Epoche, Sicherheitskopie angelegt", (await api("GET", "/api/v1/info")).epoch !== epoche && (await api("GET", "/api/v1/backups")).sicherungen.some((s) => s.grund === "vor_restore"));
+  const hinweis = p.locator('.rueckspruch-hinweis[data-rueckspruch="ja"]');
+  await hinweis.waitFor();
   await synce(p);
   const serverZeilen = (await api("GET", "/api/v1/export")).rows.filter((r) => r.tbl === "koerperwerte").length;
-  ok("Nach Reset: Gerät hat seine Zeilen erneut gesendet", serverZeilen === 2, String(serverZeilen));
+  ok("Nach Rücksprung: Server und Gerät = Sicherung (neuer Wert kam nicht zurück)", serverZeilen === 1 && (await gewichte(p)) === "80", `${serverZeilen} / ${await gewichte(p)}`);
+  ok("Hinweis „Auf Sicherung zurückgesetzt“ mit „Vorherigen Stand speichern“", /Auf Sicherung zurückgesetzt/.test(await hinweis.textContent()) && (await hinweis.locator("button").count()) === 2);
+  await bild(p, "04b_rueckspruch_hinweis");
+  const [datei] = await Promise.all([p.waitForEvent("download"), hinweis.locator("button", { hasText: "Vorherigen Stand speichern" }).click()]);
+  const gesichert = JSON.parse(await (await import("node:fs/promises")).readFile(await datei.path(), "utf8"));
+  ok("Lokale Sicherung als Datei: Exportformat mit dem verworfenen Wert", gesichert.format === "fitness-export" && gesichert.zeilen.some((z) => z.data.gewicht_kg === 79) && /^fitness-vor-ruecksprung-/.test(datei.suggestedFilename()), datei.suggestedFilename());
+  await hinweis.locator("button", { hasText: "Verstanden" }).click();
+  await p.locator('.rueckspruch-hinweis[data-rueckspruch="nein"]').waitFor({ state: "attached" });
+  ok("„Verstanden“ blendet den Hinweis aus", await p.locator(".rueckspruch-hinweis").evaluate((e) => e.hidden));
 
   // ---------- Löschen: ungesendete Änderungen
   await p.route("**/api/v1/**", (r) => r.abort());
@@ -102,7 +112,7 @@ try {
   await sheetZu(p);
   await synce(p);
   const neu = await eigeneId(p);
-  ok("Nach Löschen: neue Geräte-ID, Daten kommen aus Home Assistant zurück", neu !== ich && (await gewichte(p)) === "78,79,80", `${await gewichte(p)}`);
+  ok("Nach Löschen: neue Geräte-ID, Daten kommen aus Home Assistant zurück", neu !== ich && (await gewichte(p)) === "78,80", `${await gewichte(p)}`);
   ok("Fremde Browser-Einträge (Home Assistant) bleiben, Merker weg", await p.evaluate(() => localStorage.getItem("hassTokens") === "bleibt" && localStorage.getItem("fit.loeschen") === null));
 
   // ---------- Löschen ohne Synchronisieren: Ungesendetes ist weg
@@ -118,7 +128,7 @@ try {
   ok("Offline gelöscht: App startet leer (Einrichtung)", (await gewichte(p)) === "");
   await p.unroute("**/api/v1/**");
   await synce(p);
-  ok("Beim nächsten Sync kommt der Serverstand, das Ungesendete nicht", (await gewichte(p)) === "78,79,80", await gewichte(p));
+  ok("Beim nächsten Sync kommt der Serverstand, das Ungesendete nicht", (await gewichte(p)) === "78,80", await gewichte(p));
   ok("Keine Seitenfehler", p.fehler.length === 0, p.fehler.join(" | "));
   await p.context().close();
 

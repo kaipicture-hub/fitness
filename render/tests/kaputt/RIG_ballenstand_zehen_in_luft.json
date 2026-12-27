@@ -1,0 +1,155 @@
+{
+  "id": "wadenheben",
+  "version": 2,
+  "views": [
+    {
+      "id": "seite",
+      "cam": "side",
+      "yaw": 12,
+      "titel": "Seite"
+    },
+    {
+      "id": "front",
+      "cam": "front",
+      "titel": "Front"
+    }
+  ],
+  "props": [
+    {
+      "type": "floor",
+      "cx": 0,
+      "w": 200,
+      "d": 120
+    }
+  ],
+  "keyframes": [
+    {
+      "name": "unten",
+      "pose": {
+        "shoulder_l": 4,
+        "shoulder_plane_l": 70,
+        "elbow_l": 8,
+        "root": [
+          0,
+          94.1,
+          0
+        ],
+        "trunk": 1,
+        "ankle_l": 0,
+        "knee_l": 1,
+        "hip_l": 0,
+        "hip_abd_l": -2,
+        "toe_l": 0
+      },
+      "fix": [
+        {
+          "point": "heel_l",
+          "at": [
+            -5,
+            0,
+            null
+          ]
+        },
+        {
+          "point": "ball_l",
+          "on": "floor"
+        }
+      ],
+      "free": [
+        "root"
+      ],
+      "hold": 0.3
+    },
+    {
+      "name": "oben",
+      "pose": {
+        "ankle_l": -40.0,
+        "knee_l": 1,
+        "hip_l": 0,
+        "hip_abd_l": -2,
+        "toe_l": 70
+      },
+      "fix": [
+        {
+          "point": "ball_l",
+          "at": "keep"
+        }
+      ],
+      "free": [
+        "root"
+      ],
+      "hold": 0.5
+    }
+  ],
+  "end_keyframe": "oben",
+  "tempo": [
+    {
+      "dauer": 0.9,
+      "typ": "konzentrisch"
+    },
+    {
+      "dauer": 1.4,
+      "typ": "exzentrisch"
+    }
+  ],
+  "phasen": {
+    "unten": {
+      "titel": "Unten",
+      "sr": "x"
+    },
+    "oben": {
+      "titel": "Oben",
+      "sr": "x"
+    }
+  },
+  "cues": [
+    {
+      "phase": "oben",
+      "offset": 0,
+      "text": "Ganz hoch.",
+      "wdh": "erste"
+    }
+  ],
+  "fehler": [
+    {
+      "id": "nicht-ganz-hoch",
+      "titel": "t",
+      "text": "t",
+      "marker": {
+        "point": "heel_l",
+        "r": 7,
+        "views": [
+          "seite"
+        ],
+        "kf": [
+          "oben"
+        ]
+      },
+      "keyframes": {
+        "oben": {
+          "pose": {
+            "ankle_l": -14.0,
+            "knee_l": 1,
+            "hip_l": 0,
+            "hip_abd_l": -2,
+            "toe_l": 14.0
+          },
+          "fix": [
+            {
+              "point": "ball_l",
+              "at": "keep"
+            },
+            {
+              "point": "toe_l",
+              "on": "floor"
+            }
+          ],
+          "free": [
+            "root",
+            "toe"
+          ]
+        }
+      }
+    }
+  ]
+}

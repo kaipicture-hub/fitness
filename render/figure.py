@@ -338,6 +338,23 @@ for _view, _tab in (("side", SIDE_SHAPES), ("front", FRONT_SHAPES), ("back", BAC
         _tab[_seg]["muscles"] = list(_tab[_seg]["muscles"]) + _ms
 
 
+# Rig-Paket Zehengelenk (27.12.2026): Seiten-Fuss an der Ballenlinie geteilt (Fuss-lokale Koordinaten, Drehpunkt = Ballen
+# auf der Sohle (-8,2 | 12)).  Nur Laufzeit-Sprites (assets.json); fitfig.js zeichnet sie nur bei toe != 0 als Vereinigung
+# (erst beide Konturen, dann beide Flaechen) - bei toe = 0 bleibt das alte Sprite "foot" (pixelgleich).  Die Teile
+# ueberlappen keilfoermig um den Drehpunkt (Ferse bis 13,5 oben, Zehen ab 10,5 oben, beide an der Sohle bei 12), damit
+# beim Strecken der Zehen keine Luecke entsteht.  Front/Rueck: beide Teile nutzen das alte Front-/Rueck-Fuss-Sprite.
+def _fuss_teile():
+    o = SIDE_SHAPES["foot"]
+    mus = o["muscles"]
+    hinten = [(3.8, -2.5), (3.2, 3), (0.6, 9), (-2.1, 13.5, 1), (-5.15, 12.75), (-8.2, 12, 1), (-8.2, 10), (-8.3, 2),
+              (-8, -3.5), (-6.5, -5.8), (-3.5, -6), (0, -4.6)]
+    zehen = [(-0.3, 10.5, 1), (-3, 15), (-5.4, 19.2), (-7, 20), (-8, 18.5), (-8.2, 12, 1), (-4.25, 11.25)]
+    return {"foot_rear": {"outline": hinten, "muscles": mus}, "toes": {"outline": zehen, "muscles": mus}}
+
+
+FUSS_TEILE_SIDE = _fuss_teile()
+
+
 # Benannte Punkte: name -> (segment-basis, (x, y) lokal).  Suffix _l/_r wird angehaengt.
 SIDE_POINTS = {
     "shoulder": ("uarm", (0, 0)), "elbow": ("farm", (0, 0)), "wrist": ("hand", (0, 0)),

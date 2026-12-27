@@ -38,7 +38,8 @@ export { fasseZusammen, kopiere, mergeChange, mergeFeld, rowToChange } from "./s
 export type { Change, Row } from "./store/merge.ts";
 export { Store, Transaktion, ValidierungsFehler } from "./store/store.ts";
 export type { AbfrageOptionen, RemoteErgebnis, StoreEreignis, StoreOptionen } from "./store/store.ts";
-export type { CommitBatch, GespeicherterZustand, InboxEintrag, OplogEintrag, PersistenceAdapter } from "./adapter/persistence.ts";
+export type { CommitBatch, GespeicherterZustand, InboxEintrag, LokaleSicherung, OplogEintrag, PersistenceAdapter } from "./adapter/persistence.ts";
+export { LOKALE_SICHERUNG_NAME, LOKALE_SICHERUNGEN_MAX } from "./adapter/persistence.ts";
 export { createFakePersistence } from "./adapter/fake.ts";
 export type { FakePersistence } from "./adapter/fake.ts";
 export { createFakePlattform } from "./adapter/ports.ts";

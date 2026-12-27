@@ -32,6 +32,7 @@ const ZEITLIMIT_MS: Readonly<Record<string, number>> = {
   "netz.anfrage": 90_000,
   "persistenz.seite": 60_000,
   "persistenz.commit": 120_000,
+  "persistenz.sicherungLesen": 60_000,
   "foto.speichere": 60_000,
   "foto.lade": 30_000,
   "ha.loginToken": 60_000,

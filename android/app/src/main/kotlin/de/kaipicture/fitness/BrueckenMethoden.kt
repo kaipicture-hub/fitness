@@ -65,6 +65,8 @@ object BrueckenMethoden {
             speicher.cacheSchreiben(p.text("k", 200), p.text("wert", 8_000_000), p.textOpt("quelleHash", 200)); "null"
         }
         r.registriere("persistenz.cacheLeeren") { p -> speicher.cacheLeeren(p.textOpt("praefix", 200) ?: ""); "null" }
+        r.registriere("persistenz.sicherungen") { speicher.sicherungen() }
+        r.registriere("persistenz.sicherungLesen") { p -> speicher.sicherungLesen(p.text("name", 80)) }
 
         // ---- Gerät ---------------------------------------------------------------------------------------------------
         r.registriere("geraet.info") {

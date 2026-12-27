@@ -465,6 +465,47 @@ def g11_dgriff_achse_null(d):   # D-Griff mit Nullachse
     return d
 
 
+# ---------------- Rig-Paket Zehengelenk + pelvis_rot (27.12.2026) ----------------
+# Grundlage: FK-Probeposen render/tests/rig/*.json (erzeugt von out/review/rig_paket/probe/fixtures.py, keine abgenommenen
+# Posen); sie muessen selbst sauber sein (Gegenprobe unten).
+def rig(i):
+    return lambda: load_json(os.path.join(HERE, "rig", i + ".json"))
+
+
+def _oben(d):
+    return next(k for k in d["keyframes"] if k["name"] == "oben")
+
+
+def rig_waden_ohne_zehen(d):   # Fersenhub 9,8 cm mit starrem Fuss (toe 0, nicht frei): Zehen 4 cm im Boden
+    k = _oben(d)
+    k["pose"]["toe_l"] = 0
+    k["fix"] = [f for f in k["fix"] if f.get("point") != "toe_l"]
+    k["free"] = ["root"]
+    return d
+
+
+def rig_toe_ueber_anschlag(d):   # Zehen 88 Grad gestreckt vorgegeben (A3-Normalbereich 0..85)
+    k = _oben(d)
+    k["pose"]["toe_l"] = 88
+    k["fix"] = [f for f in k["fix"] if f.get("point") != "toe_l"]
+    k["free"] = ["root"]
+    return d
+
+
+def rig_ballenstand_zehen_in_luft(d):   # Ballenstand, Zehen 70 statt flach: Zehen stehen in der Luft (Norm Zehen flach am Boden)
+    k = _oben(d)
+    k["pose"]["toe_l"] = 70
+    k["fix"] = [f for f in k["fix"] if f.get("point") != "toe_l"]
+    k["free"] = ["root"]
+    return d
+
+
+def rig_becken_kippt_ohne_ausgleich(d):   # pelvis_rot 15 ohne spine_rot-Ausgleich: Oberkoerper rollt mit, Schulter hebt ab
+    f = next(x for x in d["fehler"] if x["id"] == "becken-kippt")
+    f["keyframes"]["oben"]["pose"]["spine_rot"] = 0
+    return d
+
+
 FAELLE = [
     ("1_variante_ohne_wirkung", "kh-bankdruecken", k1, ["Normwert verfehlt: T-Form"]),
     ("2_rest_im_gelenk", "latzug-breit", k2, ["am Anschlag", "Fixpunkt-Rest"]),
@@ -555,7 +596,12 @@ FAELLE = [
     ("G11_kettlebell_am_ellbogen", "kh-rudern-vorgebeugt", g11_kb_am_ellbogen, ["kettlebell haengt an 'elbow_l'"]),
     ("G11_kettlebell_achse_senkrecht", "kh-rudern-vorgebeugt", g11_kb_achse_senkrecht, ["kettlebell axis [0, 1, 0] ungueltig"]),
     ("G11_dgriff_achse_null", "kabel-rudern-breit", g11_dgriff_achse_null, ["cable handle_axis [0, 0, 0] ungueltig"]),
+    ("RIG_wadenheben_ohne_zehen", rig("wadenheben"), rig_waden_ohne_zehen, ["im Boden"]),
+    ("RIG_toe_ueber_anschlag", rig("wadenheben"), rig_toe_ueber_anschlag, ["toe_l = 88 ausserhalb des physiologischen"]),
+    ("RIG_ballenstand_zehen_in_luft", rig("wadenheben"), rig_ballenstand_zehen_in_luft, ["Zehen flach am Boden"]),
+    ("RIG_becken_kippt_ohne_ausgleich", rig("hip-thrust-einbeinig"), rig_becken_kippt_ohne_ausgleich, ["Schultern bleiben flach auf der Bank"]),
 ]
+RIG_PROBEN = ["wadenheben", "hip-thrust-einbeinig"]
 
 ok_all = True
 os.makedirs(os.path.join(HERE, "kaputt"), exist_ok=True)
@@ -580,6 +626,13 @@ for name, base, fn, expect in FAELLE:
 for i in ALLE:
     errs, warns, _ = P.check(pose(i), P.ex_meta_for(i))
     print(f"{'SAUBER   ' if not errs else 'FEHLER   '} {i} (Original){'' if not warns else ' - Warnungen: ' + '; '.join(warns)[:140]}")
+    for e in errs[:3]:
+        print("      ", e[:160])
+    ok_all &= not errs
+# Gegenprobe Rig-Paket: die FK-Probeposen (Zehengelenk, pelvis_rot) sind fehlerfrei
+for i in RIG_PROBEN:
+    errs, warns, _ = P.check(rig(i)(), P.ex_meta_for(i))
+    print(f"{'SAUBER   ' if not errs else 'FEHLER   '} {i} (Rig-Probe){'' if not warns else ' - Warnungen: ' + '; '.join(warns)[:140]}")
     for e in errs[:3]:
         print("      ", e[:160])
     ok_all &= not errs

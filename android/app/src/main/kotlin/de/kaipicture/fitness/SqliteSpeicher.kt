@@ -29,10 +29,17 @@ class SqliteSpeicher private constructor(context: Context) : SQLiteOpenHelper(co
         db.execSQL("CREATE TABLE inbox (seq INTEGER PRIMARY KEY AUTOINCREMENT, payload TEXT NOT NULL)")
         db.execSQL("CREATE TABLE kv (k TEXT PRIMARY KEY, v TEXT NOT NULL)")
         db.execSQL("CREATE TABLE cache (k TEXT PRIMARY KEY, v TEXT NOT NULL, quelle_hash TEXT)")
+        erstelleSicherungen(db)
     }
 
     override fun onUpgrade(db: SQLiteDatabase, alt: Int, neu: Int) {
         // Schema-Änderungen der Hülle kommen als additive Migrationen hier hinein (user_schema-Migrationen laufen in TS).
+        if (alt < 2) erstelleSicherungen(db)
+    }
+
+    /** v2: lokale Sicherungen vor einem Rücksprung (Export-JSON, nur auf dem Gerät; `allowBackup=false`). */
+    private fun erstelleSicherungen(db: SQLiteDatabase) {
+        db.execSQL("CREATE TABLE IF NOT EXISTS sicherungen (name TEXT PRIMARY KEY, inhalt TEXT NOT NULL, erstellt INTEGER NOT NULL)")
     }
 
     override fun onDowngrade(db: SQLiteDatabase, alt: Int, neu: Int) {
@@ -101,17 +108,37 @@ class SqliteSpeicher private constructor(context: Context) : SQLiteOpenHelper(co
     }
 
     /** Liest einen TEXT-Wert in Stücken (substr zählt Zeichen), damit keine einzelne Cursor-Zeile das CursorWindow sprengt. */
-    private fun langerText(tabelle: String, spalte: String, seq: Long, laenge: Long): String {
+    private fun langerText(tabelle: String, spalte: String, seq: Long, laenge: Long): String =
+        langerText(tabelle, spalte, "seq", seq.toString(), laenge)
+
+    private fun langerText(tabelle: String, spalte: String, schluesselSpalte: String, schluessel: String, laenge: Long): String {
         val sb = StringBuilder(laenge.coerceAtMost(Int.MAX_VALUE.toLong()).toInt())
         var ab = 1L
         while (ab <= laenge) {
-            readableDatabase.rawQuery("SELECT substr($spalte, ?, $GROSS_ZEICHEN) FROM $tabelle WHERE seq = ?", arrayOf(ab.toString(), seq.toString())).use { c ->
+            readableDatabase.rawQuery("SELECT substr($spalte, ?, $GROSS_ZEICHEN) FROM $tabelle WHERE $schluesselSpalte = ?", arrayOf(ab.toString(), schluessel)).use { c ->
                 if (!c.moveToFirst() || c.isNull(0)) throw IllegalStateException("Eintrag verschwunden")
                 sb.append(c.getString(0))
             }
             ab += GROSS_ZEICHEN
         }
         return sb.toString()
+    }
+
+    /** Lokale Sicherungen, neueste zuerst: JSON-Liste `[{name, groesse}]`. */
+    fun sicherungen(): String {
+        val l = ArrayList<Any?>()
+        readableDatabase.rawQuery("SELECT name, length(inhalt) FROM sicherungen ORDER BY name DESC", null).use { c ->
+            while (c.moveToNext()) l.add(linkedMapOf("name" to c.getString(0), "groesse" to c.getLong(1)))
+        }
+        return Json.write(l)
+    }
+
+    /** Inhalt einer Sicherung (stückweise gelesen, kann mehrere MB groß sein) als `{inhalt}` oder `null`. */
+    fun sicherungLesen(name: String): String {
+        val laenge = readableDatabase.rawQuery("SELECT length(inhalt) FROM sicherungen WHERE name = ?", arrayOf(name)).use { c ->
+            if (c.moveToFirst()) c.getLong(0) else null
+        } ?: return "null"
+        return Json.write(linkedMapOf("inhalt" to langerText("sicherungen", "inhalt", "name", name, laenge)))
     }
 
     fun kvAlle(): String {
@@ -129,6 +156,11 @@ class SqliteSpeicher private constructor(context: Context) : SQLiteOpenHelper(co
         val oplogBis = p.zahlOpt("oplogBis", 0)
         val inboxBis = p.zahlOpt("inboxBis", 0)
         val kv = p.objektOpt("kv")
+        // Rücksprung (CommitBatch.leeren): Sicherung ablegen, dann rows/oplog/inbox leeren – alles in dieser Transaktion
+        val leeren = p.objektOpt("leeren")
+        val sicherung = leeren?.let { Params(it).objektOpt("sicherung") }?.let { Params(it) }?.let {
+            it.text("name", 80, SICHERUNG_NAME) to it.text("inhalt", Int.MAX_VALUE)
+        }
         // Alles zuerst prüfen/aufbereiten, dann schreiben (ungültige Eingabe darf keine halbe Transaktion hinterlassen).
         val zeilen = rows.map { Zeile.aus(it) }
         val ops = oplogNeu.map { Op.aus(it) }
@@ -140,6 +172,15 @@ class SqliteSpeicher private constructor(context: Context) : SQLiteOpenHelper(co
         val db = writableDatabase
         db.beginTransaction()
         try {
+            if (leeren != null) {
+                if (sicherung != null) {
+                    db.execSQL("INSERT OR REPLACE INTO sicherungen (name, inhalt, erstellt) VALUES (?,?,?)", arrayOf<Any>(sicherung.first, sicherung.second, System.currentTimeMillis()))
+                    db.execSQL("DELETE FROM sicherungen WHERE name NOT IN (SELECT name FROM sicherungen ORDER BY name DESC LIMIT $SICHERUNGEN_MAX)")
+                }
+                db.execSQL("DELETE FROM rows")
+                db.execSQL("DELETE FROM oplog")
+                db.execSQL("DELETE FROM inbox")
+            }
             if (zeilen.isNotEmpty()) {
                 val st = db.compileStatement("INSERT OR REPLACE INTO rows (tbl, id, data, hlc, v, seq) VALUES (?,?,?,?,?,?)")
                 try {
@@ -242,7 +283,10 @@ class SqliteSpeicher private constructor(context: Context) : SQLiteOpenHelper(co
 
     companion object {
         const val DB_NAME = "fitness.db"
-        const val DB_VERSION = 1
+        const val DB_VERSION = 2
+        /** Wie LOKALE_SICHERUNGEN_MAX / LOKALE_SICHERUNG_NAME in web/core/src/adapter/persistence.ts. */
+        private const val SICHERUNGEN_MAX = 3
+        private val SICHERUNG_NAME = Regex("^[A-Za-z0-9_.-]{1,80}$")
         /** Ab dieser Länge (Zeichen) wird ein Inbox-Payload stückweise gelesen (≤ ~1 MB UTF-8 je Stück, CursorWindow ~2 MB). */
         private const val GROSS_ZEICHEN = 250_000
         /** Obergrenze einer Seite über die Brücke (Zeichen); danach geht es mit `weiter` in der nächsten Seite weiter. */

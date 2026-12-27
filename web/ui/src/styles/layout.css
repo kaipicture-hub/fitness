@@ -71,5 +71,5 @@ main.inhalt:focus { outline: none; }
 }
 
 /* Speicher-Hinweis (dauerhaft, solange nicht gespeichert wird) */
-.speicher-hinweis { padding: var(--space-8) var(--screen-margin); background: var(--color-bg); }
-.speicher-hinweis[hidden] { display: none; }
+.speicher-hinweis, .rueckspruch-hinweis { padding: var(--space-8) var(--screen-margin); background: var(--color-bg); }
+.speicher-hinweis[hidden], .rueckspruch-hinweis[hidden] { display: none; }

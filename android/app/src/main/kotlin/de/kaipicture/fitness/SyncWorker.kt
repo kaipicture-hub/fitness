@@ -44,6 +44,11 @@ class SyncWorker(context: Context, params: WorkerParameters) : Worker(context, p
                 Result.failure()
             }
             is SyncErgebnis.NichtBereit -> Result.success()
+            is SyncErgebnis.Verwerfen -> {
+                // Offene App verwirft sofort (TS-Sync), sonst beim nächsten Start; kein Wiederholen bis dahin
+                Ereignisse.melde("sync.hintergrund", """{"ok":false,"art":"rueckspruch"}""")
+                Result.success()
+            }
         }
     }
 

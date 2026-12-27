@@ -72,7 +72,9 @@ class Sicherungen:
         with self._lock:
             return self.erstelle("auto") if self.faellig() else None
 
-    def stelle_wieder_her(self, name):
+    def stelle_wieder_her(self, name, rueckspruch=True):
+        """Spielt die Sicherung `name` ein. `rueckspruch=True`: echter Rücksprung (alle Geräte verwerfen ihren Stand und laden
+        die Sicherung), sonst nur neue Epoche (Geräte senden ihre Zeilen erneut, Neueres kommt zurück)."""
         if not isinstance(name, str) or not NAME_RE.fullmatch(name):
             raise Abgelehnt(400, "name", "Sicherungsname ungültig")
         pfad = os.path.join(self.verz, name)
@@ -80,7 +82,7 @@ class Sicherungen:
             raise Abgelehnt(404, "nicht_gefunden", "Sicherung nicht gefunden")
         with self._lock:
             self.erstelle("vor_restore")  # Rückweg bleibt offen
-            self.speicher.stelle_wieder_her(pfad)
+            self.speicher.stelle_wieder_her(pfad, rueckspruch=rueckspruch, sicherung_s=_zeit_aus_name(name))
         return self.speicher.epoch
 
     def starte_thread(self, intervall_s=3600):

@@ -462,7 +462,7 @@
         }
       },
       "propertyNames": {
-        "pattern": "^(root|trunk|roll|yaw|spine|spine_lat|spine_rot|neck|neck_rot|(scap_elev|scap_pro|shoulder|shoulder_plane|shoulder_rot|elbow|wrist|hip|hip_abd|hip_rot|knee|ankle)_[lr])$"
+        "pattern": "^(root|trunk|roll|yaw|spine|spine_lat|spine_rot|neck|neck_rot|pelvis_rot|(scap_elev|scap_pro|shoulder|shoulder_plane|shoulder_rot|elbow|wrist|hip|hip_abd|hip_rot|knee|ankle|toe)_[lr])$"
       },
       "additionalProperties": {
         "type": "number"

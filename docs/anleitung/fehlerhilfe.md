@@ -21,7 +21,8 @@ Das Add-on hat einzelne Änderungen nicht angenommen. Sie bleiben auf dem Gerät
 1. Lies die Liste unter dem Hinweis.
 2. „Der Wert ist ungültig“: Ändere den Wert und speichere erneut.
 3. „Die Gerätezeit weicht zu stark ab“: Stelle am Gerät die automatische Uhrzeit ein.
-4. „Meldung ausblenden“ entfernt nur den Hinweis. Die abgelehnte Änderung wird dadurch nicht gesendet.
+4. „Daten wurden auf eine Sicherung zurückgesetzt …“: Die App ist zu alt für einen Rücksprung. Aktualisiere sie (siehe „Backup wiederherstellen“).
+5. „Meldung ausblenden“ entfernt nur den Hinweis. Die abgelehnte Änderung wird dadurch nicht gesendet.
 
 ## „Fitness ist schon in einem anderen Tab offen“
 
@@ -81,9 +82,17 @@ Ist das Add-on neuer als die App, zeigt die App unter Einstellungen → „Verbi
 2. Starte das Add-on.
 3. Öffne die App auf jedem Gerät und tippe auf „Jetzt synchronisieren“.
 
-Das Add-on erkennt die Wiederherstellung. Alle Geräte gleichen dann einmal vollständig ab. Was nach dem Backup auf einem Gerät noch vorhanden ist, kommt dadurch zurück. Das gilt auch für Daten, die du loswerden wolltest.
+Das Add-on erkennt die Wiederherstellung. Alle Geräte gleichen dann einmal vollständig ab. Was nach dem Backup auf einem Gerät noch vorhanden ist, kommt dadurch zurück. Das gilt auch für Daten, die du loswerden wolltest. Für einen echten Rücksprung nimm die internen Sicherungen.
 
-**Interne tägliche Sicherungen:** Eine Bedienung in der App gibt es **noch nicht**. Sie sind nur über die technische Schnittstelle des Add-ons erreichbar.
+**Interne Sicherungen (echter Rücksprung):** Im HA-Panel unter Einstellungen → „Verbindung und Gerät“ → „Sicherungen“ → „Wiederherstellen“ (nur Besitzer, Häkchen nötig).
+
+1. Das Add-on legt vorher eine Sicherung „vor einer Wiederherstellung“ an. Damit kannst du den Schritt rückgängig machen.
+2. Danach gilt auf allen Geräten der Stand der Sicherung. Was seit der Sicherung dazukam, geändert oder gelöscht wurde, ist weg, auch noch nicht Gesendetes.
+3. Jedes Gerät legt vor dem Verwerfen automatisch eine lokale Sicherung seines Stands an. Das passiert beim nächsten Abgleich, auf dem Handy spätestens beim nächsten Öffnen der App.
+4. Danach erscheint der Hinweis „Auf Sicherung zurückgesetzt“. „Vorherigen Stand speichern“ lädt die lokale Sicherung als Datei. „Verstanden“ blendet den Hinweis aus. Die lokale Sicherung bleibt (die letzten 3).
+5. Eine solche Datei unter „Datei importieren“ einlesen holt **alles** von damals zurück, nicht nur einzelne Einträge.
+
+Ältere App-Versionen kennen den Rücksprung nicht. Sie behalten ihren Stand und zeigen ihre Änderungen als „Nicht synchronisiert“. Aktualisiere die App. Danach verwirft sie ihren Stand wie oben.
 
 **Export-Datei:** Einstellungen → „Daten sichern“ → „Datei importieren“.
 

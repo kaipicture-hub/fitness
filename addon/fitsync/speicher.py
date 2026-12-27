@@ -28,6 +28,14 @@ PLATTFORMEN = ("android", "web")
 # ausgenommen). Fehlt sie, passt die Epoche nicht oder ist ihr seq größer als der der DB, wurde die DB ersetzt (Backup-
 # Wiederherstellung, Kopie) → neue Epoche, alle Clients bekommen `reset` und senden ihre Zeilen erneut.
 MARKE_ENDUNG = ".marke"
+# Bewusster Rücksprung (Wiederherstellen im Panel): Meta `rueckspruch` = {"epoch", "am_ms", "sicherung_s"}. Solange `epoch` der
+# aktuellen Epoche entspricht, nimmt der Server von einem Gerät erst dann wieder Änderungen an, wenn es seinen alten Stand
+# verworfen hat (Anfrage mit epoch=null und cursor=0 → Eintrag in `rueckspruch_ok`). Vorher: alle Änderungen abgelehnt
+# (Code `rueckspruch`), Antwort mit `verwerfen: true`. Ältere Clients kennen `verwerfen` nicht; sie behalten ihre Daten lokal und
+# sehen die Ablehnungen als „Nicht synchronisiert“ (kein stiller Verlust, kein Zurückholen auf den Server).
+# Unterschied zur ersetzten DB (HA-Backup, fehlende Marke): dort neue Epoche OHNE Rücksprung → Geräte füllen den Server auf.
+CODE_RUECKSPRUCH = "rueckspruch"
+TEXT_RUECKSPRUCH = "Daten wurden auf eine Sicherung zurückgesetzt; dieses Gerät muss seinen alten Stand verwerfen (App aktualisieren)"
 
 
 def jetzt_ms():
@@ -144,6 +152,7 @@ class Zeilenspeicher:
                 CREATE TABLE IF NOT EXISTS geraeteschluessel (
                   id TEXT PRIMARY KEY, name TEXT NOT NULL, hash TEXT NOT NULL, geraet_id TEXT,
                   erstellt INTEGER NOT NULL, zuletzt INTEGER, widerrufen INTEGER);
+                CREATE TABLE IF NOT EXISTS rueckspruch_ok (geraet_id TEXT PRIMARY KEY, epoch TEXT NOT NULL);
                 """
             )
             if self._meta("epoch") is None:
@@ -215,10 +224,12 @@ class Zeilenspeicher:
         os.replace(tmp, ziel)
         return ziel
 
-    def stelle_wieder_her(self, quelle):
-        """Ersetzt den gesamten Inhalt durch die Sicherung `quelle` und wählt IMMER eine neue Epoche (abnahme_WP7 F1):
-        Clients bekommen `reset` und senden ihre Zeilen erneut. Die Sicherung wird vorher geprüft; bei Fehler bleibt alles
-        unverändert (Backup-API arbeitet transaktional im Ziel)."""
+    def stelle_wieder_her(self, quelle, rueckspruch=True, sicherung_s=None):
+        """Ersetzt den gesamten Inhalt durch die Sicherung `quelle` und wählt IMMER eine neue Epoche (abnahme_WP7 F1).
+        `rueckspruch=True` (Wiederherstellen im Panel): echter Rücksprung – Geräte müssen ihren Stand verwerfen und laden die
+        Sicherung (siehe CODE_RUECKSPRUCH). `rueckspruch=False`: Clients bekommen nur `reset` und senden ihre Zeilen erneut
+        (Neueres kommt zurück). Die Sicherung wird vorher geprüft; bei Fehler bleibt alles unverändert (Backup-API arbeitet
+        transaktional im Ziel)."""
         q = sqlite3.connect("file:%s?mode=ro" % urllib.parse.quote(quelle), uri=True)
         try:
             if q.execute("PRAGMA integrity_check").fetchone()[0] != "ok":
@@ -242,6 +253,7 @@ class Zeilenspeicher:
                     CREATE TABLE IF NOT EXISTS geraeteschluessel (
                       id TEXT PRIMARY KEY, name TEXT NOT NULL, hash TEXT NOT NULL, geraet_id TEXT,
                       erstellt INTEGER NOT NULL, zuletzt INTEGER, widerrufen INTEGER);
+                    CREATE TABLE IF NOT EXISTS rueckspruch_ok (geraet_id TEXT PRIMARY KEY, epoch TEXT NOT NULL);
                     """
                 )
                 self._db.execute("BEGIN IMMEDIATE")
@@ -256,9 +268,31 @@ class Zeilenspeicher:
                 hoechste = self._db.execute("SELECT MAX(seq) FROM rows").fetchone()[0] or 0
                 self._setze_meta("seq", str(max(hoechste, int(self._meta("seq") or 0))))
                 self._setze_meta("epoch", secrets.token_hex(8))
+                if rueckspruch:
+                    self._beginne_rueckspruch(sicherung_s)
+                else:
+                    self._db.execute("DELETE FROM meta WHERE k='rueckspruch'")
                 self._marke_aktualisieren(erzwingen=True)
         finally:
             q.close()
+
+    def _beginne_rueckspruch(self, sicherung_s=None):
+        """Markiert die aktuelle Epoche als Rücksprung-Epoche: kein Gerät gilt als „verworfen“ (unter Sperre aufrufen)."""
+        self._db.execute("DELETE FROM rueckspruch_ok")
+        self._setze_meta("rueckspruch", json.dumps({"epoch": self.epoch, "am_ms": self.jetzt(),
+                                                    "sicherung_s": sicherung_s if isinstance(sicherung_s, int) else None}))
+
+    def rueckspruch(self):
+        """Aktiver Rücksprung ({epoch, am_ms, sicherung_s}) oder None (keiner oder durch neue Epoche abgelöst)."""
+        with self._lock:
+            return self._rueckspruch_aktiv()
+
+    def _rueckspruch_aktiv(self):
+        try:
+            r = json.loads(self._meta("rueckspruch") or "null")
+        except ValueError:
+            return None
+        return r if isinstance(r, dict) and r.get("epoch") == self.epoch else None
 
     @property
     def epoch(self):
@@ -401,7 +435,7 @@ class Zeilenspeicher:
                 raise
 
     # ---- Sync ----------------------------------------------------------------------------------------------------
-    def synchronisiere(self, user_schema, cursor, limit, changes, epoch=None):
+    def synchronisiere(self, user_schema, cursor, limit, changes, epoch=None, geraet_id=None):
         """Push + Pull in einer Transaktion (sync.md §2). Gibt das Antwortobjekt (ohne server_time_ms) zurück."""
         with self._lock:
             jetzt = self.jetzt()
@@ -409,6 +443,16 @@ class Zeilenspeicher:
             angewendet = 0
             self._db.execute("BEGIN IMMEDIATE")
             try:
+                rs = self._rueckspruch_aktiv()
+                verwerfen = False
+                if rs is not None:
+                    ok = geraet_id is not None and self._db.execute(
+                        "SELECT 1 FROM rueckspruch_ok WHERE geraet_id=? AND epoch=?", (geraet_id, rs["epoch"])).fetchone() is not None
+                    if not ok and geraet_id is not None and epoch is None and cursor == 0:
+                        # Neues Gerät oder Gerät, das seinen alten Stand schon verworfen hat: ab jetzt normal
+                        self._db.execute("INSERT OR REPLACE INTO rueckspruch_ok(geraet_id, epoch) VALUES(?,?)", (geraet_id, rs["epoch"]))
+                        ok = True
+                    verwerfen = not ok
                 for i, c in enumerate(changes):
                     ok, bad, gesamt = pruefe_form(c, self.tabellen, jetzt)
                     kopf = {"i": i}
@@ -418,6 +462,10 @@ class Zeilenspeicher:
                         kopf["id"] = d if isinstance(d, str) and len(d) <= MAX_ID_LAENGE else None
                     else:
                         kopf["tbl"] = kopf["id"] = None
+                    if verwerfen:
+                        # Stand von vor dem Rücksprung: nie anwenden (sonst käme Gelöschtes/Geändertes zurück)
+                        rejected.append({**kopf, "feld": None, "code": CODE_RUECKSPRUCH, "grund": TEXT_RUECKSPRUCH})
+                        continue
                     if gesamt:
                         rejected.append({**kopf, "feld": None, "code": gesamt[0], "grund": gesamt[1]})
                         continue
@@ -429,9 +477,12 @@ class Zeilenspeicher:
                 # Cursor ohne Epoche ist nicht prüfbar (z. B. Hintergrund-Worker ohne sync_state) → sicherheitshalber ab 0
                 if (epoch is None and cursor > 0) or (epoch is not None and epoch != self.epoch) or cursor > self.seq:
                     reset, cursor = True, 0
-                zeilen = self._db.execute(
-                    "SELECT tbl,id,data,hlc,v,seq FROM rows WHERE seq > ? ORDER BY seq LIMIT ?", (cursor, limit + 1)
-                ).fetchall()
+                if verwerfen and reset:
+                    zeilen = []  # Gerät verwirft ohnehin; ältere Clients holen nach dem Reset normal ab 0
+                else:
+                    zeilen = self._db.execute(
+                        "SELECT tbl,id,data,hlc,v,seq FROM rows WHERE seq > ? ORDER BY seq LIMIT ?", (cursor, limit + 1)
+                    ).fetchall()
                 self._db.execute("COMMIT")
                 self._marke_aktualisieren()
             except BaseException:
@@ -443,11 +494,14 @@ class Zeilenspeicher:
             for tbl, id_, data, hlc, v, seq in zeilen:
                 d, h = json.loads(data), json.loads(hlc)
                 ausgabe.append({"tbl": tbl, "id": id_, "f": {k: [d.get(k), h[k]] for k in h}, "v": v, "seq": seq})
-            neuer_cursor = zeilen[-1][5] if has_more else self.seq
+            neuer_cursor = zeilen[-1][5] if has_more else (0 if verwerfen and reset else self.seq)
             antwort = {"applied": angewendet, "rejected": rejected, "cursor": neuer_cursor, "has_more": has_more,
                        "changes": ausgabe, "epoch": self.epoch}
             if reset:
                 antwort["reset"] = True
+            if verwerfen:
+                antwort["verwerfen"] = True
+                antwort["rueckspruch"] = {"am_ms": rs.get("am_ms"), "sicherung_s": rs.get("sicherung_s")}
             return antwort
 
     # ---- Export / Import -----------------------------------------------------------------------------------------

@@ -1,7 +1,7 @@
 // Core-Port `PersistenceAdapter` auf IndexedDB (Browser/Add-on; Android nutzt SQLite). Jeder `commit` ist genau eine Transaktion
 // und schreibt nur die übergebenen Zeilen/Oplog-Einträge. Beim Öffnen wird die frühere localStorage-Ablage übernommen.
 import type { CommitBatch, GespeicherterZustand, InboxEintrag, OplogEintrag, PersistenceAdapter, Row } from "@fitness/core";
-import { mergeChange, rowToChange } from "@fitness/core";
+import { LOKALE_SICHERUNGEN_MAX, mergeChange, rowToChange } from "@fitness/core";
 
 export const IDB_NAME = "fitness";
 /** localStorage-Schlüssel der früheren Ablage (ui/lib/speicher.ts) und Merker „IndexedDB ist in Gebrauch“. */
@@ -11,6 +11,8 @@ export const LS_CACHE = "fit.cache.v1.";
 export const LS_MERKER = "fit.idb";
 
 const DATEN = ["rows", "oplog", "inbox", "kv"] as const;
+/** Version 2: Ablage `sicherungen` (lokale Sicherung vor einem Rücksprung, Schlüssel = Name, Wert = {inhalt, erstellt}). */
+const IDB_VERSION = 2;
 type Kv = Record<string, string>;
 
 const anfrage = <T>(r: IDBRequest<T>): Promise<T> =>
@@ -20,16 +22,19 @@ const fertig = (tx: IDBTransaction): Promise<void> =>
 
 function oeffneDb(name: string, zeitMs: number): Promise<IDBDatabase> {
   return new Promise((res, rej) => {
-    const r = indexedDB.open(name, 1);
+    const r = indexedDB.open(name, IDB_VERSION);
     let aufgegeben = false;
     const uhr = setTimeout(() => { aufgegeben = true; rej(new Error("IndexedDB: Zeitüberschreitung beim Öffnen")); }, zeitMs);
-    r.onupgradeneeded = () => {
+    r.onupgradeneeded = (ev) => {
       const db = r.result;
-      db.createObjectStore("rows", { keyPath: ["tbl", "id"] });
-      db.createObjectStore("oplog", { keyPath: "seq" });
-      db.createObjectStore("inbox", { keyPath: "seq" });
-      db.createObjectStore("kv");
-      db.createObjectStore("cache");
+      if (ev.oldVersion < 1) {
+        db.createObjectStore("rows", { keyPath: ["tbl", "id"] });
+        db.createObjectStore("oplog", { keyPath: "seq" });
+        db.createObjectStore("inbox", { keyPath: "seq" });
+        db.createObjectStore("kv");
+        db.createObjectStore("cache");
+      }
+      if (ev.oldVersion < 2) db.createObjectStore("sicherungen");
     };
     r.onsuccess = () => { clearTimeout(uhr); if (aufgegeben) r.result.close(); else res(r.result); };
     r.onerror = () => { clearTimeout(uhr); rej(r.error ?? new Error("IndexedDB nicht verfügbar")); };
@@ -208,6 +213,19 @@ export async function oeffneWebPersistenz(name = IDB_NAME, zeitMs = 15000): Prom
     }
     await ende;
   }
+  /** Nur die neuesten LOKALE_SICHERUNGEN_MAX behalten (eigene Transaktion nach dem Ablegen; Fehler egal, nächstes Mal wieder). */
+  async function raeumeSicherungen(): Promise<void> {
+    try {
+      const tx = (await hole()).transaction("sicherungen", "readwrite");
+      const ende = fertig(tx);
+      const ablage = tx.objectStore("sicherungen");
+      const namen = ((await anfrage(ablage.getAllKeys())) as string[]).map(String).sort().reverse();
+      for (const n of namen.slice(LOKALE_SICHERUNGEN_MAX)) ablage.delete(n);
+      await ende;
+    } catch {
+      /* zu viele Sicherungen sind kein Datenverlust */
+    }
+  }
   const cacheBereich = (praefix: string): IDBKeyRange => IDBKeyRange.bound(praefix, `${praefix}\uffff`);
 
   return {
@@ -217,11 +235,20 @@ export async function oeffneWebPersistenz(name = IDB_NAME, zeitMs = 15000): Prom
     },
     commit(b: CommitBatch) {
       const stores = ["rows", "oplog"];
-      if (b.inboxBis !== undefined) stores.push("inbox");
+      if (b.inboxBis !== undefined || b.leeren) stores.push("inbox");
       const kv = Object.entries(b.kv ?? {});
       if (kv.length) stores.push("kv");
+      if (b.leeren?.sicherung) stores.push("sicherungen");
       // strict: „gespeichert“ erst, wenn der Browser die Daten auf den Datenträger übergeben hat
       return schreibe(stores, (tx) => {
+        if (b.leeren) {
+          // Rücksprung: Sicherung ablegen und alles verwerfen – in derselben Transaktion (scheitert eins, bleibt alles)
+          const s = b.leeren.sicherung;
+          if (s) tx.objectStore("sicherungen").put({ inhalt: s.inhalt, erstellt: Date.now() }, s.name);
+          tx.objectStore("rows").clear();
+          tx.objectStore("oplog").clear();
+          tx.objectStore("inbox").clear();
+        }
         const rows = tx.objectStore("rows");
         for (const r of b.rows) rows.put(r);
         const oplog = tx.objectStore("oplog");
@@ -229,7 +256,7 @@ export async function oeffneWebPersistenz(name = IDB_NAME, zeitMs = 15000): Prom
         if (b.oplogBis !== undefined) oplog.delete(IDBKeyRange.upperBound(b.oplogBis));
         if (b.inboxBis !== undefined) tx.objectStore("inbox").delete(IDBKeyRange.upperBound(b.inboxBis));
         for (const [k, w] of kv) tx.objectStore("kv").put(w, k);
-      }, "strict");
+      }, "strict").then(() => (b.leeren?.sicherung ? raeumeSicherungen() : undefined));
     },
     async cacheLesen(k) {
       try {
@@ -241,6 +268,16 @@ export async function oeffneWebPersistenz(name = IDB_NAME, zeitMs = 15000): Prom
     },
     async cacheSchreiben(k, wert, quelleHash) {
       await schreibe(["cache"], (tx) => { tx.objectStore("cache").put({ wert, quelleHash }, k); }, "relaxed").catch(() => undefined);
+    },
+    async lokaleSicherungen() {
+      const tx = (await hole()).transaction("sicherungen", "readonly");
+      const ablage = tx.objectStore("sicherungen");
+      const [namen, werte] = await Promise.all([anfrage(ablage.getAllKeys()), anfrage(ablage.getAll() as IDBRequest<{ inhalt: string }[]>)]);
+      return namen.map((n, i) => ({ name: String(n), groesse: werte[i]?.inhalt.length ?? 0 })).sort((a, b) => (a.name < b.name ? 1 : -1));
+    },
+    async lokaleSicherungLesen(name) {
+      const tx = (await hole()).transaction("sicherungen", "readonly");
+      return (await anfrage(tx.objectStore("sicherungen").get(name) as IDBRequest<{ inhalt: string } | undefined>))?.inhalt;
     },
     async cacheLeeren(praefix = "") {
       await schreibe(["cache"], (tx) => {

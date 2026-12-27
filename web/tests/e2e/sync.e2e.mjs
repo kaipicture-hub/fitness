@@ -217,7 +217,7 @@ test("Server stirbt mitten im Sync (SIGKILL), App wird neu gestartet, Server kom
   await C.zu();
 });
 
-test("Backup-Restore auf dem Server: neue Epoche, Geräte senden alles erneut, nichts geht verloren", T, async () => {
+test("Backup-Restore „auffüllen“ (Server verloren): neue Epoche, Geräte senden alles erneut, nichts geht verloren", T, async () => {
   await abgleich();
   const sicherung = await server.api("POST", "/api/v1/backups", {});
   assert.equal(sicherung.status, 201);
@@ -226,7 +226,7 @@ test("Backup-Restore auf dem Server: neue Epoche, Geräte senden alles erneut, n
   await abgleich();
   const vorher = await server.stand();
   const epoche = (await server.api("GET", "/api/v1/info")).json.epoch;
-  const r = await server.api("POST", "/api/v1/backups/restore", { name: sicherung.json.name });
+  const r = await server.api("POST", "/api/v1/backups/restore", { name: sicherung.json.name, modus: "auffuellen" });
   assert.equal(r.status, 200);
   assert.notEqual(r.json.epoch, epoche);
   assert.ok((await server.stand()).length < vorher.length);
@@ -235,6 +235,69 @@ test("Backup-Restore auf dem Server: neue Epoche, Geräte senden alles erneut, n
   assert.equal((await A.zeile("saetze", x.saetze[2])).geloescht, true);
   assert.deepEqual(await A.abgelehnte(), [], "kein falsches „Nicht gespeichert“ nach Restore");
   assert.deepEqual(await B.abgelehnte(), []);
+});
+
+test("Rücksprung: Sicherung → Änderungen und Löschungen auf 2 Geräten → Wiederherstellen → beide Geräte = Sicherung, lokale Sicherung vorhanden", T, async () => {
+  await abgleich();
+  const x = await erfasse(A, 71);
+  await abgleich();
+  const sicherung = await server.api("POST", "/api/v1/backups", {});
+  assert.equal(sicherung.status, 201);
+  const gesichert = await server.stand();
+  // Nach der Sicherung: A ändert und legt neu an, B löscht (alles gesendet); A hat zusätzlich Ungesendetes
+  await A.tu((k) => window.E2E.store.aendere("koerperwerte", k, { gewicht_kg: 72.5 }), x.k);
+  const neu = await erfasse(A, 73);
+  await abgleich();
+  await B.tu((s) => window.E2E.store.loesche("saetze", s), x.saetze[0]);
+  await B.tu((b) => window.E2E.store.loesche("beschwerden", b), x.b);
+  assert.equal((await B.sync()).ok, true);
+  await A.offline(true);
+  await A.tu((w) => window.E2E.store.aendere("workouts", w, { status: "beendet" }), x.w);
+  await A.offline(false);
+  assert.notDeepEqual(await server.stand(), gesichert);
+
+  const r = await server.api("POST", "/api/v1/backups/restore", { name: sicherung.json.name });
+  assert.equal(r.status, 200);
+  assert.equal(r.json.modus, "rueckspruch");
+  for (const g of [A, B]) {
+    const e = await g.sync();
+    assert.equal(e.ok, true, `${g.id}: ${JSON.stringify(e.fehler)}`);
+    assert.equal(e.verworfen, true, `${g.id} hat verworfen`);
+  }
+  // Server, A und B = Sicherung (nichts kam zurück: weder Änderung, Neuanlage, Löschung noch Ungesendetes)
+  assert.deepEqual(await server.stand(), gesichert, "Server == Sicherung");
+  assert.deepEqual(await A.stand(), gesichert, "A == Sicherung");
+  assert.deepEqual(await B.stand(), gesichert, "B == Sicherung");
+  assert.equal((await A.zeile("koerperwerte", x.k)).gewicht_kg, 71);
+  assert.equal(await A.zeile("workouts", neu.w), null);
+  assert.equal((await B.zeile("saetze", x.saetze[0])).geloescht, undefined);
+  assert.deepEqual(await A.abgelehnte(), []);
+  assert.equal((await A.status()).ausstehend, 0);
+  // Lokale Sicherung (IndexedDB) mit dem jeweils vorherigen Stand, importierbares Exportformat; Hinweis bis „Verstanden“
+  const lokal = (g) => g.tu(async () => {
+    const s = window.E2E.store;
+    const l = await s.lokaleSicherungen();
+    const j = l.length ? JSON.parse(await s.lokaleSicherungLesen(l[0].name)) : null;
+    return { n: l.length, format: j?.format, zeilen: j ? Object.fromEntries(j.zeilen.map((z) => [`${z.tbl}/${z.id}`, z.data])) : {}, hinweis: window.E2E.client.getStatus().rueckspruch };
+  });
+  const la = await lokal(A);
+  assert.equal(la.n, 1);
+  assert.equal(la.format, "fitness-export");
+  assert.equal(la.zeilen[`koerperwerte/${x.k}`].gewicht_kg, 72.5);
+  assert.equal(la.zeilen[`workouts/${x.w}`].status, "beendet", "Ungesendetes ist in der Sicherung");
+  assert.ok(la.zeilen[`workouts/${neu.w}`]);
+  assert.equal(la.hinweis.sicherung !== null, true);
+  const lb = await lokal(B);
+  assert.equal(lb.n, 1);
+  assert.equal(lb.zeilen[`saetze/${x.saetze[0]}`].geloescht, true);
+  // Lokale Sicherung übersteht Neuladen; danach normal weiter
+  await A.lade();
+  assert.equal((await lokal(A)).n, 1);
+  await A.tu(() => window.E2E.client.quittiereRueckspruch());
+  assert.equal((await lokal(A)).hinweis, null);
+  await A.tu((k) => window.E2E.store.aendere("koerperwerte", k, { gewicht_kg: 70 }), x.k);
+  const stand = await abgleich();
+  assert.ok(stand.some((z) => z.id === x.k && z.data.gewicht_kg === 70));
 });
 
 test("Export → Import auf dem Gerät meldet keine abgelehnten Änderungen", T, async () => {

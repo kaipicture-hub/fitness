@@ -1,6 +1,6 @@
 /** Persistenter Zustand des Sync-Clients (Cursor, Epoche, Uhr-Offset, abgelehnte Änderungen) in `kv`. */
 import type { PersistenceAdapter } from "../adapter/persistence.ts";
-import type { Abgelehnte } from "./typen.ts";
+import type { Abgelehnte, RueckspruchInfo } from "./typen.ts";
 
 export interface SyncKv {
   lies(schluessel: string): Promise<string | undefined>;
@@ -14,6 +14,10 @@ export interface SyncZustand {
   registriert: boolean;
   /** Nach Server-Reset: alle Zeilen müssen erneut gesendet werden. */
   repushOffen: boolean;
+  /** Vom Hintergrund-Worker gesetzt: Server verlangt Verwerfen (Rücksprung); der Worker sendet bis dahin nichts. */
+  verwerfenOffen: boolean;
+  /** Hinweis nach erfolgtem Rücksprung (UI). */
+  rueckspruch: RueckspruchInfo | null;
   abgelehnt: Abgelehnte[];
 }
 
@@ -23,7 +27,7 @@ export const KV_CURSOR = "sync_cursor";
 export const MAX_ABGELEHNTE = 200;
 
 export function leererZustand(): SyncZustand {
-  return { cursor: 0, epoch: null, offsetMs: 0, registriert: false, repushOffen: false, abgelehnt: [] };
+  return { cursor: 0, epoch: null, offsetMs: 0, registriert: false, repushOffen: false, verwerfenOffen: false, rueckspruch: null, abgelehnt: [] };
 }
 
 export async function ladeZustand(kv: SyncKv): Promise<SyncZustand> {
@@ -36,6 +40,14 @@ export async function ladeZustand(kv: SyncKv): Promise<SyncZustand> {
       if (typeof j.offsetMs === "number" && Number.isFinite(j.offsetMs)) z.offsetMs = j.offsetMs;
       if (j.registriert === true) z.registriert = true;
       if (j.repushOffen === true) z.repushOffen = true;
+      if (j.verwerfenOffen === true) z.verwerfenOffen = true;
+      const r = j.rueckspruch;
+      if (r && typeof r === "object" && typeof r.am === "number") {
+        z.rueckspruch = {
+          am: r.am, sicherung: typeof r.sicherung === "string" ? r.sicherung : null, standS: typeof r.standS === "number" ? r.standS : null,
+          zeilen: typeof r.zeilen === "number" ? r.zeilen : 0, ungesendet: typeof r.ungesendet === "number" ? r.ungesendet : 0,
+        };
+      }
       if (Array.isArray(j.abgelehnt)) z.abgelehnt = j.abgelehnt.filter((a) => a && typeof a.tbl === "string" && typeof a.id === "string").slice(-MAX_ABGELEHNTE);
     } catch {
       // kaputter Zustand → Standard; Cursor 0 holt alles erneut (idempotent)
@@ -46,9 +58,21 @@ export async function ladeZustand(kv: SyncKv): Promise<SyncZustand> {
   return z;
 }
 
+/** Zustand als kv-Einträge (gleiches Format wie `speichereZustand`; für atomare Commits zusammen mit dem Verwerfen). */
+export function zustandAlsKv(z: SyncZustand): Record<string, string> {
+  return {
+    [KV_ZUSTAND]: JSON.stringify({
+      epoch: z.epoch, offsetMs: z.offsetMs, registriert: z.registriert, repushOffen: z.repushOffen, abgelehnt: z.abgelehnt,
+      ...(z.verwerfenOffen ? { verwerfenOffen: true } : {}), ...(z.rueckspruch ? { rueckspruch: z.rueckspruch } : {}),
+    }),
+    [KV_CURSOR]: String(z.cursor),
+  };
+}
+
 export async function speichereZustand(kv: SyncKv, z: SyncZustand): Promise<void> {
-  await kv.schreibe(KV_ZUSTAND, JSON.stringify({ epoch: z.epoch, offsetMs: z.offsetMs, registriert: z.registriert, repushOffen: z.repushOffen, abgelehnt: z.abgelehnt }));
-  await kv.schreibe(KV_CURSOR, String(z.cursor));
+  const e = zustandAlsKv(z);
+  await kv.schreibe(KV_ZUSTAND, e[KV_ZUSTAND]!);
+  await kv.schreibe(KV_CURSOR, e[KV_CURSOR]!);
 }
 
 /** Nur Arbeitsspeicher (Web-Oberfläche im Add-on, Tests). */

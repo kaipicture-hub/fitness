@@ -313,6 +313,27 @@ class SyncWorkerTest {
         assertEquals(1, s.abschluesse) // Epoche, repushOffen und Cursor in EINER Transaktion
     }
 
+    @Test fun rueckspruchUebernimmtNichtsUndSendetDanachNichtMehr() {
+        val s = speicher(); s.oplog.add(op(1)); s.kv["sync_cursor"] = "99"; s.kv["sync_state"] = """{"epoch":"ALT","registriert":true}"""
+        val ant = """{"applied":0,"rejected":[{"i":0,"code":"rueckspruch"}],"cursor":0,"has_more":false,"changes":[{"tbl":"x","id":"1","f":{},"seq":3}],"server_time_ms":1,"epoch":"NEU","reset":true,"verwerfen":true}"""
+        val t = FakeTransport(ArrayDeque(listOf(ok(ant))))
+        assertTrue(logik(s, t).lauf() is SyncErgebnis.Verwerfen)
+        // Nichts übernommen: Oplog, Cursor, Epoche unverändert, keine Inbox, kein repushOffen
+        assertEquals(1, s.oplog.size); assertEquals("99", s.kv["sync_cursor"]); assertTrue(s.inbox.isEmpty())
+        val z = Json.parseObjekt(s.kv["sync_state"]!!)
+        assertEquals("ALT", z["epoch"]); assertEquals(true, z["verwerfenOffen"]); assertNull(z["repushOffen"])
+        // Nächster Lauf: kein Netzverkehr, bis die TS-Seite verworfen hat
+        val t2 = FakeTransport(ArrayDeque())
+        assertTrue(logik(s, t2).lauf() is SyncErgebnis.Verwerfen)
+        assertTrue(t2.aufrufe.isEmpty())
+        // Nach dem Verwerfen (TS: epoch=null, cursor=0, Flag weg) läuft der Worker normal
+        s.oplog.clear(); s.kv["sync_cursor"] = "0"; s.kv["sync_state"] = """{"epoch":null,"registriert":true}"""
+        val t3 = FakeTransport(ArrayDeque(listOf(ok("""{"applied":0,"rejected":[],"cursor":3,"has_more":false,"changes":[],"server_time_ms":1,"epoch":"NEU"}"""))))
+        assertTrue(logik(s, t3).lauf() is SyncErgebnis.Erfolg)
+        val anfrage = Json.parseObjekt(t3.aufrufe.single().third!!)
+        assertNull(anfrage["epoch"]); assertEquals(0L, anfrage["cursor"])
+    }
+
     @Test fun abgelehnteBleibenImOplog() {
         val s = speicher(); s.oplog.add(op(1)); s.kv["sync_state"] = """{"registriert":true}"""
         val t = FakeTransport(ArrayDeque(listOf(ok("""{"applied":0,"rejected":[{"i":0,"code":"schema"}],"cursor":1,"has_more":false,"changes":[],"server_time_ms":1,"epoch":"E"}"""))))

@@ -63,5 +63,9 @@ export function verbindeHuelle(huelle: Huelle): void {
   huelle.beiEreignis("ha.login", (e) => {
     if (e.ok) void aktualisiereSync(huelle).catch(() => undefined);
   });
+  // Hintergrund-Worker meldet Rücksprung: gleich hier verwerfen und neu holen (sonst beim nächsten Start)
+  huelle.beiEreignis("sync.hintergrund", (e) => {
+    if (e.art === "rueckspruch") syncKlient()?.planeSync(0);
+  });
   void aktualisiereSync(huelle).catch(() => undefined);
 }

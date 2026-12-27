@@ -34,6 +34,28 @@ export interface SyncAntwort {
   epoch?: string;
   /** Server-DB ist eine andere/ältere als beim letzten Sync: Cursor ab 0, Client schickt alle Zeilen erneut. */
   reset?: boolean;
+  /**
+   * Bewusster Rücksprung auf eine Sicherung: Der Server hat nichts aus dieser Anfrage übernommen. Der Client legt eine lokale
+   * Sicherung an, verwirft seinen gesamten Stand (auch Ungesendetes) und holt den Serverstand neu (epoch=null, cursor=0).
+   * Hat Vorrang vor `reset`. Ältere Clients ignorieren das Feld; ihre Änderungen lehnt der Server mit Code `rueckspruch` ab.
+   */
+  verwerfen?: boolean;
+  rueckspruch?: { am_ms?: number | null; sicherung_s?: number | null };
+}
+
+export const CODE_RUECKSPRUCH = "rueckspruch";
+
+/** Hinweis nach einem Rücksprung (bleibt, bis der Nutzer ihn schließt). */
+export interface RueckspruchInfo {
+  /** Zeitpunkt des Verwerfens auf diesem Gerät (lokale Uhr, ms). */
+  am: number;
+  /** Name der lokalen Sicherung des vorherigen Stands; null = es gab nichts zu sichern. */
+  sicherung: string | null;
+  /** Zeitpunkt der Server-Sicherung, auf die zurückgesprungen wurde (s, UTC), falls bekannt. */
+  standS: number | null;
+  /** Verworfene Zeilen bzw. ungesendete Änderungen. */
+  zeilen: number;
+  ungesendet: number;
 }
 
 export interface InfoAntwort {
@@ -46,6 +68,7 @@ export interface InfoAntwort {
   besitzer_ok: boolean | null;
   epoch: string;
   warnung?: string;
+  rueckspruch?: { am_ms?: number | null; sicherung_s?: number | null };
 }
 
 /** Fehlercodes des Servers, die eine Neustempelung der HLC rechtfertigen (A3.1). Alle anderen sind endgültig. */
@@ -92,6 +115,8 @@ export interface SyncErgebnis {
   endgueltigAbgelehnt: number;
   /** Zeilen aus Serverantworten, die der Client selbst abgelehnt hat (sollte immer 0 sein). */
   serverdatenAbgelehnt: number;
+  /** In diesem Lauf wurde der lokale Stand wegen eines Rücksprungs verworfen. */
+  verworfen?: boolean;
   fehler?: SyncFehler;
 }
 
@@ -105,4 +130,6 @@ export interface SyncStatus {
   fehler?: SyncFehler;
   /** Anzahl endgültig abgelehnter Änderungen (Banner „Nicht synchronisiert“). */
   abgelehnt: number;
+  /** Nach einem Rücksprung: Hinweis bis zum Schließen (`quittiereRueckspruch`). */
+  rueckspruch?: RueckspruchInfo | null;
 }

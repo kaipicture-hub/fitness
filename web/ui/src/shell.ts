@@ -5,6 +5,7 @@ import { ansageRegion } from "./lib/announce.ts";
 import { t, type TextKey } from "./lib/texte.ts";
 import { toastHost } from "./components/toast.ts";
 import { speicherHinweis } from "./components/speicherhinweis.ts";
+import { rueckspruchHinweis } from "./components/rueckspruchhinweis.ts";
 import { minileiste } from "./pages/training/minileiste.ts";
 import { routen, startRoute, fallbackRoute } from "./routen.ts";
 
@@ -38,7 +39,7 @@ export function baueShell(wurzel: HTMLElement): void {
 
   const links = TABS.map((d) => h("a", { class: "tab", href: `#${d.pfad}`, "data-tab": d.tab }, icon(d.icon, 24), h("span", {}, t(d.label))));
   const navi = h("nav", { class: "tabs", "aria-label": t("nav.label") }, ...links);
-  const huelle = h("div", { class: "navi-huelle" }, speicherHinweis(), toastHost(), minileiste(), navi);
+  const huelle = h("div", { class: "navi-huelle" }, speicherHinweis(), rueckspruchHinweis(), toastHost(), minileiste(), navi);
 
   wurzel.replaceChildren(skip, kopf, inhalt, huelle, ansageRegion());
 

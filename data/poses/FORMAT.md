@@ -82,10 +82,15 @@ Horizontalebene** zeigen (Ellbogenabspreizung bei Bank/Liegestütz, Kniestellung
 | `elbow_*`, `wrist_*` | Ellbogenbeugung; Hand + nach vorn | 0…150 / ±90 |
 | `hip_*`, `hip_abd_*`, `hip_rot_*` | Hüftbeugung (+ vorn, − Streckung), Abspreizen, Rotation (+ innen = Knie nach innen) | −35…140 / −25…70 / ±45 |
 | `knee_*`, `ankle_*` | Kniebeugung; Sprunggelenk (+ Zehen zum Schienbein) | 0…155 / −55…35 |
+| `toe_*` | Zehengrundgelenk (Drehung um den Ballen `ball_*`): + = Zehen relativ zum Fuß nach oben (Extension). Fersenhub mit flachen Zehen: `toe ≈ −ankle` bzw. `abs {"toes_l": 90}`. A3-Normalbereich 0…60 | −10…70 |
+| `pelvis_rot` | Becken um die eigene Längsachse (letzte Drehung am unteren Rumpf, nimmt den Oberkörper mit; Ausgleich mit `spine_rot` in Gegenrichtung, z. B. einbeiniger Hip Thrust „Becken kippt“: `pelvis_rot` 15 / `spine_rot` −15) | ±30 |
+
+`toe` und `pelvis_rot` sind **nicht** in den Gruppen `leg`/`root`: Eine Pose nimmt sie ausdrücklich in `pose` oder `free` auf
+(Standard 0 = altes Verhalten, Kompilat ohne diese Spalten). Zehenpunkte `toe_*`, `toe_tip_*` hängen am Segment `toes_*`.
 
 Fehlende Werte werden vom vorigen Keyframe übernommen, der erste Keyframe startet von der Neutralpose (Stand).
 `abs` als Abkürzung für absolute Richtungen: `{"uarm_l": 0}` (Seitenebene: 0 unten, 90 vorn, 180 oben) oder
-`{"uarm_l": [0, -1, 0.2]}` (3D-Vektor). Segmente: `torso_lo, torso_up, head, uarm, farm, hand, thigh, shin, foot` (+ `_l/_r`).
+`{"uarm_l": [0, -1, 0.2]}` (3D-Vektor). Segmente: `torso_lo, torso_up, head, uarm, farm, hand, thigh, shin, foot, toes` (+ `_l/_r`).
 
 ## Fixpunkte (`fix`) und freie Größen (`free`)
 Der IK-Löser bewegt nur die Größen aus `free`. Dabei bleibt er so nah wie möglich an den angegebenen Winkeln und hält

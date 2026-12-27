@@ -1,6 +1,7 @@
 /** Fake-Adapter für Tests: im Arbeitsspeicher, mit Serialisierungsrundreise und Fehlerinjektion. */
 import type { Row } from "../store/merge.ts";
 import type { CommitBatch, GespeicherterZustand, InboxEintrag, OplogEintrag, PersistenceAdapter } from "./persistence.ts";
+import { LOKALE_SICHERUNGEN_MAX } from "./persistence.ts";
 
 export interface FakePersistence extends PersistenceAdapter {
   /** Die nächsten `n` Commits schlagen fehl. */
@@ -18,6 +19,7 @@ export function createFakePersistence(start?: Partial<GespeicherterZustand>): Fa
   let inbox: InboxEintrag[] = [];
   const kv = new Map<string, string>();
   const cache = new Map<string, { wert: string; quelleHash: string | null }>();
+  const sicherungen = new Map<string, string>();
   let fehler = 0;
   let commits = 0;
   let inboxSeq = 0;
@@ -50,6 +52,15 @@ export function createFakePersistence(start?: Partial<GespeicherterZustand>): Fa
         return Promise.reject(new Error("Fake: Commit fehlgeschlagen"));
       }
       commits++;
+      if (b.leeren) {
+        if (b.leeren.sicherung) {
+          sicherungen.set(b.leeren.sicherung.name, b.leeren.sicherung.inhalt);
+          for (const n of [...sicherungen.keys()].sort().reverse().slice(LOKALE_SICHERUNGEN_MAX)) sicherungen.delete(n);
+        }
+        rows.clear();
+        oplog = [];
+        inbox = [];
+      }
       for (const r of kopie(b.rows)) rows.set(r.tbl + "\u0000" + r.id, r);
       oplog.push(...kopie(b.oplogNeu));
       if (b.oplogBis !== undefined) oplog = oplog.filter((e) => e.seq > b.oplogBis!);
@@ -66,5 +77,7 @@ export function createFakePersistence(start?: Partial<GespeicherterZustand>): Fa
       for (const k of [...cache.keys()]) if (k.startsWith(praefix)) cache.delete(k);
       return Promise.resolve();
     },
+    lokaleSicherungen: () => Promise.resolve([...sicherungen.entries()].sort(([a], [b]) => (a < b ? 1 : -1)).map(([name, inhalt]) => ({ name, groesse: inhalt.length }))),
+    lokaleSicherungLesen: (name) => Promise.resolve(sicherungen.get(name)),
   };
 }

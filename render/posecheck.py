@@ -38,7 +38,10 @@ CONTACT_TOL = 1.5             # A1/A7: Kontakt <= 1,5 cm ueber Boden/Requisit
 PENETRATION_ERR = 4.0         # A1: Koerperpunkt tiefer als 4 cm im Requisit
 SYM_DEG, SYM_CM = 8.0, 3.0    # A4
 CUE_WORDS = 6                 # A5
-PHYS = {"wrist": (-30, 30), "shoulder_rot": (-60, 60), "hip_rot": (-35, 35), "neck": (-20, 40)}   # A3
+PHYS = {"wrist": (-30, 30), "shoulder_rot": (-60, 60), "hip_rot": (-35, 35), "neck": (-20, 40),
+        "toe": (0, 85)}   # A3; toe = MTP-Extension unter Last (Rig-Paket 27.12.2026): Plan 0..60 war zu eng - FK hinterer Fuss im
+                          # tiefen Ausfallschritt (Knie 6-11 cm ueber dem Boden, Zehen flach) 78-80 (rig_paket/probe/p_split_toe.py);
+                          # Kniestand mit aufgestellten Zehen ~90.  Wadenheben 35-50, Abdruck/Ballenstand 30-60.
 PHYS_HANDSTUETZ = (60, 95)    # A3: |wrist| bei flacher Hand im Stuetz
 PHYS_ER_HOCH, PHYS_ER_HOCH_AB = -80, 60   # A3 (Opus Prio 1): Aussenrotation bis -80, wenn der Oberarm >= 60 Grad gehoben ist
                                           # (Ueberkopfdruecken, Face Pull: Unterarm senkrecht verlangt shoulder_rot ~ -Ebene)
@@ -54,6 +57,9 @@ SUPPORT_PTS = ["heel_l", "heel_r", "ball_l", "ball_r", "toe_tip_l", "toe_tip_r",
 PENETRATION_PTS = ["head", "chest", "belly", "root", "seat", "knee_l", "knee_r", "heel_l", "heel_r", "toe_l", "toe_r",
                    "elbow_l", "elbow_r", "shoulder_l", "shoulder_r", "hip_l", "hip_r"]
 HELD_TYPES = ("dumbbell", "kettlebell")
+# "Koerper im Boden": Kontaktpunkte + beide Zehen und Ballen (Rig-Paket: Zehen haben ein eigenes Gelenk; Fersenhub ohne
+# toe-Ausgleich drueckt toe/toe_tip in den Boden -> Fehler)
+BODEN_PTS = list(dict.fromkeys(P.CONTACT_PTS + ["toe_r", "ball_l", "ball_r"]))
 EXPLOSIV_MUSTER = {"sprung"}
 RES_WARN, RES_ERR = 0.5, 1.0
 LIMIT_TOL = 2.0
@@ -65,16 +71,21 @@ KEYPTS = ["head", "chest", "root", "shoulder_blade", "shoulder_l", "shoulder_r",
           "grip_r", "knee_l", "knee_r", "heel_l", "heel_r", "toe_l", "toe_r", "neck_base"]
 
 # Kapseln: Segment -> (Laenge entlang Segmentachse, Radius)
-CAPS = {"torso_lo": (22, 11), "torso_up": (30, 12), "neck": (8.5, 4.5), "head": (23, 9.5), "uarm": (31, 4.5),
-        "farm": (27, 3.8), "hand": (9, 3.0), "thigh": (43, 6.5), "shin": (43, 4.8), "foot": (18, 3.5)}
+# Rig-Paket (27.12.2026): Fuss 18 -> 13,5 (Ferse bis ueber den Ballen), Zehen eigene Kapsel ab der Ballenlinie (ZEHEN_KAPSEL);
+# Kopf 23 -> 14: die alte Kapsel reichte ~7 cm ueber head_top hinaus und blockierte Stirnauflagen (opus_normen_r3 §3a.4).
+CAPS = {"torso_lo": (22, 11), "torso_up": (30, 12), "neck": (8.5, 4.5), "head": (14, 9.5), "uarm": (31, 4.5),
+        "farm": (27, 3.8), "hand": (9, 3.0), "thigh": (43, 6.5), "shin": (43, 4.8), "foot": (13.5, 3.5),
+        "toes": (7.6, 3.0)}
+ZEHEN_KAPSEL = (-5.8, -12.0)    # Start im Zehen-System (= Fuss-lokal): Ballenlinie, 2,4 cm ueber der Sohle; Achse nach vorn
 ADJ = {"torso_lo": ["torso_up", "thigh_l", "thigh_r"], "torso_up": ["torso_lo", "neck", "uarm_l", "uarm_r", "head"],
        "neck": ["torso_up", "head"], "head": ["neck", "torso_up"]}
 for _s in "lr":
     ADJ.update({f"uarm_{_s}": ["torso_up", f"farm_{_s}"], f"farm_{_s}": [f"uarm_{_s}", f"hand_{_s}"],
                 f"hand_{_s}": [f"farm_{_s}"], f"thigh_{_s}": ["torso_lo", f"shin_{_s}"],
-                f"shin_{_s}": [f"thigh_{_s}", f"foot_{_s}"], f"foot_{_s}": [f"shin_{_s}"]})
+                f"shin_{_s}": [f"thigh_{_s}", f"foot_{_s}"], f"foot_{_s}": [f"shin_{_s}", f"toes_{_s}"],
+                f"toes_{_s}": [f"foot_{_s}", f"shin_{_s}"]})
 COLL_PAIRS = [("thigh_l", "thigh_r"), ("shin_l", "shin_r"), ("thigh_l", "shin_r"), ("thigh_r", "shin_l"),
-              ("foot_l", "foot_r"), ("uarm_l", "uarm_r"), ("farm_l", "farm_r"), ("farm_l", "uarm_r"),
+              ("foot_l", "foot_r"), ("toes_l", "toes_r"), ("foot_l", "toes_r"), ("toes_l", "foot_r"), ("uarm_l", "uarm_r"), ("farm_l", "farm_r"), ("farm_l", "uarm_r"),
               ("farm_r", "uarm_l"), ("farm_l", "torso_lo"), ("farm_r", "torso_lo"), ("farm_l", "torso_up"),
               ("farm_r", "torso_up"), ("shin_l", "torso_lo"), ("shin_r", "torso_lo"), ("shin_l", "torso_up"),
               ("shin_r", "torso_up"), ("uarm_l", "head"), ("uarm_r", "head")]
@@ -90,6 +101,8 @@ def capsules(S):
         ax = P.seg_axis(seg, R)
         if P.base_name(seg) == "foot":
             ax = P.mv(R, (0, -1, 0))
+        if P.base_name(seg) == "toes":
+            o = P.vadd(o, P.mv(R, (ZEHEN_KAPSEL[0], ZEHEN_KAPSEL[1], 0.0)))
         out[seg] = (o, P.vadd(o, ax, L), r)
     return out
 
@@ -402,7 +415,7 @@ def check(data, meta=None):
         for (a, b), pen in worst.items():
             errs.append(f"[{lbl}] Kollision {a} / {b}: Durchdringung {pen:.1f} cm")
         if any(p.get("type") in ("floor", "mat") for p in tr.props):
-            low = min(P.point(tr.model.fk(sm), pn)[1] for sm in tr.full_samples()[::2] for pn in P.CONTACT_PTS)
+            low = min(P.point(tr.model.fk(sm), pn)[1] for sm in tr.full_samples()[::2] for pn in BODEN_PTS)
             if low < -1.5:
                 errs.append(f"[{lbl}] Koerper {abs(low):.1f} cm im Boden")
 
@@ -756,6 +769,10 @@ def _check_s6_s7(ex, errs):
                 continue
             for seg, (a0, b0, r) in capsules(S).items():
                 if P.base_name(seg) == "hand":     # Haende greifen Griffe/Stangen/Pfosten per Definition (Kontakt, A1)
+                    continue
+                # Zehen (Rig-Paket): Kontakt ueber A1/A7 und Eindringen toe_* (PENETRATION_PTS), nicht S7 - wie vor dem
+                # Zehengelenk (alte Fusskapsel lag auf Knoechelhoehe).  Befund dazu: sz-scottcurl steht im Bodenrahmen.
+                if P.base_name(seg) == "toes":
                     continue
                 re_ = r * S7_FAKTOR
                 for i in range(5):

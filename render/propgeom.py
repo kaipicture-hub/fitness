@@ -161,6 +161,8 @@ def figure_depths(S, cam):
         if b == "head":
             d = min(d, cd - 0.5)
         out[seg] = d
+    for sd in ("l", "r"):          # Zehen werden mit dem Fuss als ein Zeichen-Item gezeichnet (fitfig.js, Rig-Paket)
+        out[f"toes_{sd}"] = out[f"foot_{sd}"]
     return out
 
 

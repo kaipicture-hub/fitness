@@ -5,6 +5,9 @@
  * korrigieren → abgelehnte Änderungen behandeln → Serveränderungen mischen (+ Migration, A3.2) → Oplog bestätigen →
  * Cursor sichern } bis nichts mehr aussteht.
  *
+ * Rücksprung (`verwerfen` in der Antwort): lokale Sicherung des bisherigen Stands anlegen, alles verwerfen (Zeilen, Oplog, Inbox)
+ * und mit epoch=null/cursor=0 neu holen – in einer Transaktion mit dem neuen Sync-Zustand (`Store.verwerfeAlles`).
+ *
  * Abgelehnte Änderungen werden nie still bestätigt (A3.1): Zukunfts-HLC → Uhr zurücksetzen und Felder neu stempeln
  * (neuer Oplog-Eintrag, wird im selben Lauf erneut gesendet); alles andere → in `abgelehnte()` festgehalten (sichtbar,
  * persistent), die Daten bleiben lokal. Erst danach wird der alte Oplog-Eintrag bestätigt.
@@ -22,9 +25,9 @@ import { TransportFehler } from "./transport.ts";
 import type { Transport, TransportAntwort } from "./transport.ts";
 import { CODE_HLC_ZUKUNFT } from "./typen.ts";
 import type {
-  Abgelehnte, AbgelehntEintrag, GeraeteInfo, InfoAntwort, SyncAnfrage, SyncAntwort, SyncErgebnis, SyncFehler, SyncStatus,
+  Abgelehnte, AbgelehntEintrag, GeraeteInfo, InfoAntwort, RueckspruchInfo, SyncAnfrage, SyncAntwort, SyncErgebnis, SyncFehler, SyncStatus,
 } from "./typen.ts";
-import { ladeZustand, MAX_ABGELEHNTE, speichereZustand } from "./zustand.ts";
+import { ladeZustand, MAX_ABGELEHNTE, speichereZustand, zustandAlsKv } from "./zustand.ts";
 import type { SyncKv, SyncZustand } from "./zustand.ts";
 
 /** Uhrabweichung, ab der der Offset angepasst wird (kleinere Schwankungen sind Messrauschen). */
@@ -70,6 +73,19 @@ function pruefeAntwort(j: unknown): SyncAntwort | null {
   return j as unknown as SyncAntwort;
 }
 
+/** Format wie der Export in den Einstellungen (`fitness-export` v1), damit die lokale Sicherung dort importiert werden kann. */
+export function baueLokaleSicherung(store: Store, jetztMs: number): string {
+  return JSON.stringify({
+    format: "fitness-export", version: 1, erstellt: new Date(jetztMs).toISOString(), user_schema: store.userSchema, art: "rueckspruch",
+    zeilen: store.exportiere().map((r) => ({ tbl: r.tbl, id: r.id, v: r.v, data: r.data, hlc: r.hlc })),
+  });
+}
+
+/** `rueckspruch_20261227T101500Z` (sortierbar, nur erlaubte Zeichen). */
+export function lokalerSicherungsName(jetztMs: number): string {
+  return "rueckspruch_" + new Date(jetztMs).toISOString().replace(/[-:]/g, "").replace(/\.\d+Z$/, "Z");
+}
+
 function leeresErgebnis(): SyncErgebnis {
   return { ok: true, gesendet: 0, empfangen: 0, abgelehnt: 0, neuGestempelt: 0, endgueltigAbgelehnt: 0, serverdatenAbgelehnt: 0 };
 }
@@ -111,7 +127,23 @@ export class SyncClient {
 
   // ---- Status ---------------------------------------------------------------------------------------------------
   getStatus(): SyncStatus {
-    return { ...this.status, ausstehend: this.store.oplogLaenge, abgelehnt: this.z?.abgelehnt.length ?? this.status.abgelehnt };
+    return {
+      ...this.status, ausstehend: this.store.oplogLaenge, abgelehnt: this.z?.abgelehnt.length ?? this.status.abgelehnt,
+      rueckspruch: this.z ? this.z.rueckspruch : (this.status.rueckspruch ?? null),
+    };
+  }
+
+  /** Hinweis nach einem Rücksprung (auch vor dem ersten Lauf dieses Starts lesbar). */
+  async rueckspruch(): Promise<RueckspruchInfo | null> {
+    return (await this.zustand()).rueckspruch;
+  }
+
+  /** Nutzer hat den Hinweis gelesen. Die lokale Sicherung bleibt erhalten. */
+  async quittiereRueckspruch(): Promise<void> {
+    const z = await this.zustand();
+    z.rueckspruch = null;
+    await speichereZustand(this.o.kv, z);
+    this.setzeStatus({});
   }
 
   abonniereStatus(fn: (s: SyncStatus) => void): () => void {
@@ -145,6 +177,7 @@ export class SyncClient {
       this.z = await ladeZustand(this.o.kv);
       this.store.uhr.setzeOffset(this.z.offsetMs);
       this.status.abgelehnt = this.z.abgelehnt.length;
+      this.status.rueckspruch = this.z.rueckspruch;
     }
     return this.z;
   }
@@ -229,6 +262,7 @@ export class SyncClient {
     }
     if (z.repushOffen && !this.repush) this.repush = this.repushAlle();
     let neuRegistriert = false;
+    let verworfen = false;
     const maxRunden = this.o.maxRunden ?? 100;
     for (let runde = 0; runde < maxRunden; runde++) {
       let changes: Change[];
@@ -273,6 +307,16 @@ export class SyncClient {
         z.offsetMs = offsetNeu;
         this.o.beiEreignis?.({ art: "uhr_korrigiert" });
       }
+      // 1b. Rücksprung: Server hat nichts übernommen; lokalen Stand sichern, verwerfen, neu holen (Vorrang vor reset/rejected)
+      if (antwort.verwerfen === true) {
+        // Nach dem Verwerfen meldet sich das Gerät wie neu (epoch=null, cursor=0); verlangt der Server dann erneut Verwerfen,
+        // stimmt etwas nicht – abbrechen statt im Kreis zu laufen (der Stand ist ohnehin schon verworfen).
+        if (verworfen) return fehler({ art: "protokoll", code: "rueckspruch_wiederholt", wiederholbar: false });
+        verworfen = true;
+        erg.verworfen = true;
+        await this.verwerfeLokal(z, antwort);
+        continue;
+      }
       // 2. Epoche: andere/ältere Server-DB → Cursor 0 (hat der Server schon getan), alle eigenen Zeilen erneut senden
       if (antwort.reset === true) {
         z.repushOffen = true;
@@ -305,6 +349,31 @@ export class SyncClient {
       if (!weiter) return erg;
     }
     return fehler({ art: "protokoll", code: "zu_viele_runden", wiederholbar: true });
+  }
+
+  /**
+   * Rücksprung: Export des bisherigen Stands als lokale Sicherung (nur wenn es etwas gibt), dann alles verwerfen. Sicherung,
+   * Verwerfen und neuer Sync-Zustand (epoch=null, cursor=0, Hinweis) gehen in einen Commit; erst danach der kv-Zustand.
+   */
+  private async verwerfeLokal(z: SyncZustand, a: SyncAntwort): Promise<void> {
+    const jetzt = this.jetzt();
+    const zeilen = this.store.zeilenZahl;
+    const ungesendet = this.store.oplogLaenge;
+    const sicherung = zeilen > 0 || ungesendet > 0 ? { name: lokalerSicherungsName(jetzt), inhalt: baueLokaleSicherung(this.store, jetzt) } : undefined;
+    const stand = a.rueckspruch?.sicherung_s;
+    z.rueckspruch = { am: jetzt, sicherung: sicherung?.name ?? null, standS: typeof stand === "number" ? stand : null, zeilen, ungesendet };
+    z.cursor = 0;
+    z.epoch = null;
+    z.repushOffen = false;
+    z.verwerfenOffen = false;
+    z.abgelehnt = [];
+    this.repush = null;
+    this.neustempelVersuche.clear();
+    this.store.verwerfeAlles({ ...(sicherung ? { sicherung } : {}), kv: zustandAlsKv(z) });
+    await this.store.flush();
+    await speichereZustand(this.o.kv, z);
+    this.o.beiEreignis?.({ art: "rueckspruch", anzahl: zeilen });
+    this.setzeStatus({});
   }
 
   /** Alle eigenen Zeilen für den Repush nach Server-Reset; vom Server gepflegte Tabellen (`geraete`) lehnt er ab. */

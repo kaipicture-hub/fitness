@@ -33,6 +33,11 @@ sealed class SyncErgebnis {
     class Dauerfehler(val art: String) : SyncErgebnis()
     /** Noch nichts zu tun/einzurichten (z. B. App nie gestartet → keine device_id). */
     class NichtBereit(val grund: String) : SyncErgebnis()
+    /**
+     * Rücksprung: Der Server verlangt, dass dieses Gerät seinen Stand verwirft (`verwerfen:true`). Das erledigt die TS-Seite beim
+     * nächsten Start (lokale Sicherung + Verwerfen); bis dahin sendet der Worker nichts mehr (`verwerfenOffen` in `sync_state`).
+     */
+    object Verwerfen : SyncErgebnis()
 }
 
 /**
@@ -40,6 +45,8 @@ sealed class SyncErgebnis {
  * `inbox`, setzt `kv.sync_cursor`, löscht bestätigte Oplog-Einträge. Mischlogik bleibt in TS.
  * Abnahme WP7: sendet die Epoche mit; bei `reset:true` werden Epoche und `repushOffen` in `sync_state` gesetzt, bevor der Cursor
  * gespeichert wird (gleiche Transaktion). Abgelehnte Änderungen bleiben im Oplog, die TS-Seite behandelt sie.
+ * Rücksprung (`verwerfen:true`): nichts von der Antwort übernehmen (kein Cursor, keine Inbox, kein Bestätigen), nur
+ * `verwerfenOffen` in `sync_state` setzen; solange es gesetzt ist, sendet der Worker nichts (die TS-Seite verwirft und löscht es).
  */
 class SyncWorkerLogik(
     private val speicher: LokalerSpeicher,
@@ -53,6 +60,7 @@ class SyncWorkerLogik(
         val geraetId = speicher.kvLies(KV_GERAET)?.takeIf { it.isNotBlank() } ?: return SyncErgebnis.NichtBereit("keine device_id")
         val userSchema = speicher.kvLies(KV_SCHEMA)?.toIntOrNull() ?: return SyncErgebnis.NichtBereit("kein user_schema")
         val zustand: MutableMap<String, Any?> = ladeZustand()
+        if (zustand["verwerfenOffen"] == true) return SyncErgebnis.Verwerfen
         var cursor = speicher.kvLies(KV_CURSOR)?.toLongOrNull()?.takeIf { it >= 0 } ?: 0L
         var limit = seitenGroesse
         var gesendet = 0
@@ -91,6 +99,11 @@ class SyncWorkerLogik(
                 val changes = antwort["changes"] as? List<*> ?: return SyncErgebnis.Dauerfehler("protokoll")
                 val abgelehnt = (antwort["rejected"] as? List<*>)?.size ?: 0
 
+                if (antwort["verwerfen"] == true) {
+                    zustand["verwerfenOffen"] = true
+                    speicher.seiteAbschliessen(null, emptyList(), mapOf(KV_ZUSTAND to Json.write(zustand)))
+                    return SyncErgebnis.Verwerfen
+                }
                 if (antwort["epoch"] is String) zustand["epoch"] = antwort["epoch"]
                 if (antwort["reset"] == true) zustand["repushOffen"] = true
                 // Bestätigen nur, wenn nichts abgelehnt wurde: abgelehnte Änderungen behandelt der TS-Client (Neustempeln/Anzeige).

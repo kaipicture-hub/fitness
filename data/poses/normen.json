@@ -13265,11 +13265,11 @@
       {
        "kf": "umkehr",
        "messung": "punkt_y",
-       "text": "Fersen 3-6 cm abgehoben",
+       "text": "Fersen 3-10 cm abgehoben",
        "min": 3,
-       "max": 6,
+       "max": 10,
        "punkt": "heel_l",
-       "kommentar": "Gewicht auf den Zehen: Kniebelastung. | Opus-Normentwurf 2026-12-27 (FK-Probe opus_normen_naechste): 3..12 -> 3..6. Starrer Fuß ohne Zehengelenk: ab ≈ 5 cm Fersenhub stecken die Zehen > 1,5 cm im Boden (FK: Sprunggelenk 13 -> Ferse 4,6, Zehen −1,4; Sprunggelenk 10 -> −1,7 = Fehler)."
+       "kommentar": "Gewicht auf den Zehen: Kniebelastung. | Opus-Normentwurf 2026-12-27 (FK-Probe opus_normen_naechste): 3..12 -> 3..6. Starrer Fuß ohne Zehengelenk: ab ≈ 5 cm Fersenhub stecken die Zehen > 1,5 cm im Boden (FK: Sprunggelenk 13 -> Ferse 4,6, Zehen −1,4; Sprunggelenk 10 -> −1,7 = Fehler). | Rig-Paket 2026-12-27: 3..6 -> 3..10 (Zehengelenk: Ferse bis 10 cm ohne Zehen im Boden; FK goblet ankle 14 / toe 17: Ferse 4,7)"
       },
       {
        "kf": "umkehr",
@@ -14093,11 +14093,11 @@
       {
        "kf": "umkehr",
        "messung": "punkt_y",
-       "text": "Fersen 3-6 cm abgehoben",
+       "text": "Fersen 3-10 cm abgehoben",
        "min": 3,
-       "max": 6,
+       "max": 10,
        "punkt": "heel_l",
-       "kommentar": "Gewicht auf den Zehen: Kniebelastung. | Opus-Normentwurf 2026-12-27 (FK-Probe opus_normen_naechste): 3..12 -> 3..6. Starrer Fuß ohne Zehengelenk: ab ≈ 5 cm Fersenhub stecken die Zehen > 1,5 cm im Boden (FK: Sprunggelenk 13 -> Ferse 4,6, Zehen −1,4; Sprunggelenk 10 -> −1,7 = Fehler)."
+       "kommentar": "Gewicht auf den Zehen: Kniebelastung. | Opus-Normentwurf 2026-12-27 (FK-Probe opus_normen_naechste): 3..12 -> 3..6. Starrer Fuß ohne Zehengelenk: ab ≈ 5 cm Fersenhub stecken die Zehen > 1,5 cm im Boden (FK: Sprunggelenk 13 -> Ferse 4,6, Zehen −1,4; Sprunggelenk 10 -> −1,7 = Fehler). | Rig-Paket 2026-12-27: 3..6 -> 3..10 (Zehengelenk: Ferse bis 10 cm ohne Zehen im Boden; FK goblet ankle 14 / toe 17: Ferse 4,7)"
       },
       {
        "kf": "umkehr",
@@ -14127,6 +14127,16 @@
        "punkt": "root",
        "bezug": "knee_l",
        "kommentar": "Opus-Normentwurf 2026-12-27 (FK-Probe opus_normen_naechste): Gate-6-Regel (nur die Ferse ändert sich). FK −0,8."
+      },
+      {
+       "kf": "umkehr",
+       "messung": "punkt_y",
+       "text": "Zehen flach am Boden",
+       "punkt": "toe_l",
+       "min": -0.6,
+       "max": 1.5,
+       "kommentar": "toe frei, toe_l am Boden. FK goblet: toe_l 0,04 (ohne Zehengelenk −1,4 im Boden) | Rig-Paket 2026-12-27 (FK-Probe out/review/rig_paket/probe)",
+       "rig": "2026-12-27"
       }
      ],
      "kommentar": "Übernommen aus kniebeuge (gleiche Norm 3-6 cm). SPUR ERST NACH ZEHENGELENK (bericht §3a): FK goblet mit allen Spuren: ankle_l 12 -> Ferse 4,6 cm, aber 'kaum sichtbar' 2,9 % (< 3 %); ankle 11,5 -> 1,5 cm im Boden + 3,0 %; ankle 11 -> 1,6 cm im Boden. Starrer Fuß: kein Fenster. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
@@ -14229,9 +14239,10 @@
     "unsicherheiten": [
      "Hantelposition 2-18 cm vor chest_mid: Hanteln werden vertikal gehalten (Hantelachse [0,0,1]); chest_mid ist Oberflächenpunkt: erste Pose eicht."
     ],
-    "ease": null
+    "ease": null,
+    "rig": "fersen-heben-ab (Rig-Paket 2026-12-27): Fix wie Basis unten ohne heel_l, + toe_l on floor; pose ankle_l 14, toe_l 20; free root, hip, hip_abd, hip_rot, arm, toe (probe/p_goblet_fersen.py: alle Spuren 0 F/0 W)."
    },
-   "_status": "freigegeben Opus 2026-12-27 (Gate 10, out/review/opus_gate_10/bericht.md: goblet-squat angenommen; fersen-heben-ab Spur erst nach Zehengelenk, opus_normen_r3 §4)."
+   "_status": "freigegeben Opus 2026-12-27 (Gate 10, out/review/opus_gate_10/bericht.md: goblet-squat angenommen; fersen-heben-ab Spur erst nach Zehengelenk, opus_normen_r3 §4). | Rig-Paket 2026-12-27: Zehengelenk vorhanden - Spur fersen-heben-ab baubar (Varianten-Lauf + Opus-Gate)"
   },
   "kniebeuge-lh": {
    "pruefungen": [
@@ -15287,6 +15298,26 @@
      "max": 12,
      "ansicht": 2,
      "kommentar": "Front."
+    },
+    {
+     "kf": "umkehr",
+     "messung": "gelenk",
+     "text": "Hinterer Fuß: Zehen gestreckt (MTP 50-85°), flach am Boden",
+     "gelenk": "toe_r",
+     "min": 50,
+     "max": 85,
+     "kommentar": "Hinterer Fuß auf dem Ballen, Ferse hoch. FK Knie hinten 6/8/11 cm über dem Boden: toe_r 80/79/78; kurzer Schritt (Knie 20-26 cm): 70-73 | Rig-Paket 2026-12-27 (FK-Probe out/review/rig_paket/probe)",
+     "rig": "2026-12-27"
+    },
+    {
+     "kf": "alle",
+     "messung": "punkt_y",
+     "text": "Hintere Zehen am Boden (nicht im Boden)",
+     "punkt": "toe_r",
+     "min": -1.0,
+     "max": 1.5,
+     "kommentar": "toe_r auf der Sohlenlinie: FK −0,2..−0,8 (Fix toe_r on floor) | Rig-Paket 2026-12-27 (FK-Probe out/review/rig_paket/probe)",
+     "rig": "2026-12-27"
     }
    ],
    "fehler": {
@@ -15491,9 +15522,10 @@
      "Muster ausfallschritt hat keinen Eintrag in normen.json: Muster-Ebene `ausfallschritt` (umkehr_typ exzentrisch, Kopfnorm -5..12) mit vorschlagen (siehe muster-Teil).",
      "rückwärts vs. vorwärts: nur Tempo/Übergang; Norm auf Umkehrstellung."
     ],
-    "ease": null
+    "ease": null,
+    "rig": "Zehengelenk (Rig-Paket 2026-12-27): hinteres Bein toe_r frei (Startwert 50 oben / 75 unten), Fixe ball_r + toe_r on floor. A3-Normalbereich toe 0..85."
    },
-   "_status": "vorläufig – Eichung an erster Pose (Opus 2026-12-07)"
+   "_status": "vorläufig – Eichung an erster Pose (Opus 2026-12-07) | Rig-Paket 2026-12-27: Zehengelenk vorhanden, Norm hinterer Fuß ergänzt (FK-Probe split-squat-Haltung)"
   },
   "split-squat": {
    "pruefungen": [
@@ -15615,6 +15647,26 @@
      "max": 12,
      "ansicht": 2,
      "kommentar": "Front."
+    },
+    {
+     "kf": "umkehr",
+     "messung": "gelenk",
+     "text": "Hinterer Fuß: Zehen gestreckt (MTP 50-85°), flach am Boden",
+     "gelenk": "toe_r",
+     "min": 50,
+     "max": 85,
+     "kommentar": "Hinterer Fuß auf dem Ballen, Ferse hoch. FK Knie hinten 6/8/11 cm über dem Boden: toe_r 80/79/78; kurzer Schritt (Knie 20-26 cm): 70-73 | Rig-Paket 2026-12-27 (FK-Probe out/review/rig_paket/probe)",
+     "rig": "2026-12-27"
+    },
+    {
+     "kf": "alle",
+     "messung": "punkt_y",
+     "text": "Hintere Zehen am Boden (nicht im Boden)",
+     "punkt": "toe_r",
+     "min": -1.0,
+     "max": 1.5,
+     "kommentar": "toe_r auf der Sohlenlinie: FK −0,2..−0,8 (Fix toe_r on floor) | Rig-Paket 2026-12-27 (FK-Probe out/review/rig_paket/probe)",
+     "rig": "2026-12-27"
     }
    ],
    "fehler": {
@@ -15773,9 +15825,10 @@
     "unsicherheiten": [
      "Wie Ausfallschritt; start=Grätschstellung (nicht Stand)."
     ],
-    "ease": null
+    "ease": null,
+    "rig": "Zehengelenk (Rig-Paket 2026-12-27): hinteres Bein toe_r frei (Startwert 50 oben / 75 unten), Fixe ball_r + toe_r on floor. A3-Normalbereich toe 0..85."
    },
-   "_status": "vorläufig – Eichung an erster Pose (Opus 2026-12-07)"
+   "_status": "vorläufig – Eichung an erster Pose (Opus 2026-12-07) | Rig-Paket 2026-12-27: Zehengelenk vorhanden, Norm hinterer Fuß ergänzt (FK-Probe split-squat-Haltung)"
   },
   "bulgarian-split-squat": {
    "pruefungen": [
@@ -20310,6 +20363,36 @@
      "max": 12,
      "ansicht": 1,
      "kommentar": "Seite."
+    },
+    {
+     "kf": "umkehr",
+     "messung": "gelenk",
+     "text": "Oben: Zehen gestreckt (MTP 30-56°), flach am Boden",
+     "gelenk": "toe_l",
+     "min": 30,
+     "max": 56,
+     "kommentar": "Zehengelenk: toe ≈ |ankle| + 2 (Ferse hoch, Zehen flach); ankle −32..−52 -> 34..54. FK ankle −40: toe 42,0 | Rig-Paket 2026-12-27 (FK-Probe out/review/rig_paket/probe)",
+     "rig": "2026-12-27"
+    },
+    {
+     "kf": "umkehr",
+     "messung": "punkt_y",
+     "text": "Oben: Ferse 7-11 cm über dem Boden",
+     "punkt": "heel_l",
+     "min": 7,
+     "max": 11,
+     "kommentar": "Plan §3a.7 (voller Wadenheber 35-45° = 8-10 cm). FK ankle −40: 9,8; ohne Zehengelenk Zehen 4,1 cm im Boden | Rig-Paket 2026-12-27 (FK-Probe out/review/rig_paket/probe)",
+     "rig": "2026-12-27"
+    },
+    {
+     "kf": "alle",
+     "messung": "punkt_y",
+     "text": "Zehen flach am Boden (nicht im Boden, nicht in der Luft)",
+     "punkt": "toe_l",
+     "min": -0.6,
+     "max": 1.5,
+     "kommentar": "toe_l liegt auf der Sohlenlinie: Stand −0,25, oben −0,03 (Fix toe_l on floor) | Rig-Paket 2026-12-27 (FK-Probe out/review/rig_paket/probe)",
+     "rig": "2026-12-27"
     }
    ],
    "fehler": {
@@ -20350,6 +20433,16 @@
        "punkt": "heel_l",
        "bezug": "toe_l",
        "kommentar": "Basis ~ 6+. | Opus 2026-12-07: -..5 -> -..7 (FK: −8..−20 = 2,6–6,9; Basis ≥ 10,6)"
+      },
+      {
+       "kf": "umkehr",
+       "messung": "punkt_y",
+       "text": "Zehen flach am Boden",
+       "punkt": "toe_l",
+       "min": -0.6,
+       "max": 1.5,
+       "kommentar": "Halber Weg: toe frei, toe_l am Boden. FK ankle −14: toe 16, toe_l −0,03, Ferse 3,9 | Rig-Paket 2026-12-27 (FK-Probe out/review/rig_paket/probe)",
+       "rig": "2026-12-27"
       }
      ]
     },
@@ -20452,9 +20545,10 @@
      "Muster isolation: umkehr_typ konzentrisch laut normen.json: bestätigt.",
      "Kein Rumpf-Fault: 'Zu schnelle Bewegung'/'Federn unten' dynamisch -> ohne Norm."
     ],
-    "ease": null
+    "ease": null,
+    "rig": "Zehengelenk (Rig-Paket 2026-12-27): oben ankle vorgeben (−40), toe frei mit Startwert −ankle, Fixe ball_l at keep + toe_l on floor, free root + toe; unten toe 0. knie-aussen (Knie 6-12 cm außerhalb bei gestrecktem Knie) ist ohne Inversion im Sprunggelenk nicht baubar - Opus-Entscheid (Textfehler oder Norm neu)."
    },
-   "_status": "vorläufig – Eichung an erster Pose (Opus 2026-12-07)"
+   "_status": "vorläufig – Eichung an erster Pose (Opus 2026-12-07) | Rig-Paket 2026-12-27: Zehengelenk vorhanden, Zehen-Normen ergänzt (FK-Probe 0 F/0 W Basis + nicht-ganz-hoch)"
   },
   "wadenmaschine-stehend": {
    "pruefungen": [
@@ -27544,6 +27638,17 @@
        "min": 75,
        "max": 108,
        "kommentar": "Gate-6-Regel. FK 82. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+      },
+      {
+       "kf": "umkehr",
+       "messung": "dy",
+       "text": "Schultern bleiben flach auf der Bank (cm)",
+       "punkt": "shoulder_r",
+       "bezug": "shoulder_l",
+       "min": -2,
+       "max": 2,
+       "kommentar": "pelvis_rot +15 mit spine_rot −15: FK −0,01; ohne spine_rot-Ausgleich −8,8 (Schulter hebt ab, Kaputtfall RIG_becken_kippt_ohne_ausgleich) | Rig-Paket 2026-12-27 (FK-Probe out/review/rig_paket/probe)",
+       "rig": "2026-12-27"
       }
      ]
     }
@@ -27591,7 +27696,7 @@
     "mirror": false,
     "asymmetrisch": true
    },
-   "_status": "vorläufig – Normfreigabe vor dem Bau Opus 2026-12-27 (FK-Probe, out/review/opus_normen_r3); Eichpose-Lauf erst nach Rig-Erweiterung pelvis_rot (bericht §3a). 'freigegeben' erst nach dem Eichpose-Gate (§9.1)."
+   "_status": "vorläufig – Normfreigabe vor dem Bau Opus 2026-12-27 (FK-Probe, out/review/opus_normen_r3); Eichpose-Lauf erst nach Rig-Erweiterung pelvis_rot (bericht §3a). 'freigegeben' erst nach dem Eichpose-Gate (§9.1). | Rig-Paket 2026-12-27: pelvis_rot im Rig, becken-kippt FK-Probe 0 F/0 W - Eichpose-Lauf frei"
   },
   "ohne-normentwurf": {
    "pruefungen": [

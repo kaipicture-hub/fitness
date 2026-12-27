@@ -470,6 +470,7 @@
     "satzGespeichert": "Satz gespeichert: {text}",
     "naechsterSatz": "Nächster Satz {nr}: {text}",
     "werteFehlen": "Bitte Werte prüfen: {felder}",
+    "werteEintragen": "Bitte erst eintragen: {felder}",
     "clipZeigen": "Clip zeigen",
     "leer": "In diesem Training ist noch keine Übung.",
     "uebungWaehlen": "Übung wählen",
@@ -1075,7 +1076,7 @@
       },
       "restoreTitel": "Sicherung wiederherstellen?",
       "restoreText": "Der Stand in Home Assistant wird durch die Sicherung vom {zeit} ersetzt. Der jetzige Stand wird vorher automatisch gesichert.",
-      "restoreReset": "Danach werden alle Geräte zurückgesetzt und gleichen neu ab (neue Epoche). Jedes Gerät sendet dabei seine eigenen Daten erneut: Was dort noch vorhanden oder neuer ist, kommt wieder zurück, auch Geändertes oder Gelöschtes.",
+      "restoreReset": "Danach verwerfen alle Geräte ihren Stand und übernehmen die Sicherung. Was seit der Sicherung dazukam, geändert oder gelöscht wurde, geht auf allen Geräten verloren, auch noch nicht Gesendetes. Jedes Gerät legt vorher automatisch eine lokale Sicherung seines Stands an.",
       "verstanden": "Ich habe verstanden, was das für alle Geräte bedeutet.",
       "restoreJa": "Jetzt wiederherstellen",
       "restoreFertig": "Sicherung wiederhergestellt.",
@@ -1398,6 +1399,18 @@
       "titel": "Hilfe & Beratung",
       "text": "Wenn Essen, Kalorien oder Gewicht dich stark beschäftigen: Hilfe und Beratung findest du beim BIÖG (essstoerungen.bioeg.de) oder bei deiner Hausarztpraxis."
     }
+  },
+  "rueckspruch": {
+    "titel": "Auf Sicherung zurückgesetzt",
+    "text": "Jetzt gilt der Stand der Sicherung vom {zeit}. Spätere Änderungen dieses Geräts, auch ungesendete, sind verworfen.",
+    "textOhneZeit": "Jetzt gilt der Stand einer Sicherung. Spätere Änderungen dieses Geräts, auch ungesendete, sind verworfen.",
+    "gesichert": "Der vorherige Stand liegt als lokale Sicherung vor (per Import vollständig wiederherstellbar).",
+    "nichtsGesichert": "Auf diesem Gerät gab es nichts zu sichern.",
+    "speichern": "Vorherigen Stand speichern",
+    "ok": "Verstanden",
+    "dateiname": "fitness-vor-ruecksprung-{datum}.json",
+    "gespeichert": "Vorheriger Stand gespeichert.",
+    "fehlt": "Lokale Sicherung nicht gefunden."
   },
   "speicher": {
     "titel": "Nicht gespeichert",

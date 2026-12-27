@@ -1,6 +1,8 @@
 """Vertragstests: gemeinsame Fixtures aus schema/vertrag/ (dieselben Dateien prüft web/core/tests/sync-vertrag.test.ts)."""
 import copy
 import json
+import os
+import tempfile
 import unittest
 
 from helfer import lade_vertrag, neue_api, rufe, tabellen
@@ -63,6 +65,12 @@ class SzenarienTest(unittest.TestCase):
             for v in s["vorher"]:
                 st, j, _ = rufe(api, "POST", v["pfad"], mit_epoch(v["request"]))
                 self.assertEqual(st, 200, s["name"])
+            if s["server"].get("rueckspruch"):
+                # Echter Rücksprung auf eine Sicherung des eben aufgebauten Stands (neue Epoche)
+                with tempfile.TemporaryDirectory() as d:
+                    api.speicher.sichere_nach(os.path.join(d, "s.db"))
+                    api.speicher.stelle_wieder_her(os.path.join(d, "s.db"))
+                epoch = api.speicher.epoch
             for i, schritt in enumerate(s["schritte"]):
                 st, j, _ = rufe(api, "POST", schritt["pfad"], mit_epoch(schritt["request"]))
                 j = json.loads(json.dumps(j).replace(epoch, "<epoch>"))

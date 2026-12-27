@@ -5,7 +5,7 @@
  *  - Gespeicherte Zeilen sind unveränderlich (Copy-on-Write), damit asynchrones Persistieren sicher ist.
  *  - Persistenz über `PersistenceAdapter`; ohne Adapter reiner Arbeitsspeicher (Web-Client, Tests).
  */
-import type { CommitBatch, InboxEintrag, OplogEintrag, PersistenceAdapter } from "../adapter/persistence.ts";
+import type { CommitBatch, InboxEintrag, LokaleSicherung, OplogEintrag, PersistenceAdapter } from "../adapter/persistence.ts";
 import { HlcUhr, hlcPlausibel, istHlc, MAX_ZUKUNFT_MS, parseHlc } from "../hlc.ts";
 import { positionZwischen, vergleichePosition } from "../fractional-index.ts";
 import { pruefeZeile, tabellenDef } from "../model/tables.ts";
@@ -613,6 +613,37 @@ export class Store {
     this.inbox = [];
     this.einreihen({ rows: [], oplogNeu: [], inboxBis: bis });
     return gesamt;
+  }
+
+  /**
+   * Rücksprung (sync.md §2, `verwerfen`): verwirft den gesamten lokalen Stand – alle Zeilen, ungesendete Änderungen (Oplog) und
+   * die Inbox des Hintergrund-Workers. `sicherung` (Export des bisherigen Stands) und `kv` (z. B. der neue Sync-Zustand) gehen in
+   * dieselbe Transaktion: Es wird nie ohne Sicherung verworfen und nie der Sync-Zustand ohne das Verwerfen geändert.
+   * Die Uhr läuft weiter (HLCs bleiben monoton). Gibt die Zahl verworfener Zeilen zurück.
+   */
+  verwerfeAlles(o: { sicherung?: LokaleSicherung; kv?: Record<string, string> } = {}): number {
+    const geaendert: StoreEreignis["geaendert"] = [];
+    for (const [tbl, m] of this.tabellen) for (const id of m.keys()) geaendert.push({ tbl, id });
+    this.tabellen.clear();
+    this.indizes.clear();
+    this.oplog = [];
+    this.inbox = [];
+    this.einreihen({ rows: [], oplogNeu: [], leeren: o.sicherung ? { sicherung: o.sicherung } : {}, ...(o.kv ? { kv: { ...o.kv } } : {}) });
+    if (geaendert.length) this.melde({ quelle: "sync", geaendert });
+    return geaendert.length;
+  }
+
+  /** Lokale Sicherungen des Adapters (neueste zuerst); ohne dauerhaften Speicher leer. */
+  async lokaleSicherungen(): Promise<{ name: string; groesse: number }[]> {
+    if (!this.adapter?.lokaleSicherungen) return [];
+    await this.flush();
+    return this.adapter.lokaleSicherungen();
+  }
+
+  async lokaleSicherungLesen(name: string): Promise<string | undefined> {
+    if (!this.adapter?.lokaleSicherungLesen) return undefined;
+    await this.flush();
+    return this.adapter.lokaleSicherungLesen(name);
   }
 
   // ---- Export / Vergleich --------------------------------------------------------------------------------

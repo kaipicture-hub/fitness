@@ -73,6 +73,9 @@ export interface BrueckenMethoden {
   "persistenz.cacheLesen": M<{ k: string }, { wert: string; quelleHash: string | null } | null>;
   "persistenz.cacheSchreiben": M<{ k: string; wert: string; quelleHash: string | null }, null>;
   "persistenz.cacheLeeren": M<{ praefix?: string }, null>;
+  /** Lokale Sicherungen vor einem Rücksprung (abgelegt über `persistenz.commit` mit `leeren.sicherung`), neueste zuerst. */
+  "persistenz.sicherungen": M<undefined, { name: string; groesse: number }[]>;
+  "persistenz.sicherungLesen": M<{ name: string }, { inhalt: string } | null>;
 
   "netz.anfrage": M<{ methode: "GET" | "POST"; pfad: string; body?: unknown }, NetzErgebnis>;
 

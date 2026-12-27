@@ -1,0 +1,361 @@
+{
+ "id": "hip-thrust-einbeinig",
+ "version": 2,
+ "mirror": false,
+ "asymmetrisch": true,
+ "views": [
+  {
+   "id": "seite",
+   "cam": "side",
+   "yaw": 12,
+   "titel": "Seite"
+  },
+  {
+   "id": "front",
+   "cam": "front",
+   "pitch": 20.0,
+   "titel": "Front (Fußende)"
+  }
+ ],
+ "props": [
+  {
+   "type": "floor",
+   "cx": 0,
+   "w": 240,
+   "d": 120
+  },
+  {
+   "type": "bench",
+   "x": [
+    -120,
+    -40
+   ],
+   "height": 43,
+   "w": 40
+  }
+ ],
+ "keyframes": [
+  {
+   "name": "unten",
+   "pose": {
+    "shoulder_l": -30,
+    "shoulder_plane_l": 30,
+    "shoulder_rot_l": 0,
+    "elbow_l": 90,
+    "wrist_l": 0,
+    "shoulder_r": -30,
+    "shoulder_plane_r": 30,
+    "shoulder_rot_r": 0,
+    "elbow_r": 90,
+    "wrist_r": 0,
+    "hip_r": 95.0,
+    "hip_abd_r": 3,
+    "hip_rot_r": 0,
+    "knee_r": 95.0,
+    "ankle_r": 0,
+    "root": [
+     0,
+     18,
+     0
+    ],
+    "trunk": -46,
+    "spine": 2,
+    "neck": 10,
+    "hip_l": 84,
+    "hip_abd_l": 3,
+    "knee_l": 104,
+    "ankle_l": -24
+   },
+   "fix": [
+    {
+     "point": "shoulder_blade",
+     "at": [
+      -45.0,
+      43,
+      null
+     ]
+    },
+    {
+     "point": "heel_l",
+     "at": [
+      42.0,
+      0,
+      null
+     ]
+    },
+    {
+     "point": "ball_l",
+     "on": "floor"
+    },
+    {
+     "point": "palm_l",
+     "to": "hip_front",
+     "offset": [
+      2,
+      4,
+      15
+     ]
+    },
+    {
+     "point": "palm_r",
+     "to": "hip_front",
+     "offset": [
+      2,
+      4,
+      -15
+     ]
+    }
+   ],
+   "free": [
+    "root3",
+    "trunk",
+    "spine",
+    "neck",
+    "hip_l",
+    "hip_abd_l",
+    "knee_l",
+    "ankle_l",
+    "arm"
+   ],
+   "hold": 0.3
+  },
+  {
+   "name": "oben",
+   "pose": {
+    "shoulder_l": -30,
+    "shoulder_plane_l": 30,
+    "shoulder_rot_l": 0,
+    "elbow_l": 90,
+    "wrist_l": 0,
+    "shoulder_r": -30,
+    "shoulder_plane_r": 30,
+    "shoulder_rot_r": 0,
+    "elbow_r": 90,
+    "wrist_r": 0,
+    "hip_r": 95.0,
+    "hip_abd_r": 3,
+    "hip_rot_r": 0,
+    "knee_r": 95.0,
+    "ankle_r": 0,
+    "trunk": -90,
+    "spine": 2,
+    "neck": 6,
+    "hip_l": 0,
+    "knee_l": 92,
+    "ankle_l": 0
+   },
+   "fix": [
+    {
+     "point": "shoulder_blade",
+     "at": "keep"
+    },
+    {
+     "point": "heel_l",
+     "at": "keep"
+    },
+    {
+     "point": "ball_l",
+     "at": "keep"
+    },
+    {
+     "point": "palm_l",
+     "to": "hip_front",
+     "offset": [
+      2,
+      4,
+      15
+     ]
+    },
+    {
+     "point": "palm_r",
+     "to": "hip_front",
+     "offset": [
+      2,
+      4,
+      -15
+     ]
+    },
+    {
+     "point": "root",
+     "line": [
+      "knee_l",
+      "upper_back"
+     ]
+    }
+   ],
+   "free": [
+    "root3",
+    "trunk",
+    "spine",
+    "neck",
+    "hip_l",
+    "hip_abd_l",
+    "knee_l",
+    "ankle_l",
+    "arm"
+   ],
+   "hold": 0.6
+  }
+ ],
+ "end_keyframe": "oben",
+ "tempo": [
+  {
+   "dauer": 1.0,
+   "typ": "konzentrisch"
+  },
+  {
+   "dauer": 1.6,
+   "typ": "exzentrisch"
+  }
+ ],
+ "phasen": {
+  "unten": {
+   "titel": "Unten",
+   "sr": "x"
+  },
+  "oben": {
+   "titel": "Oben",
+   "sr": "x"
+  }
+ },
+ "cues": [
+  {
+   "phase": "oben",
+   "offset": 0,
+   "text": "Becken waagerecht.",
+   "wdh": "erste"
+  }
+ ],
+ "fehler": [
+  {
+   "id": "hohlkreuz",
+   "titel": "t",
+   "text": "t",
+   "marker": {
+    "point": "waist",
+    "r": 9,
+    "views": [
+     "seite"
+    ],
+    "kf": [
+     "oben"
+    ]
+   },
+   "keyframes": {
+    "oben": {
+     "pose": {
+      "spine": -18,
+      "trunk": -84,
+      "hip_l": 0
+     },
+     "fix": [
+      {
+       "point": "shoulder_blade",
+       "at": "keep"
+      },
+      {
+       "point": "heel_l",
+       "at": "keep"
+      },
+      {
+       "point": "ball_l",
+       "at": "keep"
+      },
+      {
+       "point": "palm_l",
+       "to": "hip_front",
+       "offset": [
+        2,
+        4,
+        15
+       ]
+      },
+      {
+       "point": "palm_r",
+       "to": "hip_front",
+       "offset": [
+        2,
+        4,
+        -15
+       ]
+      }
+     ],
+     "free": [
+      "root3",
+      "neck",
+      "hip_l",
+      "hip_abd_l",
+      "knee_l",
+      "ankle_l",
+      "arm"
+     ]
+    }
+   }
+  },
+  {
+   "id": "becken-kippt",
+   "titel": "t",
+   "text": "t",
+   "marker": {
+    "point": "hip_r",
+    "r": 8,
+    "views": [
+     "front"
+    ],
+    "kf": [
+     "oben"
+    ]
+   },
+   "keyframes": {
+    "oben": {
+     "pose": {
+      "pelvis_rot": 15.0,
+      "spine_rot": -15.0
+     },
+     "fix": [
+      {
+       "point": "shoulder_blade",
+       "at": "keep"
+      },
+      {
+       "point": "heel_l",
+       "at": "keep"
+      },
+      {
+       "point": "ball_l",
+       "at": "keep"
+      },
+      {
+       "point": "palm_l",
+       "to": "hip_front",
+       "offset": [
+        2,
+        4,
+        15
+       ]
+      },
+      {
+       "point": "palm_r",
+       "to": "hip_front",
+       "offset": [
+        2,
+        4,
+        -15
+       ]
+      }
+     ],
+     "free": [
+      "root3",
+      "neck",
+      "hip_l",
+      "hip_abd_l",
+      "hip_rot_l",
+      "knee_l",
+      "ankle_l",
+      "arm"
+     ]
+    }
+   }
+  }
+ ]
+}

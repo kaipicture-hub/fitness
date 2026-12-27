@@ -23,8 +23,23 @@ export interface GespeicherterZustand {
   kv: Record<string, string>;
 }
 
+/** Lokale Sicherung (Export-JSON) vor einem Rücksprung: bleibt auf dem Gerät, die neuesten `LOKALE_SICHERUNGEN_MAX` werden behalten. */
+export interface LokaleSicherung {
+  /** Nur `[A-Za-z0-9_.-]`, höchstens 80 Zeichen; lexikografisch = zeitlich sortierbar. */
+  name: string;
+  inhalt: string;
+}
+
+export const LOKALE_SICHERUNGEN_MAX = 3;
+export const LOKALE_SICHERUNG_NAME = /^[A-Za-z0-9_.-]{1,80}$/;
+
 /** Eine atomare Schreibeinheit (eine SQLite-Transaktion). */
 export interface CommitBatch {
+  /**
+   * Rücksprung (sync.md §2): VOR allem anderen in dieser Transaktion alle Zeilen, den Oplog und die Inbox löschen. `sicherung`
+   * wird in derselben Transaktion abgelegt (nie verwerfen ohne Sicherung). `kv`, `rows` und `oplogNeu` gelten danach.
+   */
+  leeren?: { sicherung?: LokaleSicherung };
   /** Zu schreibende/ersetzende Zeilen. */
   rows: Row[];
   oplogNeu: OplogEintrag[];
@@ -48,4 +63,7 @@ export interface PersistenceAdapter {
   cacheSchreiben(schluessel: string, wert: string, quelleHash: string | null): Promise<void>;
   /** Löscht Schlüssel mit Präfix (leer = alles). */
   cacheLeeren(praefix?: string): Promise<void>;
+  /** Lokale Sicherungen (neueste zuerst). Fehlt bei Adaptern ohne dauerhafte Ablage. */
+  lokaleSicherungen?(): Promise<{ name: string; groesse: number }[]>;
+  lokaleSicherungLesen?(name: string): Promise<string | undefined>;
 }

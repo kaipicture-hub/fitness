@@ -43,6 +43,12 @@ export function createAndroidPersistenz(aufruf: Aufruf, seite = SEITE): Persiste
     async cacheLeeren(praefix) {
       await aufruf("persistenz.cacheLeeren", praefix === undefined ? {} : { praefix });
     },
+    async lokaleSicherungen() {
+      return await aufruf("persistenz.sicherungen");
+    },
+    async lokaleSicherungLesen(name) {
+      return (await aufruf("persistenz.sicherungLesen", { name }))?.inhalt;
+    },
   };
 }
 

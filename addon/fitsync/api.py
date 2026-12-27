@@ -172,7 +172,11 @@ class Api:
         return Antwort(200, {"api": API, "server_version": self.version, "user_schema": t.user_schema,
                              "min_client_schema": t.min_client_schema, "content_version": self._content_version(),
                              "server_time_ms": self.speicher.jetzt(), "besitzer_ok": ok, "epoch": self.speicher.epoch,
-                             **({"warnung": warnung} if warnung else {})})
+                             **({"warnung": warnung} if warnung else {}), **self._rueckspruch_info()})
+
+    def _rueckspruch_info(self):
+        rs = self.speicher.rueckspruch()
+        return {"rueckspruch": {"am_ms": rs.get("am_ms"), "sicherung_s": rs.get("sicherung_s")}} if rs else {}
 
     def _whoami(self, modus, headers, client_ip):
         if modus == "geraet":
@@ -222,7 +226,7 @@ class Api:
         if p.nur_lesen and changes:
             return fehler(403, "nur_lesen", "Nur lesender Zugriff (kein HA-Nutzer-Header)")
         self.speicher.aktualisiere_geraet_sync(geraet_id)
-        antwort = self.speicher.synchronisiere(us, cursor, limit, changes, epoch)
+        antwort = self.speicher.synchronisiere(us, cursor, limit, changes, epoch, geraet_id)
         antwort["server_time_ms"] = self.speicher.jetzt()
         return Antwort(200, antwort)
 
@@ -271,7 +275,12 @@ class Api:
         if pfad.endswith("/restore"):
             b = self._lese_json(lese_body, 4096)
             name = b.get("name") if isinstance(b, dict) else None
-            return Antwort(200, {"ok": True, "epoch": self.sicherungen.stelle_wieder_her(name)})
+            # modus: "rueckspruch" (Standard, Panel) = Geräte verwerfen ihren Stand; "auffuellen" = Geräte senden ihn erneut
+            modus = b.get("modus", "rueckspruch") if isinstance(b, dict) else "rueckspruch"
+            if modus not in ("rueckspruch", "auffuellen"):
+                return fehler(400, "form", "modus ungültig")
+            epoch = self.sicherungen.stelle_wieder_her(name, rueckspruch=modus == "rueckspruch")
+            return Antwort(200, {"ok": True, "epoch": epoch, "modus": modus})
         if methode == "POST":
             return Antwort(201, {"name": self.sicherungen.erstelle("manuell")})
         return Antwort(200, {"sicherungen": self.sicherungen.liste()})

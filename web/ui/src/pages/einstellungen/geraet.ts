@@ -103,7 +103,8 @@ function sicherungen(): HTMLElement {
             titel: t("einst.geraet.restoreTitel"), ja: t("einst.geraet.restoreJa"), haken: t("einst.geraet.verstanden"), aktion: "restore-ja",
             inhalt: [h("p", {}, t("einst.geraet.restoreText", { zeit })), banner({ art: "caution", text: t("einst.geraet.restoreReset") })],
             beiJa: () => {
-              void api("POST", "/api/v1/backups/restore", { name: s.name }).then(
+              // Echter Rücksprung: alle Geräte (auch dieser Browser beim folgenden Abgleich) verwerfen ihren Stand
+              void api("POST", "/api/v1/backups/restore", { name: s.name, modus: "rueckspruch" }).then(
                 () => { toast({ text: t("einst.geraet.restoreFertig") }); neu(); void syncKlient()?.sync(); },
                 (e: unknown) => toast({ text: fehlerText(e) }),
               );
