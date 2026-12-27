@@ -5,6 +5,7 @@
 import { createUuidv7, sync, type PersistenceAdapter } from "@fitness/core";
 import { appStore } from "./app.ts";
 import { setzeSyncKlient } from "./sync.ts";
+import { loeschungVorgemerkt } from "./loeschen.ts";
 
 export const KV_GERAET = "device_id";
 export const GERAET_NAME = "Browser (HA)";
@@ -15,6 +16,10 @@ const INTERVALL_MS = 120_000;
 const KEEPALIVE_MAX = 60_000;
 
 export const imAddon = (): boolean => document.querySelector('meta[name="fitness-addon"]') !== null;
+
+let geraetId: string | null = null;
+/** Geräte-ID dieses Browsers, sobald der Sync läuft. */
+export const eigeneGeraetId = (): string | null => geraetId;
 
 export interface WebGeraet {
   geraetId: string;
@@ -59,6 +64,7 @@ const holen: typeof fetch = (url, init) => {
 
 /** Client anbinden und Zeitpunkte wie Android: Start, nach Änderungen (gedrosselt), periodisch solange sichtbar, beim Verlassen. */
 export function starteWebSync(g: WebGeraet): sync.SyncClient {
+  geraetId = g.geraetId;
   const k = new sync.SyncClient({
     store: appStore(),
     transport: sync.erzeugeIngressTransport({ basis: sync.ingressBasisAus(location.href), fetchFn: holen }),
@@ -70,7 +76,7 @@ export function starteWebSync(g: WebGeraet): sync.SyncClient {
 
   const sichtbar = (): boolean => document.visibilityState === "visible";
   window.setInterval(() => { if (sichtbar()) k.planeSync(0); }, INTERVALL_MS);
-  const verlassen = (): void => { if (k.getStatus().ausstehend > 0) void k.sync(); };
+  const verlassen = (): void => { if (!loeschungVorgemerkt() && k.getStatus().ausstehend > 0) void k.sync(); };
   document.addEventListener("visibilitychange", () => { if (sichtbar()) k.planeSync(0); else verlassen(); });
   window.addEventListener("pagehide", verlassen);
   window.addEventListener("online", () => k.planeSync(0));

@@ -53,6 +53,8 @@ for (const dunkel of [false, true]) {
   await p.fill('[data-feld="eigen-notiz"]', "Sack aus dem Keller.\nZwei Bahnen.");
   ok("Formular ohne horizontalen Überlauf", !(await ueberlauf(p)));
   await bild(p, "1_formular", dunkel);
+  const ortChips = p.locator('[data-feld="eigen-ort"] button');
+  ok("Ort: Zuhause, Gym, Unterwegs/Hotel – neu alle gewählt", (await ortChips.allTextContents()).map((x) => x.trim()).join() === "Zuhause,Gym,Unterwegs/Hotel" && (await p.locator('[data-feld="eigen-ort"] button[aria-pressed="true"]').count()) === 3);
   await p.click('[data-aktion="eigene-speichern"]');
   await p.locator('[data-seite="uebung-detail"][data-bereit]').waitFor();
   const zeile = await p.evaluate(() => window.__fit.store.alle("eigene_uebungen")[0]);
@@ -134,6 +136,20 @@ for (const dunkel of [false, true]) {
   await p.reload();
   await p.locator('[data-seite="einheit"][data-bereit]').waitFor();
   ok("Nach Neuladen: Name im Plan", (await p.textContent("#app")).includes("Sandsack-Tragen"));
+
+  // Ort „Unterwegs/Hotel“: Auswahl wird genau so gespeichert und wieder vorbelegt
+  await gehe(p, `/uebungen/${id}`, "uebung-detail");
+  const orte = () => p.evaluate((i) => window.__fit.store.hole("eigene_uebungen", i).orte.join(), id);
+  const ort = (w) => p.click(`[data-feld="eigen-ort"] [data-wert="${w}"]`);
+  const speichere = async (...umschalten) => { await p.click('[data-aktion="eigene-bearbeiten"]'); for (const w of umschalten) await ort(w); await bild(p, "8_ort", dunkel); await p.click('[data-aktion="eigene-speichern"]'); await p.waitForTimeout(300); };
+  await speichere("zuhause", "gym");
+  ok("Nur Unterwegs/Hotel gespeichert", (await orte()) === "unterwegs", await orte());
+  await speichere("gym");
+  ok("Gym + Unterwegs gespeichert", (await orte()) === "gym,unterwegs", await orte());
+  await speichere("unterwegs");
+  ok("Unterwegs abgewählt: nur Gym", (await orte()) === "gym", await orte());
+  await speichere("gym");
+  ok("Keiner gewählt = überall", (await orte()) === "zuhause,gym,unterwegs", await orte());
 
   // Löschen
   await gehe(p, `/uebungen/${id}`, "uebung-detail");

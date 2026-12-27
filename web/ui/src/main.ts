@@ -13,6 +13,7 @@ import { toast } from "./components/toast.ts";
 import { t } from "./lib/texte.ts";
 import { alleinzugriff } from "./lib/eintab.ts";
 import { h } from "./lib/dom.ts";
+import { fuehreLoeschungAus } from "./lib/loeschen.ts";
 
 // WP8: UI-Grundgerüst (framework-frei, siehe docs/WP8). Plattform-Anbindung (Ping/Insets) folgt mit WP11.
 themeInit();
@@ -21,6 +22,7 @@ async function start(): Promise<void> {
   // Web/Add-on: Store dauerhaft in IndexedDB (Training übersteht Neuladen). Android-Hülle: SQLite über die Brücke (lib/huelle.ts).
   const huelle = detectPlatform().huelle;
   let webGeraet: WebGeraet | null = null;
+  let loeschung: "keine" | "ok" | "fehler" = "keine";
   if (huelle) {
     await oeffneHuellenStore(huelle);
   } else {
@@ -31,6 +33,8 @@ async function start(): Promise<void> {
         h("h1", {}, t("speicher.andererTabTitel")), h("p", {}, t("speicher.andererTab"))));
     });
     app?.replaceChildren();
+    // „Daten in diesem Browser löschen“: erst hier, mit Sperre und bevor etwas die Datenbank öffnet
+    loeschung = await fuehreLoeschungAus();
     try {
       // Jeder Browser ist ein eigenes Gerät (eigene HLC- und Sync-ID)
       const g = await bereiteWebGeraet(await oeffneWebSpeicher());
@@ -49,6 +53,7 @@ async function start(): Promise<void> {
   if ((location.hash === "" || location.hash === "#" || location.hash === "#/") && !einrichtungFertig()) history.replaceState(null, "", "#/start");
   const app = document.getElementById("app");
   if (app) baueShell(app);
+  if (loeschung === "fehler") toast({ text: t("einst.geraet.loeschenFehler") });
   if (huelle) verbindeHuelle(huelle);
   // A6.2 / FACHGRUNDLAGEN §5: Fasten-Verlaufsprüfung nach jedem Gewichtseintrag, Profil-/Beschwerdeänderung und Sync-Eingang (nicht nur beim Öffnen der Einstellungen)
   starteFastenWaechter(appStore(), () => toast({ text: t("einst.fasten.pausiertAuto") }));

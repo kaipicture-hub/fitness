@@ -25,6 +25,7 @@ import { ladeExportHerunter } from "../../lib/exportdatei.ts";
 import { detectPlatform } from "@fitness/platform";
 import { speicherSchaetzung } from "../../lib/speicherstatus.ts";
 import { huellenKarte } from "./haZugang.ts";
+import { geraetKarte } from "./geraet.ts";
 import { pruefeImport, wendeImportAn, type ImportVorschau } from "./logik.ts";
 
 const klick = <E extends HTMLElement>(el: E, f: () => void): E => { el.addEventListener("click", f); return el; };
@@ -259,5 +260,5 @@ function datenKarte(): HTMLElement {
 export function seiteEinstellungen(): HTMLElement {
   return h("div", { class: "seite", "data-seite": "einstellungen" },
     h("a", { class: "einst-zurueck", href: "#/profil" }, t("einst.zurueck")),
-    einheitKarte(), trainingKarte(), scheibenKarte(), pausenKarte(), coachingKarte(), designKarte(), orteKarte(), syncKarte(), huellenKarte(karte), datenKarte(), fastenKarte(), hilfeKarte());
+    einheitKarte(), trainingKarte(), scheibenKarte(), pausenKarte(), coachingKarte(), designKarte(), orteKarte(), syncKarte(), huellenKarte(karte), geraetKarte(karte), datenKarte(), fastenKarte(), hilfeKarte());
 }

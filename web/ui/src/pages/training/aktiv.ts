@@ -221,7 +221,7 @@ function baue(wurzel: HTMLElement, inh: Inhalt): void {
       const lb = einheit === "lb" && d.einheit === "kg";
       const wert = lb ? kgZuAnzeige(kg, "lb") : kg;
       const st = stepper({
-        label, wert, einheit: lb ? "lb" : d.einheit, schritt: lb ? lbSchritt(d.schritt) : d.schritt,
+        label, wert, leer: f === "gewicht_kg" && typeof z[f] !== "number", einheit: lb ? "lb" : d.einheit, schritt: lb ? lbSchritt(d.schritt) : d.schritt,
         min: lb ? kgZuAnzeige(d.min, "lb") : d.min, max: lb ? kgZuAnzeige(d.max, "lb") : d.max, dezimalen: lb ? 1 : d.dez,
         onChange: (anz) => {
           const v = lb ? anzeigeZuKg(anz, "lb") : anz;

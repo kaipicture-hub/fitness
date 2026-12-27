@@ -98,20 +98,23 @@ class Api:
             return self._info(modus, headers, client_ip)
         if pfad == "/api/v1/whoami" and methode == "GET":
             return self._whoami(modus, headers, client_ip)
-        bekannt = {"/api/v1/devices": "POST", "/api/v1/sync": "POST", "/api/v1/content/manifest": "GET",
+        bekannt = {"/api/v1/devices": ("GET", "POST"), "/api/v1/sync": "POST", "/api/v1/content/manifest": "GET",
                    "/api/v1/content/file": "GET", "/api/v1/export": "GET", "/api/v1/import": "POST",
                    "/api/v1/device-keys": ("GET", "POST"), "/api/v1/backups": ("GET", "POST"),
                    "/api/v1/backups/restore": "POST"}
         ist_schluessel_pfad = pfad.startswith("/api/v1/device-keys/")
-        if pfad not in bekannt and not ist_schluessel_pfad:
+        ist_geraet_pfad = pfad.startswith("/api/v1/devices/")
+        ist_einzel_pfad = ist_schluessel_pfad or ist_geraet_pfad
+        if pfad not in bekannt and not ist_einzel_pfad:
             return fehler(404, "unbekannt", "unbekannter Endpunkt")
-        erlaubt = ("DELETE",) if ist_schluessel_pfad else (bekannt[pfad] if isinstance(bekannt[pfad], tuple) else (bekannt[pfad],))
+        erlaubt = ("DELETE",) if ist_einzel_pfad else (bekannt[pfad] if isinstance(bekannt[pfad], tuple) else (bekannt[pfad],))
         if methode not in erlaubt:
             return fehler(405, "methode", "Methode nicht erlaubt")
         p, f = self._prinzipal(modus, headers, client_ip)
         if f:
             return f
-        nur_besitzer = ist_schluessel_pfad or pfad in ("/api/v1/export", "/api/v1/import", "/api/v1/device-keys",
+        # Geräte auflisten/entfernen nur Besitzer; registrieren (POST /devices) auch mit Geräteschlüssel
+        nur_besitzer = ist_einzel_pfad or (pfad == "/api/v1/devices" and methode == "GET") or pfad in ("/api/v1/export", "/api/v1/import", "/api/v1/device-keys",
                                               "/api/v1/backups", "/api/v1/backups/restore")
         if nur_besitzer and (p.art != "ingress" or p.nur_lesen):
             return fehler(403, "nur_ingress", "Nur für den Besitzer über Home-Assistant")
@@ -121,7 +124,11 @@ class Api:
         if pfad == "/api/v1/sync":
             return self._sync(p, lese_body)
         if pfad == "/api/v1/devices":
+            if methode == "GET":
+                return Antwort(200, {"geraete": self.speicher.liste_geraete()})
             return self._geraet(p, lese_body)
+        if ist_geraet_pfad:
+            return self._geraet_entfernen(pfad)
         if pfad == "/api/v1/content/manifest":
             return self._manifest()
         if pfad == "/api/v1/content/file":
@@ -246,6 +253,12 @@ class Api:
             return fehler(426, "app_aktualisieren", "App aktualisieren", min_client_schema=self.speicher.tabellen.min_client_schema)
         self.speicher.registriere_geraet(gid, name, plat, ver, us, p.user_id)
         return Antwort(200, {"ok": True, "server_time_ms": self.speicher.jetzt()})
+
+    def _geraet_entfernen(self, pfad):
+        gid = urllib.parse.unquote(pfad[len("/api/v1/devices/"):])
+        if not GERAET_ID_RE.fullmatch(gid) or not self.speicher.entferne_geraet(gid):
+            return fehler(404, "unbekannt", "Gerät nicht gefunden")
+        return Antwort(200, {"ok": True})
 
     def _import(self, p, lese_body):
         daten = self._lese_json(lese_body, MAX_IMPORT_BODY)

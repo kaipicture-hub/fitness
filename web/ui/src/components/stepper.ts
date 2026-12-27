@@ -15,6 +15,8 @@ export interface StepperOptionen {
   min?: number;
   max?: number;
   dezimalen?: number;
+  /** Noch kein Wert: zeigt „–“ statt `wert`, bis etwas eingetragen wird (auch derselbe Wert zählt dann). */
+  leer?: boolean;
   onChange?: (wert: number) => void;
 }
 
@@ -32,6 +34,7 @@ export function stepper(o: StepperOptionen): StepperElement {
   const max = o.max ?? 9999;
   const dez = o.dezimalen ?? 1;
   let wert = o.wert;
+  let leer = o.leer === true;
   const eh = (n: number): string => (n === 1 && o.einheitEinzahl ? o.einheitEinzahl : o.einheit);
 
   const wurzel = h("div", { class: "stepper", role: "group", "aria-label": o.label }) as unknown as StepperElement;
@@ -44,7 +47,7 @@ export function stepper(o: StepperOptionen): StepperElement {
   const einheitEl = wertKnopf.lastElementChild as HTMLElement;
 
   const zeichnen = (): void => {
-    const text = formatZahl(wert, dez);
+    const text = leer ? "–" : formatZahl(wert, dez);
     zahl.textContent = text;
     einheitEl.textContent = eh(wert);
     wertKnopf.setAttribute("aria-label", t("stepper.aendern", { label: o.label, wert: `${text} ${eh(wert)}` }));
@@ -52,8 +55,9 @@ export function stepper(o: StepperOptionen): StepperElement {
     plus.disabled = wert >= max;
   };
   const setze = (neu: number, ansagen: boolean): void => {
-    if (neu === wert) return;
+    if (neu === wert && !leer) return;
     wert = neu;
+    leer = false;
     zeichnen();
     if (ansagen) sage(`${formatZahl(wert, dez)} ${eh(wert)}`);
     wurzel.dispatchEvent(new CustomEvent("wert", { detail: wert, bubbles: true }));

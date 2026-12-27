@@ -322,7 +322,41 @@ class Zeilenspeicher:
     # ---- Geräte ------------------------------------------------------------------------------------------------
     def geraet_bekannt(self, geraet_id):
         with self._lock:
-            return self._hole("geraete", geraet_id) is not None
+            row = self._hole("geraete", geraet_id)
+            # Entfernte Geräte gelten als unbekannt: nutzt es doch noch jemand, registriert es sich neu (409 → POST /devices)
+            return row is not None and row["data"].get("geloescht") is not True
+
+    def liste_geraete(self):
+        """Registrierte, nicht entfernte Geräte; zuletzt aktive zuerst."""
+        aus = []
+        with self._lock:
+            for (gid, data) in self._db.execute("SELECT id,data FROM rows WHERE tbl='geraete'").fetchall():
+                d = json.loads(data)
+                if d.get("geloescht") is True:
+                    continue
+                aus.append({"id": gid, "name": d.get("name"), "plattform": d.get("plattform"),
+                            "app_version": d.get("app_version"), "zuletzt_sync_am": d.get("zuletzt_sync_am")})
+        return sorted(aus, key=lambda g: g["zuletzt_sync_am"] or 0, reverse=True)
+
+    def entferne_geraet(self, geraet_id):
+        """Löschmarke in `geraete` (wird synchronisiert) und Widerruf der an das Gerät gebundenen Schlüssel.
+        Trainingsdaten bleiben unberührt. False, wenn unbekannt oder schon entfernt."""
+        with self._lock:
+            alt = self._hole("geraete", geraet_id)
+            if alt is None or alt["data"].get("geloescht") is True:
+                return False
+            jetzt = self.jetzt()
+            self._db.execute("BEGIN IMMEDIATE")
+            try:
+                self._wende_an("geraete", geraet_id, {"geloescht": (True, self._uhr.tick(jetzt))}, None, 1)
+                self._db.execute("UPDATE geraeteschluessel SET widerrufen=? WHERE geraet_id=? AND widerrufen IS NULL",
+                                 (jetzt, geraet_id))
+                self._db.execute("COMMIT")
+                self._marke_aktualisieren()
+            except BaseException:
+                self._db.execute("ROLLBACK")
+                raise
+            return True
 
     def registriere_geraet(self, geraet_id, name, plattform, app_version, user_schema, ha_user_id=None):
         """Legt die servergepflegte Zeile in `geraete` an/aktualisiert sie (nur bei Änderung oder alt genug)."""
@@ -333,6 +367,8 @@ class Zeilenspeicher:
             if ha_user_id:
                 neu["ha_user_id"] = ha_user_id
             if alt is not None:
+                if alt["data"].get("geloescht") is True:
+                    neu["geloescht"] = False  # wieder da
                 gleich = all(alt["data"].get(k) == v for k, v in neu.items())
                 if gleich and jetzt - alt["data"].get("zuletzt_sync_am", 0) < GERAET_AKTUALISIERUNG_MS:
                     return

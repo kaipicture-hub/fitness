@@ -8,6 +8,9 @@
 .einst-datei:focus-visible + *, .einst-reihe label.btn:focus-within { outline: 2px solid var(--color-focus, var(--color-ink)); outline-offset: 2px; }
 .einst-feld { display: flex; flex-direction: column; gap: var(--space-4); margin-block: var(--space-8); }
 .einst-feld .caption { margin: 0; }
+.einst-details[data-liste] summary { justify-content: space-between; gap: var(--space-8); }
+.einst-details[data-liste] summary::after { content: "▸"; content: "▸" / ""; }
+.einst-details[data-liste][open] summary::after { content: "▾"; content: "▾" / ""; }
 .einst-pausen { display: flex; flex-direction: column; gap: var(--space-12); margin-top: var(--space-8); }
 .einst-details summary { min-height: var(--size-touch-min); display: flex; align-items: center; font-weight: var(--font-label-weight); cursor: pointer; }
 .einst-sync { display: flex; flex-direction: column; gap: var(--space-8); }

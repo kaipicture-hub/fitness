@@ -9,7 +9,8 @@ import { chip } from "../../components/chip.ts";
 import { oeffneSheet } from "../../components/sheet.ts";
 import { KATEGORIEN } from "./filter.ts";
 
-type Art = "zuhause" | "gym";
+type Art = "zuhause" | "gym" | "unterwegs";
+const ARTEN: readonly Art[] = ["zuhause", "gym", "unterwegs"];
 
 function auswahl(label: string, feld: string, werte: readonly string[], wert: string, name: (w: string) => string): { el: HTMLElement; s: HTMLSelectElement } {
   const id = neueId("eigen");
@@ -51,8 +52,9 @@ export function oeffneEigenForm(inh: Inhalt, id: string | null, fertig: (id: str
   const equipment = mehrfach(t("eigene.equipment"), "eigen-equipment", inh.equipment.map((e) => [e.id, e.kurzname ?? e.name] as [string, string]), geraete);
   equipment.el.append(h("p", { class: "caption" }, t("eigene.equipmentHinweis")));
 
-  const orte = new Set<string>((alt?.orte ?? ["zuhause", "gym"]).filter((o) => o !== "unterwegs"));
-  const ort = mehrfach(t("eigene.ort"), "eigen-ort", [["zuhause", t("ort.zuhause")], ["gym", t("ort.gym")]], orte);
+  const orte = new Set<string>(alt?.orte ?? ARTEN);
+  const ort = mehrfach(t("eigene.ort"), "eigen-ort", [["zuhause", t("ort.zuhause")], ["gym", t("ort.gym")], ["unterwegs", t("eigene.ortUnterwegs")]], orte);
+  ort.el.append(h("p", { class: "caption" }, t("eigene.ortHinweis")));
   const notizId = neueId("eigen");
   const notiz = h("textarea", { class: "feld-text", id: notizId, maxlength: 2000, "data-feld": "eigen-notiz" });
   notiz.value = alt?.notiz ?? "";
@@ -69,8 +71,8 @@ export function oeffneEigenForm(inh: Inhalt, id: string | null, fertig: (id: str
       muscles: { primary: [...haupt], secondary: [...neben] },
       // Unverändert gelassen: ODER-Gruppen (aus Altdaten/anderen Geräten) erhalten
       equipment: id && jetzt === vorher ? (alt?.equipment ?? []) : [...geraete].map((g) => [g]),
-      // beide oder keiner = überall (auch unterwegs)
-      orte: orte.size === 1 ? ([...orte] as Art[]) : ["zuhause", "gym", "unterwegs"],
+      // keiner = überall
+      orte: orte.size === 0 ? [...ARTEN] : ARTEN.filter((a) => orte.has(a)),
       notiz: notiz.value,
     } as never;
     try {

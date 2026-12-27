@@ -191,6 +191,27 @@ async function main() {
   ok("Übung nach „deutlich“: offene Sätze entfernt", await p.evaluate(() => { const s = window.__fit.store; const z = s.alle("saetze").find((x) => x.schmerz === "deutlich"); return !!z && s.alle("saetze").filter((x) => x.workout_uebung_id === z.workout_uebung_id && x.erledigt !== true).length === 0; }));
   await p.close();
 
+  // ---------- Goblet Squat: ohne Verlauf kein Gewichtsvorschlag
+  {
+    const q = await seite();
+    await q.goto(`${BASE}#/uebungen/goblet-squat`);
+    await q.waitForSelector('[data-seite="uebung-detail"][data-bereit]', { timeout: 20000 });
+    await q.click('[data-aktion="zum-training"]');
+    await q.evaluate(() => { location.hash = "/training"; }); await warteTraining(q);
+    const saetze = () => q.evaluate(() => window.__fit.store.alle("saetze", { sichtbar: true }).map((z) => z.gewicht_kg ?? null));
+    const wert = () => q.locator('.tr-satz-aktiv [data-feld="gewicht_kg"] .stepper-wert').innerText();
+    ok("Goblet Squat: Gewicht leer (kein 20-kg-Vorschlag), Wiederholungen vorbelegt", (await saetze()).every((g) => g === null) && /–\s*kg/.test(await wert()) && (await q.evaluate(() => window.__fit.store.alle("saetze").every((z) => z.wdh > 0))), `${await wert()} ${JSON.stringify(await saetze())}`);
+    await shot(q, "23_goblet_leer");
+    await q.click('[data-aktion="satz-fertig"]'); await q.waitForTimeout(300);
+    ok("Ohne Gewicht nicht abschließbar (Hinweis)", (await q.evaluate(() => window.__fit.store.alle("saetze").every((z) => z.erledigt !== true))) && /Gewicht/.test(await q.evaluate(() => document.body.innerText)));
+    await q.locator('.tr-satz-aktiv [data-feld="gewicht_kg"] .stepper-knopf').nth(1).click();
+    await q.waitForTimeout(200);
+    await q.click('[data-aktion="satz-fertig"]'); await q.waitForTimeout(400);
+    const nachher = await saetze();
+    ok("Beim ersten Satz eingetragen: Folgesätze übernehmen das Gewicht", nachher.length > 1 && nachher.every((g) => g !== null && g > 0 && g === nachher[0]), JSON.stringify(nachher));
+    await q.close();
+  }
+
   // ---------- Darstellung: dunkel, 200 % Schrift, reduzierte Bewegung
   for (const [name, o] of [["dunkel", { dunkel: true }], ["schrift200", { zoom: true }], ["reduziert", { reduziert: true }]]) {
     p = await seite(o);

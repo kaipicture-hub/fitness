@@ -38,6 +38,9 @@ const STANDARD: Record<TrackingTyp, Partial<Record<Feld, number>>> = {
   zeit_cardio: { zeit_s: 600 },
 };
 
+/** Ohne Gewichtsvorschlag: ohne Verlauf und Plangewicht bleibt das Feld leer, eingetragen wird beim ersten Satz. */
+const OHNE_STARTGEWICHT: ReadonlySet<string> = new Set(["goblet-squat"]);
+
 // ------------------------------------------------------------------ Einstellungen
 export function einstellung<T>(schluessel: string): T {
   const z = appStore().hole("settings", schluessel);
@@ -181,7 +184,7 @@ function startwerte(x: UiUebung, wid: string, ziel: PlanSatzZiel | undefined, vo
   const tr = x.tracking as TrackingTyp;
   const w: Record<string, number> = {};
   for (const f of FELDER[tr]) {
-    const quelle = vorher?.[f] ?? davor?.[f] ?? (f === "wdh" ? ziel?.wdh_max ?? ziel?.wdh_min : ziel?.[f as keyof PlanSatzZiel]) ?? STANDARD[tr][f];
+    const quelle = vorher?.[f] ?? davor?.[f] ?? (f === "wdh" ? ziel?.wdh_max ?? ziel?.wdh_min : ziel?.[f as keyof PlanSatzZiel]) ?? (f === "gewicht_kg" && OHNE_STARTGEWICHT.has(x.id) ? undefined : STANDARD[tr][f]);
     if (typeof quelle === "number") w[f] = quelle;
   }
   void wid;
@@ -256,6 +259,11 @@ export function schliesseSatz(wid: string, x: UiUebung, wu: WorkoutUebung, satz:
     treffer = pruefeRekorde(profil, rekorde, kandidat).treffer;
   }
   s.aendere("saetze", satz["id"], { erledigt: true, erledigt_am: jetzt } as never);
+  // Leer angelegte Folgesätze (OHNE_STARTGEWICHT) übernehmen das gerade eingetragene Gewicht
+  const kg = satz["gewicht_kg"];
+  if (typeof kg === "number" && satz["satz_typ"] !== "aufwaerm") {
+    for (const z of saetzeVon(wu["id"])) if (z["erledigt"] !== true && z["satz_typ"] !== "aufwaerm" && z["gewicht_kg"] === undefined && FELDER[x.tracking as TrackingTyp].includes("gewicht_kg")) s.aendere("saetze", z["id"], { gewicht_kg: kg } as never);
+  }
   const alle = workoutUebungen(wid);
   const letzteUebung = alle.at(-1)?.["id"] === wu["id"];
   const offen = saetzeVon(wu["id"]).some((z) => z["erledigt"] !== true && z["id"] !== satz["id"]);

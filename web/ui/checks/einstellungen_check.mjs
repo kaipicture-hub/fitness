@@ -178,6 +178,24 @@ async function main() {
     await ende(q, "sync");
   }
 
+  // ---------- Daten in diesem Browser löschen (ohne Home Assistant: deutliche Warnung)
+  {
+    const q = await seite();
+    await q.evaluate(() => window.__fit.store.einfuegen("koerperwerte", { datum: "2026-12-01", gewicht_kg: 80 }));
+    ok("Ohne Add-on: keine Sicherungen/Geräteliste, nur Löschen", (await q.locator('[data-bereich="einst-geraet"] [data-liste]').count()) === 0 && (await q.locator('[data-aktion="daten-loeschen"]').count()) === 1);
+    await q.click('[data-aktion="daten-loeschen"]');
+    ok("Warnung „unwiderruflich verloren“, Export angeboten, Knopf gesperrt", /unwiderruflich verloren/.test(await q.locator("dialog[open]").innerText()) && /Daten exportieren/.test(await q.locator("dialog[open]").innerText()) && (await q.getAttribute('dialog[open] [data-aktion="loeschen-ja"]', "aria-disabled")) === "true");
+    await shot(q, "21_loeschen_ohne_sync");
+    await q.locator('dialog[open] button:has-text("Abbrechen")').click();
+    ok("Abbrechen: Daten bleiben", (await q.evaluate(() => window.__fit.store.alle("koerperwerte").length)) === 1);
+    await q.click('[data-aktion="daten-loeschen"]');
+    await q.check("dialog[open] .einst-haken");
+    await q.click('dialog[open] [data-aktion="loeschen-ja"]');
+    await q.waitForSelector('[data-seite="start"]');
+    ok("Gelöscht: leerer Start mit Einrichtung", (await q.evaluate(() => window.__fit.store.alle("koerperwerte").length + window.__fit.store.alle("settings").length)) === 0);
+    await ende(q, "loeschen");
+  }
+
   // ---------- Export → Import mit Vorschau
   let exportText = "";
   {
