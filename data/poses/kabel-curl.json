@@ -1,0 +1,269 @@
+{
+  "id": "kabel-curl",
+  "version": 2,
+  "views": [
+    {
+      "id": "seite",
+      "cam": "side",
+      "yaw": 12,
+      "titel": "Seite"
+    },
+    {
+      "id": "front",
+      "cam": "front",
+      "pitch": 4,
+      "titel": "Front"
+    }
+  ],
+  "props": [
+    {
+      "type": "floor",
+      "cx": 15,
+      "w": 160,
+      "d": 100
+    },
+    {
+      "type": "cable",
+      "pulley": [
+        46,
+        14,
+        0
+      ],
+      "to": "grip_l+grip_r",
+      "handle": "none",
+      "pulley_axis": [
+        0,
+        0,
+        1
+      ],
+      "tower": {
+        "x": 54,
+        "top": 120
+      }
+    },
+    {
+      "type": "bar",
+      "from": "grip_r",
+      "to": "grip_l",
+      "extend": 8
+    },
+    {
+      "type": "box",
+      "at": [
+        52,
+        62,
+        0
+      ],
+      "size": [
+        8,
+        124,
+        12
+      ],
+      "color": "equip_light",
+      "crop": false,
+      "layer": "under"
+    }
+  ],
+  "hands": {
+    "both": "fist"
+  },
+  "keyframes": [
+    {
+      "name": "unten",
+      "pose": {
+        "root": [
+          0,
+          93
+        ],
+        "trunk": 1,
+        "hip_l": 2,
+        "hip_abd_l": 2,
+        "knee_l": 4,
+        "neck": 2,
+        "shoulder_l": 3,
+        "shoulder_plane_l": 10,
+        "shoulder_rot_l": 20,
+        "elbow_l": 10,
+        "wrist_l": 0
+      },
+      "fix": [
+        {
+          "point": "heel_l",
+          "at": [
+            -4,
+            0,
+            null
+          ]
+        },
+        {
+          "point": "ball_l",
+          "on": "floor"
+        }
+      ],
+      "free": [
+        "root",
+        "hip",
+        "ankle"
+      ],
+      "hold": 0.3
+    },
+    {
+      "name": "oben",
+      "pose": {
+        "shoulder_l": 8,
+        "shoulder_plane_l": 10,
+        "shoulder_rot_l": -12,
+        "elbow_l": 135,
+        "wrist_l": 0
+      },
+      "fix": [
+        {
+          "point": "heel_l",
+          "at": "keep"
+        },
+        {
+          "point": "ball_l",
+          "on": "floor"
+        }
+      ],
+      "free": [
+        "root",
+        "hip",
+        "ankle"
+      ],
+      "hold": 0.5
+    }
+  ],
+  "end_keyframe": "oben",
+  "tempo": [
+    {
+      "dauer": 2.0,
+      "typ": "konzentrisch"
+    },
+    {
+      "dauer": 2.0,
+      "typ": "exzentrisch"
+    }
+  ],
+  "phasen": {
+    "unten": {
+      "titel": "Unten",
+      "sr": "Aufrechter Stand vor dem tiefen Kabelzug, die Stange hängt im Untergriff an gestreckten Armen."
+    },
+    "oben": {
+      "titel": "Oben",
+      "sr": "Die Stange ist zur Brust gecurlt, die Oberarme bleiben am Rumpf."
+    }
+  },
+  "cues": [
+    {
+      "phase": "unten",
+      "offset": 0.0,
+      "text": "Ellbogen am Körper.",
+      "wdh": "erste"
+    },
+    {
+      "phase": "oben",
+      "offset": 0.1,
+      "text": "Spannung im Kabel.",
+      "wdh": "jede"
+    }
+  ],
+  "pfeile": [
+    {
+      "point": "grip_l",
+      "von": "unten",
+      "nach": "oben",
+      "offset": [
+        10,
+        0,
+        0
+      ],
+      "views": [
+        "seite"
+      ]
+    }
+  ],
+  "fehler": [
+    {
+      "id": "schwung-ruecken",
+      "titel": "Schwung aus dem Rücken",
+      "text": "Gewicht senken, Oberkörper bleibt ruhig.",
+      "marker": {
+        "point": "low_back",
+        "r": 9,
+        "views": [
+          "seite"
+        ],
+        "kf": [
+          "oben"
+        ]
+      },
+      "keyframes": {
+        "oben": {
+          "pose": {
+            "trunk": -18,
+            "hip_l": -16,
+            "shoulder_l": 8,
+            "elbow_l": 135
+          },
+          "fix": [
+            {
+              "point": "heel_l",
+              "at": "keep"
+            },
+            {
+              "point": "ball_l",
+              "on": "floor"
+            }
+          ],
+          "free": [
+            "root",
+            "ankle",
+            "knee"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ellbogen-vor",
+      "titel": "Ellbogen wandern nach vorn",
+      "text": "Oberarme am Rumpf fixieren.",
+      "marker": {
+        "point": "elbow_l",
+        "r": 8,
+        "views": [
+          "seite"
+        ],
+        "kf": [
+          "oben"
+        ]
+      },
+      "keyframes": {
+        "oben": {
+          "pose": {
+            "shoulder_l": 40,
+            "elbow_l": 125,
+            "shoulder_rot_l": -8
+          },
+          "fix": [
+            {
+              "point": "heel_l",
+              "at": "keep"
+            },
+            {
+              "point": "ball_l",
+              "on": "floor"
+            }
+          ],
+          "free": [
+            "root",
+            "hip",
+            "ankle"
+          ]
+        }
+      }
+    }
+  ],
+  "anpassungen": []
+}

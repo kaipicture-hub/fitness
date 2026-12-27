@@ -1,0 +1,285 @@
+{
+  "id": "kh-curl",
+  "version": 2,
+  "views": [
+    {
+      "id": "seite",
+      "cam": "side",
+      "yaw": 12,
+      "titel": "Seite"
+    },
+    {
+      "id": "front",
+      "cam": "front",
+      "pitch": 4,
+      "titel": "Front"
+    }
+  ],
+  "props": [
+    {
+      "type": "floor",
+      "cx": 0,
+      "w": 140,
+      "d": 100
+    },
+    {
+      "type": "dumbbell",
+      "attach": "grip_l",
+      "axis": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "type": "dumbbell",
+      "attach": "grip_r",
+      "axis": [
+        0,
+        0,
+        1
+      ]
+    }
+  ],
+  "hands": {
+    "both": "fist"
+  },
+  "keyframes": [
+    {
+      "name": "unten",
+      "pose": {
+        "root": [
+          0,
+          93
+        ],
+        "trunk": 1,
+        "hip_l": 2,
+        "hip_abd_l": 2,
+        "knee_l": 4,
+        "neck": 2,
+        "shoulder_l": 3,
+        "shoulder_plane_l": 10,
+        "shoulder_rot_l": 20,
+        "elbow_l": 10,
+        "wrist_l": 0
+      },
+      "fix": [
+        {
+          "point": "heel_l",
+          "at": [
+            -4,
+            0,
+            null
+          ]
+        },
+        {
+          "point": "ball_l",
+          "on": "floor"
+        }
+      ],
+      "free": [
+        "root",
+        "hip",
+        "ankle"
+      ],
+      "hold": 0.3
+    },
+    {
+      "name": "oben",
+      "pose": {
+        "shoulder_l": 8,
+        "shoulder_plane_l": 10,
+        "shoulder_rot_l": 0,
+        "elbow_l": 135,
+        "wrist_l": 0
+      },
+      "fix": [
+        {
+          "point": "heel_l",
+          "at": "keep"
+        },
+        {
+          "point": "ball_l",
+          "on": "floor"
+        }
+      ],
+      "free": [
+        "root",
+        "hip",
+        "ankle"
+      ],
+      "hold": 0.5
+    }
+  ],
+  "end_keyframe": "oben",
+  "tempo": [
+    {
+      "dauer": 2.0,
+      "typ": "konzentrisch"
+    },
+    {
+      "dauer": 2.0,
+      "typ": "exzentrisch"
+    }
+  ],
+  "phasen": {
+    "unten": {
+      "titel": "Unten",
+      "sr": "Aufrechter Stand, die Arme hängen mit Kurzhanteln im Untergriff am Körper."
+    },
+    "oben": {
+      "titel": "Oben",
+      "sr": "Die Ellbogen sind gebeugt, die Hanteln vor den Schultern, die Oberarme bleiben am Rumpf."
+    }
+  },
+  "cues": [
+    {
+      "phase": "unten",
+      "offset": 0.0,
+      "text": "Ellbogen am Körper.",
+      "wdh": "erste"
+    },
+    {
+      "phase": "oben",
+      "offset": 0.1,
+      "text": "Oben anspannen.",
+      "wdh": "jede"
+    }
+  ],
+  "pfeile": [
+    {
+      "point": "grip_l",
+      "von": "unten",
+      "nach": "oben",
+      "offset": [
+        10,
+        0,
+        0
+      ],
+      "views": [
+        "seite"
+      ]
+    }
+  ],
+  "fehler": [
+    {
+      "id": "schwung-ruecken",
+      "titel": "Schwung aus dem Rücken",
+      "text": "Gewicht senken, Oberkörper bleibt ruhig stehen.",
+      "marker": {
+        "point": "low_back",
+        "r": 9,
+        "views": [
+          "seite"
+        ],
+        "kf": [
+          "oben"
+        ]
+      },
+      "keyframes": {
+        "oben": {
+          "pose": {
+            "trunk": -18,
+            "hip_l": -16,
+            "shoulder_l": 8,
+            "elbow_l": 135
+          },
+          "fix": [
+            {
+              "point": "heel_l",
+              "at": "keep"
+            },
+            {
+              "point": "ball_l",
+              "on": "floor"
+            }
+          ],
+          "free": [
+            "root",
+            "ankle",
+            "knee"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ellbogen-vor",
+      "titel": "Ellbogen wandern nach vorn",
+      "text": "Oberarme am Rumpf fixieren, nur der Unterarm bewegt sich.",
+      "marker": {
+        "point": "elbow_l",
+        "r": 8,
+        "views": [
+          "seite"
+        ],
+        "kf": [
+          "oben"
+        ]
+      },
+      "keyframes": {
+        "oben": {
+          "pose": {
+            "shoulder_l": 40,
+            "elbow_l": 125,
+            "shoulder_rot_l": -6
+          },
+          "fix": [
+            {
+              "point": "heel_l",
+              "at": "keep"
+            },
+            {
+              "point": "ball_l",
+              "on": "floor"
+            }
+          ],
+          "free": [
+            "root",
+            "hip",
+            "ankle"
+          ]
+        }
+      }
+    }
+  ],
+  "anpassungen": [
+    {
+      "id": "leicht",
+      "titel": "Unten nicht ganz strecken",
+      "text": "Nimm leichtere Hanteln, unten den Ellbogen nicht ganz strecken.",
+      "marke": {
+        "point": "elbow_l",
+        "kf": "unten",
+        "views": [
+          "seite"
+        ]
+      },
+      "keyframes": {
+        "unten": {
+          "pose": {
+            "elbow_l": 26
+          },
+          "fix": [
+            {
+              "point": "heel_l",
+              "at": [
+                -4,
+                0,
+                null
+              ]
+            },
+            {
+              "point": "ball_l",
+              "on": "floor"
+            }
+          ],
+          "free": [
+            "root",
+            "hip",
+            "ankle"
+          ]
+        }
+      }
+    }
+  ]
+}
