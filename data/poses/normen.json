@@ -2616,9 +2616,10 @@
      "titel": "Bank zu steil",
      "quelle": "descriptions: 'Bank zu steil'",
      "marker": {
-      "punkt": "torso_up",
+      "punkt": "chest",
       "ansicht": 1,
-      "kf": "umkehr"
+      "kf": "umkehr",
+      "punkt_vorher": "torso_up"
      },
      "pruefungen": [
       {
@@ -2857,9 +2858,10 @@
      "titel": "Rücken löst sich von der Lehne",
      "quelle": "descriptions: 'Rücken löst sich'",
      "marker": {
-      "punkt": "torso_lo",
+      "punkt": "low_back",
       "ansicht": 1,
-      "kf": "umkehr"
+      "kf": "umkehr",
+      "punkt_vorher": "torso_lo"
      },
      "pruefungen": [
       {
@@ -3397,9 +3399,10 @@
      "titel": "Oberkörper schwingt",
      "quelle": "descriptions: 'Oberkörper schwingt'",
      "marker": {
-      "punkt": "torso_lo",
+      "punkt": "low_back",
       "ansicht": 2,
-      "kf": "umkehr"
+      "kf": "umkehr",
+      "punkt_vorher": "torso_lo"
      },
      "pruefungen": [
       {
@@ -4312,9 +4315,10 @@
      "titel": "Hohlkreuz",
      "quelle": "descriptions: 'Hohlkreuz'",
      "marker": {
-      "punkt": "torso_lo",
+      "punkt": "low_back",
       "ansicht": 1,
-      "kf": "umkehr"
+      "kf": "umkehr",
+      "punkt_vorher": "torso_lo"
      },
      "pruefungen": [
       {
@@ -4589,9 +4593,10 @@
      "titel": "Hohlkreuz",
      "quelle": "descriptions: 'Hohlkreuz'",
      "marker": {
-      "punkt": "torso_lo",
+      "punkt": "low_back",
       "ansicht": 1,
-      "kf": "umkehr"
+      "kf": "umkehr",
+      "punkt_vorher": "torso_lo"
      },
      "pruefungen": [
       {
@@ -4852,9 +4857,10 @@
      "titel": "Hohlkreuz",
      "quelle": "descriptions: 'Hohlkreuz'",
      "marker": {
-      "punkt": "torso_lo",
+      "punkt": "low_back",
       "ansicht": 1,
-      "kf": "umkehr"
+      "kf": "umkehr",
+      "punkt_vorher": "torso_lo"
      },
      "pruefungen": [
       {
@@ -5575,9 +5581,10 @@
      "titel": "Schwung",
      "quelle": "descriptions: 'Schwung'",
      "marker": {
-      "punkt": "torso_lo",
+      "punkt": "low_back",
       "ansicht": 2,
-      "kf": "umkehr"
+      "kf": "umkehr",
+      "punkt_vorher": "torso_lo"
      },
      "pruefungen": [
       {
@@ -5821,9 +5828,10 @@
      "titel": "Oberkörper schwingt",
      "quelle": "descriptions: 'Oberkörper schwingt'",
      "marker": {
-      "punkt": "torso_lo",
+      "punkt": "low_back",
       "ansicht": 1,
-      "kf": "umkehr"
+      "kf": "umkehr",
+      "punkt_vorher": "torso_lo"
      },
      "pruefungen": [
       {
@@ -6164,7 +6172,9 @@
      "Oben: Unterarm kollidiert mit dem Rumpf, wenn shoulder_rot_l > −20 (FK: −10 -> 1,3 cm, +20 -> 10 cm). Eichwert −28.",
      "Hantel schwingt (3. Fehler aus descriptions) bleibt ohne Spur (Bewegungsfehler)."
     ],
-    "ease": null
+    "ease": null,
+    "varianten_reihenfolge": [],
+    "varianten_hinweis": "Opus R3 2026-12-27: keine Variante in dieser Familie (Bankstütz). Einarmige Stand-Varianten: rudern-einarmig-vorgebeugt (kb-rudern), rudern-einarmig-stand (kabel-/band-rudern-einarmig)."
    },
    "_status": "freigegeben Opus 2026-12-27 (Gate 9: Eichpose kh-rudern-einarmig angenommen, out/review/opus_gate_9/bericht.md)."
   },
@@ -6278,9 +6288,10 @@
      "titel": "Rücken wird rund",
      "quelle": "descriptions: 'Rücken wird rund'",
      "marker": {
-      "punkt": "torso_up",
+      "punkt": "upper_back",
       "ansicht": 1,
-      "kf": "start"
+      "kf": "start",
+      "punkt_vorher": "torso_up"
      },
      "pruefungen": [
       {
@@ -6327,9 +6338,10 @@
      "titel": "Oberkörper richtet sich auf",
      "quelle": "descriptions: 'Oberkörper richtet sich auf'",
      "marker": {
-      "punkt": "torso_lo",
+      "punkt": "low_back",
       "ansicht": 1,
-      "kf": "umkehr"
+      "kf": "umkehr",
+      "punkt_vorher": "torso_lo"
      },
      "pruefungen": [
       {
@@ -6387,7 +6399,8 @@
    "_meta": {
     "muster": "ziehen-horizontal",
     "uebungen": [
-     "lh-rudern"
+     "lh-rudern",
+     "lh-rudern-untergriff"
     ],
     "ansichten": {
      "haupt": "side",
@@ -6415,7 +6428,11 @@
      "Basis trunk 48-68 abgeleitet von RDL (54-61): Ellenbogenraum der Stange zwischen Knie/Schienbein (Bar vor den Knien) in der ersten Pose prüfen.",
      "'leichteres Gewicht' im Anpassungstext nicht abbildbar."
     ],
-    "ease": null
+    "ease": null,
+    "varianten_reihenfolge": [
+     "lh-rudern (Eichpose)",
+     "lh-rudern-untergriff (nur Untergriff; nach eigener FK-Probe rudern-lh, R2 Befund 2)"
+    ]
    },
    "_status": "vorläufig – Eichung an erster Pose (Opus 2026-12-07)"
   },
@@ -6517,9 +6534,10 @@
      "titel": "Brust löst sich vom Polster",
      "quelle": "descriptions: 'Brust löst sich'",
      "marker": {
-      "punkt": "torso_up",
+      "punkt": "chest",
       "ansicht": 1,
-      "kf": "umkehr"
+      "kf": "umkehr",
+      "punkt_vorher": "torso_up"
      },
      "pruefungen": [
       {
@@ -6743,9 +6761,10 @@
      "titel": "Oberkörper lehnt zurück",
      "quelle": "descriptions: 'Oberkörper lehnt zurück'",
      "marker": {
-      "punkt": "torso_lo",
+      "punkt": "low_back",
       "ansicht": 1,
-      "kf": "umkehr"
+      "kf": "umkehr",
+      "punkt_vorher": "torso_lo"
      },
      "pruefungen": [
       {
@@ -6782,9 +6801,10 @@
      "titel": "Rücken wird rund",
      "quelle": "descriptions: 'Rücken wird rund'",
      "marker": {
-      "punkt": "torso_up",
+      "punkt": "upper_back",
       "ansicht": 1,
-      "kf": "start"
+      "kf": "start",
+      "punkt_vorher": "torso_up"
      },
      "pruefungen": [
       {
@@ -7529,9 +7549,10 @@
      "titel": "Oberkörper lehnt zurück",
      "quelle": "descriptions: 'Oberkörper lehnt zurück'",
      "marker": {
-      "punkt": "torso_lo",
+      "punkt": "low_back",
       "ansicht": 1,
-      "kf": "umkehr"
+      "kf": "umkehr",
+      "punkt_vorher": "torso_lo"
      },
      "pruefungen": [
       {
@@ -7711,9 +7732,10 @@
      "titel": "Rücken rundet ein",
      "quelle": "descriptions: 'Rücken rundet ein'",
      "marker": {
-      "punkt": "torso_up",
+      "punkt": "upper_back",
       "ansicht": 2,
-      "kf": "umkehr"
+      "kf": "umkehr",
+      "punkt_vorher": "torso_up"
      },
      "pruefungen": [
       {
@@ -7752,9 +7774,10 @@
      "titel": "Schwung aus dem Oberkörper",
      "quelle": "descriptions: 'Schwung aus dem Oberkörper'",
      "marker": {
-      "punkt": "torso_lo",
+      "punkt": "low_back",
       "ansicht": 2,
-      "kf": "umkehr"
+      "kf": "umkehr",
+      "punkt_vorher": "torso_lo"
      },
      "pruefungen": [
       {
@@ -7996,9 +8019,10 @@
      "titel": "Schwung aus dem Körper",
      "quelle": "descriptions: 'Schwung aus dem Körper'",
      "marker": {
-      "punkt": "torso_lo",
+      "punkt": "low_back",
       "ansicht": 2,
-      "kf": "umkehr"
+      "kf": "umkehr",
+      "punkt_vorher": "torso_lo"
      },
      "pruefungen": [
       {
@@ -8169,9 +8193,10 @@
      "titel": "Hohlkreuz",
      "quelle": "descriptions: 'Hohlkreuz'",
      "marker": {
-      "punkt": "torso_lo",
+      "punkt": "low_back",
       "ansicht": 2,
-      "kf": "umkehr"
+      "kf": "umkehr",
+      "punkt_vorher": "torso_lo"
      },
      "pruefungen": [
       {
@@ -8424,9 +8449,10 @@
      "titel": "Oberkörper dreht mit",
      "quelle": "descriptions: 'Oberkörper dreht mit'",
      "marker": {
-      "punkt": "torso_up",
+      "punkt": "upper_back",
       "ansicht": 1,
-      "kf": "umkehr"
+      "kf": "umkehr",
+      "punkt_vorher": "torso_up"
      },
      "pruefungen": [
       {
@@ -9263,9 +9289,10 @@
      "titel": "Schwung aus dem Oberkörper",
      "quelle": "descriptions: 'Schwung aus dem Oberkörper'",
      "marker": {
-      "punkt": "torso_lo",
+      "punkt": "low_back",
       "ansicht": 1,
-      "kf": "umkehr"
+      "kf": "umkehr",
+      "punkt_vorher": "torso_lo"
      },
      "pruefungen": [
       {
@@ -9448,9 +9475,10 @@
      "titel": "Rücken wird hohl",
      "quelle": "descriptions: 'Rücken wird hohl'",
      "marker": {
-      "punkt": "torso_lo",
+      "punkt": "low_back",
       "ansicht": 1,
-      "kf": "umkehr"
+      "kf": "umkehr",
+      "punkt_vorher": "torso_lo"
      },
      "pruefungen": [
       {
@@ -9867,9 +9895,10 @@
      "titel": "Körper pendelt",
      "quelle": "descriptions: 'Körper pendelt'",
      "marker": {
-      "punkt": "torso_lo",
+      "punkt": "low_back",
       "ansicht": 1,
-      "kf": "umkehr"
+      "kf": "umkehr",
+      "punkt_vorher": "torso_lo"
      },
      "pruefungen": [
       {
@@ -10580,9 +10609,10 @@
      "titel": "Nur Ellbogen bewegen",
      "quelle": "descriptions: 'Nur Ellbogen bewegen'",
      "marker": {
-      "punkt": "torso_up",
+      "punkt": "upper_back",
       "ansicht": 1,
-      "kf": "umkehr"
+      "kf": "umkehr",
+      "punkt_vorher": "torso_up"
      },
      "pruefungen": [
       {
@@ -11401,9 +11431,10 @@
      "titel": "Körper schwingt",
      "quelle": "descriptions: 'Körper schwingt'",
      "marker": {
-      "punkt": "torso_lo",
+      "punkt": "low_back",
       "ansicht": 1,
-      "kf": "umkehr"
+      "kf": "umkehr",
+      "punkt_vorher": "torso_lo"
      },
      "pruefungen": [
       {
@@ -12215,9 +12246,10 @@
      "titel": "Nur die Arme schwingen",
      "quelle": "descriptions: 'Nur die Arme schwingen'",
      "marker": {
-      "punkt": "torso_up",
+      "punkt": "upper_back",
       "ansicht": 1,
-      "kf": "umkehr"
+      "kf": "umkehr",
+      "punkt_vorher": "torso_up"
      },
      "pruefungen": [
       {
@@ -12255,9 +12287,10 @@
      "titel": "Rücken rundet ein",
      "quelle": "descriptions: 'Rücken rundet ein'",
      "marker": {
-      "punkt": "torso_up",
+      "punkt": "upper_back",
       "ansicht": 2,
-      "kf": "umkehr"
+      "kf": "umkehr",
+      "punkt_vorher": "torso_up"
      },
      "pruefungen": [
       {
@@ -12668,9 +12701,10 @@
      "titel": "Oberkörper dreht mit",
      "quelle": "descriptions: 'Oberkörper dreht mit'",
      "marker": {
-      "punkt": "torso_up",
+      "punkt": "chest",
       "ansicht": 2,
-      "kf": "umkehr"
+      "kf": "umkehr",
+      "punkt_vorher": "torso_up"
      },
      "pruefungen": [
       {
@@ -12933,9 +12967,10 @@
      "titel": "Rücken rundet ein",
      "quelle": "descriptions: 'Rücken rundet ein'",
      "marker": {
-      "punkt": "torso_up",
+      "punkt": "upper_back",
       "ansicht": 2,
-      "kf": "umkehr"
+      "kf": "umkehr",
+      "punkt_vorher": "torso_up"
      },
      "pruefungen": [
       {
@@ -14036,6 +14071,56 @@
        "kommentar": "Wie Beinpresse/Bridge: Valgus im Frontbild."
       }
      ]
+    },
+    "fersen-heben-ab": {
+     "titel": "Fersen heben ab",
+     "quelle": "descriptions: 'Fersen heben ab'",
+     "marker": {
+      "punkt": "heel_l",
+      "ansicht": 1,
+      "kf": "umkehr"
+     },
+     "pruefungen": [
+      {
+       "kf": "umkehr",
+       "messung": "punkt_y",
+       "text": "Fersen 3-6 cm abgehoben",
+       "min": 3,
+       "max": 6,
+       "punkt": "heel_l",
+       "kommentar": "Gewicht auf den Zehen: Kniebelastung. | Opus-Normentwurf 2026-12-27 (FK-Probe opus_normen_naechste): 3..12 -> 3..6. Starrer Fuß ohne Zehengelenk: ab ≈ 5 cm Fersenhub stecken die Zehen > 1,5 cm im Boden (FK: Sprunggelenk 13 -> Ferse 4,6, Zehen −1,4; Sprunggelenk 10 -> −1,7 = Fehler)."
+      },
+      {
+       "kf": "umkehr",
+       "messung": "bild_sichtbar",
+       "text": "Seite: Ferse sichtbar",
+       "min": 1,
+       "max": 1,
+       "ansicht": 1,
+       "punkt": "heel_l",
+       "kommentar": "A2"
+      },
+      {
+       "kf": "umkehr",
+       "messung": "bild_dy",
+       "text": "Seite: Ferse >= 2,5 cm über Zehenspitze (Bild)",
+       "min": 2.5,
+       "ansicht": 1,
+       "punkt": "heel_l",
+       "bezug": "toe_tip_l",
+       "kommentar": "Sichtbar."
+      },
+      {
+       "kf": "umkehr",
+       "messung": "dy",
+       "text": "Tiefe wie Basis (Hüfte auf Kniehöhe)",
+       "max": 3,
+       "punkt": "root",
+       "bezug": "knee_l",
+       "kommentar": "Opus-Normentwurf 2026-12-27 (FK-Probe opus_normen_naechste): Gate-6-Regel (nur die Ferse ändert sich). FK −0,8."
+      }
+     ],
+     "kommentar": "Übernommen aus kniebeuge (gleiche Norm 3-6 cm). SPUR ERST NACH ZEHENGELENK (bericht §3a): FK goblet mit allen Spuren: ankle_l 12 -> Ferse 4,6 cm, aber 'kaum sichtbar' 2,9 % (< 3 %); ankle 11,5 -> 1,5 cm im Boden + 3,0 %; ankle 11 -> 1,6 cm im Boden. Starrer Fuß: kein Fenster. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
     }
    },
    "anpassungen": {
@@ -14320,9 +14405,10 @@
      "titel": "Oberkörper kippt vor",
      "quelle": "descriptions: 'Oberkörper kippt vor'",
      "marker": {
-      "punkt": "torso_up",
+      "punkt": "upper_back",
       "ansicht": 1,
-      "kf": "umkehr"
+      "kf": "umkehr",
+      "punkt_vorher": "torso_up"
      },
      "pruefungen": [
       {
@@ -14364,6 +14450,65 @@
        "kommentar": "Klar vorgekippt."
       }
      ]
+    },
+    "ruecken-rund": {
+     "titel": "Rücken rundet sich",
+     "quelle": "descriptions: 'Rücken rundet sich'",
+     "marker": {
+      "punkt": "upper_back",
+      "ansicht": 1,
+      "kf": "umkehr"
+     },
+     "pruefungen": [
+      {
+       "kf": "umkehr",
+       "messung": "gelenk",
+       "text": "Rundrücken (spine 22-45)",
+       "min": 22,
+       "max": 45,
+       "gelenk": "spine",
+       "kommentar": "Basis -6..10. | Opus-Normentwurf 2026-12-27 (FK-Probe opus_normen_naechste): FK spine 28 / trunk 38 -> Bildwinkel erfüllt."
+      },
+      {
+       "kf": "umkehr",
+       "messung": "bild_sichtbar",
+       "text": "Seite: Rücken sichtbar",
+       "min": 1,
+       "max": 1,
+       "ansicht": 1,
+       "punkt": "upper_back",
+       "kommentar": "A2"
+      },
+      {
+       "kf": "umkehr",
+       "messung": "bild_winkel",
+       "text": "Seite: Rückenlinie Kopf-Brustrücken-Hüfte im Bild < 136° (Rundung)",
+       "max": 136,
+       "ansicht": 1,
+       "a": "head",
+       "b": "upper_back",
+       "c": "root",
+       "kommentar": "Probe bei Rumpf 60°: gerade 147°, spine 25: 133°, spine 40: 125°."
+      },
+      {
+       "kf": "umkehr",
+       "messung": "dy",
+       "text": "Tiefe wie Basis (Hüfte auf Kniehöhe)",
+       "max": 3,
+       "punkt": "root",
+       "bezug": "knee_l",
+       "kommentar": "Opus-Normentwurf 2026-12-27 (FK-Probe opus_normen_naechste): Gate-6-Regel. FK −1,7."
+      },
+      {
+       "kf": "umkehr",
+       "messung": "punkt_y",
+       "text": "Fersen bleiben am Boden",
+       "max": 1.5,
+       "punkt": "heel_l",
+       "kommentar": "Opus-Normentwurf 2026-12-27 (FK-Probe opus_normen_naechste): Gate-6-Regel. FK 0."
+      }
+     ],
+     "kommentar": "Übernommen aus kniebeuge. FK lh-kniebeuge spine 28 / trunk 38: Bildwinkel 130,2 (Basis 143,6), Tiefe dy −1,6, Fersen 0. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
     }
    },
    "anpassungen": {
@@ -14876,36 +15021,95 @@
        "kommentar": "Sichtbar."
       }
      ]
-    }
-   },
-   "anpassungen": {
-    "hoeher": {
-     "titel": "Höher an der Wand (Knie ~120°)",
+    },
+    "becken-sackt": {
+     "titel": "Becken sackt tiefer",
+     "quelle": "descriptions: 'Becken sackt tiefer'",
+     "marker": {
+      "punkt": "seat",
+      "ansicht": 1,
+      "kf": "alle"
+     },
      "pruefungen": [
       {
        "kf": "alle",
        "messung": "gelenk",
-       "text": "Knie 112-135°",
-       "min": 112,
-       "max": 135,
+       "text": "Knie 100-125° gebeugt (unter 90/90)",
        "gelenk": "knee_l",
-       "kommentar": "Höher = leichter."
+       "min": 100,
+       "max": 125,
+       "kommentar": "Basis 85-105. FK 105,5. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+      },
+      {
+       "kf": "alle",
+       "messung": "dy",
+       "text": "Hüfte deutlich unter Kniehöhe (cm)",
+       "punkt": "root",
+       "bezug": "knee_l",
+       "min": -20,
+       "max": -6,
+       "kommentar": "Basis −0,3; FK −11,4. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+      },
+      {
+       "kf": "alle",
+       "messung": "bild_dy",
+       "text": "Seite: Gesäß im Bild tief unter dem Knie (cm)",
+       "ansicht": 1,
+       "punkt": "seat",
+       "bezug": "knee_l",
+       "max": -15,
+       "kommentar": "Basis −9,5; FK −20,6. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+      },
+      {
+       "kf": "alle",
+       "messung": "bild_sichtbar",
+       "text": "Seite: Gesäß sichtbar",
+       "ansicht": 1,
+       "punkt": "seat",
+       "min": 1,
+       "max": 1,
+       "kommentar": "A2. FK 1. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
       },
       {
        "kf": "alle",
        "messung": "gelenk",
-       "text": "Hüfte 105-128°",
-       "min": 105,
-       "max": 128,
+       "text": "Rücken trotzdem an der Wand",
+       "gelenk": "trunk",
+       "min": -4,
+       "max": 6,
+       "kommentar": "Gate-6-Regel. FK 0. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+      }
+     ]
+    }
+   },
+   "anpassungen": {
+    "hoeher": {
+     "titel": "Höher an der Wand (Kniebeugung ~60°)",
+     "pruefungen": [
+      {
+       "kf": "alle",
+       "messung": "gelenk",
+       "text": "Knie 45-72° gebeugt (höher)",
+       "gelenk": "knee_l",
+       "min": 45,
+       "max": 72,
+       "kommentar": "Korrektur: 112-135 war der Innenwinkel; 'gelenk' misst die Beugung (Basis ~90). FK 58,6. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+      },
+      {
+       "kf": "alle",
+       "messung": "gelenk",
+       "text": "Hüfte 45-75° gebeugt",
        "gelenk": "hip_l",
-       "kommentar": "Folge."
+       "min": 45,
+       "max": 75,
+       "kommentar": "Korrektur Innenwinkel 105-128 -> Beugung. FK 58,5. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
       }
      ],
      "ersetzt": [
       "gelenk@alle:knee_l",
       "gelenk@alle:hip_l"
      ],
-     "kommentar": "Höhere Stellung ersetzt 90/90."
+     "kommentar": "Höhere Stellung ersetzt 90/90 (Ersatznormen 45-72 / 45-75). Schienbein senkrecht, Knie über dem Knöchel und Rücken an der Wand bleiben aktiv. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
     }
    },
    "_meta": {
@@ -15409,9 +15613,10 @@
      "titel": "Oberkörper kippt vor",
      "quelle": "descriptions: 'Oberkörper kippt vor'",
      "marker": {
-      "punkt": "torso_lo",
+      "punkt": "low_back",
       "ansicht": 1,
-      "kf": "umkehr"
+      "kf": "umkehr",
+      "punkt_vorher": "torso_lo"
      },
      "pruefungen": [
       {
@@ -15997,9 +16202,10 @@
      "titel": "Oberkörper kippt vor",
      "quelle": "descriptions: 'Oberkörper kippt vor'",
      "marker": {
-      "punkt": "torso_lo",
+      "punkt": "low_back",
       "ansicht": 1,
-      "kf": "start"
+      "kf": "start",
+      "punkt_vorher": "torso_lo"
      },
      "pruefungen": [
       {
@@ -16170,9 +16376,10 @@
      "titel": "Schwung aus dem Körper",
      "quelle": "descriptions: 'Schwung aus dem Körper'",
      "marker": {
-      "punkt": "torso_lo",
+      "punkt": "low_back",
       "ansicht": 1,
-      "kf": "umkehr"
+      "kf": "umkehr",
+      "punkt_vorher": "torso_lo"
      },
      "pruefungen": [
       {
@@ -16408,9 +16615,10 @@
      "titel": "Schwung aus dem Rücken",
      "quelle": "descriptions: 'Schwung aus dem Rücken'",
      "marker": {
-      "punkt": "torso_lo",
+      "punkt": "low_back",
       "ansicht": 1,
-      "kf": "umkehr"
+      "kf": "umkehr",
+      "punkt_vorher": "torso_lo"
      },
      "pruefungen": [
       {
@@ -16542,9 +16750,10 @@
      "titel": "Oberkörper kippt vor",
      "quelle": "descriptions: 'Oberkörper kippt vor'",
      "marker": {
-      "punkt": "torso_lo",
+      "punkt": "low_back",
       "ansicht": 1,
-      "kf": "umkehr"
+      "kf": "umkehr",
+      "punkt_vorher": "torso_lo"
      },
      "pruefungen": [
       {
@@ -16581,9 +16790,10 @@
      "titel": "Schwung aus dem Körper",
      "quelle": "descriptions: 'Schwung aus dem Körper'",
      "marker": {
-      "punkt": "torso_lo",
+      "punkt": "low_back",
       "ansicht": 1,
-      "kf": "umkehr"
+      "kf": "umkehr",
+      "punkt_vorher": "torso_lo"
      },
      "pruefungen": [
       {
@@ -16790,9 +17000,10 @@
      "titel": "Schwung aus dem Körper",
      "quelle": "descriptions: 'Schwung aus dem Körper'",
      "marker": {
-      "punkt": "torso_lo",
+      "punkt": "low_back",
       "ansicht": 2,
-      "kf": "umkehr"
+      "kf": "umkehr",
+      "punkt_vorher": "torso_lo"
      },
      "pruefungen": [
       {
@@ -17181,9 +17392,10 @@
      "titel": "Rücken löst sich",
      "quelle": "descriptions: 'Rücken löst sich'",
      "marker": {
-      "punkt": "torso_lo",
+      "punkt": "low_back",
       "ansicht": 2,
-      "kf": "umkehr"
+      "kf": "umkehr",
+      "punkt_vorher": "torso_lo"
      },
      "pruefungen": [
       {
@@ -17395,9 +17607,10 @@
      "titel": "Oberkörper kippt",
      "quelle": "descriptions: 'Oberkörper kippt'",
      "marker": {
-      "punkt": "torso_lo",
+      "punkt": "low_back",
       "ansicht": 2,
-      "kf": "umkehr"
+      "kf": "umkehr",
+      "punkt_vorher": "torso_lo"
      },
      "pruefungen": [
       {
@@ -18582,9 +18795,10 @@
      "titel": "Rücken wird rund",
      "quelle": "descriptions: 'Rücken wird rund' (kreuzheben)",
      "marker": {
-      "punkt": "torso_up",
+      "punkt": "upper_back",
       "ansicht": 1,
-      "kf": "start"
+      "kf": "start",
+      "punkt_vorher": "torso_up"
      },
      "pruefungen": [
       {
@@ -18920,9 +19134,10 @@
      "titel": "Rücken rundet sich",
      "quelle": "descriptions: 'Rücken rundet sich'",
      "marker": {
-      "punkt": "torso_up",
+      "punkt": "upper_back",
       "ansicht": 1,
-      "kf": "start"
+      "kf": "start",
+      "punkt_vorher": "torso_up"
      },
      "pruefungen": [
       {
@@ -19276,9 +19491,10 @@
      "titel": "Rücken wird rund",
      "quelle": "descriptions: 'Rücken wird rund'",
      "marker": {
-      "punkt": "torso_up",
+      "punkt": "upper_back",
       "ansicht": 1,
-      "kf": "start"
+      "kf": "start",
+      "punkt_vorher": "torso_up"
      },
      "pruefungen": [
       {
@@ -19714,7 +19930,9 @@
     "muster": "hueftbeuge",
     "uebungen": [
      "hip-thrust",
-     "lh-hip-thrust"
+     "lh-hip-thrust",
+     "kh-hip-thrust",
+     "mp-hip-thrust"
     ],
     "ansichten": {
      "haupt": "side",
@@ -19750,7 +19968,13 @@
      "Hände am Becken verdecken in der Seitenansicht die Taille nicht, aber low_back liegt unten (nicht sichtbar): Sichtnormen am Bauch.",
      "lh-hip-thrust: Stange über dem Becken (Kontakt Polster/Becken) – Requisit-Lage im Varianten-Lauf eichen."
     ],
-    "ease": null
+    "ease": null,
+    "varianten_reihenfolge": [
+     "hip-thrust (Eichpose)",
+     "lh-hip-thrust",
+     "kh-hip-thrust (Hantel quer auf dem Becken, Achse z)",
+     "mp-hip-thrust (erst nach Requisit-Batch Multipresse)"
+    ]
    },
    "_status": "freigegeben Opus 2026-12-27 (Gate 9: Eichpose hip-thrust angenommen, out/review/opus_gate_9/bericht.md)."
   },
@@ -19905,9 +20129,10 @@
      "titel": "Rücken wird rund",
      "quelle": "descriptions: 'Rücken wird rund'",
      "marker": {
-      "punkt": "torso_up",
+      "punkt": "upper_back",
       "ansicht": 1,
-      "kf": "start"
+      "kf": "start",
+      "punkt_vorher": "torso_up"
      },
      "pruefungen": [
       {
@@ -21251,9 +21476,10 @@
      "titel": "Oberkörper hängt am Lenker",
      "quelle": "descriptions: 'Oberkörper hängt am Lenker'",
      "marker": {
-      "punkt": "torso_up",
+      "punkt": "upper_back",
       "ansicht": 1,
-      "kf": "alle"
+      "kf": "alle",
+      "punkt_vorher": "torso_up"
      },
      "pruefungen": [
       {
@@ -21492,9 +21718,10 @@
      "titel": "Oberkörper hängt nach vorn",
      "quelle": "descriptions: 'Oberkörper hängt nach vorn'",
      "marker": {
-      "punkt": "torso_up",
+      "punkt": "upper_back",
       "ansicht": 1,
-      "kf": "alle"
+      "kf": "alle",
+      "punkt_vorher": "torso_up"
      },
      "pruefungen": [
       {
@@ -21731,9 +21958,10 @@
      "titel": "Rücken rundet sich",
      "quelle": "descriptions: 'Rücken rundet sich'",
      "marker": {
-      "punkt": "torso_up",
+      "punkt": "upper_back",
       "ansicht": 1,
-      "kf": "start"
+      "kf": "start",
+      "punkt_vorher": "torso_up"
      },
      "pruefungen": [
       {
@@ -22968,9 +23196,10 @@
      "titel": "Oberkörper wippt",
      "quelle": "descriptions: 'Oberkörper wippt'",
      "marker": {
-      "punkt": "torso_up",
+      "punkt": "upper_back",
       "ansicht": 2,
-      "kf": "umkehr"
+      "kf": "umkehr",
+      "punkt_vorher": "torso_up"
      },
      "pruefungen": [
       {
@@ -23900,9 +24129,10 @@
      "titel": "Rücken rundet sich",
      "quelle": "descriptions: 'Rücken rundet sich'",
      "marker": {
-      "punkt": "torso_up",
+      "punkt": "upper_back",
       "ansicht": 1,
-      "kf": "alle"
+      "kf": "alle",
+      "punkt_vorher": "torso_up"
      },
      "pruefungen": [
       {
@@ -24642,9 +24872,10 @@
      "titel": "Oberkörper lehnt nach vorn",
      "quelle": "descriptions: 'Oberkörper lehnt nach vorn'",
      "marker": {
-      "punkt": "torso_up",
+      "punkt": "upper_back",
       "ansicht": 1,
-      "kf": "alle"
+      "kf": "alle",
+      "punkt_vorher": "torso_up"
      },
      "pruefungen": [
       {
@@ -25065,9 +25296,10 @@
      "titel": "Rücken rundet sich",
      "quelle": "descriptions: 'Rücken rundet sich'",
      "marker": {
-      "punkt": "torso_up",
+      "punkt": "upper_back",
       "ansicht": 1,
-      "kf": "alle"
+      "kf": "alle",
+      "punkt_vorher": "torso_up"
      },
      "pruefungen": [
       {
@@ -25822,9 +26054,10 @@
      "titel": "Rücken rundet sich",
      "quelle": "descriptions: 'Rücken rundet sich'",
      "marker": {
-      "punkt": "torso_up",
+      "punkt": "upper_back",
       "ansicht": 2,
-      "kf": "alle"
+      "kf": "alle",
+      "punkt_vorher": "torso_up"
      },
      "pruefungen": [
       {
@@ -27014,6 +27247,1525 @@
     "ease": null
    },
    "_status": "vorläufig – Eichung an erster Pose (Opus 2026-12-07)"
+  },
+  "hip-thrust-einbeinig": {
+   "pruefungen": [
+    {
+     "kf": "start",
+     "messung": "gelenk",
+     "text": "Start: Knie 70-105°",
+     "min": 70,
+     "max": 105,
+     "gelenk": "knee_l",
+     "kommentar": "Füße hüftbreit."
+    },
+    {
+     "kf": "umkehr",
+     "messung": "gelenk",
+     "text": "Oben: Knie ~90°",
+     "min": 82,
+     "max": 108,
+     "gelenk": "knee_l",
+     "kommentar": "Schienbein ~senkrecht."
+    },
+    {
+     "kf": "umkehr",
+     "messung": "segment_vertikal",
+     "text": "Oben: Schienbein senkrecht (<= 12°)",
+     "max": 12,
+     "segment": "shin_l",
+     "kommentar": "Wie glute-bridge."
+    },
+    {
+     "kf": "umkehr",
+     "messung": "abstand_linie",
+     "text": "Oben: Schulter-Hüfte-Knie in einer Linie (cm)",
+     "min": -3,
+     "max": 3,
+     "punkt": "root",
+     "a": "knee_l",
+     "b": "upper_back",
+     "kommentar": "Hüfte voll gestreckt."
+    },
+    {
+     "kf": "umkehr",
+     "messung": "gelenk",
+     "text": "Oben: Rücken neutral (kein Hohlkreuz)",
+     "min": -5,
+     "max": 10,
+     "gelenk": "spine",
+     "kommentar": "Wie glute-bridge."
+    },
+    {
+     "kf": "umkehr",
+     "messung": "gelenk",
+     "text": "Oben: Kinn leicht eingezogen",
+     "min": 0,
+     "max": 12,
+     "gelenk": "neck",
+     "kommentar": "Blick nach vorn."
+    },
+    {
+     "kf": "start",
+     "messung": "punkt_y",
+     "text": "Start: Gesäß 6-24 cm über dem Boden",
+     "min": 6,
+     "max": 24,
+     "punkt": "root",
+     "kommentar": "Knapp über dem Boden. | Opus-Normentwurf 2026-12-27 (FK-Probe opus_normen_naechste): FK Bank 43, trunk −46 -> 20,1 (Hüftgelenk, Gesäß ≈ 10 cm tiefer)."
+    },
+    {
+     "kf": "umkehr",
+     "messung": "punkt_y",
+     "text": "Oben: Hüfte auf Bankhöhe (38-56 cm)",
+     "min": 38,
+     "max": 56,
+     "punkt": "root",
+     "kommentar": "Hüfte auf Schulterhöhe."
+    },
+    {
+     "kf": "alle",
+     "messung": "dz",
+     "text": "Knie über den Füßen (z)",
+     "min": -3,
+     "max": 3,
+     "punkt": "knee_l",
+     "bezug": "toe_l",
+     "kommentar": "Kein Valgus."
+    },
+    {
+     "kf": "umkehr",
+     "messung": "bild_dx",
+     "text": "Ansicht 2: Knie über der Ferse (Bild)",
+     "min": -4,
+     "max": 5,
+     "ansicht": 2,
+     "punkt": "knee_l",
+     "bezug": "heel_l",
+     "kommentar": "Winkel."
+    },
+    {
+     "kf": "umkehr",
+     "messung": "bild_sichtbar",
+     "text": "Ansicht 2: Knie sichtbar",
+     "min": 1,
+     "max": 1,
+     "ansicht": 2,
+     "punkt": "knee_l",
+     "kommentar": "A2"
+    },
+    {
+     "kf": "start",
+     "messung": "kamera_pitch",
+     "text": "Ansicht 2: Front 0-25°",
+     "min": 0,
+     "max": 25,
+     "ansicht": 2,
+     "kommentar": "Front/Seitenwechsel."
+    },
+    {
+     "kf": "start",
+     "messung": "kamera_pitch",
+     "text": "Ansicht 1: Seite horizontal",
+     "min": 0,
+     "max": 12,
+     "ansicht": 1,
+     "kommentar": "Seite."
+    },
+    {
+     "kf": "alle",
+     "messung": "gelenk",
+     "text": "Spielbein angewinkelt (Knie 75-110°)",
+     "gelenk": "knee_r",
+     "min": 75,
+     "max": 110,
+     "kommentar": "FK 95. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+    },
+    {
+     "kf": "umkehr",
+     "messung": "segment_vertikal",
+     "text": "Oben: Spielbein-Oberschenkel ~senkrecht (<= 15°)",
+     "segment": "thigh_r",
+     "max": 15,
+     "kommentar": "FK 6,1. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+    },
+    {
+     "kf": "alle",
+     "messung": "punkt_y",
+     "text": "Spielbeinfuß frei in der Luft (cm)",
+     "punkt": "heel_r",
+     "min": 8,
+     "kommentar": "FK unten 15,6. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+    },
+    {
+     "kf": "umkehr",
+     "messung": "dy",
+     "text": "Oben: Becken waagerecht (cm, Spielbein- minus Standbeinseite)",
+     "punkt": "hip_r",
+     "bezug": "hip_l",
+     "min": -2,
+     "max": 2,
+     "kommentar": "FK 0. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+    },
+    {
+     "kf": "umkehr",
+     "messung": "bild_dy",
+     "text": "Ansicht 2 (Front): Becken waagerecht im Bild (cm)",
+     "ansicht": 2,
+     "punkt": "hip_r",
+     "bezug": "hip_l",
+     "min": -2,
+     "max": 2,
+     "kommentar": "FK 0. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+    }
+   ],
+   "fehler": {
+    "hohlkreuz": {
+     "titel": "Hohlkreuz oben",
+     "quelle": "descriptions: 'Hohlkreuz oben'",
+     "marker": {
+      "punkt": "waist",
+      "ansicht": 1,
+      "kf": "umkehr"
+     },
+     "pruefungen": [
+      {
+       "kf": "umkehr",
+       "messung": "gelenk",
+       "text": "Oben: LWS überstreckt",
+       "min": -26,
+       "max": -12,
+       "gelenk": "spine",
+       "kommentar": "Basis -5..10."
+      },
+      {
+       "kf": "umkehr",
+       "messung": "bild_sichtbar",
+       "text": "Seite: Bauch/LWS-Bogen sichtbar",
+       "min": 1,
+       "max": 1,
+       "ansicht": 1,
+       "punkt": "navel",
+       "kommentar": "A2 | Opus-Normentwurf 2026-12-27 (FK-Probe opus_normen_naechste): low_back -> navel. low_back liegt in der Seitenansicht auf der Unterseite (FK sichtbar 0), der Bogen zeigt sich am Bauch."
+      },
+      {
+       "kf": "umkehr",
+       "messung": "bild_winkel",
+       "text": "Seite: Rückenlinie Kopf-Brustrücken-Hüfte im Bild >= 150° (gestreckt/hohl)",
+       "min": 150,
+       "ansicht": 1,
+       "a": "head",
+       "b": "upper_back",
+       "c": "root",
+       "kommentar": "Opus-Normentwurf 2026-12-27 (FK-Probe opus_normen_naechste): ≥ 160 -> ≥ 150 (geeicht). FK Basis 139,6, Hohlkreuz spine −18: 154,2, −24: 157,6 (Kopf dann 7 cm im Polster)."
+      },
+      {
+       "kf": "umkehr",
+       "messung": "punkt_y",
+       "text": "Hüfte trotzdem oben (38-56 cm)",
+       "min": 38,
+       "max": 56,
+       "punkt": "root",
+       "kommentar": "Opus-Normentwurf 2026-12-27 (FK-Probe opus_normen_naechste): Gate-6-Regel. FK 52."
+      },
+      {
+       "kf": "umkehr",
+       "messung": "gelenk",
+       "text": "Knie wie Basis (75-108°)",
+       "min": 75,
+       "max": 108,
+       "gelenk": "knee_l",
+       "kommentar": "Opus-Normentwurf 2026-12-27 (FK-Probe opus_normen_naechste): Gate-6-Regel; untere Grenze 75 (Becken kippt, Knie öffnet leicht, FK 83)."
+      }
+     ]
+    },
+    "becken-kippt": {
+     "titel": "Hüfte kippt zur Seite",
+     "quelle": "descriptions: 'Hüfte kippt zur Seite'",
+     "marker": {
+      "punkt": "hip_r",
+      "ansicht": 2,
+      "kf": "umkehr"
+     },
+     "pruefungen": [
+      {
+       "kf": "umkehr",
+       "messung": "dy",
+       "text": "Oben: Spielbeinseite des Beckens sinkt ab (cm)",
+       "punkt": "hip_r",
+       "bezug": "hip_l",
+       "min": -9,
+       "max": -3.5,
+       "kommentar": "pelvis_rot +15 / spine_rot −15 (Schultern bleiben flach). FK −4,8. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+      },
+      {
+       "kf": "umkehr",
+       "messung": "bild_dy",
+       "text": "Ansicht 2 (Front): Becken im Bild schief (cm)",
+       "ansicht": 2,
+       "punkt": "hip_r",
+       "bezug": "hip_l",
+       "max": -3,
+       "kommentar": "FK −4,5. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+      },
+      {
+       "kf": "umkehr",
+       "messung": "bild_sichtbar",
+       "text": "Ansicht 2: Hüfte sichtbar",
+       "ansicht": 2,
+       "punkt": "hip_r",
+       "min": 1,
+       "max": 1,
+       "kommentar": "A2. FK 1. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+      },
+      {
+       "kf": "umkehr",
+       "messung": "punkt_y",
+       "text": "Hüfte trotzdem oben (38-56 cm)",
+       "punkt": "root",
+       "min": 38,
+       "max": 56,
+       "kommentar": "Gate-6-Regel. FK 51,8. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+      },
+      {
+       "kf": "umkehr",
+       "messung": "gelenk",
+       "text": "Standbein-Knie wie Basis (75-108°)",
+       "gelenk": "knee_l",
+       "min": 75,
+       "max": 108,
+       "kommentar": "Gate-6-Regel. FK 82. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+      }
+     ]
+    }
+   },
+   "anpassungen": {},
+   "umkehr_typ": "konzentrisch",
+   "_meta": {
+    "muster": "hueftbeuge",
+    "uebungen": [
+     "hip-thrust-einbeinig"
+    ],
+    "ansichten": {
+     "haupt": "side",
+     "zweite": "front",
+     "pitch": 12,
+     "yaw": 12,
+     "zeigt": "Seite: Standbein-Linie Schulter-Hüfte-Knie, Schienbein senkrecht. Front (Pitch 20): Becken waagerecht, Knie über dem Fuß.",
+     "pitch1": 0
+    },
+    "startkonvention": "Wie Eichpose hip-thrust (unten/oben, Schulterblätter auf der Bankkante, Hände am Becken palm_l/palm_r to hip_front [2,4,±15]). Standbein links (kameranah), Spielbein rechts angewinkelt: hip_r 95, knee_r 95, ankle_r 0 in allen Keyframes. mirror:false, asymmetrisch:true.",
+    "requisiten": [
+     {
+      "typ": "bench",
+      "x": "[-120, -40]",
+      "height": 43,
+      "w_z": 40,
+      "zweck": "shoulder_blade at [-45, 43, null] (Bankkante x −40), danach keep: Schulterblätter drehen über die Kante. upper_back liegt dann 2–4 cm unter der Oberkante an der Kante (kein Kontaktpunkt)."
+     },
+     {
+      "typ": "floor",
+      "zweck": "heel_l at [42, 0, null], ball_l on floor, danach keep"
+     }
+    ],
+    "isometrisch": false,
+    "erbt": null,
+    "anpassungen_ohne_pose_spur": {},
+    "varianten_reihenfolge": [
+     "hip-thrust-einbeinig (Eichpose; erst nach Rig-Erweiterung pelvis_rot)"
+    ],
+    "unsicherheiten": [
+     "BLOCKER becken-kippt: braucht pelvis_rot (Drehung um die Becken-Längsachse). roll/yaw sind bei waagerechtem Rumpf gleichwertig (Gimbal); 15° Kippen bräuchte yaw ≈ 90 / roll ≈ −90 -> Figur dreht sich im Übergang. FK-Probe mit In-Prozess-Rig probe/rig_pelvis.py.",
+     "'Schwung statt Kraft' (3. Fehler) ohne Spur."
+    ],
+    "ease": null,
+    "mirror": false,
+    "asymmetrisch": true
+   },
+   "_status": "vorläufig – Normfreigabe vor dem Bau Opus 2026-12-27 (FK-Probe, out/review/opus_normen_r3); Eichpose-Lauf erst nach Rig-Erweiterung pelvis_rot (bericht §3a). 'freigegeben' erst nach dem Eichpose-Gate (§9.1)."
+  },
+  "ohne-normentwurf": {
+   "pruefungen": [
+    {
+     "kf": "start",
+     "messung": "punkt_y",
+     "text": "GESPERRT: für diese Übung gibt es noch keinen Normentwurf (Opus R3) – nicht bauen",
+     "punkt": "root",
+     "min": 9999,
+     "kommentar": "Absichtlich unerfüllbar: verhindert den Rückfall auf fremde Familiennormen (App-Familie 'rudern' = Kabel-Vorlage). | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+    }
+   ],
+   "fehler": {},
+   "anpassungen": {},
+   "umkehr_typ": "konzentrisch",
+   "_meta": {
+    "muster": null,
+    "uebungen": [],
+    "zweck": "Platzhalter-Zuordnung bis zum eigenen Normentwurf (Liste: opus_normen_r3/bericht.md §1)"
+   },
+   "_status": "gesperrt – kein Normentwurf (Opus 2026-12-27, opus_normen_r3)"
+  },
+  "rudern-einarmig-stand": {
+   "pruefungen": [
+    {
+     "kf": "alle",
+     "messung": "gelenk",
+     "text": "Oberkörper aufrecht (leicht vor)",
+     "gelenk": "trunk",
+     "min": -3,
+     "max": 15,
+     "kommentar": "FK 6-8. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+    },
+    {
+     "kf": "alle",
+     "messung": "gelenk",
+     "text": "Rücken gerade",
+     "gelenk": "spine",
+     "min": -4,
+     "max": 8,
+     "kommentar": "FK 0. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+    },
+    {
+     "kf": "alle",
+     "messung": "gelenk",
+     "text": "Oberkörper dreht nicht",
+     "gelenk": "spine_rot",
+     "min": -8,
+     "max": 8,
+     "kommentar": "Fehler oberkoerper-dreht. FK 0. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+    },
+    {
+     "kf": "alle",
+     "messung": "gelenk",
+     "text": "Knie leicht gebeugt",
+     "gelenk": "knee_l",
+     "min": 4,
+     "max": 25,
+     "kommentar": "FK 12-13. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+    },
+    {
+     "kf": "start",
+     "messung": "gelenk",
+     "text": "Arm vorn gestreckt",
+     "gelenk": "elbow_l",
+     "min": 0,
+     "max": 15,
+     "kommentar": "FK 6. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+    },
+    {
+     "kf": "start",
+     "messung": "dx",
+     "text": "Griff weit vorn (cm vor der Schulter)",
+     "punkt": "grip_l",
+     "bezug": "shoulder_l",
+     "min": 40,
+     "kommentar": "FK 52,7. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+    },
+    {
+     "kf": "umkehr",
+     "messung": "abstand_linie",
+     "text": "Ellbogen hinter der Rumpflinie (cm)",
+     "punkt": "elbow_l",
+     "a": "root",
+     "b": "shoulder_l",
+     "min": -30,
+     "max": -8,
+     "kommentar": "FK −17,5. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+    },
+    {
+     "kf": "umkehr",
+     "messung": "dx",
+     "text": "Griff an der Hüfte (cm vor dem Hüftgelenk)",
+     "punkt": "grip_l",
+     "bezug": "hip_l",
+     "min": -6,
+     "max": 18,
+     "kommentar": "FK 9,8. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+    },
+    {
+     "kf": "umkehr",
+     "messung": "dy",
+     "text": "Griff auf Hüft-/Taillenhöhe (cm)",
+     "punkt": "grip_l",
+     "bezug": "hip_l",
+     "min": -2,
+     "max": 16,
+     "kommentar": "FK 8,8. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+    },
+    {
+     "kf": "umkehr",
+     "messung": "arm_abspreizung",
+     "text": "Ellbogen nah am Körper (3-30°)",
+     "min": 3,
+     "max": 30,
+     "kommentar": "FK 6,6. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+    },
+    {
+     "kf": "umkehr",
+     "messung": "gelenk",
+     "text": "Schulterblatt zurückgezogen (cm)",
+     "gelenk": "scap_pro_l",
+     "max": -2,
+     "kommentar": "FK −4. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+    },
+    {
+     "kf": "umkehr",
+     "messung": "dy",
+     "text": "Schultern gleich hoch (cm)",
+     "punkt": "shoulder_top_l",
+     "bezug": "shoulder_top_r",
+     "min": -3,
+     "max": 3,
+     "kommentar": "Schutz gegen schulter-hochgezogen. FK −0,7. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+    },
+    {
+     "kf": "umkehr",
+     "messung": "bild_dx",
+     "text": "Ansicht 2 (Rücken): Ellbogen neben dem Körper (cm)",
+     "ansicht": 2,
+     "punkt": "elbow_l",
+     "bezug": "shoulder_l",
+     "min": -6,
+     "max": 8,
+     "kommentar": "FK 3,1. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+    },
+    {
+     "kf": "umkehr",
+     "messung": "bild_sichtbar",
+     "text": "Ansicht 2: Ellbogen sichtbar",
+     "ansicht": 2,
+     "punkt": "elbow_l",
+     "min": 1,
+     "max": 1,
+     "kommentar": "A2. FK 1. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+    },
+    {
+     "kf": "start",
+     "messung": "kamera_pitch",
+     "text": "Ansicht 2: Rücken leicht von oben (10-35°)",
+     "ansicht": 2,
+     "min": 10,
+     "max": 35,
+     "kommentar": "FK 25. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+    },
+    {
+     "kf": "start",
+     "messung": "kamera_pitch",
+     "text": "Ansicht 1: Seite horizontal",
+     "ansicht": 1,
+     "min": 0,
+     "max": 12,
+     "kommentar": "Seite. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+    }
+   ],
+   "fehler": {
+    "oberkoerper-dreht": {
+     "titel": "Oberkörper dreht auf",
+     "quelle": "descriptions: 'Oberkörper dreht auf'",
+     "marker": {
+      "punkt": "shoulder_top_l",
+      "ansicht": 1,
+      "kf": "umkehr"
+     },
+     "pruefungen": [
+      {
+       "kf": "umkehr",
+       "messung": "gelenk",
+       "text": "Oberkörper dreht zur Zugseite auf",
+       "gelenk": "spine_rot",
+       "min": -35,
+       "max": -15,
+       "kommentar": "Negativ öffnet zur Zugseite (wie rudern-kh-einarmig). FK −24. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+      },
+      {
+       "kf": "umkehr",
+       "messung": "bild_dx",
+       "text": "Seite: Zugschulter deutlich hinter der anderen (Bild, cm)",
+       "ansicht": 1,
+       "punkt": "shoulder_l",
+       "bezug": "shoulder_r",
+       "max": -17,
+       "kommentar": "Basis −10,7; FK −22,4. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+      },
+      {
+       "kf": "umkehr",
+       "messung": "bild_sichtbar",
+       "text": "Seite: Schulter sichtbar",
+       "ansicht": 1,
+       "punkt": "shoulder_top_l",
+       "min": 1,
+       "max": 1,
+       "kommentar": "A2. FK 1. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+      },
+      {
+       "kf": "umkehr",
+       "messung": "abstand_linie",
+       "text": "Zug trotzdem vollständig",
+       "punkt": "elbow_l",
+       "a": "root",
+       "b": "shoulder_l",
+       "min": -30,
+       "max": -8,
+       "kommentar": "Gate-6-Regel. FK −18,0. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+      }
+     ]
+    },
+    "schulter-hochgezogen": {
+     "titel": "Schulter hochgezogen",
+     "quelle": "descriptions: 'Schulter hochgezogen'",
+     "marker": {
+      "punkt": "shoulder_top_l",
+      "ansicht": 2,
+      "kf": "umkehr"
+     },
+     "pruefungen": [
+      {
+       "kf": "umkehr",
+       "messung": "gelenk",
+       "text": "Schulterblatt gehoben (cm)",
+       "gelenk": "scap_elev_l",
+       "min": 4,
+       "max": 6,
+       "kommentar": "FK 6 (Rig-Anschlag 6). | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+      },
+      {
+       "kf": "umkehr",
+       "messung": "dy",
+       "text": "Zugschulter höher (cm)",
+       "punkt": "shoulder_top_l",
+       "bezug": "shoulder_top_r",
+       "min": 4,
+       "kommentar": "Basis −0,7; FK 5,3. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+      },
+      {
+       "kf": "umkehr",
+       "messung": "bild_dy",
+       "text": "Ansicht 2 (Rücken): Zugschulter im Bild höher (cm)",
+       "ansicht": 2,
+       "punkt": "shoulder_top_l",
+       "bezug": "shoulder_top_r",
+       "min": 3.5,
+       "kommentar": "Basis −1,0; FK 4,7. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+      },
+      {
+       "kf": "umkehr",
+       "messung": "bild_sichtbar",
+       "text": "Ansicht 2: Schulter sichtbar",
+       "ansicht": 2,
+       "punkt": "shoulder_top_l",
+       "min": 1,
+       "max": 1,
+       "kommentar": "A2. FK 1. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+      }
+     ]
+    }
+   },
+   "anpassungen": {},
+   "umkehr_typ": "konzentrisch",
+   "_meta": {
+    "muster": "ziehen-horizontal",
+    "uebungen": [
+     "kabel-rudern-einarmig",
+     "band-rudern-einarmig"
+    ],
+    "ansichten": {
+     "haupt": "side",
+     "zweite": "back",
+     "pitch": 14,
+     "yaw": 12,
+     "zeigt": "Seite: aufrechter Stand, Griff von vorn zur Hüfte, Ellbogen dorsal. Rücken (Pitch 25): Schulter unten, Ellbogen am Körper.",
+     "pitch1": 0
+    },
+    "startkonvention": "Start = vorn (Arm gestreckt, Schulterblatt vorgeschoben, Griff auf Rollenhöhe); Umkehr = hinten (Griff an der Hüfte, Ellbogen dorsal). mirror:false, asymmetrisch:true, Zug links, rechter Arm hängt locker; Seitenwechsel nur im Text. Stand frontal zur Rolle.",
+    "requisiten": [
+     {
+      "typ": "floor",
+      "zweck": "beide Füße hüftbreit: heel_* at [-4,0,null], ball_* on floor, danach keep; free root3/hip/hip_abd/knee/ankle (trunk vorgegeben 8/6)"
+     },
+     {
+      "typ": "cable",
+      "zweck": "pulley [140,105,18], to grip_l, handle 'd' (D-Griff noch in keiner Pose: Requisit-Abnahme §9.2.1); Turm box at [146,100,18] size [8,200,12] equip_dark, crop false"
+     },
+     {
+      "typ": "band (nur band-rudern-einarmig)",
+      "zweck": "segmente [[grip_l,[140,120,18]]] (Türanker Brusthöhe) + kleiner Anker-box"
+     }
+    ],
+    "isometrisch": false,
+    "erbt": null,
+    "anpassungen_ohne_pose_spur": {},
+    "varianten_reihenfolge": [
+     "kabel-rudern-einarmig (Eichpose)",
+     "band-rudern-einarmig (Band statt Kabel, Anker 120 cm)"
+    ],
+    "unsicherheiten": [
+     "Rechte Hand an der Hüfte kollidiert beim Aufdrehen mit dem Rumpf (FK 0,9 cm) -> Arm hängt.",
+     "Schwung (3. Fehler) ohne Spur.",
+     "Text 'Steh oder sitz seitlich': abgebildet wird Stand frontal zur Rolle."
+    ],
+    "ease": null,
+    "mirror": false,
+    "asymmetrisch": true
+   },
+   "_status": "vorläufig – Normfreigabe vor dem Bau Opus 2026-12-27 (FK-Probe, out/review/opus_normen_r3); Eichpose-Lauf frei. 'freigegeben' erst nach dem Eichpose-Gate (§9.1)."
+  },
+  "rudern-einarmig-vorgebeugt": {
+   "pruefungen": [
+    {
+     "kf": "alle",
+     "messung": "gelenk",
+     "text": "Rumpf 45-68° vorgeneigt",
+     "gelenk": "trunk",
+     "min": 45,
+     "max": 68,
+     "kommentar": "FK 55. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+    },
+    {
+     "kf": "alle",
+     "messung": "gelenk",
+     "text": "Rücken gerade",
+     "gelenk": "spine",
+     "min": -4,
+     "max": 8,
+     "kommentar": "FK 2. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+    },
+    {
+     "kf": "alle",
+     "messung": "gelenk",
+     "text": "Oberkörper dreht nicht",
+     "gelenk": "spine_rot",
+     "min": -8,
+     "max": 8,
+     "kommentar": "FK 0. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+    },
+    {
+     "kf": "alle",
+     "messung": "gelenk",
+     "text": "Knie leicht gebeugt",
+     "gelenk": "knee_l",
+     "min": 8,
+     "max": 35,
+     "kommentar": "FK 20. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+    },
+    {
+     "kf": "start",
+     "messung": "dx",
+     "text": "Kettlebell hängt unter der Schulter (cm)",
+     "punkt": "grip_l",
+     "bezug": "shoulder_l",
+     "min": -8,
+     "max": 10,
+     "kommentar": "FK 2,2. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+    },
+    {
+     "kf": "start",
+     "messung": "gelenk",
+     "text": "Arm unten fast gestreckt",
+     "gelenk": "elbow_l",
+     "min": 3,
+     "max": 20,
+     "kommentar": "FK 8. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+    },
+    {
+     "kf": "umkehr",
+     "messung": "abstand_linie",
+     "text": "Ellbogen hinter der Rumpflinie (cm)",
+     "punkt": "elbow_l",
+     "a": "root",
+     "b": "shoulder_l",
+     "min": -30,
+     "max": -6,
+     "kommentar": "FK −16,8. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+    },
+    {
+     "kf": "umkehr",
+     "messung": "dx",
+     "text": "Kettlebell an der Hüfte (cm)",
+     "punkt": "grip_l",
+     "bezug": "hip_l",
+     "min": -8,
+     "max": 16,
+     "kommentar": "FK 10,4. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+    },
+    {
+     "kf": "umkehr",
+     "messung": "arm_abspreizung",
+     "text": "Ellbogen nah am Körper (5-35°)",
+     "min": 5,
+     "max": 35,
+     "kommentar": "FK 8,3. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+    },
+    {
+     "kf": "umkehr",
+     "messung": "gelenk",
+     "text": "Schulterblatt zurückgezogen (cm)",
+     "gelenk": "scap_pro_l",
+     "max": -2,
+     "kommentar": "FK −4. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+    },
+    {
+     "kf": "umkehr",
+     "messung": "dy",
+     "text": "Schultern bleiben etwa gleich hoch (cm)",
+     "punkt": "shoulder_l",
+     "bezug": "shoulder_r",
+     "min": -4,
+     "max": 6,
+     "kommentar": "Schutz gegen oberkoerper-dreht. FK 3,4. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+    },
+    {
+     "kf": "umkehr",
+     "messung": "bild_dx",
+     "text": "Ansicht 2 (Rücken): Ellbogen am Körper (cm)",
+     "ansicht": 2,
+     "punkt": "elbow_l",
+     "bezug": "shoulder_l",
+     "min": -6,
+     "max": 8,
+     "kommentar": "FK 4,0. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+    },
+    {
+     "kf": "umkehr",
+     "messung": "bild_sichtbar",
+     "text": "Ansicht 2: Ellbogen sichtbar",
+     "ansicht": 2,
+     "punkt": "elbow_l",
+     "min": 1,
+     "max": 1,
+     "kommentar": "A2. FK 1. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+    },
+    {
+     "kf": "start",
+     "messung": "kamera_pitch",
+     "text": "Ansicht 2: Rückenkamera von oben (20-40°)",
+     "ansicht": 2,
+     "min": 20,
+     "max": 40,
+     "kommentar": "FK 30. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+    },
+    {
+     "kf": "start",
+     "messung": "kamera_pitch",
+     "text": "Ansicht 1: Seite horizontal",
+     "ansicht": 1,
+     "min": 0,
+     "max": 12,
+     "kommentar": "Seite. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+    }
+   ],
+   "fehler": {
+    "oberkoerper-dreht": {
+     "titel": "Oberkörper dreht auf",
+     "quelle": "descriptions: 'Oberkörper dreht auf'",
+     "marker": {
+      "punkt": "upper_back",
+      "ansicht": 2,
+      "kf": "umkehr"
+     },
+     "pruefungen": [
+      {
+       "kf": "umkehr",
+       "messung": "gelenk",
+       "text": "Aufdrehen zur Zugseite",
+       "gelenk": "spine_rot",
+       "min": -35,
+       "max": -15,
+       "kommentar": "FK −24. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+      },
+      {
+       "kf": "umkehr",
+       "messung": "dy",
+       "text": "Zugschulter höher (cm)",
+       "punkt": "shoulder_l",
+       "bezug": "shoulder_r",
+       "min": 9,
+       "max": 22,
+       "kommentar": "Basis 3,4; FK 14,3. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+      },
+      {
+       "kf": "umkehr",
+       "messung": "bild_dy",
+       "text": "Ansicht 2 (Rücken): Zugschulter im Bild höher (cm)",
+       "ansicht": 2,
+       "punkt": "shoulder_l",
+       "bezug": "shoulder_r",
+       "min": 5,
+       "kommentar": "Basis 1,8; FK 7,7. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+      },
+      {
+       "kf": "umkehr",
+       "messung": "bild_sichtbar",
+       "text": "Ansicht 2: Rücken sichtbar",
+       "ansicht": 2,
+       "punkt": "upper_back",
+       "min": 1,
+       "max": 1,
+       "kommentar": "A2. FK 1. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+      }
+     ]
+    },
+    "ruecken-rund": {
+     "titel": "Rücken wird rund",
+     "quelle": "descriptions: 'Rücken wird rund'",
+     "marker": {
+      "punkt": "upper_back",
+      "ansicht": 1,
+      "kf": "start"
+     },
+     "pruefungen": [
+      {
+       "kf": "start",
+       "messung": "gelenk",
+       "text": "Rundrücken (spine 22-45)",
+       "gelenk": "spine",
+       "min": 22,
+       "max": 45,
+       "kommentar": "FK 30. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+      },
+      {
+       "kf": "start",
+       "messung": "bild_winkel",
+       "text": "Seite: Rückenlinie im Bild <= 134°",
+       "ansicht": 1,
+       "a": "head",
+       "b": "upper_back",
+       "c": "root",
+       "max": 134,
+       "kommentar": "Basis 142,7; FK 126,2. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+      },
+      {
+       "kf": "start",
+       "messung": "bild_sichtbar",
+       "text": "Seite: Rücken sichtbar",
+       "ansicht": 1,
+       "punkt": "upper_back",
+       "min": 1,
+       "max": 1,
+       "kommentar": "A2. FK 1. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+      },
+      {
+       "kf": "start",
+       "messung": "dx",
+       "text": "Kettlebell hängt trotzdem unter der Schulter (cm)",
+       "punkt": "grip_l",
+       "bezug": "shoulder_l",
+       "min": -10,
+       "max": 10,
+       "kommentar": "Gate-6-Regel. FK −1. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+      }
+     ]
+    }
+   },
+   "anpassungen": {},
+   "umkehr_typ": "konzentrisch",
+   "_meta": {
+    "muster": "ziehen-horizontal",
+    "uebungen": [
+     "kb-rudern"
+    ],
+    "ansichten": {
+     "haupt": "side",
+     "zweite": "back",
+     "pitch": 14,
+     "yaw": 12,
+     "zeigt": "Seite: Rumpf ~55°, KB zur Hüfte. Rücken (Pitch 30): Schultern bleiben gleich hoch, Ellbogen am Körper.",
+     "pitch1": 0
+    },
+    "startkonvention": "Start = unten (KB hängt unter der Schulter); Umkehr = oben (Ellbogen dorsal, KB an der Hüfte). mirror:false, asymmetrisch:true, Zug links, rechte Hand auf dem rechten Oberschenkel (palm_r to thigh_top_r [2,2,0]); Seitenwechsel nur im Text.",
+    "requisiten": [
+     {
+      "typ": "floor",
+      "zweck": "beide Füße hüftbreit, heel_* at [-4,0,null], ball_* on floor, danach keep"
+     },
+     {
+      "typ": "kettlebell",
+      "zweck": "attach grip_l (Kettlebell noch in keiner Pose: Requisit-Abnahme an Dummy-Pose, §9.2.1)"
+     }
+    ],
+    "isometrisch": false,
+    "erbt": null,
+    "anpassungen_ohne_pose_spur": {},
+    "varianten_reihenfolge": [
+     "kb-rudern (Eichpose)"
+    ],
+    "unsicherheiten": [
+     "'Kettlebell schwingt' (3. Fehler) ohne Spur (Bewegungsfehler).",
+     "Stützarm ändert sich in ruecken-rund zwangsläufig (Hand bleibt am Oberschenkel); Startwerte shoulder_r 8 / elbow_r 87."
+    ],
+    "ease": null,
+    "mirror": false,
+    "asymmetrisch": true
+   },
+   "_status": "vorläufig – Normfreigabe vor dem Bau Opus 2026-12-27 (FK-Probe, out/review/opus_normen_r3); Eichpose-Lauf frei. 'freigegeben' erst nach dem Eichpose-Gate (§9.1)."
+  },
+  "rudern-kabel-breit": {
+   "pruefungen": [
+    {
+     "kf": "umkehr",
+     "messung": "punkt_y",
+     "text": "Stange auf Höhe der unteren Brust (cm)",
+     "punkt": "grip_l",
+     "min": 82,
+     "max": 94,
+     "kommentar": "Vorlage 73-79 (Oberbauch). FK 88,0. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+    },
+    {
+     "kf": "umkehr",
+     "messung": "dy",
+     "text": "Stange an der unteren Brust (cm um sternum_low)",
+     "punkt": "grip_l",
+     "bezug": "sternum_low",
+     "min": -8,
+     "max": 8,
+     "kommentar": "FK 3,9. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+    },
+    {
+     "kf": "umkehr",
+     "messung": "arm_abspreizung",
+     "text": "Ellbogen 42-75° abgespreizt (breiter Griff)",
+     "min": 42,
+     "max": 75,
+     "kommentar": "Vorlage 12-30 (V-Griff). FK 55,0. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+    },
+    {
+     "kf": "umkehr",
+     "messung": "abstand_linie",
+     "text": "Ellbogen hinter der Rumpflinie (cm)",
+     "punkt": "elbow_l",
+     "a": "root",
+     "b": "shoulder_l",
+     "min": -22,
+     "max": -3,
+     "kommentar": "FK −8,3. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+    },
+    {
+     "kf": "alle",
+     "messung": "abstand",
+     "text": "Griffbreite 56-72 cm (breite Stange)",
+     "punkt": "grip_l",
+     "bezug": "grip_r",
+     "min": 56,
+     "max": 72,
+     "kommentar": "FK 64. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+    },
+    {
+     "kf": "umkehr",
+     "messung": "gelenk",
+     "text": "Oberkörper max. 10° zurück",
+     "gelenk": "trunk",
+     "min": -10,
+     "max": 0,
+     "kommentar": "Wie rudern. FK −4. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+    },
+    {
+     "kf": "start",
+     "messung": "gelenk",
+     "text": "Rücken gerade beim Vorlehnen",
+     "gelenk": "spine",
+     "min": -3,
+     "max": 5,
+     "kommentar": "Wie rudern. FK 0. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+    },
+    {
+     "kf": "start",
+     "messung": "gelenk",
+     "text": "Vorneigung aus der Hüfte nur leicht",
+     "gelenk": "trunk",
+     "min": 5,
+     "max": 20,
+     "kommentar": "Wie rudern. FK 14. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+    },
+    {
+     "kf": "umkehr",
+     "messung": "gelenk",
+     "text": "Schulterblätter zusammen (cm)",
+     "gelenk": "scap_pro_l",
+     "max": -2,
+     "kommentar": "FK −4. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+    },
+    {
+     "kf": "umkehr",
+     "messung": "bild_abstand",
+     "text": "Ansicht 2 (Rücken): Ellbogen weit außen (cm zwischen den Ellbogen)",
+     "ansicht": 2,
+     "punkt": "elbow_l",
+     "bezug": "elbow_r",
+     "min": 65,
+     "kommentar": "Vorlage max 58 (eng). FK 81,0. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+    },
+    {
+     "kf": "umkehr",
+     "messung": "bild_sichtbar",
+     "text": "Ansicht 2: Ellbogen sichtbar",
+     "ansicht": 2,
+     "punkt": "elbow_l",
+     "min": 1,
+     "max": 1,
+     "kommentar": "A2. FK 1. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+    },
+    {
+     "kf": "start",
+     "messung": "kamera_pitch",
+     "text": "Ansicht 2: Rücken 0-20°",
+     "ansicht": 2,
+     "min": 0,
+     "max": 20,
+     "kommentar": "Wie Vorlage (0). | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+    }
+   ],
+   "fehler": {
+    "runder-ruecken": {
+     "titel": "Rücken wird rund",
+     "quelle": "descriptions: 'Rücken wird rund' (Fehlerspur der Vorlage übernommen)",
+     "marker": {
+      "punkt": "shoulder_blade",
+      "ansicht": 1,
+      "kf": "start"
+     },
+     "pruefungen": [
+      {
+       "kf": "start",
+       "messung": "gelenk",
+       "text": "Rundrücken beim Vorlehnen",
+       "gelenk": "spine",
+       "min": 25,
+       "kommentar": "Wie rudern. FK 34. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+      },
+      {
+       "kf": "umkehr",
+       "messung": "gelenk",
+       "text": "beim Ziehen nur leicht rund",
+       "gelenk": "spine",
+       "max": 15,
+       "kommentar": "Wie rudern. FK 10. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+      },
+      {
+       "kf": "start",
+       "messung": "bild_sichtbar",
+       "text": "Seite: Rücken sichtbar",
+       "ansicht": 1,
+       "punkt": "shoulder_blade",
+       "min": 1,
+       "max": 1,
+       "kommentar": "A2. FK 1. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+      }
+     ]
+    },
+    "zurueck-lehnen": {
+     "titel": "Oberkörper lehnt zurück",
+     "quelle": "descriptions: 'Oberkörper lehnt zurück'",
+     "marker": {
+      "punkt": "low_back",
+      "ansicht": 1,
+      "kf": "umkehr"
+     },
+     "pruefungen": [
+      {
+       "kf": "umkehr",
+       "messung": "gelenk",
+       "text": "Oberkörper 18-35° zurück",
+       "gelenk": "trunk",
+       "min": -35,
+       "max": -18,
+       "kommentar": "Wie rudern-band. FK −24. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+      },
+      {
+       "kf": "umkehr",
+       "messung": "bild_segment_vertikal",
+       "text": "Seite: Rumpf >= 16° gegen die Senkrechte",
+       "ansicht": 1,
+       "segment": "torso_lo",
+       "min": 16,
+       "kommentar": "FK 23,5. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+      },
+      {
+       "kf": "umkehr",
+       "messung": "bild_sichtbar",
+       "text": "Seite: Lendenbereich sichtbar",
+       "ansicht": 1,
+       "punkt": "low_back",
+       "min": 1,
+       "max": 1,
+       "kommentar": "A2. FK 1. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+      },
+      {
+       "kf": "umkehr",
+       "messung": "punkt_y",
+       "text": "Stange trotzdem an der unteren Brust (cm)",
+       "punkt": "grip_l",
+       "min": 82,
+       "max": 94,
+       "kommentar": "Gate-6-Regel. FK 88. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+      }
+     ]
+    }
+   },
+   "anpassungen": {},
+   "umkehr_typ": "konzentrisch",
+   "_meta": {
+    "muster": "ziehen-horizontal",
+    "uebungen": [
+     "kabel-rudern-breit"
+    ],
+    "ansichten": {
+     "haupt": "side",
+     "zweite": "back",
+     "pitch": 14,
+     "yaw": 12,
+     "zeigt": "Seite: Stange zur unteren Brust, Rumpf aufrecht. Rücken: Ellbogen weit außen, Schulterblätter zusammen.",
+     "pitch1": 0
+    },
+    "startkonvention": "Wie Vorlage kabel-rudern-sitzend (vorn/aufrecht/hinten/zurueck, end_keyframe hinten, mirror). Griff z ±32; hinten grip_l at [null,88,32] + grip_l to sternum_low [8,null,null], free root/leg/arm.",
+    "requisiten": [
+     {
+      "typ": "wie kabel-rudern-sitzend",
+      "zweck": "Sitz, Fußplatte, Turm, cable pulley [128,72,0] to grip_l+grip_r handle 'none'"
+     },
+     {
+      "typ": "bar",
+      "zweck": "from grip_r to grip_l, extend 10 (V-Griff-box der Vorlage entfernen)"
+     }
+    ],
+    "isometrisch": false,
+    "erbt": null,
+    "anpassungen_ohne_pose_spur": {},
+    "varianten_reihenfolge": [
+     "kabel-rudern-breit (Eichpose, Kopie der Vorlage)"
+    ],
+    "unsicherheiten": [
+     "Schwung (3. Fehler) ohne Spur.",
+     "Startwerte: shoulder_plane_l 8 (vorn/aufrecht/zurueck); hinten shoulder 56 / plane 97 / rot 0 / elbow 119."
+    ],
+    "ease": null
+   },
+   "_status": "vorläufig – Normfreigabe vor dem Bau Opus 2026-12-27 (FK-Probe, out/review/opus_normen_r3); Eichpose-Lauf frei. 'freigegeben' erst nach dem Eichpose-Gate (§9.1)."
+  },
+  "rudern-vorgebeugt": {
+   "pruefungen": [
+    {
+     "kf": "alle",
+     "messung": "gelenk",
+     "text": "Rumpf 45-68° vorgeneigt (Hüftbeuge)",
+     "gelenk": "trunk",
+     "min": 45,
+     "max": 68,
+     "kommentar": "FK 55 (Anpassung abstuetzen 48). | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+    },
+    {
+     "kf": "alle",
+     "messung": "gelenk",
+     "text": "Rücken gerade",
+     "gelenk": "spine",
+     "min": -4,
+     "max": 8,
+     "kommentar": "FK 2. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+    },
+    {
+     "kf": "alle",
+     "messung": "gelenk",
+     "text": "Knie leicht gebeugt",
+     "gelenk": "knee_l",
+     "min": 8,
+     "max": 35,
+     "kommentar": "FK 13. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+    },
+    {
+     "kf": "start",
+     "messung": "dx",
+     "text": "Hanteln hängen unter den Schultern (cm)",
+     "punkt": "grip_l",
+     "bezug": "shoulder_l",
+     "min": -8,
+     "max": 10,
+     "kommentar": "FK 2,2. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+    },
+    {
+     "kf": "start",
+     "messung": "gelenk",
+     "text": "Arme unten fast gestreckt",
+     "gelenk": "elbow_l",
+     "min": 3,
+     "max": 20,
+     "kommentar": "FK 8. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+    },
+    {
+     "kf": "umkehr",
+     "messung": "abstand_linie",
+     "text": "Ellbogen hinter der Rumpflinie (cm, negativ = dorsal)",
+     "punkt": "elbow_l",
+     "a": "root",
+     "b": "shoulder_l",
+     "min": -30,
+     "max": -6,
+     "kommentar": "Bei geneigtem Rumpf abstand_linie statt Welt-dx (R2 Befund 2). FK −16,8. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+    },
+    {
+     "kf": "umkehr",
+     "messung": "dx",
+     "text": "Hanteln an der Hüfte (cm vor dem Hüftgelenk)",
+     "punkt": "grip_l",
+     "bezug": "hip_l",
+     "min": -8,
+     "max": 16,
+     "kommentar": "FK 10,4. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+    },
+    {
+     "kf": "umkehr",
+     "messung": "dy",
+     "text": "Hanteln auf Hüfthöhe (cm)",
+     "punkt": "grip_l",
+     "bezug": "hip_l",
+     "min": -12,
+     "max": 8,
+     "kommentar": "FK −2,0. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+    },
+    {
+     "kf": "umkehr",
+     "messung": "arm_abspreizung",
+     "text": "Ellbogen nah am Körper (5-35°)",
+     "min": 5,
+     "max": 35,
+     "kommentar": "Neutralgriff. FK 8,3. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+    },
+    {
+     "kf": "umkehr",
+     "messung": "gelenk",
+     "text": "Schulterblätter zusammen (cm)",
+     "gelenk": "scap_pro_l",
+     "max": -2,
+     "kommentar": "FK −4. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+    },
+    {
+     "kf": "umkehr",
+     "messung": "bild_abstand",
+     "text": "Ansicht 2 (Rücken): Ellbogen nah am Körper (cm zwischen den Ellbogen)",
+     "ansicht": 2,
+     "punkt": "elbow_l",
+     "bezug": "elbow_r",
+     "max": 50,
+     "kommentar": "FK 23,7. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+    },
+    {
+     "kf": "umkehr",
+     "messung": "bild_sichtbar",
+     "text": "Ansicht 2: Ellbogen sichtbar",
+     "ansicht": 2,
+     "punkt": "elbow_l",
+     "min": 1,
+     "max": 1,
+     "kommentar": "A2. FK 1. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+    },
+    {
+     "kf": "start",
+     "messung": "kamera_pitch",
+     "text": "Ansicht 2: Rückenkamera von oben (20-40°)",
+     "ansicht": 2,
+     "min": 20,
+     "max": 40,
+     "kommentar": "FK 30. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+    },
+    {
+     "kf": "start",
+     "messung": "kamera_pitch",
+     "text": "Ansicht 1: Seite horizontal",
+     "ansicht": 1,
+     "min": 0,
+     "max": 12,
+     "kommentar": "Seite. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+    }
+   ],
+   "fehler": {
+    "ruecken-rund": {
+     "titel": "Rücken wird rund",
+     "quelle": "descriptions: 'Rücken wird rund'",
+     "marker": {
+      "punkt": "upper_back",
+      "ansicht": 1,
+      "kf": "start"
+     },
+     "pruefungen": [
+      {
+       "kf": "start",
+       "messung": "gelenk",
+       "text": "Rundrücken (spine 22-45)",
+       "gelenk": "spine",
+       "min": 22,
+       "max": 45,
+       "kommentar": "FK 30. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+      },
+      {
+       "kf": "start",
+       "messung": "bild_winkel",
+       "text": "Seite: Rückenlinie Kopf-Brustrücken-Hüfte im Bild <= 134° (Rundung)",
+       "ansicht": 1,
+       "a": "head",
+       "b": "upper_back",
+       "c": "root",
+       "max": 134,
+       "kommentar": "Basis 142,7; FK 124,4. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+      },
+      {
+       "kf": "start",
+       "messung": "bild_sichtbar",
+       "text": "Seite: Rücken sichtbar",
+       "ansicht": 1,
+       "punkt": "upper_back",
+       "min": 1,
+       "max": 1,
+       "kommentar": "A2. FK 1. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+      },
+      {
+       "kf": "start",
+       "messung": "dx",
+       "text": "Hanteln hängen trotzdem unter den Schultern (cm)",
+       "punkt": "grip_l",
+       "bezug": "shoulder_l",
+       "min": -10,
+       "max": 10,
+       "kommentar": "Gate-6-Regel: Arm nachführen (shoulder_l ~80). FK −1. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+      },
+      {
+       "kf": "alle",
+       "messung": "gelenk",
+       "text": "Rumpfneigung wie Basis (45-68)",
+       "gelenk": "trunk",
+       "min": 45,
+       "max": 68,
+       "kommentar": "Gate-6-Regel. FK 55. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+      }
+     ]
+    },
+    "richtet-auf": {
+     "titel": "Oberkörper richtet sich auf",
+     "quelle": "descriptions: 'Oberkörper richtet sich auf' (sichtbarer Teil von 'Schwung')",
+     "marker": {
+      "punkt": "low_back",
+      "ansicht": 1,
+      "kf": "umkehr"
+     },
+     "pruefungen": [
+      {
+       "kf": "umkehr",
+       "messung": "gelenk",
+       "text": "Rumpf oben nur 8-35° (aufgerichtet)",
+       "gelenk": "trunk",
+       "min": 8,
+       "max": 35,
+       "kommentar": "Basis 45-68. FK 22. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+      },
+      {
+       "kf": "umkehr",
+       "messung": "bild_segment_vertikal",
+       "text": "Seite: Rumpf <= 38° gegen die Senkrechte",
+       "ansicht": 1,
+       "segment": "torso_lo",
+       "max": 38,
+       "kommentar": "Wie rudern-lh. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+      },
+      {
+       "kf": "umkehr",
+       "messung": "bild_sichtbar",
+       "text": "Seite: Lendenbereich sichtbar",
+       "ansicht": 1,
+       "punkt": "low_back",
+       "min": 1,
+       "max": 1,
+       "kommentar": "A2. FK 1. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+      },
+      {
+       "kf": "umkehr",
+       "messung": "abstand_linie",
+       "text": "Zug trotzdem vollständig (Ellbogen dorsal)",
+       "punkt": "elbow_l",
+       "a": "root",
+       "b": "shoulder_l",
+       "min": -30,
+       "max": -6,
+       "kommentar": "Gate-6-Regel. FK −16,8. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+      }
+     ]
+    }
+   },
+   "anpassungen": {
+    "abstuetzen": {
+     "titel": "Stirn abstützen",
+     "quelle": "exercises.json 'abstuetzen' (Stirn an einer Bank; 'freie Hand' entfällt beidarmig)",
+     "marke": {
+      "punkt": "neck_base",
+      "ansicht": 1,
+      "kf": "start"
+     },
+     "pruefungen": [
+      {
+       "kf": "alle",
+       "messung": "gelenk",
+       "text": "Rumpf 40-58° (Stirn auf dem Polster)",
+       "gelenk": "trunk",
+       "min": 40,
+       "max": 58,
+       "kommentar": "Ersatznorm: Polsterhöhe legt die Neigung fest. FK 48. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+      },
+      {
+       "kf": "alle",
+       "messung": "gelenk",
+       "text": "Kopf neutral auf dem Polster",
+       "gelenk": "neck",
+       "min": -5,
+       "max": 12,
+       "kommentar": "FK 4. | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+      }
+     ],
+     "ersetzt": [
+      "gelenk@alle:trunk"
+     ],
+     "kommentar": "Nur die Rumpflage wird ersetzt (Ersatznorm 40-58). Kontakt: Fixpunkt face 'on' Polsterlinie (A1). | Opus R3 2026-12-27 (FK-Probe opus_normen_r3)"
+    }
+   },
+   "umkehr_typ": "konzentrisch",
+   "_meta": {
+    "muster": "ziehen-horizontal",
+    "uebungen": [
+     "kh-rudern-vorgebeugt",
+     "band-rudern-vorgebeugt"
+    ],
+    "ansichten": {
+     "haupt": "side",
+     "zweite": "back",
+     "pitch": 14,
+     "yaw": 12,
+     "zeigt": "Seite: Rumpf ~55° vorgeneigt, Hanteln zur Hüfte, Ellbogen dorsal. Rücken (Pitch 30): Ellbogen nah, Schulterblätter zusammen.",
+     "pitch1": 0
+    },
+    "startkonvention": "Start = unten (Hanteln hängen unter den Schultern, Arme gestreckt); Umkehr = oben (Ellbogen dorsal der Rumpflinie, Hanteln an der Hüfte). Symmetrisch (mirror), 2 Keyframes unten/oben.",
+    "requisiten": [
+     {
+      "typ": "floor",
+      "zweck": "heel_l at [-4,0,null], ball_l on floor, danach keep; free root/hip/knee/ankle"
+     },
+     {
+      "typ": "dumbbell ×2",
+      "zweck": "attach grip_l/grip_r, Achse [1,0,0] (Neutralgriff)"
+     },
+     {
+      "typ": "box (nur Anpassung abstuetzen)",
+      "w_z": 30,
+      "zweck": "Polster at [59.35,124.96,0] size [8,24,30] rot_z −54 + Stütze at [66,59,0] size [5,118,5] equip_dark; face on [[48.9,122.3],[65.1,134.1]]. Nicht head_top: Kopfkapsel (posecheck S7) reicht ~7 cm über head_top hinaus."
+     }
+    ],
+    "isometrisch": false,
+    "erbt": null,
+    "anpassungen_ohne_pose_spur": {},
+    "varianten_reihenfolge": [
+     "kh-rudern-vorgebeugt (Eichpose)",
+     "band-rudern-vorgebeugt (Band unter den Füßen: segmente grip_l–ball_l, grip_r–ball_r, ball_l–ball_r; Obergriff)"
+    ],
+    "unsicherheiten": [
+     "Schwung (3. Fehler) ohne Spur (Bewegungsfehler); sichtbarer Anteil = richtet-auf.",
+     "Anpassung abstuetzen: Polster-Lage aus der FK-Probe übernehmen."
+    ],
+    "ease": null
+   },
+   "_status": "vorläufig – Normfreigabe vor dem Bau Opus 2026-12-27 (FK-Probe, out/review/opus_normen_r3); Eichpose-Lauf frei. 'freigegeben' erst nach dem Eichpose-Gate (§9.1)."
   }
  },
  "zuordnung": {
@@ -27137,6 +28889,28 @@
   "schulter-querzug": "schulter-querzug",
   "armkreisen": "armkreisen",
   "foam-roller-ruecken": "foam-roller",
-  "lh-rdl": "rdl"
+  "lh-rdl": "rdl",
+  "kh-rudern-vorgebeugt": "rudern-vorgebeugt",
+  "band-rudern-vorgebeugt": "rudern-vorgebeugt",
+  "kabel-rudern-einarmig": "rudern-einarmig-stand",
+  "band-rudern-einarmig": "rudern-einarmig-stand",
+  "kb-rudern": "rudern-einarmig-vorgebeugt",
+  "kabel-rudern-breit": "rudern-kabel-breit",
+  "lh-rudern-untergriff": "rudern-lh",
+  "kabel-rudern-sitzend": "rudern",
+  "kh-hip-thrust": "hip-thrust",
+  "mp-hip-thrust": "hip-thrust",
+  "hip-thrust-einbeinig": "hip-thrust-einbeinig",
+  "kh-rudern-schraegbank": "ohne-normentwurf",
+  "kb-gorilla-rudern": "ohne-normentwurf",
+  "pendlay-row": "ohne-normentwurf",
+  "seal-row": "ohne-normentwurf",
+  "mp-rudern": "ohne-normentwurf",
+  "t-bar-rudern": "ohne-normentwurf",
+  "t-bar-rudern-brustgestuetzt": "ohne-normentwurf",
+  "landmine-t-bar-rudern": "ohne-normentwurf",
+  "landmine-rudern": "ohne-normentwurf",
+  "ruder-maschine-iso-lateral": "ohne-normentwurf",
+  "glute-maschine": "ohne-normentwurf"
  }
 }
