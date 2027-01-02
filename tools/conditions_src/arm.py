@@ -53,7 +53,7 @@ KARPAL = C(
     "karpaltunnel", "Karpaltunnelsyndrom", "Karpaltunnel", "erkrankung", ["handgelenk", "hand"], seiten=True,
     phrasen=["karpaltunnel", "karpaltunnelsyndrom", "carpaltunnel", "carpaltunnelsyndrom", "karpaltunnel op", "karpaltunnelspaltung", "mediankompression", "nervus medianus", "medianuskompression",
              "kts", "ckts", "karpaltunnel syndrom", "karpaltunnelsyndrom op", "karpaltunnel kribbeln", "carpal tunnel", "karpal tunnel"],
-    umgang=["finger schlafen ein", "finger schlafen nachts ein", "haende schlafen ein", "haende schlafen nachts ein", "hand schlaeft nachts ein", "finger sind eingeschlafen", "haende schlafen nachts ein", "kribbeln in den fingern", "taubheit in daumen und zeigefinger", "hand eingeschlafen nachts", "kribbeln in der hand", "finger kribbeln nachts", "hand schlaeft ein beim radfahren",
+    umgang=["finger schlafen ein", "hand schlaeft", "haende schlafen", "finger schlafen", "finger schlafen nachts ein", "haende schlafen ein", "haende schlafen nachts ein", "hand schlaeft nachts ein", "finger sind eingeschlafen", "haende schlafen nachts ein", "kribbeln in den fingern", "taubheit in daumen und zeigefinger", "hand eingeschlafen nachts", "kribbeln in der hand", "finger kribbeln nachts", "hand schlaeft ein beim radfahren",
            "schlafen mir die finger ein", "schlafen mir nachts die finger ein", "schlafen die finger ein", "schlafen nachts die finger ein", "schlafen mir die haende ein"],
     nicht=["handgelenk", "tennis-golferarm", "bandscheibenvorfall-hws"],
     fragen=[

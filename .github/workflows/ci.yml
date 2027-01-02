@@ -58,6 +58,8 @@ jobs:
           python3 data/merge.py --quiet
           git diff --exit-code -- data/exercises.json
       - name: Beschwerden-Datenbank bauen (--check) und Tests
+        env:
+          ZEIT_FAKTOR: "2"   # nur die Laufzeit-Grenze der Python-Referenz (wie im Web-Job)
         run: |
           python3 tools/conditions_build.py --check
           python3 tools/conditions_erkennung_test.py

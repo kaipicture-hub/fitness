@@ -19,7 +19,9 @@ export interface BeschwerdeIndex {
   c: Beschwerde;
   phrasen: string[]; // norm(phrasen + umgangssprache)
   kombinationen: Kombination[];
+  /** antwort_aus_text je Frage; Regex mit Flag "g" (nur über matchAll benutzen, siehe musterTrifft) */
   frageRegex: Map<Rueckfrage, { regex: RegExp; option: string; frageId: string }[]>;
+  regionen: Set<string>;
 }
 export interface BeschwerdenDb {
   quelle: BeschwerdenQuelle;
@@ -45,6 +47,10 @@ export interface BeschwerdenDb {
   kombi: Map<string, string>;
   seitenWoerter: Map<string, Set<string>>;
   seitenAlle: Set<string>;
+  /** lexikon.bezug als Regex (fremd/frueher ohne Flag "g", ausgeheilt mit "g" für musterTrifft) */
+  bezug: { fremd: RegExp[]; frueher: RegExp[]; ausgeheilt: RegExp[] };
+  /** lexikon.warnzeichen, Muster mit Flag "g" */
+  warnzeichen: { id: string; text: string; notruf: boolean; muster: RegExp[] }[];
   modell: Record<string, SeitenmodellEintrag>;
   stuetz: Record<string, string[]>;
 }
@@ -62,7 +68,7 @@ export function ladeBeschwerdenDb(quelle: BeschwerdenQuelle, seitenmodell?: Seit
     for (const fr of c.rueckfragen) {
       frageRegex.set(
         fr,
-        (fr.antwort_aus_text ?? []).map((am) => ({ regex: new RegExp(am.muster), option: am.option, frageId: fr.id })),
+        (fr.antwort_aus_text ?? []).map((am) => ({ regex: new RegExp(am.muster, "g"), option: am.option, frageId: fr.id })),
       );
     }
     return {
@@ -70,6 +76,7 @@ export function ladeBeschwerdenDb(quelle: BeschwerdenQuelle, seitenmodell?: Seit
       phrasen: [...er.phrasen, ...(er.umgangssprache ?? [])].map(norm),
       kombinationen: er.kombinationen ?? [],
       frageRegex,
+      regionen: new Set(c.region ?? []),
     };
   });
   const trenner = lex.trenner.map((x) => {
@@ -110,6 +117,12 @@ export function ladeBeschwerdenDb(quelle: BeschwerdenQuelle, seitenmodell?: Seit
     kombi,
     seitenWoerter,
     seitenAlle,
+    bezug: {
+      fremd: (lex.bezug?.fremd ?? []).map((m) => new RegExp(m)),
+      frueher: (lex.bezug?.frueher ?? []).map((m) => new RegExp(m)),
+      ausgeheilt: (lex.bezug?.ausgeheilt ?? []).map((m) => new RegExp(m, "g")),
+    },
+    warnzeichen: (lex.warnzeichen ?? []).map((w) => ({ id: w.id, text: w.text, notruf: !!w.notruf, muster: w.muster.map((m) => new RegExp(m, "g")) })),
     modell: seitenmodell?.uebungen ?? {},
     stuetz: seitenmodell?.stuetzfaktoren ?? {},
   };

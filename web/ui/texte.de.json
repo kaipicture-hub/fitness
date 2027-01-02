@@ -609,6 +609,8 @@
       "titel": "Meinst du …?",
       "eingabe": "Du hast geschrieben: „{text}“",
       "unsicher": "Nur grob erkannt",
+      "fremd": "Betrifft das dich selbst?",
+      "frueher": "Hast du das noch?",
       "oderMeinst": "Oder meinst du das?",
       "genauer": "Genauer eingrenzen",
       "nichts": "Nichts davon passt"

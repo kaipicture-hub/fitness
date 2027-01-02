@@ -75,7 +75,7 @@ ROTATOREN = C(
     nicht=["schulter-impingement", "schulter-instabilitaet", "frozen-shoulder"],
     fragen=[
         Q("art", "Was liegt vor?", ["reizung|Reizung, Verkalkung oder kleiner Teilriss (nicht operiert)", "riss|Riss, nicht operiert", "op|Riss, operiert (Naht/Rekonstruktion)", "unklar|Weiß ich nicht|u"], "unklar",
-          text=[(r"\bop\b|operiert|naht|rekonstruktion|reparatur", "op"), (r"reizung|entzuend\w*|tendinopath\w*|kalk\w*", "reizung")]),
+          text=[(r"(?<!teil)riss\b|ruptur\b|gerissen", "riss"), (r"\bop\b|operiert|naht|rekonstruktion|reparatur", "op"), (r"reizung|entzuend\w*|tendinopath\w*|kalk\w*", "reizung")]),
         Q("zeit", "Wie lange ist die OP bzw. Verletzung her?", ["unter-6w|Weniger als 6 Wochen", "6w-3m|6 Wochen bis 3 Monate", "3-6m|3 bis 6 Monate", "ueber-6m|Mehr als 6 Monate"], "unter-6w",
           text=[(r"(vor|seit) (\d+|zwei|drei|vier|fuenf|sechs|mehreren|vielen) jahren?|letztes jahr|\b(19\d\d|20[01]\d|202[0-4])\b", "ueber-6m"),
                 (r"(vor|seit) ([3-5]|drei|vier|fuenf) monaten?", "3-6m"),

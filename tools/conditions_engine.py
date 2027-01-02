@@ -22,6 +22,11 @@ MAX_FUZZY_TOKEN = 40    # Tippfehler-Suche (dl, Kompositum-Fenster) nur für Wö
 # "gehen"/"Zehen" oder "schweren"/"Schmerzen" liegen zu nah an Alltagswörtern).
 SATZ_REGION_MIN = 8
 SATZ_ART_MIN = 9
+FUELLER = frozenset({"ist", "sind", "war", "waren", "wieder", "alles", "komplett", "voellig", "ganz", "total", "sehr"})
+# Verneinung NACH dem Treffer mit Hilfsverb dazwischen ("Bluthochdruck habe ich keinen", "Rückenschmerzen hab ich nicht mehr")
+VERB_NACH = frozenset({"habe", "hab", "hatte", "hatten", "haben", "hat"})
+FUELLER_NACH = FUELLER | VERB_NACH | {"ich", "bisher", "noch", "zum", "glueck"}
+NEG_NACH_VERB = frozenset({"kein", "keine", "keinen", "keiner", "keines", "keinem", "nie", "niemals"})
 
 
 def norm(s):
@@ -227,20 +232,90 @@ def _seiten_fuer(s, e, seiten_pos, vorhanden):
     return set()
 
 
-def _eintragen(alle, c, score, sd_hit, sich, q, sec, abschn):
-    """Treffer übernehmen: höherer Score ersetzt (Seiten werden vereinigt), sonst nur die Seiten ergänzen."""
+def muster_trifft(muster, text, neg, fenster, fremd=()):
+    """Regex trifft `text` an einer Stelle, vor der (Fenster `fenster` Wörter) keine Verneinung steht.
+    "kein Stent" setzt keine Stent-Antwort, "ohne Taubheit" keine Ausfälle, "keine Brustschmerzen" kein Warnzeichen.
+    fremd: Regex für Fremdbezug im selben Abschnitt vor der Fundstelle ("Mein Vater hatte einen Schlaganfall") -> zählt nicht."""
+    for m in re.finditer(muster, text):
+        davor = text[:m.start()]
+        vor = davor.split()[-fenster:]
+        if any(t in neg for t in vor):
+            continue
+        abschnitt_davor = davor.rsplit("|", 1)[-1]
+        if any(re.search(f, abschnitt_davor) for f in fremd):
+            continue
+        return True
+    return False
+
+
+def _eintragen(alle, belegung, c, score, sd_hit, sich, q, ai, bezug=None):
+    """Treffer übernehmen: eigener Treffer vor Fremd-/Früher-Bezug, dann höherer Score ersetzt (Seiten werden vereinigt),
+    sonst nur die Seiten ergänzen. `ai`: Abschnitt des Treffers (für die Vorbelegung am Ende); `belegung` merkt nur sichere
+    Treffer (nicht 'niedrig'): ein grob erkannter Treffer ("Zehen taub") sperrt den Abschnitt nicht für andere Beschwerden."""
     cid = c["id"]
+    if sich != "niedrig":
+        belegung.setdefault(ai, set()).add(cid)
+    old = alle.get(cid)
+    if old is None or (bezug is None, score) > (old.get("bezug") is None, old["score"]):
+        alle[cid] = {"id": cid, "score": score, "_seiten": (old or {}).get("_seiten", set()) | sd_hit,
+                     "sicherheit": "niedrig" if bezug else sich, "quelle": q, "_ai": ai}
+        if bezug:
+            alle[cid]["bezug"] = bezug
+    else:
+        old.setdefault("_seiten", set()).update(sd_hit)
+
+
+def _vorbelegung(c, ai, abschn, belegung, db, neg, fenster):
+    """Antworten aus dem Text: eigener Abschnitt, dann der übrige Text – aber ohne Abschnitte mit Treffern einer anderen
+    Körperregion ("Bandscheibenvorfall vor 3 Wochen, Kreuzband-OP vor 10 Jahren": die 10 Jahre gehören zum Kreuzband).
+    Verneinte Fundstellen zählen nicht ("kein Stent", "nicht operiert"). Bei mehreren Treffern je Frage gilt der letzte Eintrag."""
+    reg = set(c["region"])
+    sec = abschn[ai]
+    rest = " ".join(a for j, a in enumerate(abschn)
+                    if j == ai or all(reg & set(db["_cond"][x]["region"]) for x in belegung.get(j, ())))
     vor = {}
     for fr in c["rueckfragen"]:
         for am in fr.get("antwort_aus_text", []):
-            if re.search(am["muster"], sec) or re.search(am["muster"], " ".join(abschn)):
+            if muster_trifft(am["muster"], sec, neg, fenster) or muster_trifft(am["muster"], rest, neg, fenster):
                 vor[fr["id"]] = am["option"]
-    old = alle.get(cid)
-    if old is None or score > old["score"]:
-        alle[cid] = {"id": cid, "score": score, "_seiten": (old or {}).get("_seiten", set()) | sd_hit,
-                     "sicherheit": sich, "quelle": q, "vorbelegung": vor}
-    else:
-        old.setdefault("_seiten", set()).update(sd_hit)
+    return vor
+
+
+def _bezug(tokens, s, e, folgend, bz, neg, fenster):
+    """'fremd' ("Meine Mutter hat Diabetes"), 'frueher' ("früher Asthma", "… ist seit Jahren weg") oder None.
+    Treffer bleibt erhalten (Rückfrage statt Raten), wird aber 'niedrig'."""
+    vor = " ".join(tokens[:s])
+    if any(re.search(m, vor) for m in bz.get("fremd", [])):
+        return "fremd"
+    nach = " ".join(tokens[e:] + folgend)
+    if any(re.search(m, vor) for m in bz.get("frueher", [])) or any(muster_trifft(m, nach, neg, fenster) for m in bz.get("ausgeheilt", [])):
+        return "frueher"
+    return None
+
+
+def warnzeichen(abschn, lex, neg, fenster):
+    """Warnzeichen im Text (Brustschmerz, Lähmung, Ohnmacht, Fieber …): unabhängig von Beschwerden-Treffern, je Eintrag
+    höchstens einmal, in Datenreihenfolge. Abschnitte mit " | " verbunden ([^|] bleibt im Abschnitt). Verneinte Fundstellen
+    ("keine Brustschmerzen") und Fremdbezug im selben Abschnitt ("Mein Vater hatte einen Schlaganfall") zählen nicht."""
+    voll = " | ".join(abschn)
+    fremd = lex.get("bezug", {}).get("fremd", [])
+    out = []
+    for w in lex.get("warnzeichen", []):
+        if any(muster_trifft(m, voll, neg, fenster, fremd) for m in w["muster"]):
+            out.append({"id": w["id"], "text": w["text"], "notruf": bool(w.get("notruf"))})
+    return out
+
+
+def _neg_nach_verb(rest):
+    """"Bluthochdruck habe ich keinen", "Rückenschmerzen hab ich nicht mehr": nach dem Treffer höchstens 3 Füllwörter, darunter
+    ein Hilfsverb, dann kein/keine/nie – oder "nicht" am Ende bzw. "nicht mehr" am Ende. "… hab ich nicht mehr so oft" bleibt."""
+    i = 0
+    while i < len(rest) and i < 3 and rest[i] in FUELLER_NACH:
+        i += 1
+    if i == len(rest) or not any(t in VERB_NACH for t in rest[:i]):
+        return False
+    t = rest[i]
+    return t in NEG_NACH_VERB or (t == "nicht" and (rest[i + 1:] == [] or rest[i + 1:] == ["mehr"]))
 
 
 def erkenne(text, db, fuzzy=True):
@@ -251,8 +326,10 @@ def erkenne(text, db, fuzzy=True):
     abschn = _abschnitte(text, lex)
     neg = set(norm(x) for x in lex["negationen"])
     neg_nach = set(norm(x) for x in lex.get("negationen_nach", ["nein", "ausgeschlossen", "negativ"]))
-    fueller = {"ist", "sind", "war", "waren", "wieder", "alles", "komplett", "voellig", "ganz", "total", "sehr"}
+    fueller = FUELLER
     fenster = lex.get("negation_fenster", 2)
+    bz = lex.get("bezug", {})
+    belegung = {}   # Abschnitt -> Beschwerden mit Treffer dort (Vorbelegung)
     alltag = frozenset(lex["fuzzy"].get("alltagswoerter", []))
     hinweise = set(norm(x) for x in lex.get("beschwerde_hinweise", []))
     kombi = {}                                         # (Region, Art) -> erste Beschwerde mit dieser Kombination
@@ -395,7 +472,8 @@ def erkenne(text, db, fuzzy=True):
                 # unsicherer Treffer am Abschnittsende: Verneinung im nächsten Abschnitt ("Knie war mal verletzt, ist aber gesund")
                 nach = [t for x in abschn[ai + 1:] for t in x.split() if t not in fueller][:1]
             innen = tokens[s:e] if h[5] != "hoch" else []
-            if any(t in neg for t in vor) or any(t in neg_nach for t in nach) or any(t in neg for t in innen):
+            weder_noch = "noch" in vor and "weder" in tokens[:s]     # "weder Rückenprobleme noch Knieprobleme"
+            if any(t in neg for t in vor) or weder_noch or any(t in neg_nach for t in nach) or any(t in neg for t in innen) or _neg_nach_verb(tokens[e:]):
                 continue
             final.append(h)
 
@@ -411,7 +489,7 @@ def erkenne(text, db, fuzzy=True):
                 ziel = kc or db["_reg"][rid].get("generisch_condition")
                 if not ziel:
                     continue
-                _eintragen(alle, db["_cond"][ziel], 4, sd_hit, "niedrig", "kombi" if kc else "generisch", vsec, abschn)
+                _eintragen(alle, belegung, db["_cond"][ziel], 4, sd_hit, "niedrig", "kombi" if kc else "generisch", ai - 1)
                 letzte_treffer = ziel
                 nachbar = True
 
@@ -448,8 +526,10 @@ def erkenne(text, db, fuzzy=True):
         if not final and vorhanden and letzte_treffer is not None and all(
                 t in fueller or any(t in map(norm, ws) for ws in lex["seiten"].values()) for t in tokens):
             alle[letzte_treffer].setdefault("_seiten", set()).update(vorhanden)
+        folgend = [t for x in abschn[ai + 1:] for t in x.split()][:8]     # "…, der ist aber komplett ausgeheilt" (aber trennt)
         for (score, cid, s, e, q, sich) in final:
-            _eintragen(alle, db["_cond"][cid], score, _seiten_fuer(s, e, seiten_pos, vorhanden), sich, q, sec, abschn)
+            bezug = _bezug(tokens, s, e, folgend, bz, neg, fenster)
+            _eintragen(alle, belegung, db["_cond"][cid], score, _seiten_fuer(s, e, seiten_pos, vorhanden), sich, q, ai, bezug)
             letzte_treffer = cid
         # Für den nächsten Abschnitt: Regionen ohne Treffer und ohne Beschwerdewort merken (Nachbarabschnitt)
         offen = []
@@ -459,15 +539,18 @@ def erkenne(text, db, fuzzy=True):
                     offen.append((rid, _seiten_fuer(hs[0][0], hs[0][1], seiten_pos, vorhanden), sec))
 
     for t in alle.values():
-        t["seite"], t["rueckfrage_seite"] = _seite_final(db["_cond"][t["id"]], t.pop("_seiten", set()))
-    treffer = sorted(alle.values(), key=lambda t: -t["score"])
+        c = db["_cond"][t["id"]]
+        t["seite"], t["rueckfrage_seite"] = _seite_final(c, t.pop("_seiten", set()))
+        t["vorbelegung"] = _vorbelegung(c, t.pop("_ai"), abschn, belegung, db, neg, fenster)
+    # Reihenfolge: eigene Treffer vor Fremd-/Früher-Bezug, dann Score absteigend (bei Gleichstand Fundreihenfolge)
+    treffer = sorted(alle.values(), key=lambda t: ("bezug" in t, -t["score"]))
     # Mehrdeutigkeit
     for t in treffer:
         c = db["_cond"][t["id"]]
         amb = [o for o in c["erkennung"].get("nicht_verwechseln_mit", []) if o in alle and alle[o]["score"] >= t["score"] - 1]
         if amb:
             t["meinst_du"] = amb
-    return {"treffer": treffer, "rueckfragen_region": region_ohne, "abschnitte": abschn}
+    return {"treffer": treffer, "rueckfragen_region": region_ohne, "abschnitte": abschn, "warnzeichen": warnzeichen(abschn, lex, neg, fenster)}
 
 
 # ----------------------------------------------------------------------------------------------------------------

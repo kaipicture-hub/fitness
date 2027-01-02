@@ -377,6 +377,62 @@
       "type": "string"
      },
      "description": "Feste Wendungen ohne Beschwerde (\"Fuß fassen\"), vor der Erkennung entfernt"
+    },
+    "bezug": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "fremd": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "frueher": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "ausgeheilt": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     },
+     "description": "Regex (normalisierter Text): fremd/frueher vor dem Treffer, ausgeheilt danach -> Treffer 'niedrig' mit bezug"
+    },
+    "warnzeichen": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "id",
+       "text",
+       "muster"
+      ],
+      "properties": {
+       "id": {
+        "type": "string"
+       },
+       "text": {
+        "type": "string"
+       },
+       "notruf": {
+        "type": "boolean"
+       },
+       "muster": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "minItems": 1
+       }
+      }
+     },
+     "description": "Warnzeichen im Freitext (Regex auf dem ganzen normalisierten Text, verneinte Fundstellen zählen nicht)"
     }
    }
   },

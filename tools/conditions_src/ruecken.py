@@ -202,7 +202,7 @@ RUECKEN_UNSPEZ = C(
     phrasen=["rueckenschmerzen", "rueckenschmerz", "ruecken tut weh", "rueckenprobleme", "kreuzschmerzen", "kreuzschmerz", "hexenschuss", "lumbago", "lws syndrom", "lumbalsyndrom", "lws beschwerden", "lumbalgie", "verspannter ruecken",
              "rueckenverspannung", "ruecken verspannt", "unterer ruecken", "unterer ruecken schmerzen", "lws schmerzen", "lws beschwerden", "bws schmerzen", "bws beschwerden", "iliosakralgelenk",
              "isg blockade", "isg schmerzen", "kreuz tut weh", "ruecken schmerzt"],
-    umgang=["hab ruecken", "ich hab ruecken", "mein ruecken", "ruecken zwickt", "ruecken ziept", "ruecken macht probleme", "kreuz zwickt", "ruecken ist kaputt", "ruecken streikt", "ruecken zieht", "bandscheiben wahrscheinlich"],
+    umgang=["hab ruecken", "ich hab ruecken", "im kreuz", "hab s im kreuz", "habs im kreuz", "voll ruecken", "hab voll ruecken", "mein ruecken", "ruecken zwickt", "ruecken ziept", "ruecken macht probleme", "kreuz zwickt", "ruecken ist kaputt", "ruecken streikt", "ruecken zieht", "bandscheiben wahrscheinlich"],
     nicht=["bandscheibenvorfall-lws", "bandscheibenvorfall-hws", "spinalkanalstenose"],
     fragen=[
         Q("dauer", "Seit wann bestehen die Beschwerden?", ["unter-6w|Unter 6 Wochen (akut)", "6w-3m|6 Wochen bis 3 Monate", "ueber-3m|Länger als 3 Monate (chronisch)"], "6w-3m",

@@ -103,7 +103,7 @@ KREUZBAND = C(
         Q("welches", "Welches Kreuzband ist betroffen?", ["vorderes|Vorderes (VKB/ACL) – am häufigsten", "hinteres|Hinteres (HKB/PCL)", "unklar|Weiß ich nicht|u"], "unklar",
           text=[(r"\b(vkb|acl|vorder\w*)", "vorderes"), (r"\b(hkb|pcl|hinter\w*)", "hinteres")]),
         Q("operiert", "Wurde das Kreuzband operiert?", ["ja|Ja (Kreuzbandplastik)", "nein|Nein, konservativ behandelt", "geplant|OP ist geplant"], "nein",
-          text=[(r"plastik|operiert|\bop\b|ersatz", "ja")]),
+          text=[(r"plastik|operiert|\bop\b|ersatz", "ja"), (r"(warte|warten|wartet) auf (die|eine|den) (op|operation|termin)|\bop (ist |wird )?(geplant|bald)|\bop termin|operationstermin|vor der op\b", "geplant")]),
         Q("zeit", "Wie lange ist der Riss bzw. die OP her?", ["unter-3m|Weniger als 3 Monate", "3-9m|3 bis 9 Monate", "ueber-9m|Mehr als 9 Monate"], "unter-3m",
           text=[(r"(vor|seit) (\d+|zwei|drei|vier|fuenf|sechs|mehreren|vielen) jahren?|letztes jahr|\b(19\d\d|20[01]\d|202[0-4])\b", "ueber-9m"),
                 (r"(vor|seit) ([3-8]|drei|vier|fuenf|sechs|sieben|acht) monaten?", "3-9m"),

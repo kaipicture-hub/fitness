@@ -484,6 +484,129 @@ nichts("Mir steht das Wasser bis zum Hals, aber ich will trotzdem trainieren")
 nichts("Ich will meine Arme und Schultern definieren", meinst=True)
 nichts("Ich habe oft kalte Füße und kalte Hände im Winter")
 
+
+# --- Opus-Prüfung 02.01.2027: lange Freitexte – Sicherheit, Fremd-/Zeitbezug, Verneinung, Vorbelegung, Tippfehler -------------
+# opus(): wie lang(), dazu warn= (Warnzeichen-IDs, die erkannt werden müssen), keinwarn= (True: keine Warnzeichen, oder Liste
+# verbotener IDs), bezug={id: 'fremd'|'frueher'|None}, vor_nicht={id: [Fragen ohne Vorbelegung]}.
+OPUS = []
+
+
+def opus(eingabe, pflicht=(), seite=None, erlaubt=(), **kw):
+    assert len(eingabe) <= 200, eingabe
+    OPUS.append(eingabe)
+    if seite:
+        kw["seiten"] = {p_: seite for p_ in pflicht}
+    if pflicht or erlaubt:
+        t(eingabe, pflicht, [], nur=sorted(set(pflicht) | set(erlaubt)), **kw)
+    else:
+        t(eingabe, [], [], genau=True, **kw)
+
+
+# Sicherheit: Warnzeichen müssen erkannt werden – auch ohne passende Beschwerde
+opus("Beim Joggen bekomme ich manchmal Schmerzen in der Brust und Druck im linken Arm", warn=["brustschmerz"])
+opus("Ich habe ein Engegefühl in der Brust wenn ich die Treppe hochgehe", warn=["brustschmerz"])
+opus("Mir wird beim Training schwarz vor Augen und ich habe Brustschmerzen", ["schwindel-gleichgewicht"], warn=["brustschmerz"])
+opus("Beim Bergauflaufen zieht es mir in die Brust und in den linken Arm, nach kurzer Pause ist es weg", warn=["brustschmerz"])
+opus("Ich habe seit heute Morgen ein Druckgefühl hinter dem Brustbein und mir ist übel", warn=["brustschmerz"])
+opus("Ich habe manchmal Herzstechen beim Sport, der Arzt hat noch nichts gefunden", ["herz-kreislauf-sonstiges"], warn=["brustschmerz"])
+opus("Seit ein paar Tagen ist mein linkes Bein taub und ich kann den Fuß schlecht heben", warn=["nerv"])
+opus("Ich habe Taubheit in beiden Beinen und Probleme beim Wasserlassen", warn=["cauda", "nerv"])
+opus("Ich kann seit gestern das Wasser nicht mehr richtig halten und beide Beine fühlen sich taub an", warn=["cauda"])
+opus("Bandscheibenvorfall L5/S1 vor 4 Wochen, Ischias ins linke Bein, Zehen links etwas taub", ["bandscheibenvorfall-lws"], erlaubt=["fuss-sonstiges"],
+     warn=["nerv"], vor={"ausfaelle": "ja", "ausstrahlung": "unterschenkel"})
+opus("Ich hatte vor kurzem einen Schlaganfall und habe noch eine Schwäche rechts", warn=["schlaganfall"])
+opus("Meine linke Wade ist seit dem Langstreckenflug geschwollen, warm und tut beim Gehen weh", warn=["thrombose-verdacht"])
+opus("Plötzlich hatte ich beim Bankdrücken die stärksten Kopfschmerzen meines Lebens", warn=["kopfschmerz-ploetzlich"])
+opus("Ich bin vor dem Training zweimal umgekippt und war kurz bewusstlos", warn=["ohnmacht"])
+opus("Ich bin gerade erkältet mit leichtem Fieber, kann ich trotzdem leicht trainieren", warn=["fieber"])
+opus("Mein Puls ist in Ruhe oft über 120 und mir wird dabei schwindelig", ["schwindel-gleichgewicht"], warn=["puls-ruhe"])
+opus("Ich bin in der 16. SSW und hatte letzte Woche leichte Blutungen", ["schwangerschaft"], warn=["schwangerschaft-warnung"], vor={"zeit": "t2", "komplikation": "ja"})
+opus("Ich bin schwanger, 34. Woche, und habe seit gestern ziehende Schmerzen im Bauch", ["schwangerschaft"], warn=["schwangerschaft-warnung"], vor={"zeit": "t3"})
+opus("Ich erwarte Zwillinge und will leicht trainieren", ["schwangerschaft"], keinwarn=True)
+opus("Ich bin schwngr und im dritten Monat", ["schwangerschaft"], vor={"zeit": "t1"})
+opus("Ich stille noch und habe vor 4 Monaten entbunden", ["schwangerschaft"])
+opus("Ich hatte vor drei Wochen eine Kreuzband OP links und darf noch nicht voll belasten", ["kreuzbandriss", "teilbelastung-bein"], warn=["op-frisch"],
+     vor={"operiert": "ja", "zeit": "unter-3m", "belastung": "teil"}, seiten={"kreuzbandriss": "links"})
+opus("Vor 9 Tagen hat man mir den Meniskus rechts genäht, ich laufe an Krücken", ["meniskus", "teilbelastung-bein"], warn=["op-frisch"], vor={"art": "naht"},
+     seiten={"meniskus": "rechts"})
+opus("Ich bin vor 5 Tagen am Blinddarm operiert worden", warn=["op-frisch"])
+opus("Vor zwei Wochen hatte ich eine Bauch OP und will bald wieder trainieren", ["rektusdiastase"], warn=["op-frisch"], vor={"op": "ja"})
+opus("Ich hatte vor 4 Wochen einen Kreuzbandriss rechts und warte auf die OP", ["kreuzbandriss"], "rechts", keinwarn=["op-frisch"], vor={"operiert": "geplant"})
+opus("Ich hatte vor 3 Wochen eine Knie-Arthroskopie links", ["knie-tep"], warn=["op-frisch"])             # nicht Kniearthrose (Arthroskopie ≠ Arthrose)
+opus("Ich mache Chemo wegen Brustkrebs und habe einen Port links", warn=["krebs"], keinwarn=["brustschmerz"])
+opus("Bei mir wurde ein Bauchaortenaneurysma festgestellt, 4 cm, wird beobachtet", warn=["aneurysma"])
+opus("Ich bin Dialysepatient, dreimal die Woche, und will zu Hause etwas Kraft aufbauen", warn=["niere"])
+opus("Ich hatte eine Gehirnerschütterung beim Fußball und habe noch leichte Kopfschmerzen", warn=["gehirnerschuetterung"])
+opus("Ich habe Brustschmerzen beim Bankdrücken, glaube es ist nur der Muskel", warn=["brustschmerz"])   # im Zweifel abklären
+# Warnzeichen: Verneinung und Fremdbezug
+opus("Keine Brustschmerzen, keine Atemnot, nur etwas Übergewicht", ["uebergewicht"], keinwarn=True)
+opus("Ich habe keine Taubheit und keine Lähmung, nur Rückenschmerzen beim Sitzen", ["rueckenschmerzen-unspezifisch"], keinwarn=True)
+opus("Mein Vater hatte einen Schlaganfall, ich bin 45 und habe leichten Bluthochdruck", ["bluthochdruck"], keinwarn=True, bezug={"bluthochdruck": None})
+opus("Meine Mutter hatte Brustkrebs, ich will vorbeugen und mehr Sport machen", keinwarn=True)
+# Fremdbezug: Treffer bleibt, aber „niedrig“ mit bezug=fremd und hinter den eigenen Treffern
+opus("Meine Mutter hat Diabetes und ich will vorbeugen", ["diabetes"], bezug={"diabetes": "fremd"})
+opus("Meine Frau ist schwanger und wir wollen zusammen trainieren", ["schwangerschaft"], bezug={"schwangerschaft": "fremd"})
+opus("In meiner Familie haben viele Bluthochdruck, ich selbst aber nicht", ["bluthochdruck"], bezug={"bluthochdruck": "fremd"})
+opus("Mein Mann hat eine Knie TEP, ich selbst habe nur Rückenschmerzen", ["rueckenschmerzen-unspezifisch", "knie-tep"],
+     bezug={"knie-tep": "fremd", "rueckenschmerzen-unspezifisch": None}, erster="rueckenschmerzen-unspezifisch")
+opus("Meine Mutter hatte eine Hüft TEP und ich habe Knieschmerzen", ["knie-sonstiges", "huefte-tep"], bezug={"huefte-tep": "fremd", "knie-sonstiges": None},
+     erster="knie-sonstiges")
+opus("Meine Tochter hat Asthma und ich trainiere mit ihr zusammen im Wohnzimmer", ["asthma"], bezug={"asthma": "fremd"})
+opus("Mein Hund hat Arthrose in der Hüfte, ich gehe deshalb nur kurz spazieren", ["huefte-arthrose"], bezug={"huefte-arthrose": "fremd"})
+opus("Seit der Geburt meiner Tochter habe ich Rückenschmerzen beim Tragen", ["rueckenschmerzen-unspezifisch"], bezug={"rueckenschmerzen-unspezifisch": None})
+opus("Bei meiner Arbeit im Lager habe ich oft Rückenschmerzen", ["rueckenschmerzen-unspezifisch"], bezug={"rueckenschmerzen-unspezifisch": None})
+opus("Seit der Geburt von meinem Sohn habe ich Rückenschmerzen", ["rueckenschmerzen-unspezifisch"], bezug={"rueckenschmerzen-unspezifisch": None})
+opus("Bei meiner Mutter wurde Diabetes festgestellt, ich will vorbeugen", ["diabetes"], bezug={"diabetes": "fremd"})
+opus("Ich habe seit Jahren Knieprobleme, die sind nie ganz weg", ["knie-sonstiges"], bezug={"knie-sonstiges": None})
+opus("Die Knie OP ist 10 Jahre her und das Knie ist wieder top", ["knie-tep"], bezug={"knie-tep": "frueher"})
+opus("Rückenschmerzen habe ich nicht mehr so oft, aber manchmal noch", ["rueckenschmerzen-unspezifisch"])     # kein „nicht mehr“ am Ende
+opus("Mein Blutdruck ist gut eingestellt mit Ramipril", ["bluthochdruck"], vor={"eingestellt": "ja"})
+# Früher / ausgeheilt: Treffer bleibt („Hast du das noch?“), aber „niedrig“ mit bezug=frueher
+opus("Früher hatte ich mal Rückenschmerzen, aber die sind seit Jahren weg", ["rueckenschmerzen-unspezifisch"], bezug={"rueckenschmerzen-unspezifisch": "frueher"})
+opus("Als Kind hatte ich Asthma, heute bin ich beschwerdefrei und will laufen", ["asthma"], bezug={"asthma": "frueher"})
+opus("Ich hatte vor 8 Jahren einen Bandscheibenvorfall, der ist aber komplett ausgeheilt", ["bandscheibenvorfall-lws"], bezug={"bandscheibenvorfall-lws": "frueher"})
+opus("Nach meiner Schulter OP rechts vor zwei Jahren ist alles wieder gut belastbar", ["rotatorenmanschette"], "rechts", bezug={"rotatorenmanschette": "frueher"},
+     vor={"art": "op", "zeit": "ueber-6m"})
+opus("Ich hatte 2015 einen Bänderriss im linken Sprunggelenk, seitdem knicke ich öfter um", ["sprunggelenk-bandverletzung"], "links",
+     bezug={"sprunggelenk-bandverletzung": None}, vor={"zeit": "ueber-1j"})
+opus("Früher Leistungssportler, heute tut mir das rechte Knie beim Treppensteigen weh", ["knie-sonstiges"], "rechts", bezug={"knie-sonstiges": None})
+# Verneinung (auch nachgestellt, weder … noch) und verneinte Vorbelegung
+opus("Bluthochdruck habe ich keinen, aber mein Puls ist manchmal hoch")
+opus("Ich habe weder Rückenprobleme noch Knieprobleme, nur wenig Zeit")
+opus("Knieschmerzen habe ich keine mehr seit der Physio, der Rücken zwickt aber noch", ["rueckenschmerzen-unspezifisch"])
+opus("Ich trainiere für einen Marathon und will mein Knie stärken, ist aber gesund")
+opus("Ich möchte meinen Beckenboden stärken und mehr für die Haltung tun")
+opus("Ich hatte nie eine Thrombose, nehme aber Blutverdünner wegen Vorhofflimmern", ["thrombose-venen", "herz-kreislauf-sonstiges"],
+     vor={"blutverduenner": "ja"}, vor_nicht={"thrombose-venen": ["zustand"]})
+opus("Kreuzbandriss links, wurde nicht operiert, mache Physio", ["kreuzbandriss"], "links", vor_nicht={"kreuzbandriss": ["operiert"]})
+opus("Herzinfarkt vor 2 Jahren, kein Stent, nehme aber Betablocker", ["khk"], erlaubt=["bluthochdruck"], vor={"ereignis": "ueber-1j", "betablocker": "ja"}, vor_nicht={"khk": ["brustbein"]})
+opus("Bluthochdruck, nehme keine Betablocker, nur Ramipril", ["bluthochdruck"], vor_nicht={"bluthochdruck": ["betablocker"]})
+opus("Rotatorenmanschettenriss rechts ohne OP, mache seit 3 Monaten Physio", ["rotatorenmanschette"], "rechts", vor={"art": "riss"})
+# Mehrfachnennung: Vorbelegung bleibt bei der eigenen Beschwerde (Zeitangaben einer anderen Region zählen nicht)
+opus("Bandscheibenvorfall vor 3 Wochen, Kreuzband OP vor 10 Jahren", ["bandscheibenvorfall-lws", "kreuzbandriss"], vor={"zeit": "ueber-9m"},
+     vor_nicht={"bandscheibenvorfall-lws": ["zeit", "op"]}, keinwarn=["op-frisch"])
+opus("Meniskus OP 2019 und Achillessehnenriss vor 3 Wochen", ["meniskus", "achillessehne"], vor_je={"meniskus": {"zeit": "ueber-1j"}, "achillessehne": {"zeit": "unter-6w"}})
+opus("Schulter OP vor 3 Wochen und Knie TEP vor 2 Jahren", ["rotatorenmanschette", "knie-tep"], vor_je={"rotatorenmanschette": {"zeit": "unter-6w"}, "knie-tep": {"zeit": "ueber-1j"}})
+opus("Hüft-TEP links vor 7 Wochen von vorne, Knie rechts mit Arthrose Grad 2", ["huefte-tep", "knie-arthrose"], seiten={"huefte-tep": "links", "knie-arthrose": "rechts"},
+     vor_je={"huefte-tep": {"zugang": "vorne", "zeit": "6w-3m"}, "knie-arthrose": {"grad": "1-2"}})
+opus("Bluthochdruck mit Betablocker, dazu Asthma, und vor 3 Monaten ein Stent", ["bluthochdruck", "asthma", "khk"], vor_je={"khk": {"ereignis": "3-12m"}})
+opus("Rechts Tennisarm, links Schulter, und dann noch die Achillessehne am rechten Fuß", ["tennis-golferarm", "schulter-sonstiges", "achillessehne"],
+     seiten={"tennis-golferarm": "rechts", "schulter-sonstiges": "links", "achillessehne": "rechts"})
+opus("Ich habe Typ 1 Diabetes mit Insulinpumpe und will Intervallfasten ausprobieren", ["diabetes"], vor={"typ": "typ1", "unterzucker": "ja"})   # Fasten-Sperre
+# Tippfehler und Umgangssprache
+opus("Mein linkes Kni ist seit dem Fußball dick und schmerzt", ["knie-sonstiges"], "links")
+opus("Ich hab's im Kreuz seit dem Umzug", ["rueckenschmerzen-unspezifisch"])
+opus("Hab voll Rücken seit dem Umzug, kann mich kaum bücken", ["rueckenschmerzen-unspezifisch"])
+opus("Hab mir beim Fußball das Sprunggelenk links verdreht, ist blau und dick", ["sprunggelenk-bandverletzung"], "links")
+opus("Meine rechte Hand schläft nachts ständig ein", ["karpaltunnel"], "rechts")
+opus("Mein Knöchl rechts is seit dem Umknicken letzte Woche voll dick", ["sprunggelenk-bandverletzung"], "rechts")
+opus("Die rechte Schuler tut weh wenn ich den Arm seitlich hebe, schon seit Wochen", ["schulter-sonstiges"], "rechts")
+opus("Mein Iscias links zieht bis in die Wade runter seit ich im Homeoffice sitze", ["bandscheibenvorfall-lws"])
+opus("Meine Schulter links ist seit Monaten eingefroren, kann den Arm kaum heben", ["schulter-sonstiges"], "links", erlaubt=["frozen-shoulder"])
+opus("Meine Kniescheibe rechts springt manchmal raus beim Drehen", ["knie-sonstiges"], "rechts", erlaubt=["patellofemoral-schmerz"])
+opus("Ich hatte Corona und bin seitdem schnell außer Atem", ["long-covid"], erlaubt=["asthma"])
+opus("mein rechtes knie tut seit wochen beim treppenlaufen wee", ["knie-sonstiges"], "rechts")
+
 B = [
     ("Sprunggelenk rechts: Einbeinstand rechts gesperrt, links frei", [("sprunggelenk-fraktur", {"zeit": "ueber-1j", "belastung": "voll", "beugung": "etwas", "zehenstand": "beidbeinig", "stabil": "wackelig", "schmerz": "nein"}, "rechts")],
      "wadenheben-einbeinig", {"rechts": "ausblenden", "links": "ok", "status": "ok"}),
@@ -564,6 +687,21 @@ def lauf(verbose=False):
         if "rf" in kw:
             for cid_ in pflicht:
                 if by.get(cid_, {}).get("rueckfrage_seite") != kw["rf"]: probleme.append(f"rueckfrage_seite {cid_}: soll {kw['rf']}, ist {by.get(cid_, {}).get('rueckfrage_seite')}")
+        wz = {w["id"] for w in r.get("warnzeichen", [])}
+        if kw.get("warn") and not set(kw["warn"]) <= wz: probleme.append(f"Warnzeichen fehlt {sorted(set(kw['warn']) - wz)} (erkannt {sorted(wz)})")
+        kw_ = kw.get("keinwarn")
+        if kw_ is True and wz: probleme.append(f"unerwartete Warnzeichen {sorted(wz)}")
+        elif isinstance(kw_, list) and wz & set(kw_): probleme.append(f"verbotene Warnzeichen {sorted(wz & set(kw_))}")
+        for cid_, bz in kw.get("bezug", {}).items():
+            if cid_ in by and by[cid_].get("bezug") != bz: probleme.append(f"bezug {cid_}: soll {bz}, ist {by[cid_].get('bezug')}")
+            if cid_ in by and bz and by[cid_]["sicherheit"] != "niedrig": probleme.append(f"{cid_} mit bezug muss 'niedrig' sein")
+        for cid_, fragen in kw.get("vor_nicht", {}).items():
+            for q in fragen:
+                if q in by.get(cid_, {}).get("vorbelegung", {}): probleme.append(f"{cid_}: Vorbelegung {q}={by[cid_]['vorbelegung'][q]} sollte fehlen")
+        for cid_, soll in kw.get("vor_je", {}).items():
+            for q, o in soll.items():
+                if by.get(cid_, {}).get("vorbelegung", {}).get(q) != o: probleme.append(f"{cid_}: Vorbelegung {q} soll {o}, ist {by.get(cid_, {}).get('vorbelegung', {}).get(q)}")
+        if kw.get("erster") and (not r["treffer"] or r["treffer"][0]["id"] != kw["erster"]): probleme.append(f"erster Treffer soll {kw['erster']} sein")
         if kw.get("wo") and not any(kw["wo"].lower() in (x["frage"] or "").lower() for x in r["rueckfragen_region"]): probleme.append(f"Rückfrage „{kw['wo']}“ fehlt ({[x['frage'] for x in r['rueckfragen_region']]})")
         if probleme:
             fehl.append((eingabe, probleme, [(x['id'], x['score']) for x in r["treffer"]]))
@@ -589,7 +727,8 @@ def lauf_laufzeit(verbose=False):
     zuf = lambda al, n: "".join(r.choice(al) for _ in range(n))
     faelle = {"ein Wort 2000": "x" * 2000, "5x40": ("a" * 40 + " ") * 5, "Zufall 5x40": " ".join(zuf("enrstiglk", 40) for _ in range(5)),
               "viele Fachwörter": "kniearthrose rueckenschmerz " * 10, "Tippfehler": "kneearthrose kreuzbandris " * 8,
-              "Kompositum": "knieschmerzenx " * 14, "Kurzwörter": "ab " * 66, "Unicode": "ä" * 60 + "\ufdfa" * 60 + "😀" * 40 + "ﬁ" * 40, "Trenner": ",und" * 50}
+              "Kompositum": "knieschmerzenx " * 14, "Kurzwörter": "ab " * 66, "Unicode": "ä" * 60 + "\ufdfa" * 60 + "😀" * 40 + "ﬁ" * 40, "Trenner": ",und" * 50}   # Warnzeichen-/Fremdbezug-Flut nur im TS-Test (Python-Referenz ist ~50x langsamer als die App)
+    faktor = max(1.0, float(os.environ.get("ZEIT_FAKTOR") or 1))   # wie web/core/tests/harness.ts: CI setzt 2
     fehl = []
     for name, text in faelle.items():
         zs = []
@@ -597,7 +736,7 @@ def lauf_laufzeit(verbose=False):
             t0 = time.perf_counter(); ce.erkenne(text[:200], db); zs.append((time.perf_counter() - t0) * 1000)
         zs.sort()
         if verbose: print(f"  Laufzeit {name}: {zs[1]:.1f} ms")
-        if zs[1] >= 150: fehl.append((f"Laufzeit {name}", [f"{zs[1]:.0f} ms >= 150 ms"], []))
+        if zs[1] >= 150 * faktor: fehl.append((f"Laufzeit {name}", [f"{zs[1]:.0f} ms >= {150 * faktor:.0f} ms"], []))
     vorn = "Kniearthrose links, "
     if "asthma" in {x["id"] for x in ce.erkenne(vorn + " " * (200 - len(vorn)) + "Asthma", db)["treffer"]}:
         fehl.append(("Abschneiden nach 200 Zeichen", ["Treffer hinter Zeichen 200"], []))
@@ -614,5 +753,6 @@ if __name__ == "__main__":
     fehl += fb
     for e, p, ids in fehl:
         print("FEHLER:", e, "->", "; ".join(p), "| erkannt:", ids)
-    print(f"{n} Freitext-Eingaben ({sum(1 for x in T if 'seite' in x[3] or 'seiten' in x[3] or 'rf' in x[3])} mit Seiten) + {nb} Seiten-Bewertungen + {nt} testfaelle aus conditions.json, {len(fehl)} Fehler")
+    print(f"{n} Freitext-Eingaben ({sum(1 for x in T if 'seite' in x[3] or 'seiten' in x[3] or 'rf' in x[3])} mit Seiten, {len(OPUS)} Opus-Sätze 02.01.2027, "
+          f"{sum(1 for x in T if 'warn' in x[3])} mit Warnzeichen) + {nb} Seiten-Bewertungen + {nt} testfaelle aus conditions.json, {len(fehl)} Fehler")
     sys.exit(1 if fehl else 0)

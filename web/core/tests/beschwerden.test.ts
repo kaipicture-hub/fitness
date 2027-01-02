@@ -75,6 +75,40 @@ describe("erkenne: lange Sätze (WP16-F2)", () => {
   });
 });
 
+describe("erkenne: Sicherheit und Bezug (Opus-Prüfung 02.01.2027)", () => {
+  const wz = (t: string): string[] => erkenne(t, db).warnzeichen.map((w) => w.id);
+  it("Warnzeichen auch ohne Beschwerde-Treffer; Notruf-Kennzeichen", () => {
+    const r = erkenne("Beim Joggen bekomme ich manchmal Schmerzen in der Brust und Druck im linken Arm", db);
+    expect(r.treffer).toEqual([]);
+    expect(r.warnzeichen.map((w) => w.id)).toEqual(["brustschmerz"]);
+    expect(r.warnzeichen[0]!.notruf).toBe(true);
+    expect(r.warnzeichen[0]!.text).toContain("112");
+    expect(wz("Ich habe Taubheit in beiden Beinen und Probleme beim Wasserlassen")).toEqual(["cauda", "nerv"]);
+    expect(wz("Meine linke Wade ist seit dem Langstreckenflug geschwollen, warm und tut beim Gehen weh")).toEqual(["thrombose-verdacht"]);
+  });
+  it("Warnzeichen: Verneinung und Fremdbezug zählen nicht", () => {
+    expect(wz("Keine Brustschmerzen, keine Atemnot, nur etwas Übergewicht")).toEqual([]);
+    expect(wz("Mein Vater hatte einen Schlaganfall, ich bin 45 und habe leichten Bluthochdruck")).toEqual([]);
+    expect(wz("Ich hatte vor 4 Wochen einen Kreuzbandriss rechts und warte auf die OP")).toEqual([]);
+  });
+  it("Fremd-/Früher-Bezug: Treffer bleibt, aber „niedrig“ und hinter den eigenen", () => {
+    const r = erkenne("Mein Mann hat eine Knie TEP, ich selbst habe nur Rückenschmerzen", db).treffer;
+    expect(r.map((x) => [x.id, x.bezug ?? null, x.sicherheit])).toEqual([["rueckenschmerzen-unspezifisch", null, "hoch"], ["knie-tep", "fremd", "niedrig"]]);
+    expect(erkenne("Früher hatte ich mal Rückenschmerzen, aber die sind seit Jahren weg", db).treffer[0]!.bezug).toBe("frueher");
+  });
+  it("Verneinung nachgestellt und „weder … noch“", () => {
+    expect(ids("Bluthochdruck habe ich keinen, aber mein Puls ist manchmal hoch")).toEqual([]);
+    expect(ids("Ich habe weder Rückenprobleme noch Knieprobleme, nur wenig Zeit")).toEqual([]);
+  });
+  it("Vorbelegung: verneinte Fundstellen und Zeitangaben anderer Regionen zählen nicht", () => {
+    const k = erkenne("Herzinfarkt vor 2 Jahren, kein Stent", db).treffer.find((x) => x.id === "khk")!;
+    expect(k.vorbelegung["brustbein"]).toBeUndefined();
+    const r = erkenne("Bandscheibenvorfall vor 3 Wochen, Kreuzband OP vor 10 Jahren", db).treffer;
+    expect(r.find((x) => x.id === "bandscheibenvorfall-lws")!.vorbelegung["zeit"]).toBeUndefined();
+    expect(r.find((x) => x.id === "kreuzbandriss")!.vorbelegung["zeit"]).toBe("ueber-9m");
+  });
+});
+
 describe("Rückfragen", () => {
   const c = db.cond.get("knie-arthrose")!;
   it("offen, nächste, „Weiß ich nicht“", () => {
@@ -195,6 +229,9 @@ describe("Leistung", () => {
       "Langer Alltagssatz": "Seit dem Fußballspiel letzte Woche tut mir das rechte Knie beim Treppensteigen ziemlich weh und die linke Schulter zwickt beim Bankdrücken auch schon seit Wochen",
       "Regionen und Hinweise im Wechsel": "knie weh schulter steif hüfte sturz ".repeat(6),
       "Region, Beschwerdewort, Komma": "mein linkes knie, es sticht, ".repeat(7),
+      // Opus 02.01.2027: Warnzeichen-Muster mit Fenstern (.{0,80}, Lookahead) und viele Bezug-Kandidaten
+      "Warnzeichen-Flut": "brust wade dick taub blase op vor 3 tagen puls in ruhe 130 ".repeat(4),
+      "Fremdbezug-Flut": "meine mutter hat knie, mein vater hatte ".repeat(5),
     };
     const zeilen: string[] = [];
     for (const [name, text] of Object.entries(faelle)) {

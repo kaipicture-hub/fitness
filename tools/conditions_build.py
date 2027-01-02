@@ -40,6 +40,14 @@ def lade_schema():
     d["lexikon"]["properties"]["beschwerde_hinweise"] = {"type": "array", "items": {"type": "string"}, "description": "Wörter, die zusammen mit einer Region im selben Abschnitt auf eine Beschwerde hinweisen (nur exakt, Ergebnis 'niedrig')"}
     d["lexikon"]["properties"]["redewendungen"] = {"type": "array", "items": {"type": "string"}, "description": "Feste Wendungen ohne Beschwerde (\"Fuß fassen\"), vor der Erkennung entfernt"}
     d["lexikon"]["properties"]["fuzzy"]["properties"]["alltagswoerter"] = {"type": "array", "items": {"type": "string"}, "description": "Wörter im Text, die nie unscharf getroffen werden"}
+    # --- Erweiterungen Opus-Prüfung 02.01.2027 (lange Sätze: Bezug, Warnzeichen; Schema bleibt 1.3, Felder optional) ---
+    d["lexikon"]["properties"]["bezug"] = {"type": "object", "additionalProperties": False,
+                                           "properties": {k: {"type": "array", "items": {"type": "string"}} for k in ("fremd", "frueher", "ausgeheilt")},
+                                           "description": "Regex (normalisierter Text): fremd/frueher vor dem Treffer, ausgeheilt danach -> Treffer 'niedrig' mit bezug"}
+    d["lexikon"]["properties"]["warnzeichen"] = {"type": "array", "items": {"type": "object", "additionalProperties": False, "required": ["id", "text", "muster"],
+                                                 "properties": {"id": {"type": "string"}, "text": {"type": "string"}, "notruf": {"type": "boolean"},
+                                                                "muster": {"type": "array", "items": {"type": "string"}, "minItems": 1}}},
+                                                 "description": "Warnzeichen im Freitext (Regex auf dem ganzen normalisierten Text, verneinte Fundstellen zählen nicht)"}
     # --- Erweiterungen v1.3: Seitenmodell ---
     d["condition"]["properties"]["glied"] = {"enum": ["bein", "arm"], "description": "Gliedmaße der Beschwerde (aus region abgeleitet, nur bei seitenbezogen); bestimmt, welche einseitigen Übungen seitenweise bewertet werden"}
     d["region"]["properties"]["glied"] = {"enum": ["bein", "arm"], "description": "Gliedmaße der Region (nur Bein/Arm-Regionen)"}
@@ -116,6 +124,12 @@ def pruefe(db, schema):
     for r in db["regionen"]:
         g = r.get("generisch_condition")
         if g and g not in idset: fehler.append(f"Region {r['id']}: generisch_condition {g} fehlt")
+    lx = db["lexikon"]
+    for m in [m for v in lx.get("bezug", {}).values() for m in v] + [m for w in lx.get("warnzeichen", []) for m in w["muster"]]:
+        try: re.compile(m)
+        except re.error as e: fehler.append(f"Lexikon-Regex {m[:60]}: {e}")
+    wz = [w["id"] for w in lx.get("warnzeichen", [])]
+    if len(wz) != len(set(wz)): fehler.append("doppelte Warnzeichen-IDs")
     for a, v in db["lexikon"]["arten"].items():
         for o in v.get("ohne_region_optionen", []):
             if o not in idset: fehler.append(f"Lexikon {a}: Option {o} fehlt")

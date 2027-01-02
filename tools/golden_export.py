@@ -12,8 +12,9 @@ Aufruf:
 
 Format (Version 1) – alle Dateien UTF-8-JSON, Schlüssel sortiert, Listen stabil; *.json.gz = gzip(JSON) (Vergleich im TS-Test auf dem Inhalt):
   meta.json            Hashes der Eingabedateien (Daten + Referenz-Code), Zählung je Kategorie, Dateiverzeichnis
-  erkennung.json       je Eingabe die vollständige Ausgabe von erkenne(): treffer (Reihenfolge der Engine: Score absteigend, bei Gleichstand
-                       Fundreihenfolge), rueckfragen_region, abschnitte; dazu die Erwartung des Python-Tests (pflicht/verboten/Optionen)
+  erkennung.json       je Eingabe die vollständige Ausgabe von erkenne(): treffer (Reihenfolge der Engine: eigene vor Fremd-/Früher-Bezug,
+                       dann Score absteigend, bei Gleichstand Fundreihenfolge; optional bezug, meinst_du), rueckfragen_region, abschnitte,
+                       warnzeichen; dazu die Erwartung des Python-Tests (pflicht/verboten/Optionen)
   seiten_bewertungen.json   17 Seiten-Bewertungsfälle aus conditions_erkennung_test.py (aktiv, Übung, Soll, Ist)
   grenzen.json         grenzen_berechnen()/antworten_komplett() je Beschwerde × Szenario (grenzen, banner, sperren, antworten)
   bewertung/<beschwerde>__<szenario>[__<seite>].json.gz   bewerte_alle() für alle Übungen; seite = links|rechts nur bei seitenbezogenen
@@ -142,10 +143,13 @@ def erkennung_ausgabe(r):
              "quelle": t["quelle"], "vorbelegung": dict(sorted(t["vorbelegung"].items()))}
         if "meinst_du" in t:
             o["meinst_du"] = list(t["meinst_du"])
+        if "bezug" in t:
+            o["bezug"] = t["bezug"]
         treffer.append(o)
     return {"treffer": treffer,
             "rueckfragen_region": [{"art": x["art"], "frage": x["frage"], "optionen": x["optionen"]} for x in r["rueckfragen_region"]],
-            "abschnitte": r["abschnitte"]}
+            "abschnitte": r["abschnitte"],
+            "warnzeichen": [{"id": w["id"], "text": w["text"], "notruf": w["notruf"]} for w in r["warnzeichen"]]}
 
 
 # ------------------------------------------------------------------------------------------------ Bewertungen

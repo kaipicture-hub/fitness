@@ -29,7 +29,7 @@ describe("Golden Beschwerden-Engine (exakt)", () => {
     for (const f of p.dl) pruefe("dl", `${f.a}|${f.b}|${f.max}`, dl(f.a, f.b, f.max), f.d);
   });
 
-  it("Erkennung: 184 Freitexte + 312 Testfälle", () => {
+  it("Erkennung: alle Freitexte + Testfälle (Zähler unten)", () => {
     const e = ladeGolden<{ eingabe: string; ergebnis: unknown; quelle: string }[]>("erkennung.json");
     for (const f of e) pruefe(f.quelle === "freitext" ? "erkennung_freitext" : "erkennung_testfall", JSON.stringify(f.eingabe), erkenne(f.eingabe, db), f.ergebnis);
   });
@@ -81,7 +81,7 @@ describe("Golden Beschwerden-Engine (exakt)", () => {
 
   it("Zähler und Gesamtergebnis", () => {
     const soll: Record<string, number> = {
-      norm: 902, norm_keep: 902, dl: 9748, erkennung_freitext: 473, erkennung_testfall: 421, seiten_bewertung: 17, grenzen: 253,
+      norm: 988, norm_keep: 988, dl: 9748, erkennung_freitext: 559, erkennung_testfall: 421, seiten_bewertung: 17, grenzen: 253,
       bewertung_datei: 505, kombination: 16, waechter: 252, seiten_waechter: 48,
     };
     const zeilen = Object.entries(zaehler).map(([k, [n, a]]) => `${k}: ${n} geprüft, ${a} Abweichungen`);

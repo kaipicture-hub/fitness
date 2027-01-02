@@ -107,6 +107,10 @@ export interface Lexikon {
   beschwerde_hinweise?: string[];
   /** Redewendungen ohne Beschwerde ("Fuß fassen"), vor der Abschnittsbildung entfernt */
   redewendungen?: string[];
+  /** Bezug des Treffers (Regex auf dem normalisierten Abschnitt): fremd/frueher davor, ausgeheilt danach */
+  bezug?: { fremd?: string[]; frueher?: string[]; ausgeheilt?: string[] };
+  /** Warnzeichen im Freitext (Regex auf dem ganzen normalisierten Text, Abschnitte mit " | " verbunden) */
+  warnzeichen?: { id: string; text: string; notruf?: boolean; muster: string[] }[];
 }
 /** Inhalt von `conditions.json` bzw. `beschwerden.json` im Inhaltspaket (testfaelle dürfen fehlen). */
 export interface BeschwerdenQuelle {
@@ -151,6 +155,16 @@ export interface Treffer {
   quelle: TrefferQuelle;
   vorbelegung: Record<string, string>;
   meinst_du?: string[];
+  /** Treffer betrifft wohl jemand anderen ("Meine Mutter hat Diabetes") oder ist ausgeheilt ("früher Asthma"): Sicherheit "niedrig", App fragt nach. */
+  bezug?: TrefferBezug;
+}
+export type TrefferBezug = "fremd" | "frueher";
+/** Warnzeichen aus dem Freitext (Brustschmerz, Lähmung …): App zeigt den Text als Stopp-Hinweis. */
+export interface Warnzeichen {
+  id: string;
+  text: string;
+  /** Text nennt Notruf 112 bzw. Notaufnahme */
+  notruf: boolean;
 }
 export interface RueckfrageRegion {
   art: string;
@@ -161,6 +175,7 @@ export interface ErkennungsErgebnis {
   treffer: Treffer[];
   rueckfragen_region: RueckfrageRegion[];
   abschnitte: string[];
+  warnzeichen: Warnzeichen[];
 }
 
 // ---- Bewertung -------------------------------------------------------------------------------------------

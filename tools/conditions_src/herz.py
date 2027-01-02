@@ -22,8 +22,9 @@ WARN_HERZ = ["Brustschmerz, Engegefühl, Druck auf der Brust oder Schmerz in Arm
 BLUTHOCHDRUCK = C(
     "bluthochdruck", "Bluthochdruck (Hypertonie)", "Bluthochdruck", "erkrankung", ["herz-kreislauf"], seiten=False,
     phrasen=["bluthochdruck", "hypertonie", "hypertension", "hoher blutdruck", "blutdruck zu hoch", "blutdruck ist hoch", "erhoehter blutdruck", "arterielle hypertonie", "blutdruck erhoeht",
-             "hochdruck", "hypertonus", "essentielle hypertonie", "blutdruckmedikamente", "blutdrucktabletten", "blutdrucksenker", "antihypertensiva", "betablocker", "hypertensiv"],
-    umgang=["hab hohen blutdruck", "nehm blutdrucktabletten", "blutdruck ist zu hoch", "blutdruck spinnt", "habe hohen blutdruck", "bluthochdruck seit jahren"],
+             "hochdruck", "hypertonus", "essentielle hypertonie", "blutdruckmedikamente", "blutdrucktabletten", "blutdrucksenker", "antihypertensiva", "betablocker", "hypertensiv",
+             "blutdruckmittel", "ramipril", "lisinopril", "enalapril", "candesartan", "valsartan", "olmesartan", "telmisartan", "irbesartan", "amlodipin", "hydrochlorothiazid"],
+    umgang=["hab hohen blutdruck", "nehm blutdrucktabletten", "blutdruck ist gut eingestellt", "blutdruck gut eingestellt", "blutdruck ist eingestellt", "blutdruck eingestellt", "blutdruck ist zu hoch", "blutdruck spinnt", "habe hohen blutdruck", "bluthochdruck seit jahren"],
     nicht=["khk", "herz-kreislauf-sonstiges"],
     fragen=[
         Q("werte", "Wie hoch ist dein Blutdruck in Ruhe meistens (unter Behandlung)?", ["unter-140|Unter 140/90", "140-159|140–159 / 90–99", "160-179|160–179 / 100–109", "ab-180|180/110 oder höher", "unklar|Weiß ich nicht|u"], "unklar"),

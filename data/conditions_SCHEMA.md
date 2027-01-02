@@ -76,6 +76,24 @@ Lange Sätze (WP16-F2, 27.12.2026; Schema bleibt 1.3, neue Lexikon-Felder option
 - Verneinung für `niedrig`-Treffer am Abschnittsende: auch das erste Nicht-Füllwort der folgenden Abschnitte
   ("Knie war mal verletzt, ist aber wieder komplett gesund").
 
+Opus-Prüfung 02.01.2027 (lange Sätze, Sicherheit; Schema bleibt 1.3, neue Lexikon-Felder optional):
+- Verneinung zusätzlich nachgestellt mit Hilfsverb ("Bluthochdruck habe ich keinen", "Rückenschmerzen hab ich nicht mehr":
+  höchstens 3 Füllwörter inkl. habe/hab/hatte/hat, dann kein*/nie bzw. "nicht"/"nicht mehr" am Abschnittsende) und
+  "weder X noch Y" (beide verneint).
+- `lexikon.bezug`: `fremd` (Regex vor dem Treffer im Abschnitt: "Meine Mutter hat …", "bei meinem Vater wurde …", Familie),
+  `frueher` (davor: "früher", "als Kind", ohne späteres "jetzt/heute/wieder/seit"), `ausgeheilt` (danach, inkl. folgender
+  Abschnitte, höchstens 8 Wörter, nicht verneint: "… ist seit Jahren weg", "keine Beschwerden mehr"). Treffer bleibt, bekommt
+  `bezug` (`fremd`|`frueher`) und Sicherheit `niedrig`; App fragt "Betrifft das dich selbst?" bzw. "Hast du das noch?".
+  Ein eigener Treffer derselben Beschwerde gewinnt immer gegen einen mit Bezug; Reihenfolge: eigene vor Bezug, dann Score.
+- Vorbelegung (`antwort_aus_text`) wird am Ende berechnet: eigener Abschnitt, sonst der übrige Text ohne Abschnitte mit
+  sicheren Treffern (nicht `niedrig`) einer anderen Körperregion ("Bandscheibenvorfall vor 3 Wochen, Kreuzband-OP vor 10 Jahren":
+  die 10 Jahre gehören zum Kreuzband). Verneinte Fundstellen (`negationen` im Fenster davor) zählen nicht ("kein Stent",
+  "nicht operiert", "keine Betablocker").
+- `lexikon.warnzeichen[]`: `{id, text, notruf, muster[]}`; Regex auf dem ganzen normalisierten Text (Abschnitte mit " | "
+  verbunden: `[^|]` bleibt im Abschnitt, `.` darf Abschnitte überspannen). Verneinte Fundstellen und Fremdbezug im selben
+  Abschnitt zählen nicht. Ausgabe `warnzeichen: [{id, text, notruf}]` unabhängig von Treffern (auch wenn nichts erkannt wurde);
+  die App zeigt sie vor den Treffern bzw. auf "Nichts erkannt" (notruf: "Stopp", sonst "Vorsicht").
+
 ## Umsetzung der Opus-Auflagen
 
 - A1 Hinteres Kreuzband: Regel `hinteres-unklar` gilt für "hinteres" und "Weiß ich nicht" (Beinbeuger/`knie-scherkraft-hinten`).

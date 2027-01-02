@@ -18,7 +18,7 @@ import {
 type Zustand =
   | { s: "eingabe"; text: string }
   | { s: "treffer"; text: string; erg: beschwerden.ErkennungsErgebnis }
-  | { s: "nichts"; text: string }
+  | { s: "nichts"; text: string; warn: beschwerden.Warnzeichen[] }
   | { s: "karte" }
   | { s: "regionen"; ids: string[] }
   | { s: "bereich"; id: string; seite: Entwurf["seite"] }
@@ -99,7 +99,7 @@ export function beschwerdeErfassen(o: ErfassenOptionen): HTMLElement {
         return;
       }
       const erg = beschwerden.erkenne(text, db); // nur beim Absenden (Auflage A4.1), nie je Tastendruck
-      if (erg.treffer.length === 0) gehe({ s: "nichts", text });
+      if (erg.treffer.length === 0) gehe({ s: "nichts", text, warn: erg.warnzeichen });
       else gehe({ s: "treffer", text, erg });
     };
     const form = h("form", { class: "erf-form", novalidate: true }, h("label", { for: "erf-text", class: "erf-label" }, t("beschw.eingabe.label")), feld, h("p", { class: "caption", id: "erf-text-h" }, t("beschw.eingabe.hilfe", { max: MAX_FREITEXT })), button({ label: t("beschw.eingabe.erkennen"), art: "primaer", voll: true }));
@@ -128,6 +128,12 @@ export function beschwerdeErfassen(o: ErfassenOptionen): HTMLElement {
     );
   };
 
+  /** Warnzeichen aus dem Freitext (Brustschmerz, Lähmung …): Notruf-Fälle als „Stopp“, sonst „Vorsicht“. Text aus dem Inhaltspaket. */
+  const warnBanner = (ws: beschwerden.Warnzeichen[]): HTMLElement[] =>
+    ws.map((w) => banner(w.notruf ? { art: "danger", titel: t("beschw.stopp.wort"), text: w.text } : { art: "caution", text: w.text }));
+  const bezugHinweis = (tr: beschwerden.Treffer): string =>
+    tr.bezug === "fremd" ? t("beschw.treffer.fremd") : tr.bezug === "frueher" ? t("beschw.treffer.frueher") : tr.sicherheit === "niedrig" ? t("beschw.treffer.unsicher") : "";
+
   const treffer = (zz: Extract<Zustand, { s: "treffer" }>): void => {
     const liste = h("ul", { class: "erf-treffer" });
     const gesehen = new Set<string>();
@@ -142,7 +148,7 @@ export function beschwerdeErfassen(o: ErfassenOptionen): HTMLElement {
       const c = db.cond.get(tr.id);
       if (!c || gesehen.has(c.id)) continue;
       gesehen.add(c.id);
-      liste.append(kandidat(c, tr, tr.rueckfrage_seite ? null : tr.seite, tr.sicherheit === "niedrig" ? t("beschw.treffer.unsicher") : ""));
+      liste.append(kandidat(c, tr, tr.rueckfrage_seite ? null : tr.seite, bezugHinweis(tr)));
       for (const alt of tr.meinst_du ?? []) {
         const ca = db.cond.get(alt);
         if (ca && !gesehen.has(ca.id)) {
@@ -151,7 +157,7 @@ export function beschwerdeErfassen(o: ErfassenOptionen): HTMLElement {
         }
       }
     }
-    ersetzeKinder(wurzel, titel(t("beschw.treffer.titel")), h("p", { class: "caption" }, t("beschw.treffer.eingabe", { text: zz.text })), liste);
+    ersetzeKinder(wurzel, titel(t("beschw.treffer.titel")), ...warnBanner(zz.erg.warnzeichen), h("p", { class: "caption" }, t("beschw.treffer.eingabe", { text: zz.text })), liste);
     // grobe Treffer (nur Bereich erkannt): genauere Beschwerden des Bereichs anbieten
     const c0 = db.cond.get(erste.id);
     const reg = c0?.region?.[0];
@@ -183,7 +189,7 @@ export function beschwerdeErfassen(o: ErfassenOptionen): HTMLElement {
     );
   };
   const nichts = (zz: Extract<Zustand, { s: "nichts" }>): void => {
-    kartenSeite([titel(t("beschw.nichts.titel")), banner({ art: "info", text: t("beschw.nichts.text", { text: zz.text }) })]);
+    kartenSeite([titel(t("beschw.nichts.titel")), ...warnBanner(zz.warn), banner({ art: "info", text: t("beschw.nichts.text", { text: zz.text }) })]);
   };
   const karte = (): void => kartenSeite([titel(t("beschw.karte.seitenTitel"))]);
 

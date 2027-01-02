@@ -3,10 +3,57 @@
 import type { BeschwerdenDb } from "./db.ts";
 import { norm, normKeep } from "./norm.ts";
 import { type Fund, MAX_FUZZY_TOKEN, sucher } from "./treffer.ts";
-import type { ErkennungsErgebnis, RueckfrageRegion, SeiteWert, Sicherheit, Treffer, TrefferQuelle } from "./typen.ts";
+import type { Beschwerde, ErkennungsErgebnis, RueckfrageRegion, SeiteWert, Sicherheit, Treffer, TrefferBezug, TrefferQuelle, Warnzeichen } from "./typen.ts";
 
 const SEITIG = { links: /^linksseitig\w*$/, rechts: /^rechtsseitig\w*$/ };
 const FUELLER = new Set(["ist", "sind", "war", "waren", "wieder", "alles", "komplett", "voellig", "ganz", "total", "sehr"]);
+/** Verneinung NACH dem Treffer mit Hilfsverb dazwischen ("Bluthochdruck habe ich keinen") – wie VERB_NACH usw. in Python. */
+const VERB_NACH = new Set(["habe", "hab", "hatte", "hatten", "haben", "hat"]);
+const FUELLER_NACH = new Set([...FUELLER, ...VERB_NACH, "ich", "bisher", "noch", "zum", "glueck"]);
+const NEG_NACH_VERB = new Set(["kein", "keine", "keinen", "keiner", "keines", "keinem", "nie", "niemals"]);
+
+const woerter = (s: string): string[] => s.split(" ").filter((x) => x !== "");
+
+/** Regex (Flag "g") trifft `text` an einer Stelle ohne Verneinung davor (Fenster) und ohne Fremdbezug im selben Abschnitt davor. */
+export function musterTrifft(rx: RegExp, text: string, neg: Set<string>, fenster: number, fremd: RegExp[] = []): boolean {
+  for (const m of text.matchAll(rx)) {
+    const davor = text.slice(0, m.index);
+    if (woerter(davor).slice(-fenster).some((t) => neg.has(t))) continue;
+    const abschnittDavor = davor.slice(davor.lastIndexOf("|") + 1);
+    if (fremd.some((f) => f.test(abschnittDavor))) continue;
+    return true;
+  }
+  return false;
+}
+
+/** "Bluthochdruck habe ich keinen", "… hab ich nicht mehr": höchstens 3 Füllwörter (mit Hilfsverb), dann kein/nie bzw. "nicht (mehr)" am Ende. */
+function negNachVerb(rest: string[]): boolean {
+  let i = 0;
+  while (i < rest.length && i < 3 && FUELLER_NACH.has(rest[i]!)) i++;
+  if (i === rest.length || !rest.slice(0, i).some((t) => VERB_NACH.has(t))) return false;
+  const t = rest[i]!;
+  const danach = rest.slice(i + 1);
+  return NEG_NACH_VERB.has(t) || (t === "nicht" && (danach.length === 0 || (danach.length === 1 && danach[0] === "mehr")));
+}
+
+/** 'fremd' ("Meine Mutter hat Diabetes"), 'frueher' ("früher Asthma", "… ist seit Jahren weg") oder null. */
+function bezugVon(tokens: string[], s: number, e: number, folgend: string[], db: BeschwerdenDb): TrefferBezug | null {
+  const vor = tokens.slice(0, s).join(" ");
+  if (db.bezug.fremd.some((r) => r.test(vor))) return "fremd";
+  const nach = [...tokens.slice(e), ...folgend].join(" ");
+  if (db.bezug.frueher.some((r) => r.test(vor)) || db.bezug.ausgeheilt.some((r) => musterTrifft(r, nach, db.neg, db.fenster))) return "frueher"; // "nie ganz weg" zählt nicht
+  return null;
+}
+
+/** Warnzeichen im Text, je Eintrag höchstens einmal, in Datenreihenfolge (wie warnzeichen() in Python). */
+function warnzeichenVon(abschn: string[], db: BeschwerdenDb): Warnzeichen[] {
+  const voll = abschn.join(" | ");
+  const out: Warnzeichen[] = [];
+  for (const w of db.warnzeichen) {
+    if (w.muster.some((m) => musterTrifft(m, voll, db.neg, db.fenster, db.bezug.fremd))) out.push({ id: w.id, text: w.text, notruf: w.notruf });
+  }
+  return out;
+}
 
 export { MAX_FUZZY_TOKEN };
 
@@ -56,7 +103,9 @@ interface Zwischen {
   seiten: Set<string>;
   sicherheit: Sicherheit;
   quelle: TrefferQuelle;
-  vorbelegung: Record<string, string>;
+  /** Abschnitt des Treffers (Vorbelegung am Ende) */
+  ai: number;
+  bezug: TrefferBezug | null;
 }
 
 /** Seite eines Treffers [s, e): nächstliegendes Seitenwort (<= 3 Wörter Abstand), sonst die einzige Seite des Abschnitts. */
@@ -74,26 +123,46 @@ function seitenFuer(s: number, e: number, seitenPos: Map<string, number[]>, vorh
   return new Set();
 }
 
-/** Treffer übernehmen: höherer Score ersetzt (Seiten vereinigt), sonst nur die Seiten ergänzen. */
+/** Treffer übernehmen: eigener Treffer vor Fremd-/Früher-Bezug, dann höherer Score ersetzt (Seiten vereinigt), sonst nur
+ *  die Seiten ergänzen. `belegung` merkt nur sichere Treffer (nicht "niedrig") je Abschnitt (Vorbelegung). */
 function eintragen(
-  alle: Map<string, Zwischen>, db: BeschwerdenDb, cid: string, score: number, sdHit: Set<string>, sicher: Sicherheit,
-  q: TrefferQuelle, sec: string, alleAbschnitte: string,
+  alle: Map<string, Zwischen>, belegung: Map<number, Set<string>>, cid: string, score: number, sdHit: Set<string>,
+  sicher: Sicherheit, q: TrefferQuelle, ai: number, bezug: TrefferBezug | null = null,
 ): void {
-  const ix = db.idxById.get(cid)!;
-  const vor: Record<string, string> = {};
-  for (const fr of ix.c.rueckfragen) {
-    for (const am of ix.frageRegex.get(fr) ?? []) {
-      if (am.regex.test(sec) || am.regex.test(alleAbschnitte)) vor[fr.id] = am.option;
-    }
+  if (sicher !== "niedrig") {
+    const b = belegung.get(ai);
+    if (b) b.add(cid);
+    else belegung.set(ai, new Set([cid]));
   }
   const old = alle.get(cid);
-  if (old === undefined || score > old.score) {
+  const neuEigen = bezug === null;
+  const altEigen = old?.bezug === null;
+  if (old === undefined || (neuEigen && !altEigen) || (neuEigen === altEigen && score > old.score)) {
     const seiten = new Set(old?.seiten ?? []);
     for (const x of sdHit) seiten.add(x);
-    alle.set(cid, { id: cid, score, seiten, sicherheit: sicher, quelle: q, vorbelegung: vor });
+    alle.set(cid, { id: cid, score, seiten, sicherheit: bezug ? "niedrig" : sicher, quelle: q, ai, bezug });
   } else {
     for (const x of sdHit) old.seiten.add(x);
   }
+}
+
+/** Antworten aus dem Text: eigener Abschnitt, dann der übrige Text ohne Abschnitte mit sicheren Treffern einer anderen
+ *  Körperregion; verneinte Fundstellen zählen nicht; je Frage gilt der letzte passende Eintrag (wie _vorbelegung in Python). */
+function vorbelegung(c: Beschwerde, ai: number, abschn: string[], belegung: Map<number, Set<string>>, db: BeschwerdenDb): Record<string, string> {
+  const ix = db.idxById.get(c.id)!;
+  const sec = abschn[ai]!;
+  const teile: string[] = [];
+  abschn.forEach((a, j) => {
+    if (j === ai || [...(belegung.get(j) ?? [])].every((x) => [...db.idxById.get(x)!.regionen].some((r) => ix.regionen.has(r)))) teile.push(a);
+  });
+  const rest = teile.join(" ");
+  const vor: Record<string, string> = {};
+  for (const fr of c.rueckfragen) {
+    for (const am of ix.frageRegex.get(fr) ?? []) {
+      if (musterTrifft(am.regex, sec, db.neg, db.fenster) || musterTrifft(am.regex, rest, db.neg, db.fenster)) vor[fr.id] = am.option;
+    }
+  }
+  return vor;
 }
 
 /** Freitext -> Beschwerden (Fachbegriffe, Umgangssprache, Tippfehler, Verneinung, Seite, Vorbelegung). */
@@ -105,10 +174,10 @@ export function erkenne(text: string, db: BeschwerdenDb, fuzzy = true): Erkennun
   const negNach = db.negNach;
   const fenster = db.fenster;
   const alle = new Map<string, Zwischen>();
+  const belegung = new Map<number, Set<string>>(); // Abschnitt -> Beschwerden mit sicherem Treffer dort (Vorbelegung)
   const regionOhne: RueckfrageRegion[] = [];
   let letzteArt: string | null = null;
   let letzteTreffer: string | null = null;
-  const alleAbschnitte = abschn.join(" ");
 
   const suche = sucher(db);
   const LEER: Fund[] = [];
@@ -263,7 +332,8 @@ export function erkenne(text: string, db: BeschwerdenDb, fuzzy = true): Erkennun
         nach = abschn.slice(ai + 1).flatMap((x) => x.split(" ")).filter((t) => !FUELLER.has(t)).slice(0, 1);
       }
       const innen = h.sicher !== "hoch" ? tokens.slice(h.s, h.e) : [];
-      if (vor.some((t) => neg.has(t)) || nach.some((t) => negNach.has(t)) || innen.some((t) => neg.has(t))) continue;
+      const wederNoch = vor.includes("noch") && tokens.slice(0, h.s).includes("weder"); // "weder Rückenprobleme noch Knieprobleme"
+      if (vor.some((t) => neg.has(t)) || wederNoch || nach.some((t) => negNach.has(t)) || innen.some((t) => neg.has(t)) || negNachVerb(tokens.slice(h.e))) continue;
       final.push(h);
     }
 
@@ -283,7 +353,7 @@ export function erkenne(text: string, db: BeschwerdenDb, fuzzy = true): Erkennun
         }
         const ziel = kc ?? db.reg.get(o.rid)?.generisch_condition;
         if (!ziel) continue;
-        eintragen(alle, db, ziel, 4, o.sd, "niedrig", kc ? "kombi" : "generisch", o.sec, alleAbschnitte);
+        eintragen(alle, belegung, ziel, 4, o.sd, "niedrig", kc ? "kombi" : "generisch", ai - 1);
         letzteTreffer = ziel;
         nachbar = true;
       }
@@ -336,8 +406,10 @@ export function erkenne(text: string, db: BeschwerdenDb, fuzzy = true): Erkennun
       const z = alle.get(letzteTreffer)!;
       for (const sd of vorhanden) z.seiten.add(sd);
     }
+    const folgend = abschn.slice(ai + 1).flatMap((x) => x.split(" ")).slice(0, 8); // "…, der ist aber komplett ausgeheilt"
     for (const h of final) {
-      eintragen(alle, db, h.cid, h.score, seitenFuer(h.s, h.e, seitenPos, vorhanden), h.sicher, h.q, sec, alleAbschnitte);
+      const bezug = bezugVon(tokens, h.s, h.e, folgend, db);
+      eintragen(alle, belegung, h.cid, h.score, seitenFuer(h.s, h.e, seitenPos, vorhanden), h.sicher, h.q, ai, bezug);
       letzteTreffer = h.cid;
     }
     final = [];
@@ -352,23 +424,27 @@ export function erkenne(text: string, db: BeschwerdenDb, fuzzy = true): Erkennun
 
   const treffer: Treffer[] = [];
   for (const z of alle.values()) {
-    const sf = seiteFinal(!!db.cond.get(z.id)!.seitenbezogen, z.seiten);
-    treffer.push({
+    const c = db.cond.get(z.id)!;
+    const sf = seiteFinal(!!c.seitenbezogen, z.seiten);
+    const t: Treffer = {
       id: z.id,
       score: z.score,
       seite: sf.seite,
       rueckfrage_seite: sf.rueckfrage,
       sicherheit: z.sicherheit,
       quelle: z.quelle,
-      vorbelegung: z.vorbelegung,
-    });
+      vorbelegung: vorbelegung(c, z.ai, abschn, belegung, db),
+    };
+    if (z.bezug) t.bezug = z.bezug;
+    treffer.push(t);
   }
-  treffer.sort((a, b) => b.score - a.score); // stabil: Gleichstand = Fundreihenfolge
+  // eigene Treffer vor Fremd-/Früher-Bezug, dann Score absteigend; stabil: Gleichstand = Fundreihenfolge
+  treffer.sort((a, b) => (a.bezug ? 1 : 0) - (b.bezug ? 1 : 0) || b.score - a.score);
   // Mehrdeutigkeit
   for (const t of treffer) {
     const c = db.cond.get(t.id)!;
     const amb = (c.erkennung.nicht_verwechseln_mit ?? []).filter((o) => alle.has(o) && alle.get(o)!.score >= t.score - 1);
     if (amb.length) t.meinst_du = amb;
   }
-  return { treffer, rueckfragen_region: regionOhne, abschnitte: abschn };
+  return { treffer, rueckfragen_region: regionOhne, abschnitte: abschn, warnzeichen: warnzeichenVon(abschn, db) };
 }

@@ -26,16 +26,17 @@ H_SONST = H(
 SCHWANGER = C(
     "schwangerschaft", "Schwangerschaft", "Schwangerschaft", "zustand", ["rumpf", "beckenboden"], seiten=False,
     phrasen=["schwangerschaft", "schwanger", "ich bin schwanger", "bin schwanger", "schwangere", "baby unterwegs", "erwarte ein kind", "erwarte ein baby", "trimester", "1 trimester", "2 trimester", "3 trimester",
-             "ssw", "schwangerschaftswoche", "wochenbett", "nach der geburt", "nach geburt", "rueckbildung", "rueckbildungskurs", "frisch entbunden", "stillzeit", "kaiserschnitt", "sectio", "postpartal", "postnatal", "schwangerschaftssport"],
+             "ssw", "schwangerschaftswoche", "wochenbett", "nach der geburt", "nach geburt", "rueckbildung", "rueckbildungskurs", "frisch entbunden", "entbunden", "entbindung", "stillzeit", "ich stille", "stille noch", "stillende", "erwarte zwillinge", "erwarte nachwuchs", "schwangerschaftsmonat", "kaiserschnitt", "sectio", "postpartal", "postnatal", "schwangerschaftssport"],
     umgang=["bin in der 20 woche", "ich erwarte ein baby", "bin hochschwanger", "baby kommt bald", "hab gerade entbunden", "bin frisch mama", "bauch waechst", "bin in der ssw", "bin schwanger und will trainieren", "werdende mutter", "in anderen umstaenden", "guter hoffnung", "hab vor kurzem ein kind bekommen"],
     nicht=["rektusdiastase", "beckenboden-schwaeche"],
     fragen=[
         Q("zeit", "Wo stehst du gerade?", ["t1|1. Trimester (bis 12. Woche)", "t2|2. Trimester (13.–27. Woche)", "t3|3. Trimester (ab 28. Woche)", "wochenbett|Nach der Geburt (bis ca. 8 Wochen)", "unklar|Weiß ich nicht|u"], "t3",
-          text=[(r"\bt1\b|erstes trimester|1 trimester|\b([1-9]|1[0-2]) (ssw|schwangerschaftswoche|woche)\b|\bssw ([1-9]|1[0-2])\b", "t1"),
-                (r"\bt2\b|zweites trimester|2 trimester|\b(1[3-9]|2[0-7]) (ssw|schwangerschaftswoche|woche)\b|\bssw (1[3-9]|2[0-7])\b", "t2"),
-                (r"\bt3\b|drittes trimester|3 trimester|\b(2[89]|3\d|4[0-2]) (ssw|schwangerschaftswoche|woche)\b|\bssw (2[89]|3\d|4[0-2])\b|hochschwanger", "t3"),
-                (r"wochenbett|frisch entbunden|nach der geburt|kaiserschnitt|sectio|postpartal", "wochenbett")]),
+          text=[(r"\b(1|2|3|ersten|zweiten|dritten) (monat|schwangerschaftsmonat)\b|\bt1\b|erstes trimester|1 trimester|\b([1-9]|1[0-2]) (ssw|schwangerschaftswoche|woche)\b|\bssw ([1-9]|1[0-2])\b", "t1"),
+                (r"\b(4|5|6|vierten|fuenften|sechsten) (monat|schwangerschaftsmonat)\b|\bt2\b|zweites trimester|2 trimester|\b(1[3-9]|2[0-7]) (ssw|schwangerschaftswoche|woche)\b|\bssw (1[3-9]|2[0-7])\b", "t2"),
+                (r"\b(7|8|9|siebten|achten|neunten) (monat|schwangerschaftsmonat)\b|\bt3\b|drittes trimester|3 trimester|\b(2[89]|3\d|4[0-2]) (ssw|schwangerschaftswoche|woche)\b|\bssw (2[89]|3\d|4[0-2])\b|hochschwanger", "t3"),
+                (r"wochenbett|entbunden|entbindung|nach der geburt|kaiserschnitt|sectio|postpartal|\bstille\b|stillende", "wochenbett")]),
         Q("komplikation", "Gibt es ärztliche Einschränkungen für das Training?", ["nein|Nein, alles unauffällig", "ja|Ja", "unklar|Weiß ich nicht|u"], "unklar",
+          text=[(r"blutung\w*|\bblutet|\bwehen\b|plazenta\w*|cerclage|muttermund\w*|praeeklampsie|gestose|zervix\w*|fruchtwasser|risikoschwangerschaft", "ja")],
           hilfe="Zum Beispiel Blutungen, vorzeitige Wehen, Plazenta praevia, Muttermundschwäche oder Bluthochdruck in der Schwangerschaft."),
         Q("gewohnt", "Hast du schon vor der Schwangerschaft regelmäßig trainiert?", ["ja|Ja", "nein|Nein, ich beginne neu"], "nein",
           hilfe="Wer neu anfängt, startet in der Schwangerschaft mit moderater Intensität; sehr intensive Intervalle blendet die App dann aus."),
@@ -73,7 +74,8 @@ SCHWANGER = C(
 DIASTASE = C(
     "rektusdiastase", "Rektusdiastase (Bauchmuskel-Lücke)", "Rektusdiastase", "zustand", ["rumpf"], seiten=False,
     phrasen=["rektusdiastase", "rectusdiastase", "diastase", "diastasis recti", "bauchmuskeldiastase", "bauchmuskellücke", "bauchmuskelluecke", "bauchmuskeln auseinander", "bauchmuskeln auseinandergewichen",
-             "auseinanderklaffende bauchmuskeln", "bauchspalt", "linea alba", "nabelbruch", "bauchwandbruch", "bauchwandhernie", "rektus", "bauchdeckenbruch", "narbenbruch bauch", "hernie bauch", "leistenbruch", "leistenhernie", "leistenbruch op", "leisten op", "leistenoperation", "bauchbruch"],
+             "auseinanderklaffende bauchmuskeln", "bauchspalt", "linea alba", "nabelbruch", "bauchwandbruch", "bauchwandhernie", "rektus", "bauchdeckenbruch", "narbenbruch bauch", "hernie bauch", "leistenbruch", "leistenhernie", "leistenbruch op", "leisten op", "leistenoperation", "bauchbruch",
+             "bauch op", "bauchoperation", "op am bauch", "bauch operiert", "bauchschnitt", "laparotomie"],
     umgang=["bauch wölbt sich beim aufrichten", "bauch spitzt sich zu beim aufsetzen", "bauch ragt kegelfoermig vor", "bauchmuskeln sind auseinander", "bauch steht vor beim sit up", "bauch dach beim aufrichten", "bauch nach der schwangerschaft schlaff"],
     nicht=["schwangerschaft", "beckenboden-schwaeche"],
     fragen=[
@@ -82,7 +84,7 @@ DIASTASE = C(
           text=[(r"bruch|hernie", "gross")]),
         Q("doming", "Wölbt sich der Bauch beim Aufrichten in der Mitte vor?", ["nein|Nein", "ja|Ja", "unklar|Weiß ich nicht|u"], "ja",
           hilfe="Kegel- oder dachförmiges Vorwölben entlang der Bauchmitte, wenn du dich im Liegen aufrichtest oder anspannst."),
-        Q("op", "Wurde der Bauch operiert (Kaiserschnitt, Bruch-OP) in den letzten 3 Monaten?", ["nein|Nein", "ja|Ja"], "ja", text=[(r"kaiserschnitt|sectio|bruch ?op|bruchoperation|hernien ?op", "ja")]),
+        Q("op", "Wurde der Bauch operiert (Kaiserschnitt, Bruch-OP) in den letzten 3 Monaten?", ["nein|Nein", "ja|Ja"], "ja", text=[(r"kaiserschnitt|sectio|bruch ?op|bruchoperation|hernien ?op|bauch ?op|bauchoperation|bauch operiert|bauchschnitt|laparotomie|\bop am bauch", "ja")]),
     ],
     basis=G(bd=(2, 3), wbe=(2, 3), wro=(3, None), pa=(2, None)),
     regeln=[
